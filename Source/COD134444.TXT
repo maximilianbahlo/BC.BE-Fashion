@@ -1,0 +1,167 @@
+﻿OBJECT Codeunit 134444 ERM Test Account Categories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [G/L Account] [Account Category] [Account Schedule]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryUtility@1003 : Codeunit 131000;
+      ExpectedAccSchedName@1001 : Code[10];
+
+    [Test]
+    [HandlerFunctions(AccSchedReportRequestPageHandler)]
+    PROCEDURE TestBalanceSheet@1();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GLAccountCategoryMgt@1001 : Codeunit 570;
+    BEGIN
+      // Init
+      GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
+      ExpectedAccSchedName := GeneralLedgerSetup."Acc. Sched. for Balance Sheet";
+
+      // Execution
+      REPORT.RUN(REPORT::"Balance Sheet");
+
+      // Validation is done in the request page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(AccSchedReportRequestPageHandler)]
+    PROCEDURE TestIncomeStatement@10();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GLAccountCategoryMgt@1001 : Codeunit 570;
+    BEGIN
+      // Init
+      GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
+      ExpectedAccSchedName := GeneralLedgerSetup."Acc. Sched. for Income Stmt.";
+
+      // Execution
+      REPORT.RUN(REPORT::"Income Statement");
+
+      // Validation is done in the request page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(AccSchedReportRequestPageHandler)]
+    PROCEDURE TestCashFlowStatement@11();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GLAccountCategoryMgt@1001 : Codeunit 570;
+    BEGIN
+      // Init
+      GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
+      ExpectedAccSchedName := GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt";
+
+      // Execution
+      REPORT.RUN(REPORT::"Statement of Cashflows");
+
+      // Validation is done in the request page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(AccSchedReportRequestPageHandler)]
+    PROCEDURE TestRetainedEarningsStatement@12();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GLAccountCategoryMgt@1001 : Codeunit 570;
+    BEGIN
+      // Init
+      GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
+      ExpectedAccSchedName := GeneralLedgerSetup."Acc. Sched. for Retained Earn.";
+
+      // Execution
+      REPORT.RUN(REPORT::"Retained Earnings Statement");
+
+      // Validation is done in the request page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(GLAccountCategoriesLookupHandler)]
+    PROCEDURE AccountSubcategoryLookupDoesntInsertTheGLAccount@54();
+    VAR
+      GLAccount@1000 : Record 15;
+      GLAccountCardPage@1001 : TestPage 17;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 284151] Account Subcategory Lookup on G/L Account Card page doesn't insert current record
+
+      // [GIVEN] G/L Account Card page was open
+      GLAccountCardPage.OPENNEW;
+
+      // [WHEN] Lookup is invoked for Account Subcategory
+      GLAccountCardPage.SubCategoryDescription.LOOKUP;
+      // Handled by GLAccountCategoriesLookupHandler
+
+      // [THEN] G/L Account with blank "No." wasn't inserted
+      GLAccount.SETRANGE("No.",'');
+      Assert.RecordIsEmpty(GLAccount);
+    END;
+
+    [Test]
+    PROCEDURE AccountSubcategoryValidateDoesntInsertTheGLAccount@79();
+    VAR
+      GLAccount@1000 : Record 15;
+      GLAccountCategory@1002 : Record 570;
+      GLAccountCardPage@1001 : TestPage 17;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 284151] Account Subcategory Validate on G/L Account Card page doesn't insert current record
+
+      // [GIVEN] G/L Account Card page was open
+      GLAccountCardPage.OPENNEW;
+
+      // [GIVEN] A G/L Account Category
+      CreateGLAccountCategory(GLAccountCategory);
+
+      // [GIVEN] "Account Category" was set
+      GLAccountCardPage."Account Category".SETVALUE(GLAccountCategory."Account Category");
+
+      // [WHEN] Validating Account Subcategory
+      GLAccountCardPage.SubCategoryDescription.SETVALUE(GLAccountCategory.Description);
+
+      // [THEN] G/L Account with blank "No." wasn't inserted
+      GLAccount.SETRANGE("No.",'');
+      Assert.RecordIsEmpty(GLAccount);
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountCategory@2(VAR GLAccountCategory@1000 : Record 570);
+    BEGIN
+      LibraryERM.CreateGLAccountCategory(GLAccountCategory);
+      GLAccountCategory.VALIDATE(Description,LibraryUtility.GenerateGUID);
+      GLAccountCategory.MODIFY;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE GLAccountCategoriesLookupHandler@60(VAR GLAccountCategoriesPage@1000 : TestPage 790);
+    BEGIN
+      GLAccountCategoriesPage.FIRST;
+      GLAccountCategoriesPage.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AccSchedReportRequestPageHandler@4(VAR AccountSchedule@1000 : TestRequestPage 25);
+    BEGIN
+      Assert.AreEqual(ExpectedAccSchedName,AccountSchedule.AccSchedNam.VALUE,'');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

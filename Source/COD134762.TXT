@@ -1,0 +1,889 @@
+﻿OBJECT Codeunit 134762 Test Purchase Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Post Preview] [Purchase] [UI]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryInventory@1008 : Codeunit 132201;
+      Assert@1003 : Codeunit 130000;
+      LibraryPurchase@1006 : Codeunit 130512;
+      LibraryRandom@1012 : Codeunit 130440;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryPmtDiscSetup@1005 : Codeunit 131303;
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      LibraryERM@1010 : Codeunit 131300;
+      LibraryJournals@1011 : Codeunit 131306;
+      ExpectedCost@1013 : Decimal;
+      ExpectedQuantity@1009 : Decimal;
+      NoRecordsErr@1000 : TextConst 'ENU=There are no preview records to show.';
+      NothingToPostErr@1001 : TextConst 'ENU=There is nothing to post.';
+      RecordRestrictedTxt@1002 : TextConst '@@@=You cannot use Customer 10000 for this action.;ENU=You cannot use %1 for this action.';
+      IsInitialized@1015 : Boolean;
+
+    LOCAL PROCEDURE Initialize@80();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Purchase Preview");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Purchase Preview");
+
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.CreateVATData;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Purchase Preview");
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceOpensPreview@7();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseInvoice@1001 : TestPage 51;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Invoice opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,ExpectedCost,ExpectedQuantity);
+
+      // Execute the page
+      PurchaseInvoice.TRAP;
+      PAGE.RUN(PAGE::"Purchase Invoice",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseInvoice.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderOpensPreview@19();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseOrder@1001 : TestPage 50;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,ExpectedCost,ExpectedQuantity);
+
+      // Execute the page
+      PurchaseOrder.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseOrder.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchCreditMemoOpensPreview@2();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseCreditMemo@1001 : TestPage 52;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Credit Memo opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",ExpectedCost,ExpectedQuantity);
+
+      PurchaseHeader."Vendor Cr. Memo No." := '98771337';
+      PurchaseHeader.MODIFY(TRUE);
+
+      // Execute the page
+      PurchaseCreditMemo.TRAP;
+      PAGE.RUN(PAGE::"Purchase Credit Memo",PurchaseHeader);
+
+      COMMIT;
+      GLPostingPreview.TRAP;
+      PurchaseCreditMemo.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnOrderOpensPreview@4();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseReturnOrder@1001 : TestPage 6640;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Return Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",ExpectedCost,ExpectedQuantity);
+
+      PurchaseHeader."Vendor Cr. Memo No." := '98771337';
+      PurchaseHeader.MODIFY(TRUE);
+
+      // Execute the page
+      PurchaseReturnOrder.TRAP;
+      PAGE.RUN(PAGE::"Purchase Return Order",PurchaseHeader);
+
+      COMMIT;
+      GLPostingPreview.TRAP;
+      PurchaseReturnOrder.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtInvoiceOpensPreview@23();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      GLPostingPreview@1001 : TestPage 115;
+      PurchaseOrder@1002 : TestPage 50;
+    BEGIN
+      // [SCENARIO] Preview action on Purchase Order page runs Prepayment Invoice posting preview engine
+      Initialize;
+
+      CreatePurchaseOrderWithPrepayment(PurchaseHeader);
+
+      PurchaseOrder.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseOrder.PreviewPrepmtInvoicePosting.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtCrMemoOpensPreview@28();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      GLPostingPreview@1001 : TestPage 115;
+      PurchaseOrder@1002 : TestPage 50;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Order page runs posting preview engine
+      Initialize;
+
+      CreatePurchaseOrderWithPrepayment(PurchaseHeader);
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+      COMMIT;
+
+      PurchaseOrder.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseOrder.PreviewPrepmtCrMemoPosting.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentRegistrationSetup)]
+    PROCEDURE PaymentRegistrationErrorsWhenNothingToPost@3();
+    VAR
+      PaymentRegistration@1000 : TestPage 981;
+    BEGIN
+      // [SCENARIO] Posting preview of empty Payment Registration shows error "Nothing to post"
+      Initialize;
+      DeletePaymentRegistrationSetup;
+      PaymentRegistration.TRAP;
+      PAGE.RUN(PAGE::"Payment Registration");
+      COMMIT;
+      ASSERTERROR PaymentRegistration.PreviewPayments.INVOKE;
+      IF GETLASTERRORTEXT <> NothingToPostErr THEN
+        ERROR(GETLASTERRORTEXT);
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentRegistrationSetup)]
+    PROCEDURE PaymentRegistrationLumpErrorsWhenNothingToPost@10();
+    VAR
+      PaymentRegistration@1000 : TestPage 981;
+    BEGIN
+      // [SCENARIO] Posting preview of empty Payment Registration Lump shows error "Nothing to post"
+      Initialize;
+      DeletePaymentRegistrationSetup;
+      PaymentRegistration.TRAP;
+      PAGE.RUN(PAGE::"Payment Registration");
+      COMMIT;
+      ASSERTERROR PaymentRegistration.PreviewLump.INVOKE;
+      IF GETLASTERRORTEXT <> NothingToPostErr THEN
+        ERROR(GETLASTERRORTEXT);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceListOpensPreview@5();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseInvoices@1001 : TestPage 9308;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Invoice List Order opens G/L Posting Preview with the navigatable entries to be posted.
+      // Initialize the purchase header
+      Initialize;
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,ExpectedCost,ExpectedQuantity);
+
+      // Execute the page
+      PurchaseInvoices.TRAP;
+      PAGE.RUN(PAGE::"Purchase Invoices",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseInvoices.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderListOpensPreview@17();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseOrderList@1001 : TestPage 9307;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Order List Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize the purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,ExpectedCost,ExpectedQuantity);
+
+      // Execute the page
+      PurchaseOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order List",PurchaseHeader);
+
+      GLPostingPreview.TRAP;
+      PurchaseOrderList.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchCreditMemoListOpensPreview@12();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseCreditMemos@1001 : TestPage 9309;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Credit Memo List Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",ExpectedCost,ExpectedQuantity);
+
+      PurchaseHeader."Vendor Cr. Memo No." := '98771337';
+      PurchaseHeader.MODIFY(TRUE);
+
+      // Execute the page
+      PurchaseCreditMemos.TRAP;
+      PAGE.RUN(PAGE::"Purchase Credit Memos",PurchaseHeader);
+
+      COMMIT;
+      GLPostingPreview.TRAP;
+      PurchaseCreditMemos.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnOrderListOpensPreview@9();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseReturnOrderList@1001 : TestPage 9311;
+      GLPostingPreview@1002 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Return Order List Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",ExpectedCost,ExpectedQuantity);
+
+      PurchaseHeader."Vendor Cr. Memo No." := '98771337';
+      PurchaseHeader.MODIFY(TRUE);
+
+      // Execute the page
+      PurchaseReturnOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Return Order List",PurchaseHeader);
+
+      COMMIT;
+      GLPostingPreview.TRAP;
+      PurchaseReturnOrderList.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePreviewCorrectResults@8();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchPostYesNo@1002 : Codeunit 91;
+      ValueEntriesPreview@1001 : TestPage 5807;
+      GLPostingPreview@1003 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Invoice opens G/L Posting Preview with the navigatable Value Entries
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,ExpectedCost,ExpectedQuantity);
+
+      // Execute the preview
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      Assert.AreEqual('',GETLASTERRORTEXT,'Expected empty error from Preview. Actual error: ' + GETLASTERRORTEXT);
+      // Show the pages. Verification done in page handlers.
+      ValueEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Value Entry"));
+      GLPostingPreview.Show.INVOKE;
+      // Verify results
+      Assert.AreEqual(ExpectedQuantity,
+        ValueEntriesPreview."Valued Quantity".ASINTEGER,'Valued quantity is not as expected.');
+      Assert.AreEqual(
+        ExpectedQuantity * ExpectedCost,
+        ValueEntriesPreview."Cost Amount (Actual)".ASDECIMAL,
+        'Posted cost amount is not as expected.');
+      Assert.AreEqual(0,ValueEntriesPreview."Cost Amount (Non-Invtbl.)".ASDECIMAL,'Non-inventoriable cost amount is non-zero.');
+
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderPreviewCorrectResults@11();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchPostYesNo@1002 : Codeunit 91;
+      ItemLedgerEntriesPreview@1001 : TestPage 167;
+      GLPostingPreview@1003 : TestPage 115;
+    BEGIN
+      // [SCENARIO] Posting preview of Purchase Order opens G/L Posting Preview with the navigatable Item Ledger Entries
+      Initialize;
+      // Initialize purchase header
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,ExpectedCost,ExpectedQuantity);
+
+      // Execute the preview
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      Assert.AreEqual('',GETLASTERRORTEXT,'Expected empty error from Preview. Actual error: ' + GETLASTERRORTEXT);
+
+      // Show the pages. Verification done in page handlers.
+      ItemLedgerEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Item Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      Assert.AreEqual(ExpectedQuantity,ItemLedgerEntriesPreview.Quantity.ASINTEGER,'Posted quantity is not as expected.');
+      Assert.AreEqual(
+        ExpectedQuantity * ExpectedCost,
+        ItemLedgerEntriesPreview.CostAmountActual.ASDECIMAL,
+        'Posted cost amount is not as expected.');
+      Assert.AreEqual(0,ItemLedgerEntriesPreview.CostAmountNonInvtbl.ASDECIMAL,'Non-inventoriable cost amount is non-zero.');
+
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PurchInvoicePreviewWorksWithApprovals@1();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      RestrictedRecord@1004 : Record 1550;
+      PurchPostYesNo@1002 : Codeunit 91;
+      RecordRestrictionMgt@1001 : Codeunit 1550;
+      GLPostingPreview@1005 : TestPage 115;
+      ExpectedErrorMessage@1003 : Text;
+      ActualErrorMessage@1006 : Text;
+    BEGIN
+      // [SCENARIO] Preview action on Purchase Invoice should work even if Invoice is under Approval Workflow.
+      Initialize;
+      // Initialize
+      ExpectedCost := LibraryRandom.RandInt(100);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Purchase Invoice that is under an approval workflow.
+      CreatePurchaseHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,ExpectedCost,ExpectedQuantity);
+      RecordRestrictionMgt.RestrictRecordUsage(PurchaseHeader,'');
+      COMMIT;
+      RestrictedRecord.SETRANGE("Record ID",PurchaseHeader.RECORDID);
+      Assert.IsTrue(RestrictedRecord.FINDFIRST,'Missing RestrictedRecord');
+
+      // [WHEN] Preview is executed.
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      // [THEN] GETLASTERRORTEXT should be null
+      Assert.AreEqual('',GETLASTERRORTEXT,'Expected empty error from Preview. Actual error: ' + GETLASTERRORTEXT);
+      GLPostingPreview.CLOSE;
+
+      CLEARLASTERROR;
+      CLEAR(PurchPostYesNo);
+
+      ExpectedErrorMessage := STRSUBSTNO(RecordRestrictedTxt,
+          FORMAT(FORMAT(RestrictedRecord."Record ID",0,1)));
+
+      // [WHEN] Post is executed.
+      ASSERTERROR PurchPostYesNo.RUN(PurchaseHeader);
+      // [THEN] GETLASTERRORTEXT should be non-null
+      ActualErrorMessage := COPYSTR(GETLASTERRORTEXT,1,STRLEN(ExpectedErrorMessage));
+      Assert.AreEqual(ExpectedErrorMessage,ActualErrorMessage,'Unexpected error message.');
+
+      // Cleanup
+      PurchaseHeader.DELETE;
+      CLEARALL;
+    END;
+
+    [Test]
+    PROCEDURE TestPartialPurchaseOrderPreview@64();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      Location@1005 : Record 14;
+      LibraryERMCountryData@1006 : Codeunit 131305;
+      PurchPostYesNo@1001 : Codeunit 91;
+      GLPostingPreview@1000 : TestPage 115;
+      ItemNo@1004 : Code[20];
+    BEGIN
+      // [SCENARIO 263954] Preview action can be opened for Purchase Order with FIFO Item, if was before posted partially several times.
+      Initialize;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      // [GIVEN] Inventory Setup: Automatic Cost Posting = TRUE, Expected Cost Posting = TRUE
+      LibraryInventory.SetAutomaticCostPosting(TRUE);
+      LibraryInventory.SetExpectedCostPosting(TRUE);
+      LibraryInventory.UpdateInventoryPostingSetup(Location);
+
+      // [GIVEN] Item with Lot Tracking and Costing Method FIFO
+      ItemNo := CreateItemWithFIFO;
+      CreateAndPostItemJournalLine(ItemNo,LibraryRandom.RandDecInRange(10,20,2));
+
+      // [GIVEN] Create Purchase Order, Receive and Invoice partially
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,LibraryRandom.RandIntInRange(5,10));
+      PostPartialQuantity(PurchaseHeader,TRUE);
+
+      // [GIVEN] Receive Purchase Order again partially
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",LibraryUtility.GenerateGUID);
+      PurchaseHeader.MODIFY(TRUE);
+      PostPartialQuantity(PurchaseHeader,FALSE);
+
+      // [WHEN] Open Post Preview
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+
+      // [THEN] Preview is open
+      Assert.ExpectedError('');
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceWithCalcInvAndDiscPreview@81();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchPostYesNo@1003 : Codeunit 91;
+      GLPostingPreview@1001 : TestPage 115;
+    BEGIN
+      // [FEATURE] [Invoice]
+      // [SCENARIO 381357] Stan can see posting preview of released purchase invoice when "Calc. Inv. and Pmt. Discount" is set in setup.
+      // [GIVEN] "Calc. Inv. and Pmt. Discount" = TRUE in "Purchases & Payables Setup"
+      // [GIVEN] Released purchase invoice where "Payment Discount %" = 5%
+      Initialize;
+      CreatePurchaseDocumentWithItem(PurchaseHeader,PurchaseHeader."Document Type"::Invoice);
+
+      // [WHEN] Stan calls "Post Preview" from invoice
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors.
+      GLPostingPreview.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithCalcInvAndDiscPreview@15();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchPostYesNo@1003 : Codeunit 91;
+      GLPostingPreview@1001 : TestPage 115;
+    BEGIN
+      // [FEATURE] [Order]
+      // [SCENARIO 202205] Stan can see posting preview of released purchase order when "Calc. Inv. and Pmt. Discount" is set in setup.
+      // [GIVEN] "Calc. Inv. and Pmt. Discount" = TRUE in "Purchases & Payables Setup"
+      // [GIVEN] Released purchase order where "Payment Discount %" = 5%
+      Initialize;
+      CreatePurchaseDocumentWithItem(PurchaseHeader,PurchaseHeader."Document Type"::Order);
+
+      // [WHEN] Stan calls "Post Preview" from invoice
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors.
+      GLPostingPreview.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithCalcInvAndDiscPreviewPartialInvoice@14();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      PurchPostYesNo@1003 : Codeunit 91;
+      GLPostingPreview@1001 : TestPage 115;
+    BEGIN
+      // [FEATURE] [Order]
+      // [SCENARIO 263954] Stan can see posting preview of released purchase order when "Calc. Inv. and Pmt. Discount" is set in setup.
+      // [GIVEN] "Calc. Inv. and Pmt. Discount" = TRUE in "Purchases & Payables Setup"
+      // [GIVEN] "Qty. to Invoice" = 90, "Quantity" = 100
+      // [GIVEN] Released purchase order where "Payment Discount %" = 5%
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,
+        '','',LibraryRandom.RandIntInRange(5,10),'',WORKDATE);
+      PurchaseHeader.VALIDATE("Payment Discount %",LibraryRandom.RandIntInRange(5,10));
+      PurchaseHeader.MODIFY(TRUE);
+
+      PurchaseLine.VALIDATE("Qty. to Invoice",PurchaseLine.Quantity / 3);
+      PurchaseLine.MODIFY(TRUE);
+
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      COMMIT;
+
+      // [WHEN] Stan calls "Post Preview" from invoice
+      GLPostingPreview.TRAP;
+      ASSERTERROR PurchPostYesNo.Preview(PurchaseHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors.
+      GLPostingPreview.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(GLPostingPreviewPageHandler)]
+    PROCEDURE PmtDiscToleranceConsidersOnPostingPreview@22();
+    VAR
+      ApplyingVendLedgerEntry@1005 : Record 25;
+      VendLedgerEntry@1008 : Record 25;
+      VendEntryApplyPostedEntries@1009 : Codeunit 227;
+      InvNo@1006 : Code[20];
+      PmtNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment Discount] [Payment Discount Tolerance]
+      // [SCENARIO 277573] Payment Discount Tolerance considers when preview application of payment to invoice
+
+      Initialize;
+
+      // [GIVEN] Posted payment and invoice with possible payment discount tolerance
+      LibraryPmtDiscSetup.SetPmtDiscGracePeriodByText(FORMAT(LibraryRandom.RandIntInRange(3,10)) + 'D');
+      PostPaidInvWithPmtDiscTol(InvNo,PmtNo);
+      FindEntriesAndSetAppliesToID(ApplyingVendLedgerEntry,VendLedgerEntry,InvNo,PmtNo);
+      COMMIT;
+      LibraryVariableStorage.Enqueue(DATABASE::"Detailed Vendor Ledg. Entry");
+
+      // [WHEN] Preview application of payment to invoice
+      ASSERTERROR VendEntryApplyPostedEntries.PreviewApply(
+          ApplyingVendLedgerEntry,ApplyingVendLedgerEntry."Document No.",
+          VendEntryApplyPostedEntries.GetApplicationDate(ApplyingVendLedgerEntry));
+
+      // [THEN] Three entries expected in "G/L Posting Preview" page for table "Detailed Vendor Ledger Entry"
+      // [THEN] Payment Discount Tolerance and two applications (invoice -> payment and payment -> invoice)
+      // Verification done in DtldVendLedgEntryPageHandler
+      Assert.AreEqual(3,LibraryVariableStorage.DequeueInteger,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE DeletePaymentRegistrationSetup@20();
+    VAR
+      PaymentRegistrationSetup@1000 : Record 980;
+    BEGIN
+      IF PaymentRegistrationSetup.GET(USERID) THEN BEGIN
+        PaymentRegistrationSetup.DELETE;
+        COMMIT;
+      END
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeader@6(VAR PurchaseHeader@1000 : Record 38;DocumentType@1005 : Option;ItemCost@1004 : Decimal;Quantity@1007 : Decimal);
+    VAR
+      Vendor@1002 : Record 23;
+      Item@1001 : Record 27;
+      PurchaseLine@1003 : Record 39;
+      VATPostingSetup@1006 : Record 325;
+      LibraryERM@1008 : Codeunit 131300;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,Vendor."No.");
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Last Direct Cost",ItemCost);
+      Item.MODIFY(TRUE);
+
+      VATPostingSetup.SETRANGE("VAT Bus. Posting Group",Vendor."VAT Bus. Posting Group");
+      VATPostingSetup.SETRANGE("VAT Prod. Posting Group",Item."VAT Prod. Posting Group");
+      IF NOT VATPostingSetup.FINDFIRST THEN
+        LibraryERM.CreateVATPostingSetup(VATPostingSetup,Vendor."VAT Bus. Posting Group",Item."VAT Prod. Posting Group");
+
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",Quantity);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocumentWithItem@13(VAR PurchaseHeader@1002 : Record 38;DocumentType@1001 : Option);
+    VAR
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,DocumentType,'','',LibraryRandom.RandIntInRange(5,10),'',WORKDATE);
+      PurchaseHeader.VALIDATE("Payment Discount %",LibraryRandom.RandIntInRange(5,10));
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithPrepayment@24(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      Vendor@1001 : Record 23;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Prepayment %",LibraryRandom.RandInt(10));
+      Vendor.MODIFY;
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,Vendor."No.",'',1,'',0D);
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandInt(500));
+      PurchaseLine.MODIFY(TRUE);
+
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithFIFO@44() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      WITH Item DO BEGIN
+        LibraryInventory.CreateItem(Item);
+        VALIDATE("Costing Method","Costing Method"::FIFO);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostItemJournalLine@54(ItemNo@1000 : Code[20];Quantity@1001 : Decimal);
+    VAR
+      ItemJournalBatch@1002 : Record 233;
+      ItemJournalLine@1003 : Record 83;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::Purchase,ItemNo,Quantity);
+      ItemJournalLine.VALIDATE("Unit Amount",LibraryRandom.RandDecInRange(10,100,2));
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE PostPartialQuantity@16(VAR PurchaseHeader@1000 : Record 38;Invoice@1002 : Boolean);
+    VAR
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("Document Type",PurchaseHeader."Document Type");
+        SETRANGE("Document No.",PurchaseHeader."No.");
+        FINDFIRST;
+        VALIDATE("Qty. to Receive",1); // specific value needed for test
+        MODIFY(TRUE);
+      END;
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,Invoice);
+    END;
+
+    LOCAL PROCEDURE PostPaidInvWithPmtDiscTol@33(VAR InvNo@1010 : Code[20];VAR PmtNo@1011 : Code[20]);
+    VAR
+      PaymentTerms@1000 : Record 3;
+      Vendor@1002 : Record 23;
+      GenJournalLine@1008 : Record 81;
+      PmtDiscTol@1004 : Decimal;
+      InvoiceAmount@1005 : Decimal;
+      PmtAmount@1006 : Decimal;
+    BEGIN
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Vendor.MODIFY(TRUE);
+
+      PmtDiscTol := PaymentTerms."Discount %" / LibraryRandom.RandDec(3,5);
+      InvoiceAmount := LibraryRandom.RandDec(100,2);
+      PmtAmount := ROUND(InvoiceAmount * PmtDiscTol / 100 - InvoiceAmount);
+
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,GenJournalLine."Account Type"::Vendor,Vendor."No.",-InvoiceAmount);
+      InvNo := GenJournalLine."Document No.";
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::Vendor,Vendor."No.",
+        GenJournalLine."Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,-PmtAmount);
+      GenJournalLine.VALIDATE("Posting Date",CALCDATE(PaymentTerms."Discount Date Calculation",WORKDATE) + 1); // date after "Pmt. Disc. Posting Date"
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      PmtNo := GenJournalLine."Document No.";
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PaymentRegistrationSetup@21(VAR PaymentRegistrationSetup@1000 : TestPage 982);
+    BEGIN
+      PaymentRegistrationSetup.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SelectItemJournalBatch@56(VAR ItemJournalBatch@1001 : Record 233);
+    VAR
+      ItemJournalTemplate@1000 : Record 82;
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      LibraryInventory.SelectItemJournalBatchName(
+        ItemJournalBatch,ItemJournalTemplate.Type::Item,ItemJournalTemplate.Name);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE FindEntriesAndSetAppliesToID@67(VAR ApplyingVendLedgerEntry@1001 : Record 25;VAR VendLedgerEntry@1000 : Record 25;InvNo@1003 : Code[20];PmtNo@1002 : Code[20]);
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(
+        ApplyingVendLedgerEntry,ApplyingVendLedgerEntry."Document Type"::Payment,PmtNo);
+      ApplyingVendLedgerEntry.CALCFIELDS("Remaining Amount");
+      LibraryERM.SetApplyVendorEntry(ApplyingVendLedgerEntry,ApplyingVendLedgerEntry."Remaining Amount");
+      LibraryERM.FindVendorLedgerEntry(VendLedgerEntry,VendLedgerEntry."Document Type"::Invoice,InvNo);
+      LibraryERM.SetAppliestoIdVendor(VendLedgerEntry);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@18(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [PageHandler]
+    PROCEDURE GLPostingPreviewPageHandler@70(VAR GLPostingPreview@1000 : TestPage 115);
+    VAR
+      DetailedVendorLedgEntry@1003 : Record 380;
+      DetailedVendEntriesPreview@1001 : TestPage 129;
+    BEGIN
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(LibraryVariableStorage.DequeueInteger));
+      LibraryVariableStorage.Enqueue(GLPostingPreview."No. of Records".VALUE);
+      DetailedVendEntriesPreview.TRAP;
+      GLPostingPreview."No. of Records".DRILLDOWN;
+      DetailedVendEntriesPreview.FILTER.SETFILTER(
+        "Entry Type",FORMAT(DetailedVendorLedgEntry."Entry Type"::"Payment Discount Tolerance"));
+      Assert.IsTrue(
+        DetailedVendEntriesPreview.Amount.ASDECIMAL <> 0,'Payment Discount Tolerance does not exist');
+      DetailedVendEntriesPreview.FILTER.SETFILTER("Entry Type",FORMAT(DetailedVendorLedgEntry."Entry Type"::Application));
+      Assert.IsTrue(
+        DetailedVendEntriesPreview.Amount.ASDECIMAL <> 0,'Application does not exist');
+      DetailedVendEntriesPreview.NEXT;
+      Assert.IsTrue(
+        DetailedVendEntriesPreview.Amount.ASDECIMAL <> 0,'Application does not exist');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

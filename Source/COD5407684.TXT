@@ -1,0 +1,454 @@
+﻿OBJECT Codeunit 5407684 FN Purchase Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CreateWhsReceiptFromPurchOrder@63004(PurchaseHeader_PT@63000 : Record 38;AskConfirm_P@63001 : Boolean);
+    VAR
+      Text001_L@63002 : TextConst 'DEU=Wollen Sie für Bestellung %1 einen WE-Beleg errichten?;ENU=Would you like to create a whs. receipt for order %1?';
+      Text002_L@63003 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled from User.';
+      PurchaseLine_LT@63004 : Record 39;
+      WarehouseReceiptHeader_LT@63007 : Record 7316;
+      WarehouseRequest_LT@63008 : Record 5765;
+      WhsReceiptCreated_L@63005 : Boolean;
+      Text003_L@63006 : TextConst 'DEU=Es konnte kein WE-Beleg errichtet werden (keine Restmenge bzw. WE Beleg schon errichtet).;ENU=It was not possible to create a whse. receipt document.';
+      GetSourceDocuments_LR@63009 : Report 5753;
+      WarehouseReceipt_LP@63010 : Page 5768;
+      Location_LT@63011 : Record 14;
+    BEGIN
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,PurchaseHeader_PT."No.")) THEN
+          ERROR(Text002_L);
+
+      PurchaseHeader_PT.TESTFIELD("Document Type",PurchaseHeader_PT."Document Type"::Order);
+      PurchaseHeader_PT.TESTFIELD(Status,PurchaseHeader_PT.Status::Released);
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+      IF PurchaseLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          PurchaseLine_LT.CALCFIELDS("Advertised Quantity");
+          IF PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."Advertised Quantity" > 0 THEN BEGIN
+             WarehouseReceiptHeader_LT.INIT;
+             WarehouseReceiptHeader_LT.VALIDATE("Location Code",PurchaseLine_LT."Location Code");
+             WarehouseReceiptHeader_LT.VALIDATE("Vendor No.",PurchaseHeader_PT."Buy-from Vendor No.");
+
+             IF PurchaseHeader_PT."Currency Code" <> '' THEN
+               WarehouseReceiptHeader_LT.VALIDATE("Currency Code",PurchaseHeader_PT."Currency Code");
+             WarehouseReceiptHeader_LT.VALIDATE("Shipping Agent Code",PurchaseHeader_PT."Shipping Agent Code");
+
+             Location_LT.GET(PurchaseLine_LT."Location Code");
+             WarehouseReceiptHeader_LT.VALIDATE("Create Advice",Location_LT."Advice Location");
+             WarehouseReceiptHeader_LT.INSERT(TRUE);
+
+             WarehouseRequest_LT.GET(WarehouseRequest_LT.Type::Inbound,
+                                     WarehouseReceiptHeader_LT."Location Code",
+                                     DATABASE::"Purchase Line",
+                                     1,
+                                     PurchaseLine_LT."Document No.");
+             WarehouseRequest_LT.SETRECFILTER;
+             CLEAR(GetSourceDocuments_LR);
+             GetSourceDocuments_LR.SetOneCreatedReceiptHeader(WarehouseReceiptHeader_LT);
+             GetSourceDocuments_LR.USEREQUESTPAGE(FALSE);
+             GetSourceDocuments_LR.SETTABLEVIEW(WarehouseRequest_LT);
+             GetSourceDocuments_LR.RUNMODAL;
+
+             WhsReceiptCreated_L := TRUE;
+          END;
+        UNTIL (PurchaseLine_LT.NEXT = 0) OR WhsReceiptCreated_L;
+      END;
+
+      IF NOT WhsReceiptCreated_L THEN BEGIN
+        MESSAGE(Text003_L);
+      END ELSE BEGIN
+        CLEAR(WarehouseReceipt_LP);
+        WarehouseReceipt_LP.SETRECORD(WarehouseReceiptHeader_LT);
+        WarehouseReceipt_LP.RUN;
+      END;
+    END;
+
+    PROCEDURE CreateWhsReceiptFromAdviceOrder@63006(AdviceHeader_PT@63000 : Record 5079418;AskConfirm_P@63001 : Boolean);
+    VAR
+      Text001_L@63002 : TextConst 'DEU=Wollen Sie für Avis %1 einen WE-Beleg errichten?;ENU=Would you like to create a whs. receipt for Advice %1?';
+      Text002_L@63003 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled from User.';
+      WarehouseReceiptHeader_LT@63007 : Record 7316;
+      WarehouseReceiptLine_LT@63011 : Record 7317;
+      WarehouseRequest_LT@63008 : Record 5765;
+      WhsReceiptCreated_L@63005 : Boolean;
+      Text003_L@63006 : TextConst 'DEU=Es konnte kein WE-Beleg errichtet werden (keine Restmenge bzw. WE Beleg schon errichtet).;ENU=It was not possible to create a whse. receipt document.';
+      GetSourceDocuments_LR@63009 : Report 5753;
+      WarehouseReceipt_LP@63010 : Page 5768;
+      AdviceLine_LT@63004 : Record 5079407;
+    BEGIN
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,AdviceHeader_PT."No.")) THEN
+          ERROR(Text002_L);
+
+      AdviceLine_LT.RESET;
+      AdviceLine_LT.SETRANGE("Document No.",AdviceHeader_PT."No.");
+      AdviceLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+      IF AdviceLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF AdviceLine_LT."Outstanding Quantity"  > 0 THEN BEGIN
+             WarehouseReceiptHeader_LT.INIT;
+             WarehouseReceiptHeader_LT.VALIDATE("Location Code",AdviceLine_LT."Target Location Code");
+             WarehouseReceiptHeader_LT.VALIDATE("Vendor No.",AdviceHeader_PT."Buy-from Vendor No.");
+
+             IF AdviceHeader_PT."Currency Code" <> '' THEN
+               WarehouseReceiptHeader_LT.VALIDATE("Currency Code",AdviceHeader_PT."Currency Code");
+
+             //WarehouseReceiptHeader_LT.VALIDATE("Shipping Agent Code",);
+             WarehouseReceiptHeader_LT."Create Advice" := FALSE;
+
+             WarehouseReceiptHeader_LT."Vendor Shipment No." := AdviceHeader_PT."Vendor Shipment No.";
+             WarehouseReceiptHeader_LT."Vendor Invoice No." := AdviceHeader_PT."Vendor Invoice No.";
+
+             WarehouseReceiptHeader_LT.INSERT(TRUE);
+
+             WarehouseRequest_LT.GET(WarehouseRequest_LT.Type::Inbound,
+                                     WarehouseReceiptHeader_LT."Location Code",
+                                     DATABASE::"Advice Line",
+                                     0,
+                                     AdviceLine_LT."Document No.");
+             WarehouseRequest_LT.SETRECFILTER;
+             CLEAR(GetSourceDocuments_LR);
+             GetSourceDocuments_LR.SetOneCreatedReceiptHeader(WarehouseReceiptHeader_LT);
+             GetSourceDocuments_LR.USEREQUESTPAGE(FALSE);
+             GetSourceDocuments_LR.SETTABLEVIEW(WarehouseRequest_LT);
+             GetSourceDocuments_LR.RUNMODAL;
+
+             WhsReceiptCreated_L := TRUE;
+          END;
+        UNTIL (AdviceLine_LT.NEXT = 0) OR WhsReceiptCreated_L;
+      END;
+
+      IF NOT WhsReceiptCreated_L THEN BEGIN
+        MESSAGE(Text003_L);
+      END ELSE BEGIN
+        //Menge akt. Lieferung zurück setzen
+        WarehouseReceiptLine_LT.RESET;
+        WarehouseReceiptLine_LT.SETRANGE("No.",WarehouseReceiptHeader_LT."No.");
+        WarehouseReceiptLine_LT.DeleteQtyToReceive(WarehouseReceiptLine_LT);
+
+        CLEAR(WarehouseReceipt_LP);
+        WarehouseReceipt_LP.SETRECORD(WarehouseReceiptHeader_LT);
+        WarehouseReceipt_LP.RUN;
+      END;
+    END;
+
+    PROCEDURE AddPurchLineToWhsReceipt@63026(WarehouseReceiptHeader_PT@63000 : Record 7316;WarehouseReceiptLine_PT@63001 : Record 7317);
+    VAR
+      PurchaseLine_LT@63002 : Record 39;
+      Text001_L@63003 : TextConst 'DEU=Keine Bestellzeile gewählt.;ENU=No orderline selected.';
+      PurchaseLine_LTT@63006 : TEMPORARY Record 39;
+      PurchaseHeader_LT@63004 : Record 38;
+      ReleasePurchaseDocument_LC@63005 : Codeunit 415;
+      WhseCreateSrcDoc_LC@63007 : Codeunit 5750;
+    BEGIN
+      // in WE Bestellzeile ohne Restmenge einfügen...
+      WarehouseReceiptLine_PT.TESTFIELD("Source Type",39);
+      WarehouseReceiptLine_PT.TESTFIELD("Source No.");
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+      PurchaseLine_LT.SETRANGE("Document No.",WarehouseReceiptLine_PT."Source No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETRANGE("Outstanding Quantity",0);
+
+      IF PAGE.RUNMODAL(0,PurchaseLine_LT) = ACTION::LookupOK THEN BEGIN
+        PurchaseHeader_LT.GET(PurchaseLine_LT."Document Type",PurchaseLine_LT."Document No.");
+        ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_LT);
+        PurchaseLine_LT.GET(PurchaseLine_LT."Document Type",PurchaseLine_LT."Document No.",PurchaseLine_LT."Line No.");
+
+        PurchaseLine_LTT := PurchaseLine_LT;
+
+        PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_LT.Quantity + 1);
+
+        IF PurchaseLine_LT."Direct Unit Cost" <> PurchaseLine_LTT."Direct Unit Cost" THEN
+          PurchaseLine_LT.VALIDATE("Direct Unit Cost",PurchaseLine_LTT."Direct Unit Cost");
+
+        IF PurchaseLine_LT."Line Discount %" <> PurchaseLine_LTT."Line Discount %" THEN
+          PurchaseLine_LT.VALIDATE("Line Discount %",PurchaseLine_LTT."Line Discount %");
+
+        PurchaseLine_LT.MODIFY;
+
+        ReleasePurchaseDocument_LC.RUN(PurchaseHeader_LT);
+        PurchaseLine_LT.GET(PurchaseLine_LT."Document Type",PurchaseLine_LT."Document No.",PurchaseLine_LT."Line No.");
+
+        //Bestellzeile in WE übernehmen
+        WhseCreateSrcDoc_LC.PurchLine2ReceiptLine(WarehouseReceiptHeader_PT,PurchaseLine_LT);
+
+      END ELSE BEGIN
+        ERROR(Text001_L);
+      END;
+
+
+
+      // Fashion BEDAV YB 28.11.16  ...
+    END;
+
+    PROCEDURE "-------Keep InStockQty-------"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CreateKeepInStockQtyFromPurchOrder@5079201(VAR PurchaseHeader_PT@5079200 : Record 38;DoNotDeleteExistingKeepInStockQty_P@5079203 : Boolean);
+    VAR
+      PurchaseLine_LT@5079201 : Record 39;
+      KeepinStockQuantities_LT@5079202 : Record 5079395;
+      DialogMgt_LC@5079204 : Codeunit 5232540;
+    BEGIN
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+
+      IF PurchaseLine_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(PurchaseLine_LT.COUNT,'');
+        REPEAT
+          IF NOT DoNotDeleteExistingKeepInStockQty_P THEN BEGIN
+            KeepinStockQuantities_LT.RESET;
+            KeepinStockQuantities_LT.SETRANGE("Item No.",PurchaseLine_LT."No.");
+            KeepinStockQuantities_LT.SETRANGE("Variant Code",PurchaseLine_LT."Variant Code");
+            KeepinStockQuantities_LT.SETRANGE("Location Code",PurchaseLine_LT."Location Code");
+            IF NOT KeepinStockQuantities_LT.ISEMPTY THEN
+              KeepinStockQuantities_LT.DELETEALL;
+          END;
+
+          IF NOT KeepinStockQuantities_LT.GET(PurchaseLine_LT."No.",PurchaseLine_LT."Variant Code",PurchaseLine_LT."Location Code",PurchaseHeader_PT."Expected Receipt Date") THEN BEGIN
+            KeepinStockQuantities_LT.INIT;
+            KeepinStockQuantities_LT.VALIDATE("Item No.",PurchaseLine_LT."No.");
+            KeepinStockQuantities_LT.VALIDATE("Variant Code",PurchaseLine_LT."Variant Code");
+            KeepinStockQuantities_LT.VALIDATE("Location Code",PurchaseLine_LT."Location Code");
+            KeepinStockQuantities_LT."Starting Date" := PurchaseHeader_PT."Expected Receipt Date";
+            KeepinStockQuantities_LT."Keep in Stock Quantity" := PurchaseLine_LT.Quantity;
+            KeepinStockQuantities_LT.INSERT(TRUE);
+          END ELSE BEGIN
+            KeepinStockQuantities_LT."Keep in Stock Quantity" := PurchaseLine_LT.Quantity;
+            KeepinStockQuantities_LT.MODIFY;
+          END;
+          DialogMgt_LC.UpdateDialog(1);
+       UNTIL PurchaseLine_LT.NEXT = 0;
+       DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE CreateKeepInStockQtyFromSalesOrder@5079213(VAR SalesHeader_PT@5079200 : Record 36;DoNotDeleteExistingKeepInStockQty_P@5079204 : Boolean);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+      KeepinStockQuantities_LT@5079202 : Record 5079395;
+      Customer_LT@5079203 : Record 18;
+      DialogMgt_LC@5079205 : Codeunit 5232540;
+    BEGIN
+      Customer_LT.GET(SalesHeader_PT."Sell-to Customer No.");
+      Customer_LT.TESTFIELD(Customer_LT."Transfer Customer",TRUE);
+      Customer_LT.TESTFIELD(Customer_LT."Transfer Cust. Location Code");
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.");
+      SalesLine_LT.SETRANGE("Document Type", SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+
+      IF SalesLine_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(SalesLine_LT.COUNT,'');
+        REPEAT
+          IF NOT DoNotDeleteExistingKeepInStockQty_P THEN BEGIN
+            KeepinStockQuantities_LT.RESET;
+            KeepinStockQuantities_LT.SETRANGE("Item No.",SalesLine_LT."No.");
+            KeepinStockQuantities_LT.SETRANGE("Variant Code",SalesLine_LT."Variant Code");
+            KeepinStockQuantities_LT.SETRANGE("Location Code",SalesLine_LT."Location Code");
+            IF NOT KeepinStockQuantities_LT.ISEMPTY THEN
+              KeepinStockQuantities_LT.DELETEALL;
+          END;
+          IF NOT KeepinStockQuantities_LT.GET(SalesLine_LT."No.",SalesLine_LT."Variant Code",Customer_LT."Transfer Cust. Location Code",SalesHeader_PT."Shipment Date") THEN BEGIN
+            KeepinStockQuantities_LT.INIT;
+            KeepinStockQuantities_LT.VALIDATE("Item No.",SalesLine_LT."No.");
+            KeepinStockQuantities_LT.VALIDATE("Variant Code" ,SalesLine_LT."Variant Code");
+            KeepinStockQuantities_LT.VALIDATE("Location Code" ,Customer_LT."Transfer Cust. Location Code");
+            KeepinStockQuantities_LT."Starting Date" := SalesHeader_PT."Shipment Date";
+            KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
+            KeepinStockQuantities_LT.INSERT(TRUE)
+          END ELSE BEGIN
+            KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
+            KeepinStockQuantities_LT.MODIFY;
+          END;
+          DialogMgt_LC.UpdateDialog(1);
+       UNTIL SalesLine_LT.NEXT = 0;
+       DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE CreateKeepInStockQtyFromDistribPurchaseFromDocument@5079203(VAR DistributionHeaderPurchase_PT@5079200 : Record 5079311;AskQuestion_P@5079202 : Boolean);
+    VAR
+      FilterPageBuilder_LP@5079201 : FilterPageBuilder;
+      StartDate_L@5079205 : Date;
+      DoNotDeleteExistingKeepInStockQty_L@5079204 : Boolean;
+      Text001_L@5079206 : TextConst 'DEU=Sollen die Sollmengen erstellt werden?;ENU=Would you like to create the keep in stock quantities?';
+      Text002_L@5079203 : TextConst 'DEU=Sollmengen anlegen - Filter eingeben;ENU=Create Stock Keeping Qty. - Entry Filters';
+    BEGIN
+      IF NOT AskQuestion_P THEN
+         IF NOT CONFIRM(Text001_L,TRUE) THEN
+           EXIT;
+
+      DistributionHeaderPurchase_PT.TESTFIELD("No.");
+      CLEAR(FilterPageBuilder_LP);
+      FilterPageBuilder_LP.ADDTABLE(Text002_L,DATABASE::"Distribution Header Purchase");
+      FilterPageBuilder_LP.ADDRECORD(Text002_L,DistributionHeaderPurchase_PT);
+      FilterPageBuilder_LP.ADDFIELD(Text002_L,DistributionHeaderPurchase_PT."Date Filter for Keep in Stock");
+      FilterPageBuilder_LP.ADDFIELD(Text002_L,DistributionHeaderPurchase_PT."Delete ex. Keep in Stock Qty");
+
+      IF NOT FilterPageBuilder_LP.RUNMODAL THEN
+        EXIT;
+
+      DistributionHeaderPurchase_PT.SETVIEW := FilterPageBuilder_LP.GETVIEW(Text002_L);
+      IF NOT EVALUATE(StartDate_L,DistributionHeaderPurchase_PT.GETFILTER(DistributionHeaderPurchase_PT."Date Filter for Keep in Stock")) THEN
+        EXIT;
+
+      IF DistributionHeaderPurchase_PT.GETFILTER("Delete ex. Keep in Stock Qty") <> '' THEN
+        IF NOT EVALUATE(DoNotDeleteExistingKeepInStockQty_L,DistributionHeaderPurchase_PT.GETFILTER(DistributionHeaderPurchase_PT."Delete ex. Keep in Stock Qty")) THEN
+          EXIT;
+
+      // MESSAGE(DistributionHeaderPurchase_PT.GETVIEW);
+      // MESSAGE('1 ----- Beleg Nr. %1 - Datum %2 - Löschen %3',DistributionHeaderPurchase_PT."No.",StartDate_L,DoNotDeleteExistingKeepInStockQty_L);
+
+      CreateKeepInStockQtyFromDistribPurchase(DistributionHeaderPurchase_PT,StartDate_L,NOT DoNotDeleteExistingKeepInStockQty_L);
+    END;
+
+    PROCEDURE CreateKeepInStockQtyFromDistribPurchase@5079211(VAR DistributionHeaderPurchase_PT@5079200 : Record 5079311;StartDate_P@5079217 : Date;DoNotDeleteExistingKeepInStockQty_P@5079204 : Boolean);
+    VAR
+      DistributionLinePurchase_LT@5079201 : Record 5079310;
+      KeepinStockQuantities_LT@5079202 : Record 5079395;
+      RecRef_L@5079213 : RecordRef;
+      FieldRef_L@5079212 : FieldRef;
+      DialogMgt_LC@5079215 : Codeunit 5232540;
+      Sizes_L@5079211 : ARRAY [30] OF Code[10];
+      i_L@5079210 : Integer;
+      Count_L@5079209 : Integer;
+      DecimalBuffer_L@5079208 : Decimal;
+      ItemVariant_LT@5079207 : Record 5401;
+      Index_L@5079206 : Integer;
+      Item_LT@5079203 : Record 27;
+      Text002_L@5079214 : TextConst 'DEU=Speichere Sollmengen @1@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Save keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      DistributionHeaderPurchase_PT.TESTFIELD(DistributionHeaderPurchase_PT."Allocation Type",DistributionHeaderPurchase_PT."Allocation Type"::Inventory);
+      DistributionHeaderPurchase_PT.TESTFIELD("No.");
+
+      DistributionLinePurchase_LT.RESET;
+      DistributionLinePurchase_LT.SETCURRENTKEY("Allocation Type","Distribution No.","Line Type","Line No.");
+      DistributionLinePurchase_LT.SETRANGE("Allocation Type", DistributionHeaderPurchase_PT."Allocation Type");
+      DistributionLinePurchase_LT.SETRANGE("Distribution No.",DistributionHeaderPurchase_PT."No.");
+      DistributionLinePurchase_LT.SETRANGE("Line Type",DistributionLinePurchase_LT."Line Type"::Branch);
+
+      IF DistributionLinePurchase_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(DistributionLinePurchase_LT.COUNT,'');
+        REPEAT
+        Count_L := 0;
+        GetSizesFromDistribPurchase(DistributionHeaderPurchase_PT,Sizes_L);
+        RecRef_L.GETTABLE(DistributionLinePurchase_LT);
+
+        FOR i_L := DistributionLinePurchase_LT.FIELDNO(DistributionLinePurchase_LT."Field 1") TO
+                    DistributionLinePurchase_LT.FIELDNO(DistributionLinePurchase_LT."Field 30") DO
+        BEGIN
+          Count_L := Count_L + 1;
+          Item_LT.GET(DistributionLinePurchase_LT."Item No.");
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",DistributionLinePurchase_LT."Item No.");
+            ItemVariant_LT.SETRANGE(Code,Sizes_L[Count_L]);
+          END ELSE BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+            ItemVariant_LT.SETRANGE("Item No.",DistributionLinePurchase_LT."Item No.");
+            ItemVariant_LT.SETRANGE("Size Run",DistributionLinePurchase_LT."Size Run");
+            ItemVariant_LT.SETRANGE(Size,Sizes_L[Count_L]);
+            ItemVariant_LT.SETRANGE(Colour,DistributionLinePurchase_LT.Colour);
+          END;
+          IF ItemVariant_LT.FINDFIRST THEN BEGIN
+            DecimalBuffer_L := 0;
+            FieldRef_L := RecRef_L.FIELD(DistributionLinePurchase_LT.FIELDNO("Field 1") + Count_L - 1);
+
+            IF (EVALUATE(DecimalBuffer_L,FORMAT(FieldRef_L.VALUE)) AND (DecimalBuffer_L <> 0)) THEN BEGIN
+              IF NOT DoNotDeleteExistingKeepInStockQty_P THEN BEGIN
+                KeepinStockQuantities_LT.RESET;
+                KeepinStockQuantities_LT.SETRANGE("Item No.",ItemVariant_LT."Item No.");
+                KeepinStockQuantities_LT.SETRANGE("Variant Code",ItemVariant_LT.Code);
+                KeepinStockQuantities_LT.SETRANGE("Location Code",DistributionLinePurchase_LT."Location Code");
+                IF NOT KeepinStockQuantities_LT.ISEMPTY THEN;
+                  KeepinStockQuantities_LT.DELETEALL;
+              END;
+
+              IF NOT KeepinStockQuantities_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,DistributionLinePurchase_LT."Location Code",StartDate_P) THEN BEGIN
+                KeepinStockQuantities_LT.INIT;
+                KeepinStockQuantities_LT."Item No." := ItemVariant_LT."Item No.";
+                KeepinStockQuantities_LT."Variant Code" := ItemVariant_LT.Code;
+                KeepinStockQuantities_LT."Location Code" := DistributionLinePurchase_LT."Location Code";
+                KeepinStockQuantities_LT."Starting Date" := StartDate_P;
+                KeepinStockQuantities_LT.INSERT(TRUE);
+              END;
+
+            KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+            KeepinStockQuantities_LT.MODIFY;
+            END;
+          END;
+          DialogMgt_LC.UpdateDialog(1);
+        END;
+      UNTIL DistributionLinePurchase_LT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE GetSizesFromDistribPurchase@5079202(VAR DistributionHeaderPurchase_PT@1140000 : Record 5079311;VAR Sizes_P@1140001 : ARRAY [30] OF Code[10]);
+    VAR
+      DistributionLinePurchase_LT@5079200 : Record 5079310;
+      RecRef_L@1140005 : RecordRef;
+      FieldRef_L@1140004 : FieldRef;
+      i_L@1140006 : Integer;
+      Count_L@1140007 : Integer;
+    BEGIN
+       DistributionLinePurchase_LT.RESET;
+       DistributionLinePurchase_LT.SETCURRENTKEY("Allocation Type","Distribution No.","Line Type","Line No.");
+       DistributionLinePurchase_LT.SETRANGE("Allocation Type", DistributionHeaderPurchase_PT."Allocation Type");
+       DistributionLinePurchase_LT.SETRANGE("Distribution No.",DistributionHeaderPurchase_PT."No.");
+       DistributionLinePurchase_LT.SETRANGE("Line Type",DistributionLinePurchase_LT."Line Type"::Size);
+       DistributionLinePurchase_LT.FINDFIRST;
+       RecRef_L.GETTABLE(DistributionLinePurchase_LT);
+
+       FOR i_L := DistributionLinePurchase_LT.FIELDNO(DistributionLinePurchase_LT."Field 1") TO
+                 DistributionLinePurchase_LT.FIELDNO(DistributionLinePurchase_LT."Field 30") DO
+       BEGIN
+        Count_L := Count_L + 1;
+        FieldRef_L := RecRef_L.FIELD(DistributionLinePurchase_LT.FIELDNO("Field 1") + Count_L - 1);
+        Sizes_P[Count_L] := FORMAT(FieldRef_L.VALUE);
+       END;
+
+
+      // ... Fashion BEDAV YB 28.11.16
+    END;
+
+    BEGIN
+    {
+       Fashion BEDAV YB 28.11.16 Sollmengen aus einer Bestellung/einem VK-Auftrag/einem Verteiler erstellen (Ticket N.750)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,157 @@
+﻿OBJECT Table 86001 Autom. No. Series Black List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.01.15;
+    Time=12:00:00;
+    Version List=No. Series Creation;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Automatische Nr. Serien Anlage Black Liste;
+               ENU=Autom. No. Series Black List];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text50        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+    { 2   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   OnValidate=VAR
+                                                                RecordRef_L@71500 : RecordRef;
+                                                              BEGIN
+                                                                IF "Table No." > 0 THEN BEGIN
+                                                                  RecordRef_L.OPEN("Table No.");
+                                                                  "Table Name DEU" := RecordRef_L.CAPTION;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 3   ;   ;Field No.           ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.));
+                                                   OnValidate=VAR
+                                                                RecordRef_L@71500 : RecordRef;
+                                                                FieldRef_L@71501 : FieldRef;
+                                                              BEGIN
+                                                                IF "Table No." > 0 THEN BEGIN
+                                                                  RecordRef_L.OPEN("Table No.");
+                                                                  IF RecordRef_L.FIELDEXIST("Field No.") THEN BEGIN
+                                                                    FieldRef_L := RecordRef_L.FIELD("Field No.");
+                                                                    "Field Name DEU" := FieldRef_L.CAPTION;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
+    { 4   ;   ;Table Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Object.Name WHERE (Type=CONST(Table),
+                                                                                         ID=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 5   ;   ;Field Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table No.),
+                                                                                             No.=FIELD(Field No.)));
+                                                   CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name];
+                                                   Editable=No }
+    { 6   ;   ;Table Name DEU      ;Text50        ;CaptionML=[DEU=Tabellenname DEU;
+                                                              ENU=Table Name DEU];
+                                                   Editable=No }
+    { 7   ;   ;Field Name DEU      ;Text50        ;CaptionML=[DEU=Feldname DEU;
+                                                              ENU=Field Name  DEU];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Company Name,Table No.,Field No.        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE NewInitialize@71500(AskQuestion_P@1117300000 : Boolean);
+    VAR
+      AutomNoSeriesBlackList_LT@1117300014 : Record 86001;
+      Company_LT@1117300008 : Record 2000000006;
+      Field_LT@1117300001 : Record 2000000041;
+      NoSeriesLine_LT@1117300015 : Record 309;
+      CompanyView_LF@1117300009 : Page 86001;
+      Window_L@1117300002 : Dialog;
+      Count1@1117300003 : Integer;
+      Count2@1117300004 : Integer;
+      a@1117300005 : Integer;
+      Text001_L@1117300006 : TextConst 'DEU=Mandant     #1######## @2@@@@@@@@@@@@@@@@@@\Feldtabelle #3######## @4@@@@@@@@@@@@@@@@@@;ENU=Company     #1######## @2@@@@@@@@@@@@@@@@@@\Field Table #3######## @4@@@@@@@@@@@@@@@@@@';
+      Text002_L@1117300007 : TextConst 'DEU=Blacklist initialisieren?;ENU=Initialize all?';
+      Text003_L@1117300010 : TextConst 'DEU=Mandanten für Initialisierung auswählen!;ENU=Choose Company!';
+      Count3@1117300011 : Integer;
+      Count4@1117300012 : Integer;
+      b@1117300013 : Integer;
+    BEGIN
+      IF AskQuestion_P THEN
+        IF NOT CONFIRM(Text002_L,FALSE) THEN
+          EXIT;
+
+      Company_LT.RESET;
+      MESSAGE(Text003_L);
+      IF NOT (CompanyView_LF.RUNMODAL = ACTION::OK) THEN
+        EXIT;
+      CompanyView_LF.GetSelectedRecords(Company_LT);
+
+      Window_L.OPEN(Text001_L);
+      Count1 := Company_LT.COUNT;
+      Count2 := Count1 DIV 100;
+      IF Count2 = 0 THEN
+        Count2 := 1;
+      a :=0;
+      IF Company_LT.FIND('-') THEN
+        REPEAT
+          a+=1;
+          IF a MOD Count2 = 0 THEN BEGIN
+            Window_L.UPDATE(1,Company_LT.Name);
+            Window_L.UPDATE(2,ROUND(a/Count1*9999,1));
+          END;
+
+          Field_LT.RESET;
+          Field_LT.SETFILTER(TableName,STRSUBSTNO('@*setup*'));
+          Field_LT.SETFILTER(FieldName,STRSUBSTNO('@*nos.*'));
+          Field_LT.SETRANGE(Type,Field_LT.Type::Code);
+          Field_LT.SETRANGE(Len,10);
+          Count3 := Field_LT.COUNT;
+          Count4 := Count3 DIV 100;
+          IF Count4 = 0 THEN
+            Count4 := 1;
+          b :=0;
+
+          IF Field_LT.FIND('-') THEN
+            REPEAT
+              b+=1;
+              IF b MOD Count4 = 0 THEN BEGIN
+                Window_L.UPDATE(3,Field_LT."No.");
+                Window_L.UPDATE(4,ROUND(b/Count3*9999,1));
+              END;
+
+              IF NOT AutomNoSeriesBlackList_LT.GET('',Field_LT.TableNo,Field_LT."No.") THEN BEGIN
+              //!!IF NOT AutomNoSeriesBlackList_LT.GET(Company_LT.Name,Field_LT.TableNo,Field_LT."No.") THEN BEGIN
+                CLEAR(AutomNoSeriesBlackList_LT);
+                AutomNoSeriesBlackList_LT.INIT;
+                AutomNoSeriesBlackList_LT.VALIDATE("Company Name",'');
+                //!!AutomNoSeriesBlackList_LT.VALIDATE("Company Name",Company_LT.Name);
+                AutomNoSeriesBlackList_LT.VALIDATE("Table No.",Field_LT.TableNo);
+                AutomNoSeriesBlackList_LT.VALIDATE("Field No.",Field_LT."No.");
+                AutomNoSeriesBlackList_LT.INSERT;
+              END;
+            UNTIL Field_LT.NEXT = 0;
+        UNTIL Company_LT.NEXT = 0;
+      Window_L.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

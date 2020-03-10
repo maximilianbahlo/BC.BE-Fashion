@@ -1,0 +1,414 @@
+﻿OBJECT Codeunit 134930 ERM Applies-To Doc. No.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Applies-To Doc. No.] [General Journal]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryJournals@1006 : Codeunit 131306;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1002 : Codeunit 130512;
+      LibraryHumanResource@1005 : Codeunit 131901;
+      LibraryRandom@1003 : Codeunit 130440;
+      LibraryUtility@1007 : Codeunit 131000;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+
+    [Test]
+    PROCEDURE DocTypeChangedFromBlankToPaymentWhenValidateApplToDocNoWithInvoiceDocType@39();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      PostedDocNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Invoice]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Payment" when validate "Applies-To Doc. No." = Posted Sales Invoice "No." in General Journal Line.
+
+      // [GIVEN] Posted Sales Invoice "I".
+      // [GIVEN] Gen. Journal Line with blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Invoice,PostedDocNo,1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "I".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" = "Payment" in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Payment);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeNotChangedFromNonBlankWhenValidateApplToDocNoWithInvoiceDocType@8();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Invoice]
+      // [SCENARIO 259808] "Document Type" is not changed from non-blank when validate "Applies-To Doc. No." = Posted Sales Invoice "No." in General Journal Line.
+
+      // [GIVEN] Posted Sales Invoice "I".
+      // [GIVEN] Gen. Journal Line with non-blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::Refund,GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Invoice,PostedDocNo,1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "I".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" is not changed in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Refund);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeChangedFromBlankToPaymentWhenValidateApplToDocNoWithRefundDocType@40();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      PostedDocNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Refund]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Payment" when validate "Applies-To Doc. No." = Posted Refund "No." in General Journal Line.
+
+      // [GIVEN] Posted Refund "R".
+      // [GIVEN] Gen. Journal Line with blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Refund,PostedDocNo,1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "R".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" = "Payment" in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Payment);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeNotChangedFromNonBlankWhenValidateApplToDocNoWithRefundDocType@56();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Refund]
+      // [SCENARIO 259808] "Document Type" is not changed from non-blank when validate "Applies-To Doc. No." = Posted Refund "No." in General Journal Line.
+
+      // [GIVEN] Posted Refund "R".
+      // [GIVEN] Gen. Journal Line with non-blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::"Credit Memo",GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Refund,PostedDocNo,1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "I".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" is not changed in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::"Credit Memo");
+    END;
+
+    [Test]
+    PROCEDURE DocTypeChangedFromBlankToRefundWhenValidateApplToDocNoWithCreditMemoDocType@57();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Credit Memo]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Refund" when validate "Applies-To Doc. No." = Posted Credit Memo "No." in General Journal Line.
+
+      // [GIVEN] Posted Credit Memo "CM".
+      // [GIVEN] Gen. Journal Line with blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::"Credit Memo",PostedDocNo,-1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "CM".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" = "Refund" in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Refund);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeNotChangedFromNonBlankWhenValidateApplToDocNoWithCreditMemoDocType@58();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Credit Memo]
+      // [SCENARIO 259808] "Document Type" is not changed from non-blank when validate "Applies-To Doc. No." = Posted Credit Memo "No." in General Journal Line.
+
+      // [GIVEN] Posted Credit Memo "CM".
+      // [GIVEN] Gen. Journal Line with non-blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::"Credit Memo",PostedDocNo,-1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "I".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" is not changed in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeChangedFromBlankToInvoiceWhenValidateApplToDocNoWithPaymentDocType@60();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Invoice" when validate "Applies-To Doc. No." = Posted Payment "No." in General Journal Line.
+
+      // [GIVEN] Posted Payment "P".
+      // [GIVEN] Gen. Journal Line with blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Payment,PostedDocNo,-1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "P".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" = "Invoice" in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE DocTypeNotChangedFromNonBlankWhenValidateApplToDocNoWithPaymentDocType@14();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      PostedDocNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment]
+      // [SCENARIO 259808] "Document Type" is not changed from non-blank when validate "Applies-To Doc. No." = Posted Payment "No." in General Journal Line.
+
+      // [GIVEN] Posted Payment "P".
+      // [GIVEN] Gen. Journal Line with non-blank "Document Type".
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::Refund,GenJournalLine."Account Type"::Customer,
+        GenJournalLine."Applies-to Doc. Type"::Payment,PostedDocNo,-1);
+
+      // [WHEN] Validate "Applies-To Doc. No." = "P".
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",PostedDocNo);
+
+      // [THEN] "Document Type" is not changed in Gen. Journal Line.
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Refund);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustomerEntriesSelectDocModalPageHandler)]
+    PROCEDURE DocTypeChangedFromBlankToPaymentForCustAccTypeWhenLookUpApplToDocNoWithInvoiceDocType@87();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      PostedDocType@1003 : Option;
+      PostedDocNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Invoice] [Lookup]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Payment" when Lookup "Applies-To Doc. No." = Posted Invoice "No." for Customer Account Type on General Journal page.
+
+      // [GIVEN] Posted Sales Invoice "I".
+      // [GIVEN] Gen. Journal Line "J" with blank "Document Type" and "Account Type" = Customer.
+      PostedDocType := GenJournalLine."Applies-to Doc. Type"::Invoice;
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Customer,
+        PostedDocType,PostedDocNo,1);
+
+      // [WHEN] Select line "J" and Lookup "Applies-To Doc. No." = "I" on General Journal page.
+      LibraryVariableStorage.Enqueue(PostedDocType);
+      LibraryVariableStorage.Enqueue(PostedDocNo);
+      GenJournalLine.LookUpAppliesToDocCust('');
+
+      // [THEN] "Document Type" = "Payment" for line "J" on General Journal page.
+      // [THEN] "Applies-to Doc. Type" = "Document Type" of posted document "I" for line "J".
+      // [THEN] "Applies-to Doc. No." = "Document No." of posted document "I" for line "J".
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Payment);
+      GenJournalLine.TESTFIELD("Applies-to Doc. Type",PostedDocType);
+      GenJournalLine.TESTFIELD("Applies-to Doc. No.",PostedDocNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyVendorEntriesSelectDocModalPageHandler)]
+    PROCEDURE DocTypeChangedFromBlankToPaymentForVendAccTypeWhenLookUpApplToDocNoWithInvoiceDocType@18();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      PostedDocType@1003 : Option;
+      PostedDocNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Invoice] [Lookup]
+      // [SCENARIO 259808] "Document Type" is changed from blank to "Payment" when Lookup "Applies-To Doc. No." = Posted Invoice "No." for Vendor Account Type on General Journal page.
+
+      // [GIVEN] Posted Purchase Invoice "I".
+      // [GIVEN] Gen. Journal Line "J" with blank "Document Type" and "Account Type" = Vendor.
+      PostedDocType := GenJournalLine."Applies-to Doc. Type"::Invoice;
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Vendor,
+        PostedDocType,PostedDocNo,-1);
+
+      // [WHEN] Select line "J" and Lookup "Applies-To Doc. No." = "I" on General Journal page.
+      LibraryVariableStorage.Enqueue(PostedDocType);
+      LibraryVariableStorage.Enqueue(PostedDocNo);
+      GenJournalLine.LookUpAppliesToDocVend('');
+
+      // [THEN] "Document Type" = "Payment" for line "J" on General Journal page.
+      // [THEN] "Applies-to Doc. Type" = "Document Type" of posted document "I" for line "J".
+      // [THEN] "Applies-to Doc. No." = "Document No." of posted document "I" for line "J".
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::Payment);
+      GenJournalLine.TESTFIELD("Applies-to Doc. Type",PostedDocType);
+      GenJournalLine.TESTFIELD("Applies-to Doc. No.",PostedDocNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyEmployeeEntriesSelectDocModalPageHandler)]
+    PROCEDURE DocTypeNotChangedFromBlankForEmplAccTypeWhenLookUpApplToDocNoWithPaymentDocType@24();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      PostedDocType@1003 : Option;
+      PostedDocNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment] [Lookup]
+      // [SCENARIO 259808] "Document Type" is not changed from blank when Lookup "Applies-To Doc. No." = Posted Payment "No." for Employee Account Type on General Journal page.
+
+      // [GIVEN] Posted Payment "P".
+      // [GIVEN] Gen. Journal Line "J" with blank "Document Type" and "Account Type" = Employee.
+      PostedDocType := GenJournalLine."Applies-to Doc. Type"::Payment;
+      PrepareGenJournalLine(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::Employee,
+        PostedDocType,PostedDocNo,1);
+
+      // [WHEN] Select line "J" and Lookup "Applies-To Doc. No." = "P" on General Journal page.
+      LibraryVariableStorage.Enqueue(PostedDocType);
+      LibraryVariableStorage.Enqueue(PostedDocNo);
+      GenJournalLine.LookUpAppliesToDocEmpl('');
+
+      // [THEN] "Document Type" is empty for line "J" on General Journal page.
+      // [THEN] "Applies-to Doc. Type" = "Document Type" of posted document "P" for line "J".
+      // [THEN] "Applies-to Doc. No." = "Document No." of posted document "P" for line "J".
+      GenJournalLine.TESTFIELD("Document Type",GenJournalLine."Document Type"::" ");
+      GenJournalLine.TESTFIELD("Applies-to Doc. Type",PostedDocType);
+      GenJournalLine.TESTFIELD("Applies-to Doc. No.",PostedDocNo);
+    END;
+
+    [Test]
+    PROCEDURE BalAccountTypeNotChangedWhenValidateApplyToDocNo@2();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      DocNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 275071] Bal. Account Type is not changed when validate Applies-to Doc. No. in Payment Line
+      DocNo := LibraryUtility.GenerateGUID;
+
+      // [GIVEN] Cust. Ledger Entry with Document No. = "D"
+      MockCustLedgerEntryWithDocNo(DocNo);
+
+      // [GIVEN] Payment Line with Bal. Account Type = "Bank Account" and Account Type = Customer
+      CreatePaymentLineWithAccountTypeAndBalAccountType(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Bal. Account Type"::"Bank Account");
+
+      // [WHEN] Validate Applies-to Doc. No. = "D" in Payment Line
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",DocNo);
+
+      // [THEN] Bal. Account Type = "Bank Account" in Payment Line
+      GenJournalLine.TESTFIELD("Bal. Account Type",GenJournalLine."Bal. Account Type"::"Bank Account");
+    END;
+
+    LOCAL PROCEDURE PrepareGenJournalLine@1(VAR GenJournalLine@1000 : Record 81;DocumentType@1004 : Option;AccountType@1005 : Option;PostedDocType@1003 : Option;VAR PostedDocNo@1001 : Code[20];Sign@1002 : Integer);
+    BEGIN
+      PostedDocNo :=
+        CreateAndPostGenJournalLine(PostedDocType,AccountType,CreateAccountNo(AccountType),Sign);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,DocumentType,AccountType,'',0);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJournalLine@32(DocumentType@1000 : Option;AccountType@1001 : Option;AccountNo@1002 : Code[20];Sign@1003 : Integer) : Code[20];
+    VAR
+      GenJournalLine@1004 : Record 81;
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,DocumentType,AccountType,AccountNo,Sign * LibraryRandom.RandDecInRange(1000,2000,2));
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      EXIT(GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE CreatePaymentLineWithAccountTypeAndBalAccountType@3(VAR GenJournalLine@1000 : Record 81;AccountType@1003 : Integer;BalAccountType@1001 : Integer);
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,AccountType,'',0);
+      GenJournalLine.VALIDATE("Bal. Account Type",BalAccountType);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAccountNo@4(AccountType@1000 : Option) : Code[20];
+    VAR
+      GenJournalLine@1001 : Record 81;
+    BEGIN
+      CASE AccountType OF
+        GenJournalLine."Account Type"::Customer:
+          EXIT(LibrarySales.CreateCustomerNo);
+        GenJournalLine."Account Type"::Vendor:
+          EXIT(LibraryPurchase.CreateVendorNo);
+        GenJournalLine."Account Type"::Employee:
+          EXIT(LibraryHumanResource.CreateEmployeeNoWithBankAccount);
+      END;
+    END;
+
+    LOCAL PROCEDURE MockCustLedgerEntryWithDocNo@5(DocNo@1001 : Code[20]);
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      CustLedgerEntry.INIT;
+      CustLedgerEntry."Entry No." := LibraryUtility.GetNewRecNo(CustLedgerEntry,CustLedgerEntry.FIELDNO("Entry No."));
+      CustLedgerEntry."Document No." := DocNo;
+      CustLedgerEntry.Open := TRUE;
+      CustLedgerEntry.INSERT;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyCustomerEntriesSelectDocModalPageHandler@12(VAR ApplyCustomerEntries@1000 : TestPage 232);
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      CustLedgerEntry.SETRANGE("Document Type",LibraryVariableStorage.DequeueInteger);
+      CustLedgerEntry.SETRANGE("Document No.",LibraryVariableStorage.DequeueText);
+      CustLedgerEntry.FINDFIRST;
+      ApplyCustomerEntries.GOTORECORD(CustLedgerEntry);
+      ApplyCustomerEntries.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyVendorEntriesSelectDocModalPageHandler@26(VAR ApplyVendorEntries@1000 : TestPage 233);
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Document Type",LibraryVariableStorage.DequeueInteger);
+      VendorLedgerEntry.SETRANGE("Document No.",LibraryVariableStorage.DequeueText);
+      VendorLedgerEntry.FINDFIRST;
+      ApplyVendorEntries.GOTORECORD(VendorLedgerEntry);
+      ApplyVendorEntries.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyEmployeeEntriesSelectDocModalPageHandler@27(VAR ApplyEmployeeEntries@1000 : TestPage 234);
+    VAR
+      EmployeeLedgerEntry@1001 : Record 5222;
+    BEGIN
+      EmployeeLedgerEntry.SETRANGE("Document Type",LibraryVariableStorage.DequeueInteger);
+      EmployeeLedgerEntry.SETRANGE("Document No.",LibraryVariableStorage.DequeueText);
+      EmployeeLedgerEntry.FINDFIRST;
+      ApplyEmployeeEntries.GOTORECORD(EmployeeLedgerEntry);
+      ApplyEmployeeEntries.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

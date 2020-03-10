@@ -1,0 +1,112 @@
+﻿OBJECT Codeunit 5407787 T_7302_BinContent_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.11.19;
+    Time=10:13:54;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,7302,OnBeforeGetWhseLocation)]
+    LOCAL PROCEDURE OnBeforeGetWhseLocation@5079200(LocationCode@5079200 : Code[10];ZoneCode@5079201 : Code[10];VAR IsHandled@5079203 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Table,7302,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsert@5079201(VAR Rec@5079200 : Record 7302;RunTrigger@5079201 : Boolean);
+    VAR
+      BinContentFunctions_LC@5079202 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnBeforeInsert_FN(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,7302,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDelete@5079202(VAR Rec@5079200 : Record 7302;RunTrigger@5079201 : Boolean);
+    VAR
+      BinContentFunctions_LC@5079202 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnBeforeDelete_FN(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,7302,OnBeforeRenameEvent)]
+    LOCAL PROCEDURE OnBeforeRename@5079203(VAR Rec@5079200 : Record 7302;VAR xRec@5079201 : Record 7302;RunTrigger@5079202 : Boolean);
+    VAR
+      BinContentFunctions_LC@5079203 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnBeforeRename_FN(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,7302,OnAfterValidateEvent,"Variant Code")]
+    LOCAL PROCEDURE OnAfterValidateVariantCode@5079204(VAR Rec@5079200 : Record 7302;VAR xRec@5079201 : Record 7302;CurrFieldNo@5079202 : Integer);
+    VAR
+      BinContentFunctions_LC@5079203 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnAfterValidateVariantCode_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,7302,OnAfterValidateEvent,"Zone Code")]
+    LOCAL PROCEDURE OnAfterValidateZoneCode@5079205(VAR Rec@5079200 : Record 7302;VAR xRec@5079201 : Record 7302;CurrFieldNo@5079202 : Integer);
+    VAR
+      BinContentFunctions_LC@5079203 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnAfterValidateZoneCode_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,7302,OnBeforeCheckManualChange)]
+    LOCAL PROCEDURE OnBeforeCheckManualChange_FN@5079206(VAR BinContent@5079201 : Record 7302;xBinContent@5079202 : Record 7302;CaptionField@5079203 : Text[80];VAR IsHandled@5079204 : Boolean);
+    VAR
+      BinContentFunctions_LC@5079200 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnBeforeCheckManualChange_FN(CaptionField,IsHandled);
+    END;
+
+    [EventSubscriber(Table,7302,OnValidateItemNoOnAfterValidateUoMCode)]
+    LOCAL PROCEDURE OnValidateItemNoOnAfterValidateUoMCode_FN@5079207(VAR BinContent@5079200 : Record 7302;Item@5079201 : Record 27);
+    VAR
+      BinContentFunctions_LC@5079202 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnValidateItemNoOnAfterValidateUoMCode_FN(BinContent,Item);
+    END;
+
+    [EventSubscriber(Table,7302,OnValidateItemNoOnBeforeValidateVariantCode)]
+    LOCAL PROCEDURE OnValidateItemNoOnBeforeValidateVariantCode_FN@5079208(VAR BinContent@5079200 : Record 7302;VAR IsHandled@5079201 : Boolean);
+    VAR
+      BinContentFunctions_LC@5079202 : Codeunit 5138717;
+    BEGIN
+      // beterna KWE 26.08.2019
+      BinContentFunctions_LC.OnValidateItemNoOnBeforeValidateVariantCode_FN(BinContent,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7302 in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+      beterna KWE 26.08.2019 - "OnBeforeInsert", "OnBeforeDelete", "OnBeforeRename", "OnAfterValidateVariantCode",
+                               "OnAfterValidateZoneCode", "OnBeforeCheckManualChange_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
+                               "OnValidateItemNoOnBeforeValidateVariantCode_FN" angelegt
+      beterna CLI 07.11.2019 - Subscriber angepasst "OnValidateItemNoOnBeforeValidateVariantCode_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
+                               "OnBeforeCheckManualChange_FN"
+    }
+    END.
+  }
+}
+

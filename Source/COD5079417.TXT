@@ -1,0 +1,406 @@
+﻿OBJECT Codeunit 5079417 Warehouse Journal Line Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.19;
+    Time=16:07:16;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      WhseJournalLine_GTT@5079204 : TEMPORARY Record 7311;
+      FashionSetup_GT@5079200 : Record 5079200;
+      BEWarehouseSetup_GT@5079202 : Record 5232650;
+      ItemUnitOfMeasure_GT@5079205 : Record 5404;
+      GotFashionSetup_G@5079201 : Boolean;
+      GotBEWarehouseSetup_G@5079203 : Boolean;
+      ItemEntryRelationCreated_G@5079206 : Boolean;
+      TempWhseJnlLine_GT@5079207 : TEMPORARY Record 7311;
+
+    LOCAL PROCEDURE "## Warehouse Shipment"@5079214();
+    BEGIN
+    END;
+
+    PROCEDURE FashionWhsePostingForWhseShipment_FN@5079201(VAR PostedWhseShptLine@5079202 : Record 7323;VAR TempHandlingSpecification@5079201 : Record 336;VAR IsPosted@5079200 : Boolean);
+    VAR
+      WMSMgt_LC@5079205 : Codeunit 7302;
+      ItemTrackingMgt_LC@5079208 : Codeunit 6500;
+      Location_LT@5079204 : Record 14;
+      TempWhseJnlLine_LTT@5079207 : TEMPORARY Record 7311;
+      TempWhseJnlLine2_LTT@5079206 : TEMPORARY Record 7311;
+      NextLineNo_L@5079209 : Integer;
+    BEGIN
+      // beterna SKe 06.06.2019
+      // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Sales-Post
+      // Analog "Whse.-Post Shipment" PostWhseJnlLine()
+      GetBEWarehouseSetupSetup;
+      IF NOT BEWarehouseSetup_GT."Fashion Whse. Entry Posting" THEN BEGIN
+        IsPosted := FALSE;
+        EXIT;
+      END;
+
+      IsPosted := TRUE;
+
+      Location_LT.GET(PostedWhseShptLine."Location Code");
+      IF Location_LT."Bin Mandatory" THEN BEGIN
+        CreateWhseJnlLineForWhseShipment_FN(TempWhseJnlLine_LTT,PostedWhseShptLine);
+        WMSMgt_LC.CheckWhseJnlLine(TempWhseJnlLine_LTT,0,0,FALSE);
+
+        ItemTrackingMgt_LC.SplitWhseJnlLine(TempWhseJnlLine_LTT,TempWhseJnlLine2_LTT,TempHandlingSpecification,FALSE);
+        IF TempWhseJnlLine2_LTT.FIND('-') THEN
+          WhseJournalLine_GTT.RESET;
+          IF WhseJournalLine_GTT.FINDLAST THEN
+            NextLineNo_L := WhseJournalLine_GTT."Line No." + 10000
+          ELSE
+            NextLineNo_L := 10000;
+          REPEAT
+             WhseJournalLine_GTT := TempWhseJnlLine2_LTT;
+             WhseJournalLine_GTT."Line No." := NextLineNo_L;
+             NextLineNo_L := NextLineNo_L + 10000;
+             WhseJournalLine_GTT.INSERT;
+          UNTIL TempWhseJnlLine2_LTT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateWhseJnlLineForWhseShipment_FN@11(VAR WhseJnlLine@1002 : Record 7311;PostedWhseShptLine@1001 : Record 7323);
+    VAR
+      SourceCodeSetup@1000 : Record 242;
+    BEGIN
+      // beterna SKe 13.06.2019
+      // Analog" Whse.-Post Shipment" CreateWhseJnlLine()
+      WITH PostedWhseShptLine DO BEGIN
+        WhseJnlLine.INIT;
+        WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+        WhseJnlLine."Location Code" := "Location Code";
+        WhseJnlLine."From Zone Code" := "Zone Code";
+        WhseJnlLine."From Bin Code" := "Bin Code";
+        WhseJnlLine."Item No." := "Item No.";
+        WhseJnlLine.Description := Description;
+        WhseJnlLine."Qty. (Absolute)" := Quantity;
+        WhseJnlLine."Qty. (Absolute, Base)" := "Qty. (Base)";
+        WhseJnlLine."User ID" := USERID;
+        WhseJnlLine."Variant Code" := "Variant Code";
+        WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
+        WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        WhseJnlLine.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",0);
+        WhseJnlLine."Source Document" := "Source Document";
+        WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Shipment,"No.","Line No.");
+        GetItemUnitOfMeasure_FN("Item No.","Unit of Measure Code");
+        WhseJnlLine.Cubage := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Cubage;
+        WhseJnlLine.Weight := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Weight;
+        WhseJnlLine."Reference No." := PostedWhseShptLine."Posted Source No.";
+        WhseJnlLine."Registering Date" := PostedWhseShptLine."Posting Date";
+        //WhseJnlLine."Registering No. Series" := WhseShptHeader."Shipping No. Series";
+        SourceCodeSetup.GET;
+        CASE "Source Document" OF
+          "Source Document"::"Purchase Order":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rcpt.";
+            END;
+          "Source Document"::"Sales Order":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
+            END;
+          "Source Document"::"Service Order":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup."Service Management";
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
+            END;
+          "Source Document"::"Purchase Return Order":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Shipment";
+            END;
+          "Source Document"::"Sales Return Order":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Rcpt.";
+            END;
+          "Source Document"::"Outbound Transfer":
+            BEGIN
+              WhseJnlLine."Source Code" := SourceCodeSetup.Transfer;
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted T. Shipment";
+            END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetItemUnitOfMeasure_FN@15(ItemNo@1000 : Code[20];UOMCode@1001 : Code[10]);
+    BEGIN
+      IF (ItemUnitOfMeasure_GT."Item No." <> ItemNo) OR
+         (ItemUnitOfMeasure_GT.Code <> UOMCode)
+      THEN
+        IF NOT ItemUnitOfMeasure_GT.GET(ItemNo,UOMCode) THEN
+          ItemUnitOfMeasure_GT.INIT;
+    END;
+
+    LOCAL PROCEDURE "## Warehouse Receive"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE FashionWhsePostingForWhseReceive_FN@5079206(VAR PostedWhseReceiptHeader_PT@5079204 : Record 7318;VAR PostedWhseReceiptLine_PT@5079203 : Record 7319;VAR WhseReceiptLine_PT@5079202 : Record 7317;VAR TempTrackingSpecification_PTT@5079201 : TEMPORARY Record 336;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      ItemTrackingMgt_LC@5079207 : Codeunit 6500;
+      Location_LT@5079205 : Record 14;
+      TempWhseJnlLine2_LTT@5079208 : Record 7311;
+      NextLineNo_L@5079209 : Integer;
+    BEGIN
+      // beterna SKe 14.06.2019
+      // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Purch-Post
+      // Analog "Whse.-Post Receipt" PostWhseJnlLine()
+      GetBEWarehouseSetupSetup;
+      IF NOT BEWarehouseSetup_GT."Fashion Whse. Entry Posting" THEN BEGIN
+        IsHandled_P := FALSE;
+        EXIT;
+      END;
+
+      IsHandled_P := TRUE;
+
+      WITH PostedWhseReceiptLine_PT DO BEGIN
+        Location_LT.GET("Location Code");
+        InsertWhseItemEntryRelation_FN(PostedWhseReceiptHeader_PT,PostedWhseReceiptLine_PT,TempTrackingSpecification_PTT);
+
+        IF Location_LT."Bin Mandatory" THEN BEGIN
+          InsertTempWhseJnlLine_FN(PostedWhseReceiptLine_PT);
+
+          TempWhseJnlLine_GT.GET('','',"Location Code","Line No.");
+          TempWhseJnlLine_GT."Line No." := 0;
+          TempWhseJnlLine_GT."Reference No." := PostedWhseReceiptLine_PT."Posted Source No."; // ToDo
+          TempWhseJnlLine_GT."Registering Date" := PostedWhseReceiptLine_PT."Posting Date";
+          TempWhseJnlLine_GT."Whse. Document Type" := TempWhseJnlLine_GT."Whse. Document Type"::Receipt;
+          TempWhseJnlLine_GT."Whse. Document No." := "No.";
+          TempWhseJnlLine_GT."Whse. Document Line No." := "Line No.";
+          TempWhseJnlLine_GT."Registering No. Series" := PostedWhseReceiptHeader_PT."No. Series";
+
+          ItemTrackingMgt_LC.SplitWhseJnlLine(TempWhseJnlLine_GT,TempWhseJnlLine2_LTT,TempTrackingSpecification_PTT,FALSE);
+          IF TempWhseJnlLine2_LTT.FIND('-') THEN
+            WhseJournalLine_GTT.RESET;
+            IF WhseJournalLine_GTT.FINDLAST THEN
+              NextLineNo_L := WhseJournalLine_GTT."Line No." + 10000
+            ELSE
+              NextLineNo_L := 10000;
+            REPEAT
+               WhseJournalLine_GTT := TempWhseJnlLine2_LTT;
+               WhseJournalLine_GTT."Line No." := NextLineNo_L;
+               NextLineNo_L := NextLineNo_L + 10000;
+               WhseJournalLine_GTT.INSERT;
+            UNTIL TempWhseJnlLine2_LTT.NEXT = 0;
+        END;
+      END;
+
+      TempWhseJnlLine_GT.RESET;
+      TempWhseJnlLine_GT.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE InsertWhseItemEntryRelation_FN@38(VAR PostedWhseRcptHeader_PT@1000 : Record 7318;VAR PostedWhseRcptLine_PT@1002 : Record 7319;VAR TempWhseSplitSpecification_PT@1003 : TEMPORARY Record 336);
+    VAR
+      WhseItemEntryRelation_LT@1001 : Record 6509;
+      TempWhseItemEntryRelation_LT@5079200 : TEMPORARY Record 6509;
+    BEGIN
+      // beterna SKe 14.06.2019
+      // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()
+      // ToDo: in originalfkt. prüfen, wann ItemEntryRelationCreated true ist
+      IF ItemEntryRelationCreated_G THEN BEGIN
+        IF TempWhseItemEntryRelation_LT.FIND('-') THEN BEGIN
+          REPEAT
+            WhseItemEntryRelation_LT := TempWhseItemEntryRelation_LT;
+            WhseItemEntryRelation_LT.SetSource(
+              DATABASE::"Posted Whse. Receipt Line",0,PostedWhseRcptHeader_PT."No.",PostedWhseRcptLine_PT."Line No.");
+            WhseItemEntryRelation_LT.INSERT;
+          UNTIL TempWhseItemEntryRelation_LT.NEXT = 0;
+          ItemEntryRelationCreated_G := FALSE;
+        END;
+        EXIT;
+      END;
+      TempWhseSplitSpecification_PT.RESET;
+      IF TempWhseSplitSpecification_PT.FIND('-') THEN
+        REPEAT
+          WhseItemEntryRelation_LT.InitFromTrackingSpec(TempWhseSplitSpecification_PT);
+          WhseItemEntryRelation_LT.SetSource(
+            DATABASE::"Posted Whse. Receipt Line",0,PostedWhseRcptHeader_PT."No.",PostedWhseRcptLine_PT."Line No.");
+          WhseItemEntryRelation_LT.INSERT;
+        UNTIL TempWhseSplitSpecification_PT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE InsertTempWhseJnlLine_FN@5079210(PostedWhseRcptLine_PT@1001 : Record 7319);
+    VAR
+      ItemTrackingMgt_LC@5079202 : Codeunit 6500;
+      WMSMgt_LC@5079203 : Codeunit 7302;
+      SourceCodeSetup_LT@1003 : Record 242;
+      Location@5079201 : Record 14;
+      SNRequired@1000 : Boolean;
+      LNRequired@1002 : Boolean;
+    BEGIN
+      // beterna SKe 14.06.2019
+      // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
+      WITH PostedWhseRcptLine_PT DO BEGIN
+        TempWhseJnlLine_GT.INIT;
+        TempWhseJnlLine_GT."Entry Type" := TempWhseJnlLine_GT."Entry Type"::"Positive Adjmt.";
+        TempWhseJnlLine_GT."Line No." := "Line No.";
+        TempWhseJnlLine_GT."Location Code" := "Location Code";
+        TempWhseJnlLine_GT."To Zone Code" := "Zone Code";
+        TempWhseJnlLine_GT."To Bin Code" := "Bin Code";
+        TempWhseJnlLine_GT."Item No." := "Item No.";
+        TempWhseJnlLine_GT.Description := Description;
+        Location.GET("Location Code");
+        IF Location."Directed Put-away and Pick" THEN BEGIN
+          TempWhseJnlLine_GT."Qty. (Absolute)" := Quantity;
+          TempWhseJnlLine_GT."Unit of Measure Code" := "Unit of Measure Code";
+          TempWhseJnlLine_GT."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+          GetItemUnitOfMeasure_FN("Item No.","Unit of Measure Code");
+          TempWhseJnlLine_GT.Cubage := ABS(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Cubage;
+          TempWhseJnlLine_GT.Weight := ABS(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Weight;
+        END ELSE BEGIN
+          TempWhseJnlLine_GT."Qty. (Absolute)" := "Qty. (Base)";
+          TempWhseJnlLine_GT."Unit of Measure Code" := WMSMgt_LC.GetBaseUOM("Item No.");
+          TempWhseJnlLine_GT."Qty. per Unit of Measure" := 1;
+        END;
+
+        TempWhseJnlLine_GT."Qty. (Absolute, Base)" := "Qty. (Base)";
+        TempWhseJnlLine_GT."User ID" := USERID;
+        TempWhseJnlLine_GT."Variant Code" := "Variant Code";
+        TempWhseJnlLine_GT.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",0);
+        TempWhseJnlLine_GT."Source Document" := "Source Document";
+        SourceCodeSetup_LT.GET;
+        CASE "Source Document" OF
+          "Source Document"::"Purchase Order":
+            BEGIN
+              TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
+              TempWhseJnlLine_GT."Reference Document" :=
+                TempWhseJnlLine_GT."Reference Document"::"Posted Rcpt.";
+            END;
+          "Source Document"::"Sales Order":
+            BEGIN
+              TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
+              TempWhseJnlLine_GT."Reference Document" :=
+                TempWhseJnlLine_GT."Reference Document"::"Posted Shipment";
+            END;
+          "Source Document"::"Purchase Return Order":
+            BEGIN
+              TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
+              TempWhseJnlLine_GT."Reference Document" :=
+                TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Shipment";
+            END;
+          "Source Document"::"Sales Return Order":
+            BEGIN
+              TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
+              TempWhseJnlLine_GT."Reference Document" :=
+                TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Rcpt.";
+            END;
+          "Source Document"::"Inbound Transfer":
+            BEGIN
+              TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Transfer;
+              TempWhseJnlLine_GT."Reference Document" :=
+                TempWhseJnlLine_GT."Reference Document"::"Posted T. Receipt";
+            END;
+        END;
+
+        ItemTrackingMgt_LC.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
+        IF SNRequired THEN
+          TESTFIELD("Qty. per Unit of Measure",1);
+
+        WMSMgt_LC.CheckWhseJnlLine(TempWhseJnlLine_GT,0,0,FALSE);
+        TempWhseJnlLine_GT.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE "## Sales Post"@5079215();
+    BEGIN
+    END;
+
+    PROCEDURE FashionWhsePosting_FN@5079205(VAR TempWhseJnlLine_PTT@5079202 : TEMPORARY Record 7311;VAR TempWhseTrackingSpecification@5079201 : TEMPORARY Record 336;VAR IsHandled@5079200 : Boolean);
+    VAR
+      NextLineNo_L@5079203 : Integer;
+    BEGIN
+      // beterna SKe 06.06.2019
+      // Nachgelagerte Whse Buchung COD80
+      GetBEWarehouseSetupSetup;
+      IF NOT BEWarehouseSetup_GT."Fashion Whse. Entry Posting" THEN BEGIN
+        IsHandled := FALSE;
+        EXIT;
+      END;
+
+      IsHandled := TRUE;
+
+      WhseJournalLine_GTT.RESET;
+      IF WhseJournalLine_GTT.FINDLAST THEN
+        NextLineNo_L := WhseJournalLine_GTT."Line No." + 10000
+      ELSE
+        NextLineNo_L := 10000;
+
+      WhseJournalLine_GTT := TempWhseJnlLine_PTT;
+      WhseJournalLine_GTT."Line No." := NextLineNo_L;
+      WhseJournalLine_GTT.INSERT;
+    END;
+
+    PROCEDURE GetWhseJnlLinesFromBuffer_FN@5079200(VAR WarehouseJournalLine_PTT@5079200 : TEMPORARY Record 7311);
+    BEGIN
+      // beterna SKe 06.06.2019
+      // Globalen Buffer zurückgeben
+      WhseJournalLine_GTT.RESET;
+      IF WhseJournalLine_GTT.FINDSET THEN BEGIN
+        REPEAT
+          WarehouseJournalLine_PTT := WhseJournalLine_GTT;
+          WarehouseJournalLine_PTT.INSERT;
+        UNTIL WhseJournalLine_GTT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFashionSetup@5079202();
+    BEGIN
+      // beterna SKe 06.06.2019
+      // Fashion Setup
+      IF NOT GotFashionSetup_G THEN BEGIN
+        FashionSetup_GT.GET;
+        GotFashionSetup_G := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetBEWarehouseSetupSetup@5079208();
+    BEGIN
+      // beterna SKe 06.06.2019
+      // BE.Warehouse Setup
+      IF NOT GotBEWarehouseSetup_G THEN BEGIN
+        BEWarehouseSetup_GT.GET;
+        GotBEWarehouseSetup_G := TRUE;
+      END;
+    END;
+
+    PROCEDURE ClearBuffer@5079203();
+    BEGIN
+      // beterna SKe 07.06.2019
+      // Clear global buffer
+      WhseJournalLine_GTT.RESET;
+      WhseJournalLine_GTT.DELETEALL;
+
+      TempWhseJnlLine_GT.RESET;
+      TempWhseJnlLine_GT.DELETEALL;
+
+      CLEAR(FashionSetup_GT);
+      CLEAR(BEWarehouseSetup_GT);
+      CLEAR(ItemUnitOfMeasure_GT);
+      CLEAR(GotFashionSetup_G);
+      CLEAR(GotBEWarehouseSetup_G);
+      CLEAR(ItemEntryRelationCreated_G);
+    END;
+
+    BEGIN
+    {
+      Single Instance Lagerplatzbuchung
+
+      beterna SKe 06.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,300 @@
+﻿OBJECT Table 5138670 Calculation BOM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnModify=VAR
+               CalculationHeader_LT@1117300000 : Record 5138666;
+             BEGIN
+               IF CalculationHeader_LT.GET("No.") THEN
+                 CalculationHeader_LT.TESTFIELD(Status,CalculationHeader_LT.Status::Preparation);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Kalkulationsstückliste;
+               ENU=Calculation BOM];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Warengruppe,Text,Material,Leistungen,Accessoires";
+                                                                    ENU=" ,Item,Item Category,Text,Material,Work,Accessories"];
+                                                   OptionString=[ ,Item,Item Category,Text,Material,Work,Accessories] }
+    { 4   ;   ;Component No.       ;Code20        ;TableRelation=IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Item Category)) "Item Category" WHERE (Ingredient=CONST(Yes))
+                                                                 ELSE IF (Type=CONST(Material)) Material.Code
+                                                                 ELSE IF (Type=CONST(Accessories)) Accessories;
+                                                   OnValidate=VAR
+                                                                Item_LT@1117300000 : Record 27;
+                                                                ItemCategory_LT@1117300001 : Record 5722;
+                                                                Material_LT@1140000 : Record 5138681;
+                                                                Accessoires_LT@1140001 : Record 5138701;
+                                                              BEGIN
+                                                                CASE Type OF
+                                                                  Type::Item:
+                                                                    BEGIN
+                                                                      IF "Component No." <> '' THEN BEGIN
+                                                                        Item_LT.GET("Component No.");
+                                                                        Description := Item_LT.Description;
+                                                                        "Unit of Measure" := Item_LT."Base Unit of Measure";
+                                                                      END ELSE BEGIN
+                                                                        Description := '';
+                                                                        "Unit of Measure" := '';
+                                                                      END;
+                                                                    END;
+                                                                  Type::"Item Category":
+                                                                    BEGIN
+                                                                      IF "Component No." <> '' THEN BEGIN
+                                                                        ItemCategory_LT.GET("Component No.");
+                                                                        Description := ItemCategory_LT.Description;
+                                                                      END ELSE BEGIN
+                                                                        Description := '';
+                                                                      END;
+                                                                    END;
+                                                                  Type::Material:
+                                                                    BEGIN
+                                                                      IF "Component No." <> '' THEN BEGIN
+                                                                        Material_LT.GET("Component No.");
+                                                                        Description := Material_LT.Description;
+                                                                      END ELSE BEGIN
+                                                                        Description := '';
+                                                                      END;
+                                                                    END;
+                                                                  Type::Accessories:
+                                                                    BEGIN
+                                                                      IF "Component No." <> '' THEN BEGIN
+                                                                        Accessoires_LT.GET("Component No.");
+                                                                        Description := Accessoires_LT.Description;
+                                                                      END ELSE BEGIN
+                                                                        Description := '';
+                                                                      END;
+                                                                    END;
+
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Komponentennr.;
+                                                              ENU=Type No.] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=BEDAV USC 22.07.15 Text30 => Text50 }
+    { 6   ;   ;Unit of Measure     ;Code10        ;TableRelation="Unit of Measure";
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure] }
+    { 9   ;   ;Using 1             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbrauch 1;
+                                                              ENU=Using 1] }
+    { 10  ;   ;Price 1             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Preis 1;
+                                                              ENU=Price 1] }
+    { 11  ;   ;Currency            ;Code10        ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Währung;
+                                                              ENU=Currency] }
+    { 12  ;   ;Currency Factor     ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Währung Faktor;
+                                                              ENU=Currency Factor] }
+    { 13  ;   ;Amount 1            ;Decimal       ;CaptionML=[DEU=Betrag 1;
+                                                              ENU=Amount 1] }
+    { 14  ;   ;Amount (LCY) 1      ;Decimal       ;CaptionML=[DEU=Betrag (MW) 1;
+                                                              ENU=Amount (LCY) 1] }
+    { 15  ;   ;Using 2             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbrauch 2;
+                                                              ENU=Using 2] }
+    { 16  ;   ;Price 2             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Preis 2;
+                                                              ENU=Price 2] }
+    { 17  ;   ;Amount 2            ;Decimal       ;CaptionML=[DEU=Betrag 2;
+                                                              ENU=Amount 2] }
+    { 18  ;   ;Amount (LCY) 2      ;Decimal       ;CaptionML=[DEU=Betrag (MW) 2;
+                                                              ENU=Amount (LCY) 2] }
+    { 19  ;   ;Using 3             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbrauch 3;
+                                                              ENU=Using 3] }
+    { 20  ;   ;Price 3             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Preis 3;
+                                                              ENU=Price 3] }
+    { 21  ;   ;Amount 3            ;Decimal       ;CaptionML=[DEU=Betrag 3;
+                                                              ENU=Amount 3] }
+    { 22  ;   ;Amount (LCY) 3      ;Decimal       ;CaptionML=[DEU=Betrag (MW) 3;
+                                                              ENU=Amount (LCY) 3] }
+    { 23  ;   ;Using 4             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbrauch 4;
+                                                              ENU=Using 4] }
+    { 24  ;   ;Price 4             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Preis 4;
+                                                              ENU=Price 4] }
+    { 25  ;   ;Amount 4            ;Decimal       ;CaptionML=[DEU=Betrag 4;
+                                                              ENU=Amount 4] }
+    { 26  ;   ;Amount (LCY) 4      ;Decimal       ;CaptionML=[DEU=Betrag (MW) 4;
+                                                              ENU=Amount (LCY) 4] }
+    { 27  ;   ;Using 5             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Verbrauch 5;
+                                                              ENU=Using 5] }
+    { 28  ;   ;Price 5             ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmount(Rec);
+                                                                WriteAmountToCalcLine();
+                                                              END;
+
+                                                   CaptionML=[DEU=Preis 5;
+                                                              ENU=Price 5] }
+    { 29  ;   ;Amount 5            ;Decimal       ;CaptionML=[DEU=Betrag 5;
+                                                              ENU=Amount 5] }
+    { 30  ;   ;Amount (LCY) 5      ;Decimal       ;CaptionML=[DEU=Betrag (MW) 5;
+                                                              ENU=Amount (LCY) 5] }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;SumIndexFields=Amount (LCY) 1,Amount (LCY) 2,Amount (LCY) 3,Amount (LCY) 4,Amount (LCY) 5;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+
+    PROCEDURE CalculateAmount@1117300000(CalculationBOM@1117300000 : Record 5138670);
+    VAR
+      CurrencyExchangeRate_LT@1117300001 : Record 330;
+    BEGIN
+      IF (CalculationBOM.Currency <> '') AND (CalculationBOM."Currency Factor" <> 0) THEN BEGIN
+        CalculationBOM."Amount (LCY) 1" := ROUND(CalculationBOM."Using 1" *
+                 CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                             CalculationBOM.Currency,
+                                                             CalculationBOM."Price 1",
+                                                             CalculationBOM."Currency Factor"));
+
+        CalculationBOM."Amount 1" := ROUND(CalculationBOM."Price 1" * CalculationBOM."Using 1");
+
+        CalculationBOM."Amount (LCY) 2" := ROUND(CalculationBOM."Using 2" *
+                 CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                             CalculationBOM.Currency,
+                                                             CalculationBOM."Price 2",
+                                                             CalculationBOM."Currency Factor"));
+        CalculationBOM."Amount 2" := ROUND(CalculationBOM."Price 2" * CalculationBOM."Using 2");
+
+        CalculationBOM."Amount (LCY) 3" := ROUND(CalculationBOM."Using 3" *
+                 CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                             CalculationBOM.Currency,
+                                                             CalculationBOM."Price 3",
+                                                             CalculationBOM."Currency Factor"));
+        CalculationBOM."Amount 3" := ROUND(CalculationBOM."Price 3" * CalculationBOM."Using 3");
+
+        CalculationBOM."Amount (LCY) 4" := ROUND(CalculationBOM."Using 4" *
+                 CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                             CalculationBOM.Currency,
+                                                             CalculationBOM."Price 4",
+                                                             CalculationBOM."Currency Factor"));
+        CalculationBOM."Amount 4" := ROUND(CalculationBOM."Price 4" * CalculationBOM."Using 4");
+
+        CalculationBOM."Amount (LCY) 5" := ROUND(CalculationBOM."Using 5" *
+                 CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                             CalculationBOM.Currency,
+                                                             CalculationBOM."Price 5",
+                                                             CalculationBOM."Currency Factor"));
+        CalculationBOM."Amount 5" := ROUND(CalculationBOM."Price 5" * CalculationBOM."Using 5");
+
+
+      END ELSE BEGIN
+        CalculationBOM."Amount (LCY) 1" := ROUND(CalculationBOM."Price 1" * CalculationBOM."Using 1");
+        CalculationBOM."Amount 1" := 0;
+
+        CalculationBOM."Amount (LCY) 2" := ROUND(CalculationBOM."Price 2" * CalculationBOM."Using 2");
+        CalculationBOM."Amount 2" := 0;
+
+        CalculationBOM."Amount (LCY) 3" := ROUND(CalculationBOM."Price 3" * CalculationBOM."Using 3");
+        CalculationBOM."Amount 3" := 0;
+
+        CalculationBOM."Amount (LCY) 4" := ROUND(CalculationBOM."Price 4" * CalculationBOM."Using 4");
+        CalculationBOM."Amount 4" := 0;
+
+        CalculationBOM."Amount (LCY) 5" := ROUND(CalculationBOM."Price 5" * CalculationBOM."Using 5");
+        CalculationBOM."Amount 5" := 0;
+
+      END;
+
+      CalculationBOM.MODIFY;
+
+      Rec.GET("No.","Line No.");
+    END;
+
+    PROCEDURE WriteAmountToCalcLine@1117300001();
+    VAR
+      CalculationMgt_LC@1117300001 : Codeunit 5138651;
+      CalculationHeader_LT@1117300002 : Record 5138666;
+    BEGIN
+      CLEAR(CalculationMgt_LC);
+      CalculationHeader_LT.GET("No.");
+
+      CalculationMgt_LC.TransferMatCostToLine(CalculationHeader_LT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 22.07.15 Description: Text30 => Text50
+      beterna CLI 09.12.2018 - Feld 31 Product Group Code im Zuge Upgrade auf BC130 gelöscht
+    }
+    END.
+  }
+}
+

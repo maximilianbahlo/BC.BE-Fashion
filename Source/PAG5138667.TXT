@@ -1,0 +1,92 @@
+﻿OBJECT Page 5138667 Fields List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Feldübersicht;
+               ENU=Fields List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2000000041;
+    PageType=List;
+    OnOpenPage=VAR
+                 Object_LT@1117300000 : Record 2000000001;
+               BEGIN
+                 Object_LT.RESET;
+                 Object_LT.SETRANGE(Type, Object_LT.Type::Table);
+                 FILTERGROUP := 2;
+                 Object_LT.SETFILTER(ID, GETFILTER(TableNo));
+                 FILTERGROUP := 0;
+                 IF Object_LT.FINDFIRST THEN BEGIN
+                   Object_LT.CALCFIELDS(Caption);
+                   CurrPage.CAPTION := 'Tabelle:   ' + Object_LT.Caption;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=TableNo;
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=TableName;
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Field Caption" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=FieldName;
+                Visible=FALSE }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Len }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Class }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=Enabled }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Type Name" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr=RelationTableNo }
+
+    { 1117300026;2;Field  ;
+                SourceExpr=RelationFieldNo }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=SQLDataType }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

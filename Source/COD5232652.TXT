@@ -1,0 +1,573 @@
+﻿OBJECT Codeunit 5232652 Calc. WHS Keydata Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.19;
+    Time=08:13:03;
+    Version List=FN14.00,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CalcValues@5232653(BinContent_PT@5079200 : Record 7302;VAR NegativeWhseActLine_P@5079201 : Decimal;VAR NegatveTransferiLine_P@5079202 : Decimal;VAR PositiveWhseActLine_P@5079203 : Decimal;VAR PositiveTransferiLine_P@5079204 : Decimal;VAR PhysicalInventory_P@5079205 : Decimal);
+    VAR
+      CalcWHSKeydataMgt_LC@5232652 : Codeunit 5232652;
+    BEGIN
+      // beterna KWE 25.07.2019
+      // aus PAG7374 übernommen
+
+      // Fashion WHS...
+      NegativeWhseActLine_P := "-GetNegativWhseActLine"(BinContent_PT."Item No.",
+                                                        BinContent_PT."Variant Code",
+                                                        BinContent_PT."Location Code",
+                                                        BinContent_PT."Zone Code",
+                                                        BinContent_PT."Bin Code",
+                                                        1,
+                                                        FALSE);
+
+
+      NegatveTransferiLine_P := "-GetNegativTransferLine"(BinContent_PT."Item No.",
+                                                          BinContent_PT."Variant Code",
+                                                          BinContent_PT."Location Code",
+                                                          BinContent_PT."Zone Code",
+                                                          BinContent_PT."Bin Code",
+                                                          1,
+                                                          FALSE);
+
+      PositiveWhseActLine_P := "-GetPositiveWhseActLine"(BinContent_PT."Item No.",
+                                                         BinContent_PT."Variant Code",
+                                                         BinContent_PT."Location Code",
+                                                         BinContent_PT."Zone Code",
+                                                         BinContent_PT."Bin Code",
+                                                         1,
+                                                         FALSE);
+
+
+      PositiveTransferiLine_P := "-GetPositiveTransferLine"(BinContent_PT."Item No.",
+                                                            BinContent_PT."Variant Code",
+                                                            BinContent_PT."Location Code",
+                                                            BinContent_PT."Zone Code",
+                                                            BinContent_PT."Bin Code",
+                                                            1,
+                                                            FALSE);
+
+
+
+      PhysicalInventory_P := CalcPhysicalInventory(BinContent_PT."Item No.",
+                                                   BinContent_PT."Variant Code",
+                                                   BinContent_PT."Location Code",
+                                                   BinContent_PT."Zone Code",
+                                                   BinContent_PT."Bin Code",
+                                                   FALSE);
+      // ...Fashion WHS
+    END;
+
+    PROCEDURE ">>>-Tatsächlicher Lagerbestand"@1117300004();
+    BEGIN
+    END;
+
+    PROCEDURE CalcPhysicalInventory@1117300011(ItemNo_P@1117300005 : Code[20];VariantCode_P@1117300004 : Code[10];LocationCode_P@1117300003 : Code[10];ZoneCode_P@1117300002 : Code[10];BinCode_P@1117300001 : Code[20];ShowOnlyLines_P@1117300000 : Boolean) PhysicalInventory_RP : Decimal;
+    VAR
+      WarehouseEntry_LT@1117300006 : Record 7312;
+      "-------"@1117300007 : Integer;
+      InventoryQty_L@1117300008 : Decimal;
+      NegativeWhseActLine_L@1117300009 : Decimal;
+      NegatveTransferiLine_L@1117300010 : Decimal;
+    BEGIN
+      //Optionswert ShowOnlyLines_P hat aktuell keine Funktion!!!!!!!
+
+      WarehouseEntry_LT.RESET;
+      WarehouseEntry_LT.SETCURRENTKEY("Item No.","Variant Code","Bin Code","Location Code","Zone Code",Positive,Open);
+      WarehouseEntry_LT.SETFILTER("Item No.",ItemNo_P);
+      WarehouseEntry_LT.SETFILTER("Variant Code",VariantCode_P);
+      WarehouseEntry_LT.SETFILTER("Location Code",LocationCode_P);
+      WarehouseEntry_LT.SETFILTER("Zone Code",ZoneCode_P);
+      WarehouseEntry_LT.SETFILTER("Bin Code",BinCode_P);
+      WarehouseEntry_LT.SETRANGE(Open,TRUE);
+      WarehouseEntry_LT.CALCSUMS("Remaining Quantity");
+      InventoryQty_L := WarehouseEntry_LT."Remaining Quantity";
+
+
+      NegativeWhseActLine_L := "-GetNegativWhseActLine"(ItemNo_P,
+                                                        VariantCode_P,
+                                                        LocationCode_P,
+                                                        ZoneCode_P,
+                                                        BinCode_P,
+                                                        1,                //Qty. Outstanding
+                                                        FALSE);
+
+
+      NegatveTransferiLine_L := "-GetNegativTransferLine"(ItemNo_P,
+                                                          VariantCode_P,
+                                                          LocationCode_P,
+                                                          ZoneCode_P,
+                                                          BinCode_P,
+                                                          1,                //Qty. Outstanding
+                                                          FALSE);
+
+      PhysicalInventory_RP := InventoryQty_L - NegativeWhseActLine_L - NegatveTransferiLine_L;
+    END;
+
+    PROCEDURE "<<<-Tatsächlicher Lagerbestand"@1117300008();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Lagerplatzumlagerungen"@1117300009();
+    BEGIN
+    END;
+
+    PROCEDURE CalcQtyWhseActivityLine@1117300000(ActivityTypeFilter_P@1117300000 : ' ,Put-away,Pick,Movement,Invt. Put-away,Invt. Pick,,,,,,,,,,All';ActionType_P@1117300001 : ' ,Take,Place,,,,,,,,,,,,,All';ProcessType_P@1117300002 : 'Storage,Whse. Replenishment,,,,,,,,,,,,,,All';ItemNo_P@1117300003 : Code[20];VariantCode_P@1117300004 : Code[10];LocationCode_P@1117300005 : Code[10];ZoneCode_P@1117300009 : Code[10];BinCode_P@1117300006 : Code[20];QuantityType_P@1117300010 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300008 : Boolean) OutputQty_RP : Decimal;
+    VAR
+      WarehouseActivityLine_LT@1117300007 : Record 5767;
+    BEGIN
+      //Filter für ALL ist immer die Option 15
+      //!!ActivityTypeFilter_P --> Alle --> Option 15
+      //!!ActionType_P --> Alle --> Option 15
+      //!!ProcessType_P --> Alle --> Option 15
+
+      WarehouseActivityLine_LT.RESET;
+      WarehouseActivityLine_LT.SETCURRENTKEY("Activity Type","Action Type","Process Type","Item No.","Variant Code","Location Code",
+                                             "Zone Code","Bin Code");
+
+      IF ActivityTypeFilter_P <> ActivityTypeFilter_P::All THEN
+        WarehouseActivityLine_LT.SETRANGE("Activity Type",ActivityTypeFilter_P);
+
+      IF ActionType_P <> ActionType_P::All THEN
+        WarehouseActivityLine_LT.SETRANGE("Action Type",ActionType_P);
+
+      IF ProcessType_P <> ProcessType_P::All THEN
+        WarehouseActivityLine_LT.SETRANGE("Process Type",ProcessType_P);
+
+      WarehouseActivityLine_LT.SETFILTER("Item No.",ItemNo_P);
+      WarehouseActivityLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      WarehouseActivityLine_LT.SETFILTER("Location Code",LocationCode_P);
+      WarehouseActivityLine_LT.SETFILTER("Zone Code",ZoneCode_P);
+      WarehouseActivityLine_LT.SETFILTER("Bin Code",BinCode_P);
+
+      IF ShowOnlyLines_P THEN
+        PAGE.RUN(0,WarehouseActivityLine_LT)
+      ELSE BEGIN
+        CASE QuantityType_P OF
+          QuantityType_P::Quantity:
+            BEGIN
+              WarehouseActivityLine_LT.CALCSUMS(Quantity);
+              OutputQty_RP := WarehouseActivityLine_LT.Quantity;
+            END;
+          QuantityType_P::"Qty. Outstanding":
+            BEGIN
+              WarehouseActivityLine_LT.CALCSUMS("Qty. Outstanding");
+              OutputQty_RP := WarehouseActivityLine_LT."Qty. Outstanding";
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE "-GetPositiveWhseActLine"@1117300012(ItemNo_P@1117300006 : Code[20];VariantCode_P@1117300005 : Code[10];LocationCode_P@1117300004 : Code[10];ZoneCode_P@1117300003 : Code[10];BinCode_P@1117300002 : Code[20];QuantityType_P@1117300001 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300000 : Boolean) OutputQty_RP : Decimal;
+    BEGIN
+      OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
+                                              2,                     // - Place
+                                              15,                     // - Alle (akt. Einlagerung / Nachschub)
+                                              ItemNo_P,
+                                              VariantCode_P,
+                                              LocationCode_P,
+                                              ZoneCode_P,
+                                              BinCode_P,
+                                              1,                     // - Restmenge
+                                              ShowOnlyLines_P);
+    END;
+
+    PROCEDURE "-GetNegativWhseActLine"@1117300013(ItemNo_P@1117300006 : Code[20];VariantCode_P@1117300005 : Code[10];LocationCode_P@1117300004 : Code[10];ZoneCode_P@1117300003 : Code[10];BinCode_P@1117300002 : Code[20];QuantityType_P@1117300001 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300000 : Boolean) OutputQty_RP : Decimal;
+    BEGIN
+      OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
+                                              1,                     // - Take
+                                              15,                     // - Alle (akt. Einlagerung / Nachschub)
+                                              ItemNo_P,
+                                              VariantCode_P,
+                                              LocationCode_P,
+                                              ZoneCode_P,
+                                              BinCode_P,
+                                              1,                     // - Restmenge
+                                              ShowOnlyLines_P);
+    END;
+
+    PROCEDURE "<<<---Lagerplatzumlagerungen"@1117300010();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Lagerortumlagerungen"@1117300002();
+    BEGIN
+    END;
+
+    PROCEDURE CalcQtyTransferline@1117300007(ItemNo_P@1117300003 : Code[20];VariantCode_P@1117300004 : Code[10];FromLocationCode_P@1117300005 : Code[10];FromZoneCode_P@1117300009 : Code[10];FromBinCode_P@1117300006 : Code[20];ToLocationCode_P@1117300011 : Code[10];ToZoneCode_P@1117300001 : Code[10];ToBinCode_P@1117300000 : Code[20];QuantityType_P@1117300010 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300008 : Boolean) OutputQty_RP : Decimal;
+    VAR
+      TransferLine_LT@1117300007 : Record 5741;
+    BEGIN
+      //Filter für ALL ist immer die Option 15
+      //!!ProcessType_P --> Alle --> Option 15
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Item No.","Variant Code",
+                                    "Transfer-from Code","Transfer-from Zone Code","Transfer-from Bin Code",
+                                    "Transfer-to Code","Transfer-to Zone Code","Transfer-To Bin Code");
+
+      TransferLine_LT.SETFILTER("Item No.",ItemNo_P);
+      TransferLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      TransferLine_LT.SETFILTER("Transfer-from Code",FromLocationCode_P);
+      TransferLine_LT.SETFILTER("Transfer-from Zone Code",FromZoneCode_P);
+      TransferLine_LT.SETFILTER("Transfer-from Bin Code",FromBinCode_P);
+      TransferLine_LT.SETFILTER("Transfer-to Code",ToLocationCode_P);
+      TransferLine_LT.SETFILTER("Transfer-to Zone Code",ToZoneCode_P);
+      TransferLine_LT.SETFILTER("Transfer-To Bin Code",ToBinCode_P);
+
+      IF ShowOnlyLines_P THEN
+        PAGE.RUN(0,TransferLine_LT)
+      ELSE BEGIN
+        CASE QuantityType_P OF
+          QuantityType_P::Quantity:
+            BEGIN
+              TransferLine_LT.CALCSUMS(Quantity);
+              OutputQty_RP := TransferLine_LT.Quantity;
+            END;
+          QuantityType_P::"Qty. Outstanding":
+            BEGIN
+              TransferLine_LT.CALCSUMS("Outstanding Quantity");
+              OutputQty_RP := TransferLine_LT."Outstanding Quantity";
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE "-GetPositiveTransferLine"@1117300015(ItemNo_P@1117300006 : Code[20];VariantCode_P@1117300005 : Code[10];LocationCode_P@1117300004 : Code[10];ZoneCode_P@1117300003 : Code[10];BinCode_P@1117300002 : Code[20];QuantityType_P@1117300001 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300000 : Boolean) OutputQty_RP : Decimal;
+    BEGIN
+      OutputQty_RP := CalcQtyTransferline(ItemNo_P,
+                                         VariantCode_P,
+                                         '',
+                                         '',
+                                         '',
+                                         LocationCode_P,
+                                         ZoneCode_P,
+                                         BinCode_P,
+                                         1,                     // - Restmenge
+                                         ShowOnlyLines_P);
+    END;
+
+    PROCEDURE "-GetNegativTransferLine"@1117300016(ItemNo_P@1117300006 : Code[20];VariantCode_P@1117300005 : Code[10];LocationCode_P@1117300004 : Code[10];ZoneCode_P@1117300003 : Code[10];BinCode_P@1117300002 : Code[20];QuantityType_P@1117300001 : 'Quantity,Qty. Outstanding';ShowOnlyLines_P@1117300000 : Boolean) OutputQty_RP : Decimal;
+    BEGIN
+      OutputQty_RP := CalcQtyTransferline(ItemNo_P,
+                                         VariantCode_P,
+                                         LocationCode_P,
+                                         ZoneCode_P,
+                                         BinCode_P,
+                                         '',
+                                         '',
+                                         '',
+                                         1,                     // - Restmenge
+                                         ShowOnlyLines_P);
+    END;
+
+    PROCEDURE "<<<---Lagerortumlagerungen"@1117300003();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Picking--->>>"@1117300001();
+    BEGIN
+    END;
+
+    PROCEDURE CalcFreeAvailQtyForItemVariant@1117300027(ItemNo_P@1117300000 : Code[20];ItemVariant_P@1117300001 : Code[10];LocationCode_P@1117300002 : Code[10];ZoneCode_P@1117300003 : Code[10]) QtyInZone_RP : Decimal;
+    VAR
+      BinContent_LT@1117300004 : Record 7302;
+      WarehouseShipmentLine_LT@1117300005 : Record 7321;
+      PhysicalInventory_L@1117300006 : Decimal;
+      WhseQuantity_L@1117300007 : Decimal;
+    BEGIN
+      QtyInZone_RP := 0;
+
+
+      PhysicalInventory_L := 0;
+      WhseQuantity_L := 0;
+
+      BinContent_LT.RESET;
+      BinContent_LT.SETRANGE("Location Code",LocationCode_P);
+      BinContent_LT.SETRANGE("Zone Code",ZoneCode_P);
+      BinContent_LT.SETRANGE("Item No.",ItemNo_P);
+      BinContent_LT.SETRANGE("Variant Code",ItemVariant_P);
+      IF BinContent_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          PhysicalInventory_L += CalcPhysicalInventory(BinContent_LT."Item No.",
+                                                       BinContent_LT."Variant Code",
+                                                       BinContent_LT."Location Code",
+                                                       BinContent_LT."Zone Code",
+                                                       BinContent_LT."Bin Code",
+                                                       FALSE);
+        UNTIL BinContent_LT.NEXT = 0;
+
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETRANGE("Location Code",LocationCode_P);
+      WarehouseShipmentLine_LT.SETRANGE("Zone for Picking",ZoneCode_P);
+      WarehouseShipmentLine_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseShipmentLine_LT.SETRANGE("Variant Code",ItemVariant_P);
+      WarehouseShipmentLine_LT.SETFILTER("Assigned User ID",'<>%1','');   //alle WA's die bereits gestartet sind
+      IF WarehouseShipmentLine_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          WarehouseShipmentLine_LT.CALCFIELDS("Quantity in Package");
+
+          WhseQuantity_L := WhseQuantity_L +
+                            (WarehouseShipmentLine_LT."Qty. Outstanding" - WarehouseShipmentLine_LT."Quantity in Package");
+
+        UNTIL WarehouseShipmentLine_LT.NEXT = 0;
+
+      QtyInZone_RP := PhysicalInventory_L - WhseQuantity_L;
+    END;
+
+    PROCEDURE CalcOutstQtyToPickForWhseShptL@1117300017(WhseShipmentDocumentNo_P@1117300000 : Code[20];ItemNo_P@1117300001 : Code[20];VariantCode_P@1117300002 : Code[10]) : Decimal;
+    VAR
+      WarehouseShipmentLine_LT@1117300003 : Record 7321;
+      PackageLine_LT@1117300004 : Record 5079416;
+    BEGIN
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETCURRENTKEY("No.","Item No.","Variant Code");
+      WarehouseShipmentLine_LT.SETFILTER("No.",WhseShipmentDocumentNo_P);
+      WarehouseShipmentLine_LT.SETFILTER("Item No.",ItemNo_P);
+      WarehouseShipmentLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      WarehouseShipmentLine_LT.CALCSUMS("Qty. Outstanding");
+
+      EXIT(WarehouseShipmentLine_LT."Qty. Outstanding");
+    END;
+
+    PROCEDURE CalcQtyPickedForWhseShptLine@1117300006(WhseShipmentDocumentNo_P@1117300000 : Code[20];ItemNo_P@1117300001 : Code[20];VariantCode_P@1117300002 : Code[10]) : Decimal;
+    VAR
+      WarehouseShipmentLine_LT@1117300003 : Record 7321;
+      PackageLine_LT@1117300004 : Record 5079416;
+    BEGIN
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETCURRENTKEY("No.","Item No.","Variant Code");
+      WarehouseShipmentLine_LT.SETFILTER("No.",WhseShipmentDocumentNo_P);
+      WarehouseShipmentLine_LT.SETFILTER("Item No.",ItemNo_P);
+      WarehouseShipmentLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      WarehouseShipmentLine_LT.CALCSUMS("Qty. Outstanding");
+
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Shipment No.","Item No.","Variant Code");
+      PackageLine_LT.SETFILTER("Shipment No.",WhseShipmentDocumentNo_P);
+      PackageLine_LT.SETFILTER("Item No.",ItemNo_P);
+      PackageLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      PackageLine_LT.CALCSUMS(Quantity);
+
+      EXIT(WarehouseShipmentLine_LT."Qty. Outstanding" - PackageLine_LT.Quantity);
+    END;
+
+    PROCEDURE CalcPickedQtyForWhseShptL@1117300014(WhseShipmentDocumentNo_P@1117300002 : Code[20];ItemNo_P@1117300001 : Code[20];VariantCode_P@1117300000 : Code[10]) : Decimal;
+    VAR
+      PackageLine_LT@1117300003 : Record 5079416;
+    BEGIN
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Shipment No.","Item No.","Variant Code");
+      PackageLine_LT.SETFILTER("Shipment No.",WhseShipmentDocumentNo_P);
+      PackageLine_LT.SETFILTER("Item No.",ItemNo_P);
+      PackageLine_LT.SETFILTER("Variant Code",VariantCode_P);
+      PackageLine_LT.CALCSUMS(Quantity);
+
+      EXIT(PackageLine_LT.Quantity);
+    END;
+
+    PROCEDURE "<<<---Picking---<<<"@1117300005();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Package--->>>"@1117300018();
+    BEGIN
+    END;
+
+    PROCEDURE CalcPackageLineQty@1117300020(VAR PackageLine_PT@1117300000 : Record 5079416) : Decimal;
+    BEGIN
+      PackageLine_PT.CALCFIELDS(Quantity);
+      EXIT(PackageLine_PT.Quantity);
+    END;
+
+    PROCEDURE CalcPackageLineItemFilterQty@1117300022(VAR PackageHeaderNo_P@1117300000 : Code[20];ItemNo_P@1117300002 : Code[20];ItemVariant_P@1117300003 : Code[10]) : Decimal;
+    VAR
+      PackageLine_LT@1117300001 : Record 5079416;
+    BEGIN
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Document No.","Item No.","Variant Code");
+      PackageLine_LT.SETRANGE("Document No.",PackageHeaderNo_P);
+      PackageLine_LT.SETRANGE("Item No.",ItemNo_P);
+      PackageLine_LT.SETRANGE("Variant Code",ItemVariant_P);
+
+      PackageLine_LT.CALCFIELDS(Quantity);
+      EXIT(PackageLine_LT.Quantity);
+    END;
+
+    PROCEDURE "<<<---Package---<<<"@1117300019();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Warenausgang--->>>"@1117300025();
+    BEGIN
+    END;
+
+    PROCEDURE NoOfWhsePickingNotStarted@1117300029(VAR WarehouseShipmentHeader_PT@1117300000 : Record 7320;VAR BEWarehouseSetup_GT@1117300004 : Record 5232650);
+    VAR
+      WarehouseShipmentHeader_LT@1117300001 : Record 7320;
+      PackageHeader_LT@1117300003 : Record 5079415;
+      DialogMgt_LC@1117300002 : Codeunit 5232540;
+    BEGIN
+      WarehouseShipmentHeader_LT.RESET;
+      //!!WarehouseShipmentHeader_LT.setcurrentkey();
+      WarehouseShipmentHeader_LT.SETRANGE(Status,WarehouseShipmentHeader_LT.Status::Released);
+      WarehouseShipmentHeader_PT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.COUNT,'');
+      IF WarehouseShipmentHeader_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+          PackageHeader_LT.RESET;
+          PackageHeader_LT.SETCURRENTKEY("Shipment No.");
+          PackageHeader_LT.SETRANGE("Shipment No.",WarehouseShipmentHeader_LT."No.");
+          IF PackageHeader_LT.ISEMPTY THEN BEGIN
+            WarehouseShipmentHeader_PT := WarehouseShipmentHeader_LT;
+            IF WarehouseShipmentHeader_PT.INSERT THEN;
+          END;
+        UNTIL WarehouseShipmentHeader_LT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE NoOfWhsePickingStarted@1117300030(VAR WarehouseShipmentHeader_PT@1117300001 : Record 7320;VAR BEWarehouseSetup_GT@5232650 : Record 5232650);
+    VAR
+      WarehouseShipmentHeader_LT@1117300000 : Record 7320;
+      PackageHeader_LT@1117300003 : Record 5079415;
+      DialogMgt_LC@1117300002 : Codeunit 5232540;
+    BEGIN
+      WarehouseShipmentHeader_LT.RESET;
+      //!!WarehouseShipmentHeader_LT.setcurrentkey();
+      WarehouseShipmentHeader_LT.SETRANGE(Status,WarehouseShipmentHeader_LT.Status::Released);
+      WarehouseShipmentHeader_PT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.COUNT,'');
+      IF WarehouseShipmentHeader_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+          PackageHeader_LT.RESET;
+          PackageHeader_LT.SETCURRENTKEY("Shipment No.");
+          PackageHeader_LT.SETRANGE("Shipment No.",WarehouseShipmentHeader_LT."No.");
+          IF NOT PackageHeader_LT.ISEMPTY THEN BEGIN
+            WarehouseShipmentHeader_PT := WarehouseShipmentHeader_LT;
+            IF WarehouseShipmentHeader_PT.INSERT THEN;
+          END;
+        UNTIL WarehouseShipmentHeader_LT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE NoOfWhseSetReadyNotReady@1117300031(VAR WarehouseShipmentHeader_PT@1117300001 : Record 7320;VAR BEWarehouseSetup_GT@5232650 : Record 5232650);
+    VAR
+      WarehouseShipmentHeader_LT@1117300004 : Record 7320;
+      PackageHeader_LT@1117300003 : Record 5079415;
+      PackageLine_LT@1117300005 : Record 5079416;
+      DialogMgt_LC@1117300002 : Codeunit 5232540;
+    BEGIN
+      WarehouseShipmentHeader_LT.RESET;
+      //!!WarehouseShipmentHeader_LT.setcurrentkey();
+      WarehouseShipmentHeader_LT.SETRANGE(Status,WarehouseShipmentHeader_LT.Status::Released);
+      WarehouseShipmentHeader_PT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      //!!WarehouseShipmentHeader_PT.SETRANGE("Scan Complete",TRUE);
+      DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.COUNT,'');
+      IF WarehouseShipmentHeader_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+          PackageLine_LT.RESET;
+          PackageLine_LT.SETCURRENTKEY("Shipment No.");
+          PackageLine_LT.SETRANGE("Shipment No.",WarehouseShipmentHeader_LT."No.");
+          IF PackageLine_LT.ISEMPTY THEN BEGIN
+            WarehouseShipmentHeader_PT := WarehouseShipmentHeader_LT;
+            IF WarehouseShipmentHeader_PT.INSERT THEN;
+          END;
+        UNTIL WarehouseShipmentHeader_LT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE "<<<---Warenausgang---<<<"@1117300028();
+    BEGIN
+    END;
+
+    PROCEDURE ">>>---Statistik--->>>"@1117300032();
+    BEGIN
+    END;
+
+    PROCEDURE WhseDayStatistic@1117300034(VAR PostedWhseShipmentHeader_PT@1117300006 : Record 7322;VAR PackageHeader_PT@1117300000 : Record 5079415;VAR BEWarehouseSetup_GT@5232650 : Record 5232650);
+    VAR
+      PackageHeader_LT@1117300001 : Record 5079415;
+      PackageHeaderArchive_LT@1117300002 : Record 5079423;
+      PostedWhseShipmentHeader_LT@1117300003 : Record 7322;
+      DialogMgt_LC@1117300004 : Codeunit 5232540;
+    BEGIN
+      //!!  PackageHeader_PT --> TEMP REC
+      //!!  PostedWhseShipmentHeader_PT --> TEMP REC
+
+      PackageHeader_LT.RESET;
+      PackageHeader_LT.SETFILTER("Created Date",BEWarehouseSetup_GT.GETFILTER("Date Filter"));
+      //!!PackageHeader_LT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      IF PackageHeader_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(PackageHeader_LT.COUNT,'');
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+
+            CLEAR(PackageHeader_PT);
+            PackageHeader_PT.INIT;
+            PackageHeader_PT.TRANSFERFIELDS(PackageHeader_LT);
+
+            PackageHeader_PT.INSERT;
+          UNTIL PackageHeader_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      PackageHeaderArchive_LT.RESET;
+      PackageHeaderArchive_LT.SETFILTER("Created Date",BEWarehouseSetup_GT.GETFILTER("Date Filter"));
+      //!!PackageHeaderArchive_LT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      IF PackageHeaderArchive_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(PackageHeaderArchive_LT.COUNT,'');
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+
+            CLEAR(PackageHeader_PT);
+            PackageHeader_PT.INIT;
+            PackageHeader_PT.TRANSFERFIELDS(PackageHeaderArchive_LT);
+
+            PackageHeader_PT.INSERT;
+          UNTIL PackageHeaderArchive_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      PostedWhseShipmentHeader_LT.RESET;
+      PostedWhseShipmentHeader_LT.SETFILTER("Posting Date",BEWarehouseSetup_GT.GETFILTER("Date Filter"));
+      PostedWhseShipmentHeader_LT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+      IF PostedWhseShipmentHeader_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(PostedWhseShipmentHeader_LT.COUNT,'');
+          REPEAT
+            DialogMgt_LC.UpdateDialog(1);
+
+            CLEAR(PostedWhseShipmentHeader_PT);
+            PostedWhseShipmentHeader_PT.INIT;
+            PostedWhseShipmentHeader_PT.TRANSFERFIELDS(PostedWhseShipmentHeader_LT);
+            PostedWhseShipmentHeader_PT.INSERT;
+          UNTIL PostedWhseShipmentHeader_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE "<<<---Statistik---<<<"@1117300033();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna KWE 25.07.2019 - Fkt. "CalcValues" aus PAG7374 ausgelagert
+    }
+    END.
+  }
+}
+

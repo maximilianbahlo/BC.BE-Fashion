@@ -1,0 +1,37 @@
+﻿OBJECT Codeunit 92012 Library - EDI FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.07.19;
+    Time=15:38:19;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryRandom_GC@5079201 : Codeunit 130440;
+      LibraryUtility_GC@5079200 : Codeunit 131000;
+
+    PROCEDURE CreateEDIPartner@5079202(VAR EDIPartner_PT@5079200 : Record 5407700);
+    BEGIN
+      // beterna SKe 05.07.2019
+      // EDI Partner anlegen
+      EDIPartner_PT.INIT;
+      EDIPartner_PT.Code := LibraryUtility_GC.GenerateRandomCode(EDIPartner_PT.FIELDNO(Code),DATABASE::"EDI Partner");
+      EDIPartner_PT.INSERT;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 05.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

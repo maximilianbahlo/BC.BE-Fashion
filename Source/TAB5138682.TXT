@@ -1,0 +1,48 @@
+﻿OBJECT Table 5138682 Property Text Class
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001);
+             END;
+
+    CaptionML=[DEU=Eigenschaft Textklasse;
+               ENU=Property Text Class];
+    LookupPageID=Page5138713;
+    DrillDownPageID=Page5138713;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank YES }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,141 @@
+﻿OBJECT Page 5232722 Fashion Document Source Tables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Dokumente Herkunftstabelle;
+               ENU=Fashion Document Source Tables];
+    SourceTable=Table5232724;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       GetTableCaption;
+                       IsNotEmbed_G := "Document Storage Type" <> "Document Storage Type"::Embedded;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079212 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079211 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fashion Dok. Herkunftstabelle;
+                                 ENU=Fashion Doc. Source Tables] }
+      { 5079210 ;2   ;Action    ;
+                      Name=DocTypes;
+                      CaptionML=[DEU=Dokumentenarten;
+                                 ENU=Fashion Document Types];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AssemblyBOM;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FashionDocTypesAssigned_LT@5079201 : Record 5232723;
+                                 FashionDocTypesAssigned_LP@5079200 : Page 5232723;
+                               BEGIN
+                                 IF "Source Table No." = 0 THEN
+                                   EXIT;
+
+                                 FashionDocTypesAssigned_LT.RESET;
+                                 FashionDocTypesAssigned_LT.FILTERGROUP(2);
+                                 FashionDocTypesAssigned_LT.SETRANGE("Source Table","Source Table No.");
+                                 FashionDocTypesAssigned_LT.FILTERGROUP(0);
+                                 FashionDocTypesAssigned_LP.SETTABLEVIEW(FashionDocTypesAssigned_LT);
+                                 FashionDocTypesAssigned_LP.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Table No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                Name=TableCaption;
+                CaptionML=[DEU=Tabellenname;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Path per Record Key";
+                Editable=IsNotEmbed_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Document Storage Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Path for Attachments";
+                Editable=IsNotEmbed_G }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Save with original file name" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Show Colour Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Show Output Sequence" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Use Media on Source Table" }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Delete Tenant Media Blob" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TableCaption_G@5079200 : Text[250];
+      IsNotEmbed_G@50001 : Boolean;
+
+    PROCEDURE GetTableCaption@5079205();
+    VAR
+      Object_LT@5079200 : Record 2000000001;
+    BEGIN
+      CLEAR(TableCaption_G);
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      Object_LT.SETRANGE(ID,"Source Table No.");
+      IF Object_LT.FINDFIRST THEN BEGIN
+        Object_LT.CALCFIELDS(Caption);
+        TableCaption_G := Object_LT.Caption;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Erstellt für FDOC
+    }
+    END.
+  }
+}
+

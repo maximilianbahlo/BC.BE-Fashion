@@ -1,0 +1,270 @@
+﻿OBJECT Page 5079429 Prod. BOM Variant Sub.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,BOM,KBS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SaveValues=Yes;
+    MultipleNewLines=Yes;
+    InsertAllowed=No;
+    SourceTable=Table99000772;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Production BOM No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ControlsOnFormat;
+                     END;
+
+    OnNewRecord=BEGIN
+                  Type := xRec.Type;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5079236 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079235 ;1   ;ActionGroup;
+                      CaptionML=[DEU=K&omponente;
+                                 ENU=&Component] }
+      { 5079234 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowComment;
+                               END;
+                                }
+      { 5079233 ;2   ;Action    ;
+                      CaptionML=[DEU=Verwendung;
+                                 ENU=Where-Used];
+                      Image=ApplicationWorksheet;
+                      OnAction=BEGIN
+                                 ShowWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079232;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079231;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079230;2;Field     ;
+                SourceExpr=Type;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Model No.";
+                Visible=FALSE;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079300;2;Field     ;
+                SourceExpr="Model No. 2" }
+
+    { 5079228;2;Field     ;
+                CaptionML=[DEU=Modell Variante;
+                           ENU=Model Variant];
+                SourceExpr="Model Variant";
+                Visible=FALSE }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Prod. BOM Line No. Base";
+                Visible=FALSE }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Model Size Run" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Model Size" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Model Colour" }
+
+    { 5079222;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="No.";
+                LookupPageID=Item List;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079301;2;Field     ;
+                SourceExpr="No. 2" }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079220;2;Field     ;
+                CaptionML=[DEU=Komponente Variantencode;
+                           ENU=Component Variant Code];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Ingredient Size Run" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Ingredient Size" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Ingredient Colour" }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Position;
+                Visible=FALSE }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Quantity;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Will Be Provided" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Ingredient Vendor No.";
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Ingredient Vendor Item No.";
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Calculation Formula";
+                Visible=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Length;
+                Visible=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Width;
+                Visible=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Depth;
+                Visible=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Weight;
+                Visible=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Quantity per";
+                Visible=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Unit of Measure Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Scrap %";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Routing Link Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Starting Date";
+                Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Ending Date";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Emphasize_G@5079200 : Boolean INDATASET;
+
+    PROCEDURE ShowComment@5079204();
+    VAR
+      ProdOrderCompComment_LT@5079200 : Record 99000776;
+    BEGIN
+      ProdOrderCompComment_LT.SETRANGE("Production BOM No.","Production BOM No.");
+      ProdOrderCompComment_LT.SETRANGE("BOM Line No.","Line No.");
+      ProdOrderCompComment_LT.SETRANGE("Version Code","Version Code");
+
+      PAGE.RUN(PAGE::"Prod. Order BOM Cmt. Sheet",ProdOrderCompComment_LT);
+    END;
+
+    PROCEDURE ShowWhereUsed@5079203();
+    VAR
+      Item_LT@5079202 : Record 27;
+      ProdBomHeader_LT@5079201 : Record 99000771;
+      ProdBOMWhereUsed_LP@5079200 : Page 99000811;
+    BEGIN
+      IF Type = Type::" " THEN
+        EXIT;
+
+      CASE Type OF
+        Type::Item:
+          BEGIN
+            Item_LT.GET("No.");
+            ProdBOMWhereUsed_LP.SetItem(Item_LT,WORKDATE);
+          END;
+        Type::"Production BOM":
+          BEGIN
+            ProdBomHeader_LT.GET("No.");
+            ProdBOMWhereUsed_LP.SetProdBOM(ProdBomHeader_LT,WORKDATE);
+          END;
+      END;
+      ProdBOMWhereUsed_LP.RUNMODAL;
+      CLEAR(ProdBOMWhereUsed_LP);
+    END;
+
+    PROCEDURE WithOutBasePositions@5079202(WithOut_P@5079200 : Boolean);
+    BEGIN
+      IF WithOut_P THEN
+        SETRANGE("Base BOM",FALSE)
+      ELSE
+        SETRANGE("Base BOM");
+    END;
+
+    PROCEDURE UpdateSubPage@5079201();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ControlsOnFormat@5079200();
+    BEGIN
+      Emphasize_G := "Base BOM";
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,94 @@
+﻿OBJECT Table 5232612 Notification Use Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,NOT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benachrichtigung Verwendung Einrichtung;
+               ENU=Notification Use Setup];
+    LookupPageID=Page5407547;
+    DrillDownPageID=Page5407547;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Type of Use         ;Option        ;OnValidate=BEGIN
+                                                                IF ("Type of Use" = "Type of Use"::"5") AND ("Page No. to Show Rec in NAV" = 0) THEN
+                                                                  "Page No. to Show Rec in NAV" := 674; // Page "Job Queue Log Entries"
+                                                              END;
+
+                                                   CaptionML=[DEU=Art der Verwendung;
+                                                              ENU=Type of Use];
+                                                   OptionCaptionML=[DEU=" ,Aufgabenwarteschlange,Webshop";
+                                                                    ENU=" ,Job Queue,Webshop"];
+                                                   OptionString=[ ,Job Queue,Webshop] }
+    { 20  ;   ;Notification Template Code;Code10  ;TableRelation="Notification Template Header";
+                                                   CaptionML=[DEU=Benachrichtigung Vorlage Code;
+                                                              ENU=Notification Template Code] }
+    { 30  ;   ;Active              ;Boolean       ;CaptionML=[DEU=Ist Aktiv;
+                                                              ENU=Active] }
+    { 40  ;   ;Typ of Sending      ;Option        ;CaptionML=[DEU=Art der Versendung;
+                                                              ENU=Typ of Sending];
+                                                   OptionCaptionML=[DEU=Interne Benachrichtigung,E-Mail,Interne Benachrichtigung & E-Mail;
+                                                                    ENU=Internal NOT,E-Mail,Internal NOT & E-Mail];
+                                                   OptionString=Internal NOT,E-Mail,Internal NOT & E-Mail }
+    { 50  ;   ;Page No. to Show Rec in NAV;Integer;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
+                                                   CaptionML=[DEU=Page Nr. für Anzeige Datensatz im NAV;
+                                                              ENU=Page No. to Show Rec in NAV] }
+    { 60  ;   ;Sender User ID      ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   CaptionML=[DEU=Sender Benutzer ID;
+                                                              ENU=Sender User ID] }
+    { 100 ;   ;No. of Receipents   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Not. Temp. Receip. assigned" WHERE (Notification Template Code=FIELD(Notification Template Code)));
+                                                   CaptionML=[DEU=Anzahl Empfänger;
+                                                              ENU=No. of Receipents];
+                                                   Editable=No }
+    { 110 ;   ;Notification Template Desc.;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Notification Template Header".Description WHERE (Code=FIELD(Notification Template Code)));
+                                                   CaptionML=[DEU=Benachrichtigung Vorlage Beschreibung;
+                                                              ENU=Notification Template Desc.];
+                                                   Editable=No }
+    { 120 ;   ;Page Name to Show Rec in NAV;Text80;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Page),
+                                                                                                                Object ID=FIELD(Page No. to Show Rec in NAV)));
+                                                   CaptionML=[DEU=Page Name für Anzeige Datensatz im NAV;
+                                                              ENU=Page Name to Show Rec in NAV];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Type of Use                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SEND@5079200(RecRef_P@5079200 : RecordRef);
+    VAR
+      NotificationTemplateHeader_LT@5079202 : Record 5232610;
+      CommentLine_LTT@5079201 : TEMPORARY Record 97;
+    BEGIN
+      NotificationTemplateHeader_LT.SendNOT(Code,RecRef_P,CommentLine_LTT);
+    END;
+
+    BEGIN
+    {
+      !!! Achtung: Für weitere Verwendungen muss das Optionsfeld "Type of Use" erweitert werden und entsprechend die Programmierung in dem Prozess integriert werden!!!
+      BEDAV SF 16.02.16 Type of Use erw. um Webshop
+      beterna FN TB 03.05.18 #1123 Feld "Code" auf 10 Zeichen verkürzt
+                                   Feld "Page Name to Show Rec in NAV" auf Text 80 geändert
+                                   TableRelation/LookUp von Feldern "Page No. to Show Rec in NAV", "Page Name to Show Rec in NAV" auf AllObjWithCaption geändert
+    }
+    END.
+  }
+}
+

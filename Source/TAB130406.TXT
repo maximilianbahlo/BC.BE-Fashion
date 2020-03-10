@@ -2,45 +2,31 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
   PROPERTIES
   {
     ReplicateData=No;
-    CaptionML=[DEU=CAL Test Coverage Map;
-               ENU=CAL Test Coverage Map];
     LookupPageID=Page130408;
     DrillDownPageID=Page130408;
   }
   FIELDS
   {
-    { 1   ;   ;Test Codeunit ID    ;Integer       ;CaptionML=[DEU=Test Codeunit ID;
-                                                              ENU=Test Codeunit ID] }
-    { 2   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Object Type;
-                                                              ENU=Object Type];
-                                                   OptionCaptionML=[DEU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query;
-                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query];
-                                                   OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query }
-    { 3   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Object ID;
-                                                              ENU=Object ID] }
+    { 1   ;   ;Test Codeunit ID    ;Integer        }
+    { 2   ;   ;Object Type         ;Option        ;OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query }
+    { 3   ;   ;Object ID           ;Integer        }
     { 4   ;   ;Object Name         ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Object.Name WHERE (Type=FIELD(Object Type),
                                                                                          ID=FIELD(Object ID)));
-                                                   CaptionML=[DEU=Object Name;
-                                                              ENU=Object Name];
                                                    Editable=No }
     { 5   ;   ;Hit by Test Codeunits;Integer      ;FieldClass=FlowField;
                                                    CalcFormula=Count("CAL Test Coverage Map" WHERE (Object Type=FIELD(Object Type),
-                                                                                                    Object ID=FIELD(Object ID)));
-                                                   CaptionML=[DEU=Hit by Test Codeunits;
-                                                              ENU=Hit by Test Codeunits] }
+                                                                                                    Object ID=FIELD(Object ID))) }
     { 6   ;   ;Test Codeunit Name  ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Object.Name WHERE (Type=CONST(Codeunit),
                                                                                          ID=FIELD(Test Codeunit ID)));
-                                                   CaptionML=[DEU=Test Codeunit Name;
-                                                              ENU=Test Codeunit Name];
                                                    Editable=No }
   }
   KEYS

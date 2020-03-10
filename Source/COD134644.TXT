@@ -1,0 +1,239 @@
+﻿OBJECT Codeunit 134644 Product Videos Buffer Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Product Video]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryApplicationArea@1006 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+
+    LOCAL PROCEDURE Initialize@10();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Product Videos Buffer Test");
+      LibraryApplicationArea.EnableFoundationSetup;
+      ProductVideoCategory.DELETEALL;
+      AssistedSetup.DELETEALL;
+    END;
+
+    [Test]
+    PROCEDURE NoRecsAreLoadedWhenProductVideoCategoryTableIsEmpty@7();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+    BEGIN
+      // [Scenario] No records are loaded in the Product Video Buffer when the Product Video Category table is empty.
+
+      // [GIVEN] An empty Product Video Category table
+      Initialize;
+      AssistedSetup.Initialize;
+      ProductVideoCategory.DELETEALL;
+
+      // [WHEN] InitBuffer is called
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] No records are loaded to the Product Videos Buffer table
+      Assert.RecordIsEmpty(TempProductVideoBuffer);
+    END;
+
+    [Test]
+    PROCEDURE NoRecsAreLoadedWhenAssistedSetupVideoUrlIsEmpty@20();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+    BEGIN
+      // [Scenario] No records are loaded in the Product Video Buffer when the Assisted Setup records do not have a Video Url defined.
+
+      // [GIVEN] An Assisted Setup record where Video Url is '' and a Product Video Category entry for that Assisted Setup
+      Initialize;
+      CreateAssistedSetup(AssistedSetup);
+      AssistedSetup."Video Url" := '';
+      AssistedSetup.MODIFY;
+      CreateProductVideoCategory(ProductVideoCategory,AssistedSetup."Page ID",ProductVideoCategory.Category::Sales,'');
+
+      // [WHEN] InitBuffer is called
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] No records are loaded to the Product Videos Buffer table
+      Assert.RecordIsEmpty(TempProductVideoBuffer);
+    END;
+
+    [Test]
+    PROCEDURE RecIsLoadedWhenAssistedSetupVideoUrlNotEmpty@23();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+    BEGIN
+      // [Scenario] Records is loaded in the Product Video Buffer when the Assisted Setup records have a Video Url defined.
+
+      // [GIVEN] An Assisted Setup record where Video Url is not '' and a Product Video Category entry for that Assisted Setup
+      Initialize;
+      CreateAssistedSetup(AssistedSetup);
+      CreateProductVideoCategory(ProductVideoCategory,AssistedSetup."Page ID",ProductVideoCategory.Category::Sales,'');
+
+      // [WHEN] InitBuffer is called
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] Record is loaded to the Product Videos Buffer table
+      Assert.RecordIsNotEmpty(TempProductVideoBuffer);
+      Assert.RecordCount(TempProductVideoBuffer,2);
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,0,FORMAT(ProductVideoCategory.Category::Sales),'',0);
+
+      TempProductVideoBuffer.NEXT;
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,AssistedSetup."Page ID",AssistedSetup.Name,AssistedSetup."Video Url",1);
+    END;
+
+    [Test]
+    PROCEDURE AlternateTitleInProductVideoCategoryOverridesAssistedSetupNameFieldValue@30();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+      AlternateTitle@1003 : Text[250];
+    BEGIN
+      // [Scenario] When an Alternate Title is defined on the Product Video Category, it is used in the Product Videos Buffer record
+      // instead of the Name field value from the Assisted Setup table.
+
+      // [GIVEN] An Assisted Setup record where Video Url is not '' and a Product Video Category entry for that Assisted Setup where an
+      // Alternate Title is defined
+      Initialize;
+      CreateAssistedSetup(AssistedSetup);
+      AlternateTitle := LibraryUtility.GenerateGUID;
+      CreateProductVideoCategory(ProductVideoCategory,AssistedSetup."Page ID",ProductVideoCategory.Category::Sales,AlternateTitle);
+
+      // [WHEN] InitBuffer is called
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] AlternateTitle is set on the Product Video Buffer table record
+      Assert.RecordIsNotEmpty(TempProductVideoBuffer);
+      TempProductVideoBuffer.NEXT;
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,AssistedSetup."Page ID",AlternateTitle,AssistedSetup."Video Url",1);
+    END;
+
+    [Test]
+    PROCEDURE AssistedSetupCanBeInMultipleCategories@42();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      ProductVideoCategory2@1003 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+    BEGIN
+      // [Scenario] AssistedSetup video can be part of more than one category
+
+      // [GIVEN] An Assisted Setup record where Video Url is not '' and two Product Video Category entries for that Assisted Setup
+      Initialize;
+      CreateAssistedSetup(AssistedSetup);
+      CreateProductVideoCategory(ProductVideoCategory,AssistedSetup."Page ID",ProductVideoCategory.Category::Sales,'');
+      CreateProductVideoCategory(ProductVideoCategory2,AssistedSetup."Page ID",ProductVideoCategory2.Category::Setup,'');
+
+      // [WHEN] InitBuffer is called
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] Record is loaded to the Product Videos Buffer table
+      Assert.RecordIsNotEmpty(TempProductVideoBuffer);
+      Assert.RecordCount(TempProductVideoBuffer,4);
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,0,FORMAT(ProductVideoCategory.Category::Sales),'',0);
+      TempProductVideoBuffer.NEXT;
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,AssistedSetup."Page ID",AssistedSetup.Name,AssistedSetup."Video Url",1);
+      TempProductVideoBuffer.NEXT;
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,0,FORMAT(ProductVideoCategory.Category::Setup),'',0);
+      TempProductVideoBuffer.NEXT;
+      ValidateProductVideoBufferRecord(TempProductVideoBuffer,AssistedSetup."Page ID",AssistedSetup.Name,AssistedSetup."Video Url",1);
+    END;
+
+    [Test]
+    PROCEDURE FilteredProductVideoBufferCanBeBuilt@49();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+      AssistedSetup2@1003 : Record 1803;
+      ProductVideoCategory@1001 : Record 1471;
+      ProductVideoCategory2@1004 : Record 1471;
+      TempProductVideoBuffer@1002 : TEMPORARY Record 1470;
+    BEGIN
+      // [Scenario] Filtered Product Video Buffer can built be passing in the category to the InitBuffer method
+
+      // [GIVEN] Assisted Setup records in two different categories
+      Initialize;
+      CreateAssistedSetup(AssistedSetup);
+      CreateAssistedSetup(AssistedSetup2);
+      CreateProductVideoCategory(ProductVideoCategory,AssistedSetup."Page ID",
+        ProductVideoCategory.Category::"Finance & Bookkeeping",'');
+      CreateProductVideoCategory(ProductVideoCategory2,AssistedSetup2."Page ID",
+        ProductVideoCategory2.Category::"Inventory Management",'');
+
+      // [WHEN] InitBuffer is called with " "category, all records are returned
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::" ");
+
+      // [THEN] Empty record set is returned
+      Assert.RecordIsNotEmpty(TempProductVideoBuffer);
+      Assert.RecordCount(TempProductVideoBuffer,4);
+
+      // [WHEN] InitBuffer is called with a category that has no videos
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::Setup);
+
+      // [THEN] Empty record set is returned
+      Assert.RecordIsEmpty(TempProductVideoBuffer);
+
+      // [WHEN] InitBuffer is called with a category that has no videos
+      TempProductVideoBuffer.InitBuffer(TempProductVideoBuffer,ProductVideoCategory.Category::"Finance & Bookkeeping");
+
+      // [THEN] Filtered record set is returned
+      Assert.RecordIsNotEmpty(TempProductVideoBuffer);
+      Assert.RecordCount(TempProductVideoBuffer,2);
+    END;
+
+    LOCAL PROCEDURE CreateAssistedSetup@11(VAR AssistedSetup@1000 : Record 1803);
+    VAR
+      AssistedSetup2@1002 : Record 1803;
+    BEGIN
+      IF AssistedSetup2.FINDLAST THEN;
+      CLEAR(AssistedSetup);
+      AssistedSetup."Page ID" := AssistedSetup2."Page ID" + 1;
+      AssistedSetup."Video Url" := LibraryUtility.GenerateGUID;
+      AssistedSetup.Name := LibraryUtility.GenerateGUID;
+      AssistedSetup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateProductVideoCategory@12(VAR ProductVideoCategory@1000 : Record 1471;AssistedSetupId@1001 : Integer;Category@1002 : Option;AlternateTitle@1003 : Text[250]);
+    BEGIN
+      CLEAR(ProductVideoCategory);
+      ProductVideoCategory."Assisted Setup ID" := AssistedSetupId;
+      ProductVideoCategory.Category := Category;
+      ProductVideoCategory."Alternate Title" := AlternateTitle;
+      ProductVideoCategory.INSERT;
+    END;
+
+    LOCAL PROCEDURE ValidateProductVideoBufferRecord@34(VAR ProductVideoBuffer@1000 : Record 1470;ExpectedAssistedSetupId@1001 : Integer;ExpectedTitle@1002 : Text[250];ExpectedVideoUrl@1003 : Text[250];ExpectedIndentation@1004 : Integer);
+    BEGIN
+      ProductVideoBuffer.TESTFIELD("Assisted Setup ID",ExpectedAssistedSetupId);
+      ProductVideoBuffer.TESTFIELD(Title,ExpectedTitle);
+      ProductVideoBuffer.TESTFIELD("Video Url",ExpectedVideoUrl);
+      ProductVideoBuffer.TESTFIELD(Indentation,ExpectedIndentation);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,80 @@
+﻿OBJECT Page 5407762 EDI Item Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Artikel Information;
+               ENU=EDI Item Information];
+    SourceTable=Table5079220;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       IF ItemVariant_GT.GET("Item No.","Variant Code") THEN;
+                       IF Item_GT.GET("Item No.") THEN;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                CaptionML=[DEU=EAN;
+                           ENU=Code];
+                SourceExpr=Code }
+
+    { 1117300002;1;Field  ;
+                SourceExpr="Item No.";
+                Visible=false }
+
+    { 1117300011;1;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300010;1;Field  ;
+                SourceExpr="Vendor Item No.";
+                Visible=False }
+
+    { 1117300008;1;Field  ;
+                CaptionML=[DEU=Artikelkategorie;
+                           ENU=Item Category];
+                SourceExpr=Item_GT."Item Category Code";
+                TableRelation="Item Category".Code }
+
+    { 1117300003;1;Field  ;
+                CaptionML=[DEU=Marke;
+                           ENU=Brand];
+                SourceExpr=Item_GT.Brand;
+                TableRelation="Brands Assigned"."Brand Code" WHERE (Vendor No.=FIELD(Vendor No.)) }
+
+    { 1117300004;1;Field  ;
+                CaptionML=[DEU=Größengang;
+                           ENU=Size Run];
+                SourceExpr=ItemVariant_GT."Size Run" }
+
+    { 1117300005;1;Field  ;
+                CaptionML=[DEU=Größe;
+                           ENU=Size];
+                SourceExpr=ItemVariant_GT.Size }
+
+    { 1117300006;1;Field  ;
+                CaptionML=[DEU=Farbcode;
+                           ENU=Colour Code];
+                SourceExpr=ItemVariant_GT.Colour }
+
+  }
+  CODE
+  {
+    VAR
+      ItemVariant_GT@1117300000 : Record 5401;
+      Item_GT@1117300001 : Record 27;
+
+    BEGIN
+    END.
+  }
+}
+

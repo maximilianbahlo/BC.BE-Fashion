@@ -1,0 +1,93 @@
+﻿OBJECT Page 5138688 Model Procedure Calender
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Modellvorgang Kalender;
+               ENU=Model Procedur Calender];
+    SourceTable=Table5138678;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF NOT Item_LT.GET("Item No.") THEN
+                         Item_LT.INIT;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Due Date" }
+
+    { 1000000010;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1000000016;2;Field  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Item_LT.Description;
+                Editable=FALSE }
+
+    { 1000000018;2;Field  ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr=Item_LT."Description 2";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr=Status }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Preparation Date";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Responsibility }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Item_LT@1119402000 : Record 27;
+
+    BEGIN
+    END.
+  }
+}
+

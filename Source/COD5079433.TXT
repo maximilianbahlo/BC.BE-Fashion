@@ -1,0 +1,122 @@
+﻿OBJECT Codeunit 5079433 WMS Management Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.19;
+    Time=09:24:36;
+    Version List=FN14.02,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetIsHandled_FN@5079201(VAR IsHandled_P@5079200 : Boolean);
+    BEGIN
+      // beterna CLI 21.03.19
+      IsHandled_P := TRUE;
+    END;
+
+    PROCEDURE CheckWhseEmployee_FN@5079200(VAR IsHandled_P@5079201 : Boolean) : Boolean;
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+    BEGIN
+      // beterna CLI 21.03.19
+      FashionSetup_LT.GET;
+      IF NOT FashionSetup_LT."Check Warehouse Employee" THEN
+        IsHandled_P := TRUE;
+    END;
+
+    PROCEDURE LocationIsAllowed_FN@5079202(VAR LocationIsAllowed_P@5079200 : Boolean);
+    VAR
+      FashionSetup_LT@5079201 : Record 5079200;
+    BEGIN
+      // beterna CLI 15.05.19
+      FashionSetup_LT.GET;
+      IF NOT FashionSetup_LT."Check Warehouse Employee" THEN
+        LocationIsAllowed_P := TRUE;
+    END;
+
+    PROCEDURE RunAdviceLinesLookup_FN@5079203(SourceType_P@5079204 : Integer;SourceSubType_P@5079203 : Option;SourceNo_P@5079202 : Code[20];SourceLineNo_P@5079201 : Integer;SourceSubLineNo_P@5079200 : Integer);
+    VAR
+      AdviceLine_LT@5079206 : Record 5079407;
+      AdviceLinesLookup_LP@5079205 : Page 5232563;
+    BEGIN
+      // beterna CLI 15.05.19
+      CASE SourceType_P OF
+        DATABASE::"Advice Line" :
+          BEGIN
+            AdviceLine_LT.RESET;
+            AdviceLine_LT.SETRANGE("Document No.",SourceNo_P);
+            AdviceLine_LT.SETRANGE("Line No.",SourceLineNo_P);
+            AdviceLinesLookup_LP.SETTABLEVIEW(AdviceLine_LT);
+            AdviceLinesLookup_LP.RUNMODAL;
+          END;
+      END;
+    END;
+
+    PROCEDURE DeleteWhseActivRequest_FN@5079204(VAR WarehouseActivityHeader_PT@5079200 : Record 5766);
+    VAR
+      WarehouseActivityRequest_LT@5079201 : Record 5407674;
+    BEGIN
+      // beterna KWE 20.08.2019
+      // Übernommen aus TAB5766 "Warehouse Activity Header" DeleteWhseActivHeader().
+
+      WITH WarehouseActivityHeader_PT DO BEGIN
+        // Fashion BEDAV FL 18.03.16...
+        WarehouseActivityRequest_LT.RESET;
+        WarehouseActivityRequest_LT.SETRANGE("Activity Type",Type);
+        WarehouseActivityRequest_LT.SETRANGE("No.","No.");
+        WarehouseActivityRequest_LT.DELETEALL;
+        // ...Fashion BEDAV FL 18.03.16
+      END;
+    END;
+
+    PROCEDURE OnBeforeInsert_FN@5079205(VAR WarehouseActivityHeader_PT@5079200 : Record 5766;RunTrigger_P@5079201 : Boolean);
+    BEGIN
+      // beterna KWE 20.08.2019
+      // Übernommen aus TAB5766 "Warehouse Activity Header" OnInsert().
+
+      WITH WarehouseActivityHeader_PT DO BEGIN
+        // Fashion WHS...
+        "Created Date" := WORKDATE;
+        "Created Time" := TIME;
+        "Created by user" := USERID;
+        // ...Fashion WHS
+      END;
+    END;
+
+    PROCEDURE OnBeforeDeleteRelatedWhseActivLines_FN@5079206(VAR WarehouseActivityLine_PT@5079200 : Record 5767;CalledFromHeader_P@5079201 : Boolean);
+    VAR
+      WarehouseActivityHeader_LT@5079202 : Record 5766;
+    BEGIN
+      // beterna KWE 20.08.2019
+      // Übernommen aus TAB5766 "Warehouse Activity Header" DeleteWhseActivHeader().
+
+      WITH WarehouseActivityLine_PT DO BEGIN
+        WarehouseActivityHeader_LT.GET("Activity Type","No.");
+        // Fashion WHS...
+        // beterna CLI 09.08.19...
+        // SetDontShowDeleteMessage_FN(TRUE);
+        // WhseActivLine2.SetDontShowMessage_FN(DontShowDeleteMessage_G);
+        WarehouseActivityHeader_LT."Do not show Delete Message" := TRUE;
+        MODIFY;
+        // ...beterna CLI 09.08.19
+        // ...Fashion WHS
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7302 ausgelagert
+      beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+      beterna KWE 20.08.2019 "DeleteWhseActivRequest_FN", "OnBeforeInsert_FN", "OnBeforeDeleteRelatedWhseActivLines_FN" aus TAB5766 ausgelagert
+    }
+    END.
+  }
+}
+

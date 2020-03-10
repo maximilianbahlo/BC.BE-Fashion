@@ -1,0 +1,291 @@
+﻿OBJECT Codeunit 134347 UT Page Actions & Controls - 2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.60.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1006 : Codeunit 130000;
+      FilterHasBeenChangedErr@1022 : TextConst 'ENU=Filter has been changed.';
+      LibraryRandom@1004 : Codeunit 130440;
+      LibraryERM@1003 : Codeunit 131300;
+      LibrarySales@1002 : Codeunit 130509;
+      LibraryPurchase@1001 : Codeunit 130512;
+      LibrarySetupStorage@1005 : Codeunit 131009;
+      IsInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE PostedSalesInvoicesDrillDowns@1();
+    VAR
+      SalesHeader@1002 : Record 36;
+      PostedSalesInvoices@1004 : TestPage 143;
+      PostedSalesInvoice@1001 : TestPage 132;
+      DetailedCustLedgEntries@1003 : TestPage 573;
+      CustomerLedgerEntries@1005 : TestPage 25;
+      PostedDocumentNo@1000 : ARRAY [3] OF Code[20];
+      Index@1006 : Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Invoice]
+      // [SCENARIO 315881] "Amount", "Amount Incl. VAT", "Remaining Amount" and "Closed" drilldown is possible on "Posted Sales Invoices" page
+      Initialize;
+
+      FOR Index := 1 TO ARRAYLEN(PostedDocumentNo) DO
+        PostedDocumentNo[Index] := PostSalesDocument(SalesHeader,SalesHeader."Document Type"::Invoice);
+
+      PostedSalesInvoices.OPENVIEW;
+      PostedSalesInvoices.FILTER.SETFILTER("No.",GetDocNofilter(PostedDocumentNo));
+      PostedSalesInvoices.NEXT;
+
+      PostedSalesInvoice.TRAP;
+      PostedSalesInvoices.Amount.DRILLDOWN;
+      PostedSalesInvoice."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedSalesInvoice.NEXT;
+      PostedSalesInvoice."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedSalesInvoice.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      PostedSalesInvoice.TRAP;
+      PostedSalesInvoices."Amount Including VAT".DRILLDOWN;
+      PostedSalesInvoice."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedSalesInvoice.NEXT;
+      PostedSalesInvoice."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedSalesInvoice.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      DetailedCustLedgEntries.TRAP;
+      PostedSalesInvoices."Remaining Amount".DRILLDOWN;
+      DetailedCustLedgEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      CustomerLedgerEntries.TRAP;
+      PostedSalesInvoices.Closed.DRILLDOWN;
+      CustomerLedgerEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+    END;
+
+    [Test]
+    PROCEDURE PostedSalesCreditMemosDrillDown@10();
+    VAR
+      SalesHeader@1002 : Record 36;
+      PostedSalesCreditMemos@1004 : TestPage 144;
+      PostedSalesCreditMemo@1001 : TestPage 134;
+      DetailedCustLedgEntries@1003 : TestPage 573;
+      CustomerLedgerEntries@1005 : TestPage 25;
+      PostedDocumentNo@1000 : ARRAY [3] OF Code[20];
+      Index@1006 : Integer;
+    BEGIN
+      // [FEATURE] [Sales] [Credit Memo]
+      // [SCENARIO 315881] "Amount", "Amount Incl. VAT", "Remaining Amount" and "Closed" drilldown is possible on "Posted Sales Credit Memos" page
+      Initialize;
+
+      FOR Index := 1 TO ARRAYLEN(PostedDocumentNo) DO
+        PostedDocumentNo[Index] := PostSalesDocument(SalesHeader,SalesHeader."Document Type"::"Credit Memo");
+
+      PostedSalesCreditMemos.OPENVIEW;
+      PostedSalesCreditMemos.FILTER.SETFILTER("No.",GetDocNofilter(PostedDocumentNo));
+      PostedSalesCreditMemos.NEXT;
+
+      PostedSalesCreditMemo.TRAP;
+      PostedSalesCreditMemos.Amount.DRILLDOWN;
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedSalesCreditMemo.NEXT;
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedSalesCreditMemo.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      PostedSalesCreditMemo.TRAP;
+      PostedSalesCreditMemos."Amount Including VAT".DRILLDOWN;
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedSalesCreditMemo.NEXT;
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedSalesCreditMemo.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      DetailedCustLedgEntries.TRAP;
+      PostedSalesCreditMemos."Remaining Amount".DRILLDOWN;
+      DetailedCustLedgEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      CustomerLedgerEntries.TRAP;
+      PostedSalesCreditMemos.Paid.DRILLDOWN;
+      CustomerLedgerEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedSalesCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchaseInvoicesDrillDowns@19();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PostedPurchaseInvoices@1004 : TestPage 146;
+      PostedPurchaseInvoice@1001 : TestPage 138;
+      DetailedVendorLedgEntries@1003 : TestPage 574;
+      VendorLedgerEntries@1005 : TestPage 29;
+      PostedDocumentNo@1000 : ARRAY [3] OF Code[20];
+      Index@1006 : Integer;
+    BEGIN
+      // [FEATURE] [Purchases] [Invoice]
+      // [SCENARIO 315881] "Amount", "Amount Incl. VAT", "Remaining Amount" and "Closed" drilldown is possible on "Posted Purchase Invoices" page
+      Initialize;
+
+      FOR Index := 1 TO ARRAYLEN(PostedDocumentNo) DO
+        PostedDocumentNo[Index] := PostPurchaseDocument(PurchaseHeader,PurchaseHeader."Document Type"::Invoice);
+
+      PostedPurchaseInvoices.OPENVIEW;
+      PostedPurchaseInvoices.FILTER.SETFILTER("No.",GetDocNofilter(PostedDocumentNo));
+      PostedPurchaseInvoices.NEXT;
+
+      PostedPurchaseInvoice.TRAP;
+      PostedPurchaseInvoices.Amount.DRILLDOWN;
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedPurchaseInvoice.NEXT;
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedPurchaseInvoice.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      PostedPurchaseInvoice.TRAP;
+      PostedPurchaseInvoices."Amount Including VAT".DRILLDOWN;
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedPurchaseInvoice.NEXT;
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedPurchaseInvoice.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      DetailedVendorLedgEntries.TRAP;
+      PostedPurchaseInvoices."Remaining Amount".DRILLDOWN;
+      DetailedVendorLedgEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      VendorLedgerEntries.TRAP;
+      PostedPurchaseInvoices.Closed.DRILLDOWN;
+      VendorLedgerEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseInvoices.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+    END;
+
+    [Test]
+    PROCEDURE PostedPurchaseCreditMemosDrillDown@18();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PostedPurchaseCreditMemos@1008 : TestPage 147;
+      PostedPurchaseCreditMemo@1007 : TestPage 140;
+      DetailedVendorLedgEntries@1005 : TestPage 574;
+      VendorLedgerEntries@1001 : TestPage 29;
+      PostedDocumentNo@1000 : ARRAY [3] OF Code[20];
+      Index@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Purchases] [Credit Memo]
+      // [SCENARIO 315881]"Amount", "Amount Incl. VAT", "Remaining Amount" and "Closed" drilldown is possible on "Posted Purchase Credit Memos" page
+      Initialize;
+
+      FOR Index := 1 TO ARRAYLEN(PostedDocumentNo) DO
+        PostedDocumentNo[Index] := PostPurchaseDocument(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo");
+
+      PostedPurchaseCreditMemos.OPENVIEW;
+      PostedPurchaseCreditMemos.FILTER.SETFILTER("No.",GetDocNofilter(PostedDocumentNo));
+      PostedPurchaseCreditMemos.NEXT;
+
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseCreditMemos.Amount.DRILLDOWN;
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedPurchaseCreditMemo.NEXT;
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedPurchaseCreditMemo.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseCreditMemos."Amount Including VAT".DRILLDOWN;
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[2]);
+      PostedPurchaseCreditMemo.NEXT;
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PostedDocumentNo[1]);
+      PostedPurchaseCreditMemo.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      DetailedVendorLedgEntries.TRAP;
+      PostedPurchaseCreditMemos."Remaining Amount".DRILLDOWN;
+      DetailedVendorLedgEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+
+      VendorLedgerEntries.TRAP;
+      PostedPurchaseCreditMemos.Paid.DRILLDOWN;
+      VendorLedgerEntries.CLOSE;
+      Assert.AreEqual(GetDocNofilter(PostedDocumentNo),PostedPurchaseCreditMemos.FILTER.GETFILTER("No."),FilterHasBeenChangedErr);
+    END;
+
+    LOCAL PROCEDURE Initialize@261();
+    BEGIN
+      LibrarySetupStorage.Restore;
+
+      IF IsInitialized THEN
+        EXIT;
+
+      IsInitialized := TRUE;
+
+      UpdateNoSeriesOnPurchaseSetup;
+      UpdateNoSeriesOnSalesSetup;
+
+      LibrarySetupStorage.SaveSalesSetup;
+      LibrarySetupStorage.SavePurchasesSetup;
+    END;
+
+    LOCAL PROCEDURE PostPurchaseDocument@3(VAR PurchaseHeader@1000 : Record 38;DocumentType@1004 : Option) : Code[20];
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,'');
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,
+        PurchaseLine.Type::"G/L Account",LibraryERM.CreateGLAccountWithPurchSetup,LibraryRandom.RandDecInRange(100,200,2));
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE PostSalesDocument@7(VAR SalesHeader@1002 : Record 36;DocumentType@1004 : Option) : Code[20];
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,'');
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,
+        SalesLine.Type::"G/L Account",LibraryERM.CreateGLAccountWithSalesSetup,LibraryRandom.RandDecInRange(100,200,2));
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE GetDocNofilter@2(DocumentNo@1000 : ARRAY [3] OF Code[20]) : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('%1..%2',DocumentNo[1],DocumentNo[3]));
+    END;
+
+    LOCAL PROCEDURE UpdateNoSeriesOnSalesSetup@107();
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup."Return Order Nos." := LibraryERM.CreateNoSeriesCode;
+      SalesReceivablesSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateNoSeriesOnPurchaseSetup@108();
+    VAR
+      PurchasesPayablesSetup@1000 : Record 312;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup."Return Order Nos." := LibraryERM.CreateNoSeriesCode;
+      PurchasesPayablesSetup.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

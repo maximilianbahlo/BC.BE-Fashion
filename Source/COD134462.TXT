@@ -1,0 +1,1486 @@
+﻿OBJECT Codeunit 134462 ERM Copy Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.30.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Copy Item]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1015 : Codeunit 130000;
+      LibraryCosting@1003 : Codeunit 132200;
+      LibraryDimension@1005 : Codeunit 131001;
+      LibraryERM@1004 : Codeunit 131300;
+      LibraryFixedAsset@1014 : Codeunit 131330;
+      LibraryInventory@1013 : Codeunit 132201;
+      LibraryManufacturing@1009 : Codeunit 132202;
+      LibraryResource@1007 : Codeunit 130511;
+      LibraryPurchase@1017 : Codeunit 130512;
+      LibrarySales@1016 : Codeunit 130509;
+      LibraryService@1006 : Codeunit 131902;
+      LibraryVariableStorage@1011 : Codeunit 131004;
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibrarySetupStorage@1010 : Codeunit 131009;
+      NotificationLifecycleMgt@1012 : Codeunit 1511;
+      IsInitialized@1030 : Boolean;
+      TargetItemNoErr@1008 : TextConst 'ENU=Target item number %1 already exists.';
+      NoOfRecordsMismatchErr@1002 : TextConst 'ENU=Number of target records does not match the number of source records';
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLine@1028();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1002 : Code[20];
+      Comment@1001 : Text[80];
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO] Copy item with comment lines
+      Initialize;
+
+      // [GIVEN] Item "I" with Comment Line
+      Comment := CreateItemWithCommentLine(Item);
+
+      // [WHEN] Run "Copy Item" report for item "I" with Comments = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Comments and Unit Of Measure as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Comment line copied
+      VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+      VerifyCommentLine(TargetItemNo,Comment);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLineAndTranslation@1027();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1002 : Code[20];
+      Comment@1001 : Text[80];
+      Description@1003 : Text[50];
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO] Copy item with comment lines and item translation
+      Initialize;
+
+      // [GIVEN] Item "I" with Comment Line and Item Translation
+      Comment := CreateItemWithCommentLine(Item);
+      Description := CreateItemTranslation(Item."No.");
+
+      // [WHEN] Run "Copy Item" report for item "I" with Comments = "Yes", "Item Translation" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Comments and Translations as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Comment line and item translation copied
+      VerifyItemGeneralInformation(TargetItemNo,'',Item.Description);
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyItemTranslation(TargetItemNo,Description);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLineAndDefaultDimension@1024();
+    VAR
+      Item@1000 : Record 27;
+      DefaultDimension@1003 : Record 352;
+      Comment@1001 : Text[80];
+      TargetItemNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Comments] [Default Dimension]
+      // [SCENARIO] Copy item with comment lines and default dimension
+      Initialize;
+
+      // [GIVEN] Item "I" with Comment Line and default dimension
+      Comment := CreateItemWithCommentLine(Item);
+      CreateDefaultDimensionForItem(DefaultDimension,Item."No.");
+
+      // [WHEN] Run "Copy Item" report for item "I" with Comments = "Yes", Dimensions = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Comments and Dimensions as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Comment line and default dimensions copied
+      VerifyItemGeneralInformation(TargetItemNo,'',Item.Description);
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyDefaultDimension(DefaultDimension,TargetItemNo);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemErrorAfterCreatingTargetItem@1030();
+    VAR
+      Item@1000 : Record 27;
+      Item2@1001 : Record 27;
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Item cannot be copeid if item with target item number already exists
+      Initialize;
+
+      // [GIVEN] Create items "I1" and "I2"
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItem(Item2);
+      EnqueueValuesForItemCopyRequestPageHandler(
+        Item2."No.",FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+
+      // [WHEN] Run copy item report with target item number "I2"
+      ASSERTERROR CopyItem(Item."No.");
+
+      // [THEN] Error "Target item I2 already exists"
+      Assert.ExpectedError(STRSUBSTNO(TargetItemNoErr,Item2."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemErrorWithItemCommentLine@1022();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO] Item cannot be copeid with same target item number twice
+      Initialize;
+
+      // [GIVEN] Create item "I1", copy it to item "I2"
+      CreateItemWithCommentLine(Item);
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Comments as TRUE.
+      CopyItem(Item."No.");
+
+      // [WHEN] Run copy item report with target item number "I2" again
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+      ASSERTERROR CopyItem(Item."No.");
+
+      // [THEN] Error "Target item I2 already exists"
+      Assert.ExpectedError(STRSUBSTNO(TargetItemNoErr,TargetItemNo));
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLineAndVariant@1019();
+    VAR
+      Item@1000 : Record 27;
+      ItemVariant@1002 : Record 5401;
+      Comment@1001 : Text[80];
+      TargetItemNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO] Copy item with comment lines and Item Variant
+      Initialize;
+      // [GIVEN] Create item with comment and item variant
+      Comment := CreateItemWithCommentLine(Item);
+      LibraryInventory.CreateItemVariant(ItemVariant,Item."No.");
+
+      // [WHEN] Run copy item report with Comments = "Yes", Item Variant = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Comments and Item Variants as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Comment line and item variant copied
+      VerifyItemGeneralInformation(TargetItemNo,'',Item.Description);
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyItemVariant(ItemVariant,TargetItemNo);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithGeneralInformation@1018();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Copy item with Unit of Measure
+      Initialize;
+
+      // [GIVEN] Create item with Unit of Measure
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] Run copy item report with "Unit of Measure" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);  // Unit of Measure as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Unit of Measure copied
+      VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLineAndExtendedText@112();
+    VAR
+      Item@1000 : Record 27;
+      ExtendedTextLine@1001 : Record 280;
+      TargetItemNo@1008 : Code[20];
+      Comment@1009 : Text[80];
+    BEGIN
+      // [FEATURE] [Comments] [Extended Text]
+      // [SCENARIO] Copy item with comment lines and Extended Text
+      Initialize;
+
+      // [GIVEN] Create item with comment and Extended Text
+      Comment := CreateItemWithCommentLine(Item);
+      CreateExtendedText(ExtendedTextLine,Item."No.");
+
+      // [WHEN] Run copy item report with Comment = "Yes" and "Extended Text" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE);  // Comment and Extended Text as TRUE.
+      CopyItem(Item."No.");
+
+      // [THEN] Comment line and Extended Text copied
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyExtendedText(ExtendedTextLine,TargetItemNo);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithItemCommentLineAndBOMComponent@1000();
+    VAR
+      ParentItem@1001 : Record 27;
+      Item@1002 : Record 27;
+      TargetItemNo@1008 : Code[20];
+      Comment@1009 : Text[80];
+      QuantityPer@1003 : Decimal;
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO] Copy item with comment lines and BOM Component
+      Initialize;
+
+      // [GIVEN] Create item with comment and BOM Component
+      QuantityPer := LibraryRandom.RandDec(10,2);
+      Comment := CreateItemWithCommentLine(ParentItem);
+      LibraryInventory.CreateItem(Item);
+      CreateBOMComponent(Item,ParentItem."No.",QuantityPer);
+
+      // [WHEN] Run copy item report with Comment = "Yes" and "BOM Component" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,TRUE);  // Comment and BOM Component as True.
+      CopyItem(ParentItem."No.");
+
+      // [THEN] Comment line and BOM Component copied
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyBOMComponent(TargetItemNo,Item."No.",QuantityPer);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithTroubleShootingSetupAndResourceSkill@1001();
+    VAR
+      Item@1000 : Record 27;
+      TroubleshootingSetup@1004 : Record 5945;
+      TroubleshootingSetup2@1003 : Record 5945;
+      ResourceSkill@1002 : Record 5956;
+      ResourceSkill2@1001 : Record 5956;
+      TargetItemNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Copy item with Troubleshooting Setup and resource skill
+      Initialize;
+
+      // [GIVEN] Create item with Troubleshooting Setup
+      LibraryInventory.CreateItem(Item);
+      CreateTroubleShootingSetup(TroubleshootingSetup,Item."No.");
+      CreateResourceSkill(ResourceSkill,Item."No.");
+
+      // [WHEN] Run copy item report with "Troubleshooting Setup" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE);  // Service as True.
+      CopyItem(Item."No.");
+
+      // [THEN] Troubleshooting Setup and resource skill copied
+      ResourceSkill2.GET(ResourceSkill.Type,TargetItemNo,ResourceSkill."Skill Code");
+      TroubleshootingSetup2.GET(TroubleshootingSetup.Type,TargetItemNo,TroubleshootingSetup."Troubleshooting No.");
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithSalesPriceAndSalesLineDiscount@1005();
+    VAR
+      Item@1000 : Record 27;
+      SalesPrice@1002 : Record 7002;
+      SalesLineDiscount@1003 : Record 7004;
+      TargetItemNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Copy item with Sales Price and Sales Line Discount
+      Initialize;
+
+      // [GIVEN] Create item with Sales Price and Sales Line Discount
+      LibraryInventory.CreateItem(Item);
+      CreateSalesPriceWithLineDiscount(SalesPrice,SalesLineDiscount,Item);
+
+      // [WHEN] Run copy item report with "Sales Price" = "Yes" and "Sales Line Discount" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE);  // Sales as True.
+      CopyItem(Item."No.");
+
+      // [THEN] Sales Price and Sales Line Discount copied
+      VerifySalesPrice(SalesPrice,TargetItemNo);
+      VerifySalesLineDiscount(TargetItemNo,SalesLineDiscount."Line Discount %");
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithPurchasePriceAndPurchaseLineDiscount@1023();
+    VAR
+      Item@1000 : Record 27;
+      PurchasePrice@1004 : Record 7012;
+      PurchaseLineDiscount@1005 : Record 7014;
+      TargetItemNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Copy item with Purchase Price and Purchase Line Discount
+      Initialize;
+
+      // [GIVEN] Create item with Purchase Price and Purchase Line Discount
+      LibraryInventory.CreateItem(Item);
+      CreatePurchasePriceWithLineDiscount(PurchasePrice,PurchaseLineDiscount,Item);
+
+      // [WHEN] Run copy item report with "Purchase Price" = "Yes" and "Purchase Line Discount" = "Yes"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE);  // Purchase as True.
+      CopyItem(Item."No.");
+
+      // [THEN] Purchase Price and Purchase Line Discount copied
+      VerifyPurchasePrice(PurchasePrice,TargetItemNo);
+      VerifyPurchaseLineDiscount(PurchaseLineDiscount,TargetItemNo);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyItemWithFullSetup@1011();
+    VAR
+      ExtendedTextLine@1011 : Record 280;
+      TroubleshootingSetup@1005 : Record 5945;
+      TroubleshootingSetup2@1007 : Record 5945;
+      ResourceSkill@1006 : Record 5956;
+      ResourceSkill2@1004 : Record 5956;
+      Item@1000 : Record 27;
+      DefaultDimension@1002 : Record 352;
+      SalesPrice@1010 : Record 7002;
+      SalesLineDiscount@1009 : Record 7004;
+      ItemVariant@1003 : Record 5401;
+      PurchasePrice@1014 : Record 7012;
+      PurchaseLineDiscount@1015 : Record 7014;
+      TargetItemNo@1008 : Code[20];
+      Comment@1020 : Text[80];
+      Description@1021 : Text[50];
+    BEGIN
+      // [FEATURE] [Copy Item]
+      // [SCENARIO] Copy item with all checkboxes marked
+      Initialize;
+
+      // [GIVEN] Create item with comments, translation, item variant, extended text, troubleshooting setup, resource skill, sales and purchase price and discount
+      Comment := CreateItemWithCommentLine(Item);
+      Description := CreateItemTranslation(Item."No.");
+      CreateDefaultDimensionForItem(DefaultDimension,Item."No.");
+      LibraryInventory.CreateItemVariant(ItemVariant,Item."No.");
+      CreateExtendedText(ExtendedTextLine,Item."No.");
+      CreateTroubleShootingSetup(TroubleshootingSetup,Item."No.");
+      CreateResourceSkill(ResourceSkill,Item."No.");
+      CreateSalesPriceWithLineDiscount(SalesPrice,SalesLineDiscount,Item);
+      CreatePurchasePriceWithLineDiscount(PurchasePrice,PurchaseLineDiscount,Item);
+
+      // [WHEN] Run copy item report with all checkboxes marked
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE);
+      CopyItem(Item."No.");
+
+      // [THEN] comments, translation, item variant, extended text, troubleshooting setup, resource skill, sales and purchase price and discount copied
+      ResourceSkill2.GET(ResourceSkill.Type::Item,TargetItemNo,ResourceSkill."Skill Code");
+      TroubleshootingSetup2.GET(TroubleshootingSetup.Type,TargetItemNo,TroubleshootingSetup."Troubleshooting No.");
+      VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+      VerifyCommentLine(TargetItemNo,Comment);
+      VerifyItemTranslation(TargetItemNo,Description);
+      VerifyDefaultDimension(DefaultDimension,TargetItemNo);
+      VerifyItemVariant(ItemVariant,TargetItemNo);
+      VerifySalesPrice(SalesPrice,TargetItemNo);
+      VerifySalesLineDiscount(TargetItemNo,SalesLineDiscount."Line Discount %");
+      VerifyPurchasePrice(PurchasePrice,TargetItemNo);
+      VerifyPurchaseLineDiscount(PurchaseLineDiscount,TargetItemNo);
+      VerifyExtendedText(ExtendedTextLine,TargetItemNo);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyingItemWithSeveralCommentLines@1057();
+    VAR
+      Item@1002 : Record 27;
+      CommentLine@1003 : Record 97;
+      TargetItemNo@1001 : Code[20];
+      Comments@1000 : ARRAY [3] OF Text;
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Comments]
+      // [SCENARIO 279990] Several comment lines are copied from the source item to a destination item.
+      Initialize;
+
+      // [GIVEN] Source item "S" with several comment lines, destination item "D".
+      CreateItemWithSeveralCommentLines(Item,Comments);
+      TargetItemNo := LibraryUtility.GenerateGUID;
+
+      // [WHEN] Copy comment lines from item "S" to "D".
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE); // Comments
+      CopyItem(Item."No.");
+
+      // [THEN] All comment lines are successfully copied.
+      CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::Item);
+      CommentLine.SETRANGE("No.",TargetItemNo);
+      FOR i := 1 TO ARRAYLEN(Comments) DO BEGIN
+        CommentLine.NEXT;
+        CommentLine.TESTFIELD(Comment,Comments[i]);
+      END;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE CopyingItemWithSeveralDefaultDimensions@1047();
+    VAR
+      Item@1004 : Record 27;
+      SourceDefaultDimension@1003 : Record 352;
+      TargetDefaultDimension@1001 : Record 352;
+      TargetItemNo@1002 : Code[20];
+      NoOfDims@1005 : Integer;
+      i@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Default Dimension]
+      // [SCENARIO 280964] Several default dimensions are copied from the source item to a destination item.
+      Initialize;
+
+      // [GIVEN] Source item "S" with several default dimensions, destination item "D".
+      LibraryInventory.CreateItem(Item);
+      TargetItemNo := LibraryUtility.GenerateGUID;
+
+      NoOfDims := LibraryRandom.RandIntInRange(2,4);
+      CreateSeveralDefaultDimensionsForItem(Item."No.",NoOfDims);
+
+      // [WHEN] Copy default dimensions from item "S" to "D".
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE); // Default dimensions
+      CopyItem(Item."No.");
+
+      // [THEN] All default dimensions and their values are successfully copied.
+      SourceDefaultDimension.SETRANGE("Table ID",DATABASE::Item);
+      SourceDefaultDimension.SETRANGE("No.",Item."No.");
+      TargetDefaultDimension.COPYFILTERS(SourceDefaultDimension);
+      FOR i := 1 TO NoOfDims DO BEGIN
+        SourceDefaultDimension.NEXT;
+        TargetDefaultDimension.NEXT;
+        TargetDefaultDimension.TESTFIELD("Dimension Code",SourceDefaultDimension."Dimension Code");
+        TargetDefaultDimension.TESTFIELD("Dimension Value Code",SourceDefaultDimension."Dimension Value Code");
+      END;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler,ShowCreatedItemsSendNotificationHandler,ModalItemCardHandler)]
+    PROCEDURE OpenTargetItemAfterCopyOnItemListPage@1042();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 224152] Target Item Card opens after copying item
+      Initialize;
+
+      // [GIVEN] Source Item
+      LibraryInventory.CreateItem(Item);
+
+      // [GIVEN] Target Item No.
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(
+        TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+
+      // [WHEN] Copy Item
+      CopyItemOnItemListPage(Item."No.");
+
+      // [THEN] Item Card opens on target Item in modal mode
+      Assert.AreEqual(TargetItemNo,LibraryVariableStorage.DequeueText,'Invalid Item No.');
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyAttributesRequestPageHandler)]
+    PROCEDURE CopyItemWithAttributesCopiesAttributesIntoNewItem@1045();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1004 : Code[20];
+      NoOfAttributes@1006 : Integer;
+      I@1005 : Integer;
+    BEGIN
+      // [FEATURE] [Item Attribute]
+      // [SCENARIO 264720] Item attributes are copied by the "Item Copy" job when the corresponding option is selected
+      Initialize;
+
+      // [GIVEN] Item "SRC" with 3 attributes
+      LibraryInventory.CreateItem(Item);
+
+      NoOfAttributes := LibraryRandom.RandIntInRange(3,5);
+      FOR I := 1 TO NoOfAttributes DO
+        CreateItemAttributeMappedToItem(Item."No.");
+
+      // [WHEN] Copy item "SRC" into a new item "DST" with "Copy Attributes" option selected
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(TargetItemNo);
+      LibraryVariableStorage.Enqueue(TRUE);
+      CopyItem(Item."No.");
+
+      // [THEN] All attributes are copied from "SRC" to "DST"
+      VerifyItemAttributes(Item."No.",TargetItemNo);
+
+      LibraryVariableStorage.AssertEmpty;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyAttributesRequestPageHandler)]
+    PROCEDURE CopyItemWithAttributesDoesNotCopyAttributesWithAttrOptionDisabled@1061();
+    VAR
+      Item@1000 : Record 27;
+      ItemAttributeValueMapping@1002 : Record 7505;
+      TargetItemNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Item Attribute]
+      // [SCENARIO 264720] Item attributes are not copied by the "Item Copy" job when the corresponding option is disabled
+      Initialize;
+
+      // [GIVEN] Item "SRC" with attribute
+      LibraryInventory.CreateItem(Item);
+      CreateItemAttributeMappedToItem(Item."No.");
+
+      // [WHEN] Copy item "SRC" into a new item "DST" with "Copy Attributes" option switched off
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(TargetItemNo);
+      LibraryVariableStorage.Enqueue(FALSE);
+      CopyItem(Item."No.");
+
+      // [THEN] Item "SRC" is copied to "DST" without attributes
+      ItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      ItemAttributeValueMapping.SETRANGE("No.",TargetItemNo);
+      Assert.RecordIsEmpty(ItemAttributeValueMapping);
+
+      LibraryVariableStorage.AssertEmpty;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE ItemUnitsOfMeasureNotCopiedWhenRunItemCopyWithUoMOptionDisabled@1046();
+    VAR
+      Item@1000 : Record 27;
+      ItemUnitOfMeasure@1001 : Record 5404;
+      TargetItemNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Item Unit of Measure]
+      // [SCENARIO 273790] Report "Copy Item" resets values of item's alternative units of measure if the option "Units of measure" is not selected
+      Initialize;
+
+      // [GIVEN] Item with alternative units of measure in the card: "Sales Unit of Measure", "Purch. Unit of Measure" and "Put-away Unit of Measure"
+      LibraryInventory.CreateItem(Item);
+      LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure,Item."No.",LibraryRandom.RandInt(10));
+      Item.VALIDATE("Sales Unit of Measure",ItemUnitOfMeasure.Code);
+      Item.VALIDATE("Purch. Unit of Measure",ItemUnitOfMeasure.Code);
+      Item.VALIDATE("Put-away Unit of Measure Code",ItemUnitOfMeasure.Code);
+      Item.MODIFY(TRUE);
+
+      // [WHEN] Run "Item Copy" report for item "I" for item "I" with option "Item General Information" selected. All other options are disabled.
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(TargetItemNo,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+      CopyItem(Item."No.");
+
+      // [THEN] Item units of measure are not copied. "Base Unit of Measure", "Purch. Unit of Measure", "Sales Unit of Measure", "Put-away Unit of Measure" in the new item are blank
+      ItemUnitOfMeasure.SETRANGE("Item No.",TargetItemNo);
+      Assert.RecordIsEmpty(ItemUnitOfMeasure);
+
+      Item.GET(TargetItemNo);
+      Item.TESTFIELD("Base Unit of Measure",'');
+      Item.TESTFIELD("Purch. Unit of Measure",'');
+      Item.TESTFIELD("Sales Unit of Measure",'');
+      Item.TESTFIELD("Put-away Unit of Measure Code",'');
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyRequestPageHandler)]
+    PROCEDURE ItemUnitsOfMeasureCopiedWhenRunItemCopyWithUoMOptionEnabled@1058();
+    VAR
+      Item@1000 : Record 27;
+      ItemUnitOfMeasure@1001 : ARRAY [4] OF Record 5404;
+      TargetItemNo@1002 : Code[20];
+      I@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Item Unit of Measure]
+      // [SCENARIO 273790] Report "Copy Item" copies item's alternative units of measure if the option "Units of measure" is selected
+      Initialize;
+
+      // [GIVEN] Item with alternative units of measure in the card.
+      // [GIVEN] "Purch. Unit of Measure" = "U1", "Sales Unit of Measure" = "U2", "Put-away Unit of Measure" = "U3"
+      LibraryInventory.CreateItem(Item);
+
+      FOR I := 1 TO 3 DO
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure[I],Item."No.",LibraryRandom.RandInt(10));
+
+      Item.VALIDATE("Purch. Unit of Measure",ItemUnitOfMeasure[1].Code);
+      Item.VALIDATE("Sales Unit of Measure",ItemUnitOfMeasure[2].Code);
+      Item.VALIDATE("Put-away Unit of Measure Code",ItemUnitOfMeasure[3].Code);
+      Item.MODIFY(TRUE);
+
+      // [WHEN] Run "Item Copy" report for item "I" for item "I" with option "Units of measure" selected
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      EnqueueValuesForItemCopyRequestPageHandler(TargetItemNo,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+      CopyItem(Item."No.");
+
+      // [THEN] Alternative units of measure are copied to the new item. "Purch. Unit of Measure" = "U1", "Sales Unit of Measure" = "U2", "Put-away Unit of Measure" = "U3"
+      Item.GET(TargetItemNo);
+      Item.TESTFIELD("Purch. Unit of Measure",ItemUnitOfMeasure[1].Code);
+      Item.TESTFIELD("Sales Unit of Measure",ItemUnitOfMeasure[2].Code);
+      Item.TESTFIELD("Put-away Unit of Measure Code",ItemUnitOfMeasure[3].Code);
+
+      FOR I := 1 TO 3 DO
+        VerifyItemUnitOfMeasure(TargetItemNo,ItemUnitOfMeasure[I].Code);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyGetTargetItemNosRequestPageHandler)]
+    PROCEDURE DefaultTargetItemNosValue@4();
+    VAR
+      InventorySetup@1001 : Record 313;
+    BEGIN
+      // [SCENARIO 296337] Report Copy Item has default "Target Item Nos." = InventorySetup."Item Nos."
+      Initialize;
+
+      // [GIVEN] Inventory Setup with "Item Nos." = "INOS"
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Item Nos.",LibraryERM.CreateNoSeriesCode);
+      InventorySetup.MODIFY;
+
+      // [WHEN] Report "Copy Item" is being run
+      COMMIT;
+      REPORT.RUNMODAL(REPORT::"Copy Item");
+
+      // [THEN] "Target Item Nos." = "INOS"
+      Assert.AreEqual(InventorySetup."Item Nos.",LibraryVariableStorage.DequeueText,'Invalid Target Item Nos.');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyNumberOfEntriesTargetNoRequestPageHandler)]
+    PROCEDURE TargetItemNoCheckWhenNuberOfCopiesGreaterThanOne@6();
+    VAR
+      Item@1001 : Record 27;
+      NumberOfCopies@1000 : Integer;
+    BEGIN
+      // [SCENARIO 296337] Target Item No must be incrementable when Number of Copies > 1
+      Initialize;
+
+      // [GIVEN]
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] Run "Item Copy" report for item "I" for item "I" with Number Of Copies = 5 and Targed Item No. = "ABC"
+      NumberOfCopies := LibraryRandom.RandIntInRange(5,10);
+      LibraryVariableStorage.Enqueue('ABC');
+      LibraryVariableStorage.Enqueue(NumberOfCopies);
+      ASSERTERROR CopyItem(Item."No.");
+
+      // [THEN] Error "Target Item No. contains no number and cannot be incremented."
+      Assert.ExpectedError('Target Item No. contains no number and cannot be incremented.');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopySetTargetItemNosRequestPageHandler,NoSeriesListModalPageHandler)]
+    PROCEDURE CopyItemUsingTargetNumberSeries@2();
+    VAR
+      Item@1005 : Record 27;
+      NoSeriesManagement@1003 : Codeunit 396;
+      TargetItemNo@1002 : Code[20];
+      NoSeriesCode@1000 : Code[10];
+    BEGIN
+      // [SCENARIO 296337] Report Copy Item creates new item using "Target No. Series" parameter
+      Initialize;
+
+      // [GIVEN] Item "I"
+      LibraryInventory.CreateItem(Item);
+
+      // [GIVEN] Number series "NOS" with next number "ITEM1"
+      NoSeriesCode := CreateUniqItemNoSeries;
+      TargetItemNo := NoSeriesManagement.GetNextNo(NoSeriesCode,WORKDATE,FALSE);
+
+      // [WHEN] Run "Item Copy" report for item "I" with parameter "Target No. Series" = "NOS"
+      LibraryVariableStorage.Enqueue(NoSeriesCode);
+      CopyItem(Item."No.");
+
+      // [THEN] New item created with "No." = "ITEM1"
+      VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyNumberOfEntriesRequestPageHandler)]
+    PROCEDURE CopyItemWithNumberOfCopiesMoreThanOneUseNumberSeries@3();
+    VAR
+      Item@1000 : Record 27;
+      InventorySetup@1002 : Record 313;
+      NoSeriesManagement@1006 : Codeunit 396;
+      TargetItemNo@1005 : Code[20];
+      NumberOfCopies@1001 : Integer;
+      i@1003 : Integer;
+    BEGIN
+      // [SCENARIO 296337] User is able to create serveral item copies with parameter Number Of Copies and number series
+      Initialize;
+
+      // [GIVEN] Item "I"
+      LibraryInventory.CreateItem(Item);
+      // Remember next number from InventorySetup."Item Nos."
+      InventorySetup.GET;
+      TargetItemNo := NoSeriesManagement.GetNextNo(InventorySetup."Item Nos.",WORKDATE,FALSE);
+
+      // [WHEN] Run "Item Copy" report for item "I" for item "I" with Number Of Copies = 5
+      NumberOfCopies := LibraryRandom.RandIntInRange(5,10);
+      LibraryVariableStorage.Enqueue(NumberOfCopies);
+      CopyItem(Item."No.");
+
+      // [THEN] 5 new items created
+      FOR i := 1 TO NumberOfCopies DO BEGIN
+        IF i > 1 THEN
+          TargetItemNo := INCSTR(TargetItemNo);
+        VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+      END;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyNumberOfEntriesTargetNoRequestPageHandler)]
+    PROCEDURE CopyItemWithNumberOfCopiesMoreThanOneUseTargetItemNo@10();
+    VAR
+      Item@1000 : Record 27;
+      TargetItemNo@1002 : Code[20];
+      NumberOfCopies@1001 : Integer;
+      i@1003 : Integer;
+    BEGIN
+      // [SCENARIO 296337] User is able to create serveral item copies with parameter Number Of Copies and manual Target Item No.
+      Initialize;
+
+      // [GIVEN] Item "I"
+      LibraryInventory.CreateItem(Item);
+
+      // [WHEN] Run "Item Copy" report for item "I" with Number Of Copies = 5
+      NumberOfCopies := LibraryRandom.RandIntInRange(5,10);
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(TargetItemNo);
+      LibraryVariableStorage.Enqueue(NumberOfCopies);
+      CopyItem(Item."No.");
+
+      // [THEN] 5 new items created
+      FOR i := 1 TO NumberOfCopies DO BEGIN
+        IF i > 1 THEN
+          TargetItemNo := INCSTR(TargetItemNo);
+        VerifyItemGeneralInformation(TargetItemNo,Item."Base Unit of Measure",Item.Description);
+      END;
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyNumberOfEntriesRequestPageHandler,ShowCreatedItemsSendNotificationHandler,ModalItemListHandler)]
+    PROCEDURE OpenCopiedItemsListWhenNumberOfCopiesMoreThanOne@5();
+    VAR
+      Item@1005 : Record 27;
+      InventorySetup@1004 : Record 313;
+      NoSeriesManagement@1003 : Codeunit 396;
+      FirstItemNo@1002 : Code[20];
+      LastItemNo@1006 : Code[20];
+      NumberOfCopies@1001 : Integer;
+      i@1000 : Integer;
+    BEGIN
+      // [SCENARIO 296337] Report "Copy Item" opens item list with filtered created items
+      Initialize;
+
+      // [GIVEN] Item "I"
+      LibraryInventory.CreateItem(Item);
+      // Remember next number from InventorySetup."Item Nos."
+      InventorySetup.GET;
+      FirstItemNo := NoSeriesManagement.GetNextNo(InventorySetup."Item Nos.",WORKDATE,FALSE);
+      LastItemNo := FirstItemNo;
+
+      // [GIVEN] Run "Item Copy" report for item "I" with Number Of Copies = 5
+      NumberOfCopies := LibraryRandom.RandIntInRange(5,10);
+      LibraryVariableStorage.Enqueue(NumberOfCopies);
+      CopyItem(Item."No.");
+
+      // [WHEN] Select "Show created items" notification action (in the ShowCreatedItemsSendNotificationHandler)
+      // [THEN] Item list page opened with filter "ITEM1..ITEM5"
+      FOR i := 1 TO NumberOfCopies DO
+        IF i > 1 THEN
+          LastItemNo := INCSTR(LastItemNo);
+      Assert.AreEqual(
+        STRSUBSTNO('%1..%2',FirstItemNo,LastItemNo),
+        LibraryVariableStorage.DequeueText,
+        'Invalid item No. filter');
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemCopyNumberOfEntriesTargetNoRequestPageHandler)]
+    PROCEDURE CopyItemWithTargetItemNoAndItemNosManualNo@7();
+    VAR
+      Item@1002 : Record 27;
+      InventorySetup@1000 : Record 313;
+      NoSeries@1001 : Record 308;
+      TargetItemNo@1003 : Code[20];
+    BEGIN
+      // [SCENARIO 296337] User should not be able to use target item number if InventorySetup."Item Nos." has Manual Nos. = No
+      Initialize;
+
+      // [GIVEN] Item "I"
+      LibraryInventory.CreateItem(Item);
+
+      // [GIVEN] InventorySetup with "Item Nos." = "ITEMNOS" with "Manual Nos." = No
+      InventorySetup.GET;
+      NoSeries.GET(InventorySetup."Item Nos.");
+      NoSeries."Manual Nos." := FALSE;
+      NoSeries.MODIFY;
+
+      // [WHEN] Run "Copy Item" with default "Target Item No." = "ITEM1"
+      TargetItemNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(TargetItemNo);
+      LibraryVariableStorage.Enqueue(1);
+      ASSERTERROR CopyItem(Item."No.");
+
+      // [THEN] Error "You may not enter numbers manually..."
+      Assert.ExpectedError('You may not enter numbers manually');
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    PROCEDURE RecurringSalesLinesUseItemDescriptionTranslation@282();
+    VAR
+      SalesHeader@1004 : Record 36;
+      StandardSalesLine@1001 : Record 171;
+      StandardCustomerSalesCode@1000 : Record 172;
+      Customer@1002 : Record 18;
+      SalesLine@1003 : Record 37;
+      Description@1005 : Text;
+    BEGIN
+      // [FEATURE] [Recurring Sales Lines] [Item translation]
+      // [SCENARIO 319744] ApplyStdCodesToSalesLines function in table 'Standard Customer Sales Code' uses Item Translation
+      Initialize;
+
+      // [GIVEN] Item "I1" with Description = "D1"
+      // [GIVEN] Customer "C1" with Standard Sales Line defned for "I1" and 'Landuage Code' = "X"
+      CreateStandardSalesLinesWithItemForCustomer(StandardSalesLine,StandardCustomerSalesCode);
+      Customer.GET(StandardCustomerSalesCode."Customer No.");
+      Customer.VALIDATE("Language Code",GetRandomLanguageCode);
+      Customer.MODIFY(TRUE);
+      // [GIVEN] "I1" has a translation for Landuage Code "X" = "D2"
+      Description := CreateItemTranslationWithRecord(StandardSalesLine."No.",Customer."Language Code");
+
+      // [WHEN] Run ApplyStdCodesToSalesLines with Sales Order for "C1"
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      StandardCustomerSalesCode.ApplyStdCodesToSalesLines(SalesHeader,StandardCustomerSalesCode);
+
+      // [THEN] Sales Line created, Description = "D2"
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.TESTFIELD(Description,Description);
+    END;
+
+    [Test]
+    PROCEDURE RecurringPurchaseLinesUseItemDescriptionTranslation@15();
+    VAR
+      PurchaseHeader@1004 : Record 38;
+      StandardPurchaseLine@1001 : Record 174;
+      StandardVendorPurchaseCode@1000 : Record 175;
+      Vendor@1002 : Record 23;
+      PurchaseLine@1003 : Record 39;
+      Description@1005 : Text;
+    BEGIN
+      // [FEATURE] [Recurring Purchase Lines] [Item translation]
+      // [SCENARIO 319744] ApplyStdCodesToPurchaseLines function in table 'Standard Vendor Purchase Code' uses Item Translation
+      Initialize;
+
+      // [GIVEN] Item "I1" with Description = "D1"
+      // [GIVEN] Vendor "V1" with Standard Purchase Line defned for "I1" and 'Landuage Code' = "X"
+      CreateStandardPurchaseLinesWithItemForVendor(StandardPurchaseLine,StandardVendorPurchaseCode);
+      Vendor.GET(StandardVendorPurchaseCode."Vendor No.");
+      Vendor.VALIDATE("Language Code",GetRandomLanguageCode);
+      Vendor.MODIFY(TRUE);
+
+      // [GIVEN] "I1" has a translation for Landuage Code "X" = "D2"
+      Description := CreateItemTranslationWithRecord(StandardPurchaseLine."No.",Vendor."Language Code");
+
+      // [WHEN] Run ApplyStdCodesToPurchaseLines with Purchase Order for "V1"
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      StandardVendorPurchaseCode.ApplyStdCodesToPurchaseLines(PurchaseHeader,StandardVendorPurchaseCode);
+
+      // [THEN] Purchase Line created, Description = "D2"
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      PurchaseLine.TESTFIELD(Description,Description);
+    END;
+
+    LOCAL PROCEDURE Initialize@1050();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+
+      IsInitialized := TRUE;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+    END;
+
+    LOCAL PROCEDURE CreateBOMComponent@1100(Item@1000 : Record 27;ParentItemNo@1001 : Code[20];QuantityPer@1002 : Decimal);
+    VAR
+      BOMComponent@1003 : Record 90;
+    BEGIN
+      LibraryManufacturing.CreateBOMComponent(
+        BOMComponent,ParentItemNo,BOMComponent.Type::Item,Item."No.",QuantityPer,Item."Base Unit of Measure");
+    END;
+
+    LOCAL PROCEDURE CreateDefaultDimensionForItem@1035(VAR DefaultDimension@1002 : Record 352;ItemNo@1003 : Code[20]);
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      DimensionValue@1001 : Record 349;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      LibraryDimension.FindDimensionValue(DimensionValue,GeneralLedgerSetup."Global Dimension 1 Code");
+      LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,ItemNo,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE CreateSeveralDefaultDimensionsForItem@1064(ItemNo@1003 : Code[20];NoOfDims@1004 : Integer);
+    VAR
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1000 : Record 352;
+      i@1002 : Integer;
+    BEGIN
+      FOR i := 1 TO NoOfDims DO BEGIN
+        LibraryDimension.CreateDimWithDimValue(DimensionValue);
+        LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,ItemNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateExtendedText@1002(VAR ExtendedTextLine@1002 : Record 280;ItemNo@1000 : Code[20]);
+    VAR
+      ExtendedTextHeader@1001 : Record 279;
+    BEGIN
+      LibraryService.CreateExtendedTextHeaderItem(ExtendedTextHeader,ItemNo);
+      LibraryService.CreateExtendedTextLineItem(ExtendedTextLine,ExtendedTextHeader);
+    END;
+
+    LOCAL PROCEDURE CreateItemAttributeMappedToItem@1062(ItemNo@1000 : Code[20]);
+    VAR
+      ItemAttribute@1001 : Record 7500;
+      ItemAttributeValue@1002 : Record 7501;
+    BEGIN
+      LibraryInventory.CreateItemAttribute(ItemAttribute,ItemAttribute.Type::Text,'');
+      LibraryInventory.CreateItemAttributeValue(
+        ItemAttributeValue,ItemAttribute.ID,
+        COPYSTR(LibraryUtility.GenerateRandomText(MAXSTRLEN(ItemAttributeValue.Value)),1,MAXSTRLEN(ItemAttributeValue.Value)));
+      LibraryInventory.CreateItemAttributeValueMapping(DATABASE::Item,ItemNo,ItemAttribute.ID,ItemAttributeValue.ID);
+    END;
+
+    LOCAL PROCEDURE CreateItemCommentLine@1004(ItemNo@1000 : Code[20]) : Text[80];
+    VAR
+      CommentLine@1001 : Record 97;
+    BEGIN
+      LibraryFixedAsset.CreateCommentLine(CommentLine,CommentLine."Table Name"::Item,ItemNo);
+      CommentLine.VALIDATE(Comment,LibraryUtility.GenerateGUID);
+      CommentLine.MODIFY(TRUE);
+      EXIT(CommentLine.Comment);
+    END;
+
+    LOCAL PROCEDURE CreateItemTranslation@1034(ItemNo@1001 : Code[20]) Description : Text[50];
+    VAR
+      Language@1002 : Record 8;
+      ItemCard@1000 : TestPage 30;
+      ItemTranslations@1003 : TestPage 35;
+    BEGIN
+      Language.FINDFIRST;
+      Description := LibraryUtility.GenerateGUID;
+      ItemCard.OPENEDIT;
+      ItemTranslations.TRAP;
+      ItemCard.FILTER.SETFILTER("No.",ItemNo);
+      ItemCard."Page Item Translations".INVOKE;
+      ItemTranslations."Language Code".SETVALUE(Language.Code);
+      ItemTranslations.Description.SETVALUE(Description);
+      ItemTranslations.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateItemTranslationWithRecord@286(ItemNo@1001 : Code[20];LanguageCode@1002 : Code[10]) : Text[50];
+    VAR
+      ItemTranslation@1000 : Record 30;
+    BEGIN
+      WITH ItemTranslation DO BEGIN
+        INIT;
+        VALIDATE("Item No.",ItemNo);
+        VALIDATE("Language Code",LanguageCode);
+        VALIDATE(Description,ItemNo + LanguageCode);
+        INSERT(TRUE);
+        EXIT(Description);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithCommentLine@1003(VAR Item@1000 : Record 27) Comment : Text[80];
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Comment := CreateItemCommentLine(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithSeveralCommentLines@1052(VAR Item@1003 : Record 27;VAR Comments@1002 : ARRAY [3] OF Text);
+    VAR
+      i@1000 : Integer;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      FOR i := 1 TO ARRAYLEN(Comments) DO
+        Comments[i] := CreateItemCommentLine(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateResourceSkill@1039(VAR ResourceSkill@1000 : Record 5956;ItemNo@1002 : Code[20]);
+    VAR
+      SkillCode@1001 : Record 5955;
+    BEGIN
+      LibraryResource.CreateSkillCode(SkillCode);
+      LibraryResource.CreateResourceSkill(ResourceSkill,ResourceSkill.Type::Item,ItemNo,SkillCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchasePriceWithLineDiscount@1040(VAR PurchasePrice@1000 : Record 7012;VAR PurchaseLineDiscount@1001 : Record 7014;Item@1002 : Record 27);
+    BEGIN
+      LibraryCosting.CreatePurchasePrice(
+        PurchasePrice,LibraryPurchase.CreateVendorNo,Item."No.",WORKDATE,'','',Item."Base Unit of Measure",
+        LibraryRandom.RandDec(10,2));
+      LibraryERM.CreateLineDiscForVendor(
+        PurchaseLineDiscount,Item."No.",PurchasePrice."Vendor No.",WORKDATE,'','',Item."Base Unit of Measure",
+        LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CreateSalesPriceWithLineDiscount@1036(VAR SalesPrice@1000 : Record 7002;VAR SalesLineDiscount@1001 : Record 7004;Item@1002 : Record 27);
+    BEGIN
+      LibraryCosting.CreateSalesPrice(
+        SalesPrice,SalesPrice."Sales Type"::Customer,LibrarySales.CreateCustomerNo,Item."No.",WORKDATE,
+        '','',Item."Base Unit of Measure",LibraryRandom.RandDec(10,2));
+      LibraryERM.CreateLineDiscForCustomer(
+        SalesLineDiscount,SalesLineDiscount.Type::Item,Item."No.",SalesLineDiscount."Sales Type"::Customer,
+        SalesPrice."Sales Code",WORKDATE,'','',Item."Base Unit of Measure",LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CreateTroubleshootingHeader@17(VAR TroubleshootingHeader@1000 : Record 5943);
+    BEGIN
+      TroubleshootingHeader.INIT;
+      TroubleshootingHeader."No." :=
+        COPYSTR(
+          LibraryUtility.GenerateRandomCode(TroubleshootingHeader.FIELDNO("No."),DATABASE::"Troubleshooting Header"),
+          1,
+          MAXSTRLEN(TroubleshootingHeader."No."));
+      TroubleshootingHeader.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTroubleShootingSetup@1015(VAR TroubleshootingSetup@1002 : Record 5945;ItemNo@1000 : Code[20]);
+    VAR
+      TroubleshootingHeader@1001 : Record 5943;
+    BEGIN
+      CreateTroubleshootingHeader(TroubleshootingHeader);
+      LibraryService.CreateTroubleshootingSetup(
+        TroubleshootingSetup,TroubleshootingSetup.Type::Item,ItemNo,TroubleshootingHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateUniqItemNoSeries@19() : Code[10];
+    VAR
+      InventorySetup@1000 : Record 313;
+      NoSeries@1001 : Record 308;
+      NoSeriesLine@1002 : Record 309;
+      NumberBase@1003 : Code[5];
+    BEGIN
+      NumberBase := COPYSTR(LibraryUtility.GenerateRandomAlphabeticText(5,0),1,MAXSTRLEN(NumberBase));
+      LibraryUtility.CreateNoSeries(NoSeries,TRUE,TRUE,FALSE);
+      LibraryUtility.CreateNoSeriesLine(NoSeriesLine,NoSeries.Code,NumberBase + '00001',NumberBase + '99999');
+
+      InventorySetup.GET;
+      LibraryUtility.CreateNoSeriesRelationship(InventorySetup."Item Nos.",NoSeries.Code);
+      EXIT(NoSeries.Code);
+    END;
+
+    LOCAL PROCEDURE CreateStandardSalesLinesWithItemForCustomer@133(VAR StandardSalesLine@1001 : Record 171;VAR StandardCustomerSalesCode@1000 : Record 172);
+    VAR
+      StandardSalesCode@1006 : Record 170;
+      Customer@1004 : Record 18;
+    BEGIN
+      LibrarySales.CreateStandardSalesCode(StandardSalesCode);
+
+      LibrarySales.CreateStandardSalesLine(StandardSalesLine,StandardSalesCode.Code);
+      StandardSalesLine.Type := StandardSalesLine.Type::Item;
+      StandardSalesLine.Quantity := LibraryRandom.RandInt(10);
+      StandardSalesLine."No." := LibraryInventory.CreateItemNo;
+      StandardSalesLine.MODIFY;
+
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateCustomerSalesCode(StandardCustomerSalesCode,Customer."No.",StandardSalesCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreateStandardPurchaseLinesWithItemForVendor@13(VAR StandardPurchaseLine@1001 : Record 174;VAR StandardVendorPurchaseCode@1000 : Record 175);
+    VAR
+      StandardPurchaseCode@1006 : Record 173;
+      Vendor@1004 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateStandardPurchaseCode(StandardPurchaseCode);
+
+      LibraryPurchase.CreateStandardPurchaseLine(StandardPurchaseLine,StandardPurchaseCode.Code);
+      StandardPurchaseLine.Type := StandardPurchaseLine.Type::Item;
+      StandardPurchaseLine.Quantity := LibraryRandom.RandInt(10);
+      StandardPurchaseLine."No." := LibraryInventory.CreateItemNo;
+      StandardPurchaseLine.MODIFY;
+
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryPurchase.CreateVendorPurchaseCode(StandardVendorPurchaseCode,Vendor."No.",StandardPurchaseCode.Code);
+    END;
+
+    LOCAL PROCEDURE CopyItem@1016(ItemNo@1000 : Code[20]);
+    VAR
+      ItemCard@1001 : TestPage 30;
+    BEGIN
+      ItemCard.OPENEDIT;
+      ItemCard.FILTER.SETFILTER("No.",ItemNo);
+      COMMIT;  // COMMIT is required to handle Item Copy Request page.
+      ItemCard.CopyItem.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CopyItemOnItemListPage@1043(ItemNo@1000 : Code[20]);
+    VAR
+      ItemList@1001 : TestPage 31;
+    BEGIN
+      ItemList.OPENEDIT;
+      ItemList.FILTER.SETFILTER("No.",ItemNo);
+      COMMIT;  // COMMIT is required to handle Item Copy Request page.
+      ItemList.CopyItem.INVOKE;
+    END;
+
+    LOCAL PROCEDURE GetRandomLanguageCode@283() : Code[10];
+    VAR
+      Language@1002 : Record 8;
+      RandNum@1001 : Integer;
+    BEGIN
+      Language.INIT;
+      RandNum := LibraryRandom.RandIntInRange(1,Language.COUNT);
+      Language.NEXT(RandNum);
+      EXIT(Language.Code);
+    END;
+
+    LOCAL PROCEDURE EnqueueValuesForItemCopyRequestPageHandler@1162(TargetItemNo@1005 : Code[20];Comments@1000 : Boolean;UnitsOfMeasure@1001 : Boolean;Translations@1002 : Boolean;Dimensions@1003 : Boolean;ItemVariants@1004 : Boolean;ExtendedText@1006 : Boolean;Services@1008 : Boolean;Sales@1009 : Boolean;Purchase@1010 : Boolean;BOMComponent@1007 : Boolean);
+    BEGIN
+      LibraryVariableStorage.Enqueue(TargetItemNo);  // Enqueue for Target Item No. on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Comments);  // Enqueue for Comments on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(UnitsOfMeasure);  // Enqueue for Units of Measure on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Translations);  // Enqueue for Translations on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Dimensions);  // Enqueue for Dimensions on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(ItemVariants);  // Enqueue for Item Variants on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(ExtendedText);  // Enqueue for ExtendedText on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Services);  // Enqueue for Services on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Sales);  // Enqueue for Sales on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(Purchase);  // Enqueue for Purchase on ItemCopyRequestPageHandler.
+      LibraryVariableStorage.Enqueue(BOMComponent);  // Enqueue for BOMComponent on ItemCopyRequestPageHandler.
+    END;
+
+    LOCAL PROCEDURE VerifyBOMComponent@1007(ParentItemNo@1001 : Code[20];ItemNo@1002 : Code[20];QuantityPer@1003 : Decimal);
+    VAR
+      BOMComponent@1000 : Record 90;
+    BEGIN
+      BOMComponent.SETRANGE("Parent Item No.",ParentItemNo);
+      BOMComponent.SETRANGE(Type,BOMComponent.Type::Item);
+      BOMComponent.SETRANGE("No.",ItemNo);
+      BOMComponent.FINDFIRST;
+      BOMComponent.TESTFIELD("Quantity per",QuantityPer);
+    END;
+
+    LOCAL PROCEDURE VerifyCommentLine@1010(ItemNo@1001 : Code[20];Comment@1002 : Text[80]);
+    VAR
+      CommentLine@1000 : Record 97;
+    BEGIN
+      CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::Item);
+      CommentLine.SETRANGE("No.",ItemNo);
+      CommentLine.FINDFIRST;
+      CommentLine.TESTFIELD(Comment,Comment);
+    END;
+
+    LOCAL PROCEDURE VerifyExtendedText@1006(ExtendedTextLine@1000 : Record 280;ItemNo@1002 : Code[20]);
+    VAR
+      ExtendedTextHeader@1001 : Record 279;
+      ExtendedTextLine2@1003 : Record 280;
+    BEGIN
+      ExtendedTextHeader.GET(ExtendedTextLine."Table Name",ItemNo,ExtendedTextLine."Language Code",ExtendedTextLine."Text No.");
+      ExtendedTextLine2.GET(
+        ExtendedTextHeader."Table Name",ItemNo,ExtendedTextHeader."Language Code",ExtendedTextHeader."Text No.",
+        ExtendedTextLine."Line No.");
+    END;
+
+    LOCAL PROCEDURE VerifyPurchasePrice@1026(PurchasePrice@1000 : Record 7012;ItemNo@1001 : Code[20]);
+    VAR
+      PurchasePrice2@1002 : Record 7012;
+    BEGIN
+      PurchasePrice2.SETRANGE("Item No.",ItemNo);
+      PurchasePrice2.SETRANGE("Vendor No.",PurchasePrice."Vendor No.");
+      PurchasePrice2.FINDFIRST;
+      PurchasePrice2.TESTFIELD("Minimum Quantity",PurchasePrice."Minimum Quantity");
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseLineDiscount@1008(PurchaseLineDiscount@1004 : Record 7014;ItemNo@1001 : Code[20]);
+    BEGIN
+      PurchaseLineDiscount.SETRANGE("Item No.",ItemNo);
+      PurchaseLineDiscount.SETRANGE("Vendor No.",PurchaseLineDiscount."Vendor No.");
+      PurchaseLineDiscount.FINDFIRST;
+      PurchaseLineDiscount.TESTFIELD("Minimum Quantity",PurchaseLineDiscount."Minimum Quantity");
+    END;
+
+    LOCAL PROCEDURE VerifySalesLineDiscount@1013(ItemNo@1001 : Code[20];LineDiscount@1002 : Decimal);
+    VAR
+      SalesLineDiscount@1000 : Record 7004;
+    BEGIN
+      SalesLineDiscount.SETRANGE(Type,SalesLineDiscount.Type::Item);
+      SalesLineDiscount.SETRANGE(Code,ItemNo);
+      SalesLineDiscount.FINDFIRST;
+      SalesLineDiscount.TESTFIELD("Line Discount %",LineDiscount);
+    END;
+
+    LOCAL PROCEDURE VerifySalesPrice@1021(SalesPrice@1002 : Record 7002;ItemNo@1001 : Code[20]);
+    VAR
+      SalesPrice2@1000 : Record 7002;
+    BEGIN
+      SalesPrice2.SETRANGE("Item No.",ItemNo);
+      SalesPrice2.SETRANGE("Sales Type",SalesPrice."Sales Type"::Customer);
+      SalesPrice2.SETRANGE("Sales Code",SalesPrice."Sales Code");
+      SalesPrice2.FINDFIRST;
+      SalesPrice2.TESTFIELD("Minimum Quantity",SalesPrice."Minimum Quantity");
+    END;
+
+    LOCAL PROCEDURE VerifyItemGeneralInformation@1056(ItemNo@1000 : Code[20];BaseUnitofMeasure@1001 : Code[10];Description@1002 : Text[100]);
+    VAR
+      Item@1003 : Record 27;
+    BEGIN
+      Item.GET(ItemNo);
+      Item.TESTFIELD("Base Unit of Measure",BaseUnitofMeasure);
+      Item.TESTFIELD(Description,Description);
+    END;
+
+    LOCAL PROCEDURE VerifyItemTranslation@1068(ItemNo@1001 : Code[20];Description@1002 : Text[50]);
+    VAR
+      ItemTranslation@1000 : Record 30;
+    BEGIN
+      ItemTranslation.SETRANGE("Item No.",ItemNo);
+      ItemTranslation.FINDFIRST;
+      ItemTranslation.TESTFIELD(Description,Description);
+    END;
+
+    LOCAL PROCEDURE VerifyItemUnitOfMeasure@1059(ItemNo@1001 : Code[20];UoMCode@1002 : Code[10]);
+    VAR
+      ItemUnitOfMeasure@1000 : Record 5404;
+    BEGIN
+      ItemUnitOfMeasure.SETRANGE("Item No.",ItemNo);
+      ItemUnitOfMeasure.SETRANGE(Code,UoMCode);
+      Assert.RecordCount(ItemUnitOfMeasure,1);
+    END;
+
+    LOCAL PROCEDURE VerifyItemVariant@1031(ItemVariant@1000 : Record 5401;ItemNo@1001 : Code[20]);
+    BEGIN
+      ItemVariant.GET(ItemNo,ItemVariant.Code);
+      ItemVariant.TESTFIELD(Code,ItemVariant.Code);
+      ItemVariant.TESTFIELD(Description,ItemVariant.Description);
+    END;
+
+    LOCAL PROCEDURE VerifyDefaultDimension@1029(DefaultDimension@1000 : Record 352;ItemNo@1001 : Code[20]);
+    BEGIN
+      DefaultDimension.GET(DefaultDimension."Table ID",ItemNo,DefaultDimension."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Code",DefaultDimension."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Value Code",DefaultDimension."Dimension Value Code");
+    END;
+
+    LOCAL PROCEDURE VerifyItemAttributes@1048(SourceItemNo@1004 : Code[20];TargetItemNo@1000 : Code[20]);
+    VAR
+      SourceItemAttributeValueMapping@1001 : Record 7505;
+      TargetItemAttributeValueMapping@1002 : Record 7505;
+    BEGIN
+      SourceItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      SourceItemAttributeValueMapping.SETRANGE("No.",SourceItemNo);
+
+      TargetItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      TargetItemAttributeValueMapping.SETRANGE("No.",TargetItemNo);
+
+      Assert.AreEqual(SourceItemAttributeValueMapping.COUNT,TargetItemAttributeValueMapping.COUNT,NoOfRecordsMismatchErr);
+
+      SourceItemAttributeValueMapping.FINDSET;
+      REPEAT
+        TargetItemAttributeValueMapping.GET(DATABASE::Item,TargetItemNo,SourceItemAttributeValueMapping."Item Attribute ID");
+        TargetItemAttributeValueMapping.TESTFIELD("Item Attribute Value ID",SourceItemAttributeValueMapping."Item Attribute Value ID");
+      UNTIL SourceItemAttributeValueMapping.NEXT = 0;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopyRequestPageHandler@1012(VAR ItemCopy@1000 : TestRequestPage 730);
+    VAR
+      ExtendedText@1002 : Boolean;
+      UnitsOfMeasure@1003 : Boolean;
+      Comments@1004 : Boolean;
+      Services@1005 : Boolean;
+      Sales@1006 : Boolean;
+      Purchase@1007 : Boolean;
+      Translations@1008 : Boolean;
+      Dimensions@1009 : Boolean;
+      ItemVariants@1010 : Boolean;
+      BOMComponent@1011 : Boolean;
+    BEGIN
+      ItemCopy.TargetItemNo.SETVALUE(LibraryVariableStorage.DequeueText);
+      ItemCopy.GeneralItemInformation.SETVALUE(TRUE);
+
+      Comments := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.Comments.SETVALUE(Comments);
+
+      UnitsOfMeasure := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.UnitsOfMeasure.SETVALUE(UnitsOfMeasure);
+
+      Translations := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.Translations.SETVALUE(Translations);
+
+      Dimensions := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.Dimensions.SETVALUE(Dimensions);
+
+      ItemVariants := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.ItemVariants.SETVALUE(ItemVariants);
+
+      ExtendedText := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.ExtendedTexts.SETVALUE(ExtendedText);
+
+      Services := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.Troubleshooting.SETVALUE(Services);
+      ItemCopy.ResourceSkills.SETVALUE(Services);
+
+      Sales := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.SalesPrices.SETVALUE(Sales);
+      ItemCopy.SalesLineDisc.SETVALUE(Sales);
+
+      Purchase := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.PurchasePrices.SETVALUE(Purchase);
+      ItemCopy.PurchaseLineDisc.SETVALUE(Purchase);
+
+      BOMComponent := LibraryVariableStorage.DequeueBoolean;
+      ItemCopy.BOMComponents.SETVALUE(BOMComponent);
+      ItemCopy.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopyAttributesRequestPageHandler@1049(VAR ItemCopy@1000 : TestRequestPage 730);
+    BEGIN
+      ItemCopy.TargetItemNo.SETVALUE(LibraryVariableStorage.DequeueText);
+      ItemCopy.GeneralItemInformation.SETVALUE(TRUE);
+      ItemCopy.Attributes.SETVALUE(LibraryVariableStorage.DequeueBoolean);
+      ItemCopy.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopyNumberOfEntriesRequestPageHandler@9(VAR ItemCopy@1000 : TestRequestPage 730);
+    BEGIN
+      ItemCopy.GeneralItemInformation.SETVALUE(TRUE);
+      ItemCopy.NumberOfCopies.SETVALUE(LibraryVariableStorage.DequeueInteger);
+      ItemCopy.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopyNumberOfEntriesTargetNoRequestPageHandler@16(VAR ItemCopy@1000 : TestRequestPage 730);
+    BEGIN
+      ItemCopy.TargetItemNo.SETVALUE(LibraryVariableStorage.DequeueText);
+      ItemCopy.GeneralItemInformation.SETVALUE(TRUE);
+      ItemCopy.NumberOfCopies.SETVALUE(LibraryVariableStorage.DequeueInteger);
+      ItemCopy.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopyGetTargetItemNosRequestPageHandler@11(VAR ItemCopy@1000 : TestRequestPage 730);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemCopy.TargetNoSeries.VALUE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemCopySetTargetItemNosRequestPageHandler@25(VAR ItemCopy@1000 : TestRequestPage 730);
+    BEGIN
+      ItemCopy.TargetNoSeries.ASSISTEDIT;
+      ItemCopy.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalItemCardHandler@1044(VAR ItemCard@1000 : TestPage 30);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemCard."No.".VALUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalItemListHandler@8(VAR ItemList@1000 : TestPage 31);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemList.FILTER.GETFILTER("No."));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE NoSeriesListModalPageHandler@27(VAR NoSeriesList@1000 : TestPage 571);
+    BEGIN
+      NoSeriesList.FILTER.SETFILTER(Code,LibraryVariableStorage.DequeueText);
+      NoSeriesList.OK.INVOKE;
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE ShowCreatedItemsSendNotificationHandler@18(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      CopyItem@1001 : Codeunit 730;
+    BEGIN
+      CopyItem.ShowCreatedItems(Notification);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

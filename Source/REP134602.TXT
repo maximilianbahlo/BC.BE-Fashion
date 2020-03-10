@@ -1,0 +1,49 @@
+﻿OBJECT Report 134602 Test Report - Processing Only
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table18 }
+
+    { 2   ;1   ;Column  ;No                  ;
+               IncludeCaption=Yes;
+               SourceExpr="No." }
+
+    { 3   ;1   ;Column  ;Name                ;
+               IncludeCaption=Yes;
+               SourceExpr=Name }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

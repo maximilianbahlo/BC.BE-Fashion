@@ -1,0 +1,91 @@
+﻿OBJECT Page 5079234 Ident No. Remaining Quantity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IDNR-Restmenge;
+               ENU=Ident No. Remaining Quantity];
+    SourceTable=Table32;
+    DataCaptionFields=Lot No.;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF Location_GT.GET("Location Code") THEN
+                         LocName_G := Location_GT.Name
+                       ELSE
+                         LocName_G := '';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=IDNR;
+                           ENU=Ident No.];
+                SourceExpr="Lot No." }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=LocName_G }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Cost Amount (Actual)" }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Remaining Quantity" }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Gross Sales Price (LCY)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Location_GT@1000 : Record 14;
+      LocName_G@1001 : Text[50];
+
+    BEGIN
+    {
+      FN CLI 15.12.15 Textlänge für Variable LocName_G geändert Text 30 -> Text 50
+    }
+    END.
+  }
+}
+

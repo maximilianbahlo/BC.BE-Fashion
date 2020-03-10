@@ -1,0 +1,573 @@
+﻿OBJECT Codeunit 134658 Edit Posted Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.40.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1001 : Codeunit 131000;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      LibrarySales@1003 : Codeunit 130509;
+      LibraryPurchase@1005 : Codeunit 130512;
+      LibraryERM@1006 : Codeunit 131300;
+      Assert@1000 : Codeunit 130000;
+
+    [Test]
+    [HandlerFunctions(PostedSalesShipmentUpdateGetEditablelModalPageHandler)]
+    PROCEDURE PostedSalesShipmentEditableFields@1();
+    VAR
+      PostedSalesShipment@1000 : TestPage 130;
+    BEGIN
+      // [FEATURE] [Sales Shipment]
+      // [SCENARIO 308913] Editable and non-editable fields on page "Posted Sales Shipment - Update".
+
+      // [WHEN] Open "Posted Sales Shipment - Update" page.
+      PostedSalesShipment.OPENVIEW;
+      PostedSalesShipment."Update Document".INVOKE;
+
+      // [THEN] Fields "No.", "Sell-to Customer Name", "Posting Date" are not editable.
+      // [THEN] Fields "Shipping Agent Code", "Shipping Agent Service Code", "Package Tracking No." are editable.
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedSalesShipmentUpdateCancelModalPageHandler)]
+    PROCEDURE PostedSalesShipmentUpdateSetValuesCancel@5();
+    VAR
+      SalesShptHeader@1002 : Record 110;
+      PostedSalesShipment@1001 : TestPage 130;
+    BEGIN
+      // [FEATURE] [Sales Shipment]
+      // [SCENARIO 308913] New values for editable fields are not set in case Stan presses Cancel on "Posted Sales Shipment - Update" modal page.
+      PrepareValuesForEditableFieldsPostedSalesShipment(SalesShptHeader);
+
+      // [GIVEN] Opened "Posted Sales Shipment - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedSalesShipment(SalesShptHeader);
+      PostedSalesShipment.OPENVIEW;
+      PostedSalesShipment."Update Document".INVOKE;
+
+      // [WHEN] Press Cancel on the page.
+
+      // [THEN] Values of these fields in Sales Invoice Header were not changed.
+      Assert.AreNotEqual(SalesShptHeader."Shipping Agent Code",PostedSalesShipment."Shipping Agent Code".VALUE,'');
+      Assert.AreNotEqual(SalesShptHeader."Shipping Agent Service Code",PostedSalesShipment."Shipping Agent Service Code".VALUE,'');
+      Assert.AreNotEqual(SalesShptHeader."Package Tracking No.",PostedSalesShipment."Package Tracking No.".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedSalesShipmentUpdateOKModalPageHandler)]
+    PROCEDURE PostedSalesShipmentUpdateSetValuesOK@9();
+    VAR
+      SalesShptHeader@1005 : Record 110;
+      PostedSalesShipment@1003 : TestPage 130;
+    BEGIN
+      // [FEATURE] [Sales Shipment]
+      // [SCENARIO 308913] New values for editable fields are set in case Stan presses OK on "Posted Sales Shipment - Update" modal page.
+      PrepareValuesForEditableFieldsPostedSalesShipment(SalesShptHeader);
+
+      // [GIVEN] Opened "Posted Sales Shipment - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedSalesShipment(SalesShptHeader);
+      PostedSalesShipment.OPENVIEW;
+      PostedSalesShipment."Update Document".INVOKE;
+
+      // [WHEN] Press OK on the page.
+
+      // [THEN] Values of these fields in Sales Invoice Header were changed.
+      Assert.AreEqual(SalesShptHeader."Shipping Agent Code",PostedSalesShipment."Shipping Agent Code".VALUE,'');
+      Assert.AreEqual(SalesShptHeader."Shipping Agent Service Code",PostedSalesShipment."Shipping Agent Service Code".VALUE,'');
+      Assert.AreEqual(SalesShptHeader."Package Tracking No.",PostedSalesShipment."Package Tracking No.".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedPurchInvoiceUpdateGetEditablelModalPageHandler)]
+    PROCEDURE PostedPurchInvoiceUpdateEditableFields@14();
+    VAR
+      PostedPurchaseInvoice@1000 : TestPage 138;
+    BEGIN
+      // [FEATURE] [Purchase Invoice]
+      // [SCENARIO 308913] Editable and non-editable fields on page "Posted Purch. Invoice - Update".
+
+      // [WHEN] Open "Posted Purch. Invoice - Update" page.
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice."Update Document".INVOKE;
+
+      // [THEN] Fields "No.", "Buy-from Vendor Name", "Posting Date" are not editable.
+      // [THEN] Fields "Payment Reference", "Creditor No.", "Ship-to Code" are editable.
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedPurchInvoiceUpdateCancelModalPageHandler)]
+    PROCEDURE PostedPurchInvoiceUpdateSetValuesCancel@13();
+    VAR
+      PurchInvHeader@1002 : Record 122;
+      PostedPurchaseInvoice@1001 : TestPage 138;
+    BEGIN
+      // [FEATURE] [Purchase Invoice]
+      // [SCENARIO 308913] New values for editable fields are not set in case Stan presses Cancel on "Posted Purch. Invoice - Update" modal page.
+      PrepareValuesForEditableFieldsPostedPurchaseInvoice(PurchInvHeader);
+
+      // [GIVEN] Opened "Posted Purch. Invoice - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedPurchaseInvoice(PurchInvHeader);
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.FILTER.SETFILTER("No.",PurchInvHeader."No.");
+      PostedPurchaseInvoice."Update Document".INVOKE;
+
+      // [WHEN] Press Cancel on the page.
+
+      // [THEN] Values of these fields in Purch. Inv. Header were not changed.
+      Assert.AreNotEqual(PurchInvHeader."Payment Reference",PostedPurchaseInvoice."Payment Reference".VALUE,'');
+      Assert.AreNotEqual(PurchInvHeader."Creditor No.",PostedPurchaseInvoice."Creditor No.".VALUE,'');
+      Assert.AreNotEqual(PurchInvHeader."Ship-to Code",PostedPurchaseInvoice."Ship-to Code".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedPurchInvoiceUpdateOKModalPageHandler)]
+    PROCEDURE PostedPurchInvoiceUpdateSetValuesOK@12();
+    VAR
+      PurchInvHeader@1005 : Record 122;
+      PostedPurchaseInvoice@1003 : TestPage 138;
+    BEGIN
+      // [FEATURE] [Purchase Invoice]
+      // [SCENARIO 308913] New values for editable fields are set in case Stan presses OK on "Posted Purch. Invoice - Update" modal page.
+      PrepareValuesForEditableFieldsPostedPurchaseInvoice(PurchInvHeader);
+
+      // [GIVEN] Opened "Posted Purch. Invoice - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedPurchaseInvoice(PurchInvHeader);
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.FILTER.SETFILTER("No.",PurchInvHeader."No.");
+      PostedPurchaseInvoice."Update Document".INVOKE;
+
+      // [WHEN] Press OK on the page.
+
+      // [THEN] Values of these fields in Purch. Inv. Header were changed.
+      Assert.AreEqual(PurchInvHeader."Payment Reference",PostedPurchaseInvoice."Payment Reference".VALUE,'');
+      Assert.AreEqual(PurchInvHeader."Creditor No.",PostedPurchaseInvoice."Creditor No.".VALUE,'');
+      Assert.AreEqual(PurchInvHeader."Ship-to Code",PostedPurchaseInvoice."Ship-to Code".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnShptUpdateGetEditablelModalPageHandler)]
+    PROCEDURE PostedReturnShptUpdateEditableFields@46();
+    VAR
+      PostedReturnShipment@1000 : TestPage 6650;
+    BEGIN
+      // [FEATURE] [Return Shipment]
+      // [SCENARIO 308913] Editable and non-editable fields on page "Posted Return Shpt. - Update".
+
+      // [WHEN] Open "Posted Return Shpt. - Update" page.
+      PostedReturnShipment.OPENVIEW;
+      PostedReturnShipment."Update Document".INVOKE;
+
+      // [THEN] Fields "No.", "Buy-from Vendor Name", "Posting Date" are not editable.
+      // [THEN] Fields "Ship-to County", "Ship-to Country/Region Code" are editable.
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnShptUpdateCancelModalPageHandler)]
+    PROCEDURE PostedReturnShptUpdateSetValuesCancel@45();
+    VAR
+      ReturnShptHeader@1002 : Record 6650;
+      PostedReturnShipment@1001 : TestPage 6650;
+    BEGIN
+      // [FEATURE] [Return Shipment]
+      // [SCENARIO 308913] New values for editable fields are not set in case Stan presses Cancel on "Posted Return Shpt. - Update" modal page.
+      PrepareValuesForEditableFieldsPostedReturnShipment(ReturnShptHeader);
+
+      // [GIVEN] Opened "Posted Return Shpt. - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedReturnShipment(ReturnShptHeader);
+      PostedReturnShipment.OPENVIEW;
+      PostedReturnShipment."Update Document".INVOKE;
+
+      // [WHEN] Press Cancel on the page.
+
+      // [THEN] Values of these fields in Return Shipment Header were not changed.
+      Assert.AreNotEqual(ReturnShptHeader."Ship-to County",PostedReturnShipment."Ship-to County".VALUE,'');
+      Assert.AreNotEqual(
+        ReturnShptHeader."Ship-to Country/Region Code",PostedReturnShipment."Ship-to Country/Region Code".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnShptUpdateOKModalPageHandler)]
+    PROCEDURE PostedReturnShptUpdateSetValuesOK@44();
+    VAR
+      ReturnShptHeader@1000 : Record 6650;
+      PostedReturnShipment@1003 : TestPage 6650;
+    BEGIN
+      // [FEATURE] [Return Shipment]
+      // [SCENARIO 308913] New values for editable fields are set in case Stan presses OK on "Posted Return Shpt. - Update" modal page.
+      PrepareValuesForEditableFieldsPostedReturnShipment(ReturnShptHeader);
+
+      // [GIVEN] Opened "Posted Return Shpt. - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedReturnShipment(ReturnShptHeader);
+      PostedReturnShipment.OPENVIEW;
+      PostedReturnShipment."Update Document".INVOKE;
+
+      // [WHEN] Press OK on the page.
+
+      // [THEN] Values of these fields in Return Shipment Header were changed.
+      Assert.AreEqual(ReturnShptHeader."Ship-to County",PostedReturnShipment."Ship-to County".VALUE,'');
+      Assert.AreEqual(ReturnShptHeader."Ship-to Country/Region Code",PostedReturnShipment."Ship-to Country/Region Code".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnReceiptUpdateGetEditablelModalPageHandler)]
+    PROCEDURE PostedReturnReceiptUpdateEditableFields@4();
+    VAR
+      PostedReturnReceipt@1000 : TestPage 6660;
+    BEGIN
+      // [FEATURE] [Return Receipt]
+      // [SCENARIO 308913] Editable and non-editable fields on page "Posted Return Receipt - Update".
+
+      // [WHEN] Open "Posted Return Receipt - Update" page.
+      PostedReturnReceipt.OPENVIEW;
+      PostedReturnReceipt."Update Document".INVOKE;
+
+      // [THEN] Fields "No.", "Sell-to Customer Name", "Posting Date" are not editable.
+      // [THEN] Fields "Bill-to County", "Bill-to Country/Region Code", "Shipping Agent Code", "Package Tracking No." are editable.
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsFalse(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+      Assert.IsTrue(LibraryVariableStorage.DequeueBoolean,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnReceiptUpdateCancelModalPageHandler)]
+    PROCEDURE PostedReturnReceiptUpdateSetValuesCancel@3();
+    VAR
+      ReturnRcptHeader@1002 : Record 6660;
+      PostedReturnReceipt@1001 : TestPage 6660;
+    BEGIN
+      // [FEATURE] [Return Receipt]
+      // [SCENARIO 308913] New values for editable fields are not set in case Stan presses Cancel on "Posted Return Receipt - Update" modal page.
+      PrepareValuesForEditableFieldsPostedReturnReceipt(ReturnRcptHeader);
+
+      // [GIVEN] Opened "Posted Return Receipt - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedReturnReceipt(ReturnRcptHeader);
+      PostedReturnReceipt.OPENVIEW;
+      PostedReturnReceipt."Update Document".INVOKE;
+
+      // [WHEN] Press Cancel on the page.
+
+      // [THEN] Values of these fields in Return Receipt Header were not changed.
+      Assert.AreNotEqual(ReturnRcptHeader."Bill-to County",PostedReturnReceipt."Bill-to County".VALUE,'');
+      Assert.AreNotEqual(
+        ReturnRcptHeader."Bill-to Country/Region Code",PostedReturnReceipt."Bill-to Country/Region Code".VALUE,'');
+      Assert.AreNotEqual(ReturnRcptHeader."Shipping Agent Code",PostedReturnReceipt."Shipping Agent Code".VALUE,'');
+      Assert.AreNotEqual(ReturnRcptHeader."Package Tracking No.",PostedReturnReceipt."Package Tracking No.".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedReturnReceiptUpdateOKModalPageHandler)]
+    PROCEDURE PostedReturnReceiptUpdateSetValuesOK@2();
+    VAR
+      ReturnRcptHeader@1005 : Record 6660;
+      PostedReturnReceipt@1003 : TestPage 6660;
+    BEGIN
+      // [FEATURE] [Return Receipt]
+      // [SCENARIO 308913] New values for editable fields are set in case Stan presses OK on "Posted Return Receipt - Update" modal page.
+      PrepareValuesForEditableFieldsPostedReturnReceipt(ReturnRcptHeader);
+
+      // [GIVEN] Opened "Posted Return Receipt - Update" page.
+      // [GIVEN] New values are set for editable fields.
+      EnqueValuesForEditableFieldsPostedReturnReceipt(ReturnRcptHeader);
+      PostedReturnReceipt.OPENVIEW;
+      PostedReturnReceipt."Update Document".INVOKE;
+
+      // [WHEN] Press OK on the page.
+
+      // [THEN] Values of these fields in Return Receipt Header were changed.
+      Assert.AreEqual(ReturnRcptHeader."Bill-to County",PostedReturnReceipt."Bill-to County".VALUE,'');
+      Assert.AreEqual(ReturnRcptHeader."Bill-to Country/Region Code",PostedReturnReceipt."Bill-to Country/Region Code".VALUE,'');
+      Assert.AreEqual(ReturnRcptHeader."Shipping Agent Code",PostedReturnReceipt."Shipping Agent Code".VALUE,'');
+      Assert.AreEqual(ReturnRcptHeader."Package Tracking No.",PostedReturnReceipt."Package Tracking No.".VALUE,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseInvoiceWithSellToCustomer@23(CustomerNo@1000 : Code[20]) : Code[20];
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      LibraryPurchase.CreatePurchaseInvoice(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+      PurchaseHeader.MODIFY(TRUE);
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE EnqueValuesForEditableFieldsPostedSalesShipment@25(SalesShptHeader@1000 : Record 110);
+    BEGIN
+      LibraryVariableStorage.Enqueue(SalesShptHeader."Shipping Agent Code");
+      LibraryVariableStorage.Enqueue(SalesShptHeader."Shipping Agent Service Code");
+      LibraryVariableStorage.Enqueue(SalesShptHeader."Package Tracking No.");
+    END;
+
+    LOCAL PROCEDURE EnqueValuesForEditableFieldsPostedPurchaseInvoice@21(PurchInvHeader@1000 : Record 122);
+    BEGIN
+      LibraryVariableStorage.Enqueue(PurchInvHeader."Payment Reference");
+      LibraryVariableStorage.Enqueue(PurchInvHeader."Creditor No.");
+      LibraryVariableStorage.Enqueue(PurchInvHeader."Ship-to Code");
+    END;
+
+    LOCAL PROCEDURE EnqueValuesForEditableFieldsPostedReturnShipment@20(ReturnShptHeader@1000 : Record 6650);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ReturnShptHeader."Ship-to County");
+      LibraryVariableStorage.Enqueue(ReturnShptHeader."Ship-to Country/Region Code");
+    END;
+
+    LOCAL PROCEDURE EnqueValuesForEditableFieldsPostedReturnReceipt@19(ReturnRcptHeader@1000 : Record 6660);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ReturnRcptHeader."Bill-to County");
+      LibraryVariableStorage.Enqueue(ReturnRcptHeader."Bill-to Country/Region Code");
+      LibraryVariableStorage.Enqueue(ReturnRcptHeader."Shipping Agent Code");
+      LibraryVariableStorage.Enqueue(ReturnRcptHeader."Package Tracking No.");
+    END;
+
+    LOCAL PROCEDURE PrepareValuesForEditableFieldsPostedSalesShipment@22(VAR SalesShptHeader@1000 : Record 110);
+    VAR
+      ShippingAgent@1001 : Record 291;
+      ShippingAgentServices@1002 : Record 5790;
+      DateFormula@1003 : DateFormula;
+    BEGIN
+      LibraryInventory.CreateShippingAgent(ShippingAgent);
+      LibraryInventory.CreateShippingAgentService(ShippingAgentServices,ShippingAgent.Code,DateFormula);
+
+      SalesShptHeader.INIT;
+      SalesShptHeader."Shipping Agent Code" := ShippingAgent.Code;
+      SalesShptHeader."Shipping Agent Service Code" := ShippingAgentServices.Code;
+      SalesShptHeader."Package Tracking No." := LibraryUtility.GenerateGUID;
+    END;
+
+    LOCAL PROCEDURE PrepareValuesForEditableFieldsPostedPurchaseInvoice@10(VAR PurchInvHeader@1000 : Record 122);
+    VAR
+      ShipToAddress@1007 : Record 222;
+      Customer@1006 : Record 18;
+      PaymentReference@1004 : Code[50];
+      PostedPurchaseInvoiceNo@1001 : Code[20];
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      PostedPurchaseInvoiceNo := CreateAndPostPurchaseInvoiceWithSellToCustomer(Customer."No.");
+      PaymentReference :=
+        COPYSTR(
+          LibraryUtility.GenerateRandomNumericText(MAXSTRLEN(PurchInvHeader."Payment Reference")),1,
+          MAXSTRLEN(PurchInvHeader."Payment Reference"));
+      LibrarySales.CreateShipToAddress(ShipToAddress,Customer."No.");
+
+      PurchInvHeader."No." := PostedPurchaseInvoiceNo;
+      PurchInvHeader."Sell-to Customer No." := Customer."No.";
+      PurchInvHeader."Payment Reference" := PaymentReference;
+      PurchInvHeader."Creditor No." := LibraryUtility.GenerateGUID;
+      PurchInvHeader."Ship-to Code" := ShipToAddress.Code;
+    END;
+
+    LOCAL PROCEDURE PrepareValuesForEditableFieldsPostedReturnShipment@30(VAR ReturnShptHeader@1000 : Record 6650);
+    VAR
+      CountryRegion@1007 : Record 9;
+    BEGIN
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      ReturnShptHeader.INIT;
+      ReturnShptHeader."Ship-to County" := LibraryUtility.GenerateGUID;
+      ReturnShptHeader."Ship-to Country/Region Code" := CountryRegion.Code;
+    END;
+
+    LOCAL PROCEDURE PrepareValuesForEditableFieldsPostedReturnReceipt@24(VAR ReturnRcptHeader@1000 : Record 6660);
+    VAR
+      CountryRegion@1001 : Record 9;
+      ShippingAgent@1002 : Record 291;
+    BEGIN
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      LibraryInventory.CreateShippingAgent(ShippingAgent);
+
+      ReturnRcptHeader.INIT;
+      ReturnRcptHeader."Bill-to County" := LibraryUtility.GenerateGUID;
+      ReturnRcptHeader."Bill-to Country/Region Code" := CountryRegion.Code;
+      ReturnRcptHeader."Shipping Agent Code" := ShippingAgent.Code;
+      ReturnRcptHeader."Package Tracking No." := LibraryUtility.GenerateGUID;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedSalesShipmentUpdateOKModalPageHandler@18(VAR PostedSalesShipmentUpdate@1000 : TestPage 1350);
+    BEGIN
+      PostedSalesShipmentUpdate."Shipping Agent Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate."Shipping Agent Service Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate."Package Tracking No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedSalesShipmentUpdateCancelModalPageHandler@28(VAR PostedSalesShipmentUpdate@1000 : TestPage 1350);
+    BEGIN
+      PostedSalesShipmentUpdate."Shipping Agent Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate."Shipping Agent Service Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate."Package Tracking No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedSalesShipmentUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedSalesShipmentUpdateGetEditablelModalPageHandler@34(VAR PostedSalesShipmentUpdate@1000 : TestPage 1350);
+    BEGIN
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."No.".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."Sell-to Customer Name".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."Posting Date".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."Shipping Agent Code".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."Shipping Agent Service Code".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedSalesShipmentUpdate."Package Tracking No.".EDITABLE);
+      PostedSalesShipmentUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedPurchInvoiceUpdateOKModalPageHandler@17(VAR PostedPurchInvoiceUpdate@1000 : TestPage 1351);
+    BEGIN
+      PostedPurchInvoiceUpdate."Payment Reference".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate."Creditor No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate."Ship-to Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedPurchInvoiceUpdateCancelModalPageHandler@16(VAR PostedPurchInvoiceUpdate@1000 : TestPage 1351);
+    BEGIN
+      PostedPurchInvoiceUpdate."Payment Reference".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate."Creditor No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate."Ship-to Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedPurchInvoiceUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedPurchInvoiceUpdateGetEditablelModalPageHandler@15(VAR PostedPurchInvoiceUpdate@1000 : TestPage 1351);
+    BEGIN
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."No.".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."Buy-from Vendor Name".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."Posting Date".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."Payment Reference".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."Creditor No.".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedPurchInvoiceUpdate."Ship-to Code".EDITABLE);
+      PostedPurchInvoiceUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnShptUpdateOKModalPageHandler@49(VAR PostedReturnShptUpdate@1000 : TestPage 1352);
+    BEGIN
+      PostedReturnShptUpdate."Ship-to County".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnShptUpdate."Ship-to Country/Region Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnShptUpdate.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnShptUpdateCancelModalPageHandler@48(VAR PostedReturnShptUpdate@1000 : TestPage 1352);
+    BEGIN
+      PostedReturnShptUpdate."Ship-to County".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnShptUpdate."Ship-to Country/Region Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnShptUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnShptUpdateGetEditablelModalPageHandler@47(VAR PostedReturnShptUpdate@1000 : TestPage 1352);
+    BEGIN
+      LibraryVariableStorage.Enqueue(PostedReturnShptUpdate."No.".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnShptUpdate."Buy-from Vendor Name".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnShptUpdate."Posting Date".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnShptUpdate."Ship-to County".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnShptUpdate."Ship-to Country/Region Code".EDITABLE);
+      PostedReturnShptUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnReceiptUpdateOKModalPageHandler@8(VAR PostedReturnReceiptUpdate@1000 : TestPage 1353);
+    BEGIN
+      PostedReturnReceiptUpdate."Bill-to County".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Bill-to Country/Region Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Shipping Agent Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Package Tracking No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnReceiptUpdateCancelModalPageHandler@7(VAR PostedReturnReceiptUpdate@1000 : TestPage 1353);
+    BEGIN
+      PostedReturnReceiptUpdate."Bill-to County".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Bill-to Country/Region Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Shipping Agent Code".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate."Package Tracking No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      PostedReturnReceiptUpdate.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedReturnReceiptUpdateGetEditablelModalPageHandler@6(VAR PostedReturnReceiptUpdate@1000 : TestPage 1353);
+    BEGIN
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."No.".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Sell-to Customer Name".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Posting Date".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Bill-to County".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Bill-to Country/Region Code".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Shipping Agent Code".EDITABLE);
+      LibraryVariableStorage.Enqueue(PostedReturnReceiptUpdate."Package Tracking No.".EDITABLE);
+      PostedReturnReceiptUpdate.CANCEL.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,95 @@
+﻿OBJECT Table 5232582 PDM Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PDM Stapel;
+               ENU=PDM Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Fälligkeitsdatumsfilter;
+                                                              ENU=Due Date Filter];
+                                                   Editable=No }
+    { 11  ;   ;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Überfälligkeits-Datumsfilter;
+                                                              ENU=Overdue Date Filter];
+                                                   Editable=No }
+    { 12  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 13  ;   ;Date Filter2        ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter2;
+                                                              ENU=Date Filter2];
+                                                   Editable=No }
+    { 100 ;   ;Models - All        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Item WHERE (Ingredient=CONST(No),
+                                                                                 Item Type=CONST(Production)));
+                                                   CaptionML=[DEU=Alle Modelle;
+                                                              ENU=All Models];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 101 ;   ;Ingredients - All   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Item WHERE (Ingredient=CONST(Yes)));
+                                                   CaptionML=[DEU=Alle Zutaten;
+                                                              ENU=All Ingredients];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 102 ;   ;Production BOM - All;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Production BOM Header");
+                                                   CaptionML=[DEU=Alle Modellstücklsten;
+                                                              ENU=All Production BOM];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 103 ;   ;Calculations - All  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Calculation Header");
+                                                   CaptionML=[DEU=Alle Kalkulationen;
+                                                              ENU=Calculations - All];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 104 ;   ;Sample Orders       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Order Type (variable)=CONST(SAMPLE)));
+                                                   CaptionML=[DEU=Muster Bestellungen;
+                                                              ENU=Sample Orders];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 105 ;   ;QS Documents        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Quality Check Header");
+                                                   CaptionML=[DEU=QS Belege;
+                                                              ENU=QS Documents];
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+    { 106 ;   ;Modell Procedure Tasks open;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Model Procedure Line" WHERE (Item No.=FILTER(<>''),
+                                                                                                   Status=CONST(Finished)));
+                                                   CaptionML=DEU=Modellvorgangsaufgaben offen;
+                                                   Description=BEDAV USC 13.07.16;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 13.07.16 Felder 100..106 ENTW_FN_Demo_216 (Ticket 721)
+    }
+    END.
+  }
+}
+

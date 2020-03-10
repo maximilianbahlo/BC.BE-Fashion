@@ -1,0 +1,211 @@
+﻿OBJECT Codeunit 132230 Library - E2E Plan Permissions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryLowerPermissions@1005 : Codeunit 132217;
+
+    LOCAL PROCEDURE SetProfileID@50(ProfileID@1001 : Code[30]);
+    VAR
+      ConfPersonalizationMgt@1002 : Codeunit 9170;
+    BEGIN
+      ConfPersonalizationMgt.SetCurrentProfileID(ProfileID);
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetTeamMemberPlan@79();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('TEAM MEMBER');
+      SetUserPlan(Plan.GetTeamMemberPlanId);
+      SetUserGroupPlan('Finance and Operations, Team Member');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetExternalAccountantPlan@80();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('EXTERNAL ACCOUNTANT');
+      SetUserPlan(Plan.GetExternalAccountantPlanId);
+      SetUserGroupPlan('Finance and Operations, External Accountant');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetBusinessManagerPlan@81();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetEssentialPlanId);
+      SetUserGroupPlan('Finance and Operations');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetPremiumUserPlan@1();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetPremiumPlanId);
+      SetUserGroupPlan('Dynamics 365 Business Central, Premium User');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetInvoicingUserPlan@6();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetUserPlan(Plan.GetInvoicingPlanId);
+      SetUserGroupPlan('Microsoft Invoicing');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetTeamMemberISVEmbPlan@2();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('TEAM MEMBER');
+      SetUserPlan(Plan.GetTeamMemberISVPlanId);
+      SetUserGroupPlan('Dynamics 365 Business Central, Team Member ISV');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetEssentialISVEmbUserPlan@4();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetEssentialISVPlanId);
+      SetUserGroupPlan('Dynamics 365 Business Central, Essential ISV User');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetPremiumISVEmbUserPlan@7();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetPremiumISVPlanId);
+      SetUserGroupPlan('Dynamics 365 Business Central, Premium ISV User');
+      COMMIT;
+    END;
+
+    [External]
+    PROCEDURE SetDeviceISVEmbUserPlan@24();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetDeviceISVPlanId);
+      SetUserGroupPlan('Dynamics 365 Business Central Device - Embedded');
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SetUserPlan@3(PlanID@1003 : Text[50]);
+    VAR
+      UserPlan@1001 : Record 9005;
+    BEGIN
+      IF UserPlan.GET(PlanID,USERSECURITYID) THEN
+        EXIT;
+
+      UserPlan.SETRANGE("User Security ID",USERSECURITYID);
+      IF UserPlan.FINDFIRST THEN
+        UserPlan.RENAME(PlanID,USERSECURITYID)
+      ELSE BEGIN
+        CLEAR(UserPlan);
+        UserPlan.INIT;
+        UserPlan."Plan ID" := PlanID;
+        UserPlan."User Security ID" := USERSECURITYID;
+        UserPlan.INSERT;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetViralSignupPlan@94();
+    VAR
+      Plan@1000 : Record 9004;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      SetProfileID('BUSINESS MANAGER');
+      SetUserPlan(Plan.GetViralSignupPlanId);
+      SetUserGroupPlan('Finance and Operations for IWs');
+    END;
+
+    LOCAL PROCEDURE SetUserGroupPlan@93(PlanName@1003 : Text[50]);
+    VAR
+      UserGroupPlan@1001 : Record 9007;
+    BEGIN
+      UserGroupPlan.SETRANGE("Plan Name",PlanName);
+      IF UserGroupPlan.FINDSET THEN BEGIN
+        SetFirstUserGroupPermissionSet(UserGroupPlan."User Group Code");
+        IF UserGroupPlan.NEXT > 0 THEN
+          AddRemainingUserGroupPermissionSets(UserGroupPlan);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetFirstUserGroupPermissionSet@82(UserGroupCode@1003 : Code[20]);
+    VAR
+      UserGroupPermissionSet@1002 : Record 9003;
+      LibraryLowerPermissions@1004 : Codeunit 132217;
+    BEGIN
+      UserGroupPermissionSet.SETRANGE("User Group Code",UserGroupCode);
+      IF UserGroupPermissionSet.FINDSET THEN BEGIN
+        LibraryLowerPermissions.PushPermissionSetWithoutDefaults(UserGroupPermissionSet."Role ID");
+        IF UserGroupPermissionSet.NEXT > 0 THEN
+          REPEAT
+            LibraryLowerPermissions.AddPermissionSet(UserGroupPermissionSet."Role ID")
+          UNTIL UserGroupPermissionSet.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE AddRemainingUserGroupPermissionSets@91(VAR UserGroupPlan@1001 : Record 9007);
+    VAR
+      UserGroupPermissionSet@1000 : Record 9003;
+      LibraryLowerPermissions@1002 : Codeunit 132217;
+    BEGIN
+      REPEAT
+        UserGroupPermissionSet.SETRANGE("User Group Code",UserGroupPlan."User Group Code");
+        IF UserGroupPermissionSet.FINDSET THEN
+          REPEAT
+            LibraryLowerPermissions.AddPermissionSet(UserGroupPermissionSet."Role ID")
+          UNTIL UserGroupPermissionSet.NEXT = 0;
+      UNTIL UserGroupPlan.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

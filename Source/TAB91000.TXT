@@ -1,0 +1,40 @@
+﻿OBJECT Table 91000 Fashion Test Mgt. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.10.16;
+    Time=09:40:27;
+    Version List=;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Correct Purch. Ship with Inv.;Boolean }
+    { 3   ;   ;Correct Purch. Ship with CrM;Boolean }
+    { 4   ;   ;Correct Sales Ship with Inv.;Boolean }
+    { 5   ;   ;Correct Sales Ship with CrM;Boolean }
+    { 6   ;   ;Correct Unit Cost Zero check L;Boolean }
+    { 7   ;   ;Correct Missing Item Vendor;Boolean }
+    { 8   ;   ;Correct Missing Gen. Bus PG;Boolean }
+    { 9   ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group" }
+    { 10  ;   ;Set No. Gross Sales Price IJL;Boolean }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

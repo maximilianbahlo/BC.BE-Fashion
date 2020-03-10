@@ -1,0 +1,210 @@
+﻿OBJECT Codeunit 134484 Change Global Dim. Buffer Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Dimension] [Change Global Dimensions]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1001 : Codeunit 131000;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T100_ClearBufferBlanksTempBuffer@3();
+    VAR
+      ChangeGlobalDimLogMgt@1000 : Codeunit 484;
+    BEGIN
+      // [SCENARIO] ClearBuffer() makes ChangeGlobalDimLogMgt clear
+      Initialize;
+
+      MockChangeGlobalDimLogEntry;
+      ChangeGlobalDimLogMgt.FillBuffer;
+      Assert.IsFalse(ChangeGlobalDimLogMgt.IsBufferClear,'IsClear before ClearBuffer');
+
+      ChangeGlobalDimLogMgt.ClearBuffer;
+      Assert.IsTrue(ChangeGlobalDimLogMgt.IsBufferClear,'IsClear after ClearBuffer');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T200_FillBufferIfNoLogEntries@6();
+    VAR
+      ChangeGlobalDimLogMgt@1000 : Codeunit 484;
+    BEGIN
+      // [SCENARIO] FillBuffer returns FALSE if table 483 is empty
+      Initialize;
+
+      Assert.IsFalse(ChangeGlobalDimLogMgt.FillBuffer,'FillBuffer');
+      Assert.IsTrue(ChangeGlobalDimLogMgt.IsBufferClear,'IsBufferClear');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T201_FillBufferIfLogEntriesExist@7();
+    VAR
+      ChangeGlobalDimLogMgt@1000 : Codeunit 484;
+    BEGIN
+      // [SCENARIO] FillBuffer returns TRUE if table 483 is not empty
+      Initialize;
+      MockChangeGlobalDimLogEntry;
+      Assert.IsTrue(ChangeGlobalDimLogMgt.FillBuffer,'FillBuffer');
+      Assert.IsFalse(ChangeGlobalDimLogMgt.IsBufferClear,'IsBufferClear');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T210_ExcludeTableRemovesItFromTempList@1();
+    VAR
+      Customer@1001 : Record 18;
+      ChangeGlobalDimLogMgt@1002 : Codeunit 484;
+      TableID@1000 : Integer;
+    BEGIN
+      // [SCENARIO] ExcludeTable removed table from the temp list
+      Initialize;
+      // [GIVEN] LogEntry for table "Customer"
+      TableID := MockChangeGlobalDimLogEntry;
+      Assert.IsTrue(ChangeGlobalDimLogMgt.FillBuffer,'FillBuffer');
+      // [WHEN] run ExcludeTable(21)
+      ChangeGlobalDimLogMgt.ExcludeTable(TableID);
+      // [THEN] Insert of a new customer is not blocked
+      Assert.IsTrue(Customer.INSERT,'customer should be inserted');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T220_LogEntryDeleteTriggerRemovesTableFromTempList@2();
+    VAR
+      ChangeGlobalDimLogEntry@1002 : Record 483;
+      Customer@1001 : Record 18;
+      ChangeGlobalDimLogMgt@1003 : Codeunit 484;
+      TableID@1000 : Integer;
+    BEGIN
+      // [SCENARIO] ChangeGlobalDimLogEntry.DELETE(TRUE) removes table from the temp list
+      Initialize;
+      // [GIVEN] LogEntry for table "Customer"
+      TableID := MockChangeGlobalDimLogEntry;
+      Assert.IsTrue(ChangeGlobalDimLogMgt.FillBuffer,'FillBuffer');
+      // [WHEN] ChangeGlobalDimLogEntry.DELETE(TRUE)
+      ChangeGlobalDimLogEntry.GET(TableID);
+      ChangeGlobalDimLogEntry.DELETE(TRUE);
+
+      // [THEN] Insert of a new customer is not blocked
+      ChangeGlobalDimLogEntry.INSERT; // to mock a block if TempBlockAllObjWithCaption contains Customer record
+      Assert.IsTrue(Customer.INSERT,'customer should be inserted');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T300_DisableIntegration@125();
+    VAR
+      ChangeGlobalDimLogMgt@1000 : Codeunit 484;
+      IntegrationManagement@1006 : Codeunit 5150;
+      TableTrigger@1007 : ARRAY [4] OF Boolean;
+    BEGIN
+      // [FEATURE] [Integration]
+      Initialize;
+      InsertODataEdmTypeEntry;
+
+      // [GIVEN] Integration is enabled
+      CLEAR(TableTrigger);
+      IntegrationManagement.GetDatabaseTableTriggerSetup(
+        DATABASE::"Sales Header",TableTrigger[1],TableTrigger[2],TableTrigger[3],TableTrigger[4]);
+      VerifyTableTriggers(TableTrigger,TRUE);
+
+      // [WHEN] run DisableIntegration
+      BINDSUBSCRIPTION(ChangeGlobalDimLogMgt);
+
+      // [THEN] Integration is disabled
+      CLEAR(TableTrigger);
+      IntegrationManagement.GetDatabaseTableTriggerSetup(
+        DATABASE::"Sales Header",TableTrigger[1],TableTrigger[2],TableTrigger[3],TableTrigger[4]);
+      VerifyTableTriggers(TableTrigger,FALSE);
+      Assert.IsFalse(IntegrationManagement.IsIntegrationActivated,'IsIntegrationActivated');
+      UNBINDSUBSCRIPTION(ChangeGlobalDimLogMgt);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE T301_EnableIntegration@126();
+    VAR
+      ChangeGlobalDimLogMgt@1000 : Codeunit 484;
+      IntegrationManagement@1006 : Codeunit 5150;
+      TableTrigger@1007 : ARRAY [4] OF Boolean;
+    BEGIN
+      // [FEATURE] [Integration]
+      Initialize;
+      InsertODataEdmTypeEntry;
+
+      // [GIVEN] Integration is disabled
+      BINDSUBSCRIPTION(ChangeGlobalDimLogMgt);
+      CLEAR(TableTrigger);
+      IntegrationManagement.GetDatabaseTableTriggerSetup(
+        DATABASE::"Sales Header",TableTrigger[1],TableTrigger[2],TableTrigger[3],TableTrigger[4]);
+      VerifyTableTriggers(TableTrigger,FALSE);
+
+      // [WHEN] run EnableIntegration
+      UNBINDSUBSCRIPTION(ChangeGlobalDimLogMgt);
+
+      // [THEN] Integration is enabled
+      CLEAR(TableTrigger);
+      IntegrationManagement.GetDatabaseTableTriggerSetup(
+        DATABASE::"Sales Header",TableTrigger[1],TableTrigger[2],TableTrigger[3],TableTrigger[4]);
+      VerifyTableTriggers(TableTrigger,TRUE);
+      Assert.IsTrue(IntegrationManagement.IsIntegrationActivated,'IsIntegrationActivated');
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Change Global Dim. Buffer Mgt.");
+      ChangeGlobalDimLogEntry.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE InsertODataEdmTypeEntry@41();
+    VAR
+      ODataEdmType@1000 : Record 2000000179;
+    BEGIN
+      ODataEdmType.INIT;
+      ODataEdmType.Key := LibraryUtility.GenerateGUID;
+      ODataEdmType.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockChangeGlobalDimLogEntry@17() : Integer;
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      ChangeGlobalDimLogEntry."Table ID" := DATABASE::Customer;
+      ChangeGlobalDimLogEntry.Status := ChangeGlobalDimLogEntry.Status::"In Progress";
+      ChangeGlobalDimLogEntry."Total Records" := 1;
+      ChangeGlobalDimLogEntry.INSERT;
+      EXIT(ChangeGlobalDimLogEntry."Table ID");
+    END;
+
+    LOCAL PROCEDURE VerifyTableTriggers@100(TableTrigger@1000 : ARRAY [4] OF Boolean;ExpectedValue@1001 : Boolean);
+    VAR
+      i@1002 : Integer;
+    BEGIN
+      FOR i := 1 TO 4 DO
+        Assert.AreEqual(ExpectedValue,TableTrigger[i],'Table Trigger ' + FORMAT(i));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

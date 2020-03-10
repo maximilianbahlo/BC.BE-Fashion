@@ -1,0 +1,761 @@
+﻿OBJECT Codeunit 138009 O365 Customer Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Statistics] [SMB] [Sales]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryFiscalYear@1006 : Codeunit 131302;
+      LibraryRandom@1008 : Codeunit 130440;
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      LibrarySmallBusiness@1001 : Codeunit 132213;
+      LibraryUtility@1003 : Codeunit 131000;
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+      DrillDownNoRecordsErr@1004 : TextConst 'ENU=Drilldown on the document type yielded no records.';
+      ExpectedAnotherErr@1005 : TextConst 'ENU=Expected another record in the list.';
+
+    [Test]
+    PROCEDURE CheckAvrgDaysToPay_OnInvoiceOnly@3();
+    VAR
+      Customer@1000 : Record 18;
+      CustLedgEntry@1001 : Record 21;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+      ValidateAvgDaysToPay(0,Customer);
+
+      CreateBasicCustLedgerEntry(CustLedgEntry,Customer."No.");
+      ValidateAvgDaysToPay(0,Customer);
+
+      CustLedgEntry."Document Type" := CustLedgEntry."Document Type"::Invoice;
+      CustLedgEntry.MODIFY;
+      ValidateAvgDaysToPay(0,Customer);
+
+      CustLedgEntry.Open := FALSE;
+      CustLedgEntry.MODIFY;
+      ValidateAvgDaysToPay(0,Customer);
+    END;
+
+    [Test]
+    PROCEDURE CheckAvrgDaysToPay_PartiallyPaid@4();
+    VAR
+      Customer@1000 : Record 18;
+      i@1001 : Integer;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+
+      FOR i := 1 TO 2 DO
+        CreateInvoiceAndPayItPartially(Customer);
+
+      ValidateAvgDaysToPay(0,Customer);
+    END;
+
+    [Test]
+    PROCEDURE CheckAvrgDaysToPay_CloseInvByPayment@5();
+    VAR
+      Customer@1000 : Record 18;
+      Day1@1001 : Integer;
+      i@1002 : Integer;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+      CreateInvoiceAndPayItPartially(Customer);
+      Day1 := LibraryRandom.RandIntInRange(1,50);
+
+      FOR i := 1 TO 2 DO
+        CreateInvoiceAndPayIt(Customer,Day1);
+
+      ValidateAvgDaysToPay(Day1,Customer);
+    END;
+
+    [Test]
+    PROCEDURE CheckAvrgDaysToPay_ClosePaymentByInv@11();
+    VAR
+      Customer@1000 : Record 18;
+      Day1@1001 : Integer;
+      i@1002 : Integer;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+      CreateInvoiceAndPayItPartially(Customer);
+      Day1 := LibraryRandom.RandIntInRange(1,50);
+
+      FOR i := 1 TO 2 DO
+        CreateClosePmntByInv(Customer,Day1);
+
+      ValidateAvgDaysToPay(Day1,Customer);
+    END;
+
+    [Test]
+    PROCEDURE CheckAvrgDaysToPay_PaidBySetClosedAtDate@2();
+    VAR
+      Customer@1000 : Record 18;
+      CustLedgEntryInv@1002 : Record 21;
+      Day1@1001 : Integer;
+      i@1004 : Integer;
+    BEGIN
+      Initialize;
+
+      CreateCustomer(Customer);
+      CreateInvoiceAndPayItPartially(Customer);
+      Day1 := LibraryRandom.RandIntInRange(1,50);
+
+      FOR i := 1 TO 2 DO
+        WITH CustLedgEntryInv DO BEGIN
+          CreateBasicCustLedgerEntryWithNoise(CustLedgEntryInv,Customer."No.");
+          "Document Type" := "Document Type"::Invoice;
+          Open := FALSE;
+
+          "Closed at Date" := WORKDATE + Day1;
+          MODIFY;
+        END;
+
+      ValidateAvgDaysToPay(Day1,Customer);
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    VAR
+      SalesSetup@1002 : Record 311;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Customer Statistics");
+      LibraryVariableStorage.Clear;
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Customer Statistics");
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      SalesSetup.GET;
+      SalesSetup."Stockout Warning" := FALSE;
+      IF SalesSetup."Blanket Order Nos." = '' THEN
+        SalesSetup.VALIDATE("Blanket Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      IF SalesSetup."Return Order Nos." = '' THEN
+        SalesSetup.VALIDATE("Return Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      IF SalesSetup."Order Nos." = '' THEN
+        SalesSetup.VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      IF SalesSetup."Quote Nos." = '' THEN
+        SalesSetup.VALIDATE("Quote Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      SalesSetup.MODIFY;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Customer Statistics");
+    END;
+
+    LOCAL PROCEDURE CreateBasicCustLedgerEntry@13(VAR CustLedgEntry@1000 : Record 21;CustNo@1001 : Code[20]);
+    BEGIN
+      WITH CustLedgEntry DO BEGIN
+        INIT;
+        IF FINDLAST THEN
+          "Entry No." += 1
+        ELSE
+          "Entry No." := 1;
+
+        "Customer No." := CustNo;
+        "Posting Date" := WORKDATE;
+        Open := TRUE;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateBasicCustLedgerEntryWithNoise@8(VAR CustLedgEntry@1000 : Record 21;CustNo@1001 : Code[20]);
+    VAR
+      CustLedgEntryNoise@1002 : Record 21;
+    BEGIN
+      WITH CustLedgEntryNoise DO BEGIN
+        CreateBasicCustLedgerEntry(CustLedgEntryNoise,CustNo);
+        "Document Type" := "Document Type"::Invoice;
+        Open := FALSE;
+        MODIFY;
+      END;
+
+      CreateBasicCustLedgerEntry(CustLedgEntry,CustNo);
+
+      WITH CustLedgEntryNoise DO BEGIN
+        CreateBasicCustLedgerEntry(CustLedgEntryNoise,CustNo);
+        "Document Type" := "Document Type"::Payment;
+        Open := FALSE;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@7(VAR Customer@1000 : Record 18) : Code[20];
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateClosePmntByInv@16(Customer@1000 : Record 18;PaiInDays@1003 : Integer);
+    VAR
+      CustLedgEntryInv@1002 : Record 21;
+      CustLedgEntryPmnt@1001 : Record 21;
+    BEGIN
+      WITH CustLedgEntryInv DO BEGIN
+        CreateBasicCustLedgerEntryWithNoise(CustLedgEntryInv,Customer."No.");
+        "Document Type" := "Document Type"::Invoice;
+        Open := FALSE;
+
+        MODIFY;
+      END;
+
+      WITH CustLedgEntryPmnt DO BEGIN
+        CreateBasicCustLedgerEntryWithNoise(CustLedgEntryPmnt,Customer."No.");
+        "Document Type" := "Document Type"::Payment;
+        Open := FALSE;
+
+        "Posting Date" += PaiInDays;
+        "Closed by Entry No." := CustLedgEntryInv."Entry No.";
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateInvoiceAndPayIt@6(Customer@1000 : Record 18;PaiInDays@1003 : Integer);
+    VAR
+      CustLedgEntryInv@1002 : Record 21;
+      CustLedgEntryPmnt@1001 : Record 21;
+    BEGIN
+      WITH CustLedgEntryPmnt DO BEGIN
+        CreateBasicCustLedgerEntryWithNoise(CustLedgEntryPmnt,Customer."No.");
+        "Document Type" := "Document Type"::Payment;
+        Open := FALSE;
+
+        "Posting Date" += PaiInDays;
+        MODIFY;
+      END;
+
+      WITH CustLedgEntryInv DO BEGIN
+        CreateBasicCustLedgerEntryWithNoise(CustLedgEntryInv,Customer."No.");
+        "Document Type" := "Document Type"::Invoice;
+        Open := FALSE;
+
+        "Closed by Entry No." := CustLedgEntryPmnt."Entry No.";
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateInvoiceAndPayItPartially@10(Customer@1000 : Record 18);
+    VAR
+      CustLedgEntryInv@1002 : Record 21;
+      CustLedgEntryPmnt@1001 : Record 21;
+    BEGIN
+      WITH CustLedgEntryInv DO BEGIN
+        CreateBasicCustLedgerEntry(CustLedgEntryInv,Customer."No.");
+        "Document Type" := "Document Type"::Invoice;
+
+        MODIFY;
+      END;
+
+      WITH CustLedgEntryPmnt DO BEGIN
+        CreateBasicCustLedgerEntryWithNoise(CustLedgEntryPmnt,Customer."No.");
+        "Document Type" := "Document Type"::Payment;
+        Open := FALSE;
+
+        "Closed by Entry No." := CustLedgEntryInv."Entry No.";
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostedInvoiceWithAmount@25(CustNo@1001 : Code[20];InvAmount@1000 : Decimal);
+    VAR
+      CustLedgEntryInv@1002 : Record 21;
+    BEGIN
+      WITH CustLedgEntryInv DO BEGIN
+        CreateBasicCustLedgerEntry(CustLedgEntryInv,CustNo);
+        "Document Type" := "Document Type"::Invoice;
+        "Sales (LCY)" := InvAmount;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostedCrMemoWithAmount@23(CustNo@1001 : Code[20];VAR InvAmount@1000 : Decimal);
+    VAR
+      CustLedgEntryInv@1002 : Record 21;
+    BEGIN
+      InvAmount := -ABS(InvAmount);
+      WITH CustLedgEntryInv DO BEGIN
+        CreateBasicCustLedgerEntry(CustLedgEntryInv,CustNo);
+        "Document Type" := "Document Type"::"Credit Memo";
+        "Sales (LCY)" := InvAmount;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeaderWithAmount@39(VAR SalesHeader@1007 : Record 36;CustNo@1001 : Code[20];DocType@1006 : Integer;InvAmount@1000 : Decimal);
+    VAR
+      SalesLine@1005 : Record 37;
+      Item@1004 : Record 27;
+      LibrarySales@1003 : Codeunit 130509;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocType,CustNo);
+      LibrarySmallBusiness.CreateItem(Item);
+      Item."Unit Price" := InvAmount;
+      Item.MODIFY;
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",1);
+    END;
+
+    LOCAL PROCEDURE ValidateAvgDaysToPay@9(ExpectedAvgDaysToPay@1000 : Decimal;Customer@1001 : Record 18);
+    VAR
+      CustomerMgt@1003 : Codeunit 1302;
+      AvgDaysToPay@1002 : Decimal;
+    BEGIN
+      AvgDaysToPay := CustomerMgt.AvgDaysToPay(Customer."No.");
+      Assert.AreEqual(ExpectedAvgDaysToPay,AvgDaysToPay,'Incorrect CustomerMgt.AvgDaysToPay')
+    END;
+
+    [Test]
+    PROCEDURE TestCurrentYearFilter@15();
+    VAR
+      CustomerMgt@1000 : Codeunit 1302;
+      DateFilterCalc@1003 : Codeunit 358;
+      DateFilterExpected@1002 : Text[30];
+      DateFilterActual@1004 : Text[30];
+      CustDateName@1001 : Text[30];
+    BEGIN
+      Initialize;
+
+      DateFilterCalc.CreateFiscalYearFilter(DateFilterExpected,CustDateName,WORKDATE,0);
+      DateFilterActual := CustomerMgt.GetCurrentYearFilter;
+      Assert.AreEqual(DateFilterExpected,DateFilterActual,'Wrong fiscal year calculation.')
+    END;
+
+    [Test]
+    PROCEDURE AmountOnPostedInvoices@18();
+    VAR
+      Customer@1005 : Record 18;
+      CustNo@1003 : Code[20];
+      InvAmount@1002 : Decimal;
+      ExpectedAmount@1001 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnPostedInvoices(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        InvAmount := LibraryRandom.RandDec(10,2);
+        CreatePostedInvoiceWithAmount(CustNo,InvAmount);
+
+        ExpectedAmount += InvAmount;
+        ValidateAmountOnPostedInvoices(CustNo,ExpectedAmount,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE AmountOnPostedCrMemos@14();
+    VAR
+      Customer@1005 : Record 18;
+      CustNo@1003 : Code[20];
+      InvAmount@1002 : Decimal;
+      ExpectedAmount@1001 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnPostedCrMemos(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        InvAmount := LibraryRandom.RandDec(10,2);
+        CreatePostedCrMemoWithAmount(CustNo,InvAmount);
+
+        ExpectedAmount += InvAmount;
+        ValidateAmountOnPostedCrMemos(CustNo,ExpectedAmount,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE AmountOnOrders@12();
+    VAR
+      Customer@1001 : Record 18;
+      SalesHeader@1005 : Record 36;
+      CustNo@1002 : Code[20];
+      Amount@1004 : Decimal;
+      ExpectedAmount@1003 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnOrders(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Order,Amount);
+
+        ExpectedAmount += Amount;
+        ValidateAmountOnOrders(CustNo,ExpectedAmount,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE AmountOnQuotes@47();
+    VAR
+      Customer@1001 : Record 18;
+      SalesHeader@1005 : Record 36;
+      CustNo@1002 : Code[20];
+      Amount@1004 : Decimal;
+      ExpectedAmount@1003 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnQuotes(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Quote,Amount);
+
+        ExpectedAmount += Amount;
+        ValidateAmountOnQuotes(CustNo,ExpectedAmount,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE AmountOnUnpostedInvoices@48();
+    VAR
+      Customer@1001 : Record 18;
+      SalesHeader@1005 : Record 36;
+      CustNo@1002 : Code[20];
+      Amount@1004 : Decimal;
+      ExpectedAmount@1003 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnUnpostedInvoices(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Invoice,Amount);
+
+        ExpectedAmount += Amount;
+        ValidateAmountOnUnpostedInvoices(CustNo,ExpectedAmount,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE AmountOnUnpostedCrMemos@49();
+    VAR
+      Customer@1001 : Record 18;
+      SalesHeader@1005 : Record 36;
+      CustNo@1002 : Code[20];
+      Amount@1004 : Decimal;
+      ExpectedAmount@1003 : Decimal;
+      ExpectedCount@1000 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnUnpostedCrMemos(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 2 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::"Credit Memo",Amount);
+
+        ExpectedAmount += Amount;
+        ValidateAmountOnUnpostedCrMemos(CustNo,ExpectedAmount * -1,ExpectedCount);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DrillDownOnQuotes@68();
+    VAR
+      Customer@1005 : Record 18;
+      SalesHeader@1004 : Record 36;
+      CustomerMgt@1007 : Codeunit 1302;
+      SalesQuotes@1006 : TestPage 9300;
+      CustNo@1003 : Code[20];
+      Amount@1002 : Decimal;
+      ExpectedCount@1000 : Integer;
+      i@1008 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnQuotes(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 3 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Quote,Amount);
+
+        SalesQuotes.TRAP;
+        CustomerMgt.DrillDownOnQuotes(CustNo);
+        IF NOT SalesQuotes.FIRST THEN
+          ERROR(DrillDownNoRecordsErr);
+
+        FOR i := 2 TO ExpectedCount DO
+          IF NOT SalesQuotes.NEXT THEN
+            ERROR(ExpectedAnotherErr);
+
+        SalesQuotes.CLOSE;
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DrillDownOnOrders@69();
+    VAR
+      Customer@1005 : Record 18;
+      SalesHeader@1004 : Record 36;
+      CustomerMgt@1007 : Codeunit 1302;
+      SalesOrderList@1006 : TestPage 9305;
+      CustNo@1003 : Code[20];
+      Amount@1002 : Decimal;
+      ExpectedCount@1000 : Integer;
+      i@1008 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnOrders(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 3 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Order,Amount);
+
+        SalesOrderList.TRAP;
+        CustomerMgt.DrillDownOnOrders(CustNo);
+        IF NOT SalesOrderList.FIRST THEN
+          ERROR(DrillDownNoRecordsErr);
+
+        FOR i := 2 TO ExpectedCount DO
+          IF NOT SalesOrderList.NEXT THEN
+            ERROR(ExpectedAnotherErr);
+
+        SalesOrderList.CLOSE;
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DrillDownOnUnpostedInvoices@70();
+    VAR
+      Customer@1005 : Record 18;
+      SalesHeader@1004 : Record 36;
+      CustomerMgt@1007 : Codeunit 1302;
+      SalesInvoiceList@1006 : TestPage 9301;
+      CustNo@1003 : Code[20];
+      Amount@1002 : Decimal;
+      ExpectedCount@1000 : Integer;
+      i@1008 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnUnpostedInvoices(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 3 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::Invoice,Amount);
+
+        SalesInvoiceList.TRAP;
+        CustomerMgt.DrillDownOnUnpostedInvoices(CustNo);
+        IF NOT SalesInvoiceList.FIRST THEN
+          ERROR(DrillDownNoRecordsErr);
+
+        FOR i := 2 TO ExpectedCount DO
+          IF NOT SalesInvoiceList.NEXT THEN
+            ERROR(ExpectedAnotherErr);
+
+        SalesInvoiceList.CLOSE;
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DrillDownOnUnpostedCrMemos@71();
+    VAR
+      Customer@1005 : Record 18;
+      SalesHeader@1004 : Record 36;
+      CustomerMgt@1007 : Codeunit 1302;
+      SalesCreditMemos@1006 : TestPage 9302;
+      CustNo@1003 : Code[20];
+      Amount@1002 : Decimal;
+      ExpectedCount@1000 : Integer;
+      i@1008 : Integer;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnOrders(CustNo,0,0);
+
+      FOR ExpectedCount := 1 TO 3 DO BEGIN
+        Amount := LibraryRandom.RandDec(10,2);
+        CreateSalesHeaderWithAmount(SalesHeader,CustNo,SalesHeader."Document Type"::"Credit Memo",Amount);
+
+        SalesCreditMemos.TRAP;
+        CustomerMgt.DrillDownOnUnpostedCrMemos(CustNo);
+        IF NOT SalesCreditMemos.FIRST THEN
+          ERROR(DrillDownNoRecordsErr);
+
+        FOR i := 2 TO ExpectedCount DO
+          IF NOT SalesCreditMemos.NEXT THEN
+            ERROR(ExpectedAnotherErr);
+
+        SalesCreditMemos.CLOSE;
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DrillDownOnMoneyOwedCurrent@17();
+    VAR
+      Customer@1005 : Record 18;
+      InvoiceSalesHeader@1004 : Record 36;
+      CreditMemoSalesHeader@1010 : Record 36;
+      CustomerMgt@1007 : Codeunit 1302;
+      SalesList@1006 : TestPage 45;
+      CustNo@1003 : Code[20];
+      InvoiceAmount@1002 : Decimal;
+      CreditMemoAmount@1001 : Decimal;
+    BEGIN
+      Initialize;
+
+      CustNo := CreateCustomer(Customer);
+      ValidateAmountOnUnpostedInvoices(CustNo,0,0);
+
+      InvoiceAmount := LibraryRandom.RandDec(10,2);
+      CreateSalesHeaderWithAmount(InvoiceSalesHeader,CustNo,InvoiceSalesHeader."Document Type"::Invoice,InvoiceAmount);
+      CreditMemoAmount := LibraryRandom.RandDec(10,2);
+      CreateSalesHeaderWithAmount(CreditMemoSalesHeader,CustNo,CreditMemoSalesHeader."Document Type"::"Credit Memo",CreditMemoAmount);
+
+      SalesList.TRAP;
+      CustomerMgt.DrillDownMoneyOwedExpected(CustNo);
+      IF NOT SalesList.FIRST THEN
+        ERROR(DrillDownNoRecordsErr);
+
+      REPEAT
+        IF NOT (SalesList."No.".VALUE IN [InvoiceSalesHeader."No.",CreditMemoSalesHeader."No."]) THEN
+          ERROR(ExpectedAnotherErr);
+      UNTIL SalesList.NEXT;
+
+      SalesList.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnPostedInvoices@45(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      CustLedgerEntry@1006 : Record 21;
+    BEGIN
+      ValidateAmountOnPostedDocs(CustLedgerEntry."Document Type"::Invoice,CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnPostedCrMemos@52(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      CustLedgerEntry@1006 : Record 21;
+    BEGIN
+      ValidateAmountOnPostedDocs(CustLedgerEntry."Document Type"::"Credit Memo",CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnOrders@26(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      SalesHeader@1006 : Record 36;
+    BEGIN
+      ValidateAmountOnUnpostedDocs(SalesHeader."Document Type"::Order,CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnQuotes@27(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      SalesHeader@1006 : Record 36;
+    BEGIN
+      ValidateAmountOnUnpostedDocs(SalesHeader."Document Type"::Quote,CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnUnpostedInvoices@28(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      SalesHeader@1003 : Record 36;
+    BEGIN
+      ValidateAmountOnUnpostedDocs(SalesHeader."Document Type"::Invoice,CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnUnpostedCrMemos@29(CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      SalesHeader@1003 : Record 36;
+    BEGIN
+      ValidateAmountOnUnpostedDocs(SalesHeader."Document Type"::"Credit Memo",CustNo,ExpectedAmount,ExpectedCount)
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnPostedDocs@22(DocType@1006 : Integer;CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      CustLedgerEntry@1007 : Record 21;
+      CustomerMgt@1005 : Codeunit 1302;
+      ActualAmount@1004 : Decimal;
+      ActualCount@1003 : Integer;
+      DocTypeName@1008 : Text;
+    BEGIN
+      IF DocType = CustLedgerEntry."Document Type"::Invoice THEN BEGIN
+        ActualAmount := CustomerMgt.CalcAmountsOnPostedInvoices(CustNo,ActualCount);
+        DocTypeName := 'Invoices';
+      END ELSE BEGIN
+        ActualAmount := CustomerMgt.CalcAmountsOnPostedCrMemos(CustNo,ActualCount);
+        DocTypeName := 'Credit Memos';
+      END;
+
+      Assert.AreEqual(ExpectedAmount,ActualAmount,STRSUBSTNO('Wrong Amounts on Posted %1.',DocTypeName));
+      Assert.AreEqual(ExpectedCount,ActualCount,STRSUBSTNO('Wrong Counts on Posted %1.',DocTypeName));
+    END;
+
+    LOCAL PROCEDURE ValidateAmountOnUnpostedDocs@30(DocType@1006 : Integer;CustNo@1002 : Code[20];ExpectedAmount@1001 : Decimal;ExpectedCount@1000 : Integer);
+    VAR
+      SalesHeader@1007 : Record 36;
+      CustomerMgt@1005 : Codeunit 1302;
+      ActualAmount@1004 : Decimal;
+      ActualCount@1003 : Integer;
+      DocTypeName@1008 : Text;
+    BEGIN
+      CASE DocType OF
+        SalesHeader."Document Type"::Quote:
+          BEGIN
+            ActualAmount := CustomerMgt.CalcAmountsOnQuotes(CustNo,ActualCount);
+            DocTypeName := 'Quotes';
+          END;
+        SalesHeader."Document Type"::Invoice:
+          BEGIN
+            ActualAmount := CustomerMgt.CalculateAmountsOnUnpostedInvoices(CustNo,ActualCount);
+            DocTypeName := 'Unposted Invoices';
+          END;
+        SalesHeader."Document Type"::Order:
+          BEGIN
+            ActualAmount := CustomerMgt.CalcAmountsOnOrders(CustNo,ActualCount);
+            DocTypeName := 'Orders';
+          END;
+        SalesHeader."Document Type"::"Credit Memo":
+          BEGIN
+            ActualAmount := CustomerMgt.CalculateAmountsOnUnpostedCrMemos(CustNo,ActualCount);
+            DocTypeName := 'Unposted Credit Memos';
+          END;
+      END;
+
+      Assert.AreEqual(ExpectedAmount,ActualAmount,STRSUBSTNO('Wrong Amounts on %1.',DocTypeName));
+      Assert.AreEqual(ExpectedCount,ActualCount,STRSUBSTNO('Wrong Counts on %1.',DocTypeName));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

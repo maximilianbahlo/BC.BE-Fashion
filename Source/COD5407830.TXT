@@ -1,0 +1,198 @@
+﻿OBJECT Codeunit 5407830 T_39_PurchaseLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.10.19;
+    Time=11:10:44;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,39,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079202(VAR Rec@5079200 : Record 39;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+      ProductionMgt_LC@5079203 : Codeunit 5407730;
+      FashionExtendedTextMgt_LC@5079204 : Codeunit 5232600;
+    BEGIN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        IF RunTrigger THEN BEGIN
+          // [PROV] Create sales commission lines for purchase line
+          CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
+
+          // beterna MTH 25.07.18...
+          CLEAR(ProductionMgt_LC);
+          ProductionMgt_LC.CreateOrUpdateProductionCompLine(Rec,Rec,RunTrigger);
+          // ...beterna MTH 25.07.18
+
+          // [TB] Adv Text Mgt insert
+          FashionExtendedTextMgt_LC.TracePurchaseLineOnInsert(Rec);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079204(VAR Rec@60600 : Record 39;VAR xRec@60601 : Record 39;RunTrigger@60602 : Boolean);
+    VAR
+      PurchaseComponentMgt_LC@5079200 : Codeunit 5407730;
+    BEGIN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(PurchaseComponentMgt_LC);
+        PurchaseComponentMgt_LC.CreateOrUpdateProductionCompLine(Rec,xRec,RunTrigger);
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDeleteEvent_FN@5079205(VAR Rec@5079200 : Record 39;RunTrigger@5079201 : Boolean);
+    VAR
+      AdviceMgt_LC@5079202 : Codeunit 5079203;
+      ICPostingMgt_LC@5079203 : Codeunit 5232605;
+      PurchaseLineFunctions_LC@5079204 : Codeunit 5079403;
+    BEGIN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        IF RunTrigger THEN BEGIN
+          // Check if advice line exists
+          AdviceMgt_LC.CheckIfDeleteOrderLine(Rec);
+
+          // [IC] Check if action is allowed for linked IC document
+          ICPostingMgt_LC.PurchLineCheckChange(Rec,0);
+
+          // Reset "Quantity in Invoice" on purchase receipt line
+          PurchaseLineFunctions_LC.ResetQuantityInInvoice(Rec);
+
+          // Reset "Quantity in Cr. Memo" on return shipment line
+          PurchaseLineFunctions_LC.ResetQuantityInCrMemo(Rec);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079201(VAR Rec@5079200 : Record 39;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+      PurchaseComponentMgt_LC@5079203 : Codeunit 5407730;
+      FashionExtendedTextMgt_LC@5079204 : Codeunit 5232600;
+      AdviceMgt_LC@5079205 : Codeunit 5079203;
+      ConsignmentMgt_LC@5079206 : Codeunit 5407705;
+    BEGIN
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        IF RunTrigger THEN BEGIN
+          // [PROV] Delete sales commission lines for purchase line
+          CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
+
+          // beterna MTH 25.07.18...
+          CLEAR(PurchaseComponentMgt_LC);
+          PurchaseComponentMgt_LC.DeleteProductionCompLine(Rec,RunTrigger,RunTrigger);
+          // ...beterna MTH 25.07.18
+
+          // [TB] Adv Text Mgt delete
+          FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
+
+          // Reset consigment entries
+          ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnBeforeUpdateDirectUnitCost)]
+    LOCAL PROCEDURE OnBeforeUpdateDirectUnitCost_FN@5079200(VAR PurchLine@5079200 : Record 39;xPurchLine@5079201 : Record 39;CalledByFieldNo@5079202 : Integer;CurrFieldNo@5079203 : Integer);
+    VAR
+      PurchaseLineFunctions_LC@5079204 : Codeunit 5079403;
+    BEGIN
+      // beterna USC 01.02.18
+      PurchaseLineFunctions_LC.BeforeUpdateDirectUnitCost_FN(PurchLine);
+    END;
+
+    [EventSubscriber(Table,39,OnAfterUpdateDirectUnitCost)]
+    LOCAL PROCEDURE OnAfterUpdateDirectUnitCost_FN@5079203(VAR PurchLine@60600 : Record 39;xPurchLine@60601 : Record 39;CalledByFieldNo@60602 : Integer;CurrFieldNo@60603 : Integer);
+    VAR
+      PurchaseLineFunctions_LC@60605 : Codeunit 5079403;
+    BEGIN
+      //beterna MTH 15.05.18 #1134
+      PurchaseLineFunctions_LC.AfterUpdateDirectUnitCost_FN(PurchLine,xPurchLine,CalledByFieldNo,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,Type)]
+    LOCAL PROCEDURE OnAfterValidateType_FN@5079207(VAR Rec@5079200 : Record 39;VAR xRec@5079201 : Record 39;CurrFieldNo@5079202 : Integer);
+    VAR
+      FashionExtendedTextMgt_LC@5079203 : Codeunit 5232600;
+    BEGIN
+      // beterna SKe 30.09.2019
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        // [TB] Adv Text Mgt
+        FashionExtendedTextMgt_LC.TracePurchaseLineValidates(Rec,xRec,Rec.FIELDNO(Type));
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE OnAfterValidateNo_FN@5079210(VAR Rec@5079200 : Record 39;VAR xRec@5079201 : Record 39;CurrFieldNo@5079202 : Integer);
+    VAR
+      FashionExtendedTextMgt_LC@5079203 : Codeunit 5232600;
+    BEGIN
+      // beterna SKe 30.09.2019
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        // [TB] Adv Text Mgt
+        FashionExtendedTextMgt_LC.TracePurchaseLineValidates(Rec,xRec,Rec.FIELDNO("No."));
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnBeforeValidateEvent,Quantity)]
+    LOCAL PROCEDURE OnBeforeValidateQuantity_FN@5079208(VAR Rec@5079200 : Record 39;VAR xRec@5079201 : Record 39;CurrFieldNo@5079202 : Integer);
+    VAR
+      ICPostingMgt_LC@5079203 : Codeunit 5232605;
+      PurchaseLineFunctions_LC@5079204 : Codeunit 5079403;
+    BEGIN
+      // beterna SKe 30.09.2019
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        // [IC] Check if action is allowed for linked IC document
+        ICPostingMgt_LC.PurchLineCheckChange(Rec,Rec.FIELDNO(Quantity));
+
+        // Check if purchase line is assigned to lot
+        PurchaseLineFunctions_LC.CheckLotCode(Rec,CurrFieldNo);
+
+        // Check if consignment invoice entries existing
+        PurchaseLineFunctions_LC.CheckChangeConsiInvLine_FN(Rec,CurrFieldNo);
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE OnAfterValidateQuantity_FN@5079206(VAR Rec@5079200 : Record 39;VAR xRec@5079201 : Record 39;CurrFieldNo@5079202 : Integer);
+    VAR
+      PurchaseLineFunctions_LC@5079203 : Codeunit 5079403;
+    BEGIN
+      // beterna SKe 30.09.2019
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        // Set quantity to 1 for gl accounts and ressources
+        PurchaseLineFunctions_LC.SetQtyToOneForGLAccAndRessource(Rec, CurrFieldNo);
+
+        // Set "Amount (LCY)" to zero if amount/quantity is zero
+        PurchaseLineFunctions_LC.ResetAmountLCY(Rec);
+
+        // Update "Quantity in Invoice" on
+        PurchaseLineFunctions_LC.UpdateQuantityInInvoice(Rec, xRec);
+
+        // Update "Quantity in Cr. Memo"
+        PurchaseLineFunctions_LC.UpdateQuantityInCrMemo(Rec, xRec);
+      END;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.18 Objekt angelegt
+      beterna USC 01.02.18 Auslagerung aus T39
+      beterna MTH 12.03.18 Provisionsfunktionen
+      beterna MTH 15.05.18 #1134
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

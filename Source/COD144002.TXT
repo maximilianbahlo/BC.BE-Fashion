@@ -1,0 +1,168 @@
+﻿OBJECT Codeunit 144002 Pmt. Disc. Date Calculation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1140005 : Codeunit 131300;
+      LibrarySales@1140004 : Codeunit 130509;
+      LibraryInventory@1140006 : Codeunit 132201;
+      LibraryRandom@1140001 : Codeunit 130440;
+      Assert@1140002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1140003 : Boolean;
+      InvLineForShptDoesNotExistErr@1140010 : TextConst 'ENU=Invoice line associated with Shipment %1 does not exist.';
+
+    [Test]
+    PROCEDURE CombineShipmentsWithStdPmtTermsAndZeroPmtDisc@1140001();
+    VAR
+      SalesHeader@1140000 : Record 36;
+      DocNo@1140003 : Code[20];
+    BEGIN
+      // [SCENARIO 360325] Combine Shipments with "Only Std. Payment Terms" option and zero payment discount.
+
+      Initialize;
+
+      // [GIVEN] Ship sales order with Payment Terms with zero pmt. discount percent.
+      CreateSalesOrderWithZeroDiscPmtTerms(SalesHeader);
+      DocNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      COMMIT;
+      SalesHeader.SETRECFILTER;
+
+      // [WHEN] Run Combines Shipments with "Only Std. Payment Terms".
+      RunCombineShipmentsReport(SalesHeader);
+
+      // [THEN] Shipment combines in Sales Invoice.
+      VerifySalesLineForShipment(DocNo);
+    END;
+
+    LOCAL PROCEDURE Initialize@16();
+    VAR
+      LibraryERMCountryData@1140000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Pmt. Disc. Date Calculation");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Pmt. Disc. Date Calculation");
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Pmt. Disc. Date Calculation");
+    END;
+
+    LOCAL PROCEDURE CreateCustWithPmtTermsAndCombineShips@1140008(GenBusPostGroupCode@1140001 : Code[20];VATBusPostGroupCode@1140000 : Code[20]) : Code[20];
+    VAR
+      Customer@1140002 : Record 18;
+    BEGIN
+      WITH Customer DO BEGIN
+        LibrarySales.CreateCustomer(Customer);
+        VALIDATE("Gen. Bus. Posting Group",GenBusPostGroupCode);
+        VALIDATE("VAT Bus. Posting Group",VATBusPostGroupCode);
+        VALIDATE("Payment Terms Code",CreatePmtTermsWithDateCalcSetupAndZeroDisc);
+        VALIDATE("Combine Shipments",TRUE);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItem@1140009(GenProdPostGroupCode@1140001 : Code[20];VATProdPostGroupCode@1140000 : Code[20]) : Code[20];
+    VAR
+      Item@1140002 : Record 27;
+    BEGIN
+      WITH Item DO BEGIN
+        LibraryInventory.CreateItem(Item);
+        VALIDATE("Gen. Prod. Posting Group",GenProdPostGroupCode);
+        VALIDATE("VAT Prod. Posting Group",VATProdPostGroupCode);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithZeroDiscPmtTerms@1140007(VAR SalesHeader@1140000 : Record 36);
+    VAR
+      GeneralPostingSetup@1140003 : Record 252;
+      VATPostingSetup@1140001 : Record 325;
+      SalesLine@1140002 : Record 37;
+      CustNo@1140004 : Code[20];
+      ItemNo@1140005 : Code[20];
+    BEGIN
+      LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      CustNo :=
+        CreateCustWithPmtTermsAndCombineShips(GeneralPostingSetup."Gen. Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      ItemNo :=
+        CreateItem(GeneralPostingSetup."Gen. Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Order,CustNo);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,
+        LibraryRandom.RandInt(100));
+    END;
+
+    LOCAL PROCEDURE CreatePmtTermsWithDateCalcSetupAndZeroDisc@1140014() : Code[10];
+    VAR
+      PaymentTerms@1140000 : Record 3;
+    BEGIN
+      WITH PaymentTerms DO BEGIN
+        LibraryERM.CreatePaymentTerms(PaymentTerms);
+        EVALUATE(
+          "Due Date Calculation",'<' + FORMAT(LibraryRandom.RandInt(10)) + 'D>');
+        VALIDATE("Due Date Calculation");
+        EVALUATE(
+          "Discount Date Calculation",'<' + FORMAT(LibraryRandom.RandInt(10)) + 'D>');
+        VALIDATE("Discount Date Calculation");
+        MODIFY(TRUE);
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE RunCombineShipmentsReport@1140002(VAR SalesHeader@1140000 : Record 36);
+    VAR
+      CombineShipments@1140001 : Report 295;
+    BEGIN
+      CombineShipments.SetHideDialog(TRUE);
+      CombineShipments.InitializeRequest(
+        SalesHeader."Posting Date",SalesHeader."Posting Date",FALSE,FALSE,TRUE,FALSE);
+      CombineShipments.SETTABLEVIEW(SalesHeader);
+      CombineShipments.USEREQUESTPAGE(FALSE);
+      CombineShipments.RUN;
+    END;
+
+    LOCAL PROCEDURE VerifySalesLineForShipment@1140006(DocNo@1140001 : Code[20]);
+    VAR
+      SalesLine@1140000 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::Invoice);
+        SETRANGE("Shipment No.",DocNo);
+        Assert.IsFalse(ISEMPTY,STRSUBSTNO(InvLineForShptDoesNotExistErr,DocNo));
+      END;
+    END;
+
+    BEGIN
+    {
+      -------------------------------------------------------------------------------------------------
+      Function Name                                                                         TFS ID
+      -------------------------------------------------------------------------------------------------
+      PmtDiscDateEqualDueDateOnSalesOrderWithZeroPmtDisc                                    360325
+      CombineShipmentsWithStdPmtTermsAndZeroPmtDiscount                                     360325
+    }
+    END.
+  }
+}
+

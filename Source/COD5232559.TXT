@@ -1,0 +1,31 @@
+﻿OBJECT Codeunit 5232559 Warranty Ledger Entry Function
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=10:26:42;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeValidateVendorItemNo_FN@5079201(VAR WarrantyLedgerEntry_PT@5079202 : Record 5908);
+    BEGIN
+      // beterna CLI 16.08.19 aus TAB5908 "Warranty Ledger Entry" Fkt. "Vendor Item No. - OnValidate"
+      WarrantyLedgerEntry_PT."Vendor Item No." := UPPERCASE(WarrantyLedgerEntry_PT."Vendor Item No.");   // Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.08.19 Objekt angelegt, FN-Code aus TAB5908 "Warranty Ledger Entry" ausgelagert
+    }
+    END.
+  }
+}
+

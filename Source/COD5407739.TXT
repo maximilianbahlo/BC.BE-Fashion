@@ -1,0 +1,65 @@
+﻿OBJECT Codeunit 5407739 C_5815_UndoSalesShipLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.04.19;
+    Time=13:53:55;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5815,OnAfterCode)]
+    LOCAL PROCEDURE OnAfterCode_FN@5079200(VAR SalesShipmentLine@5079200 : Record 111);
+    VAR
+      UndoSalesShipLineFunction_LC@5079201 : Codeunit 5079438;
+    BEGIN
+      // beterna SKe 16.04.2019
+      // "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile setzen
+      UndoSalesShipLineFunction_LC.UpdateShippedNotInvoicedOnSalesShptHeader(SalesShipmentLine);
+    END;
+
+    [EventSubscriber(Codeunit,5815,OnBeforeCheckSalesShptLine)]
+    LOCAL PROCEDURE OnBeforeCheckSalesShptLine_FN@5079201(VAR SalesShipmentLine@5079200 : Record 111);
+    VAR
+      UndoSalesShipLineFunction_LC@5079201 : Codeunit 5079438;
+    BEGIN
+      // beterna SKe 16.04.2019
+      // Fashion Checks
+      UndoSalesShipLineFunction_LC.CheckSalesShptLine_FN(SalesShipmentLine);
+    END;
+
+    [EventSubscriber(Codeunit,5815,OnAfterCopyItemJnlLineFromSalesShpt)]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromSalesShpt_FN@5079206(VAR ItemJournalLine@5079200 : Record 83;SalesShipmentHeader@5079201 : Record 110;SalesShipmentLine@5079202 : Record 111);
+    VAR
+      UndoSalesShipLineFunction_LC@5079203 : Codeunit 5079438;
+    BEGIN
+      // beterna SKe 16.04.2019
+      // Fashion Felder auf Item Journal Line füllen
+      UndoSalesShipLineFunction_LC.FillFashionFieldsOnItemJnlLine(ItemJournalLine,SalesShipmentHeader,SalesShipmentLine);
+    END;
+
+    [EventSubscriber(Codeunit,5815,OnBeforeNewSalesShptLineInsert)]
+    LOCAL PROCEDURE OnBeforeNewSalesShptLineInsert_FN@5079204(VAR NewSalesShipmentLine@5079200 : Record 111;OldSalesShipmentLine@5079201 : Record 111);
+    VAR
+      UndoSalesShipLineFunction_LC@5079202 : Codeunit 5079438;
+    BEGIN
+      // beterna SKe 16.04.2019
+      // Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen
+      UndoSalesShipLineFunction_LC.FillFashionFieldsOnNewSalesShptLine(NewSalesShipmentLine,OldSalesShipmentLine);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 16.04.2019 - erstellt.
+    }
+    END.
+  }
+}
+

@@ -2,57 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
   PROPERTIES
   {
     ReplicateData=No;
-    CaptionML=[DEU=CAL Test Result;
-               ENU=CAL Test Result];
   }
   FIELDS
   {
-    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
-                                                   CaptionML=[DEU=No.;
-                                                              ENU=No.] }
-    { 2   ;   ;Test Run No.        ;Integer       ;CaptionML=[DEU=Test Run No.;
-                                                              ENU=Test Run No.] }
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes }
+    { 2   ;   ;Test Run No.        ;Integer        }
     { 3   ;   ;Codeunit ID         ;Integer       ;OnValidate=BEGIN
                                                                 SetCodeunitName;
                                                               END;
-
-                                                   CaptionML=[DEU=Codeunit ID;
-                                                              ENU=Codeunit ID] }
-    { 4   ;   ;Codeunit Name       ;Text30        ;CaptionML=[DEU=Codeunit Name;
-                                                              ENU=Codeunit Name] }
-    { 5   ;   ;Function Name       ;Text128       ;CaptionML=[DEU=Function Name;
-                                                              ENU=Function Name] }
-    { 6   ;   ;Platform            ;Option        ;CaptionML=[DEU=Platform;
-                                                              ENU=Platform];
-                                                   OptionCaptionML=[DEU=Classic,ServiceTier;
-                                                                    ENU=Classic,ServiceTier];
-                                                   OptionString=Classic,ServiceTier }
+                                                               }
+    { 4   ;   ;Codeunit Name       ;Text30         }
+    { 5   ;   ;Function Name       ;Text128        }
+    { 6   ;   ;Platform            ;Option        ;OptionString=Classic,ServiceTier }
     { 7   ;   ;Result              ;Option        ;InitValue=Incomplete;
-                                                   CaptionML=[DEU=Result;
-                                                              ENU=Result];
-                                                   OptionCaptionML=[DEU=Passed,Failed,Inconclusive,Incomplete;
-                                                                    ENU=Passed,Failed,Inconclusive,Incomplete];
                                                    OptionString=Passed,Failed,Inconclusive,Incomplete }
-    { 8   ;   ;Restore             ;Boolean       ;CaptionML=[DEU=Restore;
-                                                              ENU=Restore] }
-    { 9   ;   ;Execution Time      ;Duration      ;CaptionML=[DEU=Execution Time;
-                                                              ENU=Execution Time] }
-    { 10  ;   ;Error Code          ;Text250       ;CaptionML=[DEU=Error Code;
-                                                              ENU=Error Code] }
-    { 11  ;   ;Error Message       ;Text250       ;CaptionML=[DEU=Error Message;
-                                                              ENU=Error Message] }
-    { 12  ;   ;File                ;Text250       ;CaptionML=[DEU=File;
-                                                              ENU=File] }
-    { 14  ;   ;Call Stack          ;BLOB          ;Compressed=No;
-                                                   CaptionML=[DEU=Call Stack;
-                                                              ENU=Call Stack] }
+    { 8   ;   ;Restore             ;Boolean        }
+    { 9   ;   ;Execution Time      ;Duration       }
+    { 10  ;   ;Error Code          ;Text250        }
+    { 11  ;   ;Error Message       ;Text250        }
+    { 12  ;   ;File                ;Text250        }
+    { 14  ;   ;Call Stack          ;BLOB          ;Compressed=No }
     { 15  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
                                                    OnLookup=VAR
                                                               UserMgt@1000 : Codeunit 418;
@@ -61,15 +37,9 @@
                                                             END;
 
                                                    TestTableRelation=No;
-                                                   DataClassification=EndUserIdentifiableInformation;
-                                                   CaptionML=[DEU=User ID;
-                                                              ENU=User ID] }
-    { 16  ;   ;Start Time          ;DateTime      ;CaptionML=[DEU=Start Time;
-                                                              ENU=Start Time];
-                                                   Editable=No }
-    { 17  ;   ;Finish Time         ;DateTime      ;CaptionML=[DEU=Finish Time;
-                                                              ENU=Finish Time];
-                                                   Editable=No }
+                                                   DataClassification=EndUserIdentifiableInformation }
+    { 16  ;   ;Start Time          ;DateTime      ;Editable=No }
+    { 17  ;   ;Finish Time         ;DateTime      ;Editable=No }
   }
   KEYS
   {

@@ -1,0 +1,43 @@
+﻿OBJECT Codeunit 5407838 C_81_SalesPostYesNo_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.07.19;
+    Time=11:25:58;
+    Version List=FN14.00,IC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,81,OnBeforeConfirmSalesPost)]
+    LOCAL PROCEDURE OnBeforeConfirmSalesPost_FN@5079201(VAR SalesHeader@5079200 : Record 36;VAR HideDialog@5079201 : Boolean;VAR IsHandled@5079203 : Boolean);
+    VAR
+      SalesPostYesNoFunctions_LC@5079204 : Codeunit 5079430;
+      ReleaseSalesDocumentFcts_LC@5079205 : Codeunit 5138669;
+    BEGIN
+      // Fashion IC Intercompany Prüfungen
+      ReleaseSalesDocumentFcts_LC.CheckICDoc_FN(SalesHeader); // beterna USC 02.02.2018
+
+      // FN Buchungsaufruf
+      SalesPostYesNoFunctions_LC.SalesPostYesNo_FN(SalesHeader,HideDialog,IsHandled);  // beterna SKe 24.04.2019
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 02.02.2018 - Objekt angelegt
+      beterna USC 02.02.2018 - Quellcode aus COD81 ausgelagert
+      beterna CLI 14.03.2019 - Quellcode aus COD81 ausgelagert
+      beterna SKe 17.04.2019 - Anp. OnBeforeConfirmSalesPost_FN().
+      beterna SKe 24.04.2019 - Anp. FN Buchungsaufruf.
+    }
+    END.
+  }
+}
+

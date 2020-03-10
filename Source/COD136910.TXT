@@ -1,0 +1,49 @@
+﻿OBJECT Codeunit 136910 Report Caption Subscriber
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ReportCaption@1000 : Text;
+
+    [External]
+    PROCEDURE SetCaption@1(NewReportCaption@1000 : Text);
+    BEGIN
+      ReportCaption := NewReportCaption;
+    END;
+
+    [EventSubscriber(Report,5911,OnBeforeGetDocumentCaption)]
+    LOCAL PROCEDURE OnBeforeGetServiceInvoiceCaption@2(ServiceInvoiceHeader@1000 : Record 5992;VAR DocCaption@1001 : Text);
+    BEGIN
+      DocCaption := ReportCaption;
+    END;
+
+    [EventSubscriber(Report,206,OnBeforeGetDocumentCaption)]
+    LOCAL PROCEDURE OnBeforeGetSalesInvoiceCaption@3(SalesInvoiceHeader@1000 : Record 112;VAR DocCaption@1001 : Text);
+    BEGIN
+      DocCaption := ReportCaption;
+    END;
+
+    [EventSubscriber(Report,1306,OnBeforeGetDocumentCaption)]
+    LOCAL PROCEDURE OnBeforeGetStdSalesInvoiceCaption@4(SalesInvoiceHeader@1000 : Record 112;VAR DocCaption@1001 : Text);
+    BEGIN
+      DocCaption := ReportCaption;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

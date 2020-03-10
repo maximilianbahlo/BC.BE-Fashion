@@ -1,0 +1,1682 @@
+﻿OBJECT Codeunit 137272 SCM Reservation V
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Reservation] [SCM]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1012 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryInventory@1010 : Codeunit 132201;
+      LibraryItemTracking@1009 : Codeunit 130502;
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibraryWarehouse@1004 : Codeunit 132204;
+      LibraryManufacturing@1016 : Codeunit 132202;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibrarySetupStorage@1015 : Codeunit 131009;
+      ReservationManagement@1011 : Codeunit 99000845;
+      LibraryUtility@1014 : Codeunit 131000;
+      LibraryPatterns@1041 : Codeunit 132212;
+      LibraryERM@1013 : Codeunit 131300;
+      isInitialized@1000 : Boolean;
+      ExpectedMessage@1035 : TextConst 'ENU=The Credit Memo doesn''t have a Corrected Invoice No. Do you want to continue?';
+      WrongQuantityErr@1002 : TextConst 'ENU=Wrong Quantity in Purchase Line for Item %1.';
+      ReservEntryExistenceErr@1005 : TextConst 'ENU=Reservation entry existence is wrong.';
+      ReservEntryQtyErr@1008 : TextConst 'ENU=Wrong Quantity in Reservation Entry.';
+      SourceDocument@1017 : ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order';
+
+    [Test]
+    [HandlerFunctions(CreateReturnRelatedDocumentsReportHandler)]
+    PROCEDURE PurchOrdCreatedFromSalesRetOrd@4();
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      // Verify Posted Purchase Order created from Sales Return Order.
+
+      // Setup: Create Purchase Order from Sales Return Order.
+      Initialize;
+      CreateSalesRetOrderWithRetRelatedDocuments(LibrarySales.CreateCustomerNo,SalesLine,FALSE,TRUE,FALSE);
+
+      // Exercise.
+      CreateAndPostWhseReceipt(SalesLine);
+
+      // Verify: Verify Purchase Receipt Line.
+      VerifyPurchaseReceiptLine(SalesLine."No.",SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(CreateReturnRelatedDocumentsReportHandler,ReservationPageHandler,ConfirmYesHandler)]
+    PROCEDURE PurchRetOrdCreatedFromSalesRetOrd@82();
+    VAR
+      PurchaseHeader@1012 : Record 38;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      WarehouseActivityHeader@1000 : Record 5766;
+    BEGIN
+      // Verify Posted Purchase Return Order created from Sales Return Order.
+
+      // Setup: Create Purchase Return Order from Sales Return Order, Release Purchase Return Order with Reserve, create And post Warehouse Receipt, create Warehouse Shipment with Pick.
+      Initialize;
+      CreateSalesRetOrderWithRetRelatedDocuments(LibrarySales.CreateCustomerNo,SalesLine,TRUE,FALSE,FALSE);
+      ReleasePurchaseReturnOrderWithReserve(PurchaseHeader,SalesLine."Document Type",SalesLine."No.");
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      CreateAndPostWhseReceiptForSalesReturnOrder(SalesHeader,SalesLine."Location Code");
+      RegisterWarehouseActivity(WarehouseActivityHeader.Type::"Put-away",SalesLine."Location Code");
+      CreateWarehouseShipmentWithPick(PurchaseHeader,SalesLine."Location Code");
+
+      // Excercise: Post Sales Return Order.
+
+      PostSalesDocument(SalesLine."Document Type",SalesLine."Document No.");
+
+      // Verify: Verify Return Receipt Line.
+      VerifyReturnReceiptLine(SalesLine."No.",SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(CreateReturnRelatedDocumentsReportHandler,ReservationPageHandler,ConfirmYesHandler)]
+    PROCEDURE SalesOrdCreatedFromSalesRetOrd@11();
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      // Verify Posted Sales Order created from Sales Return Order.
+
+      // Setup: Create Sales Order from Sales Return Order, post Sales Return Order, release Sales Orders with Reserve, create and post Warehouse Receipt, create Warehouse Shipment with Pick.
+      Initialize;
+      CreateSalesRetOrderWithRetRelatedDocuments(LibrarySales.CreateCustomerNo,SalesLine,FALSE,FALSE,TRUE);
+      PostSalesDocument(SalesLine."Document Type",SalesLine."Document No.");
+
+      // Excercise.
+      CreateAndPostWhseShipmentWithPick(SalesLine."No.",SalesLine."Location Code");
+
+      // Verify: Verify Sales Shipment Line.
+      VerifySalesShipmentLine(SalesLine."No.",SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingPageHandler,CreateReturnRelatedDocumentsReportHandler)]
+    PROCEDURE PurchRetOrdCreatedWithItemTrkgFromSalesRetOrd@2();
+    VAR
+      SalesHeader@1004 : Record 36;
+      ItemNo@1005 : Code[20];
+      LotNo@1003 : Code[10];
+      CustomerNo@1006 : Code[20];
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Verify Posted Purchase Return Order created from Sales Return Order.
+
+      // Setup: Create Purchase Return Order from Sales Return Order, Release Purchase Return Order with Reserve, create And post Warehouse Receipt, create Warehouse Shipment with Pick.
+      Initialize;
+      ItemNo := CreateItem;
+      Quantity := CreatePurchaseForItemWithLotNo(ItemNo,LotNo);
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      CreatePostSalesOrder(SalesHeader,CustomerNo,ItemNo,LotNo,Quantity / 2,Quantity / 2,TRUE,TRUE);
+      CreatePostSalesReturn(SalesHeader,CustomerNo,Quantity / 2,TRUE,FALSE);
+
+      // Excercise: Create Purchase Return Order.
+      CreateReturnRelatedDocuments(LibraryPurchase.CreateVendorNo,SalesHeader,TRUE,FALSE,FALSE);
+
+      // Verify: Verify Return Order Line Quantity and Item Tracking.
+      VerifyPurchaseLineExists(ItemNo,Quantity / 2);
+      VerifyExistenceOfItemTracking(ItemNo,LotNo,TRUE);
+      VerifyItemTrackingQty(ItemNo,LotNo,Quantity / 2);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingPageHandler,CreateReturnRelatedDocumentsReportHandler)]
+    PROCEDURE PurchRetOrdCreatedWithItemTrkgFromSalesRetOrdPartPstd@17();
+    VAR
+      SalesHeader@1004 : Record 36;
+      ItemNo@1005 : Code[20];
+      LotNo@1003 : Code[10];
+      CustomerNo@1006 : Code[20];
+      Quantity@1001 : Decimal;
+      HalfShippedQty@1000 : Decimal;
+    BEGIN
+      // Verify Posted Purchase Return Order created from Sales Return Order.
+
+      // Setup: Create Purchase Return Order from Sales Return Order, Release Purchase Return Order with Reserve, create And post Warehouse Receipt, create Warehouse Shipment with Pick.
+      Initialize;
+      ItemNo := CreateItem;
+      Quantity := CreatePurchaseForItemWithLotNo(ItemNo,LotNo);
+      HalfShippedQty := Quantity / 4;
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      CreatePostSalesOrder(SalesHeader,CustomerNo,ItemNo,LotNo,Quantity / 2,Quantity / 2,TRUE,TRUE);
+      CreatePostSalesReturn(SalesHeader,CustomerNo,HalfShippedQty,TRUE,FALSE);
+
+      // Excercise: Create Purchase Return Order.
+      CreateReturnRelatedDocuments(LibraryPurchase.CreateVendorNo,SalesHeader,TRUE,FALSE,FALSE);
+
+      // Verify: Verify Return Order Line Quantity and Item Tracking.
+      VerifyPurchaseLineExists(ItemNo,Quantity / 2);
+      VerifyExistenceOfItemTracking(ItemNo,LotNo,TRUE);
+      VerifyItemTrackingQty(ItemNo,LotNo,HalfShippedQty);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingPageHandler,CreateReturnRelatedDocumentsReportHandler)]
+    PROCEDURE PurchRetOrdCreatedWithItemTrkgFromSalesRetOrdNotPstd@24();
+    VAR
+      SalesHeader@1004 : Record 36;
+      ItemNo@1005 : Code[20];
+      LotNo@1003 : Code[10];
+      CustomerNo@1006 : Code[20];
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Verify Posted Purchase Return Order created from Sales Return Order.
+
+      // Setup: Create Purchase Return Order from Sales Return Order, Release Purchase Return Order with Reserve, create And post Warehouse Receipt, create Warehouse Shipment with Pick.
+      Initialize;
+      ItemNo := CreateItem;
+      Quantity := CreatePurchaseForItemWithLotNo(ItemNo,LotNo);
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      CreatePostSalesOrder(SalesHeader,CustomerNo,ItemNo,LotNo,Quantity / 2,Quantity / 2,TRUE,TRUE);
+      CreateSalesReturn(SalesHeader,CustomerNo,0);
+
+      // Excercise: Create Purchase Return Order.
+      CreateReturnRelatedDocuments(LibraryPurchase.CreateVendorNo,SalesHeader,TRUE,FALSE,FALSE);
+
+      // Verify: Verify Return Order Line Quantity and Item Tracking.
+      VerifyPurchaseLineExists(ItemNo,Quantity / 2);
+      VerifyExistenceOfItemTracking(ItemNo,LotNo,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE PositiveSurplusCreatedForTrackedItem@21();
+    VAR
+      Item@1000 : Record 27;
+      Qty@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Item Tracking]
+      // [SCENARIO 362340] Positive surpus entry created when tracked item is partially sold
+      // [GIVEN] Item "I" with "Tracking Only" tracking policy
+      CreateItemWithTrackingPolicy(Item);
+
+      // [GIVEN] 3X psc. of item "I" are available on inventory
+      Qty := LibraryRandom.RandDec(100,2);
+      PostInventoryAdjustment(Item."No.",Qty * 1.5);
+
+      // [WHEN] Post a sales order of 2X psc
+      CreatePostSalesOrderWithTwoLines(Item."No.",Qty);
+
+      // [THEN] Positive surplus of "X" pcs. exists
+      VerifySurplusQuantity(Item."No.",Qty);
+    END;
+
+    [Test]
+    PROCEDURE NegativeSurplusCreatedForTrackedItem@20();
+    VAR
+      Item@1000 : Record 27;
+      Qty@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Item Tracking]
+      // [SCENARIO 362340] Negative surplus entry created when more than available quantity of a tracked item is sold
+      // [GIVEN] Item "I" with "Tracking Only" tracking policy
+      CreateItemWithTrackingPolicy(Item);
+
+      // [GIVEN] 3X psc. of item "I" are available on inventory
+      Qty := LibraryRandom.RandDec(100,2);
+      PostInventoryAdjustment(Item."No.",Qty * 1.5);
+
+      // [WHEN] Post a sales order of 4X psc
+      CreatePostSalesOrderWithTwoLines(Item."No.",Qty * 2);
+
+      // [THEN] Negative surplus of "X" pcs. exists
+      VerifySurplusQuantity(Item."No.",-Qty);
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForReservedSalesLine@3();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesLines@1002 : TestPage 516;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct sales line
+
+      CreateSalesOrder(SalesHeader,SalesLine,'','',1,1);
+
+      SalesLines.TRAP;
+      ReservationManagement.LookupLine(DATABASE::"Sales Line",SalesHeader."Document Type",SalesHeader."No.",'',0,SalesLine."Line No.");
+      SalesLines."No.".ASSERTEQUALS(SalesLine."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForRequisitionLine@30();
+    VAR
+      RequisitionLine@1001 : Record 246;
+      RequisitionLines@1002 : TestPage 517;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct requisition line
+
+      WITH RequisitionLine DO BEGIN
+        "Worksheet Template Name" := LibraryUtility.GenerateGUID;
+        "Journal Batch Name" := LibraryUtility.GenerateGUID;
+        Type := Type::Item;
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        RequisitionLines.TRAP;
+        ReservationManagement.LookupLine(
+          DATABASE::"Requisition Line",0,"Worksheet Template Name","Journal Batch Name",0,"Line No.");
+      END;
+
+      RequisitionLines."No.".ASSERTEQUALS(RequisitionLine."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForPurchaseLine@32();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      PurchaseLines@1002 : TestPage 518;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct purchase line
+
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,'',1);
+
+      PurchaseLines.TRAP;
+      ReservationManagement.LookupLine(
+        DATABASE::"Purchase Line",PurchaseHeader."Document Type",PurchaseHeader."No.",'',0,PurchaseLine."Line No.");
+      PurchaseLines."No.".ASSERTEQUALS(PurchaseLine."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForItemJournalLine@40();
+    VAR
+      ItemJournalTemplate@1001 : Record 82;
+      ItemJournalBatch@1002 : Record 233;
+      ItemJournalLine@1000 : Record 83;
+      ItemJournalLines@1003 : TestPage 519;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct item journal line
+
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type::Item,ItemJournalTemplate.Name);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalTemplate.Name,ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",LibraryInventory.CreateItemNo,1);
+
+      ItemJournalLines.TRAP;
+      ReservationManagement.LookupLine(
+        DATABASE::"Item Journal Line",ItemJournalLine."Entry Type",ItemJournalLine."Journal Template Name",
+        ItemJournalLine."Journal Batch Name",0,ItemJournalLine."Line No.");
+      ItemJournalLines."Item No.".ASSERTEQUALS(ItemJournalLine."Item No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForItemLedgerEntry@41();
+    VAR
+      ItemLedgerEntry@1000 : Record 32;
+      ItemLedgerEntries@1001 : TestPage 38;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct item ledger entry
+
+      WITH ItemLedgerEntry DO BEGIN
+        "Entry No." := LibraryUtility.GetNewRecNo(ItemLedgerEntry,FIELDNO("Entry No."));
+        "Item No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        ItemLedgerEntries.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Item Ledger Entry",0,'','',0,"Entry No.");
+      END;
+
+      ItemLedgerEntries."Item No.".ASSERTEQUALS(ItemLedgerEntry."Item No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForProdOrderLine@47();
+    VAR
+      ProdOrderLine@1000 : Record 5406;
+      ProdOrderLineList@1001 : TestPage 5406;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct production order line
+
+      WITH ProdOrderLine DO BEGIN
+        Status := Status::Released;
+        "Prod. Order No." := LibraryUtility.GenerateGUID;
+        "Line No." := LibraryUtility.GetNewRecNo(ProdOrderLine,FIELDNO("Line No."));
+        INSERT;
+
+        ProdOrderLineList.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Prod. Order Line",Status,"Prod. Order No.",'',"Line No.",0);
+      END;
+
+      ProdOrderLineList."Item No.".ASSERTEQUALS(ProdOrderLine."Item No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForProdOrderComponent@48();
+    VAR
+      ProdOrderComponent@1000 : Record 5407;
+      ProdOrderCompLineList@1001 : TestPage 5407;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct production order component
+
+      WITH ProdOrderComponent DO BEGIN
+        Status := Status::Released;
+        "Prod. Order No." := LibraryUtility.GenerateGUID;
+        "Prod. Order Line No." := 1;
+        "Line No." := LibraryUtility.GetNewRecNo(ProdOrderComponent,FIELDNO("Line No."));
+        "Item No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        ProdOrderCompLineList.TRAP;
+        ReservationManagement.LookupLine(
+          DATABASE::"Prod. Order Component",Status,"Prod. Order No.",'',"Prod. Order Line No.","Line No.");
+      END;
+
+      ProdOrderCompLineList."Item No.".ASSERTEQUALS(ProdOrderComponent."Item No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForPlanningComponent@53();
+    VAR
+      PlanningComponent@1000 : Record 99000829;
+      PlanningComponentList@1001 : TestPage 99000861;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct planning component
+
+      WITH PlanningComponent DO BEGIN
+        "Worksheet Template Name" := LibraryUtility.GenerateGUID;
+        "Worksheet Batch Name" := LibraryUtility.GenerateGUID;
+        "Worksheet Line No." := LibraryUtility.GetNewRecNo(PlanningComponent,FIELDNO("Worksheet Line No."));
+        Description := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        PlanningComponentList.TRAP;
+        ReservationManagement.LookupLine(
+          DATABASE::"Planning Component",0,"Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Line No.");
+      END;
+
+      PlanningComponentList.Description.ASSERTEQUALS(PlanningComponent.Description);
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForServiceLine@54();
+    VAR
+      ServiceLine@1000 : Record 5902;
+      ServiceLineList@1001 : TestPage 5904;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct service line
+
+      WITH ServiceLine DO BEGIN
+        "Document Type" := "Document Type"::Order;
+        "Document No." := LibraryUtility.GenerateGUID;
+        "Line No." := LibraryUtility.GetNewRecNo(ServiceLine,FIELDNO("Line No."));
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        ServiceLineList.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Service Line","Document Type","Document No.",'',0,"Line No.");
+      END;
+
+      ServiceLineList."No.".ASSERTEQUALS(ServiceLine."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForJobPlanningLine@55();
+    VAR
+      JobPlanningLine@1000 : Record 1003;
+      JobPlanningLines@1001 : TestPage 1007;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct job planning line
+
+      WITH JobPlanningLine DO BEGIN
+        SETCURRENTKEY("Job Contract Entry No.");
+        IF FINDLAST THEN
+          "Job Contract Entry No." := "Job Contract Entry No." + 1
+        ELSE
+          "Job Contract Entry No." := 1;
+
+        "Line No." := LibraryUtility.GetNewRecNo(JobPlanningLine,FIELDNO("Line No."));
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        JobPlanningLines.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Job Planning Line",0,'','',0,"Job Contract Entry No.");
+      END;
+
+      JobPlanningLines."No.".ASSERTEQUALS(JobPlanningLine."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForAssemblyHeader@63();
+    VAR
+      AssemblyHeader@1000 : Record 900;
+      AssemblyOrders@1001 : TestPage 902;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct assembly header
+
+      WITH AssemblyHeader DO BEGIN
+        "Document Type" := "Document Type"::Order;
+        "No." := LibraryUtility.GenerateGUID;
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        AssemblyOrders.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Assembly Header","Document Type","No.",'',0,0);
+      END;
+
+      AssemblyOrders."No.".ASSERTEQUALS(AssemblyHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE LookupLineForAssemblyLine@64();
+    VAR
+      AssemblyLine@1000 : Record 901;
+      AssemblyLines@1001 : TestPage 903;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Function "LookupLine" in codeunit "Reservation Management" opens correct assembly line
+
+      WITH AssemblyLine DO BEGIN
+        "Document Type" := "Document Type"::Order;
+        "Document No." := LibraryUtility.GenerateGUID;
+        "Line No." := LibraryUtility.GetNewRecNo(AssemblyLine,FIELDNO("Line No."));
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+
+        AssemblyLines.TRAP;
+        ReservationManagement.LookupLine(DATABASE::"Assembly Line","Document Type","Document No.",'',0,"Line No.");
+      END;
+
+      AssemblyLines."No.".ASSERTEQUALS(AssemblyLine."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingPageHandler,ConfirmYesHandler,ItemTrackingListPageHandler,ReservationAvailHandler,AvailItemTrackingHandler)]
+    PROCEDURE ReserveSpecificLotNoVerifyAvailTrackingLines@19();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : Record 37;
+      LotNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Item Tracking] [Avail. - Item Tracking Lines]
+      // [SCENARIO 155298] Specific lot no. can be reserved from "Avail. - Item Tracking Lines" page
+
+      Initialize;
+
+      // [GIVEN] Item "I" with lot tracking
+      // [GIVEN] Create purchase order with item "I" and assign lot number "L"
+      LibraryItemTracking.CreateLotItem(Item);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",1);
+
+      LotNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(1);
+      PurchaseLine.OpenItemTrackingLines;
+
+      // [GIVEN] Create sales order with item "I" and assign the same lot number "L"
+      CreateSalesOrder(SalesHeader,SalesLine,'',Item."No.",1,1);
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(1);
+      SalesLine.OpenItemTrackingLines;
+
+      // [GIVEN] From sales line, run "Reserve" action and choose to reserve specific lot no.
+      // [WHEN] Run "Avail. - Item Tracking Lines" page
+      // [THEN] Lot "L" is available to reserve
+      LibraryVariableStorage.Enqueue(LotNo);
+      SalesLine.ShowReservation;  // Lot No. is validated in AvailItemTrackingHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingSerialNoPageHandler,ReservationPageHandler,ConfirmYesHandler,ItemTrackingListPageHandler)]
+    PROCEDURE ReserveSpecificSerialNoVerifyAvailTrackingLines@22();
+    VAR
+      ItemTrackingCode@1000 : Record 6502;
+      Item@1001 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      SalesHeader@1004 : Record 36;
+      SalesLine@1005 : Record 37;
+      ReservationEntry@1008 : Record 337;
+      SN@1006 : ARRAY [2] OF Code[20];
+      I@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Item Tracking] [Avail. - Item Tracking Lines]
+      // [SCENARIO 155298] Specific serial no. can be reserved from "Avail. - Item Tracking Lines" page when "SN Specific Tracking" is disabled
+
+      Initialize;
+
+      // [GIVEN] Item "I" with serial no. tracking. Track only purchase inbounds and sales outbounds, specific tracking is disabled
+      LibraryItemTracking.CreateItemTrackingCode(ItemTrackingCode,FALSE,FALSE);
+      ItemTrackingCode.VALIDATE("SN Purchase Inbound Tracking",TRUE);
+      ItemTrackingCode.VALIDATE("SN Sales Outbound Tracking",TRUE);
+      ItemTrackingCode.MODIFY(TRUE);
+
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Item Tracking Code",ItemTrackingCode.Code);
+      Item.MODIFY(TRUE);
+
+      // [GIVEN] Create purchase order with 2 pcs of item "I", assign 2 serial nos. "SN1" and "SN2"
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",2);
+      FOR I := 1 TO 2 DO
+        SN[I] := LibraryUtility.GenerateGUID;
+      OpenPurchaseItemTrackingLines(PurchaseLine,SN);
+
+      // [GIVEN] Create sales order with 2 pcs of item "I", assign serial nos. "SN1" and "SN2"
+      CreateSalesOrder(SalesHeader,SalesLine,'',Item."No.",2,2);
+      OpenSalesItemTrackingLines(SalesLine,SN);
+
+      // [WHEN] Run "Reserve" action and choose to reserve specific serial number "SN2"
+      PurchaseLine.ShowReservation;
+
+      // [THEN] Serial no. "SN2" is reserved
+      ReservationEntry.SETRANGE("Serial No.",SN[2]);
+      ReservationEntry.SETRANGE("Reservation Status",ReservationEntry."Reservation Status"::Reservation);
+      Assert.RecordIsNotEmpty(ReservationEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingQtyToHandlePageHandler)]
+    PROCEDURE QtyToHandleUpdatedInReservationEntryWithItemTracking@46();
+    VAR
+      Item@1000 : Record 27;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      Qty@1001 : Decimal;
+      TrackingAction@1004 : 'Assign Lot No.,Set Qty. to Handle';
+      LotNo@1005 : Code[10];
+    BEGIN
+      // [FEATURE] [Item Tracking]
+      // [SCENARIO 377438] "Qty. to Handle" in reservation entry is updated when it is changed in "Item Tracking Lines" page, and tracked quantity is reserved
+
+      // [GIVEN] Item "I" with lot tracking
+      LibraryInventory.CreateItem(Item);
+      LibraryVariableStorage.Enqueue(TrackingAction::"Assign Lot No.");
+      // [GIVEN] Post positive stock for item "I", quantity = "Q"
+      Qty := CreatePurchaseForItemWithLotNo(Item."No.",LotNo);
+
+      // [GIVEN] Create sales order for item "I", set quantity = "Q", assign lot no. and reserve
+      CreateSalesOrder(SalesHeader,SalesLine,'',Item."No.",Qty,Qty);
+
+      LibraryVariableStorage.Enqueue(TrackingAction::"Assign Lot No.");
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(Qty);
+      SalesLine.OpenItemTrackingLines;
+      LibrarySales.AutoReserveSalesLine(SalesLine);
+
+      // [GIVEN] Set "Qty. to Ship" in sales order = "Q" / 2
+      SalesLine.VALIDATE("Qty. to Ship",LibraryRandom.RandDec(ROUND(Qty / 2,1),2));
+      SalesLine.MODIFY(TRUE);
+
+      // [WHEN] Open "Item Tracking Lines" page and set "Qty. to Handle" = "Q" / 2
+      LibraryVariableStorage.Enqueue(TrackingAction::"Set Qty. to Handle");
+      LibraryVariableStorage.Enqueue(SalesLine."Qty. to Ship");
+      SalesLine.OpenItemTrackingLines;
+
+      // [THEN] "Qty. to Handle" in reservation entry is "Q" / 2
+      VerifyItemTrackingQtyToHandle(
+        Item."No.",DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",-SalesLine."Qty. to Ship");
+    END;
+
+    [Test]
+    [HandlerFunctions(AutoReservePageHandler)]
+    PROCEDURE TestPostShipSalesOrderReleasedWithLineReservation@157();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1004 : Record 37;
+      CustInvoiceDisc@1002 : Record 19;
+      Item@1006 : Record 27;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [FEATURE] [Sales] [Invoice Discount]
+      // [SCENARIO 205130] Posting of the Sales Order without errors when THE Sales Order has been released and after that the Sales Line was reserved.
+      Initialize;
+
+      // [GIVEN] Calc. Inv. Discount is TRUE at Sales & Receivables Setup
+      UpdateCalcInvDiscountSetup(TRUE);
+
+      // [GIVEN] An item "ITEM" available to reserve and to ship.
+      LibraryInventory.CreateItem(Item);
+      LibraryPatterns.POSTPositiveAdjustment(Item,'','','',1000,WORKDATE,0);
+
+      // [GIVEN] A Customer "CUST" with Invoice discounts for all items
+      CustInvoiceDisc.GET(CreateCustomerInvDiscount,'',0);
+
+      // [GIVEN] Sales Order "SO" created for "CUST" with an "ITEM" in the line.
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order,CustInvoiceDisc.Code,Item."No.");
+
+      // [GIVEN] "SO" is released
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [GIVEN] "ITEM" is Auto Reserved by AutoReservePageHandler
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+      SalesOrder.SalesLines.Reserve.INVOKE;
+
+      // [WHEN] "SO" Post invoked with "Shipped" selected
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [THEN] "SO" posted (shipped) without errors
+      VerifySalesShptDocExists(SalesHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingPageHandler,CreateReturnRelatedDocumentsReportHandler)]
+    PROCEDURE PurchRetOrdCreatedWithItemTrkgFromSalesRetOrdExactCostReversingMandatory@159();
+    VAR
+      SalesHeader@1004 : Record 36;
+      ItemLedgerEntry@1002 : Record 32;
+      ReservationEntry@1000 : Record 337;
+      ItemNo@1005 : Code[20];
+      LotNo@1003 : Code[10];
+      CustomerNo@1006 : Code[20];
+      Quantity@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Exact Cost Reversing Mandatory] [Item Tracking] [Purchase] [Return]
+      // [SCENARIO 272483] The field "Appl.-to Item Entry" of "Reservation Entry" contains the "Entry No." of "Item Ledger Entry"
+      // [SCENARIO] related with sales return for purchase return order when "Exact Cost Reversing Mandatory" is on in the "Purchases & Payables Setup"
+      Initialize;
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" is on in the "Purchases & Payables Setup"
+      LibraryPurchase.SetExactCostReversingMandatory(TRUE);
+
+      // [GIVEN] Item "I" is bought in some quantity "Q" with "Lot No." = "LN", sold and returned from customer
+      ItemNo := CreateItem;
+      Quantity := CreatePurchaseForItemWithLotNo(ItemNo,LotNo);
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      CreatePostSalesOrder(SalesHeader,CustomerNo,ItemNo,LotNo,Quantity,Quantity,TRUE,TRUE);
+      CreatePostSalesReturn(SalesHeader,CustomerNo,Quantity,TRUE,FALSE);
+
+      // [WHEN] Purchase return order is created through the report "Create Ret.-Related Documents"
+      CreateReturnRelatedDocuments(LibraryPurchase.CreateVendorNo,SalesHeader,TRUE,FALSE,FALSE);
+
+      // [THEN] The field "Appl.-to Item Entry" of "Reservation Entry" contains the "Entry No." of "Item Ledger Entry" related with sales return
+      FindLastItemLedgerEntry(ItemLedgerEntry,ItemNo,ItemLedgerEntry."Document Type"::"Sales Return Receipt");
+      FindReservationEntry(ReservationEntry,ItemNo);
+      ReservationEntry.TESTFIELD("Appl.-to Item Entry",ItemLedgerEntry."Entry No.");
+    END;
+
+    [Test]
+    PROCEDURE AutoReserveSalesFromInboundTransferDoesNotDependOnTransferOrderStatus@65();
+    VAR
+      TransferHeader@1003 : Record 5740;
+      SalesHeader@1004 : Record 36;
+      SalesLine@1005 : Record 37;
+      FromLocationCode@1002 : Code[10];
+      ToLocationCode@1001 : Code[10];
+      InTransitLocationCode@1000 : Code[10];
+      ItemNo@1006 : Code[20];
+      Qty@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Inbound] [Transfer] [Sales]
+      // [SCENARIO 300018] Automatic Reservation in Sales Line from Transfer Line does not depend on Transfer Order status
+      Initialize;
+      Qty := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Item with Reserve = Always
+      ItemNo := CreateItemWithReservationPolicyAlways;
+
+      // [GIVEN] Released Transfer Order "T1" from BLUE to RED with Shipment Date = 28/1/2021 and 1 PCS of Item
+      CreateTransferLocationCodes(FromLocationCode,ToLocationCode,InTransitLocationCode);
+      CreateTransferOrderWithShipReceiveDates(
+        TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode,WORKDATE,ItemNo,Qty);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Opened Transfer Order "T2" from BLUE to RED with Shipment Date = 2/2/2021 and 1 PCS of Item
+      CreateTransferOrderWithShipReceiveDates(
+        TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode,LibraryRandom.RandDate(10),ItemNo,Qty);
+
+      // [GIVEN] Sales Order with Shipment Date = 15/2/2021 and Sales Line with 1 PCS of Item at Location RED
+      CreateSalesOrderWithItemLocationAndShipmentDate(
+        SalesHeader,SalesLine,ItemNo,Qty,ToLocationCode,LibraryRandom.RandDateFrom(TransferHeader."Shipment Date",10));
+
+      // [WHEN] Auto Reserve Sales Line
+      SalesLine.AutoReserve;
+
+      // [THEN] Transfer Line Reservation Entry for the Item has Source ID = "T2"
+      VerifyReservationEntrySourceID(ItemNo,DATABASE::"Transfer Line",TransferHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE AutoReservePurchFromOutboundTransferDoesNotDependOnTransferOrderStatus@70();
+    VAR
+      TransferHeader@1003 : Record 5740;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1005 : Record 39;
+      FromLocationCode@1002 : Code[10];
+      ToLocationCode@1001 : Code[10];
+      InTransitLocationCode@1000 : Code[10];
+      ItemNo@1006 : Code[20];
+      Qty@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Outbound] [Transfer] [Purchase]
+      // [SCENARIO 300018] Automatic Reservation in Purchase Line from Transfer Line does not depend on Transfer Order status
+      Initialize;
+      Qty := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Item with Reserve = Always
+      ItemNo := CreateItemWithReservationPolicyAlways;
+
+      // [GIVEN] Opened Transfer Order "T1" from BLUE to RED with Receipt Date = 3/2/2021 and 1 PCS of Item
+      CreateTransferLocationCodes(FromLocationCode,ToLocationCode,InTransitLocationCode);
+      CreateTransferOrderWithShipReceiveDates(
+        TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode,LibraryRandom.RandDateFromInRange(WORKDATE,10,20),
+        ItemNo,Qty);
+
+      // [GIVEN] Released Transfer Order "T2" from BLUE to RED with Receipt Date = 29/1/2021 and 1 PCS of Item
+      CreateTransferOrderWithShipReceiveDates(
+        TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode,LibraryRandom.RandDate(9),ItemNo,Qty);
+      LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+
+      // [GIVEN] Purchase Order with Promised Receipt Date = 28/1/2021 and Purchase Line with 1 PCS of Item at Location BLUE
+      CreatePurchaseOrderWithItemLocationAndReceiptDate(PurchaseHeader,PurchaseLine,ItemNo,Qty,FromLocationCode,WORKDATE);
+
+      // [WHEN] Auto Reserve Purchase Line
+      AutoReservePurchaseLine(PurchaseLine);
+
+      // [THEN] Transfer Line Reservation Entry for the Item has Source ID = "T2"
+      VerifyReservationEntrySourceID(ItemNo,DATABASE::"Transfer Line",TransferHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE InvtPickProdOrderWhenComponentsNotReserved@78();
+    VAR
+      PurchaseHeader@1008 : Record 38;
+      ItemJournalLine@1006 : Record 83;
+      ProductionOrder@1005 : Record 5405;
+      LocationCode@1004 : Code[10];
+      ItemNo@1003 : Code[20];
+      ComponentItemNo@1002 : ARRAY [3] OF Code[20];
+      Qty@1001 : ARRAY [3] OF Integer;
+      Index@1000 : Integer;
+    BEGIN
+      // [SCENARIO 301469] Inventory Pick created from Production Order doesn't include non-stock components, when components are not reserved
+      Initialize;
+      FOR Index := 1 TO ARRAYLEN(Qty) DO
+        Qty[Index] := 2 * LibraryRandom.RandInt(10);
+
+      // [GIVEN] Items "I1", "I2" and "I3" with reservation policy Never and Manual Flushing Method
+      CreateItemsWithFlushingMethodManualAndReservationPolicy(ComponentItemNo,0);
+
+      // [GIVEN] Item "I" with certified Production BOM having 3 Item Components: "I1" 2 PCS, "I2" 2 PCS and "I3" 2 PCS
+      ItemNo := LibraryInventory.CreateItemNo;
+      PrepareProductionBOMWithItemComponents(ItemNo,ComponentItemNo,Qty);
+
+      // [GIVEN] Location had Require Pick = TRUE
+      LocationCode := CreateLocation(FALSE,FALSE,TRUE,FALSE);
+
+      // [GIVEN] Item "I1" had stock of 2 PCS and Item "I2" had stock of 1 PCS at Location
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ComponentItemNo[1],LocationCode,'',Qty[1]);
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ComponentItemNo[2],LocationCode,'',Qty[2] / 2);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Purchase Order with 1 PCS of Item "I2" and 2 PCS of Item "I3" and Expected Receipt date = 1/1/2018, same Location
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      CreatePurchLineWithItemLocationAndExpectedReceiptDate(
+        PurchaseHeader,ComponentItemNo[2],Qty[2] / 2,LocationCode,CALCDATE('<-CM>',WORKDATE));
+      CreatePurchLineWithItemLocationAndExpectedReceiptDate(
+        PurchaseHeader,ComponentItemNo[3],Qty[3],LocationCode,CALCDATE('<-CM>',WORKDATE));
+
+      // [GIVEN] Released and refreshed Production Order with 2 PCS of Item "I" in same Location
+      LibraryManufacturing.CreateProductionOrder(
+        ProductionOrder,ProductionOrder.Status::Released,ProductionOrder."Source Type"::Item,ItemNo,LibraryRandom.RandInt(10));
+      ProductionOrder.VALIDATE("Location Code",LocationCode);
+      ProductionOrder.MODIFY(TRUE);
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+
+      // [WHEN] Create Inventory Pick from Released Production Order
+      LibraryWarehouse.CreateInvtPutPickMovement(SourceDocument::"Prod. Consumption",ProductionOrder."No.",FALSE,TRUE,FALSE);
+
+      // [THEN] Inventory Pick has 2 PCS of Item "I1" and 1 PCS of Item "I2"; no Warehouse Activity Lines for Item "I3"
+      VerifyWarehouseActivityLine(ComponentItemNo[1],Qty[1]);
+      VerifyWarehouseActivityLine(ComponentItemNo[2],Qty[2] / 2);
+      VerifyWarehouseActivityLineNotPresent(ComponentItemNo[3]);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE InvtPickProdOrderWhenComponentsReserved@76();
+    VAR
+      PurchaseHeader@1006 : Record 38;
+      ItemJournalLine@1005 : Record 83;
+      ProductionOrder@1008 : Record 5405;
+      LocationCode@1000 : Code[10];
+      ItemNo@1001 : Code[20];
+      ComponentItemNo@1002 : ARRAY [3] OF Code[20];
+      Qty@1003 : ARRAY [3] OF Integer;
+      Index@1004 : Integer;
+    BEGIN
+      // [SCENARIO 301469] Inventory Pick created from Production Order doesn't include non-stock components, when components are reserved
+      Initialize;
+      FOR Index := 1 TO ARRAYLEN(Qty) DO
+        Qty[Index] := 2 * LibraryRandom.RandInt(10);
+
+      // [GIVEN] Items "I1", "I2" and "I3" with reservation policy Always and Manual Flushing Method
+      CreateItemsWithFlushingMethodManualAndReservationPolicy(ComponentItemNo,2);
+
+      // [GIVEN] Item "I" with certified Production BOM having 3 Item Components: "I1" 2 PCS, "I2" 2 PCS and "I3" 2 PCS
+      ItemNo := LibraryInventory.CreateItemNo;
+      PrepareProductionBOMWithItemComponents(ItemNo,ComponentItemNo,Qty);
+
+      // [GIVEN] Location had Require Pick = TRUE
+      LocationCode := CreateLocation(FALSE,FALSE,TRUE,FALSE);
+
+      // [GIVEN] Item "I1" had stock of 2 PCS and Item "I2" had stock of 1 PCS at Location
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ComponentItemNo[1],LocationCode,'',Qty[1]);
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,ComponentItemNo[2],LocationCode,'',Qty[2] / 2);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Purchase Order with 1 PCS of Item "I2" and 2 PCS of Item "I3" and Expected Receipt date = 1/1/2018, same Location
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      CreatePurchLineWithItemLocationAndExpectedReceiptDate(
+        PurchaseHeader,ComponentItemNo[2],Qty[2] / 2,LocationCode,CALCDATE('<-CM>',WORKDATE));
+      CreatePurchLineWithItemLocationAndExpectedReceiptDate(
+        PurchaseHeader,ComponentItemNo[3],Qty[3],LocationCode,CALCDATE('<-CM>',WORKDATE));
+
+      // [GIVEN] Released and refreshed Production Order with 2 PCS of Item "I" in same Location
+      LibraryManufacturing.CreateProductionOrder(
+        ProductionOrder,ProductionOrder.Status::Released,ProductionOrder."Source Type"::Item,ItemNo,LibraryRandom.RandInt(10));
+      ProductionOrder.VALIDATE("Location Code",LocationCode);
+      ProductionOrder.MODIFY(TRUE);
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+
+      // [WHEN] Create Inventory Pick from Released Production Order
+      LibraryWarehouse.CreateInvtPutPickMovement(SourceDocument::"Prod. Consumption",ProductionOrder."No.",FALSE,TRUE,FALSE);
+
+      // [THEN] Inventory Pick has 2 PCS of Item "I1" and 1 PCS of Item "I2"; no Warehouse Activity Lines for Item "I3"
+      VerifyWarehouseActivityLine(ComponentItemNo[1],Qty[1]);
+      VerifyWarehouseActivityLine(ComponentItemNo[2],Qty[2] / 2);
+      VerifyWarehouseActivityLineNotPresent(ComponentItemNo[3]);
+    END;
+
+    [Test]
+    PROCEDURE UpdateStatisticsForBlankEntrySummaryReturnsClearedRec@80();
+    VAR
+      ProdOrderComponent@1002 : Record 5407;
+      EntrySummary@1001 : Record 338;
+      ReservMgt@1000 : Codeunit 99000845;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 314165] UpdateStatistics function run for blank entry summary returns does not initialize any fields.
+      Initialize;
+
+      ProdOrderComponent.INIT;
+      ProdOrderComponent.INSERT;
+
+      ReservMgt.SetProdOrderComponent(ProdOrderComponent);
+      ReservMgt.UpdateStatistics(EntrySummary,WORKDATE,FALSE);
+
+      EntrySummary.TESTFIELD("Entry No.",0);
+    END;
+
+    LOCAL PROCEDURE Initialize@9();
+    VAR
+      LibraryERMCountryData@1010 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Reservation V");
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Reservation V");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Reservation V");
+    END;
+
+    LOCAL PROCEDURE CreatePurchLineWithItemLocationAndExpectedReceiptDate@91(PurchaseHeader@1001 : Record 38;ItemNo@1002 : Code[20];Qty@1003 : Decimal;LocationCode@1004 : Code[10];ExpectedReceiptDate@1005 : Date);
+    VAR
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Qty);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.VALIDATE("Expected Receipt Date",ExpectedReceiptDate);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@62() : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustomerInvDiscount@59() : Code[20];
+    VAR
+      CustInvoiceDisc@1000 : Record 19;
+    BEGIN
+      LibraryERM.CreateInvDiscForCustomer(CustInvoiceDisc,CreateCustomer,'',0);  // Set Zero for Charge Amount.
+      CustInvoiceDisc.VALIDATE("Discount %",LibraryRandom.RandDecInRange(10,20,2));  // Take Random Discount.
+      CustInvoiceDisc.MODIFY(TRUE);
+      EXIT(CustInvoiceDisc.Code);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@75(VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;DocumentType@1004 : Option;CustomerNo@1005 : Code[20];ItemNo@1003 : Code[20]);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+      CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,LibraryRandom.RandDec(20,2),
+        LibraryRandom.RandDec(100,2));
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@61(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36;Type@1002 : Option;No@1003 : Code[20];Quantity@1004 : Decimal;UnitPrice@1005 : Decimal);
+    BEGIN
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,Type,No,Quantity);
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostWhseReceiptForSalesReturnOrder@73(SalesHeader@1001 : Record 36;LocationCode@1002 : Code[10]);
+    VAR
+      WarehouseReceiptHeader@1000 : Record 7316;
+    BEGIN
+      LibraryWarehouse.CreateWhseReceiptFromSalesReturnOrder(SalesHeader);
+      FindWhseRcptHdr(WarehouseReceiptHeader,LocationCode);
+      LibraryWarehouse.PostWhseReceipt(WarehouseReceiptHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostWhseReceipt@51(SalesLine@1003 : Record 37);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      WarehouseReceiptHeader@1001 : Record 7316;
+    BEGIN
+      // Release Purchase document, create and post Warehouse Receipt.
+      FindPurchaseLine(PurchaseLine,PurchaseLine."Document Type"::Order,SalesLine."No.");
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+      FindWhseRcptHdr(WarehouseReceiptHeader,SalesLine."Location Code");
+      LibraryWarehouse.PostWhseReceipt(WarehouseReceiptHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostWhseShipmentWithPick@36(No@1002 : Code[20];LocationCode@1001 : Code[10]);
+    VAR
+      SalesHeader@1000 : Record 36;
+      WarehouseActivityHeader@1004 : Record 5766;
+      WarehouseShipmentHeader@1003 : Record 7320;
+    BEGIN
+      // Release Sales document, create and post Warehouse Shipment.
+      ReleaseSalesOrderWithReserve(SalesHeader,No);
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+      FindWhseShptHdr(WarehouseShipmentHeader,LocationCode);
+      LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+      RegisterWarehouseActivity(WarehouseActivityHeader.Type::Pick,WarehouseShipmentHeader."Location Code");
+      LibraryWarehouse.PostWhseShipment(WarehouseShipmentHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@15() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Replenishment System",Item."Replenishment System"::Purchase);
+      Item.VALIDATE("Unit Price",LibraryRandom.RandDec(100,1));  // Using Random value for Unit Price.
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemsWithFlushingMethodManualAndReservationPolicy@86(VAR ItemNo@1000 : ARRAY [3] OF Code[20];ReservationPolicy@1003 : Integer);
+    VAR
+      Item@1001 : Record 27;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(ItemNo) DO BEGIN;
+        LibraryInventory.CreateItem(Item);
+        Item.VALIDATE("Flushing Method",Item."Flushing Method"::Manual);
+        Item.VALIDATE(Reserve,ReservationPolicy);
+        Item.MODIFY(TRUE);
+        ItemNo[Index] := Item."No.";
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithReservationPolicyAlways@67() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE(Reserve,Item.Reserve::Always);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithTrackingPolicy@26(VAR Item@1000 : Record 27);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item."Order Tracking Policy" := Item."Order Tracking Policy"::"Tracking Only";
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTransferLocationCodes@66(VAR FromLocationCode@1005 : Code[10];VAR ToLocationCode@1004 : Code[10];VAR InTransitLocationCode@1003 : Code[10]);
+    VAR
+      FromLocation@1000 : Record 14;
+      ToLocation@1001 : Record 14;
+      InTransitLocation@1002 : Record 14;
+    BEGIN
+      LibraryWarehouse.CreateTransferLocations(FromLocation,ToLocation,InTransitLocation);
+      FromLocationCode := FromLocation.Code;
+      ToLocationCode := ToLocation.Code;
+      InTransitLocationCode := InTransitLocation.Code;
+    END;
+
+    LOCAL PROCEDURE CreateLocation@1(RequireShipment@1002 : Boolean;RequireReceipt@1003 : Boolean;RequirePick@1004 : Boolean;RequirePutAway@1005 : Boolean) : Code[10];
+    VAR
+      Location@1000 : Record 14;
+      WarehouseEmployee@1001 : Record 7301;
+    BEGIN
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+      WarehouseEmployee.DELETEALL(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location.Code,TRUE);
+      Location.VALIDATE("Require Shipment",RequireShipment);
+      Location.VALIDATE("Require Receive",RequireReceipt);
+      Location.VALIDATE("Require Put-away",RequirePutAway);
+      Location.VALIDATE("Require Pick",RequirePick);
+      Location.MODIFY(TRUE);
+      EXIT(Location.Code);
+    END;
+
+    LOCAL PROCEDURE CreateTransferOrderWithShipReceiveDates@68(VAR TransferHeader@1000 : Record 5740;FromLocationCode@1001 : Code[10];ToLocationCode@1002 : Code[10];InTransitLocationCode@1003 : Code[10];ShipmentDate@1006 : Date;ItemNo@1004 : Code[20];Qty@1005 : Integer);
+    VAR
+      TransferLine@1007 : Record 5741;
+    BEGIN
+      LibraryWarehouse.CreateTransferHeader(TransferHeader,FromLocationCode,ToLocationCode,InTransitLocationCode);
+      TransferHeader.VALIDATE("Shipment Date",ShipmentDate);
+      TransferHeader.VALIDATE("Receipt Date",CALCDATE('<1D>',ShipmentDate));
+      TransferHeader.MODIFY(TRUE);
+      LibraryWarehouse.CreateTransferLine(TransferHeader,TransferLine,ItemNo,Qty);
+    END;
+
+    LOCAL PROCEDURE CreateSalesRetOrderWithRetRelatedDocuments@25(CustomerNo@1000 : Code[20];VAR SalesLine@1002 : Record 37;CreatePurchRetOrder@1007 : Boolean;CreatePurchaseOrder@1006 : Boolean;CreateSalesOrder@1005 : Boolean);
+    VAR
+      SalesHeader@1001 : Record 36;
+      Vendor@1004 : Record 23;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Return Order",CustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));  // Random value for Quantity.
+      SalesLine.VALIDATE("Location Code",CreateLocation(TRUE,TRUE,TRUE,TRUE));
+      SalesLine.VALIDATE("Return Qty. to Receive",SalesLine.Quantity);
+      SalesLine.MODIFY(TRUE);
+
+      LibraryPurchase.CreateVendor(Vendor);
+      CreateReturnRelatedDocuments(Vendor."No.",SalesHeader,CreatePurchRetOrder,CreatePurchaseOrder,CreateSalesOrder);
+
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateWarehouseShipmentWithPick@81(PurchaseHeader@1000 : Record 38;LocationCode@1002 : Code[10]);
+    VAR
+      WarehouseShipmentHeader@1001 : Record 7320;
+    BEGIN
+      LibraryWarehouse.CreateWhseShipmentFromPurchaseReturnOrder(PurchaseHeader);
+      FindWhseShptHdr(WarehouseShipmentHeader,LocationCode);
+      LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseForItemWithLotNo@12(ItemNo@1000 : Code[20];VAR LotNo@1004 : Code[10]) Quantity : Decimal;
+    VAR
+      Item@1007 : Record 27;
+      ItemTrackingCode@1006 : Record 6502;
+      ItemJournalTemplate@1002 : Record 82;
+      ItemJournalBatch@1003 : Record 233;
+      ItemJournalLine@1001 : Record 83;
+      LibraryUtility@1005 : Codeunit 131000;
+    BEGIN
+      LibraryItemTracking.CreateItemTrackingCode(ItemTrackingCode,FALSE,FALSE);
+      WITH Item DO BEGIN
+        GET(ItemNo);
+        VALIDATE("Item Tracking Code",ItemTrackingCode.Code);
+        MODIFY;
+      END;
+      LibraryInventory.FindItemJournalTemplate(ItemJournalTemplate);
+      ItemJournalBatch.SETRANGE("Journal Template Name",ItemJournalTemplate.Name);
+      ItemJournalBatch.FINDFIRST;
+      Quantity := LibraryRandom.RandIntInRange(10,100);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalTemplate.Name,ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::Purchase,ItemNo,Quantity);
+      LotNo := LibraryUtility.GenerateGUID;
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(ItemJournalLine."Quantity (Base)");
+      ItemJournalLine.OpenItemTrackingLines(FALSE);
+      LibraryInventory.PostItemJournalLine(ItemJournalTemplate.Name,ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithItemLocationAndReceiptDate@71(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;ItemNo@1005 : Code[20];Qty@1004 : Integer;LocationCode@1003 : Code[10];ReceiptDate@1002 : Date);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      PurchaseHeader.VALIDATE("Promised Receipt Date",ReceiptDate);
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Qty);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePostSalesOrder@7(VAR SalesHeader@1009 : Record 36;CustomerNo@1003 : Code[20];ItemNo@1000 : Code[20];LotNo@1001 : Code[10];Quantity@1002 : Decimal;QtyToShip@1004 : Decimal;Ship@1007 : Boolean;Invoice@1008 : Boolean) : Code[20];
+    VAR
+      SalesLine@1005 : Record 37;
+    BEGIN
+      CreateSalesOrder(SalesHeader,SalesLine,CustomerNo,ItemNo,Quantity,QtyToShip);
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(SalesLine."Quantity (Base)");
+      SalesLine.OpenItemTrackingLines;
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,Ship,Invoice));
+    END;
+
+    LOCAL PROCEDURE CreatePostSalesOrderWithTwoLines@31(ItemNo@1002 : Code[20];Quantity@1003 : Decimal);
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithItemLocationAndShipmentDate@69(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;ItemNo@1002 : Code[20];Qty@1005 : Integer;LocationCode@1003 : Code[10];ShipmentDate@1004 : Date);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      SalesHeader.VALIDATE("Shipment Date",ShipmentDate);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Qty);
+      SalesLine.VALIDATE("Location Code",LocationCode);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@52(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CustomerNo@1002 : Code[20];ItemNo@1005 : Code[20];Quantity@1003 : Decimal;QtyToShip@1004 : Decimal);
+    VAR
+      ManufacturingSetup@1006 : Record 99000765;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      ManufacturingSetup.GET;
+      SalesHeader.VALIDATE("Shipment Date",CALCDATE(ManufacturingSetup."Default Safety Lead Time",SalesHeader."Shipment Date"));
+      SalesHeader.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      SalesLine.VALIDATE("Qty. to Ship",QtyToShip);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesReturn@18(VAR SalesHeader@1009 : Record 36;CustomerNo@1003 : Code[20];QtyToReceive@1004 : Decimal);
+    VAR
+      SalesLine@1005 : Record 37;
+      FromSalesShptLine@1011 : Record 111;
+      CopyDocMgt@1010 : Codeunit 6620;
+      LinesNotCopied@1012 : Integer;
+      MissingExCostRevLink@1013 : Boolean;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Return Order",CustomerNo);
+
+      FromSalesShptLine.SETRANGE("Sell-to Customer No.",CustomerNo);
+      CopyDocMgt.SetProperties(FALSE,FALSE,FALSE,FALSE,TRUE,TRUE,TRUE);
+      CopyDocMgt.CopySalesShptLinesToDoc(SalesHeader,FromSalesShptLine,LinesNotCopied,MissingExCostRevLink);
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::"Return Order");
+        SETRANGE("Document No.",SalesHeader."No.");
+        SETRANGE(Type,Type::Item);
+        FINDFIRST;
+        VALIDATE("Return Qty. to Receive",QtyToReceive);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostSalesReturn@23(VAR SalesHeader@1009 : Record 36;CustomerNo@1003 : Code[20];QtyToReceive@1004 : Decimal;Receive@1007 : Boolean;Invoice@1008 : Boolean);
+    BEGIN
+      CreateSalesReturn(SalesHeader,CustomerNo,QtyToReceive);
+      LibrarySales.PostSalesDocument(SalesHeader,Receive,Invoice);
+    END;
+
+    LOCAL PROCEDURE CreateReturnRelatedDocuments@37(VendorNo@1004 : Code[20];SalesHeader@1000 : Record 36;CreatePurchRetOrder@1001 : Boolean;CreatePurchaseOrder@1002 : Boolean;CreateSalesOrder@1003 : Boolean);
+    BEGIN
+      LibraryVariableStorage.Enqueue(VendorNo);
+      LibraryVariableStorage.Enqueue(CreatePurchRetOrder);
+      LibraryVariableStorage.Enqueue(CreatePurchaseOrder);
+      LibraryVariableStorage.Enqueue(CreateSalesOrder);
+
+      RunCreateReturnRelatedDocumentsReport(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PrepareProductionBOMWithItemComponents@89(ItemNo@1002 : Code[20];ComponentItemNo@1001 : ARRAY [3] OF Code[20];Qty@1000 : ARRAY [3] OF Integer);
+    VAR
+      Item@1004 : Record 27;
+      ProductionBOMHeader@1003 : Record 99000771;
+      ProductionBOMLine@1005 : Record 99000772;
+      Index@1006 : Integer;
+    BEGIN
+      Item.GET(ItemNo);
+      LibraryManufacturing.CreateProductionBOMHeader(ProductionBOMHeader,Item."Base Unit of Measure");
+      FOR Index := 1 TO ARRAYLEN(ComponentItemNo) DO
+        LibraryManufacturing.CreateProductionBOMLine(
+          ProductionBOMHeader,ProductionBOMLine,'',ProductionBOMLine.Type::Item,ComponentItemNo[Index],Qty[Index]);
+      ProductionBOMHeader.VALIDATE(Status,ProductionBOMHeader.Status::Certified);
+      ProductionBOMHeader.MODIFY(TRUE);
+      Item.VALIDATE("Production BOM No.",ProductionBOMHeader."No.");
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE AutoReservePurchaseLine@72(PurchaseLine@1002 : Record 39);
+    VAR
+      ReservationManagement@1000 : Codeunit 99000845;
+      FullAutoReservation@1001 : Boolean;
+    BEGIN
+      ReservationManagement.SetPurchLine(PurchaseLine);
+      WITH PurchaseLine DO
+        ReservationManagement.AutoReserve(FullAutoReservation,Description,"Promised Receipt Date",Quantity,"Quantity (Base)");
+    END;
+
+    LOCAL PROCEDURE EnqueueTrackingNumbers@39(SN@1001 : ARRAY [2] OF Code[20]);
+    VAR
+      I@1000 : Integer;
+    BEGIN
+      LibraryVariableStorage.Enqueue(ARRAYLEN(SN));
+      FOR I := 1 TO 2 DO
+        LibraryVariableStorage.Enqueue(SN[I]);
+    END;
+
+    LOCAL PROCEDURE ExecuteUIHandler@1033();
+    BEGIN
+      // Generate Dummy message. Required for executing the test case successfully.
+      IF CONFIRM(STRSUBSTNO(ExpectedMessage)) THEN;
+    END;
+
+    LOCAL PROCEDURE FindPurchaseLine@13(VAR PurchaseLine@1000 : Record 39;DocumentType@1001 : Option;No@1002 : Code[20]);
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",DocumentType);
+      PurchaseLine.SETRANGE("No.",No);
+      PurchaseLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWhseShptHdr@8(VAR WarehouseShipmentHeader@1000 : Record 7320;LocationCode@1001 : Code[10]);
+    BEGIN
+      WarehouseShipmentHeader.SETRANGE("Location Code",LocationCode);
+      WarehouseShipmentHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWhseRcptHdr@10(VAR WarehouseReceiptHeader@1001 : Record 7316;LocationCode@1000 : Code[10]);
+    BEGIN
+      WarehouseReceiptHeader.SETRANGE("Location Code",LocationCode);
+      WarehouseReceiptHeader.FINDFIRST
+    END;
+
+    LOCAL PROCEDURE FindLastItemLedgerEntry@77(VAR ItemLedgerEntry@1001 : Record 32;ItemNo@1002 : Code[20];DocumentType@1000 : Option);
+    BEGIN
+      ItemLedgerEntry.SETRANGE("Item No.",ItemNo);
+      ItemLedgerEntry.SETRANGE("Document Type",DocumentType);
+      ItemLedgerEntry.FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindReservationEntry@79(VAR ReservationEntry@1001 : Record 337;ItemNo@1002 : Code[20]);
+    BEGIN
+      ReservationEntry.SETRANGE("Item No.",ItemNo);
+      ReservationEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE OpenPurchaseItemTrackingLines@38(PurchaseLine@1001 : Record 39;TrackingNo@1002 : ARRAY [2] OF Code[20]);
+    BEGIN
+      EnqueueTrackingNumbers(TrackingNo);
+      PurchaseLine.OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE OpenSalesItemTrackingLines@33(SalesLine@1000 : Record 37;TrackingNo@1001 : ARRAY [2] OF Code[20]);
+    BEGIN
+      EnqueueTrackingNumbers(TrackingNo);
+      SalesLine.OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE PostInventoryAdjustment@28(ItemNo@1000 : Code[20];Quantity@1004 : Decimal);
+    VAR
+      ItemJnlTemplate@1001 : Record 82;
+      ItemJnlBatch@1002 : Record 233;
+      ItemJnlLine@1003 : Record 83;
+    BEGIN
+      LibraryInventory.CreateItemJournalTemplate(ItemJnlTemplate);
+      LibraryInventory.CreateItemJournalBatch(ItemJnlBatch,ItemJnlTemplate.Name);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJnlLine,ItemJnlTemplate.Name,ItemJnlBatch.Name,ItemJnlLine."Entry Type"::"Positive Adjmt.",ItemNo,Quantity);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJnlLine,ItemJnlTemplate.Name,ItemJnlBatch.Name,ItemJnlLine."Entry Type"::"Positive Adjmt.",ItemNo,Quantity);
+      LibraryInventory.PostItemJournalLine(ItemJnlTemplate.Name,ItemJnlBatch.Name);
+    END;
+
+    LOCAL PROCEDURE PostSalesDocument@27(DocumentType@1000 : Option;DocumentNo@1001 : Code[20]);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      ExecuteUIHandler;
+      SalesHeader.GET(DocumentType,DocumentNo);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE RegisterWarehouseActivity@14(Type@1001 : Option;LocationCode@1002 : Code[10]);
+    VAR
+      WarehouseActivityHeader@1000 : Record 5766;
+    BEGIN
+      WarehouseActivityHeader.SETRANGE(Type,Type);
+      WarehouseActivityHeader.SETRANGE("Location Code",LocationCode);
+      WarehouseActivityHeader.FINDFIRST;
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+    END;
+
+    LOCAL PROCEDURE ReleasePurchaseReturnOrderWithReserve@29(VAR PurchaseHeader@1004 : Record 38;DocumentType@1000 : Option;No@1002 : Code[20]);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      FindPurchaseLine(PurchaseLine,DocumentType,No);
+      PurchaseLine.ShowReservation;
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE ReleaseSalesOrderWithReserve@6(VAR SalesHeader@1005 : Record 36;No@1003 : Code[20]);
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("No.",No);
+      SalesLine.FINDFIRST;
+      SalesLine.ShowReservation;
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE RunCreateReturnRelatedDocumentsReport@112(SalesHeader@1000 : Record 36);
+    VAR
+      CreateRetRelatedDocuments@1002 : Report 6697;
+    BEGIN
+      COMMIT;  // Commit required before running this Report.
+      CLEAR(CreateRetRelatedDocuments);
+      CreateRetRelatedDocuments.SetSalesHeader(SalesHeader);
+      CreateRetRelatedDocuments.USEREQUESTPAGE(TRUE);
+      CreateRetRelatedDocuments.RUN;
+    END;
+
+    LOCAL PROCEDURE UpdateCalcInvDiscountSetup@57(NewCalcInvDiscount@1001 : Boolean);
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      WITH SalesReceivablesSetup DO BEGIN
+        GET;
+        VALIDATE("Calc. Inv. Discount",NewCalcInvDiscount);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyWarehouseActivityLine@135(ItemNo@1000 : Code[20];Qty@1001 : Decimal);
+    VAR
+      WarehouseActivityLine@1002 : Record 5767;
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Item No.",ItemNo);
+      Assert.RecordCount(WarehouseActivityLine,1);
+      WarehouseActivityLine.FINDFIRST;
+      WarehouseActivityLine.TESTFIELD(Quantity,Qty);
+    END;
+
+    LOCAL PROCEDURE VerifyWarehouseActivityLineNotPresent@136(ItemNo@1000 : Code[20]);
+    VAR
+      WarehouseActivityLine@1001 : Record 5767;
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Item No.",ItemNo);
+      Assert.RecordIsEmpty(WarehouseActivityLine);
+    END;
+
+    LOCAL PROCEDURE VerifyReservationEntrySourceID@92(ItemNo@1000 : Code[20];SourceType@1001 : Integer;SourceID@1002 : Code[20]);
+    VAR
+      ReservationEntry@1003 : Record 337;
+    BEGIN
+      ReservationEntry.SETRANGE("Source Type",SourceType);
+      ReservationEntry.SETRANGE("Item No.",ItemNo);
+      ReservationEntry.FINDFIRST;
+      ReservationEntry.TESTFIELD("Source ID",SourceID);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseReceiptLine@84(No@1003 : Code[20];Quantity@1001 : Decimal);
+    VAR
+      PurchRcptLine@1000 : Record 121;
+    BEGIN
+      PurchRcptLine.SETRANGE("No.",No);
+      PurchRcptLine.FINDFIRST;
+      PurchRcptLine.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyReturnReceiptLine@5(No@1002 : Code[20];Quantity@1003 : Decimal);
+    VAR
+      ReturnReceiptLine@1000 : Record 6661;
+    BEGIN
+      ReturnReceiptLine.SETRANGE("No.",No);
+      ReturnReceiptLine.FINDFIRST;
+      ReturnReceiptLine.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifySalesShipmentLine@42(No@1002 : Code[20];Quantity@1001 : Decimal);
+    VAR
+      SalesShipmentLine@1000 : Record 111;
+    BEGIN
+      SalesShipmentLine.SETRANGE("No.",No);
+      SalesShipmentLine.FINDFIRST;
+      SalesShipmentLine.TESTFIELD(Quantity,Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseLineExists@44(No@1002 : Code[20];ExpectedQty@1001 : Decimal);
+    VAR
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("No.",No);
+        FINDFIRST;
+        Assert.AreEqual(ExpectedQty,Quantity,STRSUBSTNO(WrongQuantityErr,No));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyExistenceOfItemTracking@45(ItemNo@1002 : Code[20];LotNo@1001 : Code[10];ExpectedExistence@1003 : Boolean);
+    VAR
+      ReservationEntry@1000 : Record 337;
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Lot No.",LotNo);
+        SETRANGE("Source Type",DATABASE::"Purchase Line");
+        SETRANGE("Source Subtype","Source Subtype"::"5"); // Purchase Return Order
+        Assert.AreNotEqual(ExpectedExistence,ISEMPTY,ReservEntryExistenceErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyItemTrackingQty@60(ItemNo@1002 : Code[20];LotNo@1001 : Code[10];ExpectedQty@1003 : Decimal);
+    VAR
+      ReservationEntry@1000 : Record 337;
+      TotalQty@1004 : Decimal;
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Lot No.",LotNo);
+        SETRANGE("Source Type",DATABASE::"Purchase Line");
+        SETRANGE("Source Subtype","Source Subtype"::"5"); // Purchase Return Order
+        FINDSET;
+        REPEAT
+          TotalQty -= Quantity;
+        UNTIL NEXT = 0;
+      END;
+      Assert.AreEqual(ExpectedQty,TotalQty,ReservEntryQtyErr);
+    END;
+
+    LOCAL PROCEDURE VerifyItemTrackingQtyToHandle@74(ItemNo@1000 : Code[20];SourceType@1001 : Option;DocumentType@1002 : Option;DocumentNo@1003 : Code[20];ExpectedQty@1004 : Decimal);
+    VAR
+      ReservationEntry@1005 : Record 337;
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Source Type",SourceType);
+        SETRANGE("Source Subtype",DocumentType);
+        SETRANGE("Source ID",DocumentNo);
+        FINDFIRST;
+        TESTFIELD("Qty. to Handle (Base)",ExpectedQty);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifySurplusQuantity@34(ItemNo@1000 : Code[20];ExpectedQty@1001 : Decimal);
+    VAR
+      ReservEntry@1002 : Record 337;
+    BEGIN
+      WITH ReservEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Reservation Status","Reservation Status"::Surplus);
+        CALCSUMS(Quantity);
+        Assert.AreEqual(ExpectedQty,Quantity,ReservEntryQtyErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifySalesShptDocExists@191(OrderNo@1001 : Code[20]);
+    VAR
+      SalesShipmentHeader@1000 : Record 110;
+    BEGIN
+      SalesShipmentHeader.SETRANGE("Order No.",OrderNo);
+      Assert.RecordIsNotEmpty(SalesShipmentHeader);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@132(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmYesHandler@83(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CreateReturnRelatedDocumentsReportHandler@116(VAR CreateRetRelatedDocuments@1000 : TestRequestPage 6697);
+    VAR
+      CreatePurchRetOrder@1001 : Variant;
+      CreatePurchaseOrder@1002 : Variant;
+      CreateSalesOrder@1003 : Variant;
+      VendorNo@1004 : Variant;
+    BEGIN
+      // Dequeue variable.
+      LibraryVariableStorage.Dequeue(VendorNo);
+      LibraryVariableStorage.Dequeue(CreatePurchRetOrder);
+      LibraryVariableStorage.Dequeue(CreatePurchaseOrder);
+      LibraryVariableStorage.Dequeue(CreateSalesOrder);
+
+      CreateRetRelatedDocuments.VendorNo.SETVALUE(VendorNo);
+      CreateRetRelatedDocuments.CreatePurchRetOrder.SETVALUE(CreatePurchRetOrder);
+      CreateRetRelatedDocuments.CreatePurchaseOrder.SETVALUE(CreatePurchaseOrder);
+      CreateRetRelatedDocuments.CreateSalesOrder.SETVALUE(CreateSalesOrder);
+      CreateRetRelatedDocuments.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandler@16(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Reservation."Reserve from Current Line".INVOKE;
+      Reservation.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationAvailHandler@50(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Reservation.AvailableToReserve.INVOKE;
+      Reservation.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingPageHandler@35(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      DequeueVariable@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      ItemTrackingLines."Lot No.".SETVALUE(DequeueVariable);
+
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      ItemTrackingLines."Quantity (Base)".SETVALUE(DequeueVariable);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingSerialNoPageHandler@58(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      I@1001 : Integer;
+    BEGIN
+      FOR I := 1 TO LibraryVariableStorage.DequeueInteger DO BEGIN
+        ItemTrackingLines."Serial No.".SETVALUE(LibraryVariableStorage.DequeueText);
+        ItemTrackingLines."Quantity (Base)".SETVALUE(1);
+        ItemTrackingLines.NEXT;
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingListPageHandler@43(VAR ItemTrackingList@1000 : TestPage 6507);
+    BEGIN
+      ItemTrackingList.LAST;
+      ItemTrackingList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailItemTrackingHandler@56(VAR AvailItemTrackingLines@1000 : TestPage 6503);
+    BEGIN
+      AvailItemTrackingLines."Lot No.".ASSERTEQUALS(LibraryVariableStorage.DequeueText);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingQtyToHandlePageHandler@49(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      TrackingAction@1001 : 'Assign Lot No.,Set Qty. to Handle';
+    BEGIN
+      CASE LibraryVariableStorage.DequeueInteger OF
+        TrackingAction::"Assign Lot No.":
+          BEGIN
+            ItemTrackingLines."Lot No.".SETVALUE(LibraryVariableStorage.DequeueText);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(LibraryVariableStorage.DequeueDecimal);
+          END;
+        TrackingAction::"Set Qty. to Handle":
+          ItemTrackingLines."Qty. to Handle (Base)".SETVALUE(LibraryVariableStorage.DequeueDecimal);
+      END;
+
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AutoReservePageHandler@158(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Reservation."Auto Reserve".INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

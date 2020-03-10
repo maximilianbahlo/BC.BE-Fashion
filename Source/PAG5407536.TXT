@@ -1,0 +1,144 @@
+﻿OBJECT Page 5407536 Purch. Order Split Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Order Split;
+               ENU=Order Split];
+    InsertAllowed=No;
+    SourceTable=Table5407650;
+    PageType=ListPlus;
+    OnAfterGetCurrRecord=BEGIN
+                           Editable_G := NOT Finished;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300008;1 ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Errichte Splitbestellung;
+                                 ENU=Create Split Purchase Order];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Split;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@71001 : TextConst 'DEU="Möchten Sie die Bestellung %1 splitten? ";ENU=Do you really want to split the purchase order %2?';
+                                 Text002_L@71000 : TextConst 'DEU=Zur Bestellung %1 wurde die Bestellung %2 erzeugt.;ENU=To purchase order %1 the purchase order %2 was generated.';
+                                 OrderSplitMgt_LC@71002 : Codeunit 5079253;
+                                 Text003_L@71003 : TextConst 'DEU=Es sind keine zu splitenden Mengen eingegeben.;ENU="There were no split quantities inserted. "';
+                               BEGIN
+                                 TESTFIELD(Finished,FALSE);
+                                 IF NOT OrderSplitMgt_LC.CheckSplitQuantities(Rec) THEN
+                                   ERROR(Text003_L);
+
+                                 IF CONFIRM(Text001_L,FALSE,"Source Document No.") THEN BEGIN
+                                   IF OrderSplitMgt_LC.CreateOrderFromOrderSplitDocument(Rec) THEN
+                                     MESSAGE(Text002_L,"Source Document No.","Destination Document No.");
+                                 END;
+                               END;
+                                }
+      { 5079200 ;1   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Bemerkung;
+                                 ENU=Comment;
+                                 FRA=Commentaires];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(17),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           FRA=Général];
+                GroupType=Group }
+
+    { 71011;2  ;Group     ;
+                GroupType=Group }
+
+    { 71000;3  ;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 71001;3  ;Field     ;
+                SourceExpr="Source Document No.";
+                Editable=FALSE }
+
+    { 71014;3  ;Field     ;
+                SourceExpr="Destination Document No.";
+                Editable=FALSE }
+
+    { 71009;3  ;Field     ;
+                SourceExpr="Expected Receipt Date";
+                Editable=Editable_G }
+
+    { 71010;3  ;Field     ;
+                SourceExpr="Lead Time Calculation";
+                Editable=FALSE }
+
+    { 71007;3  ;Field     ;
+                SourceExpr="Shipment Date Ex Work";
+                Editable=Editable_G }
+
+    { 71013;3  ;Field     ;
+                SourceExpr="Shipment Method Code";
+                Editable=Editable_G }
+
+    { 71012;2  ;Group     ;
+                GroupType=Group }
+
+    { 71002;3  ;Field     ;
+                SourceExpr="Shipping Agent Code";
+                Editable=Editable_G }
+
+    { 71003;3  ;Field     ;
+                SourceExpr="Shipping Agent Service Code";
+                Editable=Editable_G }
+
+    { 71004;3  ;Field     ;
+                SourceExpr="Shipping Country/Region Code";
+                Editable=FALSE }
+
+    { 71006;3  ;Field     ;
+                SourceExpr="Exit Point";
+                Editable=FALSE }
+
+    { 71008;3  ;Field     ;
+                SourceExpr=Finished;
+                Editable=FALSE }
+
+    { 25  ;1   ;Part      ;
+                Name=SplitPurchaseOrderSub;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407537 }
+
+  }
+  CODE
+  {
+    VAR
+      Editable_G@71000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

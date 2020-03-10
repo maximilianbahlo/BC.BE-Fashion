@@ -1,0 +1,74 @@
+﻿OBJECT Codeunit 5407806 C_7310_WhseShptRelease_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.07.19;
+    Time=08:40:43;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7310,OnBeforeRelease)]
+    LOCAL PROCEDURE OnBeforeRelease_FN@5079200(VAR WarehouseShipmentHeader@5079200 : Record 7320);
+    VAR
+      CustomerBlockReasonMgt_LC@5079201 : Codeunit 5138653;
+      WhseShipmentReleFunctions_LC@5079202 : Codeunit 5138677;
+    BEGIN
+      // beterna SKe 11.07.2019
+      // Prüfung ob Debitor für Lieferung gesperrt ist
+      CustomerBlockReasonMgt_LC.OnBeforeReleaseWhseShpt_FN(WarehouseShipmentHeader);
+
+      // Prüfung Kreditlimit
+      WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
+
+      // Prüfung Sperre durch Kreditlimit
+      WhseShipmentReleFunctions_LC.CheckIsBlocked(WarehouseShipmentHeader);
+
+      // Prüfung Vorauskasse notwendig
+      WhseShipmentReleFunctions_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
+    END;
+
+    [EventSubscriber(Codeunit,7310,OnAfterRelease)]
+    LOCAL PROCEDURE OnAfterRelease_FN@5079201(VAR WarehouseShipmentHeader@5079200 : Record 7320;VAR WarehouseShipmentLine@5079201 : Record 7321);
+    VAR
+      WhseShipmentReleFunctions_LC@5079202 : Codeunit 5138677;
+    BEGIN
+      // beterna SKe 11.07.2019
+      // FN Felder auf Zeilen bei Release füllen
+      WhseShipmentReleFunctions_LC.FillFNFieldsOnRelease(WarehouseShipmentHeader, WarehouseShipmentLine);
+
+      // OUT ORDRSP Erstellung
+      WhseShipmentReleFunctions_LC.SendEdiOUTDocuments_FN(WarehouseShipmentHeader);
+    END;
+
+    [EventSubscriber(Codeunit,7310,OnBeforeReopen)]
+    LOCAL PROCEDURE OnBeforeReopen_FN@5079202(VAR WarehouseShipmentHeader@5079200 : Record 7320);
+    VAR
+      WhseShipmentReleFunctions_LC@5079201 : Codeunit 5138677;
+    BEGIN
+      // beterna SKe 12.07.2019
+      // Prüfung Kreditlimit
+      WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
+    END;
+
+    [EventSubscriber(Codeunit,7310,OnAfterReopen)]
+    LOCAL PROCEDURE OnAfterReopen_FN@5079203(VAR WarehouseShipmentHeader@5079200 : Record 7320);
+    VAR
+      WhseShipmentReleFunctions_LC@5079201 : Codeunit 5138677;
+    BEGIN
+      // beterna SKe 12.07.2019
+      WhseShipmentReleFunctions_LC.FillFNFieldsOnReopen(WarehouseShipmentHeader);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,238 @@
+﻿OBJECT Codeunit 134487 Default Dimension
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Default Dimension]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryDimension@1001 : Codeunit 131001;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      LibraryUtility@1002 : Codeunit 131000;
+      NoValidateErr@1003 : TextConst 'ENU=The field No. of table Default Dimension contains a value (%1) that cannot be found in the related table (%2)';
+
+    [Test]
+    [HandlerFunctions(DefaultDimensionsMPH)]
+    PROCEDURE T001_SetDefaultDimForMockMasterWithDimsTable@3();
+    VAR
+      DefaultDimension@1002 : Record 352;
+      DimensionValue@1004 : Record 349;
+      TableWithDefaultDim@1000 : Record 134482;
+      MockMasterWithDimsCard@1001 : TestPage 134482;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [GIVEN] Master table record 'A', where are Global Dimension fields.
+      TableWithDefaultDim."No." := LibraryUtility.GenerateGUID;
+      TableWithDefaultDim.INSERT;
+      // [GIVEN] Run 'Dimension - Single' action on the card page
+      MockMasterWithDimsCard.OPENVIEW;
+      MockMasterWithDimsCard.Dimensions.INVOKE;
+
+      // [WHEN] Define the Default Dimension 'Department'-'ADM' for 'A' in the page
+      DimensionValue.GET(LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText); // by DefaultDimensionsMPH
+
+      // [THEN] Default Dimension 'Department'-'ADM' for 'A' does exist
+      DefaultDimension.GET(
+        DATABASE::"Table With Default Dim",TableWithDefaultDim."No.",DimensionValue."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Value Code",DimensionValue.Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(DefaultDimensionsMPH)]
+    PROCEDURE T002_SetDefaultDimForMockMasterWithOutDimsTable@4();
+    VAR
+      DefaultDimension@1002 : Record 352;
+      DimensionValue@1004 : Record 349;
+      MockMasterTable@1000 : Record 134487;
+      DefaultDimensionCodeunit@1003 : Codeunit 134487;
+      MockMasterWithoutDimsCard@1001 : TestPage 134487;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [GIVEN] Master table record 'A', where are no Global Dimension fields.
+      MockMasterTable."No." := LibraryUtility.GenerateGUID;
+      MockMasterTable.INSERT;
+      // [GIVEN] Subscribed to COD408.OnAfterSetupObjectNoList to add table to the allowed table ID list
+      BINDSUBSCRIPTION(DefaultDimensionCodeunit);
+      // [GIVEN] Run 'Dimension - Single' action on the card page
+      MockMasterWithoutDimsCard.OPENVIEW;
+      MockMasterWithoutDimsCard.Dimensions.INVOKE;
+
+      // [WHEN] Define the Default Dimension 'Department'-'ADM' for 'A' in the page
+      DimensionValue.GET(LibraryVariableStorage.DequeueText,LibraryVariableStorage.DequeueText); // by DefaultDimensionsMPH
+
+      // [THEN] Default Dimension 'Department'-'ADM' for 'A' does exist
+      DefaultDimension.GET(
+        DATABASE::"Mock Master Table",MockMasterTable."No.",DimensionValue."Dimension Code");
+      DefaultDimension.TESTFIELD("Dimension Value Code",DimensionValue.Code);
+    END;
+
+    [Test]
+    PROCEDURE T009_DefaultDimObjListIncludesOneFieldPKeyTables@6();
+    VAR
+      TempAllObjWithCaption@1001 : TEMPORARY Record 2000000058;
+      TableMetadata@1002 : Record 2000000136;
+      DimensionManagement@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] All tables returned by COD408.DefaultDimObjectNoList() have captions, are not obsolete, and Primary Key of one field.
+      DimensionManagement.DefaultDimObjectNoList(TempAllObjWithCaption);
+      WITH TempAllObjWithCaption DO
+        IF FINDSET THEN
+          REPEAT
+            TableMetadata.GET("Object ID");
+            TableMetadata.TESTFIELD(ObsoleteState,TableMetadata.ObsoleteState::No);
+            TESTFIELD("Object Caption");
+            Assert.IsTrue(PKContainsOneField("Object ID"),'PK contains not one field:' + FORMAT("Object ID"));
+          UNTIL NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE T010_DefaultDimForAllAllowedTables@30();
+    VAR
+      TempAllObjWithCaption@1001 : TEMPORARY Record 2000000058;
+      DimensionManagement@1000 : Codeunit 408;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] All tables returned by COD408.DefaultDimObjectNoList support Rename and Delete.
+      DimensionManagement.DefaultDimObjectNoList(TempAllObjWithCaption);
+      TempAllObjWithCaption.SETFILTER("Object ID",'<>%1',DATABASE::"Table With Default Dim");
+      IF TempAllObjWithCaption.FINDSET THEN
+        REPEAT
+          ValidateNotExistingNo(TempAllObjWithCaption."Object ID",RenameMasterRecord(TempAllObjWithCaption."Object ID"));
+        UNTIL TempAllObjWithCaption.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE RenameMasterRecord@1(TableID@1000 : Integer) PK : Code[20];
+    VAR
+      DefaultDimension@1001 : ARRAY [2] OF Record 352;
+      NewPK@1003 : Code[20];
+    BEGIN
+      // [GIVEN] SalespersonPurchaser 'A' with Default Dimensions 'Department' and 'Project'
+      PK := NewRecord(TableID);
+      CreateDefaultDimension(TableID,PK,DefaultDimension[1]);
+      CreateDefaultDimension(TableID,PK,DefaultDimension[2]);
+      // [WHEN] rename 'A' to 'B'
+      NewPK := RenameRecord(TableID,PK);
+      // [THEN] Record 'B' has Default Dimensions 'Department' and 'Project'
+      VerifyRenamedDefaultDimensions(DefaultDimension,TableID,PK,NewPK);
+    END;
+
+    LOCAL PROCEDURE ValidateNotExistingNo@5(TableID@1000 : Integer;PK@1004 : Code[20]);
+    VAR
+      DefaultDimension@1001 : Record 352;
+    BEGIN
+      // [GIVEN] Record 'X' does not exist
+      // [WHEN] Default Dimension, where validate "No." as 'X'
+      ASSERTERROR CreateDefaultDimension(TableID,PK,DefaultDimension);
+      // [THEN] Error message 'Value X cannot be found in the related table'
+      Assert.ExpectedError(STRSUBSTNO(NoValidateErr,PK,GetTableCaption(TableID)));
+    END;
+
+    LOCAL PROCEDURE CreateDefaultDimension@2(TableNo@1001 : Integer;PK@1002 : Code[20];VAR DefaultDimension@1000 : Record 352);
+    VAR
+      DimensionValue@1003 : Record 349;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimension(DefaultDimension,TableNo,PK,DimensionValue."Dimension Code",DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE GetTableCaption@31(TableID@1000 : Integer) TableCaption : Text;
+    VAR
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      TableCaption := RecRef.CAPTION;
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE NewRecord@14(TableID@1000 : Integer) PK : Code[20];
+    VAR
+      FieldRef@1004 : FieldRef;
+      KeyRef@1003 : KeyRef;
+      RecRef@1002 : RecordRef;
+    BEGIN
+      PK := LibraryUtility.GenerateGUID;
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(1);
+      FieldRef.VALUE := PK;
+      Assert.IsTrue(RecRef.INSERT,'INSERT has failed');
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE RenameRecord@21(TableID@1000 : Integer;PK@1001 : Code[20]) NewPK : Code[20];
+    VAR
+      FieldRef@1004 : FieldRef;
+      KeyRef@1003 : KeyRef;
+      RecRef@1002 : RecordRef;
+    BEGIN
+      NewPK := LibraryUtility.GenerateGUID;
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(1);
+      FieldRef.SETRANGE(PK);
+      RecRef.FINDFIRST;
+      Assert.IsTrue(RecRef.RENAME(NewPK),'RENAME has failed');
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE PKContainsOneField@39(TableID@1000 : Integer) Result : Boolean;
+    VAR
+      KeyRef@1002 : KeyRef;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      Result := KeyRef.FIELDCOUNT = 1;
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyRenamedDefaultDimensions@7(DefaultDimension@1000 : ARRAY [2] OF Record 352;TableID@1001 : Integer;PK@1002 : Code[20];NewPK@1003 : Code[20]);
+    BEGIN
+      Assert.IsTrue(DefaultDimension[1].GET(TableID,NewPK,DefaultDimension[1]."Dimension Code"),'New#1 ' + FORMAT(TableID));
+      Assert.IsFalse(DefaultDimension[1].GET(TableID,PK,DefaultDimension[1]."Dimension Code"),'Old#1 ' + FORMAT(TableID));
+      Assert.IsTrue(DefaultDimension[2].GET(TableID,NewPK,DefaultDimension[2]."Dimension Code"),'New#2 ' + FORMAT(TableID));
+      Assert.IsFalse(DefaultDimension[2].GET(TableID,PK,DefaultDimension[2]."Dimension Code"),'Old#2 ' + FORMAT(TableID));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE DefaultDimensionsMPH@13(VAR DefaultDimensionsPage@1000 : TestPage 540);
+    VAR
+      DimensionValue@1001 : Record 349;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryVariableStorage.Enqueue(DimensionValue."Dimension Code");
+      LibraryVariableStorage.Enqueue(DimensionValue.Code);
+      DefaultDimensionsPage.NEW;
+      DefaultDimensionsPage."Dimension Code".SETVALUE(DimensionValue."Dimension Code");
+      DefaultDimensionsPage."Dimension Value Code".SETVALUE(DimensionValue.Code);
+      DefaultDimensionsPage.OK.INVOKE;
+    END;
+
+    [EventSubscriber(Codeunit,408,OnAfterSetupObjectNoList)]
+    LOCAL PROCEDURE OnAfterSetupObjectNoListHandler@9(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    VAR
+      DimensionManagement@1001 : Codeunit 408;
+    BEGIN
+      DimensionManagement.InsertObject(TempAllObjWithCaption,DATABASE::"Mock Master Table");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

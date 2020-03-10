@@ -1,0 +1,339 @@
+﻿OBJECT Codeunit 136314 Job Quote Report Tests
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Job] [New Job Reports]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Job@1004 : Record 167;
+      ReportLayoutSelection@1012 : Record 9651;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryReportValidation@1002 : Codeunit 131002;
+      ActiveDirectoryMockEvents@1006 : Codeunit 131033;
+      IsInitialized@1001 : Boolean;
+      AmountErr@1008 : TextConst 'ENU=Total amount must be equal.';
+      RollingBackChangesErr@1005 : TextConst 'ENU=Rolling back changes...';
+      CurrencyField@1011 : 'Local Currency,Foreign Currency';
+      AmountField@1010 : ' ,Quantity,Unit Price,Total Price';
+      ValueNotFoundErr@1015 : TextConst 'ENU=Value must exist.';
+      QuantityTxt@1016 : TextConst 'ENU=Quantity';
+      UnitCostTxt@1017 : TextConst 'ENU=Unit Cost';
+      TotalCostTxt@1018 : TextConst 'ENU=Total Cost';
+      JobTaskNoTxt@1003 : TextConst 'ENU=Job Task No.';
+
+    LOCAL PROCEDURE Initialize@11();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Job Quote Report Tests");
+      BindActiveDirectoryMockEvents;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Job Quote Report Tests");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      RemoveReportLayout;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Job Quote Report Tests");
+    END;
+
+    LOCAL PROCEDURE TearDown@3();
+    BEGIN
+      CLEAR(Job);
+      ASSERTERROR ERROR(RollingBackChangesErr);
+      IsInitialized := FALSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobPlanningLineReportHeading@80();
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      SetReportLayoutForRDLC;
+      // [WHEN] Job Quote report is run
+      SetupForJobQuote(JobPlanningLine);
+
+      // [THEN] Verify Job Quote report header information
+      VerifyJobQuoteReportHeading(Job);
+
+      // Cleanup
+      RemoveReportLayout;
+      TearDown;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE PrintPreviewJobQuoteFromJobCard@7();
+    VAR
+      JobPlanningLine@1003 : Record 1003;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      SetReportLayoutForRDLC;
+      // [WHEN] Job Quote report is run
+      SetupForJobQuote(JobPlanningLine);
+
+      // [THEN] Verify contents on Job Quote report
+      VerifyJobQuoteReport(JobPlanningLine,QuantityTxt,UnitCostTxt,TotalCostTxt,JobTaskNoTxt);
+
+      // Cleanup
+      RemoveReportLayout;
+      TearDown;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler,PostandSendPageHandlerNo)]
+    PROCEDURE PrintPreviewJobQuoteFromJobList@9();
+    VAR
+      JobPlanningLine@1002 : Record 1003;
+      JobList@1001 : TestPage 89;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      SetReportLayoutForCustomWord;
+      SetupForJobQuote(JobPlanningLine);
+
+      // [WHEN] Job list is opened with the newly-created job
+      JobList.TRAP;
+      PAGE.RUN(PAGE::"Job List",Job);
+
+      // [WHEN] Run "Send Job Quote" action
+      JobList."Send Job Quote".INVOKE;
+
+      // [THEN] Post and Send Confirmation for the Job Quote page appears -- Page 365
+
+      // Cleanup
+      RemoveReportLayout;
+      TearDown
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler,PostandSendPageHandlerYes,SendEmailModalPageHandler)]
+    PROCEDURE SendJobQuoteFromJobCard@1();
+    VAR
+      JobPlanningLine@1003 : Record 1003;
+      JobCard@1001 : TestPage 88;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      SetReportLayoutForRDLC;
+      SetupForJobQuote(JobPlanningLine);
+
+      // [THEN] Verify contents on Job Quote report
+      VerifyJobQuoteReport(JobPlanningLine,QuantityTxt,UnitCostTxt,TotalCostTxt,JobTaskNoTxt);
+
+      // [WHEN] Job card is opened with the newly-created job
+      JobCard.TRAP;
+      PAGE.RUN(PAGE::"Job Card",Job);
+
+      // [WHEN] Run "Send Job Quote" action
+      CreateDocumentLayoutForCustomer(Job);
+      JobCard."Send Job Quote".INVOKE;
+
+      // [THEN] Post and Send Confirmation for the Job Quote page appears -- Page 365
+
+      // Cleanup
+      RemoveReportLayout;
+      TearDown;
+    END;
+
+    LOCAL PROCEDURE RunJobQuoteReport@15(No@1002 : Code[20]);
+    VAR
+      Job@1004 : Record 167;
+      JobQuote@1003 : Report 1016;
+    BEGIN
+      Job.SETRANGE("No.",No);
+      CLEAR(JobQuote);
+      JobQuote.SETTABLEVIEW(Job);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobQuote.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE VerifyJobQuoteReport@16(JobPlanningLine@1006 : Record 1003;Column@1005 : Text[250];Column2@1003 : Text[250];Column3@1001 : Text[250];Column4@1000 : Text[250]);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobPlanningLine.FIELDCAPTION("Job Task No."),FORMAT(JobPlanningLine."Job Task No."));
+      LibraryReportValidation.SetColumn(Column);
+      Assert.AreEqual(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine.Quantity),TRUE,ValueNotFoundErr);
+      LibraryReportValidation.SetColumn(Column2);
+      Assert.AreEqual(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Unit Price"),TRUE,ValueNotFoundErr);
+      LibraryReportValidation.SetColumn(Column3);
+      Assert.AreEqual(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Total Price"),TRUE,ValueNotFoundErr);
+      LibraryReportValidation.SetColumn(Column4);
+      Assert.AreEqual(LibraryReportValidation.CheckIfValueExists(JobPlanningLine."Job Task No."),TRUE,ValueNotFoundErr);
+
+      Assert.AreEqual(JobPlanningLine.Quantity * JobPlanningLine."Unit Price",JobPlanningLine."Total Price",AmountErr);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTrue@54(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@30(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    PROCEDURE SetupAmountArray@31(VAR NewAmountField@1002 : ARRAY [8] OF ',Quantity,Unit Cost,Total Cost';AmountOption@1000 : Option;AmountOption2@1001 : Option;AmountOption3@1003 : Option);
+    BEGIN
+      NewAmountField[1] := AmountOption;
+      NewAmountField[2] := AmountOption2;
+      NewAmountField[3] := AmountOption3;
+      NewAmountField[4] := AmountField::" ";
+      NewAmountField[5] := AmountField::" ";
+      NewAmountField[6] := AmountField::" ";
+      NewAmountField[7] := AmountField::" ";
+      NewAmountField[8] := AmountField::" ";
+    END;
+
+    PROCEDURE SetupCurrencyArray@32(VAR NewCurrencyField@1001 : ARRAY [8] OF Option);
+    VAR
+      Counter@1000 : Integer;
+    BEGIN
+      FOR Counter := 1 TO 8 DO
+        NewCurrencyField[Counter] := CurrencyField;
+    END;
+
+    LOCAL PROCEDURE SetReportLayoutForRDLC@20();
+    BEGIN
+      SetReportLayout(ReportLayoutSelection.Type::"RDLC (built-in)",'');
+    END;
+
+    LOCAL PROCEDURE SetReportLayoutForCustomWord@21();
+    VAR
+      CustomReportLayout@1000 : Record 9650;
+      CustomReportLayoutCode@1001 : Code[20];
+    BEGIN
+      CLEAR(CustomReportLayout);
+      CustomReportLayout.SETRANGE("Report ID",REPORT::"Job Quote");
+      CustomReportLayout.SETRANGE("Company Name",COMPANYNAME);
+      CustomReportLayout.SETRANGE(Type,CustomReportLayout.Type::Word);
+      IF CustomReportLayout.FINDFIRST THEN
+        CustomReportLayoutCode := CustomReportLayout.Code;
+
+      SetReportLayout(ReportLayoutSelection.Type::"Custom Layout",CustomReportLayoutCode);
+    END;
+
+    LOCAL PROCEDURE SetReportLayout@22(LayoutSelection@1000 : Integer;CustomReportLayoutCode@1002 : Code[20]);
+    BEGIN
+      ReportLayoutSelection.INIT;
+      ReportLayoutSelection."Report ID" := REPORT::"Job Quote";
+      ReportLayoutSelection."Company Name" := COMPANYNAME;
+      ReportLayoutSelection.Type := LayoutSelection;
+      ReportLayoutSelection."Custom Report Layout Code" := CustomReportLayoutCode;
+      ReportLayoutSelection.INSERT;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostandSendPageHandlerNo@14(VAR PostandSendConfirmation@1000 : TestPage 365);
+    BEGIN
+      PostandSendConfirmation.NO.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostandSendPageHandlerYes@4(VAR PostandSendConfirmation@1000 : TestPage 365);
+    BEGIN
+      PostandSendConfirmation.YES.INVOKE;
+    END;
+
+    LOCAL PROCEDURE SetupForJobQuote@13(VAR JobPlanningLine@1003 : Record 1003);
+    VAR
+      JobReportsII@1000 : Codeunit 136311;
+      NewAmountField@1002 : ARRAY [8] OF Option;
+      NewCurrencyField@1001 : ARRAY [8] OF Option;
+    BEGIN
+      JobReportsII.CreateInitialSetupForJob(Job);
+
+      // 1. Setup: Create Job and Job Task with Currency and create Job Planning Lines for Schedule.
+      SetupAmountArray(NewAmountField,AmountField::Quantity,AmountField::"Unit Price",AmountField::"Total Price");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Run Jobs Quote Report.
+      RunJobQuoteReport(Job."No.");
+
+      // 3. Set up table buffer for report
+      JobPlanningLine.SETFILTER("Job No.",'=%1',Job."No.");
+      JobPlanningLine.SETFILTER("Line Type",'>%1',JobPlanningLine."Line Type"::Budget);
+      JobPlanningLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE RemoveReportLayout@33();
+    BEGIN
+      CLEAR(ReportLayoutSelection);
+      ReportLayoutSelection.SETRANGE("Report ID",REPORT::"Job Quote");
+      ReportLayoutSelection.SETRANGE("Company Name",COMPANYNAME);
+      ReportLayoutSelection.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE VerifyJobQuoteReportHeading@93(Job@1000 : Record 167);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      WITH Job DO
+        Assert.IsTrue(
+          LibraryReportValidation.CheckIfValueExists(STRSUBSTNO('%1: %2: %3',TABLECAPTION,FIELDCAPTION("No."),"No.")),
+          ValueNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE CreateDocumentLayoutForCustomer@12(VAR Job@1000 : Record 167);
+    VAR
+      Customer@1001 : Record 18;
+      CustomReportSelection@1002 : Record 9657;
+    BEGIN
+      IF Customer.GET(Job."Bill-to Customer No.") THEN BEGIN
+        CustomReportSelection.DELETEALL;
+        CustomReportSelection.INIT;
+        CustomReportSelection."Source Type" := DATABASE::Customer;
+        CustomReportSelection."Source No." := Customer."No.";
+        CustomReportSelection.Usage := CustomReportSelection.Usage::JQ;
+        CustomReportSelection.Sequence := 1;
+        CustomReportSelection."Report ID" := REPORT::"Job Quote";
+        CustomReportSelection."Use for Email Attachment" := TRUE;
+        CustomReportSelection.INSERT;
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SendEmailModalPageHandler@25(VAR EmailDialog@1000 : TestPage 9700);
+    BEGIN
+      EmailDialog.CANCEL.INVOKE;
+    END;
+
+    LOCAL PROCEDURE BindActiveDirectoryMockEvents@2();
+    BEGIN
+      IF ActiveDirectoryMockEvents.Enabled THEN
+        EXIT;
+      BINDSUBSCRIPTION(ActiveDirectoryMockEvents);
+      ActiveDirectoryMockEvents.Enable;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

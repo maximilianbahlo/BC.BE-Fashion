@@ -1,0 +1,129 @@
+﻿OBJECT Codeunit 5138683 ArchiveManagement Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.19;
+    Time=09:49:23;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE UpdateSalesLineQuantities@5079200(VAR SalesLineArchive_PT@5079201 : Record 5108;SalesLine_PT@5079200 : Record 37);
+    BEGIN
+      // beterna SKe 16.07.2019
+      // Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. & fakt.)
+      IF (SalesLine_PT.Quantity <> 0) AND (SalesLine_PT."Qty. to Ship" <> 0) THEN BEGIN
+        SalesLineArchive_PT."Quantity Shipped" := SalesLine_PT."Quantity Shipped" + SalesLine_PT."Qty. to Ship";
+        SalesLineArchive_PT."Qty. Shipped (Base)" := SalesLine_PT."Qty. Shipped (Base)" + SalesLine_PT."Qty. to Ship (Base)";
+        SalesLineArchive_PT."Quantity Invoiced" := SalesLine_PT."Quantity Invoiced" + SalesLine_PT."Qty. to Invoice";
+        SalesLineArchive_PT."Qty. Invoiced (Base)" := SalesLine_PT."Qty. Invoiced (Base)" + SalesLine_PT."Qty. to Invoice (Base)";
+        // Init Outstanding;
+        WITH SalesLineArchive_PT DO BEGIN
+          IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN BEGIN
+            "Outstanding Quantity" := Quantity - "Return Qty. Received";
+            "Outstanding Qty. (Base)" := "Quantity (Base)" - "Return Qty. Received (Base)";
+            "Return Qty. Rcd. Not Invd." := "Return Qty. Received" - "Quantity Invoiced";
+            "Ret. Qty. Rcd. Not Invd.(Base)" := "Return Qty. Received (Base)" - "Qty. Invoiced (Base)";
+          END ELSE BEGIN
+            "Outstanding Quantity" := Quantity - "Quantity Shipped";
+            "Outstanding Qty. (Base)" := "Quantity (Base)" - "Qty. Shipped (Base)";
+            "Qty. Shipped Not Invoiced" := "Quantity Shipped" - "Quantity Invoiced";
+            "Qty. Shipped Not Invd. (Base)" := "Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
+          END;
+        END;
+      // SalesLine_PT.InitQtyToShip;
+      // SalesLine.InitQtyToInvoice;
+      END;
+    END;
+
+    PROCEDURE UpdatePurchaseLineQuantities@5079201(VAR PurchaseLineArchive_PT@5079201 : Record 5110;PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      // beterna SKe 17.07.2019
+      // Korrektur der Mengen auf Purchase Line bei direkter Buchung einer EK-Bestellung (lief. & fakt.)
+      IF (PurchaseLine_PT.Quantity <> 0) AND (PurchaseLine_PT."Qty. to Receive" <> 0) THEN BEGIN
+        PurchaseLineArchive_PT."Quantity Received" := PurchaseLine_PT."Quantity Received" + PurchaseLine_PT."Qty. to Receive";
+        PurchaseLineArchive_PT."Qty. Received (Base)" := PurchaseLine_PT."Qty. Received (Base)" + PurchaseLine_PT."Qty. to Receive (Base)";
+        PurchaseLineArchive_PT."Quantity Invoiced" := PurchaseLine_PT."Quantity Invoiced" + PurchaseLine_PT."Qty. to Invoice";
+        PurchaseLineArchive_PT."Qty. Invoiced (Base)" := PurchaseLine_PT."Qty. Invoiced (Base)" + PurchaseLine_PT."Qty. to Invoice (Base)";
+      //  PurchLine.InitOutstanding;
+        WITH PurchaseLineArchive_PT DO BEGIN
+          IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN BEGIN
+            "Outstanding Quantity" := Quantity - "Return Qty. Shipped";
+            "Outstanding Qty. (Base)" := "Quantity (Base)" - "Return Qty. Shipped (Base)";
+            "Return Qty. Shipped Not Invd." := "Return Qty. Shipped" - "Quantity Invoiced";
+            "Ret. Qty. Shpd Not Invd.(Base)" := "Return Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
+          END ELSE BEGIN
+            "Outstanding Quantity" := Quantity - "Quantity Received";
+            "Outstanding Qty. (Base)" := "Quantity (Base)" - "Qty. Received (Base)";
+            "Qty. Rcd. Not Invoiced" := "Quantity Received" - "Quantity Invoiced";
+            "Qty. Rcd. Not Invoiced (Base)" := "Qty. Received (Base)" - "Qty. Invoiced (Base)";
+          END;
+        END;
+      //  PurchLine.InitQtyToShip;
+      //  PurchLine.InitQtyToInvoice;
+      END;
+    END;
+
+    PROCEDURE ResetLastPurchArchiv_FN@5079203(VAR PurchHeaderArchive_PT@5079200 : Record 5109);
+    VAR
+      PurchHeaderArchive_LT@5079202 : Record 5109;
+      PurchLineArchive_LT@5079201 : Record 5110;
+    BEGIN
+      // beterna SKe 17.07.2019
+      // "Letzte archivierte Version" setzen
+      PurchHeaderArchive_LT.LOCKTABLE;
+      IF PurchHeaderArchive_LT.GET(PurchHeaderArchive_PT."Document Type",
+        PurchHeaderArchive_PT."No.",
+        PurchHeaderArchive_PT."Doc. No. Occurrence",
+        PurchHeaderArchive_PT."Version No." - 1) THEN BEGIN
+
+        PurchHeaderArchive_LT."Last archieved version" := FALSE;
+        PurchHeaderArchive_LT.MODIFY;
+        PurchLineArchive_LT.SETRANGE("Document Type",PurchHeaderArchive_LT."Document Type");
+        PurchLineArchive_LT.SETRANGE("Document No.",PurchHeaderArchive_LT."No.");
+        PurchLineArchive_LT.SETRANGE("Doc. No. Occurrence",PurchHeaderArchive_LT."Doc. No. Occurrence");
+        PurchLineArchive_LT.SETRANGE("Version No.",PurchHeaderArchive_LT."Version No.");
+        IF NOT PurchHeaderArchive_LT.ISEMPTY THEN
+          PurchLineArchive_LT.MODIFYALL("Last archieved version",FALSE);
+      END;
+    END;
+
+    PROCEDURE ResetLastSalesArchiv_FN@5079202(VAR SalesHeaderArchive_PT@5079200 : Record 5107);
+    VAR
+      SalesLineArchive_LT@5079201 : Record 5108;
+      SalesHeaderArchive_LT@5079202 : Record 5107;
+    BEGIN
+      // beterna SKe 17.07.2019
+      // "Letzte archivierte Version" setzen
+      SalesHeaderArchive_LT.LOCKTABLE;
+      IF SalesHeaderArchive_LT.GET(SalesHeaderArchive_PT."Document Type",
+        SalesHeaderArchive_PT."No.",
+        SalesHeaderArchive_PT."Doc. No. Occurrence",
+        SalesHeaderArchive_PT."Version No." - 1) THEN BEGIN
+
+        SalesHeaderArchive_LT."Last archieved version" := FALSE;
+        SalesHeaderArchive_LT.MODIFY;
+        SalesLineArchive_LT.SETRANGE("Document Type",SalesHeaderArchive_LT."Document Type");
+        SalesLineArchive_LT.SETRANGE("Document No.",SalesHeaderArchive_LT."No.");
+        SalesLineArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive_LT."Doc. No. Occurrence");
+        SalesLineArchive_LT.SETRANGE("Version No.",SalesHeaderArchive_LT."Version No.");
+        IF NOT SalesLineArchive_LT.ISEMPTY THEN
+          SalesLineArchive_LT.MODIFYALL("Last archieved version",FALSE);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 16.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,436 @@
+﻿OBJECT Codeunit 138017 O365 Miscellaneous
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    OnRun=BEGIN
+            // [FEATURE] [SMB]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      LibraryLowerPermissions@1002 : Codeunit 132217;
+      GenProductPostingGroup_Code@1000 : Code[10];
+      EnvironmentErr@1004 : TextConst 'ENU=This feature is only available in the online production version of the product.';
+      FieldShouldBeVisibleErr@1005 : TextConst 'ENU=Field should be visible in On-prem installation';
+      FieldVisibleSuiteAreaErr@1006 : TextConst 'ENU=Field must be visible for #Suite Application Area.';
+      IsInitialized@1007 : Boolean;
+
+    [Test]
+    [HandlerFunctions(ConfirmQuestion)]
+    [TestPermissions(Disabled)]
+    PROCEDURE DefVatProdPostingGroupOnValidate_GLAcc@1();
+    VAR
+      GLAcc@1001 : Record 15;
+    BEGIN
+      // Setup
+      Initialize;
+
+      GLAcc.INIT;
+      GLAcc."Gen. Prod. Posting Group" := GenProductPostingGroup_Code;
+      GLAcc.INSERT;
+
+      GetOnValidateTrigger(GenProductPostingGroup_Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmQuestion)]
+    [TestPermissions(Disabled)]
+    PROCEDURE DefVatProdPostingGroupOnValidate_Item@18();
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      // Setup
+      Initialize;
+
+      Item.INIT;
+      Item."Gen. Prod. Posting Group" := GenProductPostingGroup_Code;
+      Item.INSERT;
+
+      GetOnValidateTrigger(GenProductPostingGroup_Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmQuestion)]
+    [TestPermissions(Disabled)]
+    PROCEDURE DefVatProdPostingGroupOnValidate_Res@19();
+    VAR
+      Res@1001 : Record 156;
+    BEGIN
+      // Setup
+      Initialize;
+
+      Res.INIT;
+      Res."Gen. Prod. Posting Group" := GenProductPostingGroup_Code;
+      Res.INSERT;
+
+      GetOnValidateTrigger(GenProductPostingGroup_Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmQuestion)]
+    [TestPermissions(Disabled)]
+    PROCEDURE DefVatProdPostingGroupOnValidate_ItemCharge@20();
+    VAR
+      ItemCharge@1001 : Record 5800;
+    BEGIN
+      // Setup
+      Initialize;
+
+      ItemCharge.INIT;
+      ItemCharge."Gen. Prod. Posting Group" := GenProductPostingGroup_Code;
+      ItemCharge.INSERT;
+
+      GetOnValidateTrigger(GenProductPostingGroup_Code);
+    END;
+
+    [Test]
+    PROCEDURE DefaultCostingMethodIsAssignedForNewItems@50();
+    VAR
+      InventorySetup@1000 : Record 313;
+      Item@1001 : Record 27;
+      ItemCard@1002 : TestPage 30;
+      ItemNo@1003 : Code[20];
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.AddO365INVSetup;
+
+      InventorySetup.GET;
+      InventorySetup."Default Costing Method" := InventorySetup."Default Costing Method"::Standard;
+      InventorySetup.MODIFY(TRUE);
+
+      // Exercise
+      LibraryLowerPermissions.SetItemEdit;
+      ItemCard.OPENNEW;
+      ItemCard.Description.ACTIVATE;
+      ItemNo := ItemCard."No.".VALUE;
+      ItemCard.CLOSE;
+
+      // Verify
+      Item.GET(ItemNo);
+      Item.TESTFIELD("Costing Method",InventorySetup."Default Costing Method");
+    END;
+
+    [Test]
+    PROCEDURE SpecificCostCannotBeSetWithoutItemTrackingInFoundation@45();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.SetItemEdit;
+      Item.INIT;
+      Item.INSERT(TRUE);
+
+      // Execute
+      ASSERTERROR SetCostingMethodOnItemCard(Item,Item."Costing Method"::Specific);
+
+      // Verify
+      Assert.ExpectedError(GETLASTERRORTEXT);
+    END;
+
+    [Test]
+    PROCEDURE CostingMethodLIFOCanBeAssignedOnItemCardInFoundation@9();
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.SetItemEdit;
+      Item.INIT;
+      Item.INSERT(TRUE);
+
+      // Execute
+      SetCostingMethodOnItemCard(Item,Item."Costing Method"::LIFO);
+
+      // Verify
+      Item.FIND;
+      Item.TESTFIELD("Costing Method",Item."Costing Method"::LIFO);
+    END;
+
+    [Test]
+    PROCEDURE CostingMethodSpecificCanBeAssignedOnItemCardInFoundation@11();
+    VAR
+      Item@1001 : Record 27;
+      ItemTrackingCode@1002 : Record 6502;
+      LibraryItemTracking@1000 : Codeunit 130502;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.SetO365BusFull;
+      Item.INIT;
+      Item.INSERT(TRUE);
+
+      LibraryItemTracking.CreateItemTrackingCode(ItemTrackingCode,TRUE,FALSE);
+      Item."Item Tracking Code" := ItemTrackingCode.Code;
+      Item.MODIFY(TRUE);
+
+      // Execute
+      SetCostingMethodOnItemCard(Item,Item."Costing Method"::Specific);
+
+      // Verify
+      Item.FIND;
+      Item.TESTFIELD("Costing Method",Item."Costing Method"::Specific);
+    END;
+
+    [Test]
+    PROCEDURE CostingMethodAverageCanBeAssignedOnItemCardInFoundation@6();
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.SetItemEdit;
+      Item.INIT;
+      Item.INSERT(TRUE);
+
+      // Execute
+      SetCostingMethodOnItemCard(Item,Item."Costing Method"::Average);
+
+      // Verify
+      Item.FIND;
+      Item.TESTFIELD("Costing Method",Item."Costing Method"::Average);
+    END;
+
+    [Test]
+    PROCEDURE CostingMethodStandardCanBeAssignedOnItemCardInFoundation@12();
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryLowerPermissions.SetItemEdit;
+      Item.INIT;
+      Item.INSERT(TRUE);
+
+      // Execute
+      SetCostingMethodOnItemCard(Item,Item."Costing Method"::Standard);
+
+      // Verify
+      Item.FIND;
+      Item.TESTFIELD("Costing Method",Item."Costing Method"::Standard);
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE SandboxEnvironmentPageWindowsClient@7();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      SandboxEnvironmentPage@1000 : TestPage 1881;
+    BEGIN
+      // [SCENARIO 218914] Open "Sandbox Environment" page in not online version of product
+      // [FEATURE] [Sandbox] [UI]
+      Initialize;
+
+      // [GIVEN] Not online
+      PermissionManager.SetTestabilitySoftwareAsAService(FALSE);
+      // [WHEN] Open "Sandbox Environment" page
+      ASSERTERROR SandboxEnvironmentPage.OPENVIEW;
+      // [THEN] Error message is appeared
+      Assert.ExpectedError(EnvironmentErr);
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE SandboxEnvironmentPageSaaSClient@8();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      SandboxEnvironmentPage@1000 : TestPage 1881;
+    BEGIN
+      // [SCENARIO 218914] Open "Sandbox Environment" page in online version of product
+      // [FEATURE] [Sandbox] [UI]
+      Initialize;
+
+      // [GIVEN] Online
+      PermissionManager.SetTestabilitySoftwareAsAService(TRUE);
+      // [WHEN] Open "Sandbox Environment" page
+      SandboxEnvironmentPage.OPENVIEW;
+      // [THEN] Page is opened
+      SandboxEnvironmentPage.CLOSE;
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE ContainerSandboxPageWindowsClient@14();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      ContainerSandboxPage@1000 : TestPage 1920;
+    BEGIN
+      // [SCENARIO 218914] Open "Sandbox Environment (Container)" page in not online version of product
+      // [FEATURE] [SandboxContainer] [UI]
+      Initialize;
+
+      // [GIVEN] Not online
+      PermissionManager.SetTestabilitySoftwareAsAService(FALSE);
+      // [WHEN] Open "Sandbox Environment (Container)" page
+      ASSERTERROR ContainerSandboxPage.OPENVIEW;
+      // [THEN] Error message is appeared
+      Assert.ExpectedError(EnvironmentErr);
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE ContainerSandboxPageSaaSClient@16();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      ContainerSandboxPage@1000 : TestPage 1920;
+    BEGIN
+      // [SCENARIO 218914] Open "Sandbox Environment (Container)" page in online version of product
+      // [FEATURE] [SandboxContainer] [UI]
+      Initialize;
+
+      // [GIVEN] Online
+      PermissionManager.SetTestabilitySoftwareAsAService(TRUE);
+      // [WHEN] Open "Sandbox Environment (Container)" page
+      ContainerSandboxPage.OPENVIEW;
+      // [THEN] Page is opened
+      ContainerSandboxPage.CLOSE;
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE CompaniesPageEvaluationCompanyVisibleSaaSClient@3();
+    VAR
+      Companies@1000 : TestPage 357;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO 256466] 'Evaluation Company' field is visible for SaaS client
+      Initialize;
+
+      Companies.OPENVIEW;
+      Assert.IsTrue(Companies."Evaluation Company".VISIBLE,'');
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE CompaniesPageEvaluationCompanyNotVisibleOnPremClient@15();
+    VAR
+      Companies@1000 : TestPage 357;
+    BEGIN
+      // [FEATURE] [UI] [UT]
+      // [SCENARIO 256466] 'Evaluation Company' field is not visible for OnPrem client
+      LibraryApplicationArea.DeleteExistingFoundationSetup;
+
+      Companies.OPENVIEW;
+      Assert.IsFalse(Companies."Evaluation Company".VISIBLE,'');
+    END;
+
+    [Test]
+    PROCEDURE ItemCardTypeFieldVisibleOnPrem@4();
+    VAR
+      ItemCard@1000 : TestPage 30;
+    BEGIN
+      // [FEATURE] [Item] [UI] [UT]
+      // [SCENARIO 257573] Field "Type" in the item card should be visible in On-Prem installation
+
+      LibraryLowerPermissions.SetItemView;
+      LibraryApplicationArea.DeleteExistingFoundationSetup;
+
+      ItemCard.OPENVIEW;
+      Assert.IsTrue(ItemCard.Type.VISIBLE,FieldShouldBeVisibleErr);
+    END;
+
+    [Test]
+    PROCEDURE ExpectedCostPostingGLFieldVisibleInSuiteAppArea@17();
+    VAR
+      InventorySetup@1000 : TestPage 461;
+    BEGIN
+      // [FEATURE] [Item] [UI] [UT]
+      // [SCENARIO 260810] "Expected Cost Posting to G/L" checkbox in Inventory Setup must be enabled for #Suite
+
+      Initialize;
+
+      LibraryLowerPermissions.SetO365INVSetup;
+      InventorySetup.OPENVIEW;
+
+      Assert.IsTrue(InventorySetup."Expected Cost Posting to G/L".VISIBLE,FieldVisibleSuiteAreaErr);
+
+      InventorySetup.CLOSE;
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Miscellaneous");
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      ClearTables;
+      GenProductPostingGroup_Code := 'New Line';
+      PrepareVatProductPostingGroup;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Miscellaneous");
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Miscellaneous");
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmQuestion@5(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE
+    END;
+
+    LOCAL PROCEDURE SetCostingMethodOnItemCard@13(VAR Item@1000 : Record 27;CostingMethodOption@1001 : Option);
+    VAR
+      ItemCard@1002 : TestPage 30;
+    BEGIN
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+      ItemCard."Costing Method".SETVALUE(CostingMethodOption);
+      ItemCard.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ClearTables@10();
+    VAR
+      GLAcc@1007 : Record 15;
+      Item@1005 : Record 27;
+      Res@1003 : Record 156;
+      ItemCharge@1001 : Record 5800;
+      GenProductPostingGroup@1000 : Record 251;
+      ConfigTemplateHeader@1004 : Record 8618;
+    BEGIN
+      GLAcc.DELETEALL;
+      Item.DELETEALL;
+      Res.DELETEALL;
+      ItemCharge.DELETEALL;
+      GenProductPostingGroup.DELETEALL;
+      ConfigTemplateHeader.DELETEALL(TRUE);
+    END;
+
+    LOCAL PROCEDURE PrepareVatProductPostingGroup@33();
+    VAR
+      VatProductPostingGroup@1000 : Record 324;
+    BEGIN
+      VatProductPostingGroup.DELETEALL;
+      VatProductPostingGroup.Code := 'A';
+      VatProductPostingGroup.INSERT;
+    END;
+
+    LOCAL PROCEDURE GetOnValidateTrigger@35(GenProductPostingGroup_Code@1001 : Code[10]);
+    VAR
+      GenProductPostingGroupsPage@1000 : TestPage 313;
+    BEGIN
+      GenProductPostingGroupsPage.OPENNEW;
+      GenProductPostingGroupsPage.Code.VALUE := GenProductPostingGroup_Code;
+      GenProductPostingGroupsPage."Def. VAT Prod. Posting Group".VALUE := 'A';
+      GenProductPostingGroupsPage.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

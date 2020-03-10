@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 5232538 Scheduler Error Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,NOT,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            NotificationTemplateHeader_LT@5079200 : Record 5232610;
+            JobQueueLogEntry_LT@1117300000 : Record 474;
+            JobQueueLogEntryMod_LT@1117300003 : Record 474;
+            RecRef_L@1117300002 : RecordRef;
+            CommentLine_LTT@1117300004 : TEMPORARY Record 97;
+          BEGIN
+            // Nicht gesendete Fehler versenden........................................................................
+            JobQueueLogEntry_LT.SETCURRENTKEY(Status,"Error Notification","Error Notification sent");
+            JobQueueLogEntry_LT.SETRANGE(Status,JobQueueLogEntry_LT.Status::Error);
+            JobQueueLogEntry_LT.SETFILTER("Error Notification",'<>%1','');
+            JobQueueLogEntry_LT.SETRANGE("Error Notification sent",FALSE);
+            IF JobQueueLogEntry_LT.FINDSET(TRUE,TRUE) THEN REPEAT
+              CLEAR(RecRef_L);
+              RecRef_L.GETTABLE(JobQueueLogEntry_LT);
+              NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Error Notification",RecRef_L,CommentLine_LTT);
+              JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
+              JobQueueLogEntryMod_LT."Error Notification sent" := TRUE;
+              JobQueueLogEntryMod_LT.MODIFY;
+            UNTIL JobQueueLogEntry_LT.NEXT=0;
+
+            // Nicht gesendete Erfolge versenden........................................................................
+            JobQueueLogEntry_LT.SETCURRENTKEY(Status,"Success Notification","Success Notification sent");
+            JobQueueLogEntry_LT.SETRANGE(Status,JobQueueLogEntry_LT.Status::Success);
+            JobQueueLogEntry_LT.SETFILTER("Success Notification",'<>%1','');
+            JobQueueLogEntry_LT.SETRANGE("Success Notification sent",FALSE);
+            IF JobQueueLogEntry_LT.FINDSET(TRUE,TRUE) THEN REPEAT
+              CLEAR(RecRef_L);
+              RecRef_L.GETTABLE(JobQueueLogEntry_LT);
+              NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Success Notification",RecRef_L,CommentLine_LTT);
+              JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
+              JobQueueLogEntryMod_LT."Success Notification sent" := TRUE;
+              JobQueueLogEntryMod_LT.MODIFY;
+            UNTIL JobQueueLogEntry_LT.NEXT=0;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

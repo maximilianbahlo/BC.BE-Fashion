@@ -1,0 +1,181 @@
+﻿OBJECT Page 5407766 OUT SLSRPT Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT SLSRPT Posten;
+               ENU=OUT SLSRPT Entries];
+    SourceTable=Table5407709;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(2);
+                 SETRANGE("EDI Export Entry Type","EDI Export Entry Type"::"OUT SLSRPT");
+                 FILTERGROUP(0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=DEU=Erstelle EK-Reklamationen für Kunderückgaben;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateCreditMemo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIExportEntry_LT@72301 : Record 5407709;
+                                 ConsignmentMgt_LC@72300 : Codeunit 5407705;
+                               BEGIN
+                                 // Erstellt/Bucht für die Konsignationsware die EK-Reklamationen + EK-Bestellungen
+                                 EDIExportEntry_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(EDIExportEntry_LT);
+
+                                 CLEAR(ConsignmentMgt_LC);
+                                 ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT,
+                                                                                     '',                             // EntryNoFilter
+                                                                                     '',                             // VendorNoFilter
+                                                                                     '',                             // LocationCodeFilter
+                                                                                     '');                            // PostingDateFilter
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 72324;2  ;Field     ;
+                SourceExpr="OUT Document No." }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 72315;2  ;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 72318;2  ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 72317;2  ;Field     ;
+                SourceExpr=Size }
+
+    { 72316;2  ;Field     ;
+                SourceExpr=Colour }
+
+    { 72310;2  ;Field     ;
+                SourceExpr=EAN }
+
+    { 72319;2  ;Field     ;
+                SourceExpr=Quantity }
+
+    { 72314;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Realized Gross Sales Amount" }
+
+    { 72313;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Realized Gross Sales Price" }
+
+    { 72312;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Exp. Direct Unit Cost" }
+
+    { 72311;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Cost Amount (Expected)" }
+
+    { 72307;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Real. Direct Unit Cost" }
+
+    { 72303;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Cost Amount (Actual)" }
+
+    { 72325;2  ;Field     ;
+                SourceExpr="Item No." }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 72309;2  ;Field     ;
+                SourceExpr="Retail Consigment Type" }
+
+    { 71530;2  ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 71531;2  ;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 71519;2  ;Field     ;
+                SourceExpr="Source Type" }
+
+    { 71520;2  ;Field     ;
+                SourceExpr=Division }
+
+    { 71521;2  ;Field     ;
+                SourceExpr="Main Waregroup" }
+
+    { 71522;2  ;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="EDI Export Document Created" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="EDI Export Document No." }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="OUT Document Created" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="OUT Document Creation Date" }
+
+    { 71529;2  ;Field     ;
+                SourceExpr="OUT Document Exported" }
+
+    { 72308;2  ;Field     ;
+                SourceExpr="Create Purch. Diff. Order" }
+
+    { 72305;2  ;Field     ;
+                SourceExpr="Purch. Diff. Order Created" }
+
+    { 72326;2  ;Field     ;
+                SourceExpr=Invoiced }
+
+    { 72321;2  ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 72323;2  ;Field     ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 72322;2  ;Field     ;
+                SourceExpr="Value Entry No." }
+
+    { 72320;2  ;Field     ;
+                SourceExpr="Document No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

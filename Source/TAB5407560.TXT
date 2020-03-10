@@ -1,0 +1,317 @@
+﻿OBJECT Table 5407560 Webshop Document Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=12:05:23;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.;
+    OnInsert=VAR
+               WebshopSetup_LT@1117300000 : Record 5407541;
+               NoSeriesMgt_LC@1117300001 : Codeunit 396;
+               WebshopDocumentHeader_LT@50000 : Record 5407560;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 WebshopSetup_LT.GET;
+                 WebshopSetup_LT.TESTFIELD("Webshop Document Nos.");
+                 NoSeriesMgt_LC.InitSeries(WebshopSetup_LT."Webshop Document Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+
+               WebshopDocumentHeader_LT.RESET;
+               WebshopDocumentHeader_LT.LOCKTABLE;
+               WebshopDocumentHeader_LT.SETCURRENTKEY(orderId);
+               WebshopDocumentHeader_LT.SETRANGE(webshopChannel,webshopChannel);
+               WebshopDocumentHeader_LT.SETRANGE(orderId,orderId);
+               WebshopDocumentHeader_LT.SETRANGE(orderType,orderType);
+               WebshopDocumentHeader_LT.SETRANGE(Skip,FALSE);
+               IF NOT WebshopDocumentHeader_LT.ISEMPTY THEN BEGIN
+                 WebshopDocumentHeader_LT.FINDSET(TRUE,FALSE);
+                 WebshopDocumentHeader_LT.Skip := TRUE;
+                 WebshopDocumentHeader_LT.MODIFY;
+               END;
+             END;
+
+    OnDelete=VAR
+               WebshopDocumentLine_LT@5079200 : Record 5407561;
+             BEGIN
+               WebshopDocumentLine_LT.RESET;
+               WebshopDocumentLine_LT.SETRANGE("Document No.","No.");
+               WebshopDocumentLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Webshop Belegkopf;
+               ENU=Webshop Document Header];
+    LookupPageID=Page5407582;
+    DrillDownPageID=Page5407582;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Has Error",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error];
+                                                   Editable=No }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 6   ;   ;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created];
+                                                   Editable=No }
+    { 7   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation,,Reservierung;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,,Reservation];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,,Reservation }
+    { 8   ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 9   ;   ;Document Creation Date;Date        ;CaptionML=[DEU=Beleg Errichtungsdatum;
+                                                              ENU=Document Creation Date];
+                                                   Editable=No }
+    { 10  ;   ;Import Date         ;Date          ;CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date];
+                                                   Editable=No }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name];
+                                                   Editable=No }
+    { 14  ;   ;Document Creation Time;Time        ;CaptionML=[DEU=Beleg Errichtungszeit;
+                                                              ENU=Document Creation Time];
+                                                   Editable=No }
+    { 15  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Importzeit;
+                                                              ENU=Import Time];
+                                                   Editable=No }
+    { 16  ;   ;Event No.           ;Integer       ;TableRelation="Webshop Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.];
+                                                   Editable=No }
+    { 17  ;   ;Warning             ;Boolean       ;CaptionML=[DEU=Warnung;
+                                                              ENU=Warning];
+                                                   Editable=No }
+    { 18  ;   ;Order Change        ;Boolean       ;CaptionML=[DEU=Auftragsänderung;
+                                                              ENU=Order Change];
+                                                   Editable=No }
+    { 22  ;   ;Skip                ;Boolean       ;CaptionML=[DEU=Skip;
+                                                              ENU=Skip] }
+    { 23  ;   ;Ignore Availability ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Ignore Availability" THEN BEGIN
+                                                                  "Ignore Availability at":= WORKDATE ;
+                                                                  "Ignore Availability from" := USERID;
+                                                                END ELSE BEGIN
+                                                                  "Ignore Availability at":=0D ;
+                                                                  "Ignore Availability from" := '';
+
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ignoriere Verfügbarkeiten;
+                                                              ENU=Ignore Availability] }
+    { 24  ;   ;Ignore Availability at;Date        ;CaptionML=[DEU=Ignoriere Verfügbarkeiten am;
+                                                              ENU=Ignore Availability at] }
+    { 25  ;   ;Ignore Availability from;Text50    ;CaptionML=[DEU=Ignoriere Verfügbarkeiten durch;
+                                                              ENU=Ignore Availability durch] }
+    { 26  ;   ;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
+                                                              ENU=Error Notification sent] }
+    { 101 ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.] }
+    { 102 ;   ;Contact No.         ;Code20        ;TableRelation=Contact.No.;
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.] }
+    { 103 ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region.Code;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 104 ;   ;Gift Wrapped        ;Boolean       ;CaptionML=[DEU=Geschenkverpackung;
+                                                              ENU=Gift Wrapped] }
+    { 201 ;   ;Bill to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rechn. an Debitorennr.;
+                                                              ENU=Bill to Customer No.] }
+    { 202 ;   ;Bill to Contact No. ;Code20        ;TableRelation=Contact.No.;
+                                                   CaptionML=[DEU=Rechn an Kontaktnr.;
+                                                              ENU=Bill to Contact No.] }
+    { 203 ;   ;Bill Country/Region Code;Code10    ;TableRelation=Country/Region.Code;
+                                                   CaptionML=[DEU=Rechn. an Länder-/Regionscode;
+                                                              ENU=Bill Country/Region Code] }
+    { 301 ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region.Code;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 302 ;   ;Ship-to Code        ;Code10        ;CaptionML=[DEU=Lief-an Code;
+                                                              ENU=Ship-to Code];
+                                                   Editable=No }
+    { 401 ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel";
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 402 ;   ;Order Type          ;Integer       ;CaptionML=[DEU=Auftragstyp;
+                                                              ENU=Order Type] }
+    { 403 ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 404 ;   ;Sub Total           ;Decimal       ;CaptionML=[DEU=Sub Total;
+                                                              ENU=Zwischensumme] }
+    { 405 ;   ;VAT Amount          ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag;
+                                                              ENU=VAT Amount] }
+    { 407 ;   ;Shipping Cost       ;Decimal       ;CaptionML=[DEU=Versandkosten;
+                                                              ENU=Shipping Cost] }
+    { 408 ;   ;Total Amount        ;Decimal       ;CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount] }
+    { 409 ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 410 ;   ;Shipping Method ID  ;Code10        ;CaptionML=[DEU=Versandart ID;
+                                                              ENU=Shipping Method ID] }
+    { 411 ;   ;Payment Method ID   ;Code10        ;CaptionML=[DEU=Zahlart ID;
+                                                              ENU=Payment Method ID] }
+    { 412 ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 413 ;   ;Customs Duty        ;Decimal       ;CaptionML=[DEU=Zollgebühr;
+                                                              ENU=Duty] }
+    { 414 ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-IdNr.;
+                                                              ENU=VAT Registration No.] }
+    { 415 ;   ;Order Time          ;Time          ;CaptionML=[DEU=Auftragszeit;
+                                                              ENU=Order Time] }
+    { 416 ;   ;Lines Total         ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Webshop Document Line"."Total Line Amount" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Zeilensumme;
+                                                              ENU=Lines Total];
+                                                   Editable=No }
+    { 417 ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code] }
+    { 418 ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 419 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 420 ;   ;Vouchers Total      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Webshop Document Line"."Total Line Amount" WHERE (Document No.=FIELD(No.),
+                                                                                                                      Line Type=CONST(5)));
+                                                   CaptionML=[DEU=Gutscheingesamtbetrag;
+                                                              ENU=Vouchers Total];
+                                                   Editable=No }
+    { 421 ;   ;Release Prepayment  ;Boolean       ;CaptionML=[DEU=Vorkasse freigeben;
+                                                              ENU=Release Prepayment] }
+    { 422 ;   ;Consider pickup by customer;Boolean;CaptionML=[DEU=Beachte Selbstabholung im Kaufhaus;
+                                                              ENU=Consider pickup by customer] }
+    { 423 ;   ;Only Ressource/Accounts;Boolean    ;CaptionML=[DEU=Nur Ressource/Sachkonten;
+                                                              ENU=Only Ressources/Accounts] }
+    { 424 ;   ;Test Order          ;Boolean       ;CaptionML=[DEU=Testauftrag;
+                                                              ENU=Test Order] }
+    { 425 ;   ;registered Customer ;Boolean       ;CaptionML=DEU=registrierter Kunde }
+    { 426 ;   ;Lines Total to pay  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Webshop Document Line"."Total Line Amount" WHERE (Document No.=FIELD(No.),
+                                                                                                                      Line Type=FILTER(<>5)));
+                                                   CaptionML=[DEU=Zeilensumme (ohne Gutscheineinlösung);
+                                                              ENU=Lines Total to pay];
+                                                   Editable=No }
+    { 427 ;   ;Payment Cost        ;Decimal       ;CaptionML=[DEU=Zahlartzusatzkosten;
+                                                              ENU=Payment Cost] }
+    { 428 ;   ;Warhouse Shipment Date;Date        ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Warhouse Shipment Date];
+                                                   Description=BEDAV SF 16.02.16 }
+    { 1101;   ;customerNo          ;Text20         }
+    { 1102;   ;contactNo           ;Text20         }
+    { 1103;   ;salutation          ;Text30         }
+    { 1104;   ;title               ;Text30         }
+    { 1105;   ;name                ;Text50         }
+    { 1106;   ;name2               ;Text50         }
+    { 1107;   ;street              ;Text50         }
+    { 1108;   ;housenumber         ;Text10         }
+    { 1109;   ;addressSecondLine   ;Text50         }
+    { 1110;   ;zip                 ;Text20         }
+    { 1111;   ;city                ;Text30         }
+    { 1112;   ;iso_country         ;Text10         }
+    { 1113;   ;state               ;Text30         }
+    { 1114;   ;email               ;Text80         }
+    { 1115;   ;phone               ;Text30         }
+    { 1201;   ;customerNo (Billing);Text20         }
+    { 1202;   ;contactNo (Billing) ;Text20         }
+    { 1203;   ;salutation (Billing);Text30         }
+    { 1204;   ;title (Billing)     ;Text30         }
+    { 1205;   ;name (Billing)      ;Text50         }
+    { 1206;   ;name2 (Billing)     ;Text50         }
+    { 1207;   ;street (Billing)    ;Text50         }
+    { 1208;   ;housenumber (Billing);Text10        }
+    { 1209;   ;addressSecondLine (Billing);Text50  }
+    { 1210;   ;zip (Billing)       ;Text20         }
+    { 1211;   ;city (Billing)      ;Text30         }
+    { 1212;   ;iso_country (Billing);Text10        }
+    { 1213;   ;state (Billing)     ;Text30         }
+    { 1214;   ;email (Billing)     ;Text80         }
+    { 1215;   ;phone (Billing)     ;Text30         }
+    { 1301;   ;salutation (Shipping);Text30        }
+    { 1302;   ;title (Shipping)    ;Text30         }
+    { 1303;   ;name (Shipping)     ;Text50         }
+    { 1304;   ;name2 (Shipping)    ;Text50         }
+    { 1305;   ;street (Shipping)   ;Text50         }
+    { 1306;   ;housenumber (Shipping);Text10       }
+    { 1307;   ;addressSecondLine (Shipping);Text50 }
+    { 1308;   ;zip (Shipping)      ;Text20         }
+    { 1309;   ;city (Shipping)     ;Text30         }
+    { 1310;   ;iso_country (Shipping);Text10       }
+    { 1311;   ;state (Shipping)    ;Text30         }
+    { 1312;   ;phone (Shipping)    ;Text30         }
+    { 1401;   ;webshopChannel      ;Text30        ;TableRelation="Webshop Channel".Code }
+    { 1402;   ;testOrder           ;Text30         }
+    { 1403;   ;registeredCustomer  ;Text30         }
+    { 1404;   ;subclient           ;Text30         }
+    { 1405;   ;customerIP          ;Text30         }
+    { 1406;   ;orderId             ;Text30         }
+    { 1407;   ;orderType           ;Text30         }
+    { 1408;   ;orderDate           ;Text30         }
+    { 1409;   ;adChannel           ;Text30         }
+    { 1410;   ;adMedia             ;Text80         }
+    { 1411;   ;subtotal            ;Text30         }
+    { 1412;   ;tax                 ;Text30         }
+    { 1414;   ;shippingCosts       ;Text30         }
+    { 1415;   ;totalAmount         ;Text30         }
+    { 1416;   ;currency            ;Text30         }
+    { 1417;   ;customerComment     ;Text80         }
+    { 1418;   ;shippingMethodId    ;Text30         }
+    { 1420;   ;paymentMethodId     ;Text30         }
+    { 1421;   ;language            ;Text3          }
+    { 1422;   ;transactionId       ;Text30         }
+    { 1423;   ;customsDuty         ;Text30         }
+    { 1424;   ;ustIdNo             ;Text30         }
+    { 1425;   ;giftWrapped         ;Text10         }
+    { 1426;   ;paymentCosts        ;Text30         }
+    { 1428;   ;warhouseShipmentDate;Text20        ;Description=BEDAV bf SF 16.02.16 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Document created,Has Error               }
+    {    ;Document No.,Document Type,Document created }
+    {    ;Event No.                                }
+    {    ;orderId                                  }
+    {    ;Has Error,Error Notification sent,Skip,Webshop Channel Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 16.02.16 new fields 1428, 428
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,392 @@
+﻿OBJECT Table 5407590 Quality Check Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=12:06:57;
+    Version List=FN11.01,QS;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Order No.,Item No.;
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 QualityCheckSetup_GT.GET;
+                 QualityCheckSetup_GT.TESTFIELD("Quality Check Document Nos.");
+                 NoSeriesMgt_GC.InitSeries(QualityCheckSetup_GT."Quality Check Document Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+
+               "Creation Date" := WORKDATE;
+               "Creation Time" := TIME;
+               "Created By User" := USERID;
+
+               GetFirstShipmentDate(Rec);
+             END;
+
+    OnModify=BEGIN
+               TESTFIELD(Finished,FALSE);
+             END;
+
+    OnDelete=VAR
+               QualityCheckLine_LT@5079200 : Record 5407591;
+             BEGIN
+               QualityCheckLine_LT.RESET;
+               QualityCheckLine_LT.SETRANGE("Document No.","No.");
+               QualityCheckLine_LT.DELETEALL;
+             END;
+
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Renaming not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Qualitätskontrollkopf;
+               ENU=Quality Check Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  QualityCheckSetup_GT.GET;
+                                                                  NoSeriesMgt_GC.TestManual(QualityCheckSetup_GT."Quality Check Document Nos.");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Order No.           ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   OnValidate=VAR
+                                                                PurchHeader_LT@1119402000 : Record 38;
+                                                                Vendor_LT@1119402001 : Record 23;
+                                                              BEGIN
+                                                                IF PurchHeader_LT.GET(PurchHeader_LT."Document Type"::Order,"Order No.") THEN BEGIN
+                                                                  "Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
+
+                                                                  Vendor_LT.GET(PurchHeader_LT."Buy-from Vendor No.");
+                                                                  "Vendor Name" := Vendor_LT.Name;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bestellnr.;
+                                                              ENU=Order No.] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@1119402000 : Record 27;
+                                                              BEGIN
+                                                                IF Item_LT.GET("Item No.") THEN BEGIN
+                                                                  GetFirstShipmentDate(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 5   ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Errichtungszeit;
+                                                              ENU=Creation Time] }
+    { 6   ;   ;Created By User     ;Code50        ;CaptionML=[DEU=Errichtet durch User;
+                                                              ENU=Created By User] }
+    { 7   ;   ;Finished            ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
+                                                              ENU=Finished] }
+    { 8   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20 }
+    { 9   ;   ;Finishing Date      ;Date          ;CaptionML=[DEU=Abgeschlossen am;
+                                                              ENU=Finishing Date] }
+    { 10  ;   ;Finishing Time      ;Time          ;CaptionML=[DEU=Abgeschlossen um;
+                                                              ENU=Finishing Time] }
+    { 11  ;   ;Finished by User    ;Code50        ;CaptionML=[DEU=Abgeschlossen durch User;
+                                                              ENU=Finished by User] }
+    { 15  ;   ;First Shipment Date ;Date          ;CaptionML=[DEU=Erstes Lieferdatum;
+                                                              ENU=First Shipment Date] }
+    { 16  ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Einkauf von Lieferantennr.;
+                                                              ENU=Buy-from Vendor No.] }
+    { 18  ;   ;Posted Whse. Receipt No.;Code20    ;CaptionML=[DEU=Geb. Wareneingangsnr.;
+                                                              ENU=Posted Whse. Receipt No.] }
+    { 19  ;   ;Whse. Receipt No.   ;Code20        ;CaptionML=[DEU=Wareneingangsnr.;
+                                                              ENU=Whse. Receipt No.] }
+    { 20  ;   ;Pre Measured        ;Boolean       ;CaptionML=[DEU=Vorab gemessen;
+                                                              ENU=Pre Measured] }
+    { 21  ;   ;Pre Measured by Code;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Vorab gemessen durch Code;
+                                                              ENU=Pre Measured by Code];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20 }
+    { 22  ;   ;Pre Measured by Name;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Salesperson/Purchaser.Name WHERE (Code=FIELD(Pre Measured by Code)));
+                                                   CaptionML=[DEU=Vorab gemessen durch Name;
+                                                              ENU=Pre Measured by Name];
+                                                   Editable=No }
+    { 25  ;   ;QM Location Code    ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=QS Lagerort;
+                                                              ENU=QM Location Code] }
+    { 26  ;   ;Target Location     ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Ziellagerort;
+                                                              ENU=Target Location;
+                                                              ROM=locatie tinta] }
+    { 28  ;   ;Qty. to QS Location ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Menge auf QS Lagerort;
+                                                              ENU=Qty. to QS Location] }
+    { 29  ;   ;Transfer Order QM Qty. Created;Boolean;
+                                                   CaptionML=[DEU=Umlagerung für QS-Mengen errichtet;
+                                                              ENU=Transfer Order QM Qty. Created] }
+    { 30  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 31  ;   ;Vendor Name         ;Text50        ;CaptionML=[DEU=Lieferantenname;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 32  ;   ;First Sales Shipment Date;Date     ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Sales Line"."Shipment Date" WHERE (Document Type=CONST(Order),
+                                                                                                       Type=CONST(Item),
+                                                                                                       No.=FIELD(Item No.),
+                                                                                                       Order Type (variable)=FILTER(VORORDER|SOFORT),
+                                                                                                       Outstanding Quantity=FILTER(>0)));
+                                                   OnValidate=VAR
+                                                                CheckDateConflict@1000 : Codeunit 99000815;
+                                                                "###Killtec###"@1119402001 : Integer;
+                                                                OrderType_LT@1119402000 : Record 5079204;
+                                                                SeasonColour_LT@1119402002 : Record 5079405;
+                                                                Text00001@1119402003 : TextConst 'DEU=Das Lieferdatum darf nicht kleiner als %1 sein.';
+                                                                Text00002@1119402004 : TextConst 'DEU=Das Lieferdatum darf nicht größer als %1 sein.';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Erstes Warenausg.-Datum;
+                                                              ENU=Shipment Date;
+                                                              ROM=Data livrarii];
+                                                   Editable=No }
+    { 33  ;   ;First Customer Item No.;Code20     ;CaptionML=[DEU=Erste Deb.-Artikelnr.;
+                                                              ENU=First Customer Item No.];
+                                                   Editable=No }
+    { 34  ;   ;QM Released Time    ;Time          ;CaptionML=[DEU=QS Freigabe Zeit;
+                                                              ENU=QM Released Time] }
+    { 35  ;   ;Factory No.         ;Code20        ;TableRelation="Factories Assigned"."Factory No." WHERE (Vendor No.=FIELD(Buy-from Vendor No.));
+                                                   CaptionML=[DEU=Werknr.;
+                                                              ENU=Factory No.];
+                                                   Description=beterna FD 09.03.17 Code50 < Code20 }
+    { 36  ;   ;Factory Name        ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Factory No.)));
+                                                   CaptionML=[DEU=Werkname;
+                                                              ENU=Factory Name];
+                                                   Editable=No }
+    { 37  ;   ;Tech. Status Comment;Text80        ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Tech. Status Comment] }
+    { 38  ;   ;Quality Check Rating;Code10        ;TableRelation="Quality Check Rating";
+                                                   CaptionML=[DEU=Qualitätskontrollbewertung;
+                                                              ENU=Quality Check Rating] }
+    { 39  ;   ;Quality Check Rating Descr.;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Quality Check Rating".Description WHERE (Code=FIELD(Quality Check Rating)));
+                                                   CaptionML=[DEU=Qualitätskontrollbewertungsbeschreibung;
+                                                              ENU=Quality Check Rating Descr.];
+                                                   Editable=No }
+    { 40  ;   ;QM Blocked (Yes/No) ;Boolean       ;CaptionML=[DEU=QS Sperre (Ja/Nein);
+                                                              ENU=QM Blocked (Yes/No)] }
+    { 41  ;   ;QM Blocked Date     ;Date          ;CaptionML=[DEU=QS Sperre Datum;
+                                                              ENU=QM Blocked Date] }
+    { 42  ;   ;QM Blocked User     ;Code50        ;CaptionML=[DEU=QS Sperre Benutzer;
+                                                              ENU=QM Blocked User] }
+    { 43  ;   ;QM Released (Yes/No);Boolean       ;CaptionML=[DEU=QS Freigabe (Ja/Nein);
+                                                              ENU=QM Released (Yes/No)] }
+    { 44  ;   ;QM Released Date    ;Date          ;CaptionML=[DEU=QS Freigabe Datum;
+                                                              ENU=QM Released Date] }
+    { 45  ;   ;QM Released User    ;Code50        ;CaptionML=[DEU=QS Freigabe Benutzer;
+                                                              ENU=QM Released User] }
+    { 47  ;   ;Agency No.          ;Code20        ;TableRelation="Agencies Assigned"."Agency No." WHERE (Vendor No.=FIELD(Buy-from Vendor No.));
+                                                   CaptionML=[DEU=Agenturnr.;
+                                                              ENU=Agency No.];
+                                                   Description=beterna FD 09.03.17 }
+    { 48  ;   ;Agency Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Agency No.)));
+                                                   CaptionML=[DEU=Agenturname;
+                                                              ENU=Agency Name];
+                                                   Description=beterna FD 09.03.17;
+                                                   Editable=No }
+    { 50  ;   ;Manually Created    ;Boolean       ;CaptionML=[DEU=Manuell erstellt;
+                                                              ENU=Manually Created] }
+    { 80  ;   ;FDim1               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim1 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim1;
+                                                              ENU=FDim1];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,1,1' }
+    { 81  ;   ;FDim2               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim2 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim2;
+                                                              ENU=FDim2];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,2,1' }
+    { 82  ;   ;FDim3               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim3 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim3;
+                                                              ENU=FDim3];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,3,1' }
+    { 83  ;   ;FDim4               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim4 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim4;
+                                                              ENU=FDim4];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,4,1' }
+    { 84  ;   ;FDim5               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim5 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim5;
+                                                              ENU=FDim5];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,5,1' }
+    { 85  ;   ;FDim6               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim6 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim6;
+                                                              ENU=FDim6];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,6,1' }
+    { 86  ;   ;FDim7               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim7 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim7;
+                                                              ENU=FDim7];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,7,1' }
+    { 87  ;   ;FDim8               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim8 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim8;
+                                                              ENU=FDim8];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,8,1' }
+    { 88  ;   ;FDim9               ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim9 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim9;
+                                                              ENU=FDim9];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,9,1' }
+    { 89  ;   ;FDim10              ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.FDim10 WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=FDim10;
+                                                              ENU=FDim10];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20;
+                                                   Editable=No;
+                                                   CaptionClass='12,10,1' }
+    { 100 ;   ;At least one piece is blocked;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Exist("Quality Check Line" WHERE (Document No.=FIELD(No.),
+                                                                                                 Released=CONST(No)));
+                                                   CaptionML=[DEU=Mind. ein Teil gesperrt;
+                                                              ENU=At least one piece is blocked];
+                                                   Editable=No }
+    { 101 ;   ;Total Qty. Received ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Quality Check Line"."Qty. Received" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtmenge geliefert;
+                                                              ENU=Total Qty. Received];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 102 ;   ;Quality Check Qty.  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Quality Check Line".Quantity WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Qualitätsmenge;
+                                                              ENU=Quality Check Qty.];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 103 ;   ;Short Comment       ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Quality Check Line"."Short Comment" WHERE (Document No.=FIELD(No.),
+                                                                                                                  Short Comment=FILTER(<>'')));
+                                                   CaptionML=[DEU=Kurzbemerkung;
+                                                              ENU=Short Comment];
+                                                   Editable=No }
+    { 104 ;   ;Release Reason      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Quality Check Line"."Release Reason" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Freigabegrund;
+                                                              ENU=Release Reason;
+                                                              ROM=motivul de presa];
+                                                   Editable=No }
+    { 105 ;   ;Withdrawal exists   ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Quality Check Line" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Entnahme existiert;
+                                                              ENU=Withdrawal exists];
+                                                   Editable=No }
+    { 106 ;   ;Comments Exists     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Quality Check Comment Line" WHERE (No.=FIELD(No.),
+                                                                                                         Document Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Bemerkung existieren;
+                                                              ENU=Comments Exists];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      QualityCheckSetup_GT@5079200 : Record 5407592;
+      NoSeriesMgt_GC@5079201 : Codeunit 396;
+
+    PROCEDURE AssistEdit@1119402002() : Boolean;
+    BEGIN
+       QualityCheckSetup_GT.GET;
+       QualityCheckSetup_GT.TESTFIELD("Quality Check Document Nos.");
+       IF NoSeriesMgt_GC.SelectSeries(QualityCheckSetup_GT."Quality Check Document Nos.",xRec."No. Series","No. Series") THEN BEGIN
+        NoSeriesMgt_GC.SetSeries("No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE Finish@1119402000(VAR QualityCheckHeader_PT@1119402000 : Record 5407590);
+    VAR
+      WhseReceiptQualityMgt_LC@5079200 : Codeunit 5079235;
+    BEGIN
+      CLEAR(WhseReceiptQualityMgt_LC);
+      WhseReceiptQualityMgt_LC.FinishQualityCheckDocument(QualityCheckHeader_PT);
+    END;
+
+    LOCAL PROCEDURE GetFirstShipmentDate@73100(VAR QualityCheckHeader_PT@73100 : Record 5407590);
+    VAR
+      SalesLine_LT@73101 : Record 37;
+    BEGIN
+      WITH QualityCheckHeader_PT DO BEGIN
+        IF ("First Shipment Date" = 0D) AND ("Item No." <> '') THEN BEGIN
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETCURRENTKEY("Document Type",Type,"No.","Size Run",Colour,"Shipment Date");
+          SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+          SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+          SalesLine_LT.SETRANGE("No.","Item No.");
+          SalesLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+          IF SalesLine_LT.FINDFIRST THEN
+            "First Shipment Date" := SalesLine_LT."Shipment Date";
+        END;
+      END;
+    END;
+
+    PROCEDURE Navigate@2();
+    VAR
+      NavigateForm@1000 : Page 344;
+    BEGIN
+      NavigateForm.SetDoc("Finishing Date","No."); //"Finishing Date"
+      NavigateForm.RUN;
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 21.10.16 #766 Item Description von 30 auf 50 geändert
+      beterna FD 09.03.17 #867 Agenturverwaltung
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 8 No. Series
+    }
+    END.
+  }
+}
+

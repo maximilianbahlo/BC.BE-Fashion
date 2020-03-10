@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN7.02;
   }
   PROPERTIES
   {
@@ -433,6 +433,15 @@
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;

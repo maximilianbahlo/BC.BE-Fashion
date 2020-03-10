@@ -1,0 +1,47 @@
+﻿OBJECT Table 5138685 Property Text Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Text Code;
+    OnRename=BEGIN
+               ERROR(Text001);
+             END;
+
+    CaptionML=[DEU=Eigenschaft Textzeile;
+               ENU=Property Text Line];
+    LookupPageID=Page5138710;
+    DrillDownPageID=Page5138710;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Text Code           ;Code10        ;TableRelation="Property Text Header";
+                                                   CaptionML=[DEU=Textcode;
+                                                              ENU=Text Code] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Text                ;Text30        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+  }
+  KEYS
+  {
+    {    ;Text Code,Line No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1119402000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

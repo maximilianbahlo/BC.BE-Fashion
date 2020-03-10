@@ -1,0 +1,387 @@
+﻿OBJECT Page 5138707 Fashion Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.04.19;
+    Time=14:18:16;
+    Version List=FN12.00,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Dokumente;
+               ENU=Fashion Documents];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5232722;
+    DataCaptionExpr=Caption;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=List;
+    AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Dateianhänge;
+                                ENU=New,Process,Report,Attachment];
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+           END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IsHyperlink_G := "Storage Type" = "Storage Type"::Hyperlink;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140032 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Da&teianhang;
+                                 ENU=&Attachment] }
+      { 5079216 ;2   ;Action    ;
+                      Name=TakePicture;
+                      CaptionML=[DEU=Aufnehmen;
+                                 ENU=Take];
+                      ToolTipML=[DEU=Aktiviert die Kamera auf dem Gerät.;
+                                 ENU=Activate the camera on the device.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Camera;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CameraInteraction_LP@5079200 : Page 1910;
+                                 InStream_L@5079201 : InStream;
+                                 OutStream_L@5079203 : OutStream;
+                               BEGIN
+                                 CameraInteraction_LP.AllowEdit(TRUE);
+                                 CameraInteraction_LP.Quality(100);
+                                 CameraInteraction_LP.EncodingType('PNG');
+
+                                 CameraInteraction_LP.RUNMODAL();
+
+                                 IF CameraInteraction_LP.GetPicture(InStream_L) THEN BEGIN
+                                   Attachment.CREATEOUTSTREAM(OutStream_L);
+                                   COPYSTREAM(OutStream_L,InStream_L);
+                                 END;
+                               END;
+                                }
+      { 1140036 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Datei Importieren;
+                                 ENU=Import File];
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G,TableNo_G,'');
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5079213 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aus lokalem Pfad importieren;
+                                 ENU=Import From Local Path];
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 UserSetup_LT@5079203 : Record 91;
+                                 Photos_LP@5079202 : Page 5079338;
+                                 ItemNo_L@5079201 : Code[20];
+                                 VendItemNo_L@5079200 : Code[35];
+                               BEGIN
+                                 ItemNo_L := "Source Field 1";
+                                 VendItemNo_L := 'Test';
+                                 Photos_LP.ParamTrans(ItemNo_L,VendItemNo_L,'',TRUE);
+                                 UserSetup_LT.GET(USERID);
+                                 IF UserSetup_LT."Photo Camera Path" <> '' THEN
+                                   Photos_LP.ParamTransFNDoc(TableNo_G,SourceArray_G[1][3],SourceArray_G[2][3],SourceArray_G[3][3],SourceArray_G[4][3],TRUE)
+                                 ELSE
+                                   Photos_LP.ParamTransFNDoc(TableNo_G,SourceArray_G[1][3],SourceArray_G[2][3],SourceArray_G[3][3],SourceArray_G[4][3],FALSE);
+                                 Photos_LP.RUNMODAL;
+                               END;
+                                }
+      { 1140037 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      Promoted=Yes;
+                      Visible=true;
+                      Image=Export;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 IF "Storage Type" = "Storage Type"::Embedded THEN BEGIN
+                                   CALCFIELDS(Attachment);
+                                   IF Attachment.HASVALUE THEN
+                                     FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec);
+                                 END;
+                               END;
+                                }
+      { 1140038 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Remove];
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 FashionDocumentMgt_LC.RemoveDocument(Rec,TRUE);
+                               END;
+                                }
+      { 50003   ;2   ;Action    ;
+                      CaptionML=DEU=Neue Zeile für Hyperlink erstellen;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@50000 : Codeunit 5232724;
+                               BEGIN
+                                 FashionDocumentMgt_LC.CreateNewDocWithSourceArrayForHyperlink(SourceArray_G,TableNo_G,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Attachment Type";
+                Visible=HasDocType_G;
+                OnValidate=BEGIN
+                             AttachmentTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Attachment Type Description";
+                Visible=HasDocType_G }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Show on Card" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Use for Scrolling" }
+
+    { 1140030;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Colour Code";
+                Visible=ShowColour_G }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Show in Colours Assigned";
+                Visible=ShowColour_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Output Sequence";
+                Visible=ShowOutputSequence_G }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Storage Type";
+                Editable=FALSE }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Storage Pointer";
+                Editable=IsHyperlink_G }
+
+    { 1140034;2;Field     ;
+                SourceExpr="File Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Read Only";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140011;2;Field     ;
+                SourceExpr="File Extension";
+                Editable=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Original File Name";
+                Editable=false }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Entry No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Source Table" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Field 1";
+                CaptionClass=SourceArray_G[1][2];
+                Visible=Source1Visible_G }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source Field 2";
+                CaptionClass=SourceArray_G[2][2];
+                Visible=Source2Visible_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source Field 3";
+                CaptionClass=SourceArray_G[3][2];
+                Visible=Source3Visible_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Field 4";
+                CaptionClass=SourceArray_G[4][2];
+                Visible=Source4Visible_G }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Last Date Modified" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Last Time Modified" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Last User Modified" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5232588;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      HasDocType_G@5079200 : Boolean;
+      Source1Visible_G@5079204 : Boolean;
+      Source2Visible_G@5079203 : Boolean;
+      Source3Visible_G@5079202 : Boolean;
+      Source4Visible_G@5079201 : Boolean;
+      SourceArray_G@5079205 : ARRAY [4,3] OF Text;
+      OptionValueCaption_G@5079206 : ARRAY [4] OF Text;
+      TableNo_G@5079207 : Integer;
+      TableCaption_G@5079208 : Text;
+      ShowColour_G@5079209 : Boolean;
+      ShowOutputSequence_G@5079210 : Boolean;
+      Caption_G@5079211 : Text;
+      IsHyperlink_G@50000 : Boolean;
+
+    LOCAL PROCEDURE Caption@1() : Text;
+    BEGIN
+      CLEAR(Caption_G);
+
+      IF TableCaption_G <> '' THEN
+        Caption_G := TableCaption_G + ': ';
+
+      IF "Source Field 1" <> '' THEN
+        Caption_G := Caption_G + SourceArray_G[1][2] + ': ' + SourceArray_G[1][3] + ', ';
+
+      IF "Source Field 2" <> '' THEN
+        Caption_G := Caption_G + SourceArray_G[2][2] + ': ' + SourceArray_G[2][3] + ', ';
+
+      IF "Source Field 3" <> '' THEN
+        Caption_G := Caption_G + SourceArray_G[3][2] + ': ' + SourceArray_G[3][3] + ', ';
+
+      IF "Source Field 4" <> '' THEN
+        Caption_G := Caption_G + SourceArray_G[4][2] + ': ' + SourceArray_G[4][3];
+
+      Caption_G := DELCHR(Caption_G,'>',', ');
+
+      EXIT(Caption_G);
+    END;
+
+    LOCAL PROCEDURE AttachmentTypeOnAfterValidate@19023551();
+    BEGIN
+      CALCFIELDS("Attachment Type Description");
+    END;
+
+    PROCEDURE ManageColumns@1119402001(RecRef_PRR@5079200 : RecordRef);
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Tabelle %1 ist für Texterfassung nicht zugelassen.;ENU=Table %1 is not allowed für text recording.';
+      FashionDocTypesAssigned_LT@5079203 : Record 5232723;
+      FashionDocumentSourceTables_LT@5079201 : Record 5232724;
+    BEGIN
+      FashionDocTypesAssigned_LT.RESET;
+      FashionDocTypesAssigned_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+      HasDocType_G := NOT FashionDocTypesAssigned_LT.ISEMPTY;
+
+      FashionDocumentSourceTables_LT.GET(RecRef_PRR.NUMBER);
+      ShowColour_G := FashionDocumentSourceTables_LT."Show Colour Code";
+      ShowOutputSequence_G := FashionDocumentSourceTables_LT."Show Output Sequence";
+    END;
+
+    PROCEDURE EditFashionDocuments@5079201(RecRef_PRR@5079200 : RecordRef);
+    VAR
+      Object_GT@5079201 : Record 2000000001;
+      i@5079206 : Integer;
+      Text001_L@5079207 : TextConst 'DEU=Text ist derzeit nur für %1 Schlüsselfelder ausgelegt!';
+      FashionDocumentMgt_LC@50000 : Codeunit 5232724;
+    BEGIN
+      FashionDocumentMgt_LC.FillFashionDocumentsArray(RecRef_PRR,SourceArray_G,OptionValueCaption_G);
+
+      TableNo_G := RecRef_PRR.NUMBER;
+      Object_GT.GET(Object_GT.Type::Table,'',RecRef_PRR.NUMBER);
+      Object_GT.CALCFIELDS(Caption);
+      TableCaption_G := Object_GT.Caption;
+
+      SETRANGE("Source Table",TableNo_G);
+      FOR i := 1 TO ARRAYLEN(SourceArray_G) DO BEGIN
+        CASE i OF
+          1 : SETRANGE("Source Field 1",SourceArray_G[i][3]);
+          2 : SETRANGE("Source Field 2",SourceArray_G[i][3]);
+          3 : SETRANGE("Source Field 3",SourceArray_G[i][3]);
+          4 : SETRANGE("Source Field 4",SourceArray_G[i][3]);
+        END;
+      END;
+
+      //Todo Prüfen, ob die Felder auf der Tabelle notwendig sind
+      //SetSource(SourceArray_G,TableNo_G);
+      SetVisibility;
+    END;
+
+    PROCEDURE SetVisibility@5079203();
+    VAR
+      i@5079200 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(SourceArray_G) DO BEGIN
+        CASE i OF
+          1 : Source1Visible_G := SourceArray_G[i,3] <> '';
+          2 : Source2Visible_G := SourceArray_G[i,3] <> '';
+          3 : Source3Visible_G := SourceArray_G[i,3] <> '';
+          4 : Source4Visible_G := SourceArray_G[i,3] <> '';
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV SF 19.02.16 Mehrfachauswahl Dateien
+      BEDAV DAN 08.11.16 Neue Funktion zum Aufnehmen von Bildern
+      beterna DAN 18.05.17 #896 Anpassungen FN-Dokumentverwaltung
+      beterna KWE 12.06.18 FileUploadArea FactBox hinzugefügt
+      beterna CLI 06.12.18 - Globale Variable CameraProvider Version angepasst (13.0.0.0)
+                           - Lokale Variable CameraOptions in Fkt. TakePicture Version angepasst (13.0.0.0)
+      beterna KWE 04.04.19 - CameraInteraction auf P1910 umgestellt
+      beterna KWE 23.04.19 - Code-Isolierung: FileUploadArea Factbox entfernt
+                                              Import und Export von Dateien umgestellt
+    }
+    END.
+  }
+}
+

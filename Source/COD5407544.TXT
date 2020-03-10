@@ -1,0 +1,720 @@
+﻿OBJECT Codeunit 5407544 Webshop Text Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=15:41:53;
+    Version List=FN14.00,BC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE EditText@1117300006(Item_PT@1117300000 : Record 27;ColourCode_P@5079200 : Code[35];LanguageCode_P@1117300001 : Code[10];Type_P@1117300002 : Integer;WebshopChannel_P@50000 : Code[20]) : Boolean;
+    VAR
+      RecRef_LRR@1117300005 : RecordRef;
+      BLOBTextEditMgt_LC@1117300006 : Codeunit 5407543;
+      TextExists_L@1117300009 : Boolean;
+      OutStream@5079201 : OutStream;
+      InStream@5079204 : InStream;
+      ImgOutStream@5079203 : OutStream;
+      CanUseRichTextAddin@5079205 : Boolean INDATASET;
+      TempBlob_LTT@5079206 : TEMPORARY Record 99008535;
+      TempBlob2_LTT@5079207 : TEMPORARY Record 99008535;
+      BigText_L@5079208 : BigText;
+      CurrentBigText_L@5079209 : BigText;
+      WebshopMgt_LC@5079210 : Codeunit 5407541;
+      TableTranslation_LT@50001 : Record 5407544;
+      TableTranslation_LTT@50002 : TEMPORARY Record 5407544;
+      Text001_L@50003 : TextConst 'DEU=Vertriebskanal muss gefüllt sein.;ENU=Webchannel must be filled.';
+      WebshopChannel_LT@50004 : Record 5407543;
+      UseInternalEditor_L@50005 : Boolean;
+      ConfirmExtTypeConversion_L@50007 : Boolean;
+      Caption_L@50006 : Text;
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+      IF WebshopChannel_P = '' THEN
+        ERROR(Text001_L);
+
+      WebshopChannel_LT.GET(WebshopChannel_P);
+      UseInternalEditor_L := WebshopChannel_LT."Use Internal Editor";
+      ConfirmExtTypeConversion_L := WebshopChannel_LT."Confirm Ext.Type Conversion";
+
+      // Text editieren
+      TableTranslation_LTT.RESET;
+      TableTranslation_LTT.DELETEALL;
+
+      CLEAR(TableTranslation_LTT);
+      IF GetText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT) THEN BEGIN
+        TextExists_L := TRUE;
+        TableTranslation_LT.CALCFIELDS("Formatted Text");
+        TableTranslation_LTT := TableTranslation_LT;
+        TableTranslation_LTT.INSERT;
+      END ELSE BEGIN
+        TextExists_L := FALSE;
+        TableTranslation_LTT.INIT;
+        TableTranslation_LTT."Table ID" := DATABASE::Item;
+        TableTranslation_LTT.Code := WebshopChannel_P;
+        TableTranslation_LTT."Code 2" := Item_PT."No.";
+        TableTranslation_LTT."Code 3" := ColourCode_P;
+        TableTranslation_LTT."Language Code" := LanguageCode_P;
+        TableTranslation_LTT."Line Type" := Type_P;
+        TableTranslation_LTT.INSERT;
+      END;
+
+      RecRef_LRR.GETTABLE(TableTranslation_LTT);
+      IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE,FALSE,UseInternalEditor_L,Caption_L,ConfirmExtTypeConversion_L))
+      AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText THEN BEGIN
+      //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE,FALSE,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText THEN BEGIN
+        EXIT(FALSE); // keine Änderung
+      END;
+
+      RecRef_LRR.SETTABLE(TableTranslation_LTT);
+      IF BLOBTextEditMgt_LC.IsEmptyBLOBText THEN BEGIN
+        // bei leerem Text kann der Datensatz gelöscht werden
+        IF TextExists_L THEN BEGIN
+          TableTranslation_LT.DELETE(TRUE);
+        END;
+      END ELSE BEGIN
+        IF TextExists_L THEN BEGIN
+          TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+          TableTranslation_LT.MODIFY(TRUE);
+        END ELSE BEGIN
+          FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
+          TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+          //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
+          TableTranslation_LT.MODIFY(TRUE);
+        END;
+      END;
+      EXIT(TRUE);
+
+      {
+      IF UseInternalEditor_L THEN BEGIN
+        // nicht formatierter Langtext ...
+        BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
+        CurrentBigText_L := BigText_L;//Ursprungstextmerken!
+        IF NOT DotNetDialogFunctions_LC.BigTextDialog(FALSE,80,BigText_L) THEN BEGIN
+          EXIT(FALSE);
+        END;
+
+        BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,FALSE,FALSE);
+        RecRef_LRR.SETTABLE(TableTranslation_LTT);
+
+        // nun nur noch hier für intnernen Editor
+        IF BigText_L.LENGTH = 0 THEN BEGIN
+          TableTranslation_LT.DELETE(TRUE);
+          //Update auf Item auslösen, da Text geändert!
+          //wird bereits in Tabletranslation ausgelöst!WebshopMgt_LC.SetUpdateItem(TableTranslation_LT."Code 2",WebshopChannel_P);
+
+        END ELSE BEGIN
+          IF NOT BLOBTextEditMgt_LC.CompareBigText(BigText_L,CurrentBigText_L) THEN BEGIN
+            IF TextExists_L THEN BEGIN
+              TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+              TableTranslation_LT.MODIFY(TRUE);
+            END ELSE BEGIN
+              FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
+              TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+              //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
+              TableTranslation_LT.MODIFY(TRUE);
+            END;
+            //Update auf Item auslösen, da Text geändert!
+            //wird bereits in Tabletranslation ausgelöst!WebshopMgt_LC.SetUpdateItem(TableTranslation_LT."Code 2",WebshopChannel_P);
+          END;
+        END;
+
+        // ... nicht formatierter Langtext
+      END ELSE BEGIN
+
+        // test HTML Editor
+        IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE,FALSE,FALSE)) AND
+           (NOT BLOBTextEditMgt_LC.IsEmptyBLOBText) THEN BEGIN
+          EXIT(FALSE); // keine Änderung
+        END;
+        RecRef_LRR.SETTABLE(TableTranslation_LTT);
+        IF BLOBTextEditMgt_LC.IsEmptyBLOBText THEN BEGIN
+
+          // bei leerem Text kann der Datensatz gelöscht werden
+          IF TextExists_L THEN BEGIN
+            TableTranslation_LT.DELETE(TRUE);
+          END;
+        END ELSE BEGIN
+          IF TextExists_L THEN BEGIN
+            TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+            TableTranslation_LT.MODIFY(TRUE);
+          END ELSE BEGIN
+            FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
+            TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+            //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
+            TableTranslation_LT.MODIFY(TRUE);
+          END;
+        END;
+        // ... test
+
+
+        //TODO ERROR('Prüfen');
+        {
+        // formatierter RTF-Text - kann von Webshop jedoch wahrscheinlichen interpretiert werden ...
+
+        //Rückgabewert in NAV ist dann nicht mehr interpretierbar!!!
+        TableTranslation_LTT."Formatted Text".CREATEINSTREAM(InStream);
+        CLEAR(TempBlob2_LTT);
+        TempBlob2_LTT.Blob.CREATEOUTSTREAM(OutStream);
+        CLEAR(TempBlob_LTT);
+        TempBlob_LTT.Blob.CREATEOUTSTREAM(ImgOutStream);
+
+        IF DotNetDialogFunctions_LC.RichTextDialogPage(FALSE,InStream,OutStream,ImgOutStream) THEN BEGIN
+
+          TempBlob2_LTT.Blob.CREATEINSTREAM(InStream);
+          IF NOT InStream.EOS THEN BEGIN
+            // hier sind evtl. direkte Zuweisungen der Blobs möglich    ExtendedTextLine_LTT."Formatted Text" := TempBlob2_LTT.Blob
+            TableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
+            COPYSTREAM(OutStream,InStream);
+
+            BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
+            //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,FALSE,FALSE);
+            //RecRef_LRR.SETTABLE(TableTranslation_LTT);
+
+          END;
+        END;
+        // ... formatierter RTF-Text
+        }
+      END;
+      }
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetText@1117300002(Item_PT@1117300004 : Record 27;ColourCode_P@5079200 : Code[35];LanguageCode_P@1117300000 : Code[10];Type_P@1117300001 : Integer;WebshopChannel_P@50000 : Code[20];VAR TableTranslation_PT@1117300005 : Record 5407544) : Boolean;
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+
+      // Textzeile finden
+      TableTranslation_PT.RESET;
+      TableTranslation_PT.SETRANGE("Table ID",DATABASE::Item);
+      TableTranslation_PT.SETRANGE(Code,WebshopChannel_P);
+      TableTranslation_PT.SETRANGE("Code 2",Item_PT."No.");
+      TableTranslation_PT.SETRANGE("Code 3",ColourCode_P);
+      TableTranslation_PT.SETRANGE("Language Code",LanguageCode_P);
+      TableTranslation_PT.SETFILTER("Line Type",'%1',Type_P);
+      IF TableTranslation_PT.FINDSET THEN
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE GetTexts@50005(Item_PT@1117300004 : Record 27;ColourCode_P@5079200 : Code[35];LanguageCode_P@1117300000 : Code[10];WebshopChannel_P@50000 : Code[20];VAR TableTranslation_PTT@50001 : TEMPORARY Record 5407544) : Boolean;
+    VAR
+      TableTranslation_LT@50003 : Record 5407544;
+      Type_L@50002 : Integer;
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+
+      // Textzeile sammeln und zurückgeben
+      FOR Type_L := 6 TO 7 DO BEGIN   // Kurzbeschreibung, Langbeschreibung
+        IF GetText(Item_PT,ColourCode_P,LanguageCode_P,Type_L,WebshopChannel_P,TableTranslation_LT) THEN BEGIN
+          TableTranslation_LT.CALCFIELDS("Formatted Text");
+          TableTranslation_PTT.INIT;
+          TableTranslation_PTT.TRANSFERFIELDS(TableTranslation_LT);
+          TableTranslation_PTT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE FindOrCreateText@1117300001(Item_PT@1117300002 : Record 27;ColourCode_P@5079200 : Code[35];LanguageCode_P@1117300001 : Code[10];Type_P@1117300000 : Integer;WebshopChannel_P@50001 : Code[20];VAR TableTranslation_PT@50000 : Record 5407544);
+    VAR
+      Text001_L@50002 : TextConst 'DEU=Vertriebskanal muss gefüllt sein.;ENU=Webchannel must be filled.';
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+
+      IF WebshopChannel_P = '' THEN
+        ERROR(Text001_L);
+
+      IF NOT GetText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_PT) THEN BEGIN
+        CLEAR(TableTranslation_PT);
+        TableTranslation_PT.INIT;
+        TableTranslation_PT."Table ID" := DATABASE::Item;
+        TableTranslation_PT.Code := WebshopChannel_P;
+        TableTranslation_PT."Code 2":=Item_PT."No.";
+        TableTranslation_PT."Code 3" := ColourCode_P;
+        TableTranslation_PT."Language Code" := LanguageCode_P;
+        TableTranslation_PT."Line Type" := Type_P;
+        TableTranslation_PT.INSERT;
+      END ELSE BEGIN
+      END;
+    END;
+
+    PROCEDURE FillTextArrays@1117300004(VAR TextArray_P@1117300000 : ARRAY [10] OF Text[1024];VAR ExistsArray_P@1117300001 : ARRAY [10] OF Boolean;Item_PT@1117300006 : Record 27;ColourCode_P@5079200 : Code[35];LanguageCode_P@1117300007 : Code[10];WebshopChannel_P@50000 : Code[20]);
+    VAR
+      RecRef_LRR@1117300003 : RecordRef;
+      BLOBTextEditMgt_LC@1117300004 : Codeunit 5407543;
+      Type_L@1117300005 : Integer;
+      BigText_L@1117300008 : BigText;
+      TableTranslation_LT@50001 : Record 5407544;
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+
+      // Arrays mit Existenz- und Textdaten füllen
+      FOR Type_L := 0 TO TableTranslation_LT."Line Type"::"Long Description" DO BEGIN
+        ExistsArray_P[Type_L+1] := GetText(Item_PT,ColourCode_P,LanguageCode_P,Type_L,WebshopChannel_P,TableTranslation_LT);
+        CLEAR(TextArray_P[Type_L+1]);
+        IF ExistsArray_P[Type_L+1] THEN BEGIN
+          RecRef_LRR.GETTABLE(TableTranslation_LT);
+          BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LT.FIELDNO("Formatted Text"),FALSE);
+          BigText_L.GETSUBTEXT(TextArray_P[Type_L+1],1,MAXSTRLEN(TextArray_P[Type_L+1]));
+          TextArray_P[Type_L+1] := BLOBTextEditMgt_LC.ReplaceNewLine(TextArray_P[Type_L+1]);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMetaTitle@5079200(Item_PT@5079200 : Record 27;Language_P@5079201 : Code[10];WebshopChannel_P@50000 : Code[20]) : Text[250];
+    VAR
+      TableTranslation_LT@5079202 : Record 5407544;
+    BEGIN
+      CLEAR(TableTranslation_LT);
+      TableTranslation_LT.SETRANGE("Table ID",DATABASE::Item);
+      TableTranslation_LT.SETRANGE(Code,WebshopChannel_P);
+      TableTranslation_LT.SETRANGE("Code 2",Item_PT."No.");
+      TableTranslation_LT.SETRANGE("Language Code",Language_P);
+      TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Meta Title");
+      IF TableTranslation_LT.FINDLAST THEN
+        EXIT(TableTranslation_LT.Text);
+    END;
+
+    PROCEDURE GetFirstLanguageChannelFromItem@50000(Item_PT@50000 : Record 27;Language_PT@50001 : Code[10];VAR WebshopChannel_P@50002 : Code[20]) : Boolean;
+    VAR
+      TableTranslation_LT@50003 : Record 5407544;
+    BEGIN
+      CLEAR(WebshopChannel_P);
+      TableTranslation_LT.RESET;
+      TableTranslation_LT.SETRANGE("Table ID",DATABASE::Item);
+      TableTranslation_LT.SETRANGE("Code 2",Item_PT."No.");
+      TableTranslation_LT.SETRANGE("Language Code",Language_PT);
+      IF TableTranslation_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF TableTranslation_LT."Formatted Text".HASVALUE THEN BEGIN
+            WebshopChannel_P := TableTranslation_LT.Code;
+            EXIT(TRUE);
+          END;
+        UNTIL TableTranslation_LT.NEXT = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetWebshopDescription@50001(Database_P@50001 : Integer;Code1_P@50000 : Code[20];Code2_P@50002 : Code[20];Code3_P@50003 : Code[20];Language_P@5079201 : Code[10];FieldNo_P@50005 : Integer) : Text[250];
+    VAR
+      TableTranslation_LT@5079202 : Record 5407544;
+      Text001_L@50004 : TextConst 'DEU=Tabellen ID % nicht definierrt!;ENI=Table ID %1 not defined!';
+    BEGIN
+      CLEAR(TableTranslation_LT);
+      TableTranslation_LT.SETRANGE("Table ID",Database_P);
+      TableTranslation_LT.SETRANGE("Field No.",FieldNo_P);
+
+      CASE Database_P OF
+        DATABASE::"Colours Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Artikel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Vendor Colour":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Vendor
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::Colour:
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute Code
+            TableTranslation_LT.SETRANGE("Code 2",'');  //''
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute Value":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute Code
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Value
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Item
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 3",Code3_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Database_P));
+      END;
+      IF TableTranslation_LT.FINDFIRST THEN
+        EXIT(TableTranslation_LT.Text);
+    END;
+
+    PROCEDURE LookUpWebshopDescription@50002(Database_P@50008 : Integer;Code1_P@50007 : Code[20];Code2_P@50006 : Code[20];Code3_P@50005 : Code[20];Language_P@50000 : Code[10];LookUpdMode_P@50003 : Boolean;Editable_P@50004 : Boolean;FieldNo_P@50010 : Integer);
+    VAR
+      TableTranslation_LT@50002 : Record 5407544;
+      TableTranslations_LP@50001 : Page 5407560;
+      Text001_L@50009 : TextConst 'DEU=Tabellen ID % nicht definiert.;ENU=Table ID %1 not defined.';
+    BEGIN
+      CLEAR(TableTranslation_LT);
+      TableTranslation_LT.SETRANGE("Table ID",Database_P);
+      TableTranslation_LT.SETRANGE("Field No.",FieldNo_P);
+
+      CASE Database_P OF
+        DATABASE::"Colours Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Artikel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Vendor Colour":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Vendor
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::Colour:
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",'');  //''
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute Value":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Value
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Item
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 3",Code3_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Database_P));
+
+      END;
+
+      CLEAR(TableTranslations_LP);
+      TableTranslations_LP.SETTABLEVIEW(TableTranslation_LT);
+      TableTranslations_LP.LOOKUPMODE(LookUpdMode_P);
+      TableTranslations_LP.EDITABLE(Editable_P);
+      TableTranslations_LP.RUNMODAL;
+    END;
+
+    PROCEDURE DeleteWebshopDescriptions@50003(Database_P@50006 : Integer;Code1_P@50005 : Code[20];Code2_P@50004 : Code[20];Code3_P@50003 : Code[20];Language_P@50002 : Code[10]);
+    VAR
+      TableTranslation_LT@50007 : Record 5407544;
+      Text001_L@50000 : TextConst 'DEU=Tabellen ID % nicht definiert.;ENU=Table ID %1 not defined.';
+    BEGIN
+      CLEAR(TableTranslation_LT);
+      TableTranslation_LT.SETRANGE("Table ID",Database_P);
+
+      CASE Database_P OF
+        DATABASE::"Colours Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Artikel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Vendor Colour":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Vendor
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::Colour:
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",'');  //''
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute Value":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Value
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,Code1_P);  //Item
+            TableTranslation_LT.SETRANGE("Code 2",Code2_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 3",Code3_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",Language_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Database_P));
+      END;
+
+      IF (TableTranslation_LT.GETFILTERS <> '') AND (NOT TableTranslation_LT.ISEMPTY) THEN BEGIN
+        TableTranslation_LT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE CopyWebshopDescriptions@50004(SourceType_P@50004 : Integer;SourceCode1_P@50003 : Code[20];SourceCode2_P@50002 : Code[20];SourceCode3_P@50001 : Code[20];SourceLanguage_P@50000 : Code[10];DestinationType_P@50009 : Integer;DestinationCode1_P@50008 : Code[20];DestinationCode2_P@50007 : Code[20];DestinationCode3_P@50006 : Code[20]);
+    VAR
+      TableTranslation_LT@5079202 : Record 5407544;
+      TableTranslation2_LT@50010 : Record 5407544;
+      Text001_L@50011 : TextConst 'DEU=Tabellen ID % nicht definiert.;ENU=Table ID %1 not defined.';
+    BEGIN
+      CLEAR(TableTranslation_LT);
+      TableTranslation_LT.SETRANGE("Table ID",SourceType_P);
+
+      CASE SourceType_P OF
+        DATABASE::"Colours Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Artikel
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Vendor Colour":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Vendor
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::Colour:
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Farbe
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Webshop Category Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //WebshopKategorie
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",'');  //''
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Dynamic Attribute Value":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Dynamic Attribute COde
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //Value
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        DATABASE::"Free Text Attribute Assigned":
+          BEGIN
+            TableTranslation_LT.SETRANGE(Code,SourceCode1_P);  //Item
+            TableTranslation_LT.SETRANGE("Code 2",SourceCode2_P);  //Channel
+            TableTranslation_LT.SETRANGE("Code 3",SourceCode3_P);  //Free Text Code
+            TableTranslation_LT.SETFILTER("Language Code",SourceLanguage_P); //muss nicht gefüllt sein!
+            TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,SourceType_P));
+      END;
+
+      IF NOT TableTranslation_LT.ISEMPTY THEN BEGIN
+        TableTranslation_LT.FINDSET;
+        REPEAT
+          TableTranslation2_LT.INIT;
+          TableTranslation2_LT."Table ID" := DestinationType_P;
+          TableTranslation2_LT.Code := DestinationCode1_P;
+          TableTranslation2_LT."Code 2" := DestinationCode2_P;
+          TableTranslation2_LT."Code 3" :=DestinationCode3_P;
+          TableTranslation2_LT."Language Code" := TableTranslation_LT."Language Code";
+          TableTranslation2_LT."Line Type" := TableTranslation2_LT."Line Type"::"Table ID";
+          TableTranslation2_LT.Text := TableTranslation_LT.Text;
+          TableTranslation2_LT."Field No." := TableTranslation_LT."Field No.";
+          TableTranslation2_LT.INSERT;
+        UNTIL TableTranslation_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV BC CW  11.05.15 WebshopChannel durchweg auf Code20
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+      beterna KWE 11.07.19 - .NET Codeunit entfernt
+    }
+    END.
+  }
+}
+

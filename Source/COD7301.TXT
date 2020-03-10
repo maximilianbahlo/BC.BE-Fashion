@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=12.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN14.00;
   }
   PROPERTIES
   {
@@ -151,6 +151,8 @@
           IF BinCode <> Location."Adjustment Bin Code" THEN
             DeleteFromBinContent(WhseEntry);
         END;
+
+        OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
       END;
     END;
 
@@ -334,6 +336,7 @@
         BinContent."Variant Code" := "Variant Code";
         BinContent."Unit of Measure Code" := "Unit of Measure Code";
         BinContent."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        BinContent."Registering Date" := WhseEntry."Registering Date";  // beterna CLI 12.08.19 Fashion
         BinContent.Fixed := WhseIntegrationMgt.IsOpenShopFloorBin("Location Code","Bin Code");
         IF NOT Location."Directed Put-away and Pick" THEN BEGIN
           IF WMSMgt.CheckDefaultBin("Item No.","Variant Code","Location Code","Bin Code") THEN BEGIN
@@ -345,6 +348,7 @@
             BinContent.Default := TRUE;
           BinContent.Fixed := BinContent.Default;
         END;
+        OnBeforeInsertInsertToBinContent_FN(BinContent,WhseEntry); // beterna SKe 24.07.2019 FN Event
         BinContent.INSERT;
       END;
     END;
@@ -506,6 +510,17 @@
     [Integration]
     LOCAL PROCEDURE OnDeleteFromBinContentOnBeforeFieldError@22(BinContent@1000 : Record 7302;WarehouseEntry@1001 : Record 7312;VAR IsHandled@1002 : Boolean);
     BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079200(VAR WarehouseEntry@5079200 : Record 7312);
+    BEGIN
+    END;
+
+    [Business]
+    LOCAL PROCEDURE OnBeforeInsertInsertToBinContent_FN@5079203(BinContent@5079200 : Record 7302;WarehouseEntry@5079201 : Record 7312);
+    BEGIN
+      // beterna SKe 24.07.2019 FN Event
     END;
 
     BEGIN

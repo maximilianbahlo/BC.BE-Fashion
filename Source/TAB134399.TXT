@@ -1,0 +1,74 @@
+﻿OBJECT Table 134399 Table With PK 16 Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Field1              ;Code20        ;TableRelation=IF (Field6=CONST(1)) Customer
+                                                                 ELSE IF (Field6=CONST(2)) Contact
+                                                                 ELSE IF (Field6=CONST(3)) Vendor;
+                                                   DataClassification=SystemMetadata }
+    { 2   ;   ;Field2              ;Integer       ;DataClassification=SystemMetadata }
+    { 3   ;   ;Field3              ;Text30        ;DataClassification=SystemMetadata }
+    { 4   ;   ;Field4              ;Date          ;DataClassification=SystemMetadata }
+    { 5   ;   ;Field5              ;Decimal       ;DataClassification=SystemMetadata }
+    { 6   ;   ;Field6              ;Option        ;DataClassification=SystemMetadata;
+                                                   OptionString=0,1,2,3 }
+    { 7   ;   ;Field7              ;DateTime      ;DataClassification=SystemMetadata }
+    { 8   ;   ;Field8              ;GUID          ;DataClassification=SystemMetadata }
+    { 9   ;   ;Field9              ;Boolean       ;DataClassification=SystemMetadata }
+    { 10  ;   ;Field10             ;Duration      ;DataClassification=SystemMetadata }
+    { 11  ;   ;Field11             ;RecordID      ;DataClassification=SystemMetadata }
+    { 12  ;   ;Field12             ;Time          ;DataClassification=SystemMetadata }
+    { 13  ;   ;Field13             ;Code10        ;DataClassification=SystemMetadata }
+    { 14  ;   ;Field14             ;Code10        ;DataClassification=SystemMetadata }
+    { 15  ;   ;Field15             ;Code10        ;DataClassification=SystemMetadata }
+    { 16  ;   ;Field16             ;Code10        ;DataClassification=SystemMetadata }
+  }
+  KEYS
+  {
+    {    ;Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8,Field9,Field10,Field11,Field12,Field13,Field14,Field15,Field16;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      LibraryRandom@1000 : Codeunit 130440;
+
+    PROCEDURE Create@1(Type@1000 : Option;Code@1001 : Code[20];RecID@1002 : RecordID);
+    BEGIN
+      INIT;
+      Field6 := Type;
+      Field1 := Code;
+      Field2 := LibraryRandom.RandInt(1000);
+      Field3 := COPYSTR(LibraryRandom.RandText(30),1,30);
+      Field4 := TODAY;
+      Field5 := LibraryRandom.RandDec(1000,2);
+      Field7 := CURRENTDATETIME;
+      Field8 := CREATEGUID;
+      Field9 := TRUE;
+      Field10 := CURRENTDATETIME - Field7;
+      Field11 := RecID;
+      Field12 := TIME;
+      Field13 := COPYSTR(LibraryRandom.RandText(10),1,10);
+      Field14 := COPYSTR(LibraryRandom.RandText(10),1,10);
+      Field15 := COPYSTR(LibraryRandom.RandText(10),1,10);
+      Field16 := COPYSTR(LibraryRandom.RandText(9),1,9);
+      INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

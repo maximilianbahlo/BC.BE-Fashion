@@ -1,0 +1,975 @@
+﻿OBJECT Codeunit 134563 ERM Insert Std. Sales Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Sales] [Standard Lines]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUTUtility@1001 : Codeunit 131008;
+      ValueMustExistMsg@1006 : TextConst 'ENU=%1 must exist.';
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibrarySales@1209 : Codeunit 130509;
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      LibraryNotificationMgt@1008 : Codeunit 132222;
+      isInitialized@1010 : Boolean;
+      InvalidNotificationIdMsg@1011 : TextConst 'ENU=Invalid notification ID';
+      RefDocType@1012 : 'Quote,Order,Invoice,Credit Memo';
+      RefMode@1004 : 'Manual,Automatic,Always Ask';
+      FieldNotVisibleErr@1005 : TextConst 'ENU=Field must be visible.';
+
+    [Test]
+    PROCEDURE SellToCustNoManualSalesOrder@1031();
+    VAR
+      SalesHeader@1001 : Record 36;
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Order]
+      // [SCENARIO] There is no sales standard codes notification on order validate Sell-to Customer No. when Insert Rec. Lines On Orders = Manual
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Manual);
+      // [GIVEN] Create new sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticSalesOrder@1077();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order]
+      // [SCENARIO] Standard codes notification created on order validate Sell-to Customer No. when Insert Rec. Lines On Orders = Automatic
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Automatic);
+      // [GIVEN] Create new sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAlwaysAskSalesOrder@1002();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Order]
+      // [SCENARIO] Standard codes notification created on order validate Sell-to Customer No. when Insert Rec. Lines On Orders = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = "Always Ask"
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::"Always Ask");
+      // [GIVEN] Create new sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoWithoutSalesCodeOrder@1014();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order]
+      // [SCENARIO] There is no sales standard codes notification on order validate Sell-to Customer No. for customer without Standard Sales Codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard sales codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Create new sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardCustomerSalesCodesCancelModalPageHandler)]
+    PROCEDURE SellToCustNoAutomaticSalesCodesCancelOrder@1126();
+    VAR
+      SalesHeader@1002 : Record 36;
+      StandardCodesMgt@1001 : Codeunit 170;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Order]
+      // [SCENARIO] There is no sales standard codes notification on order validate Sell-to Customer No. for customer with multiple Standard Sales Codes where Insert Rec. Lines On Orders = Automatic and cancel lookup list of standard codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+
+      // [GIVEN] New sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [GIVEN] Set Sell-to Customer No. = CUST
+      UpdateSalesHeaderSellToCustomerNo(SalesHeader,CustomerNo);
+
+      // [GIVEN] Create multiple standard sales codes where Insert Rec. Lines On Orders = Automatic
+      CreateMultipleStandardCustomerSalesCodesForCustomer(RefDocType::Order,RefMode::Automatic,CustomerNo);
+
+      // [WHEN] Function GetSalesRecurringLines is being run and push Cancel button in the lookup list of standard codes
+      StandardCodesMgt.GetSalesRecurringLines(SalesHeader);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardCustomerSalesCodesCancelModalPageHandler)]
+    PROCEDURE SellToCustNoAlwaysAskSalesCodesCancelOrder@1125();
+    VAR
+      SalesHeader@1002 : Record 36;
+      StandardCodesMgt@1001 : Codeunit 170;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Always Ask mode] [Order]
+      // [SCENARIO] There is no sales standard codes notification on GetSalesRecurringLines run for customer with multiple Standard Sales Codes where Insert Rec. Lines On Orders = "Always Ask" and cancel lookup list of standard codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] New sales order
+      CreateSalesOrder(SalesHeader);
+
+      // [GIVEN] Set Sell-to Customer No. = CUST
+      UpdateSalesHeaderSellToCustomerNo(SalesHeader,CustomerNo);
+
+      // [GIVEN] Create multiple standard sales codes where Insert Rec. Lines On Orders = "Always Ask"
+      CreateMultipleStandardCustomerSalesCodesForCustomer(RefDocType::Order,RefMode::"Always Ask",CustomerNo);
+
+      // [WHEN] Function GetSalesRecurringLines is being run and push Cancel button in the lookup list of standard codes
+      StandardCodesMgt.GetSalesRecurringLines(SalesHeader);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardCustomerSalesCodesModalPageHandler)]
+    PROCEDURE SellToCustNoAutomaticMultipleSalesCodesOrder@1086();
+    VAR
+      SalesHeader@1002 : Record 36;
+      StandardCodesMgt@1003 : Codeunit 170;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Order]
+      // [SCENARIO] Sales line created by GetSalesRecurringLines for customer with multiple Standard Sales Codes when Insert Rec. Lines On Orders = Automatic
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] New sales order
+      CreateSalesOrder(SalesHeader);
+      // [GIVEN] Set Sell-to Customer No. = CUST
+      UpdateSalesHeaderSellToCustomerNo(SalesHeader,CustomerNo);
+      // [GIVEN] Create multiple standard sales codes where Insert Rec. Lines On Orders = Automatic
+      CreateMultipleStandardCustomerSalesCodesForCustomer(RefDocType::Order,RefMode::Automatic,CustomerNo);
+
+      // [WHEN] StandardCodesMgt.GetSalesRecurringLines is being run
+      StandardCodesMgt.GetSalesRecurringLines(SalesHeader);
+
+      // [THEN] Sales line created with Item from standard sales code
+      VerifySalesLine(SalesHeader);
+    END;
+
+    [Test]
+    [HandlerFunctions(StandardCustomerSalesCodesModalPageHandler)]
+    PROCEDURE SellToCustNoAlwaysAskMultipleSalesCodesOrder@1085();
+    VAR
+      SalesHeader@1002 : Record 36;
+      StandardCodesMgt@1003 : Codeunit 170;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Always Ask mode] [Order]
+      // [SCENARIO] Sales line created by GetSalesRecurringLines for customer with multiple Standard Sales Codes when Insert Rec. Lines On Cr. Memos = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] New sales order
+      CreateSalesOrder(SalesHeader);
+      // [GIVEN] Set Sell-to Customer No. = CUST
+      UpdateSalesHeaderSellToCustomerNo(SalesHeader,CustomerNo);
+      // [GIVEN] Create multiple standard sales codes where Insert Rec. Lines On Orders = "Always Ask"
+      CreateMultipleStandardCustomerSalesCodesForCustomer(RefDocType::Order,RefMode::"Always Ask",CustomerNo);
+
+      // [WHEN] StandardCodesMgt.GetSalesRecurringLines is being run
+      StandardCodesMgt.GetSalesRecurringLines(SalesHeader);
+
+      // [THEN] Sales line created with Item from standard sales code
+      VerifySalesLine(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoManualSalesQuote@14();
+    VAR
+      SalesHeader@1001 : Record 36;
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Quote]
+      // [SCENARIO] There is no sales standard codes notification on quote validate Sell-to Customer No. when Insert Rec. Lines On Quotes = Manual
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Quotes = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Quote,RefMode::Manual);
+      // [GIVEN] Create new sales quote
+      CreateSalesQuote(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticSalesQuote@12();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Quote]
+      // [SCENARIO] Standard codes notification created on quote validate Sell-to Customer No. when Insert Rec. Lines On Quotes = Automatic
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Quotes = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Quote,RefMode::Automatic);
+      // [GIVEN] Create new sales quote
+      CreateSalesQuote(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAlwaysAskSalesQuote@11();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Quote]
+      // [SCENARIO] Standard codes notification created on quote validate Sell-to Customer No. when Insert Rec. Lines On Quotes = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Quotes = "Always Ask"
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Quote,RefMode::"Always Ask");
+      // [GIVEN] Create new sales quote
+      CreateSalesQuote(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticWithoutSalesCodeQuote@10();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Quote]
+      // [SCENARIO] There is no sales standard codes notification on quote validate Sell-to Customer No. for customer without Standard Sales Codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard sales codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Create new sales quote
+      CreateSalesQuote(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoManualSalesInvoice@1034();
+    VAR
+      SalesHeader@1001 : Record 36;
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Invoice]
+      // [SCENARIO] There is no sales standard codes notification on invoice validate Sell-to Customer No. when Insert Rec. Lines On Invoices = Manual
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Invoices = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Invoice,RefMode::Manual);
+      // [GIVEN] Create new sales invoice
+      CreateSalesInvoice(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticSalesInvoice@1076();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Invoice]
+      // [SCENARIO] Standard codes notification created on invoice validate Sell-to Customer No. when Insert Rec. Lines On Invoices = Automatic
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Invoices = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Invoice,RefMode::Automatic);
+      // [GIVEN] Create new sales invoice
+      CreateSalesInvoice(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAlwaysAskSalesInvoice@1004();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Invoice]
+      // [SCENARIO] Standard codes notification created on invoice validate Sell-to Customer No. when Insert Rec. Lines On Invoices = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Invoices = "Always Ask"
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Invoice,RefMode::"Always Ask");
+      // [GIVEN] Create new sales invoice
+      CreateSalesInvoice(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticWithoutSalesCodeInvoice@1015();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Invoice]
+      // [SCENARIO] There is no sales standard codes notification on invoice validate Sell-to Customer No. for customer without Standard Sales Codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard sales codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Create new sales invoice
+      CreateSalesInvoice(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoManualSalesCrMemo@1035();
+    VAR
+      SalesHeader@1001 : Record 36;
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Manual mode] [Credit memo]
+      // [SCENARIO] There is no sales standard codes notification on cr memo validate Sell-to Customer No. when Insert Rec. Lines On Cr. Memos = Manual
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Cr. Memos = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::"Credit Memo",RefMode::Manual);
+      // [GIVEN] Create new sales credit memo
+      CreateSalesCrMemo(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticSalesCrMemo@1075();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Credit memo]
+      // [SCENARIO] There is no sales standard codes notification on cr memo validate Sell-to Customer No. when Insert Rec. Lines On Cr. Memos = Automatic
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Cr. Memos = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::"Credit Memo",RefMode::Automatic);
+      // [GIVEN] Open new sales credit memo card
+      CreateSalesCrMemo(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAlwaysAskSalesCrMemo@1005();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Always Ask mode] [Credit memo]
+      // [SCENARIO] There is no sales standard codes notification on cr memo validate Sell-to Customer No. when Insert Rec. Lines On Cr. Memos = "Always Ask"
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Cr. Memos = "Always Ask"
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::"Credit Memo",RefMode::"Always Ask");
+      // [GIVEN] Open new sales credit memo card
+      CreateSalesCrMemo(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification created
+      VerifySalesStdCodesNotification(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoAutomaticWithoutSalesCodeCrMemo@1016();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Credit memo]
+      // [SCENARIO] There is no sales standard codes notification on cr memo validate Sell-to Customer No. for customer without Standard Sales Codes
+      Initialize;
+
+      // [GIVEN] Customer CUST without standard sales codes
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      // [GIVEN] Open new sales credit memo card
+      CreateSalesCrMemo(SalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] There is no sales standard codes notification
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdCustSalesLinesWhenCreateNewSalesOrderFromCustomerList@1115();
+    VAR
+      Customer@1000 : Record 18;
+      CustomerList@1001 : TestPage 22;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Order]
+      // [SCENARIO 209394] Standard sales code notification created when new Sales Order is created from Customer List
+      Initialize;
+
+      // [GIVEN] Customer "C" with Std. Sales Code where Insert Rec. Lines On Orders = Automatic
+      Customer.GET(GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Automatic));
+
+      // [GIVEN] Customer List on customer "C" record
+      CustomerList.OPENEDIT;
+      CustomerList.GOTORECORD(Customer);
+
+      // [GIVEN] Perform page action: New Sales Document -> Sales Order
+      SalesOrder.TRAP;
+      CustomerList.NewSalesOrder.INVOKE;
+
+      // [WHEN] Activate "Sell-to Customer No." field
+      SalesOrder."Sell-to Customer No.".ACTIVATE;
+
+      // [THEN] Standard sales code notification created
+      // Verify only notification ID due to test limitations
+      VerifySalesStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdCustSalesLinesWhenCreateNewSalesInvoiceFromCustomerList@1000();
+    VAR
+      Customer@1000 : Record 18;
+      CustomerList@1001 : TestPage 22;
+      SalesInvoice@1002 : TestPage 43;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Invoice]
+      // [SCENARIO 211206] Standard sales code notification created when new Sales Invoice is created from Customer List
+      Initialize;
+
+      // [GIVEN] Customer "C" with Std. Sales Code where Insert Rec. Lines On Invoices = Automatic
+      Customer.GET(GetNewCustNoWithStandardSalesCode(RefDocType::Invoice,RefMode::Automatic));
+
+      // [GIVEN] Customer List on customer "C" record
+      CustomerList.OPENEDIT;
+      CustomerList.GOTORECORD(Customer);
+
+      // [GIVEN] Perform page action: New Sales Document -> Sales Invoice
+      SalesInvoice.TRAP;
+      CustomerList.NewSalesInvoice.INVOKE;
+
+      // [WHEN] Activate "Sell-to Customer No." field
+      SalesInvoice."Sell-to Customer No.".ACTIVATE;
+
+      // [THEN] Standard sales code notification created
+      // Verify only notification ID due to test limitations
+      VerifySalesStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdCustSalesLinesWhenCreateNewSalesQuoteFromCustomerList@1003();
+    VAR
+      Customer@1000 : Record 18;
+      CustomerList@1001 : TestPage 22;
+      SalesQuote@1002 : TestPage 41;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Quote]
+      // [SCENARIO 211206] Standard sales code notification created when new Sales Quote is created from Customer List
+      Initialize;
+
+      // [GIVEN] Customer "C" with Std. Sales Code where Insert Rec. Lines On Quotes = Automatic
+      Customer.GET(GetNewCustNoWithStandardSalesCode(RefDocType::Quote,RefMode::Automatic));
+
+      // [GIVEN] Customer List on customer "C" record
+      CustomerList.OPENEDIT;
+      CustomerList.GOTORECORD(Customer);
+
+      // [GIVEN] Perform page action: New Sales Document -> Sales Quote
+      SalesQuote.TRAP;
+      CustomerList.NewSalesQuote.INVOKE;
+
+      // [WHEN] Activate "Sell-to Customer No." field
+      SalesQuote."Sell-to Customer No.".ACTIVATE;
+
+      // [THEN] Standard sales code notification created
+      // Verify only notification ID due to test limitations
+      VerifySalesStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE AutoInsertStdCustSalesLinesWhenCreateNewSalesCrMemoFromCustomerList@1009();
+    VAR
+      Customer@1000 : Record 18;
+      CustomerList@1001 : TestPage 22;
+      SalesCreditMemo@1002 : TestPage 44;
+    BEGIN
+      // [FEATURE] [UI] [Automatic mode] [Credit Memo]
+      // [SCENARIO 211206] Standard sales code notification created when new Sales Cr.Memo is created from Customer List
+      Initialize;
+
+      // [GIVEN] Customer "C" with Std. Sales Code where Insert Rec. Lines On Cr. Memos = Automatic
+      Customer.GET(GetNewCustNoWithStandardSalesCode(RefDocType::"Credit Memo",RefMode::Automatic));
+
+      // [GIVEN] Customer List on customer "C" record
+      CustomerList.OPENEDIT;
+      CustomerList.GOTORECORD(Customer);
+
+      // [GIVEN] Perform page action: New Sales Document -> Sales Credit Memo
+      SalesCreditMemo.TRAP;
+      CustomerList.NewSalesCrMemo.INVOKE;
+
+      // [WHEN] Activate "Sell-to Customer No." field
+      SalesCreditMemo."Sell-to Customer No.".ACTIVATE;
+
+      // [THEN] Standard sales code notification created
+      // Verify only notification ID due to test limitations
+      VerifySalesStdCodesNotificationId;
+    END;
+
+    [Test]
+    PROCEDURE GetRecurringLinesForTempTable@1();
+    VAR
+      TempSalesHeader@1001 : TEMPORARY Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [UT] [Automatic mode] [Invoice]
+      // [SCENARIO] Standard sales code notification is not created for temporary Sales Header table
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Invoices = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Invoice,RefMode::Automatic);
+      // [GIVEN] New sales invoice temporary record
+      CreateSalesInvoice(TempSalesHeader);
+
+      // [WHEN] Set Sell-to Customer No. = CUST
+      TempSalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification is not created
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE StandardCustomerSalesCodesFieldsVisibleForSuiteAppArea@4();
+    VAR
+      StandardCustomerSalesCodes@1000 : TestPage 173;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO] Standard Customer Sales Codes new fields are visible for application area #Suite
+
+      // [GIVEN] Enable #suite application area
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      // [WHEN] Open page Standard Customer Sales Codes
+      StandardCustomerSalesCodes.OPENEDIT;
+
+      // [THEN] Fields "Insert Rec Lines On..." are visible
+      Assert.IsTrue(StandardCustomerSalesCodes."Insert Rec. Lines On Quotes".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardCustomerSalesCodes."Insert Rec. Lines On Orders".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardCustomerSalesCodes."Insert Rec. Lines On Invoices".VISIBLE,FieldNotVisibleErr);
+      Assert.IsTrue(StandardCustomerSalesCodes."Insert Rec. Lines On Cr. Memos".VISIBLE,FieldNotVisibleErr);
+
+      // TearDown
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendNotificationHandler)]
+    PROCEDURE SellToCustNoAutomaticSalesOrderWhenDocumentNoEmpty@5();
+    VAR
+      SalesHeader@1002 : Record 36;
+      CustomerNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Automatic mode] [Order] [UT]
+      // [SCENARIO] Standard codes notification created on order page validate Sell-to Customer No. when Insert Rec. Lines On Orders = Automatic when document number is empty
+      // Testpage functionality does not allow to reproduce this scenario, this is why mocking used instead
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = Automatic
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Automatic);
+
+      // [GIVEN] Create new sales order with empty document number
+      SalesHeader.INIT;
+      SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+
+      // [GIVEN] Specify "Sell-to Customer No." = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [WHEN] Order is being inserted
+      SalesHeader.INSERT(TRUE);
+
+      // [THEN] Standard sales code notification created
+      Assert.AreEqual(SalesHeader."Document Type",LibraryVariableStorage.DequeueInteger,'Unexpected document type');
+      Assert.AreEqual(SalesHeader."No.",LibraryVariableStorage.DequeueText,'Unexpected document type');
+      LibraryNotificationMgt.RecallNotificationsForRecord(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoSalesBlanketOrder@9();
+    VAR
+      SalesHeader@1000 : Record 36;
+      CustomerNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Blanket Order] [UT]
+      // [SCENARIO 283678] Standard codes notification is not created for blanket order
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Manual);
+
+      // [GIVEN] Create new sales blanket order
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order");
+
+      // [GIVEN] Specify "Sell-to Customer No." = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification is not created
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    [Test]
+    PROCEDURE SellToCustNoSalesReturnOrder@19();
+    VAR
+      SalesHeader@1000 : Record 36;
+      CustomerNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Return Order] [UT]
+      // [SCENARIO 283678] Standard codes notification is not created for return order
+      Initialize;
+
+      // [GIVEN] Customer CUST with standard sales code where Insert Rec. Lines On Orders = Manual
+      CustomerNo := GetNewCustNoWithStandardSalesCode(RefDocType::Order,RefMode::Manual);
+
+      // [GIVEN] Create new sales return order
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Return Order");
+
+      // [GIVEN] Specify "Sell-to Customer No." = CUST
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+
+      // [THEN] Standard sales code notification is not created
+      VerifyNoSalesStdCodesNotification;
+    END;
+
+    LOCAL PROCEDURE Initialize@1019();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+      LibraryNotificationMgt@1001 : Codeunit 132222;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Insert Std. Sales Lines");
+      LibraryVariableStorage.Clear;
+      LibrarySales.DisableWarningOnCloseUnpostedDoc;
+      LibraryNotificationMgt.ClearTemporaryNotificationContext;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Insert Std. Sales Lines");
+
+      LibraryERMCountryData.CreateVATData;
+      isInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Insert Std. Sales Lines");
+    END;
+
+    LOCAL PROCEDURE CreateMultipleStandardCustomerSalesCodesForCustomer@3(DocType@1002 : Option;Mode@1001 : Integer;CustomerNo@1000 : Code[20]);
+    VAR
+      i@1003 : Integer;
+    BEGIN
+      FOR i := 1 TO LibraryRandom.RandIntInRange(2,5) DO
+        CreateNewStandardCustomerSalesCodeForCustomer(DocType,Mode,CustomerNo);
+    END;
+
+    LOCAL PROCEDURE CreateNewStandardCustomerSalesCodeForCustomer@2(DocType@1002 : Option;Mode@1001 : Integer;CustomerNo@1003 : Code[20]);
+    VAR
+      StandardCustomerSalesCode@1000 : Record 172;
+    BEGIN
+      StandardCustomerSalesCode.INIT;
+      StandardCustomerSalesCode."Customer No." := CustomerNo;
+      StandardCustomerSalesCode.Code := CreateStandardSalesCodeWithItemLine;
+      CASE DocType OF
+        RefDocType::Quote:
+          StandardCustomerSalesCode."Insert Rec. Lines On Quotes" := Mode;
+        RefDocType::Order:
+          StandardCustomerSalesCode."Insert Rec. Lines On Orders" := Mode;
+        RefDocType::Invoice:
+          StandardCustomerSalesCode."Insert Rec. Lines On Invoices" := Mode;
+        RefDocType::"Credit Memo":
+          StandardCustomerSalesCode."Insert Rec. Lines On Cr. Memos" := Mode;
+      END;
+      StandardCustomerSalesCode.INSERT;
+      LibraryVariableStorage.Enqueue(StandardCustomerSalesCode.Code);  // Enqueue value for StandardCustomerSalesCodesModalPageHandler or StandardCustomerSalesCodesCancelModalPageHandler.
+    END;
+
+    LOCAL PROCEDURE CreateStandardSalesCode@1042() : Code[10];
+    VAR
+      StandardSalesCode@1000 : Record 170;
+    BEGIN
+      LibrarySales.CreateStandardSalesCode(StandardSalesCode);
+      EXIT(StandardSalesCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreateStandardSalesCodeWithItemLine@1033() : Code[10];
+    VAR
+      StandardSalesLine@1000 : Record 171;
+      LibraryInventory@1001 : Codeunit 132201;
+    BEGIN
+      StandardSalesLine."Standard Sales Code" := CreateStandardSalesCode;
+      StandardSalesLine.Type := StandardSalesLine.Type::Item;
+      StandardSalesLine."No." := LibraryInventory.CreateItemNo;
+      StandardSalesLine.Quantity := LibraryRandom.RandDec(10,2);
+      StandardSalesLine.INSERT;
+      EXIT(StandardSalesLine."Standard Sales Code")
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@1066(VAR SalesHeader@1000 : Record 36;DocumentType@1002 : Option);
+    BEGIN
+      SalesHeader."Document Type" := DocumentType;
+      SalesHeader."No." := LibraryUTUtility.GetNewCode;
+      SalesHeader."Document Date" := WORKDATE;
+      SalesHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSalesQuote@16(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@21(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoice@7(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice);
+    END;
+
+    LOCAL PROCEDURE CreateSalesCrMemo@17(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Credit Memo");
+    END;
+
+    LOCAL PROCEDURE FilterOnSalesLine@1026(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE FindStandardSalesLine@1044(VAR StandardSalesLine@1000 : Record 171;CustomerNo@1002 : Code[20]);
+    VAR
+      StandardCustomerSalesCode@1001 : Record 172;
+    BEGIN
+      StandardCustomerSalesCode.SETRANGE("Customer No.",CustomerNo);
+      StandardCustomerSalesCode.FINDFIRST;
+      StandardSalesLine.SETRANGE("Standard Sales Code",StandardCustomerSalesCode.Code);
+      StandardSalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GetNewCustNoWithStandardSalesCode@1037(DocType@1001 : Option;Mode@1002 : Integer) : Code[20];
+    VAR
+      StandardCustomerSalesCode@1000 : Record 172;
+    BEGIN
+      StandardCustomerSalesCode.INIT;
+      StandardCustomerSalesCode."Customer No." := LibrarySales.CreateCustomerNo;
+      StandardCustomerSalesCode.Code := CreateStandardSalesCodeWithItemLine;
+      CASE DocType OF
+        RefDocType::Quote:
+          StandardCustomerSalesCode."Insert Rec. Lines On Quotes" := Mode;
+        RefDocType::Order:
+          StandardCustomerSalesCode."Insert Rec. Lines On Orders" := Mode;
+        RefDocType::Invoice:
+          StandardCustomerSalesCode."Insert Rec. Lines On Invoices" := Mode;
+        RefDocType::"Credit Memo":
+          StandardCustomerSalesCode."Insert Rec. Lines On Cr. Memos" := Mode;
+      END;
+      StandardCustomerSalesCode.INSERT;
+
+      LibraryVariableStorage.Enqueue(StandardCustomerSalesCode.Code);  // Enqueue value for StandardCustomerSalesCodesModalPageHandler or StandardCustomerSalesCodesCancelModalPageHandler.
+      EXIT(StandardCustomerSalesCode."Customer No.");
+    END;
+
+    LOCAL PROCEDURE UpdateSalesHeaderSellToCustomerNo@28(VAR SalesHeader@1000 : Record 36;CustomerNo@1001 : Code[20]);
+    BEGIN
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+      SalesHeader.MODIFY;
+    END;
+
+    LOCAL PROCEDURE VerifySalesLine@1025(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1002 : Record 37;
+      StandardSalesLine@1004 : Record 171;
+    BEGIN
+      FilterOnSalesLine(SalesLine,SalesHeader);
+      Assert.IsTrue(SalesLine.FINDFIRST,STRSUBSTNO(ValueMustExistMsg,SalesLine.TABLECAPTION));
+      FindStandardSalesLine(StandardSalesLine,SalesLine."Sell-to Customer No.");
+      SalesLine.TESTFIELD("No.",StandardSalesLine."No.");
+      SalesLine.TESTFIELD(Quantity,StandardSalesLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyNoSalesStdCodesNotification@6();
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      StandardCodesMgt@1002 : Codeunit 170;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      TempNotificationContext.SETRANGE("Notification ID",StandardCodesMgt.GetSalesRecurringLinesNotificationId);
+      Assert.RecordIsEmpty(TempNotificationContext);
+    END;
+
+    LOCAL PROCEDURE VerifySalesStdCodesNotification@13(SalesHeader@1000 : Record 36);
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      StandardCodesMgt@1004 : Codeunit 170;
+      NotificationLifecycleMgt@1005 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      TempNotificationContext.SETRANGE("Record ID",SalesHeader.RECORDID);
+      Assert.IsTrue(TempNotificationContext.FINDFIRST,'Notification not found');
+      Assert.AreEqual(
+        StandardCodesMgt.GetSalesRecurringLinesNotificationId,
+        TempNotificationContext."Notification ID",
+        InvalidNotificationIdMsg);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    LOCAL PROCEDURE VerifySalesStdCodesNotificationId@36();
+    VAR
+      TempNotificationContext@1001 : TEMPORARY Record 1519;
+      StandardCodesMgt@1004 : Codeunit 170;
+      NotificationLifecycleMgt@1005 : Codeunit 1511;
+    BEGIN
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      Assert.AreEqual(
+        StandardCodesMgt.GetSalesRecurringLinesNotificationId,
+        TempNotificationContext."Notification ID",
+        InvalidNotificationIdMsg);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE StandardCustomerSalesCodesModalPageHandler@1046(VAR StandardCustomerSalesCodes@1000 : TestPage 173);
+    VAR
+      Code@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(Code);
+      StandardCustomerSalesCodes.FILTER.SETFILTER(Code,Code);
+      StandardCustomerSalesCodes.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE StandardCustomerSalesCodesCancelModalPageHandler@1130(VAR StandardCustomerSalesCodes@1000 : TestPage 173);
+    BEGIN
+      StandardCustomerSalesCodes.CANCEL.INVOKE;
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendNotificationHandler@8(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      EVALUATE(SalesHeader."Document Type",Notification.GETDATA(SalesHeader.FIELDNAME("Document Type")));
+      SalesHeader."No." := Notification.GETDATA(SalesHeader.FIELDNAME("No."));
+      LibraryVariableStorage.Enqueue(SalesHeader."Document Type");
+      LibraryVariableStorage.Enqueue(SalesHeader."No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

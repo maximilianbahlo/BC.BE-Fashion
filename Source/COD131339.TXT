@@ -1,0 +1,88 @@
+﻿OBJECT Codeunit 131339 Library - Verify XML Schema
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AdditionalSchemaPaths@1000 : ARRAY [5] OF Text;
+      CountOfAdditionalSchemaPaths@1001 : Integer;
+      AdditionalXmlSchemaPathsLimitReachedErr@1002 : TextConst 'ENU=You cannot set any more additional schema paths.';
+
+    [TryFunction]
+    LOCAL PROCEDURE VerifyXMLAgainstSchemaLocal@2(XmlFilePath@1000 : Text;XmlSchemaPath@1001 : Text);
+    VAR
+      XmlDoc@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      ValidationEventHandler@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Schema.ValidationEventHandler";
+      I@1006 : Integer;
+    BEGIN
+      XmlDoc := XmlDoc.XmlDocument;
+      AddSchemaToDoc(XmlDoc,XmlSchemaPath);
+      IF CountOfAdditionalSchemaPaths > 0 THEN
+        FOR I := 1 TO CountOfAdditionalSchemaPaths DO
+          AddSchemaToDoc(XmlDoc,AdditionalSchemaPaths[I]);
+      XmlDoc.Load(XmlFilePath);
+      XmlDoc.Validate(ValidationEventHandler);
+    END;
+
+    LOCAL PROCEDURE AddSchemaToDoc@3(VAR XmlDoc@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";XmlSchemaPath@1001 : Text);
+    VAR
+      XmlTextReader@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlTextReader";
+      XmlSchema@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Schema.XmlSchema";
+      ValidationEventHandler@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Schema.ValidationEventHandler";
+    BEGIN
+      XmlTextReader := XmlTextReader.XmlTextReader(XmlSchemaPath);
+      XmlSchema := XmlSchema.Read(XmlTextReader,ValidationEventHandler);
+      XmlDoc.Schemas.Add(XmlSchema);
+    END;
+
+    [External]
+    PROCEDURE VerifyXMLAgainstSchema@1(XmlFilePath@1000 : Text;XmlSchemaPath@1001 : Text;VAR Message@1002 : Text) Result : Boolean;
+    VAR
+      DotNetExceptionHandler@1003 : Codeunit 1291;
+      XmlSchemaValidationException@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Schema.XmlSchemaValidationException";
+      I@1005 : Integer;
+    BEGIN
+      Result := VerifyXMLAgainstSchemaLocal(XmlFilePath,XmlSchemaPath);
+
+      // reset the additional schema path globals
+      IF CountOfAdditionalSchemaPaths > 0 THEN
+        FOR I := 1 TO CountOfAdditionalSchemaPaths DO
+          AdditionalSchemaPaths[I] := '';
+      CountOfAdditionalSchemaPaths := 0;
+
+      IF Result THEN
+        EXIT;
+
+      DotNetExceptionHandler.Collect;
+
+      IF NOT DotNetExceptionHandler.CastToType(XmlSchemaValidationException,GETDOTNETTYPE(XmlSchemaValidationException)) THEN
+        DotNetExceptionHandler.Rethrow;
+
+      Message := XmlSchemaValidationException.Message;
+    END;
+
+    [External]
+    PROCEDURE SetAdditionalSchemaPath@4(XmlSchemaPath@1000 : Text);
+    BEGIN
+      IF CountOfAdditionalSchemaPaths = ARRAYLEN(AdditionalSchemaPaths) THEN
+        ERROR(AdditionalXmlSchemaPathsLimitReachedErr);
+      CountOfAdditionalSchemaPaths += 1;
+      AdditionalSchemaPaths[CountOfAdditionalSchemaPaths] := XmlSchemaPath;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

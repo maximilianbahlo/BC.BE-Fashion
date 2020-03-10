@@ -1,0 +1,120 @@
+﻿OBJECT Codeunit 142079 UT Format Address
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@114000 : Codeunit 131000;
+      Assert@114001 : Codeunit 130000;
+
+    [Test]
+    PROCEDURE FormatPostCodeCityCH@114002();
+    VAR
+      CountryRegion@1001 : Record 9;
+    BEGIN
+      // No County expected for CH addresses.
+      CountryRegion.GET('CH');
+      CountryRegion."Address Format" := CountryRegion."Address Format"::"Post Code+City";
+      CountryRegion.MODIFY;
+      VerifyFormatPostCodeCityCountyText(CountryRegion,GetRandomCounty,'');
+    END;
+
+    [Test]
+    PROCEDURE FormatPostCodeCityAT@1150008();
+    VAR
+      CountryRegion@1001 : Record 9;
+    BEGIN
+      // No County expected for AT addresses.
+      CountryRegion.GET('AT');
+      CountryRegion."Address Format" := CountryRegion."Address Format"::"Post Code+City";
+      CountryRegion.MODIFY;
+      VerifyFormatPostCodeCityCountyText(CountryRegion,GetRandomCounty,'');
+    END;
+
+    [Test]
+    PROCEDURE FormatPostCodeCityDE@1150009();
+    VAR
+      CountryRegion@1001 : Record 9;
+    BEGIN
+      // No County expected for DE addresses.
+      CountryRegion.GET('DE');
+      CountryRegion."Address Format" := CountryRegion."Address Format"::"Post Code+City";
+      CountryRegion.MODIFY;
+      VerifyFormatPostCodeCityCountyText(CountryRegion,GetRandomCounty,'');
+    END;
+
+    [Test]
+    PROCEDURE FormatPostCodeCityNoCountry@1150010();
+    VAR
+      CountryRegion@1001 : Record 9;
+      GLSetup@1160000 : Record 98;
+    BEGIN
+      // No County expected for address if Country not specified
+      GLSetup.FINDFIRST;
+      GLSetup."Local Address Format" := GLSetup."Local Address Format"::"Post Code+City";
+      GLSetup.MODIFY;
+      CountryRegion.INIT;
+      VerifyFormatPostCodeCityCountyText(CountryRegion,GetRandomCounty,'');
+    END;
+
+    [Test]
+    PROCEDURE FormatPostCodeCityES@1150015();
+    VAR
+      CountryRegion@1001 : Record 9;
+      County@1150000 : Text[50];
+    BEGIN
+      // County expected for ES addresses.
+      CountryRegion.GET('ES');
+      CountryRegion."Address Format" := CountryRegion."Address Format"::"Post Code+City";
+      CountryRegion.MODIFY;
+      County := GetRandomCounty;
+      VerifyFormatPostCodeCityCountyText(CountryRegion,County,County);
+    END;
+
+    LOCAL PROCEDURE VerifyFormatPostCodeCityCountyText@1150002(CountryRegion@1150000 : Record 9;County@1150002 : Text[50];ExpectedCountyText@1150001 : Text[50]);
+    VAR
+      FormatAddress@1002 : Codeunit 365;
+      City@1003 : Text[50];
+      PostCode@1004 : Code[20];
+      ActualCountyText@1006 : Text[50];
+      PostCodeCityText@1007 : Text[90];
+    BEGIN
+      // Setup.
+      City := COPYSTR(LibraryUtility.GenerateRandomText(50),1,50);
+      PostCode := COPYSTR(LibraryUtility.GenerateRandomText(20),1,20);
+
+      // Exercise
+      FormatAddress.FormatPostCodeCity(PostCodeCityText,ActualCountyText,City,PostCode,County,CountryRegion.Code);
+
+      // Verify.
+      Assert.AreEqual(ExpectedCountyText,ActualCountyText,'Unexpected County Text');
+    END;
+
+    LOCAL PROCEDURE GetRandomCounty@1150001() County : Text[50];
+    BEGIN
+      County := COPYSTR(LibraryUtility.GenerateRandomText(50),1,50);
+    END;
+
+    BEGIN
+    {
+      Purpose of the test is to validate Method FormatPostCodeCity for Codeunit 365 - Format Address.
+      For DACH countries the County text should not be returned even if County is specified
+      For non-DACH countries it should be dependent on the Country & Address Format
+    }
+    END.
+  }
+}
+

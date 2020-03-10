@@ -1,0 +1,279 @@
+﻿OBJECT Table 5407546 Webshop Category
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Webshop Channel Code");
+               SetPathAndLevel(Rec);
+               WebshopMgt_GC.SetUpdateWebshopCategory("Webshop Channel Code",Code);
+             END;
+
+    OnModify=BEGIN
+               SetPathAndLevel(Rec);
+               WebshopMgt_GC.SetUpdateWebshopCategory("Webshop Channel Code",Code);
+             END;
+
+    OnDelete=VAR
+               WebshopCategory_LT@1117300000 : Record 5407546;
+               Text001_L@1117300001 : TextConst 'DEU=%1 mit %2 %3 gefunden.;ENU=%1 with %2 %3 found.';
+               WebshopCategoryAssigned_LT@1117300002 : Record 5407547;
+               Text002_L@1117300003 : TextConst 'DEU=Webshopkategorie ''%1'' ist noch in Verwendung.;ENU=Webshop category ''%1'' is still in use.';
+               Text003_L@1117300005 : TextConst 'DEU=Dennoch löschen?;ENU=Delete anyway?';
+               WebshopCategoryAssignedNewMain_LT@1117300006 : Record 5407547;
+               Item_LT@1117300007 : Record 27;
+               WebshopTextMgt_LC@50000 : Codeunit 5407544;
+             BEGIN
+               WebshopCategory_LT.RESET;
+               WebshopCategory_LT.SETCURRENTKEY("Webshop Channel Code","Parent Category Code");
+               WebshopCategory_LT.SETRANGE("Webshop Channel Code","Webshop Channel Code");
+               WebshopCategory_LT.SETRANGE("Parent Category Code",Code);
+               IF NOT WebshopCategory_LT.ISEMPTY THEN
+                 ERROR(Text001_L,TABLECAPTION,FIELDCAPTION("Parent Category Code"),Code);
+
+               WebshopCategoryAssigned_LT.RESET;
+               WebshopCategoryAssigned_LT.SETRANGE("Webshop Category Code",Code);
+               WebshopCategoryAssigned_LT.SETRANGE("Webshop Channel Code","Webshop Channel Code");
+
+               IF NOT WebshopCategoryAssigned_LT.ISEMPTY THEN BEGIN
+
+                 IF NOT CONFIRM(Text002_L + Text003_L,FALSE,Code) THEN BEGIN
+                   ERROR(Text002_L,Code);
+                 END;
+
+                 WebshopCategoryAssigned_LT.FINDSET(TRUE,FALSE);
+                 REPEAT
+                   IF WebshopCategoryAssigned_LT."Main Category" THEN BEGIN
+                     WebshopCategoryAssignedNewMain_LT.RESET;
+                     WebshopCategoryAssignedNewMain_LT.SETRANGE("Item No.",WebshopCategoryAssigned_LT."Item No.");
+                     WebshopCategoryAssignedNewMain_LT.SETRANGE("Webshop Channel Code",WebshopCategoryAssigned_LT."Webshop Channel Code");
+                     WebshopCategoryAssignedNewMain_LT.SETFILTER("Webshop Category Code",'<>%1',WebshopCategoryAssigned_LT."Webshop Category Code");
+                     IF WebshopCategoryAssignedNewMain_LT.FINDFIRST THEN BEGIN
+                       WebshopCategoryAssignedNewMain_LT."Main Category" := TRUE;
+                       WebshopCategoryAssignedNewMain_LT.MODIFY;
+                     END;
+                   END;
+
+                   WebshopCategoryAssigned_LT.DELETE;
+                 UNTIL WebshopCategoryAssigned_LT.NEXT = 0;
+               END;
+
+               WebshopTextMgt_LC.DeleteWebshopDescriptions(DATABASE::"Webshop Category",
+                                                           "Webshop Channel Code",
+                                                           Code,
+                                                           '',
+                                                           ''
+                                                           );
+
+               WebshopMgt_GC.SetUpdateWebshopCategory("Webshop Channel Code",Code);
+             END;
+
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+             BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Webshopkategorie;
+               ENU=Webshop Category];
+    LookupPageID=Page5407563;
+    DrillDownPageID=Page5407563;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 2   ;   ;Code                ;Code10        ;OnValidate=BEGIN
+                                                                TESTFIELD("Webshop Channel Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Parent Category Code;Code10        ;TableRelation="Webshop Category".Code WHERE (Webshop Channel Code=FIELD(Webshop Channel Code));
+                                                   OnValidate=VAR
+                                                                WebshopCategory_LT@1117300000 : Record 5407546;
+                                                              BEGIN
+                                                                IF "Parent Category Code" <> '' THEN BEGIN
+                                                                  IF "Parent Category Code" = Code THEN
+                                                                    FIELDERROR("Parent Category Code");
+
+                                                                  WebshopCategory_LT.GET("Webshop Channel Code","Parent Category Code");
+                                                                  IF WebshopCategory_LT."Parent Category Code" = Code THEN
+                                                                    FIELDERROR(Code);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Mutterkategoriecode;
+                                                              ENU=Parent Category Code] }
+    { 6   ;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 7   ;   ;Path                ;Text100       ;CaptionML=[DEU=Pfad;
+                                                              ENU=Path];
+                                                   Editable=No }
+    { 8   ;   ;Level               ;Integer       ;CaptionML=[DEU=Level;
+                                                              ENU=Level] }
+    { 9   ;   ;Lowest Level        ;Boolean       ;CaptionML=[DEU=Niedrigstes Level;
+                                                              ENU=Lowest Level] }
+    { 10  ;   ;Hidden              ;Boolean       ;CaptionML=[DEU=Versteckt;
+                                                              ENU=Hidden] }
+    { 14  ;   ;Show Code           ;Text30        ;CaptionML=[DEU=Anzeigecode;
+                                                              ENU=Show Code] }
+    { 18  ;   ;Assignment Count    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Webshop Category Assigned" WHERE (Webshop Category Code=FIELD(Code),
+                                                                                                        Webshop Channel Code=FIELD(Webshop Channel Code)));
+                                                   CaptionML=[DEU=Anzahl Zuweisungen;
+                                                              ENU=Assignment Count];
+                                                   BlankZero=Yes;
+                                                   Description=Flow;
+                                                   Editable=No }
+    { 19  ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Table Translation".Text WHERE (Table ID=CONST(5407546),
+                                                                                                      Code=FIELD(Webshop Channel Code),
+                                                                                                      Code 2=FIELD(Code),
+                                                                                                      Line Type=CONST(Table ID),
+                                                                                                      Field No.=CONST(19)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=Flow;
+                                                   Editable=No }
+    { 20  ;   ;Meta Title          ;Text250       ;CaptionML=[DEU=Meta-Titel;
+                                                              ENU=Meta Title] }
+    { 21  ;   ;Meta Description    ;Text250       ;CaptionML=[DEU=Metabeschreibung;
+                                                              ENU=Meta Description] }
+    { 22  ;   ;Meta Tags           ;Text250       ;CaptionML=[DEU=Meta-Tags;
+                                                              ENU=Meta Tags] }
+    { 23  ;   ;Sorting Key         ;Code100       ;CaptionML=[DEU=Sortierschlüssel;
+                                                              ENU=Sorting Key];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Webshop Channel Code,Code               ;Clustered=Yes }
+    {    ;Webshop Channel Code,Parent Category Code }
+    {    ;Sorting Key                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50000 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+      WebshopMgt_GC@50001 : Codeunit 5407541;
+
+    PROCEDURE SetPathAndLevel@1117300000(VAR WebshopCategory_PT@1117300000 : Record 5407546);
+    VAR
+      WebshopCategory_LT@1117300001 : Record 5407546;
+      TextBuffer_L@1117300002 : Text[100];
+      Index_L@1117300003 : Integer;
+    BEGIN
+      WebshopCategory_PT.Path := '';
+      WebshopCategory_PT.Level := 0;
+
+      WebshopCategory_LT := WebshopCategory_PT;
+
+      REPEAT
+        WebshopCategory_PT.Path := WebshopCategory_LT.Code + '\' + WebshopCategory_PT.Path;
+        WebshopCategory_PT.Level := WebshopCategory_PT.Level + 1;
+
+        IF WebshopCategory_LT."Parent Category Code" <> '' THEN
+          WebshopCategory_LT.GET(WebshopCategory_LT."Webshop Channel Code",WebshopCategory_LT."Parent Category Code")
+        ELSE
+          CLEAR(WebshopCategory_LT);
+      UNTIL WebshopCategory_LT.Code = '';
+
+      IF WebshopCategory_PT."Parent Category Code"  <> '' THEN BEGIN
+        WebshopCategory_LT.GET(WebshopCategory_PT."Webshop Channel Code",WebshopCategory_PT."Parent Category Code");
+        IF WebshopCategory_LT."Lowest Level" THEN BEGIN
+          WebshopCategory_LT."Lowest Level" := FALSE;
+          WebshopCategory_LT.MODIFY;
+        END;
+      END;
+
+      WebshopCategory_LT.RESET;
+      WebshopCategory_LT.SETCURRENTKEY("Webshop Channel Code","Parent Category Code");
+      WebshopCategory_LT.SETRANGE("Webshop Channel Code",WebshopCategory_PT."Webshop Channel Code");
+      WebshopCategory_LT.SETRANGE("Parent Category Code",WebshopCategory_PT.Code);
+      WebshopCategory_PT."Lowest Level" := WebshopCategory_LT.ISEMPTY;
+
+      TextBuffer_L := WebshopCategory_PT.Path;
+      WebshopCategory_PT."Sorting Key" := WebshopCategory_PT."Webshop Channel Code";
+      REPEAT
+        WebshopCategory_PT."Sorting Key" := WebshopCategory_PT."Sorting Key" + COPYSTR(TextBuffer_L,1,STRPOS(TextBuffer_L,'\') - 1);
+        TextBuffer_L := COPYSTR(TextBuffer_L,STRPOS(TextBuffer_L,'\') + 1);
+      UNTIL STRPOS(COPYSTR(TextBuffer_L,1,STRLEN(WebshopCategory_PT.Path) - 1),'\') = 0;
+
+      WebshopCategory_PT."Show Code" := '';
+      IF WebshopCategory_PT.Level < 2 THEN BEGIN
+        WebshopCategory_PT."Show Code" := WebshopCategory_PT.Code;
+      END ELSE BEGIN
+        FOR Index_L := 1 TO WebshopCategory_PT.Level - 1 DO BEGIN
+          WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + '- ';
+        END;
+
+        WebshopCategory_PT."Show Code" := WebshopCategory_PT."Show Code" + WebshopCategory_PT.Code;
+      END;
+    END;
+
+    PROCEDURE GetCategoryDescriptionPath@1140020(WebshopCategory_PT@5079205 : Record 5407546) : Text[1024];
+    VAR
+      Language_LT@5079202 : Record 8;
+      TableTranslation_LT@5079201 : Record 5407544;
+      WebshopCategory_LT@5079200 : Record 5407546;
+      Text_L@5079203 : Text[1024];
+      Text01_L@5079204 : TextConst 'DEU=%1\%2;ENU=%1\%2';
+    BEGIN
+      // Pfad aus Kategoriebeschreibungen zusammenstellen
+      IF WebshopCategory_PT.Code = '' THEN BEGIN
+        EXIT('');
+      END;
+
+      CLEAR(Language_LT);
+      Language_LT.GetUserLanguage;
+
+      Language_LT.TESTFIELD(Code);
+
+      WebshopCategory_LT := WebshopCategory_PT;
+
+      REPEAT
+        CLEAR(TableTranslation_LT);
+
+        TableTranslation_LT.RESET;
+        TableTranslation_LT.SETRANGE("Table ID",DATABASE::"Webshop Category");
+        TableTranslation_LT.SETRANGE(Code,WebshopCategory_LT."Webshop Channel Code");
+        TableTranslation_LT.SETRANGE("Code 2",WebshopCategory_LT.Code);
+        TableTranslation_LT.SETRANGE("Language Code",Language_LT.Code);
+        TableTranslation_LT.SETRANGE("Line Type",TableTranslation_LT."Line Type"::"Table ID");
+        TableTranslation_LT.SETRANGE("Field No.",WebshopCategory_LT.FIELDNO(Description));
+
+        IF TableTranslation_LT.FINDFIRST THEN;
+
+        Text_L := STRSUBSTNO(Text01_L,TableTranslation_LT.Text,Text_L);
+
+        IF WebshopCategory_LT."Parent Category Code" <> '' THEN BEGIN
+          WebshopCategory_LT.GET(WebshopCategory_LT."Webshop Channel Code",WebshopCategory_LT."Parent Category Code");
+        END ELSE BEGIN
+          CLEAR(WebshopCategory_LT);
+        END;
+      UNTIL WebshopCategory_LT.Code = '';
+
+      Text_L := STRSUBSTNO(Text01_L,WebshopCategory_PT."Webshop Channel Code",Text_L);
+
+      EXIT(Text_L);
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

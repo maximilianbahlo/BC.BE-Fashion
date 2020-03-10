@@ -1,0 +1,1902 @@
+﻿OBJECT Codeunit 5407547 Webshop Change Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=15:44:38;
+    Version List=FN14.00,BC,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            WebshopChannel_LT@5079201 : Record 5407543;
+            HTTPSetup_LT@5079200 : Record 5407570;
+          BEGIN
+            // HandleWebshopChangeQueue(TRUE);   // für NAS
+            IF WebshopChannel_LT.FINDSET() THEN BEGIN
+              REPEAT
+                IF HTTPSetup_LT.GET(WebshopChannel_LT.Code) AND HTTPSetup_LT."Send HTTP-Requests" THEN BEGIN
+                  HandleWebshopChangeQueue(TRUE, HTTPSetup_LT.Code);   // für NAS
+                END;
+              UNTIL WebshopChannel_LT.NEXT = 0;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HTTPRequestCommand_GT@5079202 : Record 5407571;
+      HTTPSetup_GT@5079200 : Record 5407570;
+      EventJournalMgt_GC@5079203 : Codeunit 5407551;
+      Text001_G@5079201 : TextConst 'DEU=Der WebRequest hat einen Fehler zurückgegeben.;ENU=The web request has returned an error.';
+
+    PROCEDURE HandleWebshopChangeQueue@1117300001(ProgressBar_P@5079201 : Boolean;WebshopChannel_P@5079200 : Code[20]);
+    VAR
+      Text01_L@1117300003 : TextConst 'DEU=Sende Requests;ENU=Sending requests';
+      WebshopChangeQueue_LT@5079206 : Record 5407556;
+      HTTPSetup_LT@5079205 : Record 5407570;
+      DialogMgt_LC@5079204 : Codeunit 5232540;
+      NoOfRequest_L@5079203 : Integer;
+      NoOfRequestPerChannel_L@5079202 : Integer;
+      IntegerInMS_L@5079207 : Integer;
+      BreakTime_L@5079208 : Time;
+      FilterDateTimeBreak_L@5079209 : DateTime;
+    BEGIN
+      // offene Queue Einträge abarbeiten
+      WebshopChangeQueue_LT.RESET;
+      WebshopChangeQueue_LT.SETCURRENTKEY("Sent Count",Skip);
+      WebshopChangeQueue_LT.SETRANGE("Sent Count",0);
+      WebshopChangeQueue_LT.SETRANGE(Skip,FALSE);
+
+      IF WebshopChannel_P <> '' THEN
+        WebshopChangeQueue_LT.SETRANGE("Webshop Channel Code",WebshopChannel_P);
+
+      IF HTTPSetup_LT.GET(WebshopChannel_P) THEN BEGIN
+        NoOfRequestPerChannel_L := HTTPSetup_LT."Max No.of http request channel";
+
+        //BEDAV SF 22.03.16...Nicht die neu geschriebenen DS senden...
+        IF HTTPSetup_LT."Sleep Time between requests" > 0 THEN BEGIN
+
+          BreakTime_L := 000000T + HTTPSetup_LT."Sleep Time between requests";    //neue Zeit in Integer
+
+          IntegerInMS_L := TIME - BreakTime_L;       //aktuelle Zeit minus Pause abziehen
+          BreakTime_L := 000000T + IntegerInMS_L;    //neue Zeit
+
+          FilterDateTimeBreak_L := CREATEDATETIME(WORKDATE,BreakTime_L);
+          WebshopChangeQueue_LT.SETFILTER("Date Time",'..%1',FilterDateTimeBreak_L);
+        END;
+        //...BEDAV SF 22.03.16
+
+      END;
+      NoOfRequest_L := 0;
+
+      IF NOT WebshopChangeQueue_LT.FINDSET THEN BEGIN
+        EXIT;
+      END;
+
+      IF ProgressBar_P THEN
+        DialogMgt_LC.OpenDialog(WebshopChangeQueue_LT.COUNT,Text01_L);
+
+      REPEAT
+        IF ProgressBar_P THEN
+          DialogMgt_LC.UpdateDialog(0);
+        Process(WebshopChangeQueue_LT);
+        NoOfRequest_L += 1;
+      UNTIL (WebshopChangeQueue_LT.NEXT = 0) OR (NoOfRequest_L >= NoOfRequestPerChannel_L);
+
+      IF ProgressBar_P THEN
+        DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE Process@50000(WebshopChangeQueue_PT@5079200 : Record 5407556);
+    VAR
+      HTTPSetup_LT@5079232 : Record 5407570;
+      WebshopChangeQueue_LT@5079231 : Record 5407556;
+      Item_LT@5079230 : Record 27;
+      ItemLedgerEntry_LT@5079229 : Record 32;
+      SalesHeader_LT@5079228 : Record 36;
+      SalesHeaderArchive_LT@5079227 : Record 5107;
+      SalesLine_LT@5079224 : Record 37;
+      ItemVariant_LT@5079223 : Record 5401;
+      DynamicAttribute_LT@5079222 : Record 5407548;
+      DynamicAttribute_LTT@5079221 : TEMPORARY Record 5407548;
+      WebshopCategory_LT@5079220 : Record 5407546;
+      WebshopCategory_LTT@5079219 : TEMPORARY Record 5407546;
+      Contact_LT@5079218 : Record 5050;
+      Contact_LTT@5079217 : TEMPORARY Record 5050;
+      ReturnReceiptLine_LT@5079216 : Record 6661;
+      SalesCrMemoLine_LT@5079213 : Record 115;
+      WebshopDailySalesPrice_LT@5079212 : Record 5407558;
+      PostedWhseShipmentHeader_LT@5079211 : Record 7322;
+      WebshopAvailability_LT@5079209 : Record 5407573;
+      WebshopDocumentHeader_LT@5079205 : Record 5407560;
+      WebshopDocumentHeaderArch_LT@5079204 : Record 5407562;
+      Location_LT@5079203 : Record 14;
+      FreeTextAttribute_LT@5079202 : Record 5407552;
+      FreeTextAttribute_LTT@5079201 : TEMPORARY Record 5407552;
+      WebshopChannel_LT@5079215 : Record 5407543;
+      SalesInvoiceLine_LT@5079236 : Record 113;
+      RecordRef_LRR@5079206 : RecordRef;
+      BLOBTextEditMgt_LC@5079207 : Codeunit 5407543;
+      Option_L@5079226 : 'Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation';
+      PriceOption_L@5079210 : 'Debitor,Debitorenpreisgruppe,Alle Debitoren,Kampagne';
+      Code_L@5079225 : Code[20];
+      DateTime_L@5079234 : DateTime;
+      Successfull_L@5079233 : Boolean;
+      Response_L@5079208 : BigText;
+      Text01_L@5079214 : TextConst 'DEU=Request %1 ist nicht bekannt.;ENU=Request %1 is unknown.';
+      ResponseText_L@5079235 : Text[10];
+    BEGIN
+      // todo Successfull_L := VERARBEITUNG(WebshopChangeQueue_PT);
+      // Request senden
+      HTTPSetup_GT.GET(WebshopChangeQueue_PT."Webshop Channel Code");
+      // STATT:HTTPSetup_GT.GET;
+
+      CLEAR(WebshopChangeQueue_LT);
+
+      IF HTTPSetup_GT."Sleep Time between requests" <= 0 THEN BEGIN //BEDAv SF 22.03.16
+        WebshopChangeQueue_LT.LOCKTABLE;
+        WebshopChangeQueue_LT.FINDLAST;
+      END; //BEDAV SF 22.03.16
+
+      WebshopChangeQueue_PT.GET(WebshopChangeQueue_PT."Entry No.");
+      WebshopChangeQueue_PT.TESTFIELD(Request);
+      WebshopChangeQueue_PT.TESTFIELD(Skip,FALSE);
+
+      // Prüfen und Holen der Daten
+      CASE WebshopChangeQueue_PT."Table ID" OF
+        // 14
+        DATABASE::Location : BEGIN
+          Item_LT.GET(WebshopChangeQueue_PT.Code);
+        END;
+        // 27
+        DATABASE::Item : BEGIN
+          Item_LT.GET(WebshopChangeQueue_PT.Code);  // muss existieren
+        END;
+        // 32
+        DATABASE::"Item Ledger Entry" : BEGIN
+          ItemLedgerEntry_LT.RESET;
+          EVALUATE(ItemLedgerEntry_LT."Entry No.",WebshopChangeQueue_PT.Code);
+          ItemLedgerEntry_LT.FIND('=');  // muss existieren
+        END;
+        // 36
+        DATABASE::"Sales Header" : BEGIN
+          BEGIN
+            SalesHeader_LT.RESET;
+            EVALUATE(SalesHeader_LT."Document Type",WebshopChangeQueue_PT.Code);
+            SalesHeader_LT."No." := WebshopChangeQueue_PT."Code 2";
+
+            IF NOT SalesHeader_LT.FIND('=') THEN BEGIN
+              SalesHeaderArchive_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+              SalesHeaderArchive_LT.SETRANGE("No.",SalesHeader_LT."No.");
+
+              SalesHeaderArchive_LT.FINDLAST; // muss existieren
+              SalesHeader_LT.TRANSFERFIELDS(SalesHeaderArchive_LT);
+            END;
+          END;
+        END;
+        // 37
+        DATABASE::"Sales Line" : BEGIN
+
+          EVALUATE(Option_L,WebshopChangeQueue_PT.Code);
+          EVALUATE(Code_L,WebshopChangeQueue_PT."Code 2");
+
+          SalesLine_LT.SETRANGE("Document Type",Option_L);
+          SalesLine_LT.SETRANGE("Document No.",Code_L);
+          SalesLine_LT.FIND('-');
+        END;
+        // 5401
+        DATABASE::"Item Variant" : BEGIN
+          ItemVariant_LT.GET(WebshopChangeQueue_PT.Code,WebshopChangeQueue_PT."Code 2");  // muss existieren
+        END;
+
+        DATABASE::"Dynamic Attribute": BEGIN
+          IF DynamicAttribute_LT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+            IF NOT DynamicAttribute_LTT.GET(DynamicAttribute_LT.Code) THEN BEGIN
+              DynamicAttribute_LTT.INIT;
+              DynamicAttribute_LTT.Code := DynamicAttribute_LT.Code;
+              DynamicAttribute_LTT.INSERT;
+            END;
+          END ELSE BEGIN
+            //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
+            IF NOT DynamicAttribute_LTT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+              DynamicAttribute_LTT.INIT;
+              DynamicAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
+              DynamicAttribute_LTT.INSERT;
+            END;
+          END;
+        END;
+
+        DATABASE:: "Free Text Attribute" : BEGIN
+          IF FreeTextAttribute_LT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+            IF NOT FreeTextAttribute_LTT.GET(DynamicAttribute_LT.Code) THEN BEGIN
+              FreeTextAttribute_LTT.INIT;
+              FreeTextAttribute_LTT.Code := FreeTextAttribute_LT.Code;
+              FreeTextAttribute_LTT.INSERT;
+            END;
+          END ELSE BEGIN
+            //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
+            IF NOT FreeTextAttribute_LTT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+              FreeTextAttribute_LTT.INIT;
+              FreeTextAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
+              FreeTextAttribute_LTT.INSERT;
+            END;
+          END;
+        END;
+
+        DATABASE::"Webshop Category" :BEGIN
+          IF WebshopCategory_LT.GET(WebshopChangeQueue_PT."Webshop Channel Code",WebshopChangeQueue_PT.Code) THEN BEGIN
+            IF NOT WebshopCategory_LTT.GET(WebshopChangeQueue_PT."Webshop Channel Code",WebshopCategory_LT.Code) THEN  BEGIN
+              WebshopCategory_LTT.INIT;
+              WebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
+              WebshopCategory_LTT.Code :=WebshopCategory_LT.Code;
+              WebshopCategory_LTT.INSERT;
+            END;
+          END ELSE BEGIN
+            //Falls Marke gelöscht
+            IF NOT WebshopCategory_LTT.GET(WebshopChangeQueue_PT."Webshop Channel Code",WebshopChangeQueue_PT.Code) THEN  BEGIN
+              WebshopCategory_LTT.INIT;
+              WebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
+              WebshopCategory_LTT.Code :=WebshopChangeQueue_PT.Code;
+              WebshopCategory_LTT.INSERT;
+            END;
+          END;
+        END;
+
+        DATABASE::Contact :BEGIN
+          IF Contact_LT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+            IF NOT Contact_LTT.GET(Contact_LT."No.") THEN  BEGIN
+              Contact_LTT.INIT;
+              Contact_LTT."No." :=Contact_LT."No.";
+              Contact_LTT.INSERT;
+            END;
+          END ELSE BEGIN
+            // Falls Kontakt gelöscht wurde
+            IF NOT Contact_LTT.GET(WebshopChangeQueue_PT.Code) THEN  BEGIN
+              Contact_LTT.INIT;   Contact_LT.INIT;
+              Contact_LTT."No." :=WebshopChangeQueue_PT.Code;
+              Contact_LTT.INSERT;
+            END;
+          END;
+        END;
+
+        DATABASE::"Return Receipt Line":BEGIN
+          ReturnReceiptLine_LT.RESET;
+
+          EVALUATE(Code_L,WebshopChangeQueue_PT.Code);
+          ReturnReceiptLine_LT.SETRANGE("Document No.",Code_L);
+          ReturnReceiptLine_LT.SETFILTER(Type,'<>%1',ReturnReceiptLine_LT.Type :: " ");
+          ReturnReceiptLine_LT.FIND('-');
+        END;
+
+        {
+        // TODO
+        DATABASE::Voucher: BEGIN
+          Voucher_LT.GET(WebshopChangeQueue_PT.Code);
+        END;
+
+        DATABASE::"Discount Reason": BEGIN
+          DiscountReason_LT.GET(WebshopChangeQueue_PT.Code);
+        END;
+        }
+
+        DATABASE::"Sales Cr.Memo Line":BEGIN
+          SalesCrMemoLine_LT.RESET;
+
+          EVALUATE(Code_L,WebshopChangeQueue_PT.Code);
+          SalesCrMemoLine_LT.SETRANGE("Document No.",Code_L);
+          SalesCrMemoLine_LT.SETFILTER(Type,'<>%1',SalesCrMemoLine_LT.Type :: " ");
+          SalesCrMemoLine_LT.FIND('-');
+        END;
+
+        DATABASE::"Webshop Daily Sales Price":BEGIN
+          // EVALUATE(PriceOption_L, WebshopChangeQueue_PT."Code 2");
+          WebshopDailySalesPrice_LT.RESET;
+          WebshopDailySalesPrice_LT.SETRANGE("Item No.",WebshopChangeQueue_PT.Code);
+          WebshopDailySalesPrice_LT.SETRANGE("Webshop Channel Code",WebshopChangeQueue_PT."Webshop Channel Code");
+          // WebshopDailySalesPrice_LT.SETRANGE("Sales Type",PriceOption_L);
+          // WebshopDailySalesPrice_LT.SETRANGE("Sales Code",WebshopChangeQueue_PT."Code 3");
+          WebshopDailySalesPrice_LT.FINDSET;
+        END;
+
+        // Gebuchter WA
+        DATABASE::"Posted Whse. Shipment Line" : BEGIN
+          BEGIN
+            PostedWhseShipmentHeader_LT.GET(WebshopChangeQueue_PT.Code);
+          END;
+        END;
+
+        DATABASE::"Webshop Availability":
+          BEGIN
+            WebshopAvailability_LT.RESET;
+            WebshopAvailability_LT.SETRANGE("Webshop Channel Code",WebshopChangeQueue_PT."Webshop Channel Code");
+            WebshopAvailability_LT.SETRANGE("Item No.",WebshopChangeQueue_PT.Code);
+            WebshopAvailability_LT.FINDSET;
+          END;
+
+        DATABASE::"Webshop Document Header" :
+          BEGIN
+            IF NOT WebshopDocumentHeader_LT.GET(WebshopChangeQueue_PT.Code) THEN BEGIN
+              WebshopDocumentHeaderArch_LT.GET(WebshopChangeQueue_PT.Code);
+              WebshopDocumentHeader_LT.TRANSFERFIELDS(WebshopDocumentHeaderArch_LT);
+            END;
+          END;
+
+        //BEDAV bf SF 11.09.15...
+        DATABASE::"Sales Invoice Line":BEGIN
+          SalesInvoiceLine_LT.RESET;
+
+          EVALUATE(Code_L,WebshopChangeQueue_PT.Code);
+          SalesInvoiceLine_LT.SETRANGE("Document No.",Code_L);
+          SalesInvoiceLine_LT.SETFILTER(Type,'<>%1',SalesInvoiceLine_LT.Type :: " ");
+          SalesInvoiceLine_LT.FIND('-');
+        END;
+        //...BEDAv bf SF 11.09.15
+
+      // hier weitere Prüfungen
+      END;
+
+
+      // Request senden
+      HTTPSetup_GT.GET(WebshopChangeQueue_PT."Webshop Channel Code");
+      //STATT:HTTPSetup_GT.GET;
+
+      Successfull_L := FALSE;
+
+      CASE WebshopChangeQueue_PT.Request OF
+        // Artikel
+        HTTPSetup_GT."Update Item Command" : BEGIN
+          Successfull_L := Send_UpdateItem(Item_LT,Response_L);
+        END;
+        // Bestand
+        HTTPSetup_GT."Update Stock Command": BEGIN
+          Successfull_L := Send_UpdateStock(ItemLedgerEntry_LT,Response_L);
+        END;
+
+        // Bestand/Verfüg Dokument
+        HTTPSetup_GT."Update Stock Doc. Command": BEGIN
+          Successfull_L := Send_UpdateStockFromDocument(WebshopAvailability_LT,Response_L);
+        END;
+
+        // Preis
+        HTTPSetup_GT."Update Price Command": BEGIN
+          Successfull_L := Send_UpdatePrice(WebshopDailySalesPrice_LT,Response_L);
+        END;
+
+        // Dyn. Attribute
+        HTTPSetup_GT."Update Dyn.Attribute Command": BEGIN
+          Successfull_L := Send_UpdateDynamicAttribut(DynamicAttribute_LTT,Response_L);
+        END;
+
+        // Freitextattribute
+        HTTPSetup_GT."Update Freetext Attr. Command": BEGIN
+          Successfull_L := Send_UpdateFreetextAttribut(FreeTextAttribute_LTT,Response_L);
+        END;
+
+        // Store Kategorien
+        HTTPSetup_GT."Update Store Category Command": BEGIN
+          Successfull_L := Send_UpdateWebshopCategory(WebshopCategory_LTT,Response_L);
+        END;
+
+        // Kontakt
+        HTTPSetup_GT."Update Contact Command": BEGIN
+          Successfull_L := Send_UpdateContact(Contact_LTT,Response_L);
+        END;
+
+        // Verkauf Storno
+        HTTPSetup_GT."Update Sale Cancel Command": BEGIN
+          Successfull_L := Send_UpdateSaleCancel(SalesLine_LT,Response_L);
+        END;
+
+        // Verkauf Storno reaktivieren
+        HTTPSetup_GT."Update Sale Cancel Res.Command": BEGIN
+          Successfull_L := Send_UpdateSaleCancelReset(SalesLine_LT,Response_L);
+        END;
+
+        // Verkaufsreklamation
+        HTTPSetup_GT."Update Sale Return Command": BEGIN
+          Successfull_L := Send_UpdateSaleReturn(ReturnReceiptLine_LT,Response_L);
+        END;
+
+        {
+        // TODO
+        // Gutschein
+        HTTPSetup_GT."Update Voucher Command": BEGIN
+          Successfull_L := Send_UpdateVoucher(Voucher_LT,Response_L);
+        END;
+
+        // Rabatt
+        HTTPSetup_GT."Update Discount Reason Command": BEGIN
+          Successfull_L := Send_UpdateDiscountReason(DiscountReason_LT,Response_L);
+        END;
+        }
+
+        // Gutschriftsbuchung
+        HTTPSetup_GT."Update CreditMemo Post Command": BEGIN
+          Successfull_L := Send_UpdateCreditMemoPost(SalesCrMemoLine_LT,Response_L);
+        END;
+
+        // geb. WA
+        HTTPSetup_GT."Update Sale Shipped Command": BEGIN
+          Successfull_L := Send_UpdatePostedWhseShipment(PostedWhseShipmentHeader_LT,Response_L);
+        END;
+
+        // verarbeiteter Beleg
+        HTTPSetup_GT."Update Web Doc Process Command": BEGIN
+          Successfull_L := Send_UpdateWebDocProcessed(WebshopDocumentHeader_LT,Response_L);
+        END;
+
+        HTTPSetup_GT."Update Location Command": BEGIN
+          Successfull_L := Send_UpdateLocation(Location_LT,Response_L);
+        END;
+
+        //BEDAV bf SF 11.09.15...
+        // geb. Rechnung
+        HTTPSetup_GT."Update Sale Invoiced Command": BEGIN
+          Successfull_L := Send_UpdateSalesInvoiced(SalesInvoiceLine_LT,Response_L);
+        END;
+        //...BEDAV bf SF 11.09.15
+
+
+        // hier Anpassung bei weiteren Requests
+
+        ELSE BEGIN
+          ERROR(Text01_L,WebshopChangeQueue_PT.Request);
+        END;
+      END;
+
+
+      IF Successfull_L THEN BEGIN
+        // erfolgreiche Verarbeitung festhalten
+
+        //Wenn Shop eine Response zurück schickt, welche am Kanal übereinstimmt, dann wird die Erfolgsmeldung geschrieben
+        WebshopChannel_LT.GET(WebshopChangeQueue_PT."Webshop Channel Code");
+        Response_L.GETSUBTEXT(ResponseText_L,1,MAXSTRLEN(WebshopChannel_LT."Successful Response"));
+        IF (WebshopChannel_LT."Successful Response" = ResponseText_L) OR (WebshopChannel_LT."Successful Response"='') THEN BEGIN
+
+          WebshopChangeQueue_PT."Sent Count" := WebshopChangeQueue_PT."Sent Count" + 1;
+          DateTime_L := CURRENTDATETIME;
+          WebshopChangeQueue_PT."Last Date Sent" := DT2DATE(DateTime_L);
+          WebshopChangeQueue_PT."Last Time Sent" := DT2TIME(DateTime_L);
+        END;
+
+        // Response vermerken
+        RecordRef_LRR.GETTABLE(WebshopChangeQueue_PT);
+        BLOBTextEditMgt_LC.TextToBlob(RecordRef_LRR,WebshopChangeQueue_PT.FIELDNO(Response),Response_L,FALSE,TRUE);
+        RecordRef_LRR.SETTABLE(WebshopChangeQueue_PT);
+
+        WebshopChangeQueue_PT.MODIFY;
+      END;
+
+      COMMIT;
+    END;
+
+    PROCEDURE "--- Create Webshop Change Queue ---"@50005();
+    BEGIN
+    END;
+
+    PROCEDURE CreateQueue_UpdateItem@50006(Item_PT@50000 : Record 27;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Item Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Item Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::Item;
+      WebshopChangeQueue_LT.Code := Item_PT."No.";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Item Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateStock@50008(ItemLedgerEntry_PT@50000 : Record 32;WebshopChannel_P@50003 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      Item_LT@50002 : Record 27;
+      HTTPSetup_LT@50004 : Record 5407570;
+    BEGIN
+      Item_LT.GET(ItemLedgerEntry_PT."Item No.");
+      IF NOT Item_LT."Webshop Item" THEN
+        EXIT;
+
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Stock Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Stock Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Item Ledger Entry";
+      WebshopChangeQueue_LT.Code := FORMAT(ItemLedgerEntry_PT."Entry No.");
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Stock Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateSalesPrice@50010(WebshopChannel_P@50000 : Code[20];Item_PT@50002 : Record 27);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Price Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Price Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE :: "Webshop Daily Sales Price";
+      WebshopChangeQueue_LT.Code := Item_PT."No.";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Price Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateWebshopCategory@50017(WebshopCategory_PT@50000 : Record 5407546);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50002 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopCategory_PT."Webshop Channel Code");
+      IF HTTPSetup_LT."Activate StoreCategory Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Store Category Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Webshop Category";
+      WebshopChangeQueue_LT.Code := WebshopCategory_PT.Code;
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopCategory_PT."Webshop Channel Code";
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Store Category Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateDynamicAttribute@50013(WebshopChannel_P@50002 : Code[20];DynamicAttribute_PT@50000 : Record 5407548);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Dyn.Attribute Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Dyn.Attribute Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Dynamic Attribute";
+      WebshopChangeQueue_LT.Code := DynamicAttribute_PT.Code;
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Dyn.Attribute Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateFreeTextAttribute@50021(WebshopChannel_P@50002 : Code[20];FreeTextAttribute_PT@50000 : Record 5407552);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Freetext Attr.Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Freetext Attr. Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Free Text Attribute";
+      WebshopChangeQueue_LT.Code := FreeTextAttribute_PT.Code;
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Freetext Attr. Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateLocation@50003(WebshopChannel_P@50002 : Code[20];Location_PT@50000 : Record 14);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Location Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Location Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::Location;
+      WebshopChangeQueue_LT.Code := Location_PT.Code;
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Location Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateBrand@50015(WebshopChannel_P@50002 : Code[20];Brand_PT@50000 : Record 5079226);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Brand Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Brand Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::Brand;
+      WebshopChangeQueue_LT.Code := Brand_PT.Code;
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Brand Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateContact@50023(WebshopChannel_P@50002 : Code[20];Contact_PT@50000 : Record 5050);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Contact Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Contact Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::Contact;
+      WebshopChangeQueue_LT.Code := Contact_PT."No.";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Contact Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateWebDocProcessed@50002(WebshopDocumentHeader_LT@50000 : Record 5407560;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Web Doc Process Req." THEN
+        HTTPSetup_LT.TESTFIELD("Update Web Doc Process Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Webshop Document Header";
+      WebshopChangeQueue_LT.Code := WebshopDocumentHeader_LT."No.";
+      WebshopChangeQueue_LT."Code 2" := '';
+      WebshopChangeQueue_LT."Code 3" := '';
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Web Doc Process Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateSalesLineCancel@50024(SalesLine_PT@50000 : Record 37;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Sales Cancel Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Sale Cancel Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Sales Line";
+      WebshopChangeQueue_LT.Code := FORMAT(SalesLine_PT."Document Type");
+      WebshopChangeQueue_LT."Code 2" := SalesLine_PT."Document No.";
+      // WebshopChangeQueue_LT."Code 3" := FORMAT(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateSalesLineResetCancel@50025(SalesLine_PT@50000 : Record 37;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo        // Trennung zu Cancel über Sendeart
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate SaleCancReset Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Sale Cancel Res.Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Sales Line";
+      WebshopChangeQueue_LT.Code := FORMAT(SalesLine_PT."Document Type");
+      WebshopChangeQueue_LT."Code 2" := SalesLine_PT."Document No.";
+      // WebshopChangeQueue_LT."Code 3" := FORMAT(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Res.Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateShip@50026(PostedWhseShipmentLine_PT@50000 : Record 7323;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Sale Shipped Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Sale Shipped Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Posted Whse. Shipment Line";
+      WebshopChangeQueue_LT.Code := PostedWhseShipmentLine_PT."No.";
+      // WebshopChangeQueue_LT."Code 2" := FORMAT(PostedWhseShipmentLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Shipped Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateInvoice@63000(SalesInvoiceLine_PT@50000 : Record 113;WebshopChannel_P@50002 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      //BEDAV bf SF 11.09.15
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Sale Invoiced Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Sale Invoiced Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Sales Invoice Line";
+      WebshopChangeQueue_LT.Code := SalesInvoiceLine_PT."Document No.";
+      // WebshopChangeQueue_LT."Code 2" := FORMAT(SalesInvoiceLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Invoiced Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateReturn@50027(ReturnReceiptLine_PT@50000 : Record 6661;WebshopChannel_P@50001 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50002 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Sale Return Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Sale Return Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Return Receipt Line";
+      WebshopChangeQueue_LT.Code := ReturnReceiptLine_PT."Document No.";
+      // WebshopChangeQueue_LT."Code 2" := FORMAT(ReturnReceiptLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Return Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateCrMemo@50028(SalesCrMemoLine_PT@50000 : Record 115;WebshopChannel_P@50001 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50002 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      // todo
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Credit Memo Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update CreditMemo Post Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Sales Cr.Memo Line";
+      WebshopChangeQueue_LT.Code := SalesCrMemoLine_PT."Document No.";
+      // WebshopChangeQueue_LT."Code 2" := FORMAT(SalesCrMemoLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update CreditMemo Post Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateQueue_UpdateVoucher@50029(WebshopChannel_P@5079201 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50002 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      {
+      // todo
+      // zweiten Parameter Voucher_PT wieder einbauen
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Voucher Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Voucher Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::Voucher;
+      WebshopChangeQueue_LT.Code := Voucher_PT."Voucher No.";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Voucher Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+      }
+    END;
+
+    PROCEDURE CreateQueue_UpdateDiscountReason@50030(WebshopChannel_P@50001 : Code[20]);
+    VAR
+      WebshopChangeQueue_LT@50002 : Record 5407556;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      {
+      // todo
+      // zweiten Parameter DiscountReason_PT wieder einbauen
+      HTTPSetup_LT.GET(WebshopChannel_P);
+      IF HTTPSetup_LT."Activate Disc.Reason Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Discount Reason Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Discount Reason";
+      WebshopChangeQueue_LT.Code := DiscountReason_PT."Discount Code";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Discount Reason Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+      }
+    END;
+
+    PROCEDURE CreateQueue_UpdateStockFromDocument@66003(WebshopAvailability_PT@50000 : Record 5407573);
+    VAR
+      WebshopChangeQueue_LT@50001 : Record 5407556;
+      Item_LT@50002 : Record 27;
+      HTTPSetup_LT@50003 : Record 5407570;
+    BEGIN
+      Item_LT.GET(WebshopAvailability_PT."Item No.");
+
+      IF NOT Item_LT."Webshop Item" THEN
+        EXIT;
+
+      HTTPSetup_LT.GET(WebshopAvailability_PT."Webshop Channel Code");
+      IF HTTPSetup_LT."Activate Stock Doc. Request" THEN
+        HTTPSetup_LT.TESTFIELD("Update Stock Doc. Command")
+      ELSE
+        EXIT;
+
+
+      WebshopChangeQueue_LT.INIT;
+      WebshopChangeQueue_LT."Table ID" := DATABASE::"Webshop Availability";
+      WebshopChangeQueue_LT.Code := WebshopAvailability_PT."Item No.";
+      // WebshopChangeQueue_LT."Code 2" := WebshopAvailability_PT."Item Variant";
+      WebshopChangeQueue_LT."Webshop Channel Code" := WebshopAvailability_PT."Webshop Channel Code";
+      WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Stock Doc. Command";
+      WebshopChangeQueue_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE "--- HTTPRequests ---"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE Send_UpdateItem@5079204(Item_PT@1119402000 : Record 27;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HTTPSetup_LT@66000 : Record 5407570;
+      HttpWebRequestMgt_LC@5079203 : Codeunit 1297;
+      InStream_L@5079204 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@5079202 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := Item_PT."No.";
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Item Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Item Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Item Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Item Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateStock@5079207(ItemLedgerEntry_PT@1119402000 : Record 32;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079201 : Codeunit 1297;
+      InStream_L@5079202 : InStream;
+      HttpMethod_L@5079203 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := ItemLedgerEntry_PT."Item No.";
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Stock Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Stock Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Stock Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Stock Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdatePrice@5079210(WebshopDailySalesPrice_PT@1119402000 : Record 5407558;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HttpMethod_L@1119402001 : 'GET,POST';
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := WebshopDailySalesPrice_PT."Item No.";
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Price Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Price Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Price Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Price Command");
+
+
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateDynamicAttribut@5079214(DynamicAttribute_PT@50001 : Record 5407548;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079201 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079202 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := DynamicAttribute_PT.Code;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Dyn.Attribute Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Dyn.Attribute Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests"  AND HTTPSetup_GT."Activate Dyn.Attribute Request"
+
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD(HTTPSetup_GT."Update Freetext Attr. Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateFreetextAttribut@50007(FreeTextAttribute_PT@50001 : Record 5407552;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := FreeTextAttribute_PT.Code;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Freetext Attr. Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Freetext Attr. Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests"  AND
+         HTTPSetup_GT."Activate Freetext Attr.Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Freetext Attr. Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateWebshopCategory@5079212(WebshopCategory_PTT@1119402000 : Record 5407546;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      CLEAR(Response_P);
+      Parameter_L := WebshopCategory_PTT.Code;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,HTTPSetup_GT,HTTPSetup_GT."Update Store Category Command",Parameter_L);
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Store Category Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate StoreCategory Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Store Category Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateContact@5079215(Contact_PTT@1119402000 : Record 5050;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      Parameter_L := {'/Contact/' +}   Contact_PTT."No.";
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Contact Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Contact Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;     //Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Contact Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Contact Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateLocation@50009(Location_PTT@1119402000 : TEMPORARY Record 14;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      Parameter_L := {'/Contact/' +}   Location_PTT.Code;
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Location Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Location Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Contact Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Location Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateWebDocProcessed@50001(WebshopDocumentHeader_PT@1119402000 : Record 5407560;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
+      //Parameter_L := WebshopDocumentHeader_PT.orderId;
+      Parameter_L := GetCorrectionSourceNo(WebshopDocumentHeader_PT.orderId);
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Web Doc Process Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Web Doc Process Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Web Doc Process Req."
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Web Doc Process Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateSaleCancel@5079218(SalesLine_PT@1119402000 : Record 37;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,CancelReason,Date
+      //Parameter_L := SalesLine_PT."Document No.";   //
+      Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Cancel Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Cancel Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Sales Cancel Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Cancel Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateSaleCancelReset@5079219(SalesLine_PT@1119402000 : Record 37;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
+      //Parameter_L := SalesLine_PT."Document No.";
+      Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Cancel Res.Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Cancel Res.Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate SaleCancReset Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Cancel Res.Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateSaleShipped@5079220(SalesLine_PT@1119402000 : Record 37;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      ERROR('wird nicht mehr verwendet, da Request pro GWA versendet wird!');
+      Parameter_L := '/Order_LineNo_Shipped/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Shipped Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Shipped Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Sale Shipped Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Shipped Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateSaleReturn@5079224(ReturnReceiptLine_PT@1119402000 : Record 6661;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_Return/' + ReturnReceiptLine_PT."Document No." + FORMAT(ReturnReceiptLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
+      //Parameter_L := ReturnReceiptLine_PT."Returned Sales Order No.";
+      Parameter_L := GetCorrectionSourceNo(ReturnReceiptLine_PT."Returned Sales Order No.");
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Return Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Return Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Sale Return Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Return Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateVoucher@5079225(VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HttpMethod_L@1119402001 : 'GET,POST';
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      {
+      // TODO
+      // ersten Parameter Voucher_PT wieder einbauen
+      Parameter_L := {'/Voucher/' +} Voucher_PT."Voucher No.";
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Voucher Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Voucher Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Voucher Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Voucher Command");
+
+        HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
+                                                     + HTTPRequestCommand_GT."Request Command"
+                                                     + Parameter_L
+                                                     ,Response_P
+                                                     ,HTTPSetup_GT."HTTP-Request User"
+                                                     ,HTTPSetup_GT."HTTP-Request Password"
+                                                     ,HTTPSetup_GT."HTTP-Request BasicAuth"
+                                                     ,HttpMethod_L::GET);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+      }
+    END;
+
+    PROCEDURE Send_UpdateDiscountReason@5079226(VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HttpMethod_L@1119402001 : 'GET,POST';
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      {
+      // TODO
+      // ersten Parameter DiscountReason_PT wieder einbauen
+      Parameter_L := {'/DiscountReason/' +} DiscountReason_PT."Discount Code";
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Discount Reason Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Discount Reason Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   //  Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Disc.Reason Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Discount Reason Command");
+
+        HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
+                                                     + HTTPRequestCommand_GT."Request Command"
+                                                     + Parameter_L
+                                                     ,Response_P
+                                                     ,HTTPSetup_GT."HTTP-Request User"
+                                                     ,HTTPSetup_GT."HTTP-Request Password"
+                                                     ,HTTPSetup_GT."HTTP-Request BasicAuth"
+                                                     ,HttpMethod_L::GET);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+      }
+    END;
+
+    PROCEDURE Send_UpdateCreditMemoPost@5079230(SalesCrMemoLine_PT@1119402000 : Record 115;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_creditMemp/' + SalesCrMemoLine_PT."Document No." + FORMAT(SalesCrMemoLine_PT."Line No.") ; // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
+      //Parameter_L := SalesCrMemoLine_PT."Returned Sales Order No.";
+      Parameter_L := GetCorrectionSourceNo(SalesCrMemoLine_PT."Returned Sales Order No.");
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update CreditMemo Post Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update CreditMemo Post Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Credit Memo Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update CreditMemo Post Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdatePostedWhseShipment@5079235(PostedWhseShipmentHeader_LT@1119402000 : Record 7322;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      // Parameter_L := '/Order_LineNo_Shipped/' + PostedWhseShipmentHeader_LT."Source No.";
+      //Parameter_L := PostedWhseShipmentHeader_LT."Source No.";
+      Parameter_L := GetCorrectionSourceNo(PostedWhseShipmentHeader_LT."Source No.");
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Shipped Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Shipped Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Sale Shipped Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Shipped Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateSalesInvoiced@63005(SalesInvoiceLine_PT@1119402000 : Record 113;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      //BEDAV bf SF 11.09.15
+      Parameter_L := GetCorrectionSourceNo(SalesInvoiceLine_PT."Order No.");
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Sale Invoiced Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Sale Invoiced Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Sale Invoiced Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Sale Invoiced Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Send_UpdateStockFromDocument@66005(WebshopAvailability_PT@1119402000 : Record 5407573;VAR Response_P@50000 : BigText) : Boolean;
+    VAR
+      HTTPRequestEventJournal_LT@1117300000 : Record 5407572;
+      HttpWebRequestMgt_LC@5079202 : Codeunit 1297;
+      InStream_L@5079203 : InStream;
+      HttpMethod_L@5079201 : 'GET,POST';
+      Parameter_L@1117300001 : Text[1024];
+      ErrorText_L@5079200 : Text[250];
+    BEGIN
+      Parameter_L := {'/artnum_Stock/' +} WebshopAvailability_PT."Item No.";
+
+      // HTTPSetup_GT.GET;
+      EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
+                                                        HTTPSetup_GT,
+                                                        HTTPSetup_GT."Update Stock Doc. Command",
+                                                        Parameter_L);
+
+      HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Stock Doc. Command");
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+
+      IF HTTPSetup_GT."Send HTTP-Requests" AND
+         HTTPSetup_GT."Activate Stock Doc. Request"
+      THEN BEGIN
+
+        HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
+        HTTPSetup_GT.TESTFIELD("Update Stock Doc. Command");
+
+        HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
+        HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User",HTTPSetup_GT."HTTP-Request Password");
+        HttpWebRequestMgt_LC.SetMethod('GET');
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        IF NOT HttpWebRequestMgt_LC.GetResponseStream(InStream_L) THEN
+          ERROR(Text001_G);
+        InStream_L.READ(Response_P);
+      END;
+
+      EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+
+      IF HTTPSetup_GT."COMMIT Befor Send" THEN
+        COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "###Komfort###"@66000();
+    BEGIN
+    END;
+
+    PROCEDURE CopyHTTPSetupToOtherChannel@66001(SourceHTTPSetup_PT@66000 : Record 5407570);
+    VAR
+      WebshopChannel_LT@66001 : Record 5407543;
+      WebshopChannel_LP@66002 : Page 5407559;
+      Text001_L@66003 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
+      Text002_L@66004 : TextConst 'DEU=Wollen Sie für die markierten Kanäle %1 die HTTP Einrichtung übernehmen?\Fortfahren.;ENU=Do you want to copy the http Setup for the marked Webshopchannels %1?\Continue.';
+      HTTPSetup_LT@66005 : Record 5407570;
+      Text003_L@66006 : TextConst 'DEU=Kopieren abgeschlossen.;ENU=Copying finished.';
+    BEGIN
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.SETFILTER(Code,'<>%1',SourceHTTPSetup_PT.Code);
+
+      CLEAR(WebshopChannel_LP);
+      WebshopChannel_LP.LOOKUPMODE(TRUE);
+      WebshopChannel_LP.SETTABLEVIEW(WebshopChannel_LT);
+      IF NOT (WebshopChannel_LP.RUNMODAL = ACTION::LookupOK) THEN
+        ERROR(Text001_L);
+
+      WebshopChannel_LP.SetSelection(WebshopChannel_LT);
+
+      IF NOT CONFIRM(Text002_L,TRUE,WebshopChannel_LT.COUNT) THEN
+        ERROR(Text001_L);
+
+
+      WebshopChannel_LT.FINDSET;
+      REPEAT
+        IF HTTPSetup_LT.GET(WebshopChannel_LT.Code) THEN
+          HTTPSetup_LT.DELETE(TRUE);
+
+        HTTPSetup_LT.INIT;
+        HTTPSetup_LT.TRANSFERFIELDS(SourceHTTPSetup_PT);
+        HTTPSetup_LT.Code := WebshopChannel_LT.Code;
+        HTTPSetup_LT.INSERT(TRUE);
+      UNTIL WebshopChannel_LT.NEXT = 0;
+
+
+      MESSAGE(Text003_L);
+    END;
+
+    PROCEDURE ShowHTTPResponse@5079200(WebshopChangeQueue_PT@5079200 : Record 5407556);
+    VAR
+      RecRef_LRR@5079202 : RecordRef;
+      BLOBTextEditMgt_LC@5079201 : Codeunit 5407543;
+      BigText_L@5079203 : BigText;
+      BigtextDialog_LP@5079204 : Page 5232592;
+    BEGIN
+      RecRef_LRR.GETTABLE(WebshopChangeQueue_PT);
+      BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,WebshopChangeQueue_PT.FIELDNO(Response),FALSE);
+      BigtextDialog_LP.AddBigText(BigText_L);
+      IF BigtextDialog_LP.RUNMODAL = ACTION::OK THEN
+        BigtextDialog_LP.GetBigText(BigText_L);
+    END;
+
+    PROCEDURE ShowRequestsSentFromItem@50004(ItemNo_P@50000 : Code[20]);
+    VAR
+      HTTPSetup_LT@50001 : Record 5407570;
+      Filter_L@50002 : Text;
+      Text001_L@50003 : TextConst 'DEU=%1|%2';
+      HTTPRequestEventJournal_LT@50004 : Record 5407572;
+      HTTPRequestEventJournal_LP@50005 : Page 5407602;
+      HTTPRequestCommand_LTT@50006 : TEMPORARY Record 5407571;
+    BEGIN
+      CLEAR(HTTPSetup_LT);
+      IF HTTPSetup_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF HTTPSetup_LT."Update Item Command" <> '' THEN BEGIN
+            IF NOT HTTPRequestCommand_LTT.GET(HTTPSetup_LT."Update Item Command") THEN BEGIN
+              HTTPRequestCommand_LTT.INIT;
+              HTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Item Command";
+              HTTPRequestCommand_LTT.INSERT;
+            END;
+          END;
+          IF HTTPSetup_LT."Update Price Command" <> '' THEN BEGIN
+            IF NOT HTTPRequestCommand_LTT.GET(HTTPSetup_LT."Update Price Command") THEN BEGIN
+              HTTPRequestCommand_LTT.INIT;
+              HTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Price Command";
+              HTTPRequestCommand_LTT.INSERT;
+            END;
+          END;
+        UNTIL HTTPSetup_LT.NEXT = 0;
+      END;
+
+      IF HTTPRequestCommand_LTT.FINDSET THEN BEGIN
+        REPEAT
+          IF STRLEN(Filter_L + HTTPRequestCommand_LTT.Request) < 1024 THEN BEGIN
+            IF Filter_L <> '' THEN BEGIN
+              Filter_L := STRSUBSTNO(Text001_L,Filter_L,HTTPRequestCommand_LTT.Request);
+            END ELSE BEGIN
+              Filter_L := HTTPRequestCommand_LTT.Request;
+            END;
+          END;
+        UNTIL HTTPRequestCommand_LTT.NEXT = 0;
+      END;
+
+      IF Filter_L <> '' THEN BEGIN
+        CLEAR(HTTPRequestEventJournal_LT);
+        HTTPRequestEventJournal_LT.SETFILTER(Request,Filter_L);
+        HTTPRequestEventJournal_LT.SETRANGE(Parameter,ItemNo_P);
+
+        CLEAR(HTTPRequestEventJournal_LP);
+        HTTPRequestEventJournal_LP.EDITABLE(FALSE);
+        HTTPRequestEventJournal_LP.SETTABLEVIEW(HTTPRequestEventJournal_LT);
+        HTTPRequestEventJournal_LP.RUN;
+      END;
+    END;
+
+    PROCEDURE SetSkipSignAtChangeQueue@66010(WebshopChangeQueue_PT@66000 : Record 5407556;Skip_P@66001 : Boolean);
+    BEGIN
+      WebshopChangeQueue_PT.Skip := Skip_P;
+      WebshopChangeQueue_PT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE GetCorrectionSourceNo@63006(SalesOrderNo_P@63000 : Code[20]) : Code[20];
+    VAR
+      SalesHeader_LT@63003 : Record 36;
+      WebshopChannel_LT@63002 : Record 5407543;
+    BEGIN
+      //BEDAV bf SF 11.09.15
+      //Prüfung, wenn Webshopauftrag mit Nummer aus NAV angelegt wird, dann muss beim Ping versenden, die externe Belegnr. raus gegeben werden.
+      IF NOT SalesHeader_LT.GET(SalesHeader_LT."Document Type" :: Order,SalesOrderNo_P) THEN
+        EXIT(SalesOrderNo_P);
+
+      IF NOT WebshopChannel_LT.GET(SalesHeader_LT."Webshop Channel Code") THEN
+        EXIT(SalesOrderNo_P);
+
+      IF WebshopChannel_LT."Use Origin Document No." THEN
+        EXIT(SalesOrderNo_P);
+
+      IF SalesHeader_LT."External Document No." <> '' THEN
+        EXIT(SalesHeader_LT."External Document No.");
+
+      EXIT(SalesOrderNo_P);
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+      // TODO nach Einbau BE.POS die Funktionen, die mit Voucher und DiscountReason arbeiten, wieder aktivieren
+      BEDAV BC CW  11.05.15 WebshopChannel durchweg auf Code20
+      BEDAV SF 22.03.16 Senden optimieren (Sperren)
+      beterna KWE 06.06.19 - Code-Isolierung: HTTPHelperFunctions ersetzt
+      beterna KWE 11.07.19 - .NET Codeunit entfernt
+    }
+    END.
+  }
+}
+

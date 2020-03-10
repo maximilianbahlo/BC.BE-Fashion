@@ -1,0 +1,131 @@
+﻿OBJECT Page 99503 Job Profile Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.01.13;
+    Time=10:01:02;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table99502;
+    PageType=Card;
+    OnInit=BEGIN
+             "No. of Sub Entry FieldsEnable" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 CULookup.ReplicateObjectTable
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "Transaction Type" = "Transaction Type"::Document THEN
+                         "No. of Sub Entry FieldsEnable" := TRUE
+
+                       ELSE
+                         "No. of Sub Entry FieldsEnable" := FALSE
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=ENU=General }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Transaction Type";
+                OnValidate=BEGIN
+                             TransactionTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Account Type" }
+
+    { 33  ;2   ;Field     ;
+                SourceExpr="Object Number";
+                OnValidate=BEGIN
+                             ObjectNumberOnAfterValidate;
+                           END;
+                            }
+
+    { 39  ;2   ;Field     ;
+                SourceExpr="Object Name";
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"Codeunit List");
+                            END;
+                             }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Show Profile" }
+
+    { 23  ;2   ;Field     ;
+                SourceExpr="Print Profile" }
+
+    { 1904675101;1;Group  ;
+                CaptionML=ENU=" Parameters" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Command }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="No. of Master Entry Fields" }
+
+    { 31  ;2   ;Field     ;
+                SourceExpr="No. of Sub Entry Fields";
+                Enabled="No. of Sub Entry FieldsEnable" }
+
+    { 35  ;2   ;Field     ;
+                SourceExpr="Get next Master Account" }
+
+    { 37  ;2   ;Field     ;
+                SourceExpr="Get Item Array" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Parameter I" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Parameter II" }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Parameter III" }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Parameter IV" }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Parameter V" }
+
+  }
+  CODE
+  {
+    VAR
+      CULookup@1000 : Record 99513;
+      "No. of Sub Entry FieldsEnable"@19048399 : Boolean INDATASET;
+
+    LOCAL PROCEDURE TransactionTypeOnAfterValidate@19028530();
+    BEGIN
+      CurrPage.UPDATE(TRUE)
+    END;
+
+    LOCAL PROCEDURE ObjectNumberOnAfterValidate@19033457();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

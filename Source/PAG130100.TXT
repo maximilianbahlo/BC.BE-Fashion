@@ -1,0 +1,93 @@
+﻿OBJECT Page 130100 Table Relation Type Mismatch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table2000000041;
+    SourceTableTemporary=Yes;
+    OnInit=VAR
+             TableRelationsMetadata@1000 : Record 2000000141;
+             TempTableRelationsMetadata@1003 : TEMPORARY Record 2000000141;
+             Field@1001 : Record 2000000041;
+             TempField@1002 : TEMPORARY Record 2000000041;
+             KeepRelation@1004 : Boolean;
+           BEGIN
+             TableRelationsMetadata.SETRANGE("Table ID",1,1999999999);
+             TableRelationsMetadata.FINDSET;
+
+             REPEAT
+               IF NOT TempField.GET(TableRelationsMetadata."Table ID",TableRelationsMetadata."Field No.") THEN BEGIN
+                 Field.GET(TableRelationsMetadata."Table ID",TableRelationsMetadata."Field No.");
+                 TempField.COPY(Field);
+                 TempField.INSERT;
+               END;
+               TempTableRelationsMetadata := TableRelationsMetadata;
+               TempTableRelationsMetadata.INSERT;
+             UNTIL TableRelationsMetadata.NEXT = 0;
+
+             TempField.FINDSET;
+             REPEAT
+               TempTableRelationsMetadata.SETRANGE("Field No.",TempField."No.");
+               TempTableRelationsMetadata.SETRANGE("Table ID",TempField.TableNo);
+               TempTableRelationsMetadata.FINDSET;
+               KeepRelation := FALSE;
+               REPEAT
+                 Field.GET(TempTableRelationsMetadata."Related Table ID",TempTableRelationsMetadata."Related Field No.");
+                 IF Field.Type <> TempField.Type THEN
+                   KeepRelation := TRUE;
+               UNTIL TempTableRelationsMetadata.NEXT = 0;
+               IF NOT KeepRelation THEN
+                 TempTableRelationsMetadata.DELETEALL;
+
+               IF KeepRelation THEN BEGIN
+                 COPY(TempField);
+                 INSERT;
+               END;
+             UNTIL TempField.NEXT = 0;
+             RESET;
+             FINDFIRST;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 13  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=TableName }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FieldName }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=RelationTableNo }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=RelationFieldNo }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

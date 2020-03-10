@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=19.08.19;
+    Time=11:27:34;
+    Version List=NAVW114.00,FN14.02,NOS,KONSI;
   }
   PROPERTIES
   {
@@ -70,10 +70,191 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5079203;;Open Purchase Orders exists;Boolean;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Purchase Line" WHERE (Document Type=CONST(Order),
+                                                                                            Type=CONST(Item),
+                                                                                            Item Category Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Offene Bestellungen existieren;
+                                                              ENU=Open Purchase Orders exists];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079204;;Def. Ident No. Type ;Option        ;InitValue=EAN;
+                                                   OnValidate=VAR
+                                                                FashSetup_LT@5079200 : Record 5079200;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                IF "Def. Ident No. Type"="Def. Ident No. Type"::"Single Ident" THEN  BEGIN
+                                                                  FashSetup_LT.GET;
+                                                                  FashSetup_LT.TESTFIELD("Single Ident Allowed");
+                                                                  FashSetup_LT.TESTFIELD("Disable Reservation",FALSE);
+                                                                END;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorg. Identnummern-Typ;
+                                                              ENU=Def. Ident No. Type];
+                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
+                                                                    ENU=Default,Single Ident,Group Ident,EAN];
+                                                   OptionString=Default,Single Ident,Group Ident,EAN;
+                                                   Description=FN }
+    { 5079205;;Def. Size Run       ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Vorg. Größengang Code;
+                                                              ENU=Def. Size Run];
+                                                   Description=FN }
+    { 5079215;;Def. Colour         ;Code35        ;TableRelation=Colour;
+                                                   CaptionML=[DEU=Vorg. Farbcode;
+                                                              ENU=Def. Colour];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5079265;;Rounded Prices Code ;Code10        ;TableRelation="Rounded Prices Header";
+                                                   OnValidate=VAR
+                                                                RoundedPricesHeader_LT@5079200 : Record 5079235;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                RoundedPricesHeader_LT.GET("Rounded Prices Code");
+                                                                RoundedPricesHeader_LT.TESTFIELD("Currency Code",'');
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Eckpreiscode;
+                                                              ENU=Rounded Prices Code];
+                                                   Description=FN }
+    { 5079280;;Division            ;Code10        ;TableRelation=Division;
+                                                   OnValidate=VAR
+                                                                MainWaregroup_LT@5079200 : Record 5079281;
+                                                                FashionSetup_LT@5079201 : Record 5079200;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                IF Division <> ''THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  FashionSetup_LT.TESTFIELD("Division used");
+                                                                  IF "Main Waregroup" <> '' THEN BEGIN
+                                                                    FashionSetup_LT.TESTFIELD("Main Waregroups used");
+                                                                    MainWaregroup_LT.GET("Main Waregroup");
+                                                                    IF MainWaregroup_LT.Division <> Division THEN
+                                                                      "Main Waregroup" := '';
+                                                                  END;
+                                                                END;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code];
+                                                   Description=FN }
+    { 5079281;;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
+                                                   OnValidate=VAR
+                                                                MainWaregroup_LT@5079200 : Record 5079281;
+                                                                FashionSetup_LT@5079201 : Record 5079200;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                IF "Main Waregroup" <> '' THEN BEGIN
+                                                                  FashionSetup_LT.GET;
+                                                                  FashionSetup_LT.TESTFIELD("Main Waregroups used");
+                                                                  MainWaregroup_LT.GET("Main Waregroup");
+                                                                  Division := MainWaregroup_LT.Division;
+                                                                END;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Hauptwarengruppencode;
+                                                              ENU=Main Waregroup Code];
+                                                   Description=FN }
+    { 5079282;;Def. VAT Bus. PostingGr.(Pr.);Code20;
+                                                   TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=Vorgabe MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=Def. VAT Bus. Posting Gr. (Price)];
+                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5079310;;Def. Calculation %  ;Decimal       ;CaptionML=[DEU=Vorg. Kalkulation %;
+                                                              ENU=Def. Calculation %];
+                                                   DecimalPlaces=1:3;
+                                                   Description=FN }
+    { 5079311;;Def. Label Type     ;Code10        ;TableRelation="Label Type";
+                                                   CaptionML=[DEU=Vorg. Etikettentyp;
+                                                              ENU=Def. Label Type];
+                                                   Description=FN }
+    { 5079312;;Def. No. Series     ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Vorg. Nummernserie;
+                                                              ENU=Def. No. Series];
+                                                   Description=FN, beterna CLI 15.08.19 #1334 }
+    { 5079313;;Price Class Code    ;Code10        ;TableRelation="Price Classes".Code;
+                                                   CaptionML=[DEU=Preislagencode;
+                                                              ENU=Price Class Code];
+                                                   Description=FN }
+    { 5079314;;Retail Trade Commission %;Decimal  ;CaptionML=[DEU=Einzelhandelsprovision %;
+                                                              ENU=Retail Trade Commission %];
+                                                   Description=FN }
+    { 5079341;;Comment             ;Text50        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Description=FN }
+    { 5079342;;Manage Colours      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Farben verwalten;
+                                                              ENU=Manage Colours];
+                                                   Description=FN }
+    { 5079343;;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2];
+                                                   Description=FN }
+    { 5079345;;Purchaser Code      ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Einkäufercode;
+                                                              ENU=Purchaser Code];
+                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5079346;;Base Unit of Measure;Code10        ;TableRelation="Unit of Measure";
+                                                   CaptionML=[DEU=Basiseinheitencode;
+                                                              ENU=Base Unit of Measure];
+                                                   Description=FN }
+    { 5079347;;Quantity per Unit Of Measure;Decimal;
+                                                   InitValue=1;
+                                                   CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Quantity per Unit Of Measure];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Description=FN }
+    { 5079348;;Manage Dimensions   ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Fashion Default Dimension" WHERE (Table ID=CONST(5722),
+                                                                                                        No.=FIELD(Code)));
+                                                   CaptionML=[DEU=Dimensionen verwalten;
+                                                              ENU=Manage Dimensions];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079402;;Ingredient          ;Boolean       ;CaptionML=[DEU=Zutat;
+                                                              ENU=Ingredient];
+                                                   Description=FN }
+    { 5407700;;Retail Con. Def. Gen. P. P. G;Code20;
+                                                   TableRelation="Gen. Product Posting Group".Code;
+                                                   CaptionML=[DEU=Retail Konsignation Vorg.-Produktbuchungsgruppe;
+                                                              ENU=Retail Consignment Def. Gen. Prod. Posting Group];
+                                                   Description=FN BEDAV CZ 12.02.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407701;;Retail Con. Def. Inv. Post. G.;Code20;
+                                                   TableRelation="Inventory Posting Group".Code;
+                                                   CaptionML=[DEU=Retail Konsignation Vorg.-Lagerbuchungsgruppe;
+                                                              ENU=Retail Consignment Def. Inventory Posting Group];
+                                                   Description=FN BEDAV CZ 12.02.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407702;;Def. Gen. Prod. Posting Group;Code20;
+                                                   TableRelation="Gen. Product Posting Group".Code;
+                                                   CaptionML=[DEU=Vorg.-Produktbuchungsgruppe;
+                                                              ENU=Def. Gen. Prod. Posting Group];
+                                                   Description=FN TK 21.09.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407703;;Def. Inventory Posting Group;Code20;TableRelation="Inventory Posting Group".Code;
+                                                   CaptionML=[DEU=Vorg.-Lagerbuchungsgruppe;
+                                                              ENU=Def. Inventory Posting Group];
+                                                   Description=FN TK 21.09.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407704;;Def. Tax Group Code ;Code20        ;TableRelation="Tax Group".Code;
+                                                   CaptionML=[DEU=Vorg.-Steuergruppencode;
+                                                              ENU=Def. Tax Group Code];
+                                                   Description=FN TK 21.09.16, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5407705;;Def. Costing Method ;Option        ;CaptionML=[DEU=Vorg.-Lagerabgangsmethode;
+                                                              ENU=Def. Costing Method];
+                                                   OptionCaptionML=[DEU=FIFO,LIFO,Ausgewählt,Durchschnitt,Standard;
+                                                                    ENU=FIFO,LIFO,Specific,Average,Standard];
+                                                   OptionString=FIFO,LIFO,Specific,Average,Standard;
+                                                   Description=FN TK 21.09.16 }
+    { 5407706;;Def. VAT Prod. Posting Group;Code20;TableRelation="VAT Product Posting Group".Code;
+                                                   CaptionML=[DEU=Vorg.-MwSt.-Produktbuchungsgr.;
+                                                              ENU=Def. VAT Prod. Posting Group];
+                                                   Description=FN TK 21.09.16, beterna USC 13.03.2018 Code10 => Code20 }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
+    {    ;Division                                ;MaintainSIFTIndex=No }
     {    ;Parent Category                          }
   }
   FIELDGROUPS
@@ -145,6 +326,19 @@
     END;
 
     BEGIN
+    {
+      Fashion Keys:  Division
+
+      Fashion NOS,KONSI
+
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV TK 21.09.16 Felder 5407702 bis 5407706 angelegt da in 2017 BETA entfernt
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+      beterna CLI 09.12.2018 Feld 5079344Manage Product Groupsim Zuge des Upgrades auf BC 130 CU1 gelöscht
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5079312 No. Series
+      beterna KWE 19.08.2019 - OnRename(), OnDelete() in COD5407851 ausgelagert
+    }
     END.
   }
 }

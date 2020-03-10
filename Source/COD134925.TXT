@@ -1,0 +1,72 @@
+﻿OBJECT Codeunit 134925 Business Setup Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    SingleInstance=Yes;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Business Setup]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      TestBusinessSetupNameTxt@1001 : TextConst 'ENU=TEST Name';
+      TestBusinessSetupDescriptionTxt@1002 : TextConst 'ENU=TEST Description';
+      TestBusinessSetupKeywordsTxt@1003 : TextConst 'ENU=Test1, Test2, Test3';
+      IsInitialized@1004 : Boolean;
+
+    [Test]
+    PROCEDURE VerifyBusinessSetupTableIsEmpty@15();
+    VAR
+      BusinessSetup@1000 : Record 1875;
+    BEGIN
+      Initialize;
+      // Exercise & Verify
+      Assert.IsTrue(BusinessSetup.ISEMPTY,'Business Setup Table should be empty');
+    END;
+
+    [Test]
+    PROCEDURE VerifySubscribedPageExistsOnTheList@2();
+    VAR
+      BusinessSetupPage@1001 : TestPage 1875;
+    BEGIN
+      Initialize;
+      BusinessSetupPage.OPENVIEW;
+      BusinessSetupPage.FILTER.SETFILTER(Name,TestBusinessSetupNameTxt);
+      BusinessSetupPage.FIRST;
+      Assert.AreEqual(FORMAT(BusinessSetupPage.Name),TestBusinessSetupNameTxt,'Page with given name not found');
+      BusinessSetupPage.CLOSE;
+    END;
+
+    [EventSubscriber(Table,1875,OnRegisterBusinessSetup)]
+    PROCEDURE HandleOnRegisterBusinessSetup@3(VAR TempBusinessSetup@1000 : TEMPORARY Record 1875);
+    BEGIN
+      TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,TestBusinessSetupNameTxt,TestBusinessSetupDescriptionTxt,
+        TestBusinessSetupKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"Item Card",'');
+    END;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      BusinessSetupTest@1000 : Codeunit 134925;
+    BEGIN
+      IF NOT IsInitialized THEN
+        BINDSUBSCRIPTION(BusinessSetupTest);
+      IsInitialized := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

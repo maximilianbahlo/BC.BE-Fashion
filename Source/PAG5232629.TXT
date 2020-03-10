@@ -1,0 +1,127 @@
+﻿OBJECT Page 5232629 Posted Advice Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Aviszeilen;
+               ENU=Posted Advice Lines];
+    SourceTable=Table5079420;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1119402021;1 ;ActionGroup;
+                      CaptionML=[DEU=Avis;
+                                 ENU=Avis] }
+      { 1119402022;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Geb. Avis;
+                                 ENU=Posted Advice];
+                      RunObject=Page 5232560;
+                      RunPageLink=No.=FIELD(Document No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1119402003;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1119402015;2;Field  ;
+                SourceExpr="Posted Whse. Receipt No." }
+
+    { 1119402017;2;Field  ;
+                SourceExpr="Posted Whse. Receipt Line No." }
+
+    { 1119402037;2;Field  ;
+                SourceExpr="Source No." }
+
+    { 1119402039;2;Field  ;
+                SourceExpr="Source Line No." }
+
+    { 1119402029;2;Field  ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 1119402005;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1119402053;2;Field  ;
+                SourceExpr="Item No. 2" }
+
+    { 1119402009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1119402007;2;Field  ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1119402031;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1119402027;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1119402033;2;Field  ;
+                SourceExpr="Size Run";
+                Visible=FALSE }
+
+    { 1119402035;2;Field  ;
+                SourceExpr=Size }
+
+    { 1119402013;2;Field  ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE }
+
+    { 1119402019;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Canceled;
+                Editable=false }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Canceled Qty.";
+                Editable=false }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

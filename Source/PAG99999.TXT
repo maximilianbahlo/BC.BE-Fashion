@@ -1,0 +1,73 @@
+﻿OBJECT Page 99999 FN Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.04.17;
+    Time=11:35:48;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table2000000041;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=TableNo }
+
+    { 5079203;2;Field     ;
+                SourceExpr=TableName }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr=FieldName }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Len }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Class }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Enabled }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Type Name" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Field Caption" }
+
+    { 5079212;2;Field     ;
+                SourceExpr=RelationTableNo }
+
+    { 5079213;2;Field     ;
+                SourceExpr=RelationFieldNo }
+
+    { 5079214;2;Field     ;
+                SourceExpr=SQLDataType }
+
+    { 5079215;2;Field     ;
+                SourceExpr=OptionString }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

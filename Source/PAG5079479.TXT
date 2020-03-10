@@ -1,0 +1,286 @@
+﻿OBJECT Page 5079479 IN ORDRSP Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079470;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktion;
+                                 ENU=Fun&ction] }
+      { 5079223 ;2   ;Action    ;
+                      Name=SetIgnoreLine;
+                      CaptionML=[DEU=Setze ignoriere Zeile (Auswahl);
+                                 ENU=Set ignore Line (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 INORDRSPLine_LT@71000 : Record 5079470;
+                                 INORDRSPMgt_LC@5079200 : Codeunit 5079466;
+                               BEGIN
+                                 // beterna BL 30.07.2018
+                                 CurrPage.SETSELECTIONFILTER(INORDRSPLine_LT);
+                                 INORDRSPMgt_LC.SetIgnoreLine(INORDRSPLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079222 ;2   ;Action    ;
+                      Name=ResetIgnoreLine;
+                      CaptionML=[DEU=Entferne ignoriere Zeile (Auswahl);
+                                 ENU=Reset ignore Line (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 INORDRSPLine_LT@5079202 : Record 5079470;
+                                 INORDRSPMgt_LC@5079201 : Codeunit 5079466;
+                               BEGIN
+                                 // beterna BL 30.07.2018
+                                 CurrPage.SETSELECTIONFILTER(INORDRSPLine_LT);
+                                 INORDRSPMgt_LC.SetIgnoreLine(INORDRSPLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EANs];
+                      RunObject=Page 5079221;
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)");
+                      Image=ListPage }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Has Error";
+                Editable=False }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Error Text";
+                Editable=False }
+
+    { 5079206;2;Field     ;
+                SourceExpr="EAN (internal)" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Order Quantity (internal)" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Location Name (int.)" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Shipment Date from (internal)" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Shipment Date to (internal)" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Net Price (internal)" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Net Price (LCY) (internal)" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Gr. Sales Price (internal)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Suggested Retail Price (int.)" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Purchase Order No." }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Purchase Order Line No." }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Customer Order No. (int.)" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Order Response No.";
+                Visible=FALSE }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Message Function Code";
+                Visible=FALSE }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Order Response Date" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Vendor Order No." }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Mobi Order No.";
+                Visible=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Customer Order No." }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Shipment Date from" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Shipment Date to";
+                Visible=FALSE }
+
+    { 1117300022;2;Field  ;
+                CaptionML=[DEU=GLN Käufer;
+                           ENU=GLN Customer];
+                SourceExpr="GLN Customer";
+                Visible=FALSE }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="GLN Vendor" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="GLN Consignee";
+                Visible=FALSE }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="GLN Invoice Recipient";
+                Visible=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="GLN Invoicing Party";
+                Visible=FALSE }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Sales Campaign Code";
+                Visible=FALSE }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Price Catalog Code";
+                Visible=FALSE }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Position No.";
+                Visible=FALSE }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Flag Main-/Sub Item";
+                Visible=FALSE }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Activity Type";
+                Visible=FALSE }
+
+    { 1117300044;2;Field  ;
+                SourceExpr=EAN }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Customer Item No.";
+                Visible=FALSE }
+
+    { 1117300050;2;Field  ;
+                SourceExpr=Size;
+                Visible=FALSE }
+
+    { 1117300052;2;Field  ;
+                SourceExpr=Colour;
+                Visible=FALSE }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Colour Description";
+                Visible=FALSE }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Item Description";
+                Visible=FALSE }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Order Quantity" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Quantity Difference";
+                Visible=FALSE }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Qty. Difference Reason Code";
+                Visible=FALSE }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Changing Reason Code";
+                Visible=FALSE }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Net Price" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Suggested Retail Price" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Cancelling Reason Code";
+                Visible=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="GLN Branch" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Miscellaneous Text";
+                Visible=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Price Base";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 02.02.2017 : Layout
+      beterna BL 30.07.2018 : Layout / Aktionen SetIgnoreLine
+    }
+    END.
+  }
+}
+

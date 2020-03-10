@@ -1,0 +1,1062 @@
+﻿OBJECT Codeunit 5079403 Purchase Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.10.19;
+    Time=11:08:17;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###PurchaseLine###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeUpdateDirectUnitCost_FN@5079200(VAR PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      IF NOT CheckItemExists_FN(PurchaseLine_PT) THEN BEGIN // beterna CLI 06.08.2019
+        PurchaseLine_PT.UpdateUnitCost;
+        PurchaseLine_PT.UpdateAmounts;
+        EXIT;
+      END;
+    END;
+
+    PROCEDURE AfterUpdateDirectUnitCost_FN@5079204(VAR PurchLine_PT@60600 : Record 39;xPurchLine_PT@60601 : Record 39;CalledByFieldNo_P@60602 : Integer;CurrFieldNo_P@60603 : Integer);
+    BEGIN
+      //beterna MTH 15.05.18 #1134
+      IF (CalledByFieldNo_P = PurchLine_PT.FIELDNO("Return Reason Code" )) AND (NOT PurchLine_PT.ISTEMPORARY) THEN BEGIN
+        //kein Überschreiben der Preise wenn Reklamationsgrund eingetragen
+        PurchLine_PT.VALIDATE("Direct Unit Cost",xPurchLine_PT."Direct Unit Cost");
+        PurchLine_PT.VALIDATE("Line Discount %",xPurchLine_PT."Line Discount %");
+      END;
+    END;
+
+    PROCEDURE ShowUnpostedInvoiceLines@5079202(PurchRcptLine_PT@5079201 : Record 121);
+    VAR
+      PurchLine_LT@5079200 : Record 39;
+    BEGIN
+      // beterna KWE 25.07.2019
+      // Übernommen aus PAG137
+
+      // Fashion...
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type","Receipt No.","Receipt Line No.");
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Invoice);
+      PurchLine_LT.SETRANGE("Receipt No.",PurchRcptLine_PT."Document No.");
+      PurchLine_LT.SETRANGE("Receipt Line No.",PurchRcptLine_PT."Line No.");
+      PAGE.RUNMODAL(0,PurchRcptLine_PT);
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE "###Fashion###"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE InitRecord_FN@5079240(VAR PurchaseLine_PT@5079202 : Record 39;PurchHeader_PT@5079203 : Record 38);
+    VAR
+      BrandsAssi_LT@5079201 : Record 5079227;
+      Season_LT@5079200 : Record 5079230;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      GetPurchHeader(PurchaseLine_PT,PurchHeader_PT);
+      WITH PurchaseLine_PT DO BEGIN
+        "Buy-from Vendor No." := PurchHeader_PT."Buy-from Vendor No.";
+        "Currency Code" := PurchHeader_PT."Currency Code";
+        "Expected Receipt Date" := PurchHeader_PT."Expected Receipt Date";
+        "Due Date" := PurchHeader_PT."Due Date";
+        "Shortcut Dimension 1 Code" := PurchHeader_PT."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := PurchHeader_PT."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := PurchHeader_PT."Dimension Set ID";
+        "Location Code" := PurchHeader_PT."Location Code";
+        "Transaction Type" := PurchHeader_PT."Transaction Type";
+        "Transport Method" := PurchHeader_PT."Transport Method";
+        "Pay-to Vendor No." := PurchHeader_PT."Pay-to Vendor No.";
+        "Gen. Bus. Posting Group" := PurchHeader_PT."Gen. Bus. Posting Group";
+        "VAT Bus. Posting Group" := PurchHeader_PT."VAT Bus. Posting Group";
+        "Entry Point" := PurchHeader_PT."Entry Point";
+        Area := PurchHeader_PT.Area;
+        "Transaction Specification" := PurchHeader_PT."Transaction Specification";
+        "Tax Area Code" := PurchHeader_PT."Tax Area Code";
+        "Tax Liable" := PurchHeader_PT."Tax Liable";
+        "Responsibility Center" := PurchHeader_PT."Responsibility Center";
+        "Requested Receipt Date" := PurchHeader_PT."Requested Receipt Date";
+        "Promised Receipt Date" := PurchHeader_PT."Promised Receipt Date";
+        "Inbound Whse. Handling Time" := PurchHeader_PT."Inbound Whse. Handling Time";
+        "Order Date" := PurchHeader_PT."Order Date";
+        "Order Type (fix)" := PurchHeader_PT."Order Type (fix)";
+        Season := PurchHeader_PT."Order Season";
+        "Order Season" := PurchHeader_PT."Order Season";
+        "Purchase Type" := PurchHeader_PT."Purchase Type";
+        IF Type = Type::Item THEN BEGIN
+          BrandsAssi_LT.RESET;
+          BrandsAssi_LT.SETRANGE("Vendor No.","Buy-from Vendor No." );
+          IF BrandsAssi_LT.FIND('-') AND (BrandsAssi_LT.NEXT = 0) THEN
+            Brand := BrandsAssi_LT."Brand Code";
+          IF Season_LT.GET(PurchHeader_PT."Order Season") THEN
+            "Season Type" := Season_LT."Season Type";
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckItemExists_FN@5079236(PurchaseLine_PT@5079202 : Record 39) : Boolean;
+    VAR
+      Item_LT@5079201 : Record 27;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      IF (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) OR ((PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) AND (PurchaseLine_PT."No." <> '') AND Item_LT.GET(PurchaseLine_PT."No.")) THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE CalcGrossSalesPrice_FN@5079235(VAR PurchaseLine_PT@5079201 : Record 39);
+    VAR
+      SalesPriceCalcFunctions_LC@5079200 : Codeunit 5138715;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      // beterna MTH 26.07.18...
+      //Analaog T37
+      CLEAR(SalesPriceCalcFunctions_LC);
+      PurchaseLine_PT.VALIDATE("Gross Sales Price (LCY)",SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type,
+                                                                                                                     PurchaseLine_PT."No.",
+                                                                                                                     PurchaseLine_PT."Variant Code",
+                                                                                                                     PurchaseLine_PT."Location Code",
+                                                                                                                     PurchaseLine_PT."Expected Receipt Date"));
+      // ...beterna MTH 26.07.18
+      // ...Fashion
+    END;
+
+    PROCEDURE CalculateProfit_FN@5079233(VAR PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      IF PurchaseLine_PT."Gross Sales Price (LCY)" = 0 THEN
+        PurchaseLine_PT."Gross Sales Profit %" := 0
+      ELSE
+        PurchaseLine_PT."Gross Sales Profit %" := ROUND((PurchaseLine_PT."Gross Sales Price (LCY)" - PurchaseLine_PT."Unit Cost (LCY)") / PurchaseLine_PT."Gross Sales Price (LCY)" * 100,0.1);
+      // ...Fashion
+    END;
+
+    PROCEDURE VendorOversizeSurcharge_FN@5079225(VAR PurchaseLine_PT@5079201 : Record 39;PurchaseHeader_PT@5079202 : Record 38);
+    VAR
+      VendorOversize_LT@5079200 : Record 5079222;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      IF (PurchaseLine_PT."Size Run" <> '') AND (PurchaseLine_PT.Size <> '') THEN BEGIN
+        GetPurchHeader(PurchaseLine_PT,PurchaseHeader_PT);
+        VendorOversize_LT.SETRANGE("Vendor No.",PurchaseLine_PT."Buy-from Vendor No.");
+        VendorOversize_LT.SETRANGE("Size Run",PurchaseLine_PT."Size Run");
+        VendorOversize_LT.SETRANGE(Size,PurchaseLine_PT.Size);
+        VendorOversize_LT.SETFILTER("Oversize Charge %",'>0');
+        IF VendorOversize_LT.FINDFIRST THEN
+          PurchaseLine_PT."Direct Unit Cost" := PurchaseLine_PT."Direct Unit Cost" * ( 1 + VendorOversize_LT."Oversize Charge %"/100);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckChangeConsiInvLine_FN@5079223(PurchaseLine_PT@5079202 : Record 39;CurrFieldNo_P@5079203 : Integer);
+    VAR
+      ConsiInvEntries_LT@5079200 : Record 5079335;
+      Text001_L@5079201 : TextConst 'DEU=Änderung ist nicht erlaubt, da Kommissionsposten existieren.;ENU=Changing is not allowed, because consignment entries exists.';
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      WITH PurchaseLine_PT DO BEGIN
+        IF NOT(("Document Type"= "Document Type"::Invoice) AND ("Purchase Type" = "Purchase Type"::"Consigned Goods") AND
+          (CurrFieldNo_P = FIELDNO(Quantity)))
+          THEN
+            EXIT;
+
+        ConsiInvEntries_LT.RESET;
+        ConsiInvEntries_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+        ConsiInvEntries_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+        ConsiInvEntries_LT.SETRANGE("Document Line No.",PurchaseLine_PT."Line No.");
+        IF NOT ConsiInvEntries_LT.ISEMPTY THEN
+          ERROR(Text001_L);
+      END;
+    END;
+
+    PROCEDURE ExplodeLot_FN@5079221(VAR PurchLine_PT@5079200 : Record 39);
+    VAR
+      LotHead_LT@5079215 : Record 5079211;
+      LotLine_LT@5079214 : Record 5079212;
+      LotSizeLine_LT@5079213 : Record 5079212;
+      NewPurchLine_LT@5079212 : Record 39;
+      TempPurchLine_LT@5079211 : TEMPORARY Record 39;
+      PurchaseLineCopy_LT@5079201 : Record 39;
+      LotDetailLine_LT@5079216 : Record 5079210;
+      LotLine_LTR@5079210 : RecordRef;
+      LotSizeLine_LTR@5079209 : RecordRef;
+      LotLine_LFR@5079208 : FieldRef;
+      LotSizeLine_LFR@5079207 : FieldRef;
+      FirstLineUpdate_L@5079206 : Boolean;
+      Size_L@5079205 : Code[10];
+      SizeQty_L@5079204 : Decimal;
+      LineNo_L@5079203 : Integer;
+      i_L@5079202 : Integer;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      // BEDAV THK 14.04.16...
+      IF (PurchLine_PT."Lot Code" <> '') AND(PurchLine_PT.Size = '') THEN BEGIN
+        LotHead_LT.GET(PurchLine_PT."No.",PurchLine_PT."Lot Code");
+        LotDetailLine_LT.RESET;
+        LotDetailLine_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+        LotDetailLine_LT.SETRANGE("Lot Code",PurchLine_PT."Lot Code");
+        IF LotDetailLine_LT.FINDSET THEN BEGIN
+          FirstLineUpdate_L := TRUE;
+          LineNo_L := PurchLine_PT."Line No.";
+          TempPurchLine_LT := PurchLine_PT;
+          PurchaseLineCopy_LT := PurchLine_PT;
+          REPEAT
+            IF LotDetailLine_LT.Quantity <> 0 THEN BEGIN
+              IF FirstLineUpdate_L THEN BEGIN
+                PurchaseLineCopy_LT.VALIDATE("Variant Code",LotDetailLine_LT."Variant Code");
+                PurchaseLineCopy_LT."Lot Code" := LotHead_LT."Lot Code";
+                PurchaseLineCopy_LT."Lot Quantity" := 1;
+                PurchaseLineCopy_LT.VALIDATE("Lot Quantity (Base)",LotDetailLine_LT.Quantity);
+                PurchaseLineCopy_LT.VALIDATE(Quantity,LotDetailLine_LT.Quantity);
+                PurchLine_PT := PurchaseLineCopy_LT;
+                FirstLineUpdate_L := FALSE
+              END ELSE BEGIN
+                LineNo_L += 10;
+                NewPurchLine_LT := TempPurchLine_LT;
+                NewPurchLine_LT."Line No." := LineNo_L;
+                NewPurchLine_LT.VALIDATE("Variant Code",LotDetailLine_LT."Variant Code");
+                NewPurchLine_LT."Lot Code" := LotHead_LT."Lot Code";
+                NewPurchLine_LT."Lot Quantity" := 1;
+                NewPurchLine_LT.VALIDATE("Lot Quantity (Base)",LotDetailLine_LT.Quantity);
+                NewPurchLine_LT.VALIDATE(Quantity,LotDetailLine_LT.Quantity);
+                WHILE NOT NewPurchLine_LT.INSERT DO BEGIN
+                  LineNo_L += 10;
+                  NewPurchLine_LT."Line No." := LineNo_L;
+                END;
+              END;
+            END;
+          UNTIL LotDetailLine_LT.NEXT = 0;
+        END;
+      END;
+      // ...BEDAV THK 14.04.16
+      // ...Fashion
+    END;
+
+    PROCEDURE RemoveLotCode_FN@5079220(VAR PurchLine_PT@5079200 : Record 39);
+    VAR
+      PurchLine_LT@5079202 : Record 39;
+      PurchLine2_LT@5079201 : Record 39;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",PurchLine_PT."No.");
+      PurchLine_LT.SETRANGE("Lot Code",PurchLine_PT."Lot Code");
+      PurchLine_LT.SETFILTER("Line No.",'<>%1',PurchLine_PT."Line No.");
+      IF PurchLine_LT.FIND('-') THEN REPEAT
+        PurchLine2_LT.GET(PurchLine_LT."Document Type",PurchLine_LT."Document No.",PurchLine_LT."Line No.");
+        PurchLine2_LT."Lot Code" := '';
+        PurchLine2_LT."Lot Quantity" := 0;
+        PurchLine2_LT."Lot Quantity (Base)" := 0;
+        PurchLine2_LT.MODIFY;
+      UNTIL PurchLine_LT.NEXT = 0;
+      // ...Fashion
+    END;
+
+    PROCEDURE UpdateLotQuantity_FN@5079219(VAR PurchLine_PT@5079200 : Record 39);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",PurchLine_PT."No.");
+      PurchLine_LT.SETRANGE("Lot Code",PurchLine_PT."Lot Code");
+      //PurchLine_LT.SETFILTER("Line No.",'<>%1',PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
+      PurchLine_LT.SETRANGE("Location Code",PurchLine_PT."Location Code");
+      //PurchLine_LT.SETRANGE(Colour,PurchLine_PT.Colour);  // beterna FD 19.07.18 #1176
+      IF PurchLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          // beterna FD 19.07.18 #1176...
+          PurchLine_LT."Lot Quantity" := PurchLine_PT."Lot Quantity";
+          PurchLine_LT.VALIDATE(Quantity,PurchLine_LT."Lot Quantity (Base)" * PurchLine_LT."Lot Quantity");
+          //PurchLine_LT.VALIDATE("Lot Quantity",PurchLine_PT."Lot Quantity");
+          // ...beterna FD 19.07.18
+          PurchLine_LT.MODIFY;
+        UNTIL PurchLine_LT.NEXT = 0;
+      END;
+      PurchLine_PT.GET(PurchLine_PT."Document Type",PurchLine_PT."Document No.",PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
+      // ...Fashion
+    END;
+
+    PROCEDURE DeleteReservEntryLine_FN@5079216(PurchLine_PT@5079200 : Record 39);
+    VAR
+      ReservLine_LT@5079201 : Record 337;
+      FashionSetup_LT@5079202 : Record 5079200;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      IF FashionSetup_LT.CheckIfReservationIsDisabled THEN
+        EXIT;
+
+      ReservLine_LT.RESET;
+      ReservLine_LT.SETCURRENTKEY("Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line",
+                                  "Source Ref. No.","Reservation Status","Expected Receipt Date");
+      ReservLine_LT.SETRANGE("Source Type",DATABASE::"Purchase Line");
+      ReservLine_LT.SETRANGE("Source Subtype",PurchLine_PT."Document Type");
+      ReservLine_LT.SETRANGE("Source ID",PurchLine_PT."Document No.");
+      ReservLine_LT.SETRANGE("Source Batch Name",'');
+      ReservLine_LT.SETRANGE("Source Prod. Order Line",0);
+      ReservLine_LT.SETRANGE("Source Ref. No.",PurchLine_PT."Line No.");
+      IF NOT ReservLine_LT.ISEMPTY THEN
+        ReservLine_LT.DELETEALL;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckItemVariantExists_FN@5079214(VAR ItemVariant_PT@5079205 : Record 5401;ItemNo_P@5079204 : Code[20];SizeRunCode_P@5079203 : Code[10];SizeCode_P@5079202 : Code[10];ColourCode_P@5079201 : Code[35];ThrowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion BEDAV FD 29.04.16 Colour_P Code10 -> Code35
+      // Fashion...
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetEAN_FN@5079213(VAR PurchaseLine_PT@5079200 : Record 39) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      WITH PurchaseLine_PT DO BEGIN
+        IF (("Ident Numbers Type" <> "Ident Numbers Type"::Default) AND ("Variant Code" = '')) OR (Type <> Type::Item) THEN
+          EXIT;
+
+        // BEDAV SF 22.02.16...
+        IF EAN_LT.GetEAN_FN(PurchaseLine_PT."No.",PurchaseLine_PT."Variant Code",EAN_LT) THEN
+          "EAN-Code" := EAN_LT.Code
+        // ...BEDAV SF 22.02.16
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetSingleFashionAttributes_FN@5079207(VAR PurchLine_PT@5079200 : Record 39);
+    VAR
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      SizeRunsAssigned_LT@5079203 : Record 5079206;
+      ItemVariant_LT@5079202 : Record 5401;
+      SizesAssi_LT@5079201 : Record 5079208;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion..
+      IF (PurchLine_PT.Type <> PurchLine_PT.Type::Item) OR (PurchLine_PT."No." = '') THEN
+        EXIT;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+      IF ItemVariant_LT.FIND('-') AND (ItemVariant_LT.NEXT = 0) THEN
+        PurchLine_PT.VALIDATE("Variant Code",ItemVariant_LT.Code)
+      ELSE BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+        IF ColoursAssigned_LT.FIND('-') AND (ColoursAssigned_LT.NEXT = 0) THEN
+        BEGIN
+          PurchLine_PT.VALIDATE(Colour,ColoursAssigned_LT."Colour Code");
+          PurchLine_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+          PurchLine_PT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+        END;
+
+        SizeRunsAssigned_LT.RESET;
+        SizeRunsAssigned_LT.SETRANGE("Item No.",PurchLine_PT."No.");
+        IF SizeRunsAssigned_LT.FIND('-') AND (SizeRunsAssigned_LT.NEXT = 0) THEN
+        BEGIN
+          PurchLine_PT.VALIDATE("Size Run",SizeRunsAssigned_LT."Size Run");
+          SizesAssi_LT.RESET;
+          SizesAssi_LT.SETRANGE(SizesAssi_LT."Size Run",SizeRunsAssigned_LT."Size Run");
+          IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
+            PurchLine_PT.VALIDATE(Size,SizesAssi_LT.Size);
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE ColourMgmt_FN@5079208(VAR PurchLine_PT@5079200 : Record 39);
+    VAR
+      FashionSetup_LT@5079203 : Record 5079200;
+      ColourAss_LT@5079204 : Record 5079216;
+      Colours_LT@5079202 : Record 5079215;
+      VendorColour_LT@5079205 : Record 5079214;
+      StatisticColour_LT@5079206 : Record 5079218;
+      Vendor_LT@5079209 : Record 23;
+      VendorColoursAssigned_LT@5079208 : Record 5079217;
+      PurchaseLineFunctions_LC@5079212 : Codeunit 5079403;
+      ItemExist_L@5079201 : Boolean;
+      Text01_L@5079207 : TextConst 'DEU=Die zugeordnete Farbe %1 existiert nicht.\Wollen Sie sie anlegen?;ENU=Assigned colour does not exist. Do you want to create the colour?';
+      Text02_L@5079210 : TextConst 'DEU=Die Kreditorenfarbe %1 ist nicht bekannt. Bitte erst die Kreditorenfarbe anlegen.;ENU=Vendor Colour %1 does not exist. Please create Vendor Colour first.';
+      Text03_L@5079211 : TextConst 'DEU=Sie dürfen nur erlaubte Varianten für diesen Kreditor erfassen. Bitte erfassen Sie neue Farben am Artikel.;ENU=You are only allowed to purchase existing item variants. Please add new colours on item card.';
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion..
+      // BEDAV USC 26.10.15 überarbeitet
+      IF NOT (PurchLine_PT.Type = PurchLine_PT.Type::Item) THEN
+        EXIT;
+
+      FashionSetup_LT.GET;
+
+      WITH PurchLine_PT DO BEGIN
+        IF Colour = '' THEN BEGIN
+          "Statistic Colour Code" := '';
+          "Colour Description" := '';
+        END ELSE BEGIN  // Colour <> ''
+          IF PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) AND ColourAss_LT.GET("No.",Colour) THEN BEGIN
+            "Statistic Colour Code" := ColourAss_LT."Statistic Colour Code";
+            "Colour Description" := ColourAss_LT."Colour Description";
+            // beterna DAN 15.11.17 Kreditorfarbe..
+            IF Vendor_LT.GET("Buy-from Vendor No.") AND Vendor_LT."Use Vendor Colours" THEN BEGIN
+              VendorColoursAssigned_LT.RESET;
+              VendorColoursAssigned_LT.SETRANGE("Item No.","No.");
+              VendorColoursAssigned_LT.SETRANGE("Colour Code",Colour);
+              VendorColoursAssigned_LT.SETRANGE("Vendor No.",Vendor_LT."No.");
+              IF VendorColoursAssigned_LT.FINDFIRST THEN BEGIN
+                "Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+                "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+              END;
+            END;
+            // ..beterna DAN 15.11.17
+          END ELSE BEGIN
+            // beterna DAN 15.11.17 Kreditorfarbe..
+            IF Vendor_LT.GET("Buy-from Vendor No.") AND Vendor_LT."Use Vendor Colours" AND FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+              IF VendorColour_LT.GET("Buy-from Vendor No.",Colour) THEN BEGIN
+                "Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
+                "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                "Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                CASE FashionSetup_LT."Source for Colour Description" OF
+                  FashionSetup_LT."Source for Colour Description"::"Internal Colour":
+                    BEGIN
+                      IF Colours_LT.GET(Colour) THEN
+                        "Colour Description" := Colours_LT.Description;
+                    END;
+                  FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
+                    "Colour Description" := VendorColour_LT."Vendor Colour Description";
+                  FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
+                    BEGIN
+                      IF StatisticColour_LT.GET("Statistic Colour Code") THEN
+                        "Colour Description" := StatisticColour_LT.Description;
+                    END;
+                END;
+              END ELSE
+                ERROR(Text02_L,Colour);
+            END ELSE BEGIN
+            // ..beterna DAN 15.11.17
+              Colours_LT.GET(Colour);
+              "Statistic Colour Code" := Colours_LT."Statistic Colour Code";
+              "Colour Description" := Colours_LT.Description;
+            END;      // beterna DAN 15.11.17 Kreditorfarbe
+          END;
+
+          // neue zugeordnete Farbe eintragen
+          IF PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order THEN BEGIN
+            IF PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) AND (NOT ColourAss_LT.GET("No.",Colour)) THEN BEGIN
+              // beterna DAN 15.11.17..
+              IF Vendor_LT.GET("Buy-from Vendor No.") AND Vendor_LT."Purchase only allowed Variants" THEN
+                ERROR(Text03_L);
+              // ..beterna DAN 15.11.17
+              ColourAss_LT.INIT;
+              ColourAss_LT."Item No." := "No.";
+              // beterna DAN 15.11.17..
+              IF Colours_LT.GET(Colour) THEN
+                ColourAss_LT.VALIDATE("Colour Code",Colour)
+              ELSE
+              // ..beterna DAN 15.11.17
+              ColourAss_LT."Colour Code" := Colour;
+              ColourAss_LT."Colour Description" := "Colour Description";
+              ColourAss_LT."Statistic Colour Code" := "Statistic Colour Code";
+              ColourAss_LT.INSERT;
+            END;
+
+            // beterna DAN 15.11.17 Kreditorfarbe..
+            IF Vendor_LT.GET("Buy-from Vendor No.") AND Vendor_LT."Use Vendor Colours" AND ("Vendor Colour Code" <> '') AND PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) THEN BEGIN
+              IF (NOT VendorColoursAssigned_LT.GET("No.",Colour,"Buy-from Vendor No.","Vendor Colour Code")) THEN BEGIN
+                VendorColoursAssigned_LT.INIT;
+                VendorColoursAssigned_LT."Item No." := "No.";
+                VendorColoursAssigned_LT."Colour Code" := Colour;
+                VendorColoursAssigned_LT."Vendor No." := "Buy-from Vendor No.";
+                VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
+                VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
+                VendorColoursAssigned_LT."Colour Description" := "Colour Description";
+                VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
+                VendorColoursAssigned_LT.INSERT;
+              END;
+              IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+                IF NOT VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                  VendorColour_LT.INIT;
+                  VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
+                  VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
+                  VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                  VendorColour_LT."Colour Code" := Colour;
+                  VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
+                  VendorColour_LT.INSERT;
+                END;
+              END;
+            END;
+            // ..beterna DAN 15.11.17
+          END;
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE VendorColourMgmt_FN@5079242(VAR PurchLine_PT@5079200 : Record 39;VAR CurrFieldNo_P@5079213 : Integer);
+    VAR
+      FashionSetup_LT@5079203 : Record 5079200;
+      Vendor_LT@5079206 : Record 23;
+      VendorColour_LT@5079205 : Record 5079214;
+      VendorColoursAssigned_LT@5079208 : Record 5079217;
+      ColourAss_LT@5079204 : Record 5079216;
+      Colours_LT@5079202 : Record 5079215;
+      StatisticColour_LT@5079209 : Record 5079218;
+      PurchaseLineFunctions_LC@5079212 : Codeunit 5079403;
+      ItemExist_L@5079201 : Boolean;
+      Text01_L@5079207 : TextConst 'DEU=Die zugeordnete Farbe %1 existiert nicht.\Wollen Sie sie anlegen?;ENU=Assigned colour does not exist. Do you want to create the colour?';
+      Text02_L@5079210 : TextConst 'DEU=Die Kreditorenfarbe %1 ist nicht bekannt. Bitte erst die Kreditorenfarbe anlegen.;ENU=Vendor Colour %1 does not exist. Please create Vendor Colour first.';
+      xCurrFieldNo_L@5079211 : Integer;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion..
+      // BEDAV USC 26.10.15
+      IF NOT (PurchLine_PT.Type = PurchLine_PT.Type::Item) THEN
+        EXIT;
+
+      WITH PurchLine_PT DO BEGIN
+        IF "Vendor Colour Code" = '' THEN BEGIN
+          "Vendor Colour Description" := '';
+          xCurrFieldNo_L := CurrFieldNo_P;
+          CurrFieldNo_P := FIELDNO(Colour);
+          VALIDATE(Colour,'');
+          CurrFieldNo_P := xCurrFieldNo_L;
+        END ELSE BEGIN  // "Vendor Colour Code" <> ''
+          IF PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) AND VendorColoursAssigned_LT.GET("No.",Colour,"Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+            "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+            // beterna DAN 15.11.17 Kreditorfarbe..
+            FashionSetup_LT.GET;
+            IF FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+              IF Colour = '' THEN
+                VALIDATE(Colour,VendorColoursAssigned_LT."Colour Code");
+            END;
+            // ..beterna DAN 15.11.17
+          END ELSE BEGIN
+            Vendor_LT.GET("Buy-from Vendor No.");
+            IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+              IF VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                FashionSetup_LT.GET;
+                IF FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+                  VendorColour_LT.TESTFIELD("Colour Code");   //beterna MTH 15.02.17
+                  Colour := VendorColour_LT."Colour Code";
+                  "Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                  CASE FashionSetup_LT."Source for Colour Description" OF
+                    FashionSetup_LT."Source for Colour Description"::"Internal Colour":
+                      BEGIN
+                        IF Colours_LT.GET(Colour) THEN
+                          "Colour Description" := Colours_LT.Description;
+                      END;
+                    FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
+                      "Colour Description" := "Vendor Colour Description";
+                    FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
+                      BEGIN
+                        IF StatisticColour_LT.GET("Statistic Colour Code") THEN
+                          "Colour Description" := StatisticColour_LT.Description;
+                      END;
+                  END;
+                END ELSE BEGIN
+                // ..beterna DAN 15.11.17
+                  IF Colour = '' THEN BEGIN
+                    Colour := VendorColour_LT."Colour Code";
+                    "Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
+                  END;
+                END;   // beterna DAN 15.11.17
+              END ELSE BEGIN
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                FashionSetup_LT.GET;
+                IF FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+                  IF NOT VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN
+                    ERROR(Text02_L,"Vendor Colour Code");
+                END;
+                // ..beterna DAN 15.11.17
+              END;
+            END;
+          END;
+
+          // neue Vendor Colours Assigned und ggf. Vendor Colour eintragen
+          IF (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) AND PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) THEN BEGIN
+            // beterna DAN 15.11.17 Kreditorfarbe..
+            FashionSetup_LT.GET;
+            IF FashionSetup_LT."Use Vendor Colour as Internal" THEN BEGIN
+              IF NOT VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN
+                ERROR(Text02_L,"Vendor Colour Code");
+            END;
+            // ..beterna DAN 15.11.17
+
+            //Prüfe Anlage zug. Farbe
+            IF (Colour <> '') AND NOT ColourAss_LT.GET("No.",Colour) THEN BEGIN
+              xCurrFieldNo_L := CurrFieldNo_P;
+              CurrFieldNo_P := FIELDNO(Colour);
+              VALIDATE(Colour,Colour);
+              CurrFieldNo_P := xCurrFieldNo_L;
+            END;
+
+            IF (NOT VendorColoursAssigned_LT.GET("No.",Colour,"Buy-from Vendor No.","Vendor Colour Code")) AND (Colour <> '') THEN BEGIN
+              VendorColoursAssigned_LT.INIT;
+              VendorColoursAssigned_LT."Item No." := "No.";
+              VendorColoursAssigned_LT."Colour Code" := Colour;
+              VendorColoursAssigned_LT."Vendor No." := "Buy-from Vendor No.";
+              VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
+              VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
+              VendorColoursAssigned_LT."Colour Description" := "Colour Description";
+              VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
+              VendorColoursAssigned_LT.INSERT;
+            END;
+            IF Vendor_LT."Unified Vendor Colour List" THEN BEGIN
+              IF NOT VendorColour_LT.GET("Buy-from Vendor No.","Vendor Colour Code") THEN BEGIN
+                VendorColour_LT.INIT;
+                VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
+                VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
+                VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                VendorColour_LT."Colour Code" := Colour;
+                VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
+                VendorColour_LT.INSERT;
+              END;
+            END;
+          END;
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE MatrixOpenPrefacing_FN@5079309(PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      MatrixLine_LT@5079202 : Record 5079330;
+      PurchaseLineMatrix_LP@5079201 : Page 5079330;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      PurchaseLine_PT.TESTFIELD(Type,PurchaseLine_PT.Type::Item);
+      PurchaseLine_PT.TESTFIELD("No.");
+      MatrixLine_LT.CreateLines(PurchaseLine_PT,TRUE);
+      COMMIT;
+      PurchaseLineMatrix_LP.DefPrefacing(PurchaseLine_PT,TRUE);
+      PurchaseLineMatrix_LP.RUNMODAL;
+      CLEAR(PurchaseLineMatrix_LP);
+      // ...Fashion
+    END;
+
+    PROCEDURE SetNOSInHeader_FN@5079209(PurchLine_PT@5079200 : Record 39);
+    VAR
+      PurchHeader_LT@5079202 : Record 38;
+      ColourAssi_LT@5079201 : Record 5079216;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      // Fashion EKM..
+      IF (PurchLine_PT."Document Type" <> PurchLine_PT."Document Type"::Order) OR
+         (PurchLine_PT.Type <> PurchLine_PT.Type::Item) OR
+         (PurchLine_PT."No." = '') OR
+         (PurchLine_PT.Colour = '')
+      THEN
+        EXIT;
+
+      PurchHeader_LT.GET(PurchLine_PT."Document Type",PurchLine_PT."Document No.");
+      IF ColourAssi_LT.GET(PurchLine_PT."No.",PurchLine_PT.Colour) THEN BEGIN
+        IF ColourAssi_LT.NOS AND NOT PurchHeader_LT."NOS Order" THEN BEGIN
+          PurchHeader_LT.VALIDATE("NOS Order",TRUE);
+          PurchHeader_LT.MODIFY;
+        END;
+        IF NOT ColourAssi_LT.NOS AND PurchHeader_LT."NOS Order" THEN BEGIN
+          PurchHeader_LT.VALIDATE("NOS Order",FALSE);
+          PurchHeader_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetWeights_FN@5079222(VAR PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      ItemVariant_LT@73300 : Record 5401;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      WITH PurchaseLine_PT DO BEGIN
+        // beterna MTH 27.07.18...
+        IF Type <> Type::Item THEN
+          EXIT;
+
+        IF ("No." <> '') AND ("Variant Code" <> '') THEN BEGIN
+          ItemVariant_LT.GET("No.","Variant Code");
+          "Gross Weight" := ItemVariant_LT."Gross Weight" * "Qty. per Unit of Measure";
+          "Net Weight" := ItemVariant_LT."Net Weight" * "Qty. per Unit of Measure";
+        END ELSE BEGIN
+          "Gross Weight" := 0;
+          "Net Weight" := 0;
+        END;
+        // ...beterna MTH 27.07.18
+      END;
+    END;
+
+    PROCEDURE GetVendorColourFields_FN@5079210(VAR PurchaseLine_PT@5079202 : Record 39);
+    VAR
+      VendorColoursAssigned_LT@5079201 : Record 5079217;
+      Vendor_LT@5079200 : Record 23;
+    BEGIN
+      // beterna CLI 07.08.2019 aus TAB39 Purchase Line
+      WITH PurchaseLine_PT DO BEGIN
+        //beterna MTH 15.02.17...
+        IF (Colour =  '') OR ("No." = '') THEN
+          EXIT;
+        //...beterna MTH 15.02.17
+
+        // beterna DAN 15.11.17 Kreditorfarbe..
+        IF Vendor_LT.GET("Buy-from Vendor No.") AND Vendor_LT."Use Vendor Colours" THEN BEGIN
+          VendorColoursAssigned_LT.RESET;
+          VendorColoursAssigned_LT.SETRANGE("Item No.","No.");
+          VendorColoursAssigned_LT.SETRANGE("Colour Code",Colour);
+          VendorColoursAssigned_LT.SETRANGE("Vendor No.","Buy-from Vendor No.");
+          IF VendorColoursAssigned_LT.FINDFIRST THEN BEGIN
+            "Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+            "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+          END;
+        END;
+        // ..beterna DAN 15.11.17
+      END;
+    END;
+
+    PROCEDURE VerifyFashionAttributes_FN@5079215(VAR PurchaseLine_PT@5079201 : Record 39;PurchHeader_PT@5079206 : Record 38;CalledByFieldNo_P@5079200 : Integer);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+      Vendor_LT@5079204 : Record 23;
+      CreateVariantsAndMore_LC@5079202 : Codeunit 5079305;
+    BEGIN
+      // beterna CLI 09.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      Vendor_LT.GET(PurchaseLine_PT."Buy-from Vendor No.");  // BEDAV USC 08.11.15
+
+      IF PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item THEN
+        EXIT;
+      IF PurchaseLine_PT."No." = '' THEN
+        EXIT;
+
+      IF PurchaseLine_PT."Ident Numbers Type" = PurchaseLine_PT."Ident Numbers Type"::Default THEN
+        EXIT;
+
+      CASE TRUE OF
+        CalledByFieldNo_P IN [PurchaseLine_PT.FIELDNO("Variant Code"),PurchaseLine_PT.FIELDNO("EAN-Code")] : BEGIN
+          IF PurchaseLine_PT."Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET(PurchaseLine_PT."No.",PurchaseLine_PT."Variant Code");
+            ItemVariant_LT.TESTFIELD("Blocked for Purchase", FALSE);
+            PurchaseLine_PT."Size Run" := ItemVariant_LT."Size Run";
+            PurchaseLine_PT.Size := ItemVariant_LT.Size;
+            PurchaseLine_PT.Colour := ItemVariant_LT.Colour;
+            PurchaseLine_PT."Statistic Colour Code" := ItemVariant_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+            ItemVariant_LT.CALCFIELDS("Colour Description");  // BEDAV THK 14.12.15
+            PurchaseLine_PT."Colour Description" := ItemVariant_LT."Colour Description";  // BEDAV THK 14.12.15
+          END ELSE BEGIN
+            PurchaseLine_PT.VALIDATE("Size Run",'');
+            PurchaseLine_PT.VALIDATE(Size,'');
+            PurchaseLine_PT.VALIDATE(Colour,'');
+          END;
+        END;
+        (CalledByFieldNo_P = PurchaseLine_PT.FIELDNO("Size Run")) OR
+        (CalledByFieldNo_P = PurchaseLine_PT.FIELDNO(Size)) OR
+        (CalledByFieldNo_P = PurchaseLine_PT.FIELDNO(Colour)) : BEGIN
+          IF (PurchaseLine_PT."Size Run" <> '') AND
+             (PurchaseLine_PT.Size <> '') AND
+             (PurchaseLine_PT.Colour <> '')
+          THEN BEGIN
+            // beterna CLI 08.08.19...
+            // IF NOT MatrixStopedCreateVariants_G THEN BEGIN
+            IF NOT PurchHeader_PT."Stop Create Variants" THEN BEGIN
+            // ...beterna CLI 08.08.19
+
+              // BEDAV MTH 30.06.15 ...
+              // wenn bsbw. unbekannte Größe eingtragen, dann Fehler, wenn unbekannte Varianten nicht erlaubt
+              IF NOT CheckItemVariantExists_FN(ItemVariant_LT,
+                                               PurchaseLine_PT."No.",
+                                               PurchaseLine_PT."Size Run",
+                                               PurchaseLine_PT.Size,
+                                               PurchaseLine_PT.Colour,
+                                               Vendor_LT."Purchase only allowed Variants")  // BEDAV USC 08.11.15, BEDAV CLI 08.09.15 Ticket 260
+                                               //NOT FashionSetup_LT."Purchase only allowed variants")
+              // statt:
+              // IF NOT CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
+              //    PurchaseLine_PT.Colour,FALSE)
+              // ... BEDAV MTH 30.06.15
+              THEN
+                ItemVariant_LT.Code := CreateVariantsAndMore_LC.CreateNewVariant(PurchaseLine_PT."No.",PurchaseLine_PT.Colour,PurchaseLine_PT."Size Run",PurchaseLine_PT.Size);
+            END ELSE
+              CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,PurchaseLine_PT.Colour,TRUE);
+
+            IF ItemVariant_LT.Code <> PurchaseLine_PT."Variant Code" THEN
+              ItemVariant_LT.TESTFIELD("Blocked for Purchase", FALSE);
+
+            PurchaseLine_PT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF PurchaseLine_PT."Variant Code" <> '' THEN
+              PurchaseLine_PT.VALIDATE("Variant Code",'');
+        END;
+      END;
+      // ...Fashion
+      GetVendorColourFields_FN(PurchaseLine_PT); // beterna DAN 15.11.17 Kreditorfarbe
+
+      GetWeights_FN(PurchaseLine_PT);    // beterna MTH 27.07.18 #1158
+    END;
+
+    PROCEDURE DeleteLot_FN@5079241(PurchaseLine_PT@5079200 : Record 39;VAR PurchaseHeader_PT@5079203 : Record 38);
+    VAR
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchaseLine1_LT@5079201 : Record 39;
+    BEGIN
+      // beterna CLI 09.08.2019 aus TAB39 Purchase Line
+      // Fashion...
+      // BEDAV TK 09.07.2015
+      // beterna CLI 09.08.19...
+      // IF CalledFromDelete_G THEN
+      IF PurchaseHeader_PT."Called from Delete" THEN
+      // ...beterna CLI 09.08.19
+        EXIT;
+
+      IF PurchaseLine_PT."Lot Code" = '' THEN
+        EXIT;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+      PurchaseLine_LT.SETFILTER("Line No.",'<>%1',PurchaseLine_PT."Line No.");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_PT.Type);
+      PurchaseLine_LT.SETRANGE("No.",PurchaseLine_PT."No.");
+      PurchaseLine_LT.SETRANGE("Location Code",PurchaseLine_PT."Location Code");
+      PurchaseLine_LT.SETRANGE("Lot Code",PurchaseLine_PT."Lot Code");
+      IF PurchaseLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          PurchaseLine1_LT.LOCKTABLE;
+          PurchaseLine1_LT.GET(PurchaseLine_LT."Document Type",PurchaseLine_LT."Document No.",PurchaseLine_LT."Line No.");
+          // beterna CLI 09.08.19...
+          // PurchaseLine1_LT.SetCalledFromDelete_FN(TRUE);
+          PurchaseHeader_PT."Called from Delete" := TRUE;
+          PurchaseHeader_PT.MODIFY;
+          // ...beterna CLI 09.08.19
+          PurchaseLine1_LT.DELETE(TRUE);
+        UNTIL PurchaseLine_LT.NEXT = 0;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckLotCode@5079206(PurchaseLine_PT@5079200 : Record 39;CurrFieldNo_P@5079201 : Integer);
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Check if purchase line is assigned to lot
+      WITH PurchaseLine_PT DO BEGIN
+        IF CurrFieldNo_P = FIELDNO(Quantity) THEN
+          TESTFIELD("Lot Code",'');
+      END;
+    END;
+
+    PROCEDURE ResetAmountLCY@5079211(PurchaseLine_PT@5079200 : Record 39);
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Set "Amount (LCY)" to zero if amount/quantity is zero
+      WITH PurchaseLine_PT DO BEGIN
+        IF Amount = 0 THEN
+          "Amount (LCY)" := 0;
+      END;
+    END;
+
+    PROCEDURE ResetQuantityInInvoice@5079217(PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      PurchaseReceiptLine_LT@5079202 : Record 121;
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Reset "Quantity in Invoice" on purchase receipt line
+      WITH PurchaseLine_PT DO BEGIN
+        IF ("Document Type" = "Document Type"::Invoice) AND ("Receipt No." <> '') AND ("Receipt Line No." <> 0) THEN BEGIN
+          PurchaseReceiptLine_LT.LOCKTABLE;
+          IF PurchaseReceiptLine_LT.GET("Receipt No.","Receipt Line No.") THEN BEGIN
+            PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",PurchaseReceiptLine_LT."Quantity in Invoice" - Quantity);
+            IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 THEN BEGIN
+              PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
+            END;
+            PurchaseReceiptLine_LT.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateQuantityInInvoice@5079212(PurchaseLine_PT@5079201 : Record 39;xPurchaseLine_PT@5079200 : Record 39);
+    VAR
+      PurchaseReceiptLine_LT@5079202 : Record 121;
+      Text029@5079204 : TextConst 'DEU=muss positiv sein.;ENU=must be positive.';
+      Text030@5079203 : TextConst 'DEU=muss negativ sein.;ENU=must be negative.';
+      Text001_L@5079206 : TextConst 'DEU=Sie können nicht mehr als %1 Einheiten berechnen.;ENU=You can''t charge more than %1 units.';
+      Text002_L@5079205 : TextConst 'DEU=Sie können nicht weniger als %1 Einheiten berechnen.;ENU=You can''t charge less than %1 units.';
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Update "Quantity in Invoice" on purchase receipt line
+      WITH PurchaseLine_PT DO BEGIN
+        IF ("Document Type" = "Document Type"::Invoice) AND ("Receipt No." <> '') AND ("Receipt Line No." <> 0) AND
+         PurchaseReceiptLine_LT.GET("Receipt No.","Receipt Line No.")
+        THEN BEGIN
+          IF PurchaseReceiptLine_LT.Quantity < 0 THEN BEGIN
+            IF Quantity > 0 THEN
+              FIELDERROR(Quantity,Text030);
+            IF (PurchaseReceiptLine_LT.Quantity + ABS(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity)) > 0 THEN
+              ERROR(Text002_L,
+                PurchaseReceiptLine_LT.Quantity + ABS(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
+          END ELSE BEGIN
+            IF Quantity < 0 THEN
+              FIELDERROR(Quantity,Text029);
+            IF (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity)) < 0 THEN
+              ERROR(Text001_L,
+                PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
+          END;
+          PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity);
+          PurchaseReceiptLine_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE ResetQuantityInCrMemo@5079218(PurchaseLine_PT@5079201 : Record 39);
+    VAR
+      ReturnShipmentLine_LT@5079202 : Record 6651;
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Reset "Quantity in Cr. Memo" on return shipment line
+      WITH PurchaseLine_PT DO BEGIN
+        IF ("Document Type" = "Document Type"::"Credit Memo") AND ("Return Shipment No." <> '') AND ("Return Shipment Line No." <> 0) THEN BEGIN
+          ReturnShipmentLine_LT.LOCKTABLE;
+          IF ReturnShipmentLine_LT.GET("Return Shipment No.","Return Shipment Line No.") THEN BEGIN
+            ReturnShipmentLine_LT.VALIDATE("Quantity in Cr. Memo",ReturnShipmentLine_LT."Quantity in Cr. Memo" - Quantity);
+            IF ReturnShipmentLine_LT."Quantity in Cr. Memo" < 0 THEN BEGIN
+              ReturnShipmentLine_LT.VALIDATE("Quantity in Cr. Memo",0);
+            END;
+            ReturnShipmentLine_LT.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateQuantityInCrMemo@5079224(PurchaseLine_PT@5079201 : Record 39;xPurchaseLine_PT@5079200 : Record 39);
+    VAR
+      ReturnShipmentLine_LT@5079202 : Record 6651;
+      Text029@5079206 : TextConst 'DEU=muss positiv sein.;ENU=must be positive.';
+      Text030@5079205 : TextConst 'DEU=muss negativ sein.;ENU=must be negative.';
+      Text001_L@5079204 : TextConst 'DEU=Sie können nicht mehr als %1 Einheiten berechnen.;ENU=You can''t charge more than %1 units.';
+      Text002_L@5079203 : TextConst 'DEU=Sie können nicht weniger als %1 Einheiten berechnen.;ENU=You can''t charge less than %1 units.';
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Update "Quantity in Cr. Memo" on return shipment line
+      WITH PurchaseLine_PT DO BEGIN
+        IF ("Document Type" = "Document Type"::"Credit Memo") AND ("Return Shipment No." <> '') AND ("Return Shipment Line No." <> 0) AND
+         ReturnShipmentLine_LT.GET("Return Shipment No.","Return Shipment Line No.")
+        THEN BEGIN
+          IF ReturnShipmentLine_LT.Quantity < 0 THEN BEGIN
+            IF Quantity > 0 THEN
+              FIELDERROR(Quantity,Text030);
+            IF (ReturnShipmentLine_LT.Quantity + ABS(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity)) > 0 THEN
+              ERROR(Text002_L,
+                ReturnShipmentLine_LT.Quantity + ABS(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
+          END ELSE BEGIN
+            IF Quantity < 0 THEN
+              FIELDERROR(Quantity,Text029);
+            IF (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity)) < 0 THEN
+              ERROR(Text001_L,
+                ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
+          END;
+          ReturnShipmentLine_LT.VALIDATE("Quantity in Cr. Memo",ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity);
+          ReturnShipmentLine_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetQtyToOneForGLAccAndRessource@5079226(VAR PurchaseLine_PT@5079200 : Record 39;CurrFieldNo_P@5079201 : Integer);
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Set quantity to 1 for gl accounts and ressources
+      WITH PurchaseLine_PT DO BEGIN
+        IF ((Type = Type::"G/L Account")
+          OR (Type = Type::"Charge (Item)"))
+          AND (CurrFieldNo_P <> 0)
+        THEN
+          VALIDATE(Quantity,1);
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Standard###"@5079205();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetPurchHeader@1(VAR PurchaseLine_PT@5079202 : Record 39;PurchHeader_PT@5079201 : Record 38);
+    VAR
+      Currency_LT@5079200 : Record 4;
+    BEGIN
+      // beterna CLI 06.08.2019 aus TAB39 Purchase Line kopiert und Parameter/Variablen ergänzt
+      PurchaseLine_PT.TESTFIELD(PurchaseLine_PT."Document No.");
+      IF (PurchaseLine_PT."Document Type" <> PurchHeader_PT."Document Type") OR (PurchaseLine_PT."Document No." <> PurchHeader_PT."No.") THEN BEGIN
+        PurchHeader_PT.GET(PurchaseLine_PT."Document Type",PurchaseLine_PT."Document No.");
+        IF PurchHeader_PT."Currency Code" = '' THEN
+          Currency_LT.InitRoundingPrecision
+        ELSE BEGIN
+          PurchHeader_PT.TESTFIELD("Currency Factor");
+          Currency_LT.GET(PurchHeader_PT."Currency Code");
+          Currency_LT.TESTFIELD("Amount Rounding Precision");
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Quellcode aus T39 in BeforeUpdateDirectUnitCost_FN
+      beterna USC 02.02.2018 - Quellcode aus C90 in BeforeInsertReturnShptLineFromReturnShptHeader_FN
+      beterna MTH 15.05.18 #1134
+      beterna KWE 25.07.2019 - Fkt. "ShowUnpostedInvoiceLines" aus PAG137 übernommen
+      beterna CLI 06.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
+      beterna CLI 07.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
+    }
+    END.
+  }
+}
+

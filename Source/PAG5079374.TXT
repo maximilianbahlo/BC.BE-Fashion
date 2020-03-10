@@ -1,0 +1,128 @@
+﻿OBJECT Page 5079374 NOS Proposal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=NOS Vorschlag;
+               ENU=NOS Proposal];
+    SourceTable=Table5079374;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel eintragen;
+                                 ENU=&Get Items];
+                      RunObject=Report 5079284;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Numbering(FALSE);
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300021;2 ;Action    ;
+                      CaptionML=[DEU=Errichte Sollbestandszeilen;
+                                 ENU=Create NOS Proposal Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 NOSPropHead_LT@1117300000 : Record 5079374;
+                               BEGIN
+                                 NOSPropHead_LT.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(5079387,TRUE,FALSE,NOSPropHead_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300009;2;Group   }
+
+    { 2   ;3   ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;3   ;Field     ;
+                SourceExpr="Start Date" }
+
+    { 1117300010;3;Field  ;
+                SourceExpr="Ending Date" }
+
+    { 1117300000;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Price Group" }
+
+    { 1117300008;2;Group   }
+
+    { 1117300018;3;Field  ;
+                SourceExpr="Nos. of Item/Colours" }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="Total Qantitiy" }
+
+    { 1117300006;3;Field  ;
+                SourceExpr="Unit Cost Amount" }
+
+    { 9   ;1   ;Part      ;
+                Name=Zeilen;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079375 }
+
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1001 : TextConst 'DEU=Preisliste neu nummerieren?;ENU=Renumber the price list?';
+      PriceLine_GT@1002 : Record 5079375;
+      Cnt_G@1003 : Integer;
+
+    PROCEDURE Numbering@1(WithConfirm_P@1000 : Boolean);
+    BEGIN
+      IF WithConfirm_P THEN
+        IF NOT CONFIRM(Text5079200_G,FALSE) THEN
+          EXIT;
+      PriceLine_GT.RESET;
+      PriceLine_GT.SETRANGE("Document No.","No.");
+      Cnt_G:=0;
+      IF PriceLine_GT.FIND('-') THEN REPEAT
+        IF PriceLine_GT."Line Type" <> PriceLine_GT."Line Type"::Lot THEN
+          Cnt_G:=Cnt_G+1;
+        PriceLine_GT."Pos.":=Cnt_G;
+        PriceLine_GT.MODIFY;
+      UNTIL PriceLine_GT.NEXT=0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

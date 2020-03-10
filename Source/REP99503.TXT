@@ -1,0 +1,96 @@
+﻿OBJECT Report 99503 Copy Test Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.12;
+    Time=10:32:19;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table99501;
+               DataItemTableView=SORTING(No.);
+               ReqFilterHeadingML=ENU=Copy Test Setup;
+               OnPreDataItem=BEGIN
+                               TestProfile.RESET;
+                               Filter := "Test Profile".GETFILTER("Test Profile"."No.");
+                               TestProfile.SETFILTER("No.",Filter);
+                               Total := TestProfile.COUNT;
+                               CASE TRUE OF
+                                 Filter = ''  : ERROR(text000);
+                                 Total > 1 : ERROR(text001);
+                               END;
+                               AppBenchSetup.GET;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  TestProfile.RESET;
+                                  FOR i := 1 TO "Number of Copies" DO BEGIN
+                                    TestProfile.INIT;
+                                    TestProfile := "Test Profile";
+                                    TestProfile."No." := NoSeriesMgt.GetNextNo(AppBenchSetup."Test Profile Nos.",0D,TRUE);
+                                    TestProfile.Status := Status::Planning;
+                                    TestProfile."First G/L Entry No." := 0;
+                                    TestProfile."Last G/L Entry No." := 0;
+                                    TestProfile."First Item Entry No." := 0;
+                                    TestProfile."Last Item Entry No." := 0;
+                                    TestProfile.INSERT;
+                                  END
+                                END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               "Number of Copies" := 1;
+             END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=ENU=Options }
+
+      { 1   ;2   ;Field     ;
+                  Name="Number of Copies";
+                  SourceExpr="Number of Copies";
+                  MinValue=1 }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TestProfile@1000 : Record 99501;
+      AppBenchSetup@1001 : Record 99500;
+      NoSeriesMgt@1002 : Codeunit 396;
+      "Number of Copies"@1003 : Integer;
+      Total@1004 : Integer;
+      i@1005 : Integer;
+      Filter@1006 : Text[30];
+      text000@1007 : TextConst 'ENU=Please enter Test Setup to Copy';
+      text001@1008 : TextConst 'ENU=Select only 1 Test Setup';
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+
