@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
-    Time=12:00:00;
+    Date=02.01.20;
+    Time=12:10:25;
     Version List=NAVW114.06,FN14.02,IC,KONSI;
   }
   PROPERTIES
@@ -918,8 +918,9 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine@12(VAR ReturnShipmentLine@1000 : Record 6651;PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine@12(VAR ReturnShipmentLine@1000 : Record 6651;VAR PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
     BEGIN
+      // param PurchaseLine to var (CRONUS error, fixed in BC15)
     END;
 
     BEGIN

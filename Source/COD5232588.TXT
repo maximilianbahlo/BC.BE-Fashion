@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.10.19;
-    Time=10:56:17;
+    Date=02.01.20;
+    Time=12:11:09;
     Version List=FN14.02;
   }
   PROPERTIES
@@ -61,7 +61,9 @@
 
       WITH ReturnShipmentLine_PT DO BEGIN
         IF (ABS(Quantity) - ABS("Quantity in Cr. Memo")) > 0 THEN
-          IsHandled_P := TRUE;
+          IsHandled_P := FALSE
+        ELSE
+          IsHandled_P := TRUE
       END;
     END;
 

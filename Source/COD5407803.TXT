@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.11.19;
-    Time=15:16:36;
+    Date=30.12.19;
+    Time=12:38:02;
     Version List=FN14.02;
   }
   PROPERTIES
@@ -322,8 +322,18 @@
       CommissionMgt_LC@5079202 : Codeunit 5079326;
     BEGIN
       // beterna SKe 05.09.2019
-      // fill document commission line buffer
+      // rewrite document commission line for new renumbered sales line from document commission line buffer
       CommissionMgt_LC.RewriteSalesLineCommissionLinesFromBuffer(TempSalesLine,SalesLine);
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeRecreateSalesLinesHandler)]
+    LOCAL PROCEDURE OnBeforeRecreateSalesLinesHandler_FN@5079223(VAR SalesHeader@5079200 : Record 36;xSalesHeader@5079201 : Record 36;ChangedFieldName@5079202 : Text[100];VAR IsHandled@5079203 : Boolean);
+    VAR
+      DocCommissionLineBuffer_LC@5079205 : Codeunit 5407641;
+    BEGIN
+      // beterna SKe 30.12.2019
+      // clear single instance buffer before RecreateSalesLines()
+      DocCommissionLineBuffer_LC.ClearBuffer;
     END;
 
     BEGIN
