@@ -1,0 +1,61 @@
+﻿OBJECT Page 5053255 POS Dimensions List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=09:48:46;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Kassen Dimensionen;
+               ENU=POS Dimensions;
+               ESP=dimensiones en efectivo;
+               FRA=Dimensions de trésorerie;
+               ITA=dimensioni di cassa;
+               DES=Kassen Dimensionen;
+               DEA=Kassen Dimensionen];
+    SourceTable=Table5053255;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Journal Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Dimension }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Dimension Value" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

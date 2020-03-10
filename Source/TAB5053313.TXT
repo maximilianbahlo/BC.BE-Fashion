@@ -1,0 +1,1010 @@
+﻿OBJECT Table 5053313 POS Item Journal Line Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.18;
+    Time=17:04:33;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikel Buch.-Blattzeile;
+               ENU=Item Journal Line];
+    LookupPageID=Page519;
+    DrillDownPageID=Page519;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Journal Template Name;Code10       ;TableRelation="Item Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Posting Date        ;Date          ;OnValidate=VAR
+                                                                CheckDateConflict@1000 : Codeunit 99000815;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung;
+                                                                    ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output];
+                                                   OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output }
+    { 6   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Source Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Source Type=CONST(Item)) Item
+                                                                 ELSE IF (Source Type=CONST(Contact)) Contact
+                                                                 ELSE IF (Source Type=CONST(Employee)) Employee;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN Source Typ 4,5 Contact,Employee;
+                                                   Editable=No }
+    { 7   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 9   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   OnValidate=VAR
+                                                                SalesPriceCalcMgt_LC@5079200 : Codeunit 7000;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 10  ;   ;Inventory Posting Group;Code10     ;TableRelation="Inventory Posting Group";
+                                                   CaptionML=[DEU=Lagerbuchungsgruppe;
+                                                              ENU=Inventory Posting Group];
+                                                   Editable=No }
+    { 11  ;   ;Source Posting Group;Code10        ;TableRelation=IF (Source Type=CONST(Customer)) "Customer Posting Group"
+                                                                 ELSE IF (Source Type=CONST(Vendor)) "Vendor Posting Group"
+                                                                 ELSE IF (Source Type=CONST(Item)) "Inventory Posting Group";
+                                                   CaptionML=[DEU=Herkunftsbuchungsgruppe;
+                                                              ENU=Source Posting Group];
+                                                   Editable=No }
+    { 13  ;   ;Quantity            ;Decimal       ;OnValidate=VAR
+                                                                CallWhseCheck@1000 : Boolean;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 15  ;   ;Invoiced Quantity   ;Decimal       ;CaptionML=[DEU=Fakturierte Menge;
+                                                              ENU=Invoiced Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 16  ;   ;Unit Amount         ;Decimal       ;CaptionML=[DEU=Stückpreis;
+                                                              ENU=Unit Amount];
+                                                   AutoFormatType=2 }
+    { 17  ;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis;
+                                                              ENU=Unit Cost];
+                                                   AutoFormatType=2 }
+    { 18  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1 }
+    { 22  ;   ;Discount Amount     ;Decimal       ;CaptionML=[DEU=Rabattbetrag;
+                                                              ENU=Discount Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 23  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verk.-/Einkäufercode;
+                                                              ENU=Salespers./Purch. Code] }
+    { 26  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code];
+                                                   Editable=No }
+    { 29  ;   ;Applies-to Entry    ;Integer       ;OnValidate=VAR
+                                                                ItemLedgEntry@1000 : Record 32;
+                                                                ItemTrackingLines@1001 : Page 6510;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgleich mit Lfd. Nr.;
+                                                              ENU=Applies-to Entry] }
+    { 32  ;   ;Item Shpt. Entry No.;Integer       ;CaptionML=[DEU=Artikellief. Lfd. Nr.;
+                                                              ENU=Item Shpt. Entry No.];
+                                                   Editable=No }
+    { 34  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 35  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 37  ;   ;Indirect Cost %     ;Decimal       ;CaptionML=[DEU=Indirekte Kosten %;
+                                                              ENU=Indirect Cost %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 39  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel,Kunde,Mitarbeiter";
+                                                                    ENU=" ,Customer,Vendor,Item,Contact,Employee"];
+                                                   OptionString=[ ,Customer,Vendor,Item,Contact,Employee];
+                                                   Description=FN Source Type 4,5 Contact,Employee;
+                                                   Editable=No }
+    { 41  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 42  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 43  ;   ;Recurring Method    ;Option        ;CaptionML=[DEU=Wiederholungsart;
+                                                              ENU=Recurring Method];
+                                                   OptionCaptionML=[DEU=,Fix,Variabel;
+                                                                    ENU=,Fixed,Variable];
+                                                   OptionString=,Fixed,Variable;
+                                                   BlankZero=Yes }
+    { 44  ;   ;Expiration Date     ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiration Date] }
+    { 45  ;   ;Recurring Frequency ;DateFormula   ;CaptionML=[DEU=Wiederholungsrate;
+                                                              ENU=Recurring Frequency] }
+    { 46  ;   ;Drop Shipment       ;Boolean       ;AccessByPermission=TableData 223=R;
+                                                   CaptionML=[DEU=Direktlieferung;
+                                                              ENU=Drop Shipment];
+                                                   Editable=No }
+    { 47  ;   ;Transaction Type    ;Code10        ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Art des Geschäftes;
+                                                              ENU=Transaction Type] }
+    { 48  ;   ;Transport Method    ;Code10        ;TableRelation="Transport Method";
+                                                   CaptionML=[DEU=Verkehrszweig;
+                                                              ENU=Transport Method] }
+    { 49  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 50  ;   ;New Location Code   ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Neuer Lagerortcode;
+                                                              ENU=New Location Code] }
+    { 51  ;   ;New Shortcut Dimension 1 Code;Code20;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Neuer Shortcutdim.-Code 1;
+                                                              ENU=New Shortcut Dimension 1 Code] }
+    { 52  ;   ;New Shortcut Dimension 2 Code;Code20;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Neuer Shortcutdim.-Code 2;
+                                                              ENU=New Shortcut Dimension 2 Code] }
+    { 53  ;   ;Qty. (Calculated)   ;Decimal       ;CaptionML=[DEU=Menge (berechnet);
+                                                              ENU=Qty. (Calculated)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 54  ;   ;Qty. (Phys. Inventory);Decimal     ;CaptionML=[DEU=Inventurmenge;
+                                                              ENU=Qty. (Phys. Inventory)];
+                                                   DecimalPlaces=0:5 }
+    { 55  ;   ;Last Item Ledger Entry No.;Integer ;TableRelation="Item Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Letzte Artikelposten Lfd. Nr.;
+                                                              ENU=Last Item Ledger Entry No.];
+                                                   Editable=No }
+    { 56  ;   ;Phys. Inventory     ;Boolean       ;CaptionML=[DEU=Inventur;
+                                                              ENU=Phys. Inventory];
+                                                   Editable=No }
+    { 57  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 58  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 59  ;   ;Entry/Exit Point    ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Hafen;
+                                                              ENU=Entry/Exit Point] }
+    { 60  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 62  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 63  ;   ;Area                ;Code10        ;TableRelation=Area;
+                                                   CaptionML=[DEU=Bundesland;
+                                                              ENU=Area] }
+    { 64  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
+                                                   CaptionML=[DEU=Verfahren;
+                                                              ENU=Transaction Specification] }
+    { 65  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Buchungsnr.-Serie;
+                                                              ENU=Posting No. Series] }
+    { 72  ;   ;Unit Cost (ACY)     ;Decimal       ;CaptionML=[DEU=Einstandspreis (BW);
+                                                              ENU=Unit Cost (ACY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 73  ;   ;Source Currency Code;Code10        ;TableRelation=Currency;
+                                                   AccessByPermission=TableData 223=R;
+                                                   CaptionML=[DEU=Urspr.-Währungscode;
+                                                              ENU=Source Currency Code];
+                                                   Editable=No }
+    { 79  ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Verkaufslieferung,Verkaufsrechnung,Verkaufsrücksendung,Verkaufsgutschrift,Einkaufslieferung,Einkaufsrechnung,Rücklieferung,Einkaufsgutschrift,Umlagerungsausgang,Umlagerungseingang,Servicelieferung,Servicerechnung,Servicegutschrift,Gebuchte Montage";
+                                                                    ENU=" ,Sales Shipment,Sales Invoice,Sales Return Receipt,Sales Credit Memo,Purchase Receipt,Purchase Invoice,Purchase Return Shipment,Purchase Credit Memo,Transfer Shipment,Transfer Receipt,Service Shipment,Service Invoice,Service Credit Memo,Posted Assembly"];
+                                                   OptionString=[ ,Sales Shipment,Sales Invoice,Sales Return Receipt,Sales Credit Memo,Purchase Receipt,Purchase Invoice,Purchase Return Shipment,Purchase Credit Memo,Transfer Shipment,Transfer Receipt,Service Shipment,Service Invoice,Service Credit Memo,Posted Assembly] }
+    { 80  ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Belegzeilennr.;
+                                                              ENU=Document Line No.] }
+    { 90  ;   ;Order Type          ;Option        ;CaptionML=[DEU=Auftragsart;
+                                                              ENU=Order Type];
+                                                   OptionCaptionML=[DEU=" ,Fertigung,Umlagerung,Service,Montage";
+                                                                    ENU=" ,Production,Transfer,Service,Assembly"];
+                                                   OptionString=[ ,Production,Transfer,Service,Assembly];
+                                                   Editable=No }
+    { 91  ;   ;Order No.           ;Code20        ;TableRelation=IF (Order Type=CONST(Production)) "Production Order".No. WHERE (Status=CONST(Released));
+                                                   OnValidate=VAR
+                                                                AssemblyHeader@1000 : Record 900;
+                                                                ProdOrder@1001 : Record 5405;
+                                                                ProdOrderLine@1002 : Record 5406;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 92  ;   ;Order Line No.      ;Integer       ;TableRelation=IF (Order Type=CONST(Production)) "Prod. Order Line"."Line No." WHERE (Status=CONST(Released),
+                                                                                                                                        Prod. Order No.=FIELD(Order No.));
+                                                   OnValidate=VAR
+                                                                ProdOrderLine@1000 : Record 5406;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftragszeilennr.;
+                                                              ENU=Order Line No.] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 481 ;   ;New Dimension Set ID;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Neue Dimensionssatz-ID;
+                                                              ENU=New Dimension Set ID];
+                                                   Editable=No }
+    { 904 ;   ;Assemble to Order   ;Boolean       ;CaptionML=[DEU=Auftragsmontage;
+                                                              ENU=Assemble to Order];
+                                                   Editable=No }
+    { 1000;   ;Job No.             ;Code20        ;CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 1001;   ;Job Task No.        ;Code20        ;CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job Task No.] }
+    { 1002;   ;Job Purchase        ;Boolean       ;CaptionML=[DEU=Projekteinkauf;
+                                                              ENU=Job Purchase] }
+    { 1030;   ;Job Contract Entry No.;Integer     ;CaptionML=[DEU=Projektvertragspostennr.;
+                                                              ENU=Job Contract Entry No.];
+                                                   Editable=No }
+    { 5402;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 5403;   ;Bin Code            ;Code20        ;TableRelation=IF (Entry Type=FILTER(Purchase|Positive Adjmt.|Output),
+                                                                     Quantity=FILTER(>=0)) Bin.Code WHERE (Location Code=FIELD(Location Code),
+                                                                                                           Item Filter=FIELD(Item No.),
+                                                                                                           Variant Filter=FIELD(Variant Code))
+                                                                                                           ELSE IF (Entry Type=FILTER(Purchase|Positive Adjmt.|Output),
+                                                                                                                    Quantity=FILTER(<0)) "Bin Content"."Bin Code" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                                                                         Item No.=FIELD(Item No.),
+                                                                                                                                                                         Variant Code=FIELD(Variant Code))
+                                                                                                                                                                         ELSE IF (Entry Type=FILTER(Sale|Negative Adjmt.|Transfer|Consumption),
+                                                                                                                                                                                  Quantity=FILTER(>0)) "Bin Content"."Bin Code" WHERE (Location Code=FIELD(Location Code),
+                                                                                                                                                                                                                                       Item No.=FIELD(Item No.),
+                                                                                                                                                                                                                                       Variant Code=FIELD(Variant Code))
+                                                                                                                                                                                                                                       ELSE IF (Entry Type=FILTER(Sale|Negative Adjmt.|Transfer|Consumption),
+                                                                                                                                                                                                                                                Quantity=FILTER(<=0)) Bin.Code WHERE (Location Code=FIELD(Location Code),
+                                                                                                                                                                                                                                                                                      Item Filter=FIELD(Item No.),
+                                                                                                                                                                                                                                                                                      Variant Filter=FIELD(Variant Code));
+                                                   OnValidate=VAR
+                                                                ProdOrderComp@1001 : Record 5407;
+                                                                WhseIntegrationMgt@1000 : Codeunit 7317;
+                                                                "---FN WHS---"@5232650 : Integer;
+                                                                Bin_LT@5232651 : Record 7354;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code] }
+    { 5404;   ;Qty. per Unit of Measure;Decimal   ;InitValue=1;
+                                                   CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Qty. per Unit of Measure];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 5406;   ;New Bin Code        ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(New Location Code),
+                                                                                 Item Filter=FIELD(Item No.),
+                                                                                 Variant Filter=FIELD(Variant Code));
+                                                   OnValidate=VAR
+                                                                WhseIntegrationMgt@1000 : Codeunit 7317;
+                                                                "###FN###"@5079201 : Integer;
+                                                                Bin_LT@5079200 : Record 7354;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Neuer Lagerplatzcode;
+                                                              ENU=New Bin Code] }
+    { 5407;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 5408;   ;Derived from Blanket Order;Boolean ;CaptionML=[DEU=Übern. von Rahmenauftr./-best.;
+                                                              ENU=Derived from Blanket Order];
+                                                   Editable=No }
+    { 5413;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5415;   ;Invoiced Qty. (Base);Decimal       ;CaptionML=[DEU=Fakturierte Menge (Basis);
+                                                              ENU=Invoiced Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 5560;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+                                                              ENU=Level];
+                                                   Editable=No }
+    { 5561;   ;Flushing Method     ;Option        ;CaptionML=[DEU=Buchungsmethode;
+                                                              ENU=Flushing Method];
+                                                   OptionCaptionML=[DEU=Manuell,Vorwärts,Rückwärts,Kommiss. + Vorwärts,Kommiss. + Rückwärts;
+                                                                    ENU=Manual,Forward,Backward,Pick + Forward,Pick + Backward];
+                                                   OptionString=Manual,Forward,Backward,Pick + Forward,Pick + Backward;
+                                                   Editable=No }
+    { 5562;   ;Changed by User     ;Boolean       ;CaptionML=[DEU=Geändert durch Benutzer;
+                                                              ENU=Changed by User];
+                                                   Editable=No }
+    { 5700;   ;Cross-Reference No. ;Code20        ;CaptionML=[DEU=Referenznr.;
+                                                              ENU=Cross-Reference No.] }
+    { 5701;   ;Originally Ordered No.;Code20      ;TableRelation=Item;
+                                                   AccessByPermission=TableData 5715=R;
+                                                   CaptionML=[DEU=Urspr. Nr. (Auftrag);
+                                                              ENU=Originally Ordered No.] }
+    { 5702;   ;Originally Ordered Var. Code;Code10;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Originally Ordered No.));
+                                                   AccessByPermission=TableData 5715=R;
+                                                   CaptionML=[DEU=Urspr. Variantencode (Auftrag);
+                                                              ENU=Originally Ordered Var. Code] }
+    { 5703;   ;Out-of-Stock Substitution;Boolean  ;CaptionML=[DEU=Ersatz da nicht am Lager;
+                                                              ENU=Out-of-Stock Substitution] }
+    { 5704;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 5705;   ;Nonstock            ;Boolean       ;CaptionML=[DEU=Katalogartikel;
+                                                              ENU=Nonstock] }
+    { 5706;   ;Purchasing Code     ;Code10        ;TableRelation=Purchasing;
+                                                   AccessByPermission=TableData 223=R;
+                                                   CaptionML=[DEU=Einkaufscode;
+                                                              ENU=Purchasing Code] }
+    { 5707;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code] }
+    { 5791;   ;Planned Delivery Date;Date         ;CaptionML=[DEU=Geplantes Lieferdatum;
+                                                              ENU=Planned Delivery Date] }
+    { 5793;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 5800;   ;Value Entry Type    ;Option        ;CaptionML=[DEU=Wertpostenart;
+                                                              ENU=Value Entry Type];
+                                                   OptionCaptionML=[DEU=Direkte Kosten,Neubewertung,Rundung,Indirekte Kosten,Abweichung;
+                                                                    ENU=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance];
+                                                   OptionString=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance }
+    { 5801;   ;Item Charge No.     ;Code20        ;TableRelation="Item Charge";
+                                                   CaptionML=[DEU=Artikel Zu-/Abschlagsnr.;
+                                                              ENU=Item Charge No.] }
+    { 5802;   ;Inventory Value (Calculated);Decimal;
+                                                   CaptionML=[DEU=Lagerwert (berechnet);
+                                                              ENU=Inventory Value (Calculated)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 5803;   ;Inventory Value (Revalued);Decimal ;CaptionML=[DEU=Lagerwert (neu bewertet);
+                                                              ENU=Inventory Value (Revalued)];
+                                                   MinValue=0;
+                                                   AutoFormatType=1 }
+    { 5804;   ;Variance Type       ;Option        ;CaptionML=[DEU=Abweichungsart;
+                                                              ENU=Variance Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Material,Kapazität,Kapazitätsgemeinkosten,Produktionsgemeinkosten";
+                                                                    ENU=" ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead"];
+                                                   OptionString=[ ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead] }
+    { 5805;   ;Inventory Value Per ;Option        ;CaptionML=[DEU=Lagerwert pro;
+                                                              ENU=Inventory Value Per];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Lagerort,Variante,Lagerort und Variante";
+                                                                    ENU=" ,Item,Location,Variant,Location and Variant"];
+                                                   OptionString=[ ,Item,Location,Variant,Location and Variant];
+                                                   Editable=No }
+    { 5806;   ;Partial Revaluation ;Boolean       ;CaptionML=[DEU=Teilneubewertung;
+                                                              ENU=Partial Revaluation];
+                                                   Editable=No }
+    { 5807;   ;Applies-from Entry  ;Integer       ;OnValidate=VAR
+                                                                ItemLedgEntry@1000 : Record 32;
+                                                                ItemTrackingLines@1001 : Page 6510;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgegl. von Posten;
+                                                              ENU=Applies-from Entry];
+                                                   MinValue=0 }
+    { 5808;   ;Invoice No.         ;Code20        ;CaptionML=[DEU=Rechnungsnr.;
+                                                              ENU=Invoice No.] }
+    { 5809;   ;Unit Cost (Calculated);Decimal     ;CaptionML=[DEU=Einstandspreis (berechnet);
+                                                              ENU=Unit Cost (Calculated)];
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 5810;   ;Unit Cost (Revalued);Decimal       ;CaptionML=[DEU=Einstandspreis (neu bewertet);
+                                                              ENU=Unit Cost (Revalued)];
+                                                   MinValue=0;
+                                                   AutoFormatType=2 }
+    { 5811;   ;Applied Amount      ;Decimal       ;CaptionML=[DEU=Ausgleichsbetrag;
+                                                              ENU=Applied Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 5812;   ;Update Standard Cost;Boolean       ;CaptionML=[DEU=Einst.-Preis (fest) aktual.;
+                                                              ENU=Update Standard Cost] }
+    { 5813;   ;Amount (ACY)        ;Decimal       ;CaptionML=[DEU=Betrag (BW);
+                                                              ENU=Amount (ACY)];
+                                                   AutoFormatType=1 }
+    { 5817;   ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Correction] }
+    { 5818;   ;Adjustment          ;Boolean       ;CaptionML=[DEU=Regulierung;
+                                                              ENU=Adjustment] }
+    { 5819;   ;Applies-to Value Entry;Integer     ;CaptionML=[DEU=Ausgl. mit Wertposten Lfd. Nr.;
+                                                              ENU=Applies-to Value Entry] }
+    { 5820;   ;Invoice-to Source No.;Code20       ;TableRelation=IF (Source Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Source Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Rechnung an Herkunftsnr.;
+                                                              ENU=Invoice-to Source No.] }
+    { 5830;   ;Type                ;Option        ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Arbeitsplatzgruppe,Arbeitsplatz, ,Ressource;
+                                                                    ENU=Work Center,Machine Center, ,Resource];
+                                                   OptionString=Work Center,Machine Center, ,Resource }
+    { 5831;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Machine Center)) "Machine Center"
+                                                                 ELSE IF (Type=CONST(Work Center)) "Work Center"
+                                                                 ELSE IF (Type=CONST(Resource)) Resource;
+                                                   OnValidate=VAR
+                                                                Resource@1000 : Record 156;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5838;   ;Operation No.       ;Code10        ;TableRelation=IF (Order Type=CONST(Production)) "Prod. Order Routing Line"."Operation No." WHERE (Status=CONST(Released),
+                                                                                                                                                     Prod. Order No.=FIELD(Order No.),
+                                                                                                                                                     Routing No.=FIELD(Routing No.),
+                                                                                                                                                     Routing Reference No.=FIELD(Routing Reference No.));
+                                                   OnValidate=VAR
+                                                                ProdOrderRtngLine@1000 : Record 5409;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitsgangnr.;
+                                                              ENU=Operation No.] }
+    { 5839;   ;Work Center No.     ;Code20        ;TableRelation="Work Center";
+                                                   CaptionML=[DEU=Arbeitsplatzgruppennr.;
+                                                              ENU=Work Center No.];
+                                                   Editable=No }
+    { 5841;   ;Setup Time          ;Decimal       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Rüstzeit;
+                                                              ENU=Setup Time];
+                                                   DecimalPlaces=0:5 }
+    { 5842;   ;Run Time            ;Decimal       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Bearbeitungszeit;
+                                                              ENU=Run Time];
+                                                   DecimalPlaces=0:5 }
+    { 5843;   ;Stop Time           ;Decimal       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Stillstandzeit;
+                                                              ENU=Stop Time];
+                                                   DecimalPlaces=0:5 }
+    { 5846;   ;Output Quantity     ;Decimal       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Fertig gestellte Menge;
+                                                              ENU=Output Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 5847;   ;Scrap Quantity      ;Decimal       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Ausschussmenge;
+                                                              ENU=Scrap Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 5849;   ;Concurrent Capacity ;Decimal       ;OnValidate=VAR
+                                                                TotalTime@1000 : Integer;
+                                                              BEGIN
+                                                              END;
+
+                                                   AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Gleichzeitig zu belasten;
+                                                              ENU=Concurrent Capacity];
+                                                   DecimalPlaces=0:5 }
+    { 5851;   ;Setup Time (Base)   ;Decimal       ;CaptionML=[DEU=Rüstzeit (Basis);
+                                                              ENU=Setup Time (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5852;   ;Run Time (Base)     ;Decimal       ;CaptionML=[DEU=Bearbeitungszeit (Basis);
+                                                              ENU=Run Time (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5853;   ;Stop Time (Base)    ;Decimal       ;CaptionML=[DEU=Stillstandzeit (Basis);
+                                                              ENU=Stop Time (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5856;   ;Output Quantity (Base);Decimal     ;CaptionML=[DEU=Fertig gestellte Menge (Basis);
+                                                              ENU=Output Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5857;   ;Scrap Quantity (Base);Decimal      ;CaptionML=[DEU=Ausschussmenge (Basis);
+                                                              ENU=Scrap Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5858;   ;Cap. Unit of Measure Code;Code10   ;TableRelation=IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
+                                                                 ELSE "Capacity Unit of Measure";
+                                                   OnValidate=VAR
+                                                                ProdOrderRtngLine@1000 : Record 5409;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Kapazitätseinheitencode;
+                                                              ENU=Cap. Unit of Measure Code] }
+    { 5859;   ;Qty. per Cap. Unit of Measure;Decimal;
+                                                   CaptionML=[DEU=Menge pro Kapazitätseinheit;
+                                                              ENU=Qty. per Cap. Unit of Measure];
+                                                   DecimalPlaces=0:5 }
+    { 5873;   ;Starting Time       ;Time          ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Startzeit;
+                                                              ENU=Starting Time] }
+    { 5874;   ;Ending Time         ;Time          ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Endzeit;
+                                                              ENU=Ending Time] }
+    { 5882;   ;Routing No.         ;Code20        ;TableRelation="Routing Header";
+                                                   CaptionML=[DEU=Arbeitsplannr.;
+                                                              ENU=Routing No.];
+                                                   Editable=No }
+    { 5883;   ;Routing Reference No.;Integer      ;CaptionML=[DEU=Arbeitsplanref.-Nr.;
+                                                              ENU=Routing Reference No.] }
+    { 5884;   ;Prod. Order Comp. Line No.;Integer ;TableRelation=IF (Order Type=CONST(Production)) "Prod. Order Component"."Line No." WHERE (Status=CONST(Released),
+                                                                                                                                             Prod. Order No.=FIELD(Order No.),
+                                                                                                                                             Prod. Order Line No.=FIELD(Order Line No.));
+                                                   CaptionML=[DEU=FA-Komponentenzeilennr.;
+                                                              ENU=Prod. Order Comp. Line No.] }
+    { 5885;   ;Finished            ;Boolean       ;AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Beendet;
+                                                              ENU=Finished] }
+    { 5887;   ;Unit Cost Calculation;Option       ;CaptionML=[DEU=Einstandspreisberechnung;
+                                                              ENU=Unit Cost Calculation];
+                                                   OptionCaptionML=[DEU=Zeit,Stück;
+                                                                    ENU=Time,Units];
+                                                   OptionString=Time,Units }
+    { 5888;   ;Subcontracting      ;Boolean       ;CaptionML=[DEU=Fremdarbeit;
+                                                              ENU=Subcontracting] }
+    { 5895;   ;Stop Code           ;Code10        ;TableRelation=Stop;
+                                                   CaptionML=[DEU=Stillstandcode;
+                                                              ENU=Stop Code] }
+    { 5896;   ;Scrap Code          ;Code10        ;TableRelation=Scrap;
+                                                   CaptionML=[DEU=Ausschusscode;
+                                                              ENU=Scrap Code] }
+    { 5898;   ;Work Center Group Code;Code10      ;TableRelation="Work Center Group";
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Work Center Group Code];
+                                                   Editable=No }
+    { 5899;   ;Work Shift Code     ;Code10        ;TableRelation="Work Shift";
+                                                   CaptionML=[DEU=Schichtcode;
+                                                              ENU=Work Shift Code] }
+    { 6500;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+                                                              ENU=Serial No.];
+                                                   Editable=No }
+    { 6501;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.];
+                                                   Editable=No }
+    { 6502;   ;Warranty Date       ;Date          ;CaptionML=[DEU=Garantiedatum;
+                                                              ENU=Warranty Date];
+                                                   Editable=No }
+    { 6503;   ;New Serial No.      ;Code20        ;CaptionML=[DEU=Neue Seriennr.;
+                                                              ENU=New Serial No.];
+                                                   Editable=No }
+    { 6504;   ;New Lot No.         ;Code20        ;CaptionML=[DEU=Neue Chargennr.;
+                                                              ENU=New Lot No.];
+                                                   Editable=No }
+    { 6505;   ;New Item Expiration Date;Date      ;CaptionML=[DEU=Neues Artikelablaufdatum;
+                                                              ENU=New Item Expiration Date] }
+    { 6506;   ;Item Expiration Date;Date          ;CaptionML=[DEU=Artikelablaufdatum;
+                                                              ENU=Item Expiration Date];
+                                                   Editable=No }
+    { 6600;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
+                                                   CaptionML=[DEU=Reklamationsgrundcode;
+                                                              ENU=Return Reason Code] }
+    { 7315;   ;Warehouse Adjustment;Boolean       ;CaptionML=[DEU=Ausgleich;
+                                                              ENU=Warehouse Adjustment] }
+    { 7380;   ;Phys Invt Counting Period Code;Code10;
+                                                   TableRelation="Phys. Invt. Counting Period";
+                                                   CaptionML=[DEU=Inventurhäufigkeitscode;
+                                                              ENU=Phys Invt Counting Period Code];
+                                                   Editable=No }
+    { 7381;   ;Phys Invt Counting Period Type;Option;
+                                                   CaptionML=[DEU=Inventurhäufigk.-Codeherkunft;
+                                                              ENU=Phys Invt Counting Period Type];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Lagerhaltungsdaten";
+                                                                    ENU=" ,Item,SKU"];
+                                                   OptionString=[ ,Item,SKU];
+                                                   Editable=No }
+    { 62300;  ;Purch. Comp. Doc. Line No.;Integer ;CaptionML=[DEU=EK-Bestellung Komponentenbelegzeilennr.;
+                                                              ENU=Purch. Component Document Line No.];
+                                                   Description=BEDAV TJ POC 15.08.16 }
+    { 5053250;;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.];
+                                                   Description=BETERNA NL 180824 }
+    { 5053251;;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.];
+                                                   Description=BETERNA NL 180824 }
+    { 5053252;;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.];
+                                                   Description=BETERNA NL 180824 }
+    { 5053255;;POS No.             ;Code10        ;CaptionML=DEU=Kassennummer }
+    { 5053256;;Import Line No.     ;Integer       ;CaptionML=DEU=Importzeilennummer }
+    { 5079204;;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
+                                                              ENU=Ident Numbers Type];
+                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
+                                                                    ENU=Default,Single Ident,Group Ident,EAN];
+                                                   OptionString=Default,Single Ident,Group Ident,EAN;
+                                                   Description=FN }
+    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=FN }
+    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN }
+    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5079217;;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
+                                                   CaptionML=[DEU=Statistikfarbcode;
+                                                              ENU=Statistic Colour Code];
+                                                   Description=FN BEDAV USC 14.10.15;
+                                                   Editable=No }
+    { 5079219;;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=FN BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=Yes }
+    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   OnValidate=VAR
+                                                                ControlNo_L@5079200 : Code[1];
+                                                              BEGIN
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code];
+                                                   Description=FN }
+    { 5079225;;Vendor Item No.     ;Code35        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Bei Artikel %1 lautet die Kreditor-Artikelnr. %2 und nicht %3.;ENU=Item %1 has a Vendor Item No. %2, and not %3.';
+                                                              BEGIN
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                            END;
+
+                                                   CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN }
+    { 5079226;;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   Description=FN }
+    { 5079230;;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code];
+                                                   Description=FN }
+    { 5079231;;Sales Zone          ;Code10        ;TableRelation="Sales Zone";
+                                                   CaptionML=[DEU=Verkaufszonencode;
+                                                              ENU=Sales Zone Code];
+                                                   Description=FN }
+    { 5079256;;Order Season        ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Auftragssaisoncode;
+                                                              ENU=Order Season Code];
+                                                   Description=FN }
+    { 5079257;;Season Type         ;Option        ;CaptionML=[DEU=Saisonkennzeichen;
+                                                              ENU=Season Type];
+                                                   OptionCaptionML=[DEU=Ganzjahr,Sommer,Winter;
+                                                                    ENU=Ever,Summer,Winter];
+                                                   OptionString=Ever,Summer,Winter;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079265;;Brand               ;Code10        ;CaptionML=[DEU=Marke;
+                                                              ENU=Brand];
+                                                   Description=FN }
+    { 5079270;;Source Purchaser Code;Code10       ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Ursprungs-Einkäufer;
+                                                              ENU=Source Purchaser Code];
+                                                   Description=FN }
+    { 5079271;;Source Document No. ;Code20        ;CaptionML=[DEU=Ursprungsbeleg Nr.;
+                                                              ENU=Source Document No.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079280;;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079281;;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppencode;
+                                                              ENU=Main Waregroup Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079282;;Campaign No.        ;Code20        ;TableRelation=Campaign;
+                                                   CaptionML=[DEU=Aktion;
+                                                              ENU=Campaign No.];
+                                                   Description=FN }
+    { 5079310;;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
+                                                              ENU=Label Price (LCY)];
+                                                   Description=FN;
+                                                   AutoFormatType=2 }
+    { 5079311;;Label Type          ;Code10        ;TableRelation="Label Type";
+                                                   CaptionML=[DEU=Etikettentyp;
+                                                              ENU=Label Type];
+                                                   Description=FN }
+    { 5079315;;Gross Sales Price (LCY);Decimal    ;OnValidate=VAR
+                                                                ItemCat_LT@5079204 : Record 5722;
+                                                                Item_LT@5079203 : Record 27;
+                                                                VATPostingSetup_LT@5079202 : Record 325;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Price (LCY)];
+                                                   Description=FN;
+                                                   AutoFormatType=2 }
+    { 5079330;;Realized Gross Sales Price (L.;Decimal;
+                                                   OnValidate=VAR
+                                                                ItemCat_LT@5079200 : Record 5722;
+                                                                Item_LT@5079201 : Record 27;
+                                                                VATPostingSetup_LT@5079202 : Record 325;
+                                                                OldUnitPrice_L@5079203 : Decimal;
+                                                                NewUnitPrice_L@5079204 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Erzielter Brutto-VK (MW);
+                                                              ENU=Realized Gross Sales Price (L.];
+                                                   Description=FN;
+                                                   AutoFormatType=2 }
+    { 5079331;;Gross Staff Disc. Gr. (LCY);Decimal;CaptionML=[DEU=Personalrabatt brutto (MW);
+                                                              ENU=Gross Staff Disc. Gr. (LCY)];
+                                                   Description=FN;
+                                                   AutoFormatType=1 }
+    { 5079335;;Sale Time           ;Time          ;CaptionML=[DEU=Verkaufszeit;
+                                                              ENU=Sale Time];
+                                                   Description=FN }
+    { 5079336;;Cash Register No.   ;Code10        ;CaptionML=[DEU=Kassennr.;
+                                                              ENU=Cash Register No.];
+                                                   Description=FN }
+    { 5079337;;Sales Bonus         ;Code10        ;TableRelation="Sales Bonus";
+                                                   CaptionML=[DEU=Prämie;
+                                                              ENU=Sales Bonus];
+                                                   Description=FN }
+    { 5079340;;From Import         ;Boolean       ;CaptionML=[DEU=Aus Einlesung;
+                                                              ENU=From Import];
+                                                   Description=FN }
+    { 5079341;;Staff Discount %    ;Decimal       ;CaptionML=[DEU=Personalrabatt %;
+                                                              ENU=Staff Discount %];
+                                                   Description=FN }
+    { 5079351;;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 1;
+                                                              ENU=Fashion Dimension 1 Code];
+                                                   Description=FN }
+    { 5079352;;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 2;
+                                                              ENU=Fashion Dimension 2 Code];
+                                                   Description=FN }
+    { 5079353;;FDim3               ;Code20        ;TableRelation="Fashion Dimension 2";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 3;
+                                                              ENU=Fashion Dimension 3 Code];
+                                                   Description=FN }
+    { 5079354;;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 4;
+                                                              ENU=Fashion Dimension 4 Code];
+                                                   Description=FN }
+    { 5079355;;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 5;
+                                                              ENU=Fashion Dimension 5 Code];
+                                                   Description=FN }
+    { 5079356;;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 6;
+                                                              ENU=Fashion Dimension 6 Code];
+                                                   Description=FN }
+    { 5079357;;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 7;
+                                                              ENU=Fashion Dimension 7 Code];
+                                                   Description=FN }
+    { 5079358;;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 8;
+                                                              ENU=Fashion Dimension 8 Code];
+                                                   Description=FN }
+    { 5079359;;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 9;
+                                                              ENU=Fashion Dimension 9 Code];
+                                                   Description=FN }
+    { 5079360;;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10";
+                                                   CaptionML=[DEU=Fashion Dimensionscode 10;
+                                                              ENU=Fashion Dimension 10 Code];
+                                                   Description=FN }
+    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.];
+                                                   Description=FN }
+    { 5079366;;Order Type (fix)    ;Option        ;CaptionML=[DEU=Auftragsart (fix);
+                                                              ENU=Order Type (fix)];
+                                                   OptionCaptionML=[DEU=" ,Vororder,Nachorder,Muster,Posten";
+                                                                    ENU=" ,Preorder,Immediatly Order,Sample,Special"];
+                                                   OptionString=[ ,Preorder,Immediatly Order,Sample,Special];
+                                                   Description=FN }
+    { 5079367;;Order Type (variable);Code10       ;CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)];
+                                                   Description=FN }
+    { 5079368;;Discount Amount Gross (LCY);Decimal;CaptionML=[DEU=Rabattbetrag Brutto (MW);
+                                                              ENU=Discount Amount Gross (LCY)];
+                                                   Description=FN }
+    { 5079382;;Purchase Type       ;Option        ;CaptionML=[DEU=Einkaufsart;
+                                                              ENU=Purchase Type];
+                                                   OptionCaptionML=[DEU=Normal,Kommissionsware;
+                                                                    ENU=Default,Consigned Goods];
+                                                   OptionString=Default,Consigned Goods;
+                                                   Description=FN }
+    { 5079390;;Shipment Posted     ;Boolean       ;CaptionML=[DEU=Lieferung gebucht;
+                                                              ENU=Shipment Posted];
+                                                   Description=FN }
+    { 5079391;;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price)];
+                                                   Description=FN }
+    { 5079392;;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group];
+                                                   Description=FN }
+    { 5079400;;Valuation Price     ;Decimal       ;CaptionML=[DEU=Bewertungspreis;
+                                                              ENU=Valuation Price];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079401;;Contact No.         ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.];
+                                                   Description=FN Bonus BEDAV THK 23.03.14 }
+    { 5232650;;Whse. Source Type   ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232651;;Whse. Source Subtype;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232652;;Whse. Source No.    ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232653;;Whse. Source Line No.;Integer      ;CaptionML=[DEU=Herkunftszeilennr.;
+                                                              ENU=Source Line No.];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232654;;Whse. Source Subline No.;Integer   ;CaptionML=[DEU=Herkunftsunterzeilennr.;
+                                                              ENU=Source Subline No.];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232655;;Whse. Source Document;Option       ;CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=,Auftrag,Verkaufsrechnung,Verkaufsgutschrift,Verkaufsreklamation,Bestellung,Einkaufsrechnung,Einkaufsgutschrift,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,Artikel Buch.-Blatt,Inventur Buch.-Blatt,Umbuch. Buch.-Blatt,FA-Verbrauchs Buch.-Blatt,FA-Istmeldungs Buch.-Blatt,Stückliste Buch.-Blatt,Serviceauftrag,Wareneingang,Umlagerung;
+                                                                    ENU=,S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv Order,Whse. Receipt,Transfer];
+                                                   OptionString=,S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv Order,Whse. Receipt,Transfer;
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232656;;Whse. Source Code   ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232657;;Zone Code           ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Zonencode;
+                                                              ENU=Zone Code];
+                                                   NotBlank=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232658;;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text5232650_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig!;ENU=No. 2 is not unique!';
+                                                                CurrFieldNo_L@5079202 : Integer;
+                                                              BEGIN
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2];
+                                                   Description=FN WHS }
+    { 5232659;;New Gross Sales Price (LCY);Decimal;OnValidate=VAR
+                                                                ItemCat_LT@5079204 : Record 5722;
+                                                                Item_LT@5079203 : Record 27;
+                                                                VATPostingSetup_LT@5079202 : Record 325;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Neuer Brutto-VK (MW);
+                                                              ENU=New Gross Sales Price (LCY)];
+                                                   Description=FN, FL 29.09.14;
+                                                   AutoFormatType=2 }
+    { 5232660;;New Valuation Price ;Decimal       ;CaptionML=[DEU=New Bewertungspreis;
+                                                              ENU=New Valuation Price];
+                                                   Description=FN, FL 29.09.14;
+                                                   Editable=No }
+    { 5232661;;Is IC Sale          ;Boolean       ;CaptionML=[ENU=Is IC Sale;
+                                                              DES=Ist IC Verkauf];
+                                                   Description=FN IC BEDAV FL 15.10.14 }
+    { 5232662;;Container No.       ;Code20        ;CaptionML=[DEU=Behälter Nr.;
+                                                              ENU=Container No.];
+                                                   Description=FN WHS }
+    { 5232663;;New Zone Code       ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(New Location Code));
+                                                   CaptionML=[DEU=Neue Zonencode;
+                                                              ENU=New Zone Code];
+                                                   NotBlank=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232680;;Origin Purch. Order No.;Code20     ;CaptionML=[DEU=Ursprungsbestellnr.;
+                                                              ENU=Origin Order No.];
+                                                   Description=FN LDIFF BEDAV SF 10.03.16 }
+    { 5232681;;Receipt Correction  ;Boolean       ;CaptionML=[DEU=Wareneingangskorrektur;
+                                                              ENU=Receipt Correction];
+                                                   Description=FN LDIFF BEDAV SF 10.03.16 }
+    { 5407700;;Retail Consigment Type;Option      ;CaptionML=[DEU=Retail Konsignationsart;
+                                                              ENU=Retail Consigment Type];
+                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
+                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
+                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16 }
+    { 5407701;;Cr. Phys. Invt. for Con. Item;Boolean;
+                                                   CaptionML=[DEU=Inventur;
+                                                              ENU=Phys. Inventory];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16;
+                                                   Editable=No }
+    { 5407702;;Phys. Inventory Doc. No.;Code20    ;CaptionML=[DEU=Inventurauftrags Nr.;
+                                                              ENU=Phys. Inventory Doc. No.];
+                                                   Description=FN KONSI BEDAV CZ 12.02.16;
+                                                   Editable=No }
+    { 99000755;;Overhead Rate      ;Decimal       ;CaptionML=[DEU=Gemeinkostensatz;
+                                                              ENU=Overhead Rate];
+                                                   DecimalPlaces=0:5 }
+    { 99000756;;Single-Level Material Cost;Decimal;CaptionML=[DEU=Einstufige Materialkosten;
+                                                              ENU=Single-Level Material Cost];
+                                                   AutoFormatType=1 }
+    { 99000757;;Single-Level Capacity Cost;Decimal;CaptionML=[DEU=Einstufige Kapazitätskosten;
+                                                              ENU=Single-Level Capacity Cost];
+                                                   AutoFormatType=1 }
+    { 99000758;;Single-Level Subcontrd. Cost;Decimal;
+                                                   CaptionML=[DEU=Einstufige Fremdarbeitskosten;
+                                                              ENU=Single-Level Subcontrd. Cost];
+                                                   AutoFormatType=1 }
+    { 99000759;;Single-Level Cap. Ovhd Cost;Decimal;
+                                                   CaptionML=[DEU=Einstufige Kap.-Gemeinkosten;
+                                                              ENU=Single-Level Cap. Ovhd Cost];
+                                                   AutoFormatType=1 }
+    { 99000760;;Single-Level Mfg. Ovhd Cost;Decimal;
+                                                   CaptionML=[DEU=Einstufige Prod.-Gemeinkosten;
+                                                              ENU=Single-Level Mfg. Ovhd Cost];
+                                                   AutoFormatType=1 }
+    { 99000761;;Rolled-up Material Cost;Decimal   ;CaptionML=[DEU=Mehrstufige Materialkosten;
+                                                              ENU=Rolled-up Material Cost];
+                                                   AutoFormatType=1 }
+    { 99000762;;Rolled-up Capacity Cost;Decimal   ;CaptionML=[DEU=Mehrstufige Kapazitätskosten;
+                                                              ENU=Rolled-up Capacity Cost];
+                                                   AutoFormatType=1 }
+    { 99000763;;Rolled-up Subcontracted Cost;Decimal;
+                                                   CaptionML=[DEU=Mehrstufige Fremdarbeitskosten;
+                                                              ENU=Rolled-up Subcontracted Cost];
+                                                   AutoFormatType=1 }
+    { 99000764;;Rolled-up Mfg. Ovhd Cost;Decimal  ;CaptionML=[DEU=Mehrstufige Prod.-Gemeinkosten;
+                                                              ENU=Rolled-up Mfg. Ovhd Cost];
+                                                   AutoFormatType=1 }
+    { 99000765;;Rolled-up Cap. Overhead Cost;Decimal;
+                                                   CaptionML=[DEU=Mehrstufige Kap.-Gemeinkosten;
+                                                              ENU=Rolled-up Cap. Overhead Cost];
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Location Code,POS No.,Import Line No.   ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

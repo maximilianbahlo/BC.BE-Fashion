@@ -1,0 +1,144 @@
+﻿OBJECT Page 5232599 Colour Entry Buffer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,EKM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Farbeingabepuffer;
+               ENU=Colour Entry Buffer];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5079329;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(CurrPage.LOOKUPMODE);
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           PurchHeader_LT@1117300000 : Record 38;
+                         BEGIN
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300007;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300008;1 ;Action    ;
+                      ShortCutKey=Ctrl+F3;
+                      CaptionML=DEU=Neue Farbe;
+                      Image=New;
+                      OnAction=BEGIN
+                                 CreateNewColour();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Colour Code";
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Statistic Colour Code";
+                Editable=FALSE }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Colour Description" }
+
+  }
+  CODE
+  {
+    VAR
+      ItemNo_G@1117300001 : Code[20];
+      OrderNo_G@1117300003 : Code[20];
+
+    PROCEDURE SetColours@1117300000(VAR ColourEntryBuffer_PT@1117300000 : Record 5079329);
+    BEGIN
+      RESET;
+      DELETEALL;
+
+      ColourEntryBuffer_PT.RESET;
+      IF ColourEntryBuffer_PT.FIND('-') THEN BEGIN
+        REPEAT
+          INIT;
+          TRANSFERFIELDS(ColourEntryBuffer_PT);
+          INSERT;
+        UNTIL ColourEntryBuffer_PT.NEXT = 0;
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE GetColours@1117300002(VAR ColourEntryBuffer_PT@1117300000 : Record 5079329);
+    BEGIN
+      ColourEntryBuffer_PT.RESET;
+      ColourEntryBuffer_PT.DELETEALL;
+
+      RESET;
+      IF FIND('-') THEN BEGIN
+        REPEAT
+          ColourEntryBuffer_PT.INIT;
+          ColourEntryBuffer_PT.TRANSFERFIELDS(Rec);
+          ColourEntryBuffer_PT.INSERT;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateNewColour@1117300001();
+    VAR
+      Colour_L@1117300000 : Code[35];
+    BEGIN
+      RESET;
+      IF FINDLAST THEN
+        Colour_L := INCSTR("Colour Code")
+      ELSE
+        Colour_L := '01';
+
+      INIT;
+      "Item No." := ItemNo_G;
+      "Colour Code" := Colour_L;
+      INSERT;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE SetItem@1117300003(ItemNo_P@1117300000 : Code[20]);
+    BEGIN
+      ItemNo_G := ItemNo_P;
+    END;
+
+    PROCEDURE SetOrderNo@1117300004(OrderNo_P@1117300000 : Code[20]);
+    BEGIN
+      OrderNo_G := OrderNo_P;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

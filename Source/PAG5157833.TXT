@@ -38,9 +38,9 @@
                                  ENU=Adv. Accounting Rules];
                       ApplicationArea=#All;
                       RunObject=Page 5157996;
-                      RunPageView=SORTING(Field22,Field10)
+                      RunPageView=SORTING(No.,Line No.)
                                   ORDER(Ascending);
-                      RunPageLink=Field22=FIELD(No.);
+                      RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=GetLines;
@@ -51,8 +51,8 @@
                                  ENU=Setup Own Field Values];
                       ApplicationArea=#All;
                       RunObject=Page 5157966;
-                      RunPageView=SORTING(Field1,Field2);
-                      RunPageLink=Field1=FIELD(No.);
+                      RunPageView=SORTING(No.,Field No.);
+                      RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
                       Visible=FieldNoEditable;
                       PromotedIsBig=Yes;

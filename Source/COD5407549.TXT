@@ -1,0 +1,289 @@
+﻿OBJECT Codeunit 5407549 Webshop Availability Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CalcWebshopAvailability(TRUE);
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CalcWebshopAvailability@5079206(CalcFromNAS_P@5079203 : Boolean);
+    VAR
+      Item_LT@5079202 : Record 27;
+      WebshopAvailability_LT@5079200 : Record 5407573;
+      DialogMgt_LC@5079201 : Codeunit 5232540;
+      Text001_L@5079204 : TextConst 'DEU=Berechne Verfügbarkeiten für Webshop;ENU=Calculate Availability for E-Commerce';
+    BEGIN
+
+      IF CalcFromNAS_P THEN BEGIN  // Wenn Tags über Bestands / Verfügbarkeitsbrechnungen erfolgen, dann werden diese mit alt und neuer Menge behalten und dem Webshop kommunziert, das sich was geändert hat.
+        WebshopAvailability_LT.RESET;
+        IF NOT WebshopAvailability_LT.ISEMPTY THEN
+          WebshopAvailability_LT.DELETEALL;
+      END;
+
+      Item_LT.RESET;
+      Item_LT.SETRANGE("Webshop Item",TRUE);
+      IF Item_LT.FINDSET THEN BEGIN
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(Item_LT.COUNT,Text001_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(0);
+          CalcSingleWebshopItemAvailability(Item_LT,FALSE,CalcFromNAS_P,'');
+        UNTIL Item_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE CalcSingleWebshopItemAvailability@5079205(Item_PT@5079203 : Record 27;CalcSingleItem_P@5079202 : Boolean;CalcFromNAS_P@5079201 : Boolean;VariantCode_P@5079200 : Code[10]);
+    VAR
+      WebshopChannel_LT@5079206 : Record 5407543;
+      WebshopAvailability_LTT@5079205 : TEMPORARY Record 5407573;
+      WebshopAvailability_LT@5079204 : Record 5407573;
+    BEGIN
+      IF NOT Item_PT."Webshop Item" THEN
+        EXIT;
+
+      WebshopAvailability_LTT.RESET;
+      WebshopAvailability_LTT.DELETEALL;
+
+      IF CalcSingleItem_P AND CalcFromNAS_P THEN BEGIN
+        WebshopAvailability_LT.RESET;
+        WebshopAvailability_LT.SETRANGE("Item No.",Item_PT."No.");
+        IF NOT WebshopAvailability_LT.ISEMPTY THEN
+          WebshopAvailability_LT.DELETEALL;
+      END;
+
+      // Lagerortgruppe
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.SETFILTER("Location Group Webshop",'<>%1','');
+      IF WebshopChannel_LT.FINDSET THEN BEGIN
+        REPEAT
+          CalcPerWebshopChannel(WebshopChannel_LT.Code,WebshopChannel_LT."Location Group Webshop",Item_PT,VariantCode_P,WebshopAvailability_LTT,CalcFromNAS_P);
+        UNTIL WebshopChannel_LT.NEXT = 0;
+      END;
+
+      // Filialgruppe
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.SETFILTER(WebshopChannel_LT."Loc. Group Branch Inventory",'<>%1','');
+      IF WebshopChannel_LT.FINDSET THEN BEGIN
+        REPEAT
+          CalcPerWebshopChannel(WebshopChannel_LT.Code,WebshopChannel_LT."Loc. Group Branch Inventory",Item_PT,VariantCode_P,WebshopAvailability_LTT,CalcFromNAS_P);
+        UNTIL WebshopChannel_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CalcPerWebshopChannel@5079204(WebshopChannelCode_P@5079205 : Code[20];LocationGroupCode_P@5079204 : Code[10];Item_PT@5079203 : Record 27;VariantCode_P@5079202 : Code[10];VAR WebshopAvailability_PTT@5079201 : TEMPORARY Record 5407573;CalcFromNAS_P@5079200 : Boolean);
+    VAR
+      WebshopItemSelection_LT@5079215 : Record 5407555;
+      LocationGroup_LT@5079214 : Record 5079408;
+      Location_LT@5079212 : Record 14;
+      ItemVariant_LT@5079211 : Record 5401;
+      WebshopAvailability_LT@5079208 : Record 5407573;
+      AvailabilityCalcMgt_LC@5079209 : Codeunit 5079201;
+      WebshopMgt_LC@5079206 : Codeunit 5407541;
+      LocationFilter_L@5079213 : Text[1024];
+      Quantity_L@5079210 : Decimal;
+      QuantityChanged_L@5079207 : Boolean;
+    BEGIN
+      WebshopItemSelection_LT.RESET;
+      WebshopItemSelection_LT.SETCURRENTKEY("Item No.","Variant Code","Webshop Channel Code");
+      WebshopItemSelection_LT.SETRANGE("Item No.",Item_PT."No.");
+      WebshopItemSelection_LT.SETRANGE("Webshop Channel Code",WebshopChannelCode_P);
+      WebshopItemSelection_LT.SETRANGE("Source Type",DATABASE::"Item Variant");
+      WebshopItemSelection_LT.SETRANGE("Webshop Item",TRUE);
+      WebshopItemSelection_LT.SETFILTER("First Released Date",'<>%1',0D);
+      IF VariantCode_P <> '' THEN
+        WebshopItemSelection_LT.SETRANGE("Variant Code",VariantCode_P);
+
+      IF WebshopItemSelection_LT.FINDSET THEN BEGIN
+
+        LocationGroup_LT.GET(LocationGroupCode_P);
+        CLEAR(LocationFilter_L);
+        LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroup_LT.Code,COMPANYNAME);
+
+        REPEAT
+          // für alle Lagerorte der Groupe
+          Location_LT.RESET;
+          Location_LT.SETFILTER(Code,LocationFilter_L);
+          IF Location_LT.FINDSET THEN BEGIN
+            REPEAT
+
+              // Pro Lageort-Artikel-Variante die Verfügbarkeit berechnen, damit diese nicht doppelt berechnet werden muss
+              IF NOT WebshopAvailability_PTT.GET('',                                        // egal welcher Webshopchannel
+                                                 WebshopItemSelection_LT."Item No.",
+                                                 WebshopItemSelection_LT."Variant Code",
+                                                 '',                                        // egal welche Lagerortgruppe
+                                                 Location_LT.Code)
+              THEN BEGIN
+
+                ItemVariant_LT.GET(WebshopItemSelection_LT."Item No.",WebshopItemSelection_LT."Variant Code");
+                WebshopAvailability_PTT.INIT;
+                WebshopAvailability_PTT."Webshop Channel Code" := '';
+                WebshopAvailability_PTT."Item No." := WebshopItemSelection_LT."Item No.";
+                WebshopAvailability_PTT."Item Variant" :=WebshopItemSelection_LT."Variant Code";
+                WebshopAvailability_PTT."Location Group" := '';
+                WebshopAvailability_PTT."Location Code" := Location_LT.Code;
+                Quantity_L :=AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT,WORKDATE,Location_LT.Code);
+
+                // negative verfügbarkeiten an Shop melden, wenn nicht gewünscht, dann wieder einkommentieren
+                {
+                // wenn 2 Läger vorhanden und 1. Lager + 10 und 2. Lager - 5 würde aktuell 10 Teile Verfügbar anzeigen!
+                IF Quantity_L < 0 THEN
+                  Quantity_L := 0;    ^
+                }
+
+                WebshopAvailability_PTT.Quantity := Quantity_L;
+                WebshopAvailability_PTT.INSERT;
+              END;
+
+              // Nur Datensatz schreiben,wenn Verfügbarkeit > 0! -->derzeit deaktiviert
+              IF NOT WebshopAvailability_LT.GET(WebshopChannelCode_P,
+                                                WebshopItemSelection_LT."Item No.",
+                                                WebshopItemSelection_LT."Variant Code",
+                                                LocationGroup_LT.Code,
+                                                Location_LT.Code)
+               // and (WebshopDailySalesPrice_LTT."Current Unit Price" > 0)
+              THEN BEGIN
+                WebshopAvailability_LT.INIT;
+                WebshopAvailability_LT."Webshop Channel Code" := WebshopItemSelection_LT."Webshop Channel Code";
+                WebshopAvailability_LT."Item No." := WebshopItemSelection_LT."Item No.";
+                WebshopAvailability_LT."Item No. 2" := WebshopItemSelection_LT."Item No. 2";
+                WebshopAvailability_LT."Item Variant" := WebshopItemSelection_LT."Variant Code";
+                WebshopAvailability_LT."Location Group" := LocationGroup_LT.Code;
+                WebshopAvailability_LT."Location Code" :=  Location_LT.Code;
+                WebshopAvailability_LT."Old Quantity" := WebshopAvailability_PTT.Quantity;    // im init OK
+                WebshopAvailability_LT.Quantity := WebshopAvailability_PTT.Quantity;
+                WebshopAvailability_LT."Size Run" := WebshopItemSelection_LT."Size Run";
+                WebshopAvailability_LT.Size:= WebshopItemSelection_LT.Size;
+                WebshopAvailability_LT.Colour := WebshopItemSelection_LT.Colour;
+                WebshopAvailability_LT."Calculate Date" := WORKDATE;
+                WebshopAvailability_LT."Calculate Time":= TIME;
+                WebshopAvailability_LT.INSERT;
+              END ELSE BEGIN
+                // Nur Datensatz schreiben,wenn Verfügbarkeit > 0! -->derzeit deaktiviert
+                // if (WebshopAvailability_LTT.Quantity > 0 ) THEN BEGIN  // enn Menge 4 war, und nach der Berechnung 0, muss die 0 Tagsüber eingetragen werden, damit die Änderung dem Shop mitgeteilt werden kann!
+                  WebshopAvailability_LT."Calculate Date" := WORKDATE;
+                  WebshopAvailability_LT."Calculate Time":= TIME;
+                  WebshopAvailability_LT."Old Quantity" := WebshopAvailability_LT.Quantity; // Alte Menge merken
+                  WebshopAvailability_LT.Quantity := WebshopAvailability_PTT.Quantity;
+                  WebshopAvailability_LT.MODIFY;
+                // end;
+              END;
+
+            UNTIL Location_LT.NEXT =0;
+          END;
+          IF WebshopAvailability_LT.Quantity <> WebshopAvailability_LT."Old Quantity" THEN
+            QuantityChanged_L := TRUE;
+
+        UNTIL WebshopItemSelection_LT.NEXT = 0;
+      END;
+
+      // Da der Webshopkanal drüber liegt und über deren zugeordneten Läger geht, reicht das Update hier aus!
+      // Shop informieren, ob der Bestand sich geändert hat, aber nur wenn die Berechnung nicht vom NAS kommt!Da sonst zu viele Pings an den Shop gehen. ...
+      // Auslösung der Berechnung außerhalb des NAS vom Auftrag, UA, Bestellung, da sich dann auch die Verfügbarkeit geändert haben kann und der Shop auch darbüber informiert werden muss
+      // Nur aktiv, wenn Änderung manuell ausgelöst wird, aktuell nicht!
+      IF (NOT CalcFromNAS_P) AND (QuantityChanged_L) THEN BEGIN
+        CLEAR(WebshopMgt_LC);
+        WebshopMgt_LC.SetUpdateStockFromDocument(WebshopAvailability_LT);
+      END;
+    END;
+
+    PROCEDURE IsLoctionWebshopChannelRelevant@5079203(Location_P@5079201 : Code[10];WebshopChannel_P@5079200 : Code[20]) : Boolean;
+    VAR
+      Location_LT@5079206 : Record 14;
+      WebshopChannel_LT@5079205 : Record 5407543;
+      LocationGroup_LT@5079203 : Record 5079408;
+      LocationFilter_L@5079202 : Text;
+      IsRelevant_L@5079204 : Boolean;
+    BEGIN
+      // Prüfung ob Berechnung des Bestandes auch Webshopreleavant ist!
+      IF NOT Location_LT.GET(Location_P) THEN
+        EXIT(FALSE);
+
+      WebshopChannel_LT.RESET;
+      IF WebshopChannel_P <> '' THEN
+        WebshopChannel_LT.SETRANGE(Code,WebshopChannel_P);
+
+      WebshopChannel_LT.SETFILTER("Location Group Webshop",'<>%1','');
+      IF WebshopChannel_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      CLEAR(IsRelevant_L);
+      WebshopChannel_LT.FINDSET;
+      REPEAT
+        LocationGroup_LT.GET(WebshopChannel_LT."Location Group Webshop");
+        LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroup_LT.Code,COMPANYNAME);
+
+        Location_LT.RESET;
+        Location_LT.SETFILTER(Code,LocationFilter_L);
+        IF Location_LT.FINDSET THEN BEGIN
+          REPEAT
+            IF Location_P = Location_LT.Code THEN
+              IsRelevant_L := TRUE;
+          UNTIL (Location_LT.NEXT =0) OR (IsRelevant_L);
+        END;
+      UNTIL (WebshopChannel_LT.NEXT = 0) OR (IsRelevant_L);
+
+      EXIT(IsRelevant_L);
+    END;
+
+    PROCEDURE CheckChangeDocumentQuantity@5079202(Location_P@5079201 : Code[10];ItemVariant_PT@5079200 : Record 5401);
+    VAR
+      WebshopChannel_LT@5079206 : Record 5407543;
+      WebshopItemSelection_LT@5079205 : Record 5407555;
+      Item_LT@5079204 : Record 27;
+      WebshopAvailability_LT@5079203 : Record 5407573;
+      WebshopMgt_LC@5079202 : Codeunit 5407541;
+    BEGIN
+      // Prüfen von Auftrag, BE, UA ob die Variante für den Shop releavant ist, da sich eine Verfügbarkeit geändert haben könnte
+      IF Location_P = '' THEN
+        EXIT;
+
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.SETFILTER("Location Group Webshop",'<>%1','');
+      IF WebshopChannel_LT.ISEMPTY THEN
+        EXIT;
+
+      Item_LT.GET(ItemVariant_PT."Item No.");
+      IF NOT Item_LT."Webshop Item" THEN
+        EXIT;
+
+      WebshopChannel_LT.FINDSET;
+      REPEAT
+
+        IF IsLoctionWebshopChannelRelevant(Location_P,WebshopChannel_LT.Code) THEN BEGIN
+          // Ping auslösen, wenn Artikelvariant im Webshop vorhanden
+          WebshopItemSelection_LT.RESET;
+          WebshopItemSelection_LT.SETRANGE("Webshop Channel Code",WebshopChannel_LT.Code);
+          WebshopItemSelection_LT.SETRANGE("Source Type",DATABASE::"Item Variant");
+          WebshopItemSelection_LT.SETRANGE("Source Code 1",ItemVariant_PT."Item No.");
+          WebshopItemSelection_LT.SETRANGE("Source Code 2",ItemVariant_PT.Code);
+          WebshopItemSelection_LT.SETFILTER("First Released Date",'>%1',0D);
+          IF NOT WebshopItemSelection_LT.ISEMPTY THEN BEGIN
+            IF WebshopAvailability_LT.GET(WebshopChannel_LT.Code,ItemVariant_PT."Item No.",ItemVariant_PT.Code) THEN BEGIN
+              CLEAR(WebshopMgt_LC);
+              WebshopMgt_LC.SetUpdateStockFromDocument(WebshopAvailability_LT);
+            END;
+          END;
+        END;
+      UNTIL WebshopChannel_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+      BEDAV BC CW 11.05.15 WebshopChannel durchweg auf Code20
+    }
+    END.
+  }
+}
+

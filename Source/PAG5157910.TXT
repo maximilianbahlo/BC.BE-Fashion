@@ -166,9 +166,9 @@
                 CaptionML=[DEU=Beträge pro Bank;
                            ENU=Amounts per Bank];
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1);
-                SubPageLink=Field5157893=FIELD(Gen. Journal Template),
-                            Field5157894=FIELD(Gen. Journal Batch);
+                SubPageView=SORTING(No.);
+                SubPageLink=OPP Journal Template Filter=FIELD(Gen. Journal Template),
+                            OPP Journal Batch Filter=FIELD(Gen. Journal Batch);
                 PagePartID=Page5157911;
                 PartType=Page }
 

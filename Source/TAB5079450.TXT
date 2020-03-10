@@ -1,0 +1,113 @@
+﻿OBJECT Table 5079450 IN PRICAT Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDISetup_LT@1117300000 : Record 5079440;
+               NoSeriesMgt_LC@1117300001 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 EDISetup_LT.GET;
+                 EDISetup_LT.TESTFIELD("IN PRICAT-Nos.");
+                 NoSeriesMgt_LC.InitSeries(EDISetup_LT."IN PRICAT-Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               INPRICATLine_LT@1117300000 : Record 5079451;
+               EDIMgt_LC@5079200 : Codeunit 5079459;
+             BEGIN
+               INPRICATLine_LT.RESET;
+               INPRICATLine_LT.SETRANGE("Document No.","No.");
+               INPRICATLine_LT.DELETEALL(TRUE);
+
+               EDIMgt_LC.ClearAssignedErrorCodes(DATABASE::"IN PRICAT Header","No.",0);
+             END;
+
+    CaptionML=[DEU=IN PRICAT Kopf;
+               ENU=IN PRICAT Header];
+    LookupPageID=Page5079452;
+    DrillDownPageID=Page5079452;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Error Codes Assigned"."Error Description" WHERE (Source Type=CONST(5079450),
+                                                                                                                            Source No.=FIELD(No.),
+                                                                                                                            Source Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 10  ;   ;Import Date         ;Date          ;CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 15  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Importzeit;
+                                                              ENU=Import Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#BTEPRI }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name];
+                                                   Description=PRICAT }
+    { 1003;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1004;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 1005;   ;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created] }
+    { 5407700;;Manual Archived     ;Boolean       ;CaptionML=[DEU=Manuell Archiviert;
+                                                              ENU=Manual Archived] }
+    { 5407701;;GLN Participant Name;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("GLN Participants"."Source Name" WHERE (GLN=FIELD(ID Sender),
+                                                                                                              Source Type=CONST(Vendor)));
+                                                   CaptionML=[DEU=GLN Teilnehmer Name;
+                                                              ENU=GLN Participant Name];
+                                                   Editable=No }
+    { 5407702;;Receiver Name       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("GLN Participants"."Source Name" WHERE (GLN=FIELD(ID Receiver)));
+                                                   CaptionML=[DEU=Empfänger Name;
+                                                              ENU=Receiver Name];
+                                                   Editable=No }
+    { 5407703;;Vendor No.          ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("IN PRICAT Line"."Vendor No." WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

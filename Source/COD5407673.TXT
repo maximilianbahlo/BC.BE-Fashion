@@ -1,0 +1,658 @@
+﻿OBJECT Codeunit 5407673 Whse. Receipt MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "----Einstufiger WE-------"@5079215();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageSingleWhseReceipt@5079203(VAR InfoText_P@5079207 : Text;VAR FromBinText_P@5079206 : Text;VAR ContainerText_P@5079205 : Text;VAR TransportMediumText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;VAR ToBinText_P@5079200 : Text;Quantity_P@5079208 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(0,'');
+      ContainerText_P := GeneralMDE_LC.InitContainerText(0,'');
+      TransportMediumText_P := GeneralMDE_LC.InitTransportMediumText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+      ToBinText_P := GeneralMDE_LC.InitToBinText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageSingleWhseReceipt@5079250(InfoText_P@5079207 : Text;FromBin_P@5079206 : Code[20];Container_P@5079205 : Code[20];TransportMedium_P@5079204 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;ToBin_P@5079200 : Code[20];VAR InfoTextStyleExpression_P@5079213 : Text;VAR FromBinStyleExpression_P@5079212 : Text;VAR ContainerStyleExpression_P@5079211 : Text;VAR TransportMediumStyleExpression_P@5079210 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text;VAR ToBinStyleExpression_P@5079201 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      FromBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromBin_P);
+      ContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Container_P);
+      TransportMediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(TransportMedium_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+      ToBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(ToBin_P);
+    END;
+
+    PROCEDURE GetShownValuesSingleWhseReceipt@5079202(FromBin_P@5079208 : Code[20];Container_P@5079207 : Code[20];TransportMedium_P@5079206 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;ToBin_P@5079201 : Code[20];VAR FromBinText_P@5079214 : Text;VAR ContainerText_P@5079213 : Text;VAR TransportMediumText_P@5079212 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079209 : Text;VAR ToBinText_P@5079200 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(2,FromBin_P);
+      ContainerText_P := GeneralMDE_LC.InitContainerText(2,Container_P);
+      TransportMediumText_P := GeneralMDE_LC.InitTransportMediumText(2,TransportMedium_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      ToBinText_P := GeneralMDE_LC.InitToBinText(2,ToBin_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE SingleWhseReceiptProcess@5079200(VAR Input_P@5079200 : Text;VAR FromLocation_P@5079228 : Code[10];VAR FromBin_P@5079208 : Code[20];VAR Container_P@5079207 : Code[20];VAR TransportMedium_P@5079206 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR ToLocation_P@5079229 : Code[10];VAR ToBin_P@5079203 : Code[20];VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[35];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE EINL';
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich %2 ein- / umgelagert.;ENU=" %1 put %2."';
+    BEGIN
+      // MDE Wareneingang Einlagerung Einstufig-------------------------------------------------------
+      // BEDAV FD 29.04.16 Colour_L Code10 -> Code35
+
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Bin Code":
+          BEGIN
+            IF FromBin_P = '' THEN
+              GeneralMDE_LC.GetBin(Input_P,FromLocation_P,FromBin_P)
+            ELSE
+              GeneralMDE_LC.GetBin(Input_P,ToLocation_P,ToBin_P);
+
+            InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,Container_P);
+
+            InfoText_P := GeneralMDE_LC.InitTransportMediumText(1,'');
+          END;
+
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,TransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+          END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitToBinText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (FromBin_P <> '') AND (ToBin_P <> '') AND
+                   ((Container_P <> '') OR ((ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0)));
+
+
+      IF Further_L THEN BEGIN
+
+        // Betroffene Artikel aus Behälter oder Artikel-Variante einlagern....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,Container_P <> '',Container_P,FromLocation_P,FromBin_P,ToLocation_P,ToBin_P,Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+
+
+        // ggf. weitere Prüfungen die nur ausgeführt werden müssen, wenn die Verarbeitung / Buchung / etc. durchgeführt wird....
+        // Prüfung Lagerbestand auf abgebendem Lagerort ausreichend....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            GeneralMDE_LC.CheckQuantityInBin(ItemJournalLine_LTT."Item No.",ItemJournalLine_LTT."Variant Code",ItemJournalLine_LTT."Location Code",'',ItemJournalLine_LTT."Bin Code",ItemJournalLine_LTT.Quantity);
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+
+        // Buchung......
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+        REPEAT
+
+            EntryType_L := EntryType_L::Transfer;
+            GeneralMDE_LC.CreateAndPostStock(EntryType_L,                // Postenart
+                               ItemJournalLine_LTT."Item No.",           // Artikel Nr.
+                               ItemJournalLine_LTT."Variant Code",       // Variantencode
+                               ItemJournalLine_LTT."Location Code",      // von Lagerort
+                               ItemJournalLine_LTT."Bin Code",           // von Stellplatz
+                               ItemJournalLine_LTT."New Location Code",  // an Lagerot
+                               ItemJournalLine_LTT."New Bin Code",       // an Stellplatz
+                               ItemJournalLine_LTT.Quantity,             // Menge
+                               DATABASE::"Warehouse Journal Line",       // Source Type
+                               0,                                        // Source Subtype
+                               STRSUBSTNO(Text002_L,FORMAT(TODAY,6)),    // Soure No.
+                               0,                                        // Source Line No.
+                               STRSUBSTNO(Text002_L,FORMAT(TODAY),6),    // Document No.
+                               Container_P,                              // von Behälter
+                               Container_P,                              // an Behälter
+                               '',                                       // Ursachen Code
+                               3,                                        // Whse. Dokumententyp (Optionswert) --> Interne Umlagerung
+                               TRUE);                                    // Buchen der erstellen Zeile (ja/nein)
+
+        UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+
+         // Text für erfolgreiche Verarbeitung...
+         SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"),GeneralMDE_LC.InitToBinText(2,ItemJournalLine_LTT."New Bin Code"));
+         InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+
+         // anschließend die gescannten Werte zurücksetzen...
+         // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+         CLEAR(FromBin_P);
+         CLEAR(Container_P);
+         CLEAR(TransportMedium_P);
+         CLEAR(Barcode_P);
+         CLEAR(ItemNo_P);
+         CLEAR(ItemVariant_P);
+         CLEAR(ToBin_P);
+         GeneralMDE_LC.SetInitQuantity(Quantity_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE "----Meherstufiger WE-------------"@5079217();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE "------ 1. Stufe Aufstapeln-----------"@5079218();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageStackingWhseReceipt@5079204(VAR InfoText_P@5079207 : Text;VAR FromBinText_P@5079206 : Text;VAR ContainerText_P@5079205 : Text;VAR ToTransportMediumText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;Quantity_P@5079208 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(0,'');
+      ContainerText_P := GeneralMDE_LC.InitContainerText(0,'');
+      ToTransportMediumText_P := GeneralMDE_LC.InitToTransportMediumText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageStackingWhseReceipt@5079201(InfoText_P@5079207 : Text;FromBin_P@5079206 : Code[20];Container_P@5079205 : Code[20];ToTransportMedium_P@5079204 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR FromBinStyleExpression_P@5079212 : Text;VAR ContainerStyleExpression_P@5079211 : Text;VAR ToTransportMediumStyleExpression_P@5079210 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      FromBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromBin_P);
+      ContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Container_P);
+      ToTransportMediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(ToTransportMedium_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE GetShownValuesStackingWhseReceipt@5079205(FromBin_P@5079208 : Code[20];Container_P@5079207 : Code[20];ToTransportMedium_P@5079206 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;VAR FromBinText_P@5079214 : Text;VAR ContainerText_P@5079213 : Text;VAR ToTransportMediumText_P@5079212 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079203 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(2,FromBin_P);
+      ContainerText_P := GeneralMDE_LC.InitContainerText(2,Container_P);
+      ToTransportMediumText_P := GeneralMDE_LC.InitToTransportMediumText(2,ToTransportMedium_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE StackingWhseReceiptProcess@5079206(VAR ProcessType_P@5079222 : ' ,Stacking,Whse. Replenishment,Transfer';VAR Input_P@5079200 : Text;VAR FromLocation_P@5079228 : Code[10];VAR FromBin_P@5079208 : Code[20];VAR Container_P@5079207 : Code[20];VAR ToTransportMedium_P@5079206 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      MovementMDE_LC@5079203 : Codeunit 5407676;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE EINL';
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich auf %2 aufgestapelt.;ENU=" %1 stacked on %2."';
+    BEGIN
+      // MDE Wareneingang Einlagerung Einstufig-------------------------------------------------------
+
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,FromLocation_P,FromBin_P);
+
+            InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,Container_P);
+
+            InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+          END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+          END;
+
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,ToTransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (FromBin_P <> '') AND (ToTransportMedium_P <> '') AND
+                   ((Container_P <> '') OR ((ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0)));
+
+
+      IF Further_L THEN BEGIN
+
+        // Betroffene Artikel aus Behälter oder Artikel-Variante einlagern....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,Container_P <> '',Container_P,FromLocation_P,FromBin_P,'','',Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+        // ggf. weitere Prüfungen die nur ausgeführt werden müssen, wenn die Verarbeitung / Buchung / etc. durchgeführt wird....
+        // Prüfung Lagerbestand auf abgebendem Lagerort ausreichend....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            GeneralMDE_LC.CheckQuantityInBin(ItemJournalLine_LTT."Item No.",ItemJournalLine_LTT."Variant Code",ItemJournalLine_LTT."Location Code",'',ItemJournalLine_LTT."Bin Code",ItemJournalLine_LTT.Quantity);
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+
+        // Erstellung Lagerplatzumlagerungsbeleg / -belegzeile ......
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            MovementMDE_LC.CreateMovementDocument(ProcessType_P,ItemJournalLine_LTT,ToTransportMedium_P,USERID);
+
+
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+
+         // Text für erfolgreiche Verarbeitung...
+         SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"),GeneralMDE_LC.InitToTransportMediumText(2,ToTransportMedium_P));
+         InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+
+         // anschließend die gescannten Werte zurücksetzen...
+         // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+         CLEAR(FromBin_P);
+         CLEAR(Container_P);
+         CLEAR(ToTransportMedium_P);
+         CLEAR(Barcode_P);
+         CLEAR(ItemNo_P);
+         CLEAR(ItemVariant_P);
+         GeneralMDE_LC.SetInitQuantity(Quantity_P);
+
+      END;
+    END;
+
+    LOCAL PROCEDURE "------ 2. Statuswechsel Whse. Activity Header-----------"@5079219();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageChangeStatusInWhseActivityHeader@5079208(VAR InfoText_P@5079207 : Text;VAR TransportMediumText_P@5079204 : Text);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      TransportMediumText_P := GeneralMDE_LC.InitTransportMediumText(0,'');
+
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitTransportMediumText(1,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageChangeStatusInWhseActivityHeader@5079209(InfoText_P@5079207 : Text;TransportMedium_P@5079204 : Code[20];VAR InfoTextStyleExpression_P@5079213 : Text;VAR TransportMediumStyleExpression_P@5079210 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      TransportMediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(TransportMedium_P);
+    END;
+
+    PROCEDURE GetShownValuesChangeStatusInWhseActivityHeader@5079210(TransportMedium_P@5079206 : Code[20];VAR TransportMediumText_P@5079212 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      TransportMediumText_P := GeneralMDE_LC.InitTransportMediumText(2,TransportMedium_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE ChangeStatusInWhseActivityHeader@5079211(VAR Input_P@5079200 : Text;Status_P@5079207 : 'Release Stacking,Release DeStacking';VAR TransportMedium_P@5079206 : Code[20];VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      GeneralMDE_LC@5079203 : Codeunit 5407672;
+      ScanType_L@5079205 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079210 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      WarehouseActivityHeader_LT@5079202 : Record 5766;
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE EINL';
+      DocumentType_L@5079212 : ' ,Put-away,Pick,Movement,Invt. Put-away,Invt. Pick';
+      Text003_L@5079208 : TextConst 'DEU=Für Lagerplatzumlagerungsbeleg %1 muss Feld %2  der Wert %3 zugeordnet sein.;ENU=For Whse. Movement Document %1 hast to be for field %2 the value %3 assigned.';
+      Text004_L@5079214 : TextConst 'DEU=Kein Lagerplatzumlagerungsbeleg für %1 gefunden.;ENU=No Whse. Movement Document for %1 found.';
+      TextSuccess_L@5079211 : TextConst 'DEU=Für %1 erfolgreich in den Logistik Status (%2) gewechselt.;ENU=For %1 changed the Wshe. Status (%2) successfully.';
+      ProcessType_L@5079213 : ' ,Stacking,Whse. Replenishment,Transfer';
+    BEGIN
+      // MDE Wareneingang Einlagerung Einstufig-------------------------------------------------------
+
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,TransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitTransportMediumText(1,'');
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+
+      Further_L := TransportMedium_P <> '';
+
+
+      IF Further_L THEN BEGIN
+        DocumentType_L := DocumentType_L::Movement;
+
+        WarehouseActivityHeader_LT.RESET;
+        WarehouseActivityHeader_LT.SETRANGE(Type,DocumentType_L);
+        WarehouseActivityHeader_LT.SETRANGE("Transport Medium",TransportMedium_P);
+        IF NOT WarehouseActivityHeader_LT.FINDLAST THEN
+          ERROR(STRSUBSTNO(Text004_L,GeneralMDE_LC.InitToTransportMediumText(2,TransportMedium_P)));
+
+        // zugeordneter Prozesstyp muss gleich sein
+        IF NOT(WarehouseActivityHeader_LT."Process Type" IN [ProcessType_L::Stacking,ProcessType_L::Transfer,ProcessType_L::"Whse. Replenishment"])
+        THEN
+          ERROR(STRSUBSTNO(Text003_L,WarehouseActivityHeader_LT."No.",WarehouseActivityHeader_LT.FIELDCAPTION("Process Type"),WarehouseActivityHeader_LT."Process Type"));
+
+      //   Fashion FL 17.03.16 Es soll jeder Benutzer einen solchen Beleg freigeben dürfen, dies führt ggf. dazu, das ein gerade bearbeiteter Beleg freigeegeben werden kann. Dies ist organisatorisch fast ausgeschlossen
+      //  // zugeordneter Benutzer muss gleich sein
+      //  IF (WarehouseActivityHeader_LT."Assigned User ID" <> '') AND (WarehouseActivityHeader_LT."Assigned User ID" <> userid) THEN
+      //    ERROR(STRSUBSTNO(Text003_L,WarehouseActivityHeader_LT."No.",WarehouseActivityHeader_LT.FIELDCAPTION("Assigned User ID"),WarehouseActivityHeader_LT."Assigned User ID"));
+
+
+        CASE Status_P OF
+          Status_P::"Release DeStacking":
+            BEGIN
+              WarehouseActivityHeader_LT.ReleaseDeStackingDocument_FN(WarehouseActivityHeader_LT);
+            END;
+          Status_P::"Release Stacking":
+            BEGIN
+              WarehouseActivityHeader_LT.ReleaseStackingDocument_FN(WarehouseActivityHeader_LT);
+            END;
+        END;
+
+       // Text für erfolgreiche Verarbeitung...
+       SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitToTransportMediumText(2,TransportMedium_P),FORMAT(WarehouseActivityHeader_LT."Whse. Status"));
+       InfoText_P := GeneralMDE_LC.InitTransportMediumText(1,'');
+
+       // anschließend die gescannten Werte zurücksetzen...
+       // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+       CLEAR(TransportMedium_P);
+
+      END;
+    END;
+
+    LOCAL PROCEDURE "------ 3. Stufe Abstapeln-----------"@5079207();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageDeStackingWhseReceipt@5079220(VAR InfoText_P@5079207 : Text;VAR ToBinText_P@5079206 : Text;VAR ContainerText_P@5079205 : Text;VAR FromTransportMediumText_P@5079204 : Text;VAR BarcodeText_P@5079203 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;Quantity_P@5079208 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitFromTransportMediumText(1,'');
+
+      ToBinText_P := GeneralMDE_LC.InitToBinText(0,'');
+      ContainerText_P := GeneralMDE_LC.InitContainerText(0,'');
+      FromTransportMediumText_P := GeneralMDE_LC.InitFromTransportMediumText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageDeStackingWhseReceipt@5079214(InfoText_P@5079207 : Text;ToBin_P@5079206 : Code[20];Container_P@5079205 : Code[20];FromTransportMedium_P@5079204 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR ToBinStyleExpression_P@5079212 : Text;VAR ContainerStyleExpression_P@5079211 : Text;VAR FromTransportMediumStyleExpression_P@5079210 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      ToBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(ToBin_P);
+      ContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Container_P);
+      FromTransportMediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromTransportMedium_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE GetShownValuesDeStackingWhseReceipt@5079213(ToBin_P@5079208 : Code[20];Container_P@5079207 : Code[20];FromTransportMedium_P@5079206 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;VAR ToBinText_P@5079214 : Text;VAR ContainerText_P@5079213 : Text;VAR FromTransportMediumText_P@5079212 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079203 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      ToBinText_P := GeneralMDE_LC.InitToBinText(2,ToBin_P);
+      ContainerText_P := GeneralMDE_LC.InitContainerText(2,Container_P);
+      FromTransportMediumText_P := GeneralMDE_LC.InitFromTransportMediumText(2,FromTransportMedium_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE DeStackingWhseReceiptProcess@5079212(VAR Input_P@5079200 : Text;VAR ToLocation_P@5079228 : Code[10];VAR ToBin_P@5079208 : Code[20];VAR Container_P@5079207 : Code[20];VAR FromTransportMedium_P@5079206 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      WarehouseActivityHeader_LT@5079211 : Record 5766;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      MovementMDE_LC@5079203 : Codeunit 5407676;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE EINL';
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich von %2 abgestapelt.;ENU=" %1 de-stacked from %2."';
+    BEGIN
+      // MDE Wareneingang Einlagerung Einstufig-------------------------------------------------------
+
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,FromTransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,Container_P);
+
+            InfoText_P := GeneralMDE_LC.InitToBinText(1,'');
+          END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitToBinText(1,'');
+          END;
+
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,ToLocation_P,ToBin_P);
+
+            InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+          END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind..........................
+
+      // zugeordneten Benutzer auf Whse. Activity Header schreiben...
+      IF FromTransportMedium_P <> '' THEN BEGIN
+        MovementMDE_LC.SetAssignedUserInWhseActivityHeader(FromTransportMedium_P,USERID);
+      END;
+
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (ToBin_P <> '') AND (FromTransportMedium_P <> '') AND
+                   ((Container_P <> '') OR ((ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0)));
+
+
+      IF Further_L THEN BEGIN
+
+
+        // Betroffene Artikel aus Behälter oder Artikel-Variante einlagern....
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,Container_P <> '',Container_P,'','',ToLocation_P,ToBin_P,Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+        // Erstellung Lagerplatzumlagerungsbeleg / -belegzeile ......
+        CLEAR(WarehouseActivityHeader_LT);
+        MovementMDE_LC.SetQtyToHandleInWhseActivityLines(WarehouseActivityHeader_LT,ItemJournalLine_LTT,FromTransportMedium_P,TRUE);
+
+        // Text für erfolgreiche Verarbeitung...
+        SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"),GeneralMDE_LC.InitTransportMediumText(2,FromTransportMedium_P));
+        InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen... Wie von Bin, etc...
+
+        CLEAR(ToBin_P);
+        CLEAR(Container_P);
+        CLEAR(FromTransportMedium_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Allg. interne Funktionen-----"@5079216();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      BEDAV FD 29.04.16 SingleWhseReceiptProcess Colour_L Code10 -> Code35
+    }
+    END.
+  }
+}
+

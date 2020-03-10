@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5407887 Block Code-Isolierung EH 92
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=16:00:09;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

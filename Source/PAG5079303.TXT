@@ -1,0 +1,204 @@
+﻿OBJECT Page 5079303 Fashion Users
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00,ADSync;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer;
+               ENU=Users];
+    SourceTable=Table2000000120;
+    DelayedInsert=Yes;
+    PageType=List;
+    CardPageID=User Card;
+    OnAfterGetRecord=BEGIN
+                       WindowsUserName := IdentityManagement.UserName("Windows Security ID");
+                     END;
+
+    OnNewRecord=BEGIN
+                  "User Security ID" := CREATEGUID;
+                  WindowsUserName := '';
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF "User Name" = '' THEN
+                       ERROR(Text004,FIELDCAPTION("User Name"));
+                   END;
+
+    OnDeleteRecord=VAR
+                     UserPersonalization_LT@50000 : Record 2000000073;
+                   BEGIN
+                     //HB STK 17.09.13
+                     IF UserPersonalization_LT.GET("User Security ID") THEN BEGIN
+                       UserPersonalization_LT.DELETE(TRUE);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5079213 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;ActionGroup;
+                      Name=AccessControlGroup;
+                      CaptionML=[DEU=&Zugriffssteuerung;
+                                 ENU=&Access Control] }
+      { 5079211 ;2   ;Action    ;
+                      Name=GetUserByGroup;
+                      CaptionML=[DEU=Windowsgruppen-Benutzer laden;
+                                 ENU=Load users by windows group];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UserInterface;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ActiveDirectoryUsersMgt_LC@5079200 : Codeunit 5079299;
+                                 TEXT001_L@5079202 : TextConst 'DEU="Warnung: Alle existierenden Benutzereinrichtungen werden gelöscht! Benutzer der vorhanden Gruppen jetzt laden? ";ENU=All existings users will be deleted! Do you want to load user by groups now?';
+                                 TEXT002_L@5079201 : TextConst 'DEU=Warnung: Alle existierenden Benutzereinrichtungen werden gelöscht! Benutzer jetzt wirklich ersetzen?;ENU=Warning: All existings users will be deleted! Do you want to load user by groups now?';
+                               BEGIN
+                                 IF CONFIRM(TEXT001_L) THEN BEGIN
+                                   ActiveDirectoryUsersMgt_LC.SetADSUsers;
+                                   IF CONFIRM(TEXT002_L) THEN
+                                     ActiveDirectoryUsersMgt_LC.SetAllUsers;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079210;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079209;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079208;2;Field     ;
+                SourceExpr="User Security ID";
+                Visible=FALSE }
+
+    { 5079207;2;Field     ;
+                Name=User Name;
+                CaptionML=[DEU=Benutzername;
+                           ENU=User Name];
+                SourceExpr="User Name";
+                OnValidate=BEGIN
+                             ValidateUserName;
+                           END;
+                            }
+
+    { 5079206;2;Field     ;
+                Name=Full Name;
+                CaptionML=[DEU=Vollständiger Name;
+                           ENU=Full Name];
+                SourceExpr="Full Name" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Windows Security ID";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                Name=Windows User Name;
+                CaptionML=[DEU=Windows-Benutzername;
+                           ENU=Windows User Name];
+                SourceExpr=WindowsUserName;
+                OnValidate=VAR
+                             UserSID@1000 : Text;
+                           BEGIN
+                             IF WindowsUserName = '' THEN BEGIN
+                               "Windows Security ID" := '';
+                             END ELSE BEGIN
+                               UserSID := SID(WindowsUserName);
+                               WindowsUserName := IdentityManagement.UserName(UserSID);
+                               IF WindowsUserName <> '' THEN BEGIN
+                                 "Windows Security ID" := UserSID;
+                                 ValidateSid;
+                                 SetUserName;
+                               END ELSE BEGIN
+                                 ERROR(Text001,WindowsUserName);
+                               END
+                             END;
+                           END;
+
+                OnAssistEdit=VAR
+                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+                               result@1001 : Text;
+                             BEGIN
+                               DSOP := DSOP.DSObjectPickerWrapper;
+                               result := DSOP.InvokeDialogAndReturnSid;
+                               IF result <> '' THEN BEGIN
+                                 "Windows Security ID" := result;
+                                 ValidateSid;
+                                 WindowsUserName := IdentityManagement.UserName("Windows Security ID");
+                                 SetUserName;
+                               END;
+                             END;
+                              }
+
+    { 5079203;2;Field     ;
+                Name=License Type;
+                CaptionML=[DEU=Lizenztyp;
+                           ENU=License Type];
+                SourceExpr="License Type" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      IdentityManagement@5079201 : Codeunit 9801;
+      WindowsUserName@5079200 : Text[208];
+      Text001@5079205 : TextConst 'DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
+      Text002@5079204 : TextConst 'DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';
+      Text003@5079203 : TextConst 'DEU=Das Konto ''%1'' ist unzulässig.;ENU=The account %1 is not allowed.';
+      Text004@5079202 : TextConst 'DEU=%1 darf nicht leer sein.;ENU=%1 cannot be empty.';
+
+    PROCEDURE ValidateSid@5079202();
+    VAR
+      User@5079200 : Record 2000000120;
+    BEGIN
+      IF "Windows Security ID" = '' THEN
+        ERROR(Text001,"User Name");
+
+      IF ("Windows Security ID" = 'S-1-1-0') OR ("Windows Security ID" = 'S-1-5-7') THEN
+        ERROR(Text003,"User Name");
+
+      User.SETCURRENTKEY("Windows Security ID");
+      User.SETFILTER("Windows Security ID","Windows Security ID");
+      User.SETFILTER("User Security ID",'<>%1',"User Security ID");
+      IF User.FINDFIRST THEN
+        ERROR(Text002,WindowsUserName);
+    END;
+
+    LOCAL PROCEDURE ValidateUserName@5079201();
+    VAR
+      UserMgt@5079200 : Codeunit 418;
+    BEGIN
+      UserMgt.ValidateUserName(Rec,xRec,WindowsUserName);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SetUserName@5079200();
+    BEGIN
+      "User Name" := WindowsUserName;
+      ValidateUserName;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

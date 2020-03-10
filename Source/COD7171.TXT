@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.04;
   }
   PROPERTIES
   {
@@ -159,7 +159,8 @@
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
       SalesLine.TESTFIELD("No.");
       GetItem(SalesLine);
-      PAGE.RUNMODAL(PAGE::"Item Card",Item);
+      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
+      Item.OpenItemDetailsPage_FN(Item);  // Fashion
     END;
 
     LOCAL PROCEDURE GetItem@24(VAR SalesLine@1000 : Record 37) : Boolean;

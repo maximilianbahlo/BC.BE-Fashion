@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=15.05.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN9.02;
   }
   PROPERTIES
   {
@@ -943,7 +943,14 @@
       WhseEmployee@1004 : Record 7301;
       WmsMgt@1003 : Codeunit 7302;
       FoundLocation@1007 : Boolean;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 15.05.19 aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeCheckTemplateName(CurrentWkshTemplateName,CurrentWkshName,CurrentLocationCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WhseWkshTemplate.GET(CurrentWkshTemplateName);
       WhseWkshName.SETRANGE("Worksheet Template Name",CurrentWkshTemplateName);
       IF NOT WhseWkshName.GET(CurrentWkshTemplateName,CurrentWkshName,CurrentLocationCode) OR
@@ -986,7 +993,15 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 15.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeCheckWhseWkshName(CurrentWkshName,CurrentLocationCode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 15.05.19
+
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
       IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
@@ -996,7 +1011,15 @@
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 15.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeCheckWhseEmployee("Location Code",IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 15.05.19
+
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETRANGE("User ID",USERID);
         IF WhseEmployee.ISEMPTY THEN
@@ -1317,6 +1340,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckTemplateName@55(VAR WkshTemplateName@1000 : Code[10];VAR WkshName@1001 : Code[10];VAR LocationCode@1002 : Code[10];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWhseEmployee@44(LocationCode@1000 : Code[10];VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWhseWkshName@57(VAR WkshTemplateName@1003 : Code[10];VAR LocationCode@1001 : Code[10];VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterAutofillQtyToHandle@2(VAR WhseWorksheetLine@1000 : Record 7326);
     BEGIN
     END;
@@ -1332,6 +1370,14 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
+      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeCheckTemplateName_FN, OnBeforeCheckWhseWkshName_FN, OnBeforeCheckWhseEmployee_FN eingefügt
+                                            - FN-Code in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
+                                            - Fkt. "CheckTemplateName" aus zukünftigem Release eingefügt
+    }
     END.
   }
 }

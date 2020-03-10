@@ -4,19 +4,28 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN12.00,KBS;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufslieferung;
                ENU=Posted Purchase Receipt];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table120;
     PageType=Document;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Eingang,Drucken/Senden;
                                 ENU=New,Process,Report,Receipt,Print/Send];
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 ProvidingSetup_LT@5079200 : Record 5407830;
+               BEGIN
                  SetSecurityFilterOnRespCenter;
+
+                 // beterna MTH 25.07.18...
+                 IF NOT ProvidingSetup_LT.GET THEN
+                   CLEAR(ProvidingSetup_LT);
+                 ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
+                 // ...beterna MTH 25.07.18
 
                  ActivateFields;
                END;
@@ -183,6 +192,15 @@
                 SourceExpr="Buy-from Address 2";
                 Editable=FALSE }
 
+    { 6   ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the post code of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Post Code";
+                Editable=FALSE }
+
     { 56  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
@@ -203,15 +221,6 @@
                            ENU=Specifies the state, province or county related to the posted purchase order.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from County";
-                Editable=FALSE }
-
-    { 6   ;3   ;Field     ;
-                CaptionML=[DEU=PLZ;
-                           ENU=Post Code];
-                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
-                           ENU=Specifies the post code of the vendor who delivered the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Buy-from Post Code";
                 Editable=FALSE }
 
     { 5   ;3   ;Field     ;
@@ -320,6 +329,15 @@
                 ApplicationArea=#Suite;
                 SubPageLink=Document No.=FIELD(No.);
                 PagePartID=Page137;
+                PartType=Page }
+
+    { 5079203;1;Part      ;
+                SubPageView=SORTING(Document No.,Document Line No.,Line No.);
+                SubPageLink=Document No.=FIELD(Document No.),
+                            Document Line No.=FIELD(Line No.);
+                PagePartID=Page5407836;
+                ProviderID=44;
+                Visible=ProductionSubVisibile_G;
                 PartType=Page }
 
     { 1905885101;1;Group  ;
@@ -436,6 +454,12 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
+    { 5079202;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Amount }
+
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
@@ -542,6 +566,9 @@
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Shipment Method Description" }
+
     { 90  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
                            ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
@@ -576,6 +603,8 @@
   {
     VAR
       PurchRcptHeader@1000 : Record 120;
+      PurchRcptHeaderExtended_GT@5079200 : Record 5232546;
+      ProductionSubVisibile_G@5079201 : Boolean;
       FormatAddress@1001 : Codeunit 365;
       IsBuyFromCountyVisible@1004 : Boolean;
       IsPayToCountyVisible@1003 : Boolean;
@@ -589,6 +618,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      beterna USC 05.05.2017 PurchRcptHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      beterna MTH 25.07.18 KBS
+    }
     END.
   }
 }

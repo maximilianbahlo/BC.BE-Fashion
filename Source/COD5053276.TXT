@@ -1,0 +1,117 @@
+﻿OBJECT Codeunit 5053276 POS Gen. Journal Line Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            CashRegisterSetup_LT@1140000 : Record 5053250;
+            Receipt_LT@1117300000 : Record 5053252;
+          BEGIN
+            Receipt_LT.RESET();
+            Receipt_LT.INIT();
+
+            CashRegisterSetup_LT.RESET;
+            CashRegisterSetup_LT.SETRANGE("POS active",TRUE);
+            CashRegisterSetup_LT.SETRANGE("Import active",TRUE);
+            CashRegisterSetup_LT.SETRANGE("G/L Journal automatic Posting",TRUE);
+            IF CashRegisterSetup_LT.FIND('-') THEN BEGIN
+              REPEAT
+                PostJournal(CashRegisterSetup_LT,Receipt_LT,'');
+              UNTIL CashRegisterSetup_LT.NEXT = 0;
+            END;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE PostJournal@1117300000(CashRegisterSetup_PT@1117300007 : Record 5053250;Receipt_PT@1117300011 : Record 5053252;DocumentNo_P@1117300008 : Code[20]);
+    VAR
+      GenJournalLine_LT@1117300006 : Record 81;
+      POSPostingJournal_LT@1117300005 : Record 5053311;
+      GenJnlPostBatch_LC@1117300004 : Codeunit 13;
+      POSLogFileMgmt_LC@1117300009 : Codeunit 5053326;
+      DateContainer@1117300003 : ARRAY [100] OF Date;
+      i_l@1117300002 : Integer;
+      Lfd_L@1117300001 : Integer;
+      Found_L@1117300000 : Boolean;
+      Text_L@1117300010 : Text[500];
+    BEGIN
+
+      POSLogFileMgmt_LC.WriteLogFile(CashRegisterSetup_PT,Receipt_PT,'POSJournal');
+
+      GenJournalLine_LT.RESET();
+      GenJournalLine_LT.SETRANGE("Journal Template Name",CashRegisterSetup_PT."Gen. Journal Template");
+      GenJournalLine_LT.SETRANGE("Journal Batch Name",CashRegisterSetup_PT."Gen. Journal Batch");
+      IF DocumentNo_P <> '' THEN
+        GenJournalLine_LT.SETRANGE("External Document No.",DocumentNo_P);
+      CLEAR(DateContainer);
+      IF GenJournalLine_LT.FIND('-') THEN BEGIN
+        // Buchungsdaten finden
+        REPEAT
+          Found_L := FALSE;
+          FOR i_l := 1 TO 100 DO BEGIN
+            IF DateContainer[i_l] = GenJournalLine_LT."Posting Date" THEN BEGIN
+              Found_L := TRUE;
+              i_l := 100;
+            END;
+          END;
+          IF NOT Found_L THEN BEGIN
+            FOR i_l := 1 TO 100 DO
+              IF DateContainer[i_l] = 0D THEN BEGIN
+                DateContainer[i_l] := GenJournalLine_LT."Posting Date";
+                i_l := 100;
+              END;
+          END;
+        UNTIL GenJournalLine_LT.NEXT = 0;
+
+        FOR i_l := 1 TO 100 DO BEGIN
+           IF DateContainer[i_l] <> 0D THEN BEGIN
+            // buchen
+            GenJournalLine_LT.SETRANGE("Posting Date",DateContainer[i_l]);
+            IF (GenJournalLine_LT.COUNT > 1) AND GenJournalLine_LT.FIND('-') THEN BEGIN
+              CLEAR(POSPostingJournal_LT);
+              POSPostingJournal_LT.RESET;
+              POSPostingJournal_LT.SETRANGE("Gen. Jnl. Template Name",CashRegisterSetup_PT."Gen. Journal Template");
+              POSPostingJournal_LT.SETRANGE("Gen. Jnl. Batch Name",CashRegisterSetup_PT."Gen. Journal Batch");
+              IF POSPostingJournal_LT.FINDLAST() THEN
+                Lfd_L := POSPostingJournal_LT."Line No." + 1
+              ELSE
+                Lfd_L := 1;
+              POSPostingJournal_LT.RESET;
+              POSPostingJournal_LT.INIT;
+              POSPostingJournal_LT."Gen. Jnl. Template Name" := CashRegisterSetup_PT."Gen. Journal Template";
+              POSPostingJournal_LT."Gen. Jnl. Batch Name" := CashRegisterSetup_PT."Gen. Journal Batch";
+              POSPostingJournal_LT."Line No." := Lfd_L;
+              POSPostingJournal_LT."Posting Date" := GenJournalLine_LT."Posting Date";
+              POSPostingJournal_LT."Posting at" := WORKDATE;
+              COMMIT;
+              CLEAR(Text_L);
+              Text_L := 'POSJournal_Post' + ' // ' + CashRegisterSetup_PT."Gen. Journal Template" + ' // ' + CashRegisterSetup_PT."Gen. Journal Batch" + ' // ' +
+                        FORMAT(POSPostingJournal_LT."Line No.");
+              POSLogFileMgmt_LC.WriteLogFile(CashRegisterSetup_PT,Receipt_PT,Text_L);
+              IF GenJnlPostBatch_LC.RUN(GenJournalLine_LT) THEN
+                POSPostingJournal_LT."Posting Error Occured" := FALSE
+              ELSE
+                POSPostingJournal_LT."Posting Error Occured" := TRUE;
+              IF POSPostingJournal_LT."Posting Error Occured" THEN
+                POSLogFileMgmt_LC.WriteLogFile(CashRegisterSetup_PT,Receipt_PT,COPYSTR(GETLASTERRORTEXT,1,499));
+              POSPostingJournal_LT."Posting Time" := TIME;
+              POSPostingJournal_LT.INSERT;
+            END;
+          END ELSE
+            i_l := 100;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

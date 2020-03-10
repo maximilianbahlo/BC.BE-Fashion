@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00,INS;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00,INS,FN10.00,IC;
   }
   PROPERTIES
   {
@@ -2317,18 +2317,18 @@
                                                    Description=EA }
     { 5157808;;OPP Alloc. Application Amount;Decimal;
                                                    FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157804.Field9 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                              Field2=FIELD(Journal Batch Name),
-                                                                                              Field3=FIELD(Line No.)));
+                                                   CalcFormula=Sum("OPP Application Line Detail".Amount WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                               Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                               Line No.=FIELD(Line No.)));
                                                    CaptionML=[DEU=Zugeordneter Ausgleichsbetrag;
                                                               ENU=Allocated Application Amount];
                                                    Description=EA;
                                                    Editable=No }
     { 5157809;;OPP Alloc. Pmt. Disc. Amount;Decimal;
                                                    FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157804.Field10 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                               Field2=FIELD(Journal Batch Name),
-                                                                                               Field3=FIELD(Line No.)));
+                                                   CalcFormula=Sum("OPP Application Line Detail"."Posting Payment Discount" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                                   Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                                   Line No.=FIELD(Line No.)));
                                                    CaptionML=[DEU=Zugeordneter Skontobetrag;
                                                               ENU=Allocated Pmt. Disc. Amount];
                                                    Description=EA;
@@ -2383,9 +2383,9 @@
                                                    Description=PMT CC }
     { 5157844;;OPP Alloc. Appln. Amount (LCY);Decimal;
                                                    FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157804.Field18 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                               Field2=FIELD(Journal Batch Name),
-                                                                                               Field3=FIELD(Line No.)));
+                                                   CalcFormula=Sum("OPP Application Line Detail"."Amount (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                       Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                       Line No.=FIELD(Line No.)));
                                                    CaptionML=[DEU=Zugeordneter Ausgleichsbetrag (MW);
                                                               ENU=Allocated Application Amount (LCY)];
                                                    Description=PMT CC;
@@ -2413,10 +2413,10 @@
                                                               ENU=Payment in Process];
                                                    Description=PMT;
                                                    Editable=No }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation=IF (OPP Applied Account Type=CONST(Customer)) Table5157913.Field5 WHERE (Field1=CONST(0),
-                                                                                                                                          Field2=FIELD(OPP Applied Account No.))
-                                                                                                                                          ELSE IF (OPP Applied Account Type=CONST(Vendor)) Table5157913.Field5 WHERE (Field1=CONST(1),
-                                                                                                                                                                                                                      Field2=FIELD(OPP Applied Account No.));
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation=IF (OPP Applied Account Type=CONST(Customer)) "OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                                                                              Account No.=FIELD(OPP Applied Account No.))
+                                                                                                                                                              ELSE IF (OPP Applied Account Type=CONST(Vendor)) "OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
+                                                                                                                                                                                                                                                              Account No.=FIELD(OPP Applied Account No.));
                                                    DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Mandatsreferenz;
                                                               ENU=Mandate ID];
@@ -2433,6 +2433,10 @@
                                                    CaptionML=[DEU=Kundendaten;
                                                               ENU=Customer Reference No.];
                                                    Description=PMT }
+    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
+                                                              ENU=IC Transaction No.];
+                                                   Description=FN IC;
+                                                   Editable=No }
     { 5483207;;OPP Installment Show Control;Boolean;
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ratenzahlungsanzeigeparameter;
@@ -2459,11 +2463,14 @@
                                                    MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Journal Template Name,Journal Batch Name,Posting Date,Document No.;
-                                                   MaintainSQLIndex=No }
-    {    ;Account Type,Account No.,Applies-to Doc. Type,Applies-to Doc. No. }
-    {    ;Document No.                             }
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Account Type,Account No.,Applies-to Doc. Type,Applies-to Doc. No.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Document No.                            ;MaintainSIFTIndex=No }
     {    ;Journal Template Name,Journal Batch Name,Account Type,Document Type;
-                                                   SumIndexFields=Amount (LCY) }
+                                                   SumIndexFields=Amount (LCY);
+                                                   MaintainSIFTIndex=No }
     {    ;Incoming Document Entry No.              }
     {    ;Document No.,Posting Date,Source Code   ;SumIndexFields=VAT Amount (LCY),Bal. VAT Amount (LCY);
                                                    MaintainSQLIndex=No }
@@ -4817,6 +4824,7 @@
       "Source No." := PurchHeader."Pay-to Vendor No.";
       "Posting No. Series" := PurchHeader."Posting No. Series";
       "IC Partner Code" := PurchHeader."Pay-to IC Partner Code";
+      "IC Transaction No." := PurchHeader."IC Transaction No.";  // Fashion IC
       "Ship-to/Order Address Code" := PurchHeader."Order Address Code";
       "Salespers./Purch. Code" := PurchHeader."Purchaser Code";
       "On Hold" := PurchHeader."On Hold";
@@ -4911,6 +4919,7 @@
       "Posting No. Series" := SalesHeader."Posting No. Series";
       "Ship-to/Order Address Code" := SalesHeader."Ship-to Code";
       "IC Partner Code" := SalesHeader."Sell-to IC Partner Code";
+      "IC Transaction No." := SalesHeader."IC Transaction No.";  // Fashion IC
       "Salespers./Purch. Code" := SalesHeader."Salesperson Code";
       "On Hold" := SalesHeader."On Hold";
       IF "Account Type" = "Account Type"::Customer THEN
@@ -6549,6 +6558,7 @@
                       - New Fields Scrapping and "Payment Discount FA Possible %" added
                       - Function GetFAVATSetup changed
       -----------------------------------------------------
+      Fashion IC
     }
     END.
   }

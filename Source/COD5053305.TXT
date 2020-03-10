@@ -1,0 +1,125 @@
+﻿OBJECT Codeunit 5053305 Voucher Generator
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            VoucherGenerator();
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE VoucherGenerator@1117300000();
+    VAR
+      VoucherSetup_LT@1117300001 : Record 5053262;
+    BEGIN
+      // @VoucherGenerator()
+
+      VoucherSetup_LT.RESET();
+      IF NOT VoucherSetup_LT.GET() THEN
+        EXIT;
+
+      CASE VoucherSetup_LT."Voucher Management" OF
+        VoucherSetup_LT."Voucher Management"::All : AllVoucher();
+        VoucherSetup_LT."Voucher Management"::Own : OwnVoucher();
+      END;
+    END;
+
+    PROCEDURE OwnVoucher@1117300001();
+    VAR
+      VoucherSetup_LT@1117300004 : Record 5053262;
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      Voucher_LT@1117300003 : Record 5053259;
+      POSVoucherManagement_LC@1117300002 : Codeunit 5053264;
+      Count_L@1117300001 : Integer;
+      EntryNo_L@1117300000 : Integer;
+    BEGIN
+      // @OwnVoucher()
+
+      VoucherSetup_LT.RESET();
+      VoucherSetup_LT.GET();
+      IF VoucherSetup_LT."Voucher Count" <= 0 THEN
+        EXIT;
+      CashRegisterSetup_LT.RESET();
+      IF CashRegisterSetup_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF CashRegisterSetup_LT."Voucher Management" = CashRegisterSetup_LT."Voucher Management"::Own THEN BEGIN
+            Voucher_LT.RESET();
+            Voucher_LT.SETRANGE(Location, CashRegisterSetup_LT.Location);
+            Voucher_LT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+            Voucher_LT.SETRANGE(State,Voucher_LT.State::frei);
+            Voucher_LT.SETRANGE("Voucher Redeemed",FALSE);
+            Voucher_LT.SETRANGE(Canceled,FALSE);
+            CLEAR(EntryNo_L);
+            EntryNo_L := POSVoucherManagement_LC.GetNextNewVoucherNumber(CashRegisterSetup_LT.Location,CashRegisterSetup_LT.POS);
+            IF Voucher_LT.COUNT() < VoucherSetup_LT."Voucher Count" THEN BEGIN
+              CLEAR(Count_L);
+              Count_L :=  VoucherSetup_LT."Voucher Count" - Voucher_LT.COUNT();
+              WHILE Count_L <> 0 DO BEGIN
+                POSVoucherManagement_LC.InsertVoucher(VoucherSetup_LT, '',CashRegisterSetup_LT.Location,CashRegisterSetup_LT.POS,EntryNo_L);
+                EntryNo_L += 1;
+                Count_L -= 1;
+              END;
+            END;
+          END;
+        UNTIL CashRegisterSetup_LT.NEXT() = 0;
+       END;
+    END;
+
+    PROCEDURE AllVoucher@1117300002();
+    VAR
+      VoucherSetup_LT@1117300000 : Record 5053262;
+      Voucher_LT@1117300001 : Record 5053259;
+      POSSetup_LT@1117300005 : Record 5053260;
+      POSVoucherManagement_LC@1117300002 : Codeunit 5053264;
+      Count_L@1117300003 : Integer;
+      NoSeries_L@1117300004 : Code[20];
+    BEGIN
+
+      VoucherSetup_LT.RESET();
+      VoucherSetup_LT.GET();
+      CLEAR(NoSeries_L);
+
+      IF NOT VoucherSetup_LT."Random Voucher No." THEN BEGIN
+        IF VoucherSetup_LT."No. Series (optional)" = '' THEN BEGIN
+          POSSetup_LT.RESET();
+          POSSetup_LT.GET();
+          POSSetup_LT.TESTFIELD("No. Series Voucher");
+          NoSeries_L := POSSetup_LT."No. Series Voucher";
+        END ELSE
+          NoSeries_L := VoucherSetup_LT."No. Series (optional)";
+      END;
+
+      Voucher_LT.RESET();
+      Voucher_LT.SETRANGE(State,Voucher_LT.State::frei);
+      Voucher_LT.SETRANGE("Voucher Redeemed",FALSE);
+      Voucher_LT.SETRANGE(Canceled,FALSE);
+
+      VoucherSetup_LT."Webshop Voucher" := TRUE;
+      VoucherSetup_LT.MODIFY();
+      Voucher_LT.SETRANGE("Voucher Type",Voucher_LT."Voucher Type"::Webshop);
+
+      IF Voucher_LT.COUNT() < VoucherSetup_LT."Voucher Count" THEN BEGIN
+        WHILE Count_L <> 0 DO BEGIN
+          POSVoucherManagement_LC.InsertVoucher(VoucherSetup_LT, NoSeries_L,'','',0);
+          Count_L -= 1;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+
+      // EE 19032014 Neue Funktion VoucherGenerator für dynamische Nacherzeugung eigener Gutscheine
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=07.05.19;
+    Time=13:20:08;
+    Version List=NAVW114.00,FN11.01,WHS;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       Bin@1003 : Record 7354;
       WhseReg@1002 : Record 7313;
       ItemTrackingMgt@1004 : Codeunit 6500;
+      "----FN WHS----"@5232651 : Integer;
+      SetDontCheckNegativeInventor_G@5232650 : Boolean;
+      "------FN WHS------"@5232652 : Integer;
       WMSMgt@1009 : Codeunit 7302;
       WhseEntryNo@1001 : Integer;
       Text000@1006 : TextConst '@@@="%1 = the value of the Quantity that is in the bin; %2 = the value of the Quantity that is not available.";DEU=ist für die Durchführung dieser Aktion nicht ausreichend. Die Menge am Lagerplatz ist %1. %2 Einheiten sind nicht verfügbar.;ENU=is not sufficient to complete this action. The quantity in the bin is %1. %2 units are not available';
@@ -94,7 +97,17 @@
         WhseEntry.Dedicated := Bin.Dedicated;
         WhseEntry."Bin Type Code" := Bin."Bin Type Code";
         WhseEntry."Item No." := "Item No.";
+
+        // Fashion WHS...
+        {
+        // ...Fashion WHS
+
         WhseEntry.Description := GetItemDescription("Item No.",Description);
+
+        // Fashion WHS...
+        }
+        // ...Fashion WHS
+
         IF Location."Directed Put-away and Pick" THEN BEGIN
           WhseEntry.Quantity := "Qty. (Absolute)" * Sign;
           WhseEntry."Unit of Measure Code" := "Unit of Measure Code";
@@ -151,6 +164,8 @@
           IF BinCode <> Location."Adjustment Bin Code" THEN
             DeleteFromBinContent(WhseEntry);
         END;
+
+        OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
       END;
     END;
 
@@ -285,20 +300,43 @@
             Bin.MODIFY;
           END;
         END ELSE BEGIN
-          WhseEntry2.SETCURRENTKEY("Bin Code","Location Code");
+
+          // Fashion WHS...
+          WhseEntry2.SETCURRENTKEY("Location Code","Bin Code","Item No.","Variant Code",Open);  // Fashion YB 25.11.16
+
           WhseEntry2.SETRANGE("Bin Code","Bin Code");
           WhseEntry2.SETRANGE("Location Code","Location Code");
-          WhseEntry2.CALCSUMS("Qty. (Base)");
-          IF WhseEntry2."Qty. (Base)" = 0 THEN BEGIN
+          WhseEntry2.SETRANGE(Open,TRUE);
+          IF WhseEntry2.ISEMPTY THEN BEGIN
             IF NOT Bin.Empty THEN BEGIN
               Bin.Empty := TRUE;
               Bin.MODIFY;
             END;
-          END ELSE
+          END ELSE BEGIN
             IF Bin.Empty THEN BEGIN
               Bin.Empty := FALSE;
               Bin.MODIFY;
             END;
+          END;
+          //statt::
+
+      //!!    WhseEntry2.SETCURRENTKEY("Bin Code","Location Code");
+      //!!    WhseEntry2.SETRANGE("Bin Code","Bin Code");
+      //!!    WhseEntry2.SETRANGE("Location Code","Location Code");
+      //!!    WhseEntry2.CALCSUMS("Qty. (Base)");
+      //!!    IF WhseEntry2."Qty. (Base)" = 0 THEN BEGIN
+      //!!      IF NOT Bin.Empty THEN BEGIN
+      //!!        Bin.Empty := TRUE;
+      //!!        Bin.MODIFY;
+      //!!      END;
+      //!!    END ELSE
+      //!!      IF Bin.Empty THEN BEGIN
+      //!!        Bin.Empty := FALSE;
+      //!!        Bin.MODIFY;
+      //!!      END;
+      //!!    END;
+          // ...Fashion WHS
+
         END;
       END;
 
@@ -309,6 +347,10 @@
     VAR
       BinContent@1001 : Record 7302;
       WhseIntegrationMgt@1002 : Codeunit 7317;
+      "---FN WHS---"@5232651 : Integer;
+      Item_LT@5232650 : Record 27;
+      Zone_LT@5079200 : Record 7300;
+      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseEntry DO BEGIN
         GetBin("Location Code","Bin Code");
@@ -323,9 +365,41 @@
         BinContent."Cross-Dock Bin" := Bin."Cross-Dock Bin";
         BinContent."Warehouse Class Code" := Bin."Warehouse Class Code";
         BinContent."Item No." := "Item No.";
+
+        // Fashion WHS...
+        BinContent.VALIDATE("Item No.","Item No.");
+        // ...Fashion WHS
+
         BinContent."Variant Code" := "Variant Code";
         BinContent."Unit of Measure Code" := "Unit of Measure Code";
         BinContent."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+
+        // Fashion WHS...
+        BinContent."Size Run" := "Size Run";
+        BinContent.Size := Size;
+        BinContent.Colour := Colour;
+        BinContent."Item Category Code" := "Item Category Code";
+        Item_LT.GET(BinContent."Item No.");
+        BinContent."Item Description" := Item_LT.Description;
+        BinContent."Item No. 2" := "Item No. 2";
+
+        {
+        // ...Fashion WHS
+
+        BinContent."Registering Date" := WhseEntry."Registering Date";
+
+        // Fashion WHS...
+        }
+
+        IF WhseJnlLine."Phys. Inventory" THEN BEGIN
+          WhseEntry."Registering Date" := "Registering Date";
+          WhseEntry."Registering Time" := 0T;
+        END ELSE BEGIN
+          WhseEntry."Registering Date" := WORKDATE;
+          WhseEntry."Registering Time" := TIME;
+        END;
+        // ...Fashion WHS
+
         BinContent.Fixed := WhseIntegrationMgt.IsOpenShopFloorBin("Location Code","Bin Code");
         IF NOT Location."Directed Put-away and Pick" THEN BEGIN
           IF WMSMgt.CheckDefaultBin("Item No.","Variant Code","Location Code","Bin Code") THEN BEGIN
@@ -335,8 +409,25 @@
             END
           END ELSE
             BinContent.Default := TRUE;
-          BinContent.Fixed := TRUE;
+
+            // Fashion WHS...
+            //Wenn keine gesteuerte Einlagerung, dann soll der BinContent nicht pauschal auf fixed gesetzt werden!!!
+            {
+            // ...Fashion WHS
+
+            BinContent.Fixed := TRUE;
+
+            // Fashion WHS...
+            }
+            // ...Fashion WHS
         END;
+
+        // Fashion WHS...
+        //NUR wenn auf die Zone das Kennzeichen Fixed hat, wird dieses auf den Bin Content übernommen, da weiter oben Fixed auch auf True aus der Produktion gesetzt werden kann, obwohl die Zone evtl. nicht das Kennzeichen fixied hat
+        IF Zone_LT.GET(BinContent."Location Code",BinContent."Zone Code") AND Zone_LT.Fixed THEN
+          BinContent.Fixed := TRUE;
+        // ...Fashion WHS
+
         BinContent.INSERT;
       END;
     END;
@@ -495,7 +586,21 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079200(VAR WarehouseEntry@5079200 : Record 7312);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      Fashion WHS
+
+      BEDAV YB 25.11.16 Erstellung und Verwendung von Schlüssel("Location Code","Bin Code","Item No.","Variant Code",Open) in Tabelle 7312 (Ticket ID - 756)
+      beterna MTH 13.03.18 Anp. Kennzeichen "Open"
+      beterna CLI 07.05.19 Code-Isolierung: - FN-Code ausgelagert,
+                                            - nicht genutzte Fkt. "UpdateToBinContent" und "SetDontCheckNegativeInventory" gelöscht
+                                            - Event OnAfterInitWhseEntryCopyFromWhseJnlLine_FN eingefügt
+    }
     END.
   }
 }

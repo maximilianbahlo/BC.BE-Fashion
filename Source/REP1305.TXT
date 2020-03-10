@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN10.00;
   }
   PROPERTIES
   {
@@ -103,7 +103,7 @@
                                      (CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                       NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Orders")
                                   THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,LogInteraction);
+                                    ArchiveManagement.StoreSalesDocument(Header,LogInteraction,FALSE);  // Fashion BEDAV USC 29.04.15 letzter Parameter
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -1120,6 +1120,10 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 29.04.15
+    }
     END.
   }
   RDLDATA

@@ -1,0 +1,894 @@
+﻿OBJECT Page 5079316 Inventory Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.19;
+    Time=10:03:17;
+    Version List=FN11.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestandsanzeige Matrix;
+               ENU=Inventory Matrix];
+    DeleteAllowed=No;
+    SourceTable=Table5079315;
+    PageType=ListPlus;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Sollmengen;
+                                ENU=New,Process,Report,Keep in Stock Qty.];
+    OnOpenPage=BEGIN
+                 SetItemNoFilter(GETFILTER("Item No. Filter"));
+
+                 IF GETFILTER("Colour Filter") <> '' THEN
+                   SetColourFilter(GETFILTER("Colour Filter"));
+
+                 IF GETFILTER("Location Filter") <> '' THEN
+                   SetLocationFilter(GETFILTER("Location Filter"));
+
+                 IF GETFILTER("Size Run Filter") <> '' THEN
+                   SetSizeRunFilter(GETFILTER("Size Run Filter"));
+
+                 DateFilterInventory_G := '';
+                 SETFILTER("Date Filter Inventory",DateFilterInventory_G);
+                 DateFilterSales_G := '';
+                 SETFILTER("Date Filter Sales",DateFilterSales_G);
+                 DateFilterPurchase_G := '';
+                 SETFILTER("Date Filter Purchase",DateFilterPurchase_G);
+                 DateFilterSalesOrder_G := '';
+                 SETFILTER("Date Filter Sales Order",DateFilterSalesOrder_G);
+                 DateFilterPurchaseOrder_G := '';
+                 SETFILTER("Date Filter Purchase Order",DateFilterPurchaseOrder_G);
+
+                 IF NOT SetFilter_G THEN BEGIN
+                   RESET;
+                   ShowInventory_G := TRUE;
+                   ColourFilter_G := '';
+                   SETFILTER("Colour Filter",ColourFilter_G);
+                   SizeRunFilter_G := '';
+                   SETFILTER("Size Run Filter",SizeRunFilter_G);
+                 END ELSE BEGIN
+                   SETFILTER("Colour Filter",'');
+                   SETFILTER("Size Run Filter",'');
+                   SETFILTER("Location Filter",'');
+
+                   SETFILTER("Item No. Filter",ItemNoFilter_G);
+
+                   IF ColourFilter_G <> '' THEN
+                     SETFILTER("Colour Filter",ColourFilter_G);
+                   IF SizeRunFilter_G <> '' THEN
+                     SETFILTER("Size Run Filter",SizeRunFilter_G);
+                   IF LocationFilter_G <> '' THEN
+                     SETFILTER("Location Filter",LocationFilter_G);
+
+                   IF NOT SkipSales_G THEN BEGIN
+                     ShowSale_G := TRUE;
+                   END;
+
+                   IF NOT SkipPurchases_G THEN
+                     ShowPurchase_G := TRUE;
+
+                   ShowInventory_G := TRUE;
+                   StartCalcualtion;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300015;1 ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=F&unctions] }
+      { 1117300027;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Bestandsmatrix errichten;
+                                 ENU=Create Inventory Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 StartCalcualtion;
+
+                                 CurrPage.SubForm.PAGE.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
+                               END;
+                                }
+      { 1140007 ;2   ;Action    ;
+                      CaptionML=[DEU=Sollmengen &kopieren;
+                                 ENU=Copy &Keep in Stock Qties.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 CreateInventoryMatrix_LC@1140000 : Codeunit 5079330;
+                                 InventoryMatrixTmp_LT@1140001 : TEMPORARY Record 5079315;
+                                 InventoryMatrixRecTmp_LT@1140002 : TEMPORARY Record 5079315;
+                                 CopyKeepInStockQty_LR@1119402001 : Report 5079389;
+                               BEGIN
+                                 CLEAR(CreateInventoryMatrix_LC);
+                                 CurrPage.SubForm.PAGE.GetTmpRec(InventoryMatrixTmp_LT);
+                                 CreateInventoryMatrix_LC.WriteKeepInStockQty(InventoryMatrixTmp_LT,FALSE);
+                                 COMMIT;
+
+                                 CLEAR(CreateInventoryMatrix_LC);
+                                 CurrPage.SubForm.PAGE.GetTmpRec(InventoryMatrixTmp_LT);
+                                 CurrPage.SubForm.PAGE.GetTmpRecSingle(InventoryMatrixRecTmp_LT);
+
+                                 CopyKeepInStockQty_LR.SetMatrix(InventoryMatrixRecTmp_LT,InventoryMatrixTmp_LT);
+                                 CopyKeepInStockQty_LR.RUNMODAL;
+                               END;
+                                }
+      { 1140005 ;2   ;Action    ;
+                      CaptionML=[DEU=Sollmengen speichern;
+                                 ENU=Save keep in stock quantity];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Save;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 CreateInventoryMatrix_LC@1140000 : Codeunit 5079330;
+                                 InventoryMatrixTmp_LT@1140001 : TEMPORARY Record 5079315;
+                               BEGIN
+                                 CLEAR(CreateInventoryMatrix_LC);
+                                 CurrPage.SubForm.PAGE.GetTmpRec(InventoryMatrixTmp_LT);
+                                 CreateInventoryMatrix_LC.WriteKeepInStockQty(InventoryMatrixTmp_LT,TRUE);
+                               END;
+                                }
+      { 1119402002;1 ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SubForm.PAGE.PrintInventoryMatrix;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300002;2;Group  ;
+                CaptionML=[DEU=Artikelfilter;
+                           ENU=Item Filter] }
+
+    { 1140000;3;Field     ;
+                CaptionML=[DEU=Artikelnummerfilter;
+                           ENU=Item No. Filter];
+                SourceExpr=ItemNoFilter_G;
+                OnValidate=BEGIN
+                             ItemNoFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           ItemList_LP@1117300000 : Page 31;
+                         BEGIN
+                           ItemList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (ItemList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := ItemList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 5079200;3;Field     ;
+                CaptionML=[DEU=Artikelnr. 2 Filter;
+                           ENU=Itemno. 2 Filter];
+                SourceExpr=ItemNo2Filter_G;
+                OnValidate=BEGIN
+                             ItemNo2FilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           ItemList_LP@5079200 : Page 31;
+                         BEGIN
+                           ItemList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (ItemList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := ItemList_LP.GetSelectionFilterItemNo2_FN;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1140028;3;Field     ;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                SourceExpr=DivisionFilter_G;
+                OnValidate=BEGIN
+                             DivisionFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Division_LT@1117300003 : Record 5079224;
+                         BEGIN
+                           Division_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Division_LT) = ACTION::LookupOK THEN
+                             IF DivisionFilter_G = '' THEN
+                               DivisionFilter_G := Division_LT.Code
+                             ELSE
+                               DivisionFilter_G := DivisionFilter_G + '|' + Division_LT.Code;
+
+                           DivisionFilterGOnAfterValidate; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1140030;3;Field     ;
+                CaptionML=[DEU=Hauptwarengruppenfilter;
+                           ENU=Main Waregroup Filter];
+                SourceExpr=MainWaregroupFilter_G;
+                OnValidate=BEGIN
+                             MainWaregroupFilterGOnAfterVal;
+                           END;
+
+                OnLookup=VAR
+                           MainWaregroup_LT@1117300000 : Record 5079281;
+                         BEGIN
+                           MainWaregroup_LT.RESET;
+                           IF PAGE.RUNMODAL(0,MainWaregroup_LT) = ACTION::LookupOK THEN
+                             IF MainWaregroupFilter_G = '' THEN
+                               MainWaregroupFilter_G := MainWaregroup_LT.Code
+                             ELSE
+                               MainWaregroupFilter_G := MainWaregroupFilter_G + '|' + MainWaregroup_LT.Code;
+
+                           MainWaregroupFilterGOnAfterVal; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1140032;3;Field     ;
+                CaptionML=[DEU=Artikelkategorienfilter;
+                           ENU=Item Category Filter];
+                SourceExpr=ItemCatFilter_G;
+                OnValidate=BEGIN
+                             ItemCatFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           ItemCat_LT@1117300000 : Record 5722;
+                         BEGIN
+                           ItemCat_LT.RESET;
+                           IF PAGE.RUNMODAL(0,ItemCat_LT) = ACTION::LookupOK THEN
+                             IF ItemCatFilter_G = '' THEN
+                               ItemCatFilter_G := ItemCat_LT.Code
+                             ELSE
+                               ItemCatFilter_G := ItemCatFilter_G + '|' + ItemCat_LT.Code;
+
+                           ItemCatFilterGOnAfterValidate; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1140034;3;Field     ;
+                CaptionML=[DEU=Markenfilter;
+                           ENU=Brand Filter];
+                SourceExpr=BrandFilter_G;
+                OnValidate=BEGIN
+                             BrandFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Brand_LT@1117300000 : Record 5079226;
+                         BEGIN
+                           Brand_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Brand_LT) = ACTION::LookupOK THEN
+                             IF BrandFilter_G = '' THEN
+                               BrandFilter_G := Brand_LT.Code
+                             ELSE
+                               BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+
+                           BrandFilterGOnAfterValidate; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1140020;3;Field     ;
+                CaptionML=[DEU=Kreditorfilter;
+                           ENU=Vendor Filter];
+                SourceExpr=VendorFilter_G;
+                OnValidate=BEGIN
+                             VendorFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           VendorList_LP@1117300000 : Page 27;
+                         BEGIN
+                           VendorList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (VendorList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := VendorList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+
+                           VendorFilterGOnAfterValidate; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1117300003;3;Field  ;
+                CaptionML=[DEU=Farbfilter;
+                           ENU=Colourfilter];
+                SourceExpr=ColourFilter_G;
+                OnValidate=BEGIN
+                             ColourFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Colour_LT@1117300000 : Record 5079215;
+                           ColoursAssigned_LT@50001 : Record 5079216;
+                         BEGIN
+                           // BEDAV USC 30.10.13...
+                           IF ItemNoFilter_G <> '' THEN BEGIN
+                             ColoursAssigned_LT.RESET;
+                             ColoursAssigned_LT.SETRANGE("Item No.",ItemNoFilter_G);
+                             IF NOT (PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK) THEN
+                               EXIT(FALSE)
+                             ELSE BEGIN
+                               IF Text = '' THEN
+                                 Text := ColoursAssigned_LT."Colour Code"
+                               ELSE
+                                 Text := Text + '|' + ColoursAssigned_LT."Colour Code";
+                              END;
+                           END ELSE BEGIN
+                             // ...BEDAV USC 30.10.13
+                             Colour_LT.RESET;
+                             IF NOT (PAGE.RUNMODAL(0,Colour_LT) = ACTION::LookupOK) THEN
+                               EXIT(FALSE)
+                             ELSE BEGIN
+                               IF Text = '' THEN
+                                 Text := Colour_LT.Code
+                               ELSE
+                                 Text := Text + '|' + Colour_LT.Code;
+                              END;
+                           END;  // BEDAV USC 30.10.13
+                           EXIT(TRUE);  // BEDAV USC 30.10.13
+                         END;
+                          }
+
+    { 1117300005;3;Field  ;
+                CaptionML=[DEU=Größengangfilter;
+                           ENU=Size Run Filter];
+                SourceExpr=SizeRunFilter_G;
+                OnValidate=BEGIN
+                             SizeRunFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           SizeRun_LT@1117300000 : Record 5079205;
+                         BEGIN
+                           SizeRun_LT.RESET;
+                           IF PAGE.RUNMODAL(0,SizeRun_LT) = ACTION::LookupOK THEN
+                             IF SizeRunFilter_G = '' THEN
+                               SizeRunFilter_G := SizeRun_LT.Code
+                             ELSE
+                               SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRun_LT.Code;
+
+                           SizeRunFilterGOnAfterValidate; //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1117300017;3;Field  ;
+                CaptionML=[DEU=Lagerortfilter;
+                           ENU=Location Filter];
+                SourceExpr=LocationFilter_G;
+                OnValidate=BEGIN
+                             LocationFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           LocationList_LP@1117300000 : Page 15;
+                         BEGIN
+                           LocationList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (LocationList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := LocationList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 5079201;3;Field     ;
+                CaptionML=[DEU=Mandantenfilter;
+                           ENU=Company Filter];
+                SourceExpr=CompanyFilter_G;
+                OnValidate=BEGIN
+                             CompanyFilterGOnAfterValidate; // ... BEDAV FN BSF 09.07.2015 ...
+                           END;
+
+                OnLookup=VAR
+                           Company_LT@5079200 : Record 2000000006;
+                         BEGIN
+                           // BEDAV FN BSF 09.07.2015 ...
+                           IF PAGE.RUNMODAL(357,Company_LT) = ACTION::LookupOK THEN
+                             IF CompanyFilter_G = '' THEN
+                               CompanyFilter_G := Company_LT.Name
+                             ELSE
+                               CompanyFilter_G := CompanyFilter_G + '|' + Company_LT.Name;
+
+                           CompanyFilterGOnAfterValidate;
+                           // ... BEDAV FN BSF 09.07.2015
+                         END;
+                          }
+
+    { 1140014;3;Field     ;
+                CaptionML=[DEU=Nur Artikel mit Bestand anzeigen;
+                           ENU=Only show Items with Inventory];
+                SourceExpr=ItemsWithInventoryOnly_G }
+
+    { 1140010;3;Field     ;
+                CaptionML=[DEU=Saison;
+                           ENU=Season];
+                SourceExpr=SeasonFilter_G;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             SeasonFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Season_LT@1140000 : Record 5079230;
+                         BEGIN
+                           Season_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Season_LT) = ACTION::LookupOK THEN
+                             IF SeasonFilter_G = '' THEN
+                               SeasonFilter_G := Season_LT.Code
+                             ELSE
+                               SeasonFilter_G := SeasonFilter_G + '|' + Season_LT.Code;
+
+                           SeasonFilterGOnAfterValidate;//BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                         END;
+                          }
+
+    { 1117300016;2;Group  ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter] }
+
+    { 1117300007;3;Field  ;
+                CaptionML=[DEU=Bestand;
+                           ENU=Inventory];
+                SourceExpr=ShowInventory_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 1140009;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Bestand;
+                           ENU=Date Filter Inventory];
+                SourceExpr=DateFilterInventory_G;
+                OnValidate=BEGIN
+                             DateFilterInventoryGOnAfterVal;
+                           END;
+                            }
+
+    { 1117300000;3;Field  ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sale];
+                SourceExpr=ShowSale_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 1140011;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Verkauf;
+                           ENU=Date Filter Sales];
+                SourceExpr=DateFilterSales_G;
+                OnValidate=BEGIN
+                             DateFilterSalesGOnAfterValidat;
+                           END;
+                            }
+
+    { 1117300009;3;Field  ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase];
+                SourceExpr=ShowPurchase_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 1140013;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Einkauf;
+                           ENU=Date Filter Purchase];
+                SourceExpr=DateFilterPurchase_G;
+                OnValidate=BEGIN
+                             DateFilterPurchaseGOnAfterVali;
+                           END;
+                            }
+
+    { 1117300011;3;Field  ;
+                Name=SalesOrder;
+                CaptionML=[DEU=Auftrag;
+                           ENU=Sales Order];
+                SourceExpr=ShowSalesOrder_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 1140015;3;Field     ;
+                Name=SalesOrderFilter;
+                CaptionML=[DEU=Datumsfilter Auftrag;
+                           ENU=Date Filter Sales Order];
+                SourceExpr=DateFilterSalesOrder_G;
+                OnValidate=BEGIN
+                             DateFilterSalesOrderGOnAfterVa;
+                           END;
+                            }
+
+    { 5079202;3;Field     ;
+                CaptionML=DEU=Warenausgänge;
+                SourceExpr=ShowWhsShipment_G;
+                OnValidate=BEGIN
+                             //BEDAV SF 22.02.16
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 5079203;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Warenausgänge;
+                           ENU=Datefilter Whs. Shipment];
+                SourceExpr=DateFilterWhsShipment_G;
+                OnValidate=BEGIN
+                             //BEDAV SF 22.02.16
+                             DateFilterWhsShipmentGOnAfterVa;
+                           END;
+                            }
+
+    { 1117300013;3;Field  ;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Purchase Order];
+                SourceExpr=ShowPurchaseOrder_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 1140017;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Bestellung;
+                           ENU=Date Filter Purchase Order];
+                SourceExpr=DateFilterPurchaseOrder_G;
+                OnValidate=BEGIN
+                             DateFilterPurchaseOrderGOnAfte;
+                           END;
+                            }
+
+    { 1140002;3;Field     ;
+                CaptionML=[DEU=Sollmengen;
+                           ENU=Keep in Stock Quantity];
+                SourceExpr=ShowKeepInStockQty_G;
+                OnValidate=BEGIN
+                             ShowOnPush;
+                           END;
+                            }
+
+    { 5079206;2;Group     ;
+                CaptionML=[DEU=Artikel Scan;
+                           ENU=Item];
+                GroupType=Group }
+
+    { 5079207;3;Field     ;
+                Name=ScanField;
+                CaptionML=[DEU=Scannen;
+                           ENU=Scan];
+                SourceExpr=Barcode_G;
+                OnValidate=VAR
+                             ItemVariant_LT@5079203 : Record 5401;
+                             ItemNo_L@5079201 : Code[20];
+                             VarCode_L@5079202 : Code[10];
+                             BarcodeScanMgt_LC@5079200 : Codeunit 5079472;
+                           BEGIN
+
+                             CLEAR(BarcodeScanMgt_LC);
+                             CLEAR(ItemNo_L);
+                             CLEAR(VarCode_L);
+
+                             IF BarcodeScanMgt_LC.CheckBarcode(Barcode_G,ItemNo_L,VarCode_L) <> 0 THEN BEGIN
+                               ItemVariant_LT.GET(ItemNo_L,VarCode_L);
+
+                               ItemNoFilter_G := ItemVariant_LT."Item No.";
+                               ColourFilter_G := ItemVariant_LT.Colour;
+                               SizeRunFilter_G := ItemVariant_LT."Size Run";
+
+                               ItemNoFilterGOnAfterValidate;
+                               ColourFilterGOnAfterValidate;
+                               SizeRunFilterGOnAfterValidate;
+
+                               StartCalcualtion;
+                             END;
+
+                             CLEAR(Barcode_G);
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 8   ;1   ;Part      ;
+                Name=SubForm;
+                PagePartID=Page5079315 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1902175407;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                ProviderID=8;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1903326807;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9090;
+                ProviderID=8;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ShowInventory_G@1140004 : Boolean;
+      ShowSale_G@1140003 : Boolean;
+      ShowPurchase_G@1140002 : Boolean;
+      ShowSalesOrder_G@1140001 : Boolean;
+      ShowPurchaseOrder_G@1140000 : Boolean;
+      ShowKeepInStockQty_G@1140005 : Boolean;
+      SetFilter_G@1140006 : Boolean;
+      SkipSales_G@1140009 : Boolean;
+      SkipPurchases_G@1117300016 : Boolean;
+      ItemsWithInventoryOnly_G@1140010 : Boolean;
+      ItemNoFilter_G@1117300000 : Code[250];
+      DivisionFilter_G@1117300001 : Code[250];
+      MainWaregroupFilter_G@1117300002 : Code[250];
+      ItemCatFilter_G@1117300003 : Code[250];
+      BrandFilter_G@1117300004 : Code[250];
+      VendorFilter_G@1117300005 : Code[250];
+      ColourFilter_G@1117300006 : Code[250];
+      SizeRunFilter_G@1117300007 : Code[250];
+      LocationFilter_G@1117300008 : Code[250];
+      SeasonFilter_G@1117300014 : Code[250];
+      DateFilterInventory_G@1117300009 : Text[30];
+      DateFilterSales_G@1117300010 : Text[30];
+      DateFilterPurchase_G@1117300011 : Text[30];
+      DateFilterSalesOrder_G@1117300012 : Text[30];
+      DateFilterPurchaseOrder_G@1117300013 : Text[30];
+      ItemNo2Filter_G@5079200 : Code[250];
+      CompanyFilter_G@5079201 : Text;
+      ShowWhsShipment_G@5079203 : Boolean;
+      DateFilterWhsShipment_G@5079202 : Text[30];
+      Barcode_G@5079204 : Code[20];
+
+    PROCEDURE StartCalcualtion@1140001();
+    BEGIN
+      CurrPage.SAVERECORD;
+      CurrPage.SubForm.PAGE.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
+      CurrPage.SubForm.PAGE.CallInventoryMatrixCreation(Rec,ShowInventory_G,ShowSale_G,ShowPurchase_G,ShowSalesOrder_G,
+                                                        ShowPurchaseOrder_G,ShowKeepInStockQty_G,ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
+    END;
+
+    PROCEDURE SetItemNoFilter@1140000(ItemNo_P@1140000 : Code[20]);
+    BEGIN
+      IF ItemNo_P <> '' THEN BEGIN
+        ItemNoFilter_G := ItemNo_P;
+        SetFilter_G := TRUE;
+      END;
+    END;
+
+    PROCEDURE SetColourFilter@1119402000(Colour_P@1119402000 : Code[35]);
+    BEGIN
+      // BEDAV USC 04.11.15 Colour_P Code10=>Code35
+      IF Colour_P <> '' THEN BEGIN
+        ColourFilter_G := Colour_P;
+        SetFilter_G := TRUE;
+      END;
+    END;
+
+    PROCEDURE SetLocationFilter@1119402001(Location_P@1119402000 : Code[10]);
+    BEGIN
+      IF Location_P <> '' THEN BEGIN
+        LocationFilter_G := Location_P;
+        SetFilter_G := TRUE;
+      END;
+    END;
+
+    PROCEDURE SetSizeRunFilter@1119402002(SizeRun_P@1119402000 : Code[10]);
+    BEGIN
+      IF SizeRun_P <> '' THEN BEGIN
+        SizeRunFilter_G := SizeRun_P;
+        SetFilter_G := TRUE;
+      END;
+    END;
+
+    PROCEDURE SetSkipSales@1140002(SkipSales_P@1140000 : Boolean);
+    BEGIN
+      SkipSales_G := SkipSales_P;
+    END;
+
+    PROCEDURE SetSkipPurchases@1117300001(SkipPurchases_P@1140000 : Boolean);
+    BEGIN
+      SkipPurchases_G := SkipPurchases_P;
+    END;
+
+    LOCAL PROCEDURE ItemNoFilterGOnAfterValidate@19007294();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Item No. Filter",ItemNoFilter_G);
+      ItemNoFilter_G := GETFILTER("Item No. Filter");
+    END;
+
+    LOCAL PROCEDURE ItemNo2FilterGOnAfterValidate@5079200();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Item No. 2 Filter",ItemNo2Filter_G);
+      ItemNo2Filter_G := GETFILTER("Item No. 2 Filter");
+    END;
+
+    LOCAL PROCEDURE DivisionFilterGOnAfterValidate@19036883();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Division Filter",DivisionFilter_G);
+      DivisionFilter_G := GETFILTER("Division Filter");
+    END;
+
+    LOCAL PROCEDURE MainWaregroupFilterGOnAfterVal@19044069();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Main Waregroup Filter",MainWaregroupFilter_G);
+      MainWaregroupFilter_G := GETFILTER("Main Waregroup Filter");
+    END;
+
+    LOCAL PROCEDURE ItemCatFilterGOnAfterValidate@19023834();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Item Category Filter",ItemCatFilter_G);
+      ItemCatFilter_G := GETFILTER("Item Category Filter");
+    END;
+
+    LOCAL PROCEDURE BrandFilterGOnAfterValidate@19078083();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Brand Filter",BrandFilter_G);
+      BrandFilter_G := GETFILTER("Brand Filter");
+    END;
+
+    LOCAL PROCEDURE VendorFilterGOnAfterValidate@19042107();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Vendor Filter",VendorFilter_G);
+      VendorFilter_G := GETFILTER("Vendor Filter");  // BEDAV USC 30.10.13
+    END;
+
+    LOCAL PROCEDURE ColourFilterGOnAfterValidate@19041502();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Colour Filter",ColourFilter_G);
+      ColourFilter_G := GETFILTER("Colour Filter");  // BEDAV USC 30.10.13
+    END;
+
+    LOCAL PROCEDURE SizeRunFilterGOnAfterValidate@19021504();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Size Run Filter",SizeRunFilter_G);
+      SizeRunFilter_G := GETFILTER("Size Run Filter");  // BEDAV USC 30.10.13
+    END;
+
+    LOCAL PROCEDURE LocationFilterGOnAfterValidate@19027667();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Location Filter",LocationFilter_G);
+      LocationFilter_G := GETFILTER("Location Filter");  // BEDAV USC 30.10.13
+    END;
+
+    LOCAL PROCEDURE SeasonFilterGOnAfterValidate@19033511();
+    BEGIN
+      ShowOnPush;
+      SETFILTER("Season Filter",SeasonFilter_G);
+      SeasonFilter_G := GETFILTER("Season Filter");
+    END;
+
+    LOCAL PROCEDURE DateFilterInventoryGOnAfterVal@19062937();
+    BEGIN
+      MakeDateFilter(DateFilterInventory_G);  // beterna MTH 15.02.17
+      ShowOnPush;
+      SETFILTER("Date Filter Inventory",DateFilterInventory_G);
+    END;
+
+    LOCAL PROCEDURE DateFilterSalesGOnAfterValidat@19032739();
+    BEGIN
+      MakeDateFilter(DateFilterSales_G);  // beterna MTH 15.02.17
+      ShowOnPush;
+      SETFILTER("Date Filter Sales",DateFilterSales_G);
+    END;
+
+    LOCAL PROCEDURE DateFilterPurchaseGOnAfterVali@19079726();
+    BEGIN
+      MakeDateFilter(DateFilterPurchase_G);  // beterna MTH 15.02.17
+      ShowOnPush;
+      SETFILTER("Date Filter Purchase",DateFilterPurchase_G);
+    END;
+
+    LOCAL PROCEDURE DateFilterSalesOrderGOnAfterVa@19049779();
+    BEGIN
+      MakeDateFilter(DateFilterSalesOrder_G);  // beterna MTH 15.02.17
+      ShowOnPush;
+      SETFILTER("Date Filter Sales Order",DateFilterSalesOrder_G);
+    END;
+
+    LOCAL PROCEDURE DateFilterPurchaseOrderGOnAfte@19063112();
+    BEGIN
+      MakeDateFilter(DateFilterPurchaseOrder_G);  // beterna MTH 15.02.17
+      ShowOnPush;
+      SETFILTER("Date Filter Purchase Order",DateFilterPurchaseOrder_G);
+    END;
+
+    PROCEDURE SetOnlyItemWithInv@1119402003(ItemWithInventory_P@1119402000 : Boolean);
+    BEGIN
+      ItemsWithInventoryOnly_G := ItemWithInventory_P;
+    END;
+
+    LOCAL PROCEDURE ShowOnPush@19021541();
+    BEGIN
+      CurrPage.SubForm.PAGE.DeleteTmpLines;
+    END;
+
+    LOCAL PROCEDURE CompanyFilterGOnAfterValidate@5079201();
+    BEGIN
+      // BEDAV FN BSF 09.07.2015 ...
+      ShowOnPush;
+      SETFILTER("Company Filter",CompanyFilter_G);
+      CompanyFilter_G := GETFILTER("Company Filter");
+      // ... BEDAV FN BSF 09.07.2015
+    END;
+
+    LOCAL PROCEDURE DateFilterWhsShipmentGOnAfterVa@63000();
+    BEGIN
+      MakeDateFilter(DateFilterWhsShipment_G);  // beterna MTH 15.02.17
+      //BEDAV SF 22.02.16
+      ShowOnPush;
+      SETFILTER("Date Filter Whs. Shipment",DateFilterWhsShipment_G);
+    END;
+
+    LOCAL PROCEDURE MakeDateFilter@5079202(VAR Filter_P@5079200 : Text);
+    VAR
+      Date_LT@5079202 : Record 2000000007;
+    BEGIN
+      // beterna MTH 15.02.17...
+      CLEAR(Date_LT);
+      Date_LT.SETFILTER("Period Start",Filter_P);
+
+      Filter_P := Date_LT.GETFILTER("Period Start");
+      // ...beterna MTH 15.02.17
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 22.04.15 Anp. in LookUps, damit Validierung ausgelöst wird
+      BEDAV FN BSF 09.07.2015 - Mandantenfilter eingebaut
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+      BEDAV USC 23.12.15 Druck der Bestandsanzeigematrix ausgeblendet, da dieser mit Anzeige nicht übereinstimmt (Ticket 579)
+      BEDAV SF 22.02.16 WA's anzeigen + new fkt DateFilterWhsShipmentGOnAfterVa
+      beterna USC 07.04.17 Sollmengen-Actions promoted (#873)
+      beterna MTH 15.02.17 - Datumsfilter korrekt anzeigen
+                           - Scanfunktion
+      beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
+    }
+    END.
+  }
+}
+

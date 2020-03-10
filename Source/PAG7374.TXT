@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -18,10 +18,20 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     OnOpenPage=BEGIN
+                 // Fashion WHS...
+                 DefFilter();
+                 // ...Fashion WHS
+
                  ItemDescription := '';
                  GetWhseLocation(LocationCode,ZoneCode);
                  DefFilter;
                END;
+
+    OnAfterGetRecord=BEGIN
+                       // Fashion WHS...
+                       CalcValues;
+                       // ...Fashion WHS
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            GetItemDescr("Item No.","Variant Code",ItemDescription);
@@ -121,6 +131,76 @@
                          END;
                           }
 
+    { 5232663;2;Field     ;
+                CaptionML=[DEU=Lagerplatzfilter;
+                           ENU=Bin Filter];
+                SourceExpr=BinFilter_G;
+                OnValidate=BEGIN
+                             // Fashion WHS...
+                             DefFilter;
+                             CurrPage.UPDATE(TRUE);
+                             // ...Fashion WHS
+                           END;
+                            }
+
+    { 5232672;2;Field     ;
+                CaptionML=[DEU=Artikelnr. Filter;
+                           ENU=Item No. Filter];
+                SourceExpr=ItemNoFilter_G;
+                OnValidate=BEGIN
+                             // Fashion WHS...
+                             IF (ItemNoFilter_G = '') OR (ItemNo2Filter_G = '') THEN BEGIN
+                               ItemNo2Filter_G := '';
+                               ColourFilter_G := '';
+                               SizeFilter_G := '';
+                             END;
+                             DefFilter;
+                             CurrPage.UPDATE(TRUE);
+                             // ...Fashion WHS
+                           END;
+                            }
+
+    { 5232664;2;Field     ;
+                CaptionML=[DEU=Artikelnr. 2 Filter;
+                           ENU=Item No. 2 Filter];
+                SourceExpr=ItemNo2Filter_G;
+                OnValidate=BEGIN
+                             // Fashion WHS...
+                             IF (ItemNoFilter_G = '') OR (ItemNo2Filter_G = '') THEN BEGIN
+                               ItemNoFilter_G := '';
+                               ColourFilter_G := '';
+                               SizeFilter_G := '';
+                             END;
+                             DefFilter;
+                             CurrPage.UPDATE(TRUE);
+                             // ...Fashion WHS
+                           END;
+                            }
+
+    { 5232665;2;Field     ;
+                CaptionML=[DEU=Farbefilter;
+                           ENU=Colour Filter];
+                SourceExpr=ColourFilter_G;
+                OnValidate=BEGIN
+                             // Fashion WHS...
+                             DefFilter;
+                             CurrPage.UPDATE(TRUE);
+                             // ...Fashion WHS
+                           END;
+                            }
+
+    { 5232666;2;Field     ;
+                CaptionML=[DEU=Größefilter;
+                           ENU=Size Filter];
+                SourceExpr=SizeFilter_G;
+                OnValidate=BEGIN
+                             // Fashion WHS...
+                             DefFilter;
+                             CurrPage.UPDATE(TRUE);
+                             // ...Fashion WHS
+                           END;
+                            }
+
     { 37  ;1   ;Group     ;
                 GroupType=Repeater }
 
@@ -138,6 +218,9 @@
                 SourceExpr="Zone Code";
                 Visible=FALSE }
 
+    { 5232660;2;Field     ;
+                SourceExpr="Zone Description" }
+
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
                            ENU=Specifies the bin where the items are picked or put away.];
@@ -147,6 +230,9 @@
                              CheckQty;
                            END;
                             }
+
+    { 5232661;2;Field     ;
+                SourceExpr="Bin Description" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in dem Lagerplatz aufbewahrt werden soll.;
@@ -158,6 +244,12 @@
                            END;
                             }
 
+    { 5232659;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5232662;2;Field     ;
+                SourceExpr="Item Description" }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -168,6 +260,21 @@
                              CheckQty;
                            END;
                             }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232655;2;Field     ;
+                SourceExpr=Size }
+
+    { 5232656;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232657;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5232658;2;Field     ;
+                SourceExpr="Item Category Code" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -241,43 +348,50 @@
                            ENU=Specifies the quantity of the item in the bin that corresponds to the line.];
                 ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
-                SourceExpr=CalcQtyUOM }
+                SourceExpr=CalcQtyUOM;
+                Visible=false }
 
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Basiseinheiten am Lagerplatz eingelagert sind.;
                            ENU=Specifies how many units of the item, in the base unit of measure, are stored in the bin.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Quantity (Base)" }
+                SourceExpr="Quantity (Base)";
+                Visible=false }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Basiseinheiten am Lagerplatz kommissioniert werden.;
                            ENU=Specifies how many units of the item, in the base unit of measure, will be picked from the bin.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Pick Quantity (Base)" }
+                SourceExpr="Pick Quantity (Base)";
+                Visible=false }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Auftragsmontageeinheiten für die Montage kommissioniert werden.;
                            ENU=Specifies how many assemble-to-order units are picked for assembly.];
                 ApplicationArea=#Assembly;
-                SourceExpr="ATO Components Pick Qty (Base)" }
+                SourceExpr="ATO Components Pick Qty (Base)";
+                Visible=false }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie viele Artikeleinheiten in der Basiseinheit in Buch.-Blattzeilen als negative Mengen gebucht werden.;
                            ENU=Specifies how many item units, in the base unit of measure, will be posted on journal lines as negative quantities.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Negative Adjmt. Qty. (Base)" }
+                SourceExpr="Negative Adjmt. Qty. (Base)";
+                Visible=false }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Basiseinheiten am Lagerplatz eingelagert werden.;
                            ENU=Specifies how many units of the item, in the base unit of measure, will be put away in the bin.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Put-away Quantity (Base)" }
+                SourceExpr="Put-away Quantity (Base)";
+                Visible=false }
 
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie viele Artikeleinheiten in der Basiseinheit in Buch.-Blattzeilen als positive Mengen gebucht werden.;
                            ENU=Specifies how many item units, in the base unit of measure, will be posted on journal lines as positive quantities.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Positive Adjmt. Qty. (Base)" }
+                SourceExpr="Positive Adjmt. Qty. (Base)";
+                Visible=false }
 
     { 47  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbare Entnahmemenge;
@@ -287,13 +401,63 @@
                 ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr=CalcQtyAvailToTakeUOM;
+                Visible=false;
                 Editable=FALSE }
+
+    { 5232667;2;Field     ;
+                CaptionML=[DEU=Erwartete Abgänge (Lagerplatzumlagerungen);
+                           ENU=Exp. Neg. (Whse. Act.)];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=NegativeWhseActLine_G }
+
+    { 5232668;2;Field     ;
+                CaptionML=[DEU=Erwartete Abgänge (Lagerortumlagerungen);
+                           ENU=Exp. Neg. (Transfer H.)];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=NegatveTransferiLine_G }
+
+    { 5232669;2;Field     ;
+                CaptionML=[DEU=Erwartete Zugänge (Lagerplatzumlagerungen);
+                           ENU=Exp. Pos. (Whse. Act.)];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=PositiveWhseActLine_G }
+
+    { 5232670;2;Field     ;
+                CaptionML=[DEU=Erwartete Zugänge (Lagerortumlagerungen);
+                           ENU=Exp. Pos. (Transfer H.)];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=PositiveTransferiLine_G }
+
+    { 5232671;2;Field     ;
+                CaptionML=[DEU=Physischer Bestand;
+                           ENU=physically Inventory];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=PhysicalInventory_G;
+                Style=Strong;
+                StyleExpr=TRUE }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel (der Lagerplatzinhalt) mit diesem Lagerplatz verknüpft wurde und dass der Lagerplatz normalerweise diesen Artikel enthalten sollte.;
                            ENU=Specifies that the item (bin content) has been associated with this bin, and that the bin should normally contain the item.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Fixed }
+
+    { 5232650;2;Field     ;
+                SourceExpr="Last Phys. Inv. Date" }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Last Phys. Inv. User" }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Last Phys. Inv. Time" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Registering Date" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob sich der Inhalt an einem Zuordnungslagerplatz befindet.;
@@ -383,10 +547,33 @@
       ItemDescription@1000 : Text[100];
       Text000@1004 : TextConst 'DEU=Der Lagerortcode ist für den Benutzer %1 nicht zulässig.;ENU=Location code is not allowed for user %1.';
       LocFilter@1005 : Text[250];
+      "---WHS---"@5232660 : Integer;
+      NegativeWhseActLine_G@5232659 : Decimal;
+      NegatveTransferiLine_G@5232658 : Decimal;
+      PositiveWhseActLine_G@5232657 : Decimal;
+      PositiveTransferiLine_G@5232656 : Decimal;
+      PhysicalInventory_G@5232655 : Decimal;
+      BinFilter_G@5232654 : Text[80];
+      ItemNoFilter_G@5232650 : Text[80];
+      ItemNo2Filter_G@5232653 : Text[80];
+      ColourFilter_G@5232652 : Text[80];
+      SizeFilter_G@5232651 : Text[80];
+      "---WHS----"@5232661 : Integer;
 
     LOCAL PROCEDURE DefFilter@1();
     BEGIN
       FILTERGROUP := 2;
+
+      // Fashion WHS...
+      SETRANGE("Item No.");
+      SETRANGE("Item No. 2");
+      SETRANGE("Variant Code");
+      SETRANGE(Colour);
+      SETRANGE(Size);
+      SETRANGE("Bin Code");
+      SETRANGE("Zone Code");
+      // ...Fashion WHS
+
       IF LocationCode <> '' THEN
         SETRANGE("Location Code",LocationCode)
       ELSE BEGIN
@@ -406,6 +593,15 @@
         SETRANGE("Zone Code",ZoneCode)
       ELSE
         SETRANGE("Zone Code");
+
+      // Fashion WHS...
+      SETFILTER("Bin Code",BinFilter_G);
+      SETFILTER("Item No.",ItemNoFilter_G);
+      SETFILTER("Item No. 2",ItemNo2Filter_G);
+      SETFILTER(Colour,ColourFilter_G);
+      SETFILTER(Size,SizeFilter_G);
+      // ...Fashion WHS
+
       FILTERGROUP := 0;
     END;
 
@@ -434,7 +630,68 @@
       CurrPage.UPDATE(TRUE);
     END;
 
+    PROCEDURE "----WHS----"@5232652();
     BEGIN
+    END;
+
+    PROCEDURE CalcValues@5232653();
+    VAR
+      CalcWHSKeydataMgt_LC@5232652 : Codeunit 5232652;
+    BEGIN
+      // Fashion WHS...
+      NegativeWhseActLine_G := CalcWHSKeydataMgt_LC."-GetNegativWhseActLine"("Item No.",
+                                                                             "Variant Code",
+                                                                             "Location Code",
+                                                                             "Zone Code",
+                                                                             "Bin Code",
+                                                                             1,
+                                                                             FALSE);
+
+
+      NegatveTransferiLine_G := CalcWHSKeydataMgt_LC."-GetNegativTransferLine"("Item No.",
+                                                                               "Variant Code",
+                                                                               "Location Code",
+                                                                               "Zone Code",
+                                                                               "Bin Code",
+                                                                               1,
+                                                                               FALSE);
+
+      PositiveWhseActLine_G := CalcWHSKeydataMgt_LC."-GetPositiveWhseActLine"("Item No.",
+                                                                              "Variant Code",
+                                                                              "Location Code",
+                                                                              "Zone Code",
+                                                                              "Bin Code",
+                                                                              1,
+                                                                              FALSE);
+
+
+      PositiveTransferiLine_G := CalcWHSKeydataMgt_LC."-GetPositiveTransferLine"("Item No.",
+                                                                                 "Variant Code",
+                                                                                 "Location Code",
+                                                                                 "Zone Code",
+                                                                                 "Bin Code",
+                                                                                 1,
+                                                                                 FALSE);
+
+
+
+      PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory("Item No.",
+                                                                        "Variant Code",
+                                                                        "Location Code",
+                                                                        "Zone Code",
+                                                                        "Bin Code",
+                                                                        FALSE);
+      // ...Fashion WHS
+    END;
+
+    PROCEDURE "----WHS-----"@5232654();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      Fashion WHS
+    }
     END.
   }
 }

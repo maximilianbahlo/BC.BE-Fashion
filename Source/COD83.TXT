@@ -11,9 +11,10 @@
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
-            SalesOrder@1002 : Page 42;
+            SalesOrder@1002 : Page 5079400;
             OpenPage@1001 : Boolean;
           BEGIN
+            // Fashion Variable SalesOrder geändert auf Page Fashion Sales Order
             IF IsOnRunHandled(Rec) THEN
               EXIT;
 
@@ -74,6 +75,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

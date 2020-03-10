@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,FN7.05;
   }
   PROPERTIES
   {
@@ -312,7 +312,8 @@
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Arch. Aufträge und Reklamationen;
-                                                              ENU=Arch. Orders and Ret. Orders] }
+                                                              ENU=Arch. Orders and Ret. Orders];
+                                                   Description=FN BEDAV USC Caption Orders = Aufträge }
     { 5005132;;Archiving Sales Quote;Option       ;ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Angebot archivieren;

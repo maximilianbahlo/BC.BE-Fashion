@@ -1,0 +1,45 @@
+﻿OBJECT Page 5053538 EFSTA Audit Setup SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.11.17;
+    Time=09:34:24;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EFSTA Prüfung Einrichtung SubPage;
+               ENU=EFSTA Audit Setup SubPage;
+               DES=EFSTA Prüfung Einrichtung SubPage;
+               DEA=EFSTA Prüfung Einrichtung SubPage];
+    SourceTable=Table5053535;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Audit Type" }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Audit Code" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Audit Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

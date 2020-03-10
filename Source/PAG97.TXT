@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.00;
   }
   PROPERTIES
   {
@@ -120,6 +120,16 @@
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -369,6 +379,15 @@
                              DeltaUpdateTotals;
                            END;
                             }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem Sie die Artikel empfangen möchten.;
@@ -927,6 +946,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

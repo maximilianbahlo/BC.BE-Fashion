@@ -4,11 +4,27 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN12.00,BC,MDE,WHS;
   }
   PROPERTIES
   {
     DataCaptionFields=Item No.,Code,Description;
+    OnInsert=BEGIN
+               CheckAttributHasVariant_FN;  // Fashion
+             END;
+
+    OnModify=VAR
+               WebshopMgt_LC@507200 : Codeunit 5407541;
+             BEGIN
+               // Fashion...
+               CheckAttributHasVariant_FN();
+
+               // beterna OST 12.01.18
+               // jetzt als Event
+               // WebshopMgt_LC.CallUpdateItemFromVariant(Rec,xRec,'');  // FN BE.Commerce
+               // ...Fashion
+             END;
+
     OnDelete=VAR
                ItemTranslation@1000 : Record 30;
                SKU@1001 : Record 5700;
@@ -38,7 +54,13 @@
                ItemLedgerEntry@1026 : Record 32;
                ValueEntry@1027 : Record 5802;
                AssemblyLine@1028 : Record 901;
+               KeepInStockQuantities_LT@5079200 : Record 5079395;
              BEGIN
+               // Fashion...
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashionCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+               // ...Fashion
+
                BOMComp.RESET;
                BOMComp.SETCURRENTKEY(Type,"No.");
                BOMComp.SETRANGE(Type,BOMComp.Type::Item);
@@ -54,6 +76,16 @@
                ProdBOMLine.SETRANGE("Variant Code",Code);
                IF NOT ProdBOMLine.ISEMPTY THEN
                  ERROR(Text001,Code,ProdBOMLine.TABLECAPTION);
+
+               // Fashion BEDAV SF 16.02.16...
+               ProdBOMLine.RESET;
+               ProdBOMLine.SETCURRENTKEY("Model No.");
+               ProdBOMLine.SETRANGE(Type,ProdBOMLine.Type::Item);
+               ProdBOMLine.SETRANGE("Model No.","Item No.");
+               ProdBOMLine.SETRANGE("Model Variant",Code);
+               IF NOT ProdBOMLine.ISEMPTY THEN
+                 ERROR(Text001,Code,ProdBOMLine.TABLECAPTION);
+               // ...Fashion BEDAV SF 16.02.16
 
                ProdOrderComp.RESET;
                ProdOrderComp.SETCURRENTKEY(Status,"Item No.");
@@ -220,6 +252,24 @@
                PlanningAssignment.SETRANGE("Item No.","Item No.");
                PlanningAssignment.SETRANGE("Variant Code",Code);
                PlanningAssignment.DELETEALL;
+
+               // Fashion...
+               KeepInStockQuantities_LT.RESET;
+               KeepInStockQuantities_LT.SETCURRENTKEY("Variant Code","Item No.");
+               //beterna TK 30.04.18 #1126 ...
+               //KeepInStockQuantities_LT.SETRANGE("Variant Code","Item No.");
+               //KeepInStockQuantities_LT.SETRANGE("Item No.",Code);
+               KeepInStockQuantities_LT.SETRANGE("Variant Code",Code);
+               KeepInStockQuantities_LT.SETRANGE("Item No.","Item No.");
+               IF NOT KeepInStockQuantities_LT.ISEMPTY THEN
+                 KeepInStockQuantities_LT.DELETEALL;
+               //KeepInStockQuantities_LT.DELETEALL;
+               // ...beterna TK #1126
+               // ...Fashion
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);   // Fashion
              END;
 
     CaptionML=[DEU=Artikelvariante;
@@ -230,7 +280,9 @@
   {
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
-                                                   NotBlank=Yes }
+                                                   SQL Data Type=Integer;
+                                                   NotBlank=Yes;
+                                                   Description=FN: SQL Data Type = Integer }
     { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.];
@@ -239,21 +291,159 @@
                                                               ENU=Description] }
     { 4   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
+    { 5079205;;Size Run            ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.))
+                                                                 ELSE IF (Item No.=FILTER('')) "Size Runs Total";
+                                                   OnValidate=BEGIN
+                                                                // Fashion..
+                                                                IF "Size Run" <> xRec."Size Run" THEN
+                                                                  IF NOT CheckAttribChangeOK_FN THEN
+                                                                    ERROR(Text5079202_G);
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=FN }
+    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                // Fashion..
+                                                                IF Size <> xRec.Size THEN
+                                                                  IF NOT CheckAttribChangeOK_FN THEN
+                                                                    ERROR(Text5079202_G);
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN }
+    { 5079208;;Sequence Size       ;Integer       ;CaptionML=[DEU=Größenreihenfolge;
+                                                              ENU=Sequence Size];
+                                                   Description=FN }
+    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                // Fashion..
+                                                                IF Colour <> xRec.Colour THEN
+                                                                  IF NOT CheckAttribChangeOK_FN THEN
+                                                                    ERROR(Text5079202_G);
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5079217;;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
+                                                   CaptionML=[DEU=Statistikfarbcode;
+                                                              ENU=Statistic Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15;
+                                                   Editable=No }
+    { 5079220;;Blocked for Purchase;Boolean       ;CaptionML=[DEU=Gesperrt für Einkauf;
+                                                              ENU=Blocked for Purchase];
+                                                   Description=FN }
+    { 5079370;;Inventory           ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Ledger Entry".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                       Variant Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Lagerbestand;
+                                                              ENU=Inventory];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079380;;Net Weight          ;Decimal       ;OnValidate=BEGIN
+                                                                // beterna MTH 11.06.18...
+                                                                IF ("Gross Weight" <> 0) AND ("Tara Weight" = 0) THEN
+                                                                  "Tara Weight" := "Gross Weight" - "Net Weight"
+                                                                ELSE
+                                                                  "Gross Weight" := "Net Weight" + "Tara Weight";
+
+                                                                IF "Tara Weight"  < 0 THEN
+                                                                  "Tara Weight" := 0;
+
+                                                                IF "Gross Weight"  < 0 THEN
+                                                                  "Gross Weight" := 0;
+                                                                // ...beterna MTH 11.06.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=beterna MTH 27.07.18 }
+    { 5079381;;Tara Weight         ;Decimal       ;OnValidate=BEGIN
+                                                                // beterna MTH 27.07.18...
+                                                                IF ("Gross Weight" <> 0) AND ("Net Weight" = 0) THEN
+                                                                  "Net Weight" := "Gross Weight" - "Tara Weight"
+                                                                ELSE
+                                                                  "Gross Weight" := "Net Weight" + "Tara Weight";
+
+                                                                IF "Gross Weight"  < 0 THEN
+                                                                  "Gross Weight" := 0;
+
+                                                                IF "Net Weight"  < 0 THEN
+                                                                  "Net Weight" := 0;
+                                                                // ...beterna MTH 27.07.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tara Gewicht;
+                                                              ENU=Net Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=beterna MTH 27.07.18 }
+    { 5079382;;Gross Weight        ;Decimal       ;OnValidate=BEGIN
+                                                                // beterna MTH 27.07.18...
+                                                                IF ("Tara Weight" <> 0) AND ("Net Weight" = 0) THEN
+                                                                  "Net Weight" := "Gross Weight" - "Tara Weight"
+                                                                ELSE
+                                                                  "Tara Weight" := "Gross Weight" - "Net Weight";
+
+                                                                IF "Tara Weight"  < 0 THEN
+                                                                  "Tara Weight" := 0;
+
+                                                                IF "Net Weight"  < 0 THEN
+                                                                  "Net Weight" := 0;
+                                                                // ...beterna MTH 27.07.18
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bruttogewicht;
+                                                              ENU=Gross Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=beterna MTH 27.07.18 }
+    { 5079400;;Selected            ;Boolean       ;CaptionML=[DEU=Auswahl;
+                                                              ENU=Selected];
+                                                   Description=FN Report 11511 }
+    { 5232650;;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=FN BEDAV USC 01.06.16 Text30 => Text50;
+                                                   Editable=No }
   }
   KEYS
   {
     {    ;Item No.,Code                           ;Clustered=Yes }
     {    ;Code                                     }
+    {    ;Item No.,Size Run,Size,Colour            }
+    {    ;Item No.,Colour,Size Run,Sequence Size   }
     {    ;Description                              }
   }
   FIELDGROUPS
   {
+    { 1   ;DropDown            ;Code,Colour,Colour Description,Size Run,Size }
   }
   CODE
   {
     VAR
       Text001@1001 : TextConst 'DEU=Die Artikelvariante ''%1'' kann nicht gelöscht werden, da noch mindestens ein Element vom Typ ''%2'' vorhanden ist, das diesen Variantencode enthält.;ENU=You cannot delete item variant %1 because there is at least one %2 that includes this Variant Code.';
       Text002@1000 : TextConst 'DEU=Die Artikelvariante ''%1'' kann nicht gelöscht werden, da noch mindestens ein offener Fertigungsauftrag vorhanden ist, der diesen Artikel enthält.;ENU=You cannot delete item variant %1 because there are one or more outstanding production orders that include this item.';
+      Text5079200_G@5079300 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename does not allowed.';
+      Text5079201_G@5079301 : TextConst 'DEU=Variante existiert bereits für %1 %2 %3 %4 %5 %6 %7 %8.;ENU=Variant already exists for %1 %2 %3 %4 %5 %6 %7 %8.';
+      Variant_GT@5079200 : Record 5401;
+      Text5079202_G@5079302 : TextConst 'DEU=Das Attribut kann nicht geändert werden, da dazu Bewegungen existieren.;ENU=Change property is not allowed, because entries exists.';
+      Text5079203_G@5079303 : TextConst 'DEU=Löschen der Variant ist nicht erlaubt, da dazu Bewegungen existieren.;ENU=Delete variant is not allowed, because entries exists.';
+      FashionCheckMgt_GC@5079202 : Codeunit 5079310;
+      RecRefToCheck_GTR@5079201 : RecordRef;
 
     LOCAL PROCEDURE ProdOrderExist@7() : Boolean;
     VAR
@@ -268,7 +458,108 @@
       EXIT(FALSE);
     END;
 
+    PROCEDURE CheckAttribChangeOK_FN@5079200() Empty : Boolean;
+    VAR
+      ItemEntry_LT@5079200 : Record 32;
+      ItemJourn_LT@5079201 : Record 83;
+      OrderLine_LT@5079202 : Record 39;
+      SalesLine_LT@5079203 : Record 37;
+      BOMComponent_LT@5079204 : Record 90;
     BEGIN
+      // Fashion...
+      Empty := TRUE;
+      ItemEntry_LT.RESET;
+      ItemEntry_LT.SETCURRENTKEY("Item No.","Variant Code");
+      ItemEntry_LT.SETRANGE("Item No.","Item No.");
+      ItemEntry_LT.SETRANGE("Variant Code",Code);
+      IF NOT ItemEntry_LT.ISEMPTY THEN
+        Empty := FALSE;
+      IF Empty THEN BEGIN
+        ItemJourn_LT.RESET;
+        ItemJourn_LT.SETCURRENTKEY("Item No.","Variant Code");
+        ItemJourn_LT.SETRANGE("Item No.","Item No.");
+        ItemJourn_LT.SETRANGE("Variant Code",Code);
+        IF NOT ItemJourn_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        OrderLine_LT.RESET;
+        OrderLine_LT.SETCURRENTKEY("No.","Variant Code");
+        OrderLine_LT.SETRANGE(Type,OrderLine_LT.Type::Item);
+        OrderLine_LT.SETRANGE("No.","Item No.");
+        OrderLine_LT.SETRANGE("Variant Code",Code);
+        IF NOT OrderLine_LT.ISEMPTY THEN
+          Empty  := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETCURRENTKEY("No.","Variant Code");
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.","Item No.");
+        SalesLine_LT.SETRANGE("Variant Code",Code);
+        IF NOT SalesLine_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        BOMComponent_LT.RESET;
+        BOMComponent_LT.SETCURRENTKEY("Parent Item No.","Parent Variant Code");
+        BOMComponent_LT.SETRANGE("Parent Item No.","Item No.");
+        BOMComponent_LT.SETRANGE("Parent Variant Code",Code);
+        IF NOT BOMComponent_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        BOMComponent_LT.RESET;
+        BOMComponent_LT.SETCURRENTKEY(Type,"No.","Variant Code");
+        BOMComponent_LT.SETRANGE(Type,BOMComponent_LT.Type::Item);
+        BOMComponent_LT.SETRANGE("No.","Item No.");
+        BOMComponent_LT.SETRANGE("Variant Code",Code);
+        IF NOT BOMComponent_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+
+      EXIT(Empty);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckAttributHasVariant_FN@5079201();
+    VAR
+      Item_LT@5079200 : Record 27;
+    BEGIN
+      // Fashion...
+      Item_LT.GET("Item No.");
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+        EXIT;
+
+      Variant_GT.SETCURRENTKEY("Item No.");
+      Variant_GT.SETRANGE("Item No.","Item No.");
+      Variant_GT.SETFILTER(Code,'<>%1',Code);
+      Variant_GT.SETRANGE(Colour,Colour);
+      Variant_GT.SETRANGE("Size Run","Size Run");
+      Variant_GT.SETRANGE(Size,Size);
+      IF NOT Variant_GT.ISEMPTY THEN
+        ERROR(Text5079201_G,FIELDCAPTION("Item No."),"Item No.",FIELDCAPTION("Size Run"),"Size Run",
+          FIELDCAPTION(Colour),Colour,FIELDCAPTION(Size),Size);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion Keys:  Item No.,Size Run,Size,Colour
+                     Item No.,Colour,Size Run,Sequence Size
+
+      Fashion BC,MDE,WHS
+
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV FL 09.02.16 Feld 5232651 -> nur TEMP nutzen
+      BEDAV SF 16.02.16 Modelvariante in Stückliste prüfen
+      BEDAV USC 01.06.16 LookUpPageID auf NAV-Standard-Page 5401 geändert
+      BEDAV USC 01.06.16 Colour Description Text 30 => Text 50
+      beterna OST 12.01.18 Umbau BE.Commerce auf Events
+      beterna TK 30.04.18 #1126 Filter korrigiert
+      beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
+    }
     END.
   }
 }

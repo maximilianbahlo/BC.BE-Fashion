@@ -436,8 +436,8 @@
                                  ENU=Show Pmt. Import Line];
                       ApplicationArea=#All;
                       RunObject=Page 5157820;
-                      RunPageView=SORTING(Field1);
-                      RunPageLink=Field1=FIELD(Bank Document No.);
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Bank Document No.);
                       Image=BankAccountStatement }
       { 5157853 ;1   ;Action    ;
                       ShortCutKey=Ctrl+F11;
@@ -479,7 +479,7 @@
                                    THEN BEGIN
                                      GLEntry2.GET("ID Applied-Entry");
                                      GLEntry2.SETRANGE("Entry No.","ID Applied-Entry");
-                                     PAGE.RUNMODAL(PAGE::Page5157854,GLEntry2);
+                                     PAGE.RUNMODAL(PAGE::"OPP Applied G/L Entries",GLEntry2);
                                    END;
                                  END;
                                END;
@@ -1289,10 +1289,10 @@
 
     { 5157835;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field9,Field3)
-                            WHERE(Field1=CONST(0));
-                SubPageLink=Field2=FIELD(Account No.),
-                            Field9=FIELD(ID Applied-Entry);
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
+                            WHERE(Table Name=CONST(Customer));
+                SubPageLink=No.=FIELD(Account No.),
+                            Entry No.=FIELD(ID Applied-Entry);
                 PagePartID=Page5157881;
                 PartType=Page }
 

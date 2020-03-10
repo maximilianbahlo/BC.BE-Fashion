@@ -1,0 +1,57 @@
+﻿OBJECT Page 5079347 Sales Bonus
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsprämien;
+               ENU=Sales Bonus Codes];
+    SourceTable=Table5079347;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300008;1 ;ActionGroup;
+                      CaptionML=[DEU=&Verkaufsprämie;
+                                 ENU=&Sales Bonus] }
+      { 1117300009;2 ;Action    ;
+                      CaptionML=[DEU=&Artikel;
+                                 ENU=&Item];
+                      RunObject=Page 5079348;
+                      RunPageLink=Bonus Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Amount }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

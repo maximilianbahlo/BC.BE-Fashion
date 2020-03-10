@@ -1,0 +1,1663 @@
+﻿OBJECT Codeunit 5053283 POS Setup Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.18;
+    Time=13:38:07;
+    Version List=BE.POS 10.00 SIL,WC,WCF;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@1117300000 : TextConst 'DEU=STANDARD;ENU=STANDARD;ESP=STANDARD;FRA=STANDARD;ITA=STANDARD;DES=STANDARD;DEA=STANDARD';
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300003 : TextConst 'DEU=Wollen Sie die Standardvorlage neu initialisieren?;ENU=Do you want to initialize the new standard template?;ESP=¿Quieres volver a inicializar la plantilla por defecto?;FRA=Voulez-vous réinitialiser le modèle par défaut?;ITA=Vuoi ri-inizializzare il modello predefinito?;DES=Wollen Sie die Standardvorlage neu initialisieren?;DEA=Wollen Sie die Standardvorlage neu initialisieren?';
+      Text002_G@1117300000 : TextConst 'DEU=@1@@@@@@@@@@@@@@@@@@;ENU=@1@@@@@@@@@@@@@@@@@@;ESP=@1@@@@@@@@@@@@@@@@@@;FRA=@1@@@@@@@@@@@@@@@@@@;ITA=@1@@@@@@@@@@@@@@@@@@;DES=@1@@@@@@@@@@@@@@@@@@;DEA=@1@@@@@@@@@@@@@@@@@@';
+      Text003_G@1117300002 : TextConst 'DEU=Die Standardvorlage wurde eingerichtet!;ENU=The standard template was set up!;ESP=La plantilla por defecto se ha creado!;FRA=Le modèle par défaut a été mis en place!;ITA=Il modello predefinito è stato istituito!;DES=Die Standardvorlage wurde eingerichtet!;DEA=Die Standardvorlage wurde eingerichtet!';
+
+    PROCEDURE InitStandardTemplate@1117300026();
+    VAR
+      LayoutTemplate_LT@1117300004 : Record 5053600;
+      Font_LT@1117300003 : Record 5053609;
+      Color_LT@1117300010 : Record 5053608;
+      Setup_LT@1117300001 : Record 5053260;
+      ButtonMgt_LC@1117300011 : Codeunit 5053284;
+      WcfManagement_LC@50000 : Codeunit 5053540;
+      Window_L@1117300000 : Dialog;
+      Template_L@1117300012 : Text;
+      Description_L@1117300005 : Text;
+    BEGIN
+      // TC100006
+
+      IF NOT CONFIRM(Text001_G, FALSE) THEN EXIT;
+
+      Template_L := 'STANDARD';
+      Description_L := 'BE-POS 10.00 SIL';
+
+      Window_L.OPEN(Text002_G);
+
+      IF NOT LayoutTemplate_LT.GET(Template_L) THEN BEGIN
+        LayoutTemplate_LT.INIT;
+        LayoutTemplate_LT.Code := Template_L;
+        LayoutTemplate_LT.Description := Description_L;
+        LayoutTemplate_LT."Default Template" := TRUE;
+        LayoutTemplate_LT.INSERT;
+      END;
+
+      Window_L.UPDATE(1, ROUND(1 * 10000, 1));
+      IF NOT Setup_LT.GET THEN BEGIN
+        Setup_LT.INIT;
+        Setup_LT."Show Item Picture" := TRUE;
+        Setup_LT."Show POS Toolbar" := TRUE;
+        // TC100079 +++
+        Setup_LT."WCF Base Address" := WcfManagement_LC.GetDefaultBaseAddress();
+        // TC100079 ---
+        Setup_LT.INSERT;
+      END;
+
+      Window_L.UPDATE(1, ROUND(2 * 10000, 1));
+      // TC100210 +++
+      //ControlTable_LT.DELETEALL;
+      //ControlTable_LT.FillTable;
+      // TC100210 ---
+
+      Window_L.UPDATE(1, ROUND(3 * 10000, 1));
+      ButtonMgt_LC.CreateButton;
+
+      Window_L.UPDATE(1, ROUND(4 * 10000, 1));
+      ButtonMgt_LC.CreateButtonStatus(Template_L);
+
+      Window_L.UPDATE(1, ROUND(5 * 10000, 1));
+      ButtonMgt_LC.StartButtonTranslation(Template_L);
+
+      Window_L.UPDATE(1, ROUND(6 * 10000, 1));
+      FillPOSStyle;
+
+      Window_L.UPDATE(1, ROUND(7 * 10000, 1));
+      FillClientAddIn;
+
+      Window_L.UPDATE(1, ROUND(8 * 10000, 1));
+      CreateWebService;
+
+      Window_L.UPDATE(1, ROUND(9 * 10000, 1));
+      Font_LT.Initialize;
+
+      Window_L.UPDATE(1, ROUND(10 * 10000, 1));
+      Color_LT.Initialize;
+
+      Window_L.CLOSE;
+      MESSAGE(Text003_G);
+    END;
+
+    PROCEDURE CreatePOSTranslation@1117300018(TableID_P@1117300000 : Integer;Code1_P@1117300001 : Code[20];Code2_P@1117300002 : Code[20];Code3_P@1117300003 : Code[20];Code4_P@1117300004 : Code[20];Integer_P@1117300005 : Integer;LanguageCode_P@1117300006 : Code[10];Description_P@1117300007 : Text[50];DescriptionButtonLine1_P@1117300008 : Text[50];DescriptionButtonLine2_P@1117300009 : Text[50]);
+    VAR
+      POSTranslation_LT@1117300010 : Record 5053396;
+    BEGIN
+      POSTranslation_LT.RESET();
+
+      POSTranslation_LT.INIT();
+      POSTranslation_LT."Table No." := TableID_P;
+      POSTranslation_LT."Code 1" := Code1_P;
+      POSTranslation_LT."Code 2" := Code2_P;
+      POSTranslation_LT."Code 3" := Code3_P;
+      POSTranslation_LT."Code 4" := Code4_P;
+      POSTranslation_LT."Integer 1" := Integer_P;
+      POSTranslation_LT."Language Code" := LanguageCode_P;
+      POSTranslation_LT.Description := Description_P;
+      POSTranslation_LT."Description Button Line 1" := DescriptionButtonLine1_P;
+      POSTranslation_LT."Description Button Line 2" := DescriptionButtonLine2_P;
+      IF NOT POSTranslation_LT.INSERT(TRUE) THEN
+        POSTranslation_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillClientAddIn@1117300033();
+    VAR
+      ClientAddIn_LT@1117300000 : Record 2000000069;
+    BEGIN
+      ClientAddIn_LT.RESET;
+      ClientAddIn_LT.INIT();
+      ClientAddIn_LT."Add-in Name" := 'Bedav.Pos.Surface';
+      ClientAddIn_LT."Public Key Token" := 'b0e20e1e09c641c4';
+      IF NOT ClientAddIn_LT.INSERT(TRUE) THEN
+        ClientAddIn_LT.MODIFY(TRUE);
+
+      // TC100001 +++
+      ClientAddIn_LT.INIT();
+      // TC100079 +++
+      //ClientAddIn_LT."Add-in Name" := 'Beterna.Bepos.Web.Wcf.INavHtmlWrapper';
+      ClientAddIn_LT."Add-in Name" := 'Beterna.Bepos.Web.INavWebWrapper';
+      // TC100079 ---
+      ClientAddIn_LT."Public Key Token" := '54bef7455254d997'; // TC100043
+      IF NOT ClientAddIn_LT.INSERT THEN
+        ClientAddIn_LT.MODIFY;
+
+      // TC100079 +++
+      // ClientAddIn_LT.INIT();
+      // ClientAddIn_LT."Add-in Name" := 'Beterna.Bepos.Web.Wcf.INavWcfWrapper';
+      // ClientAddIn_LT."Public Key Token" := '54bef7455254d997'; // TC100043
+      // IF NOT ClientAddIn_LT.INSERT THEN
+      //  ClientAddIn_LT.MODIFY;
+      // TC100079 ---
+      // TC100001 ---
+    END;
+
+    PROCEDURE FillPOSStyle@1117300040();
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=STANDARD;ENU=STANDARD;ESP=STANDARD;FRA=STANDARD;ITA=STANDARD;DES=STANDARD;DEA=STANDARD';
+      Text002_L@1117300006 : TextConst 'DEU=BEDAV;ENU=BEDAV;ESP=BEDAV;FRA=BEDAV;ITA=BEDAV;DES=BEDAV;DEA=BEDAV';
+      Text003_L@1117300002 : TextConst 'DEU=GhostWhite;ENU=GhostWhite;ESP=GhostWhite;FRA=GhostWhite;ITA=GhostWhite;DES=GhostWhite;DEA=GhostWhite';
+      Text004_L@1117300003 : TextConst 'DEU=Silver;ENU=Silver;ESP=Silver;FRA=Silver;ITA=Silver;DES=Silver;DEA=Silver';
+      Text005_L@1117300004 : TextConst 'DEU=Verdana;ENU=Verdana;ESP=Verdana;FRA=Verdana;ITA=Verdana;DES=Verdana;DEA=Verdana';
+      Text006_L@1117300005 : TextConst 'DEU=Black;ENU=Black;ESP=black;FRA=black;ITA=black;DES=Black;DEA=Black';
+      POSStyle_LT@1117300000 : Record 5053705;
+      Setup_LT@1117300007 : Record 5053260;
+      StyleData_L@1117300010 : BigText;
+      OutStream_LO@1117300011 : OutStream;
+    BEGIN
+      // TC100006
+
+      Setup_LT.GET;
+
+      CLEAR(StyleData_L);
+      StyleData_L.ADDTEXT('<Style>');
+      StyleData_L.ADDTEXT(CreateFunctionFrame(5,4,1,Text003_L,Text004_L,1,Text005_L,Text006_L,0,8,0,12,12));
+      StyleData_L.ADDTEXT(CreateDigitFrame(1,Text003_L,Text004_L,1,Text005_L,Text006_L,0,14,12,6,8));
+      IF Setup_LT."Show POS Toolbar" AND NOT Setup_LT."Show Item Picture" THEN
+        StyleData_L.ADDTEXT(CreateReceiptFrame(1,Text003_L,Text004_L,1,Text005_L,Text006_L,0,0,0,3,8,14))
+      ELSE IF Setup_LT."Show Item Picture" THEN
+        StyleData_L.ADDTEXT(CreateReceiptFrame(1,Text003_L,Text004_L,1,Text005_L,Text006_L,0,0,0,5,8,12))
+      ELSE
+        StyleData_L.ADDTEXT(CreateReceiptFrame(1,Text003_L,Text004_L,1,Text005_L,Text006_L,0,0,0,0,8,17));
+      StyleData_L.ADDTEXT(CreateInfoFrame(10,Text005_L,Text006_L,0,TRUE,Text006_L,Text005_L,8,12,6,8));
+      StyleData_L.ADDTEXT(CreateInputFrame(Text005_L,Text006_L,0,0,17,8,3));
+      IF Setup_LT."Show POS Toolbar" THEN
+        IF Setup_LT."Show Item Picture" THEN
+          StyleData_L.ADDTEXT(CreateInteractionFrame(1,Text003_L,Text004_L,1,FALSE,1,0,0,0,2,5))
+        ELSE
+          StyleData_L.ADDTEXT(CreateInteractionFrame(1,Text003_L,Text004_L,1,FALSE,0,0,0,0,8,3))
+      ELSE
+        StyleData_L.ADDTEXT(CreateInteractionFrame(1,Text003_L,Text004_L,1,FALSE,1,0,0,0,0,0));
+
+      StyleData_L.ADDTEXT(CreateWindowFrame(Text003_L,Text004_L,1,'',FALSE));
+
+      IF Setup_LT."Show Item Picture" THEN
+        IF Setup_LT."Show POS Toolbar" THEN
+          StyleData_L.ADDTEXT(CreatePictureFrame(2,0,6,5))
+        ELSE
+          StyleData_L.ADDTEXT(CreatePictureFrame(0,0,8,5))
+      ELSE
+        StyleData_L.ADDTEXT(CreatePictureFrame(0,0,0,0));
+      StyleData_L.ADDTEXT('</Style>');
+
+      POSStyle_LT.RESET();
+      POSStyle_LT.INIT();
+      POSStyle_LT.Code := Text001_L;
+      POSStyle_LT."Created By" := Text002_L;
+      POSStyle_LT."Style Data".CREATEOUTSTREAM(OutStream_LO);
+      StyleData_L.WRITE(OutStream_LO);
+      IF NOT POSStyle_LT.INSERT(TRUE) AND POSStyle_LT.GET(Text001_L) THEN BEGIN
+        CLEAR(POSStyle_LT."Style Data");
+        POSStyle_LT."Style Data".CREATEOUTSTREAM(OutStream_LO);
+        StyleData_L.WRITE(OutStream_LO);
+        POSStyle_LT.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateFunctionFrame@1117300042(Rows_P@1117300002 : Integer;Columns_P@1117300001 : Integer;CornerRadius_P@1117300003 : Integer;BackColor1_P@1117300004 : Text;BackColor2_P@1117300005 : Text;Gradient_P@1117300006 : Integer;FontFamily_P@1117300007 : Text;FontColor_P@1117300008 : Text;Blur_P@1117300009 : Integer;ColumnPos_P@1117300010 : Integer;RowPos_P@1117300011 : Integer;ColumnSpan_P@1117300012 : Integer;RowSpan_P@1117300013 : Integer) : Text;
+    VAR
+      XML_L@1117300000 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<function_rows>' + FORMAT(Rows_P) + '</function_rows>');
+      XML_L.ADDTEXT('<function_columns>' + FORMAT(Columns_P) + '</function_columns>');
+      XML_L.ADDTEXT('<function_form>' + FORMAT(CornerRadius_P) + '</function_form>');
+      XML_L.ADDTEXT('<function_backcolorI>' + FORMAT(BackColor1_P) + '</function_backcolorI>');
+      XML_L.ADDTEXT('<function_backcolorII>' + FORMAT(BackColor2_P) + '</function_backcolorII>');
+      XML_L.ADDTEXT('<function_gradient>' + FORMAT(Gradient_P) + '</function_gradient>');
+      XML_L.ADDTEXT('<function_fontfamily>' + FORMAT(FontFamily_P) + '</function_fontfamily>');
+      XML_L.ADDTEXT('<function_fontcolor>' + FORMAT(FontColor_P) + '</function_fontcolor>');
+      XML_L.ADDTEXT('<function_blur>' + FORMAT(Blur_P) + '</function_blur>');
+
+      XML_L.ADDTEXT('<function_Gridcolumn>' + FORMAT(ColumnPos_P) + '</function_Gridcolumn>');
+      XML_L.ADDTEXT('<function_Gridrow>' + FORMAT(RowPos_P) + '</function_Gridrow>');
+      XML_L.ADDTEXT('<function_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</function_GridcolumnSpan>');
+      XML_L.ADDTEXT('<function_GridrowSpan>' + FORMAT(RowSpan_P) + '</function_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateDigitFrame@1117300055(CornerRadius_P@1117300011 : Integer;BackColor1_P@1117300010 : Text;BackColor2_P@1117300009 : Text;Gradient_P@1117300008 : Integer;FontFamily_P@1117300007 : Text;FontColor_P@1117300006 : Text;Blur_P@1117300005 : Integer;ColumnPos_P@1117300004 : Integer;RowPos_P@1117300003 : Integer;ColumnSpan_P@1117300002 : Integer;RowSpan_P@1117300001 : Integer) : Text;
+    VAR
+      XML_L@1117300000 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<digit_form>' + FORMAT(CornerRadius_P) + '</digit_form>');
+      XML_L.ADDTEXT('<digit_backcolorI>' + FORMAT(BackColor1_P) + '</digit_backcolorI>');
+      XML_L.ADDTEXT('<digit_backcolorII>' + FORMAT(BackColor2_P) + '</digit_backcolorII>');
+      XML_L.ADDTEXT('<digit_gradient>' + FORMAT(Gradient_P) + '</digit_gradient>');
+      XML_L.ADDTEXT('<digit_fontfamily>' + FORMAT(FontFamily_P) + '</digit_fontfamily>');
+      XML_L.ADDTEXT('<digit_fontcolor>' + FORMAT(FontColor_P) + '</digit_fontcolor>');
+      XML_L.ADDTEXT('<digit_blur>' + FORMAT(Blur_P) + '</digit_blur>');
+
+      XML_L.ADDTEXT('<digit_Gridcolumn>' + FORMAT(ColumnPos_P) + '</digit_Gridcolumn>');
+      XML_L.ADDTEXT('<digit_Gridrow>' + FORMAT(RowPos_P) + '</digit_Gridrow>');
+      XML_L.ADDTEXT('<digit_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</digit_GridcolumnSpan>');
+      XML_L.ADDTEXT('<digit_GridrowSpan>' + FORMAT(RowSpan_P) + '</digit_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateReceiptFrame@1117300057(CornerRadius_P@1117300010 : Integer;BackColor1_P@1117300009 : Text;BackColor2_P@1117300008 : Text;Gradient_P@1117300007 : Integer;FontFamily_P@1117300006 : Text;FontColor_P@1117300005 : Text;Mode_P@1117300011 : Integer;Blur_P@1117300004 : Integer;ColumnPos_P@1117300003 : Integer;RowPos_P@1117300002 : Integer;ColumnSpan_P@1117300001 : Integer;RowSpan_P@1117300000 : Integer) : Text;
+    VAR
+      XML_L@1117300012 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<receipt_form>' + FORMAT(CornerRadius_P) + '</receipt_form>');
+      XML_L.ADDTEXT('<receipt_backcolorI>' + FORMAT(BackColor1_P) + '</receipt_backcolorI>');
+      XML_L.ADDTEXT('<receipt_backcolorII>' + FORMAT(BackColor2_P) + '</receipt_backcolorII>');
+      XML_L.ADDTEXT('<receipt_gradient>' + FORMAT(Gradient_P) + '</receipt_gradient>');
+      XML_L.ADDTEXT('<receipt_fontfamily>' + FORMAT(FontFamily_P) + '</receipt_fontfamily>');
+      XML_L.ADDTEXT('<receipt_fontcolor>' + FORMAT(FontColor_P) + '</receipt_fontcolor>');
+      XML_L.ADDTEXT('<receipt_mode>' + FORMAT(Mode_P) + '</receipt_mode>');
+      XML_L.ADDTEXT('<receipt_blur>' + FORMAT(Blur_P) + '</receipt_blur>');
+
+      XML_L.ADDTEXT('<receipt_Gridcolumn>' + FORMAT(ColumnPos_P) + '</receipt_Gridcolumn>');
+      XML_L.ADDTEXT('<receipt_Gridrow>' + FORMAT(RowPos_P) + '</receipt_Gridrow>');
+      XML_L.ADDTEXT('<receipt_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</receipt_GridcolumnSpan>');
+      XML_L.ADDTEXT('<receipt_GridrowSpan>' + FORMAT(RowSpan_P) + '</receipt_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateInfoFrame@1117300059(Count_P@1117300004 : Integer;FontFamily_P@1117300005 : Text;FontColor_P@1117300006 : Text;Alignment_P@1117300007 : Integer;Date_P@1117300008 : Boolean;DateColor_P@1117300009 : Text;DateFont_P@1117300010 : Text;ColumnPos_P@1117300003 : Integer;RowPos_P@1117300002 : Integer;ColumnSpan_P@1117300001 : Integer;RowSpan_P@1117300000 : Integer) : Text;
+    VAR
+      XML_L@1117300011 : BigText;
+      DateTime_L@1117300012 : Text;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      DateTime_L := 'False';
+      IF Date_P THEN
+        DateTime_L := 'True';
+
+      XML_L.ADDTEXT('<info_count>' + FORMAT(Count_P) + '</info_count>');
+      XML_L.ADDTEXT('<info_fontfamily>' + FORMAT(FontFamily_P) + '</info_fontfamily>');
+      XML_L.ADDTEXT('<info_fontcolor>' + FORMAT(FontColor_P) + '</info_fontcolor>');
+      XML_L.ADDTEXT('<info_fontalignment>' + FORMAT(Alignment_P) + '</info_fontalignment>');
+      XML_L.ADDTEXT('<info_date>' + DateTime_L + '</info_date>');
+      XML_L.ADDTEXT('<info_datecolor>' + FORMAT(DateColor_P) + '</info_datecolor>');
+      XML_L.ADDTEXT('<info_datefont>' + FORMAT(DateFont_P) + '</info_datefont>');
+
+      XML_L.ADDTEXT('<info_Gridcolumn>' + FORMAT(ColumnPos_P) + '</info_Gridcolumn>');
+      XML_L.ADDTEXT('<info_Gridrow>' + FORMAT(RowPos_P) + '</info_Gridrow>');
+      XML_L.ADDTEXT('<info_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</info_GridcolumnSpan>');
+      XML_L.ADDTEXT('<info_GridrowSpan>' + FORMAT(RowSpan_P) + '</info_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateInputFrame@1117300060(FontFamily_P@1117300006 : Text;FontColor_P@1117300005 : Text;Blur_P@1117300007 : Integer;ColumnPos_P@1117300004 : Integer;RowPos_P@1117300003 : Integer;ColumnSpan_P@1117300002 : Integer;RowSpan_P@1117300001 : Integer) : Text;
+    VAR
+      XML_L@1117300000 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<input_fontfamily>' + FORMAT(FontFamily_P) + '</input_fontfamily>');
+      XML_L.ADDTEXT('<input_fontcolor>' + FORMAT(FontColor_P) + '</input_fontcolor>');
+      XML_L.ADDTEXT('<input_blur>' + FORMAT(Blur_P) + '</input_blur>');
+
+      XML_L.ADDTEXT('<input_Gridcolumn>' + FORMAT(ColumnPos_P) + '</input_Gridcolumn>');
+      XML_L.ADDTEXT('<input_Gridrow>' + FORMAT(RowPos_P) + '</input_Gridrow>');
+      XML_L.ADDTEXT('<input_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</input_GridcolumnSpan>');
+      XML_L.ADDTEXT('<input_GridrowSpan>' + FORMAT(RowSpan_P) + '</input_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreatePictureFrame@1117300061(ColumnPos_P@1117300003 : Integer;RowPos_P@1117300002 : Integer;ColumnSpan_P@1117300001 : Integer;RowSpan_P@1117300000 : Integer) : Text;
+    VAR
+      XML_L@1117300004 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<picture_Gridcolumn>' + FORMAT(ColumnPos_P) + '</picture_Gridcolumn>');
+      XML_L.ADDTEXT('<picture_Gridrow>' + FORMAT(RowPos_P) + '</picture_Gridrow>');
+      XML_L.ADDTEXT('<picture_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</picture_GridcolumnSpan>');
+      XML_L.ADDTEXT('<picture_GridrowSpan>' + FORMAT(RowSpan_P) + '</picture_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateInteractionFrame@1117300062(CornerRadius_P@1117300008 : Integer;BackColor1_P@1117300007 : Text;BackColor2_P@1117300006 : Text;Gradient_P@1117300005 : Integer;Special_P@1117300009 : Boolean;Alignment_P@1117300010 : Integer;Blur_P@1117300011 : Integer;ColumnPos_P@1117300003 : Integer;RowPos_P@1117300002 : Integer;ColumnSpan_P@1117300001 : Integer;RowSpan_P@1117300000 : Integer) : Text;
+    VAR
+      XML_L@1117300004 : BigText;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      XML_L.ADDTEXT('<interaction_form>' + FORMAT(CornerRadius_P) + '</interaction_form>');
+      XML_L.ADDTEXT('<interaction_backcolorI>' + FORMAT(BackColor1_P) + '</interaction_backcolorI>');
+      XML_L.ADDTEXT('<interaction_backcolorII>' + FORMAT(BackColor2_P) + '</interaction_backcolorII>');
+      XML_L.ADDTEXT('<interaction_gradient>' + FORMAT(Gradient_P) + '</interaction_gradient>');
+
+      XML_L.ADDTEXT('<interaction_special>' + FORMAT(Special_P) + '</interaction_special>');
+      XML_L.ADDTEXT('<interaction_alignment>' + FORMAT(Alignment_P) + '</interaction_alignment>');
+      XML_L.ADDTEXT('<interaction_blur>' + FORMAT(Blur_P) + '</interaction_blur>');
+
+      XML_L.ADDTEXT('<interaction_Gridcolumn>' + FORMAT(ColumnPos_P) + '</interaction_Gridcolumn>');
+      XML_L.ADDTEXT('<interaction_Gridrow>' + FORMAT(RowPos_P) + '</interaction_Gridrow>');
+      XML_L.ADDTEXT('<interaction_GridcolumnSpan>' + FORMAT(ColumnSpan_P) + '</interaction_GridcolumnSpan>');
+      XML_L.ADDTEXT('<interaction_GridrowSpan>' + FORMAT(RowSpan_P) + '</interaction_GridrowSpan>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateWindowFrame@1117300080(BackColor1_P@1117300001 : Text;BackColor2_P@1117300002 : Text;Gradient_P@1117300003 : Integer;BackPicture_P@1117300004 : Text;Shadow_P@1117300005 : Boolean) : Text;
+    VAR
+      XML_L@1117300000 : BigText;
+      Shadow_L@1117300006 : Text;
+    BEGIN
+
+      CLEAR(XML_L);
+
+      Shadow_L := 'False';
+      IF Shadow_P THEN
+        Shadow_L := 'True';
+
+      XML_L.ADDTEXT('<window_backcolorI>' + FORMAT(BackColor1_P) + '</window_backcolorI>');
+      XML_L.ADDTEXT('<window_backcolorII>' + FORMAT(BackColor2_P) + '</window_backcolorII>');
+      XML_L.ADDTEXT('<window_gradient>' + FORMAT(Gradient_P) + '</window_gradient>');
+      XML_L.ADDTEXT('<window_backpicture>' + FORMAT(BackPicture_P) + '</window_backpicture>');
+      XML_L.ADDTEXT('<window_shadow>' + Shadow_L + '</window_shadow>');
+
+      EXIT(FORMAT(XML_L));
+    END;
+
+    PROCEDURE CreateCRONUSPOS@1117300017();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      POSSetup_LT@1117300004 : Record 5053260;
+      CashCardMapping_LT@72300 : Record 5053580;
+      POSReportSelection_LT@1117300009 : Record 5053312;
+      POSMgmt_LC@1117300008 : Codeunit 5053250;
+      POSBaseDataMgmt_LC@1117300001 : Codeunit 5053262;
+      POSConnectorMgmt_LC@1117300007 : Codeunit 5053720;
+      Code_L@1117300002 : Code[10];
+      Text001_L@1117300003 : TextConst 'DEU=BLAU;ENU=BLAU;ESP=Blau;FRA=Blau;ITA=Blau;DES=BLAU;DEA=BLAU';
+      Text_L@1117300005 : Text[100];
+      Text002_L@1117300006 : TextConst 'DEU=localhost;ENU=localhost;ESP=localhost;FRA=localhost;ITA=localhost;DES=localhost;DEA=localhost';
+      MissingReportIds_L@1117300010 : Text;
+    BEGIN
+      CLEAR(Code_L);
+      CLEAR(Text_L);
+      Code_L := Text001_L;
+      Text_L := Text002_L;
+
+      POSSetup_LT.RESET();
+      IF POSSetup_LT.GET() THEN BEGIN
+        IF POSSetup_LT."Location for Cash Register" <> '' THEN
+          Code_L := POSSetup_LT."Location for Cash Register";
+      END;
+      Text_L := '';
+      ClearPOS();
+      FillPOSSetup(Text_L); // TC100151
+      CreateWebService();
+      CashRegisterSetup_LT.RESET();
+      FillCashRegisterSetup(CashRegisterSetup_LT,Code_L,Text_L);
+      //FillPOSSetup(Text_L); // TC100151
+      CashCardMapping_LT.FillECCashCardMapping();
+      FillTender(CashRegisterSetup_LT);
+      FillDiscountReason();
+      POSBaseDataMgmt_LC.CashierCopy();
+      FillPOSService();
+      FillCAB();
+      CreateVouchers();
+      FillPOSReportSelection();
+      FillTenderButtonSetup(CashRegisterSetup_LT);
+      FillDenomination(CashRegisterSetup_LT);
+      POSReportSelection_LT.Populate(MissingReportIds_L); // Fehlende Bericht-IDs werden momentan ignoriert
+      CreateVoucherCardSetup(CashRegisterSetup_LT); // TC100177
+    END;
+
+    PROCEDURE CreateWebService@1117300043();
+    VAR
+      ObjectType_L@1117300000 : ',,,,,Codeunit,,,Page,Query';
+      Text001_L@1117300001 : TextConst 'DEU=Webservice_Management;ENU=Webservice_Management;ESP=Webservice_Management;FRA=Webservice_Management;ITA=Webservice_Management;DES=Webservice_Management;DEA=Webservice_Management';
+      Text002_L@1117300002 : TextConst 'DEU=Webservice_Inventory;ENU=Webservice_Inventory;ESP=Webservice_Inventory;FRA=Webservice_Inventory;ITA=Webservice_Inventory;DES=Webservice_Inventory;DEA=Webservice_Inventory';
+      Text003_L@1117300003 : TextConst 'DEU=Webservice_Retoure;ENU=Webservice_Retoure;ESP=Webservice_Retoure;FRA=Webservice_Retoure;ITA=Webservice_Retoure;DES=Webservice_Retoure;DEA=Webservice_Retoure';
+      Text004_L@1117300004 : TextConst 'DEU=Webservice_SelectionSale;ENU=Webservice_SelectionSale;ESP=Webservice_SelectionSale;FRA=Webservice_SelectionSale;ITA=Webservice_SelectionSale;DES=Webservice_SelectionSale;DEA=Webservice_SelectionSale';
+      Text005_L@1117300005 : TextConst 'DEU=Webservice_CustomerSale;ENU=Webservice_CustomerSale;ESP=Webservice_CustomerSale;FRA=Webservice_CustomerSale;ITA=Webservice_CustomerSale;DES=Webservice_CustomerSale;DEA=Webservice_CustomerSale';
+    BEGIN
+      CLEAR(ObjectType_L);
+      ObjectType_L := ObjectType_L::Codeunit;
+      FillWebService(ObjectType_L,5053304,Text001_L);
+
+      CLEAR(ObjectType_L);
+      ObjectType_L := ObjectType_L::Page;
+      FillWebService(ObjectType_L,5053433,Text002_L);
+
+      CLEAR(ObjectType_L);
+      ObjectType_L := ObjectType_L::Page;
+      FillWebService(ObjectType_L,5053435,Text003_L);
+
+      CLEAR(ObjectType_L);
+      ObjectType_L := ObjectType_L::Page;
+      FillWebService(ObjectType_L,5053436,Text004_L);
+
+      CLEAR(ObjectType_L);
+      ObjectType_L := ObjectType_L::Page;
+      FillWebService(ObjectType_L,5053437,Text005_L);
+    END;
+
+    PROCEDURE FillWebService@1117300044(Type_P@1117300000 : ',,,,,Codeunit,,,Page,Query';ObjectID_P@1117300001 : Integer;ServiceName_P@1117300002 : Text[240]);
+    VAR
+      WebService_LT@1117300003 : Record 2000000076;
+    BEGIN
+      WebService_LT.RESET();
+      WebService_LT.INIT();
+      WebService_LT."Object Type" := Type_P;
+      WebService_LT."Service Name" := ServiceName_P;
+      WebService_LT."Object ID" := ObjectID_P;
+      WebService_LT.Published := TRUE;
+      IF WebService_LT.INSERT() THEN;
+    END;
+
+    PROCEDURE FillWebServiceInCashRegister@1117300056();
+    VAR
+      CashRegisterSetupII_LT@1117300000 : Record 5053261;
+      Text027_L@1117300006 : TextConst 'DEU=localhost;ENU=localhost;ESP=localhost;FRA=localhost;ITA=localhost;DES=localhost;DEA=localhost';
+      Text028_L@1117300005 : TextConst 'DEU=DynamicsNav70;ENU=DynamicsNav70;ESP=DynamicsNav70;FRA=DynamicsNav70;ITA=DynamicsNav70;DES=DynamicsNav70;DEA=DynamicsNav70';
+      Text029_L@1117300004 : TextConst 'DEU=Webservice_Management;ENU=Webservice_Management;ESP=Webservice_Management;FRA=Webservice_Management;ITA=Webservice_Management;DES=Webservice_Management;DEA=Webservice_Management';
+      Text030_L@1117300003 : TextConst 'DEU=Webservice_Inventory;ENU=Webservice_Inventory;ESP=Webservice_Inventory;FRA=Webservice_Inventory;ITA=Webservice_Inventory;DES=Webservice_Inventory;DEA=Webservice_Inventory';
+      Text031_L@1117300002 : TextConst 'DEU=Webservice_Retoure;ENU=Webservice_Retoure;ESP=Webservice_Retoure;FRA=Webservice_Retoure;ITA=Webservice_Retoure;DES=Webservice_Retoure;DEA=Webservice_Retoure';
+      Text032_L@1117300001 : TextConst 'DEU=Webservice_SelectionSale;ENU=Webservice_SelectionSale;ESP=Webservice_SelectionSale;FRA=Webservice_SelectionSale;ITA=Webservice_SelectionSale;DES=Webservice_SelectionSale;DEA=Webservice_SelectionSale';
+      Text033_L@1117300007 : TextConst 'DEU=Webservice_CustomerSale;ENU=Webservice_CustomerSale;ESP=Webservice_CustomerSale;FRA=Webservice_CustomerSale;ITA=Webservice_CustomerSale;DES=Webservice_CustomerSale;DEA=Webservice_CustomerSale';
+    BEGIN
+      // @FillWebServiceInCashRegister()
+
+      CashRegisterSetupII_LT.RESET();
+      IF CashRegisterSetupII_LT.FIND('-') THEN BEGIN
+        REPEAT
+          // WebService
+          IF CashRegisterSetupII_LT."WS-Server" = '' THEN BEGIN
+            CashRegisterSetupII_LT."WS-Server" := Text027_L;
+            CashRegisterSetupII_LT."WS-Port" := 7047;
+            CashRegisterSetupII_LT."WS-NavServer" := Text028_L;
+            CashRegisterSetupII_LT."WS-Company" := COMPANYNAME;
+          END;
+          CashRegisterSetupII_LT."WS-Codeunit" := Text029_L;
+          CashRegisterSetupII_LT."WS-Page Inventory" := Text030_L;
+          CashRegisterSetupII_LT."WS-Page Retoure" := Text031_L;
+          CashRegisterSetupII_LT."WS-Page Selection Sale" := Text032_L;
+          CashRegisterSetupII_LT."WS-Page Customer Sale" := Text033_L;
+          CashRegisterSetupII_LT.MODIFY();
+        UNTIL CashRegisterSetupII_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateNoSerie@1117300000();
+    VAR
+      NoSeries_LT@1117300000 : Record 308;
+      NoSeriesLine_LT@1117300001 : Record 309;
+      Text001_L@1117300002 : TextConst 'DEU=POS;ENU=POS;ESP=POS;FRA=POS;ITA=POS;DES=POS;DEA=POS';
+      Text002_L@1117300003 : TextConst 'DEU=P0000000000000000001;ENU=P000001;ESP=P0000000000000000001;FRA=P0000000000000000001;ITA=P0000000000000000001;DES=P000001;DEA=P000001';
+      Text003_L@1117300004 : TextConst 'DEU=P0000000000000000000;ENU=P000000;ESP=P0000000000000000000;FRA=P0000000000000000000;ITA=P0000000000000000000;DES=P000000;DEA=P000000';
+      Text004_L@1117300005 : TextConst 'DEU=VOUCHER;ENU=VOUCHER;ESP=VOUCHER;FRA=VOUCHER;ITA=VOUCHER;DES=VOUCHER;DEA=VOUCHER';
+      Text005_L@1117300007 : TextConst 'DEU=V000001;ENU=V000001;ESP=V000001;FRA=V000001;ITA=V000001;DES=V000001;DEA=V000001';
+      Text006_L@1117300006 : TextConst 'DEU=V000000;ENU=V000000;ESP=V000000;FRA=V000000;ITA=V000000;DES=V000000;DEA=V000000';
+    BEGIN
+      NoSeries_LT.RESET();
+      NoSeries_LT.INIT();
+      NoSeries_LT.Code := Text001_L;
+      NoSeries_LT."Default Nos." := TRUE;
+      NoSeries_LT."Manual Nos." := TRUE;
+      IF NoSeries_LT.INSERT() THEN;
+
+      NoSeriesLine_LT.RESET();
+      NoSeriesLine_LT."Series Code" := Text001_L;
+      NoSeriesLine_LT."Line No." := 10000;
+      NoSeriesLine_LT."Starting No." := Text002_L;
+      NoSeriesLine_LT."Last No. Used" := Text003_L;
+      IF NoSeriesLine_LT.INSERT() THEN;
+
+      NoSeries_LT.RESET();
+      NoSeries_LT.INIT();
+      NoSeries_LT.Code := Text004_L;
+      NoSeries_LT."Default Nos." := TRUE;
+      NoSeries_LT."Manual Nos." := FALSE;
+      IF NoSeries_LT.INSERT() THEN;
+
+      NoSeriesLine_LT.RESET();
+      NoSeriesLine_LT."Series Code" := Text004_L;
+      NoSeriesLine_LT."Line No." := 10000;
+      NoSeriesLine_LT."Starting No." := Text005_L;
+      NoSeriesLine_LT."Last No. Used" := Text006_L;
+      IF NoSeriesLine_LT.INSERT() THEN;
+    END;
+
+    PROCEDURE SetDirectPostGLAccount@1117300001();
+    VAR
+      GLAccount_LT@1117300000 : Record 15;
+      Text001_L@1117300001 : TextConst 'DEU=2710;ENU=1005;ESP=2710;FRA=2710;ITA=2710;DES=2710;DEA=2710';
+      Text002_L@1117300002 : TextConst 'DEU=6955;ENU=6955;ESP=6955;FRA=6955;ITA=6955;DES=6955;DEA=6955';
+    BEGIN
+      GLAccount_LT.RESET();
+      IF GLAccount_LT.GET(Text001_L) THEN BEGIN
+        GLAccount_LT."Direct Posting" := TRUE;
+        GLAccount_LT.MODIFY();
+      END;
+      IF GLAccount_LT.GET(Text002_L) THEN BEGIN
+        GLAccount_LT."Direct Posting" := TRUE;
+        GLAccount_LT.MODIFY();
+      END;
+    END;
+
+    PROCEDURE FillCashRegisterSetup@1117300020(VAR CashRegisterSetup_PT@1117300022 : Record 5053250;Code_P@1117300033 : Code[10];Text_P@1117300037 : Text[100]);
+    VAR
+      Location@1117300001 : Record 14;
+      ItemJournalBatch_LT@1117300002 : Record 233;
+      ItemJournalTemplate_LT@1117300003 : Record 82;
+      Text001_L@1117300004 : TextConst 'DEU=BLAU;ENU=BLAU;ESP=Blau;FRA=Blau;ITA=Blau;DES=BLAU;DEA=BLAU';
+      Text002_L@1117300005 : TextConst 'DEU=STANDARD;ENU=STANDARD;ESP=STANDARD;FRA=STANDARD;ITA=STANDARD;DES=STANDARD;DEA=STANDARD';
+      Text003_L@1117300006 : TextConst 'DEU=ARTIKEL;ENU=ARTIKEL;ESP=artículo;FRA=article;ITA=articolo;DES=ARTIKEL;DEA=ARTIKEL';
+      Text004_L@1117300007 : TextConst 'DEU=ALLGEMEIN;ENU=ALLGEMEIN;ESP=ALLGEMEIN;FRA=ALLGEMEIN;ITA=ALLGEMEIN;DES=ALLGEMEIN;DEA=ALLGEMEIN';
+      Text005_L@1117300008 : TextConst 'DEU=UMLAG;ENU=UMLAG;ESP=UMLAG;FRA=UMLAG;ITA=UMLAG;DES=UMLAG;DEA=UMLAG';
+      Text006_L@1117300009 : TextConst 'DEU=RESSOURCEN;ENU=RESSOURCEN;ESP=recursos;FRA=ressources;ITA=risorse;DES=RESSOURCEN;DEA=RESSOURCEN';
+      Text007_L@1117300010 : TextConst 'DEU=INLAND;ENU=NATIONAL;ESP=NATIONAL;FRA=NATIONAL;ITA=NATIONAL;DES=INLAND;DEA=INLAND';
+      Text008_L@1117300011 : TextConst 'DEU=POS;ENU=POS;ESP=POS;FRA=POS;ITA=POS;DES=POS;DEA=POS';
+      Text009_L@1117300012 : TextConst 'DEU="========================================";ENU="========================================";ESP="========================================";FRA="========================================";ITA="========================================";DES="========================================";DEA="========================================"';
+      Text010_L@1117300013 : TextConst 'DEU=CRONUS AG;ENU=CRONUS AG;ESP=CRONUS AG;FRA=CRONUS AG;ITA=CRONUS AG;DES=CRONUS AG;DEA=CRONUS AG';
+      Text011_L@1117300014 : TextConst 'DEU=Ringstraße 5;ENU=Ringstraße 5;ESP=Ringstraße 5;FRA=Ringstraße 5;ITA=Ringstraße 5;DES=Ringstraße 5;DEA=Ringstraße 5';
+      Text012_L@1117300015 : TextConst 'DEU=Postfach 123;ENU=Posfach 123;ESP=PO Box 123;FRA=PO Box 123;ITA=PO Box 123;DES=Postfach 123;DEA=Postfach 123';
+      Text013_L@1117300016 : TextConst 'DEU=99999 Berlin;ENU=99999 Berlin;ESP=99999 Berlin;FRA=99999 Berlin;ITA=99999 Berlin;DES=99999 Berlin;DEA=99999 Berlin';
+      Text014_L@1117300017 : TextConst 'DEU=Vielen Dank für Ihren Einkauf;ENU=Vielen Dank für Ihren Einkauf;ESP=Vielen Dank für Ihren Einkauf;FRA=Vielen Dank für Ihren Einkauf;ITA=Vielen Dank für Ihren Einkauf;DES=Vielen Dank für Ihren Einkauf;DEA=Vielen Dank für Ihren Einkauf';
+      Text015_L@1117300018 : TextConst 'DEU=Herzlich Willkommen;ENU=Herzlich Wilkommen;ESP=bienvenida;FRA=bienvenue;ITA=benvenuto;DES=Herzlich Willkommen;DEA=Herzlich Willkommen';
+      Text016_L@1117300021 : TextConst 'DEU=********************;ENU=********************;ESP=********************;FRA=********************;ITA=********************;DES=********************;DEA=********************';
+      Text017_L@1117300019 : TextConst 'DEU=Große Winteraktion im Dezember;ENU=Große Winteraktion im Dezember;ESP=Große Winteraktion im Dezember;FRA=Große Winteraktion im Dezember;ITA=Große Winteraktion im Dezember;DES=Große Winteraktion im Dezember;DEA=Große Winteraktion im Dezember';
+      Text018_L@1117300020 : TextConst 'DEU=Preise aus dem Paradies !!!;ENU=Preise aus dem Paradies !!!;ESP=Preise aus dem Paradies !!!;FRA=Preise aus dem Paradies !!!;ITA=Preise aus dem Paradies !!!;DES=Preise aus dem Paradies !!!;DEA=Preise aus dem Paradies !!!';
+      Text019_L@1117300000 : TextConst 'DEU=1;ENU=1;ESP=1;FRA=1;ITA=1;DES=1;DEA=1';
+      Text020_L@1117300023 : TextConst 'DEU=8950;ENU=8950;ESP=8950;FRA=8950;ITA=8950;DES=8950;DEA=8950';
+      Text021_L@1117300024 : TextConst 'DEU=4091;ENU=4091;ESP=4091;FRA=4091;ITA=4091;DES=4091;DEA=4091';
+      Text022_L@1117300027 : TextConst 'DEU=9600;ENU=9600;ESP=9600;FRA=9600;ITA=9600;DES=9600;DEA=9600';
+      Text023_L@1117300028 : TextConst 'DEU=8;ENU=8;ESP=8;FRA=8;ITA=8;DES=8;DEA=8';
+      Text024_L@1117300029 : TextConst 'DEU=S1;ENU=S1;ESP=S1;FRA=S1;ITA=S1;DES=S1;DEA=S1';
+      CashRegisterSetupII_LT@1117300026 : Record 5053261;
+      POSSetup_LT@1117300025 : Record 5053260;
+      Text025_L@1117300030 : TextConst 'DEU=CRONUS AG;ENU=CRONUS AG;ESP=CRONUS AG;FRA=CRONUS AG;ITA=CRONUS AG;DES=CRONUS AG;DEA=CRONUS AG';
+      Text026_L@1117300031 : TextConst 'DEU=1001Z429M1092K176986N1891011s4;ENU=1001Z429M1092K176986N1891011s4;ESP=1001Z429M1092K176986N1891011s4;FRA=1001Z429M1092K176986N1891011s4;ITA=1001Z429M1092K176986N1891011s4;DES=1001Z429M1092K176986N1891011s4;DEA=1001Z429M1092K176986N1891011s4';
+      Text027_L@1117300032 : TextConst 'DEU=localhost;ENU=localhost;ESP=localhost;FRA=localhost;ITA=localhost;DES=localhost;DEA=localhost';
+      Text028_L@1117300034 : TextConst 'DEU=DynamicsNav70;ENU=DynamicsNav70;ESP=DynamicsNav70;FRA=DynamicsNav70;ITA=DynamicsNav70;DES=DynamicsNav70;DEA=DynamicsNav70';
+      Text029_L@1117300035 : TextConst 'DEU=Webservice_Management;ENU=Webservice_Management;ESP=Webservice_Management;FRA=Webservice_Management;ITA=Webservice_Management;DES=Webservice_Management;DEA=Webservice_Management';
+      Text030_L@1117300036 : TextConst 'DEU=Webservice_Inventory;ENU=Webservice_Inventory;ESP=Webservice_Inventory;FRA=Webservice_Inventory;ITA=Webservice_Inventory;DES=Webservice_Inventory;DEA=Webservice_Inventory';
+      Text031_L@1117300038 : TextConst 'DEU=Webservice_Retoure;ENU=Webservice_Retoure;ESP=Webservice_Retoure;FRA=Webservice_Retoure;ITA=Webservice_Retoure;DES=Webservice_Retoure;DEA=Webservice_Retoure';
+      Text032_L@1117300039 : TextConst 'DEU=Webservice_SelectionSale;ENU=Webservice_SelectionSale;ESP=Webservice_SelectionSale;FRA=Webservice_SelectionSale;ITA=Webservice_SelectionSale;DES=Webservice_SelectionSale;DEA=Webservice_SelectionSale';
+      EFTCashRegisterSetup_LT@1117300040 : Record 5053268;
+      Language_LT@1117300041 : Record 8;
+      Text88_L@1117300042 : TextConst 'DEU=DEU;ENU=DEU;ESP=DEU;FRA=DEU;ITA=DEU;DES=DEU;DEA=DEU';
+      ReceiptAdvertisingText_LT@1117300043 : Record 5053266;
+    BEGIN
+      // TC100207
+      Location.RESET();
+      Location.GET(Code_P);
+      ItemJournalTemplate_LT.RESET();
+      ItemJournalTemplate_LT.GET(Text003_L);
+      ItemJournalBatch_LT.RESET();
+      ItemJournalBatch_LT.INIT();
+      ItemJournalBatch_LT.VALIDATE("Journal Template Name",ItemJournalTemplate_LT.Name);
+      ItemJournalBatch_LT.VALIDATE(Name,Text002_L);
+      IF ItemJournalBatch_LT.INSERT(TRUE) THEN;
+
+      IF NOT CashRegisterSetup_PT.GET(Code_P,Text019_L) THEN BEGIN
+        CashRegisterSetup_PT.INIT();
+        CashRegisterSetup_PT.Location := Code_P;
+        CashRegisterSetup_PT.POS := Text019_L;
+        CashRegisterSetup_PT."Header Message Line 1" := Text009_L;
+        CashRegisterSetup_PT."Header Message Line 2" := Text010_L;
+        CashRegisterSetup_PT."Header Message Line 3" := Text011_L;
+        CashRegisterSetup_PT."Header Message Line 4" := Text012_L;
+        CashRegisterSetup_PT."Header Message Line 5" := Text013_L;
+        CashRegisterSetup_PT."Header Message Line 6" := Text009_L;
+        CashRegisterSetup_PT."Footer Message Line 1" := Text009_L;
+        CashRegisterSetup_PT."Footer Message Line 2" := Text014_L;
+        CashRegisterSetup_PT."Footer Message Line 3" := Text009_L;
+        CashRegisterSetup_PT."Change Date at Start" := FALSE;
+        CashRegisterSetup_PT."Verify Amount" := 10000;
+        CashRegisterSetup_PT."Permit Invalid Employee Number" := TRUE;
+        CashRegisterSetup_PT."Allow Reduce After Discount %" := FALSE;
+        CashRegisterSetup_PT."Voucher Management" := CashRegisterSetup_PT."Voucher Management"::Own;
+        CashRegisterSetup_PT."Maximum Discount %" := 100;
+        CashRegisterSetup_PT."Maximum Employee discount %" := 0;
+        CashRegisterSetup_PT."Maximum Item Discount %" := 100;
+        CashRegisterSetup_PT."Maximum Total Sum Discount %" := 100;
+        CashRegisterSetup_PT."Check Limit" := 400;
+        CashRegisterSetup_PT."Income Acquisition" := CashRegisterSetup_PT."Income Acquisition"::Amount;
+        CashRegisterSetup_PT."Print Cashier" := TRUE;
+        CashRegisterSetup_PT."Welcome Message1" := Text015_L;
+        CashRegisterSetup_PT."Number Of Copies by Return" := 0;
+        CashRegisterSetup_PT."Debit Limit" := 400;
+        CashRegisterSetup_PT."Print VAT" := CashRegisterSetup_PT."Print VAT"::Summe;
+        CashRegisterSetup_PT."Logging in Cashier" := TRUE;
+        CashRegisterSetup_PT."Change Acquisition" := CashRegisterSetup_PT."Change Acquisition"::Amount;
+        CashRegisterSetup_PT."Connected to Scanner" := FALSE;
+        CashRegisterSetup_PT."Connected to Cash Drawer" := FALSE;
+        CashRegisterSetup_PT."Connected to Pole Display" := FALSE;
+        CashRegisterSetup_PT."Connected to MSR" := FALSE;
+        CashRegisterSetup_PT."Connected to Slip Printer" := FALSE;
+        CashRegisterSetup_PT."Connected to Receipt Printer" := FALSE;
+        CashRegisterSetup_PT."Allow Overpayment" := FALSE;
+        CashRegisterSetup_PT."Confirm Amount" := FALSE;
+        CashRegisterSetup_PT."Open Cash Drawer After Income" := TRUE;
+        CashRegisterSetup_PT."Allow Cash Withdrawal" := TRUE;
+        CashRegisterSetup_PT."Allow Change Tender" := TRUE;
+        CashRegisterSetup_PT."Default Tender" := 1;
+        CashRegisterSetup_PT."Print Subtotal" := FALSE;
+        CashRegisterSetup_PT."Item Discount" := CashRegisterSetup_PT."Item Discount"::"Chain Discount";
+        CashRegisterSetup_PT."Receipt Discount" := CashRegisterSetup_PT."Receipt Discount"::"Chain Discount";
+        CashRegisterSetup_PT."Welcome Message 2" := Text016_L;
+        CashRegisterSetup_PT."Use Discount Reasons" := TRUE;
+        CashRegisterSetup_PT."Blank Lines At Receipt Footer" := 6;
+        CashRegisterSetup_PT."Registration Check Payment" := CashRegisterSetup_PT."Registration Check Payment"::Amount;
+        CashRegisterSetup_PT."Registration Card Payment" := CashRegisterSetup_PT."Registration Card Payment"::Amount;
+        CashRegisterSetup_PT."Offline - Mode" := FALSE;
+        CashRegisterSetup_PT.VALIDATE("Print Mode",CashRegisterSetup_PT."Print Mode"::Receipt);
+        CashRegisterSetup_PT.VALIDATE("Cash Drawer Control",CashRegisterSetup_PT."Cash Drawer Control"::Lpt9);
+        CashRegisterSetup_PT.VALIDATE("Receipt Printer Control",CashRegisterSetup_PT."Receipt Printer Control"::Lpt9);
+        CashRegisterSetup_PT."Slip Printer Control" := CashRegisterSetup_PT."Slip Printer Control"::Lpt9;
+        CashRegisterSetup_PT.VALIDATE("Pole Display Control",CashRegisterSetup_PT."Pole Display Control"::Lpt9);;
+        CashRegisterSetup_PT."Pole Display Type" := CashRegisterSetup_PT."Pole Display Type"::Epson;
+        CashRegisterSetup_PT."Print Transfer Slip doubly" := FALSE;
+        CashRegisterSetup_PT."Print Transfer Slip" := TRUE;
+        CashRegisterSetup_PT."Account Payables by Voucher" := Text020_L;
+        CashRegisterSetup_PT."Cash Account Book" := Text021_L;
+        CashRegisterSetup_PT."Difference Account" := Text021_L;
+        CashRegisterSetup_PT."Change Tender" := 1;
+        CashRegisterSetup_PT."Print Price Look Up" := FALSE;
+        CashRegisterSetup_PT."Generate Sales in ASCII" := FALSE;
+        CashRegisterSetup_PT."Input External Receipt No." := FALSE;
+        CashRegisterSetup_PT."Receipt Type Transfer" := TRUE;
+        CashRegisterSetup_PT."Receipt Type Warehouse Receipt" := FALSE;
+        CashRegisterSetup_PT."Receipt Type Withdrawal" := TRUE;
+        CashRegisterSetup_PT."Receipt Type Receive Cash" := TRUE;
+        CashRegisterSetup_PT."Receipt Type Selection" := FALSE;
+        CashRegisterSetup_PT."Receipt Type Open Item Balance" := TRUE;
+        CashRegisterSetup_PT."Post POS Difference" := TRUE;
+        CashRegisterSetup_PT."Calculate Customer Discount" := TRUE;
+        CashRegisterSetup_PT."Cashier Per Receipt Position" := FALSE;
+        CashRegisterSetup_PT."Quantity per Receipt Position" := FALSE;
+        // TC100293 +++
+        {
+        CashRegisterSetup_PT."Item per Receipt Position" := TRUE;
+        CashRegisterSetup_PT."Price per Receipt Position" := FALSE;
+        CashRegisterSetup_PT."Discount per Position" := FALSE;
+        }
+        // TC100293 ---
+        CashRegisterSetup_PT."Price Group" := '';
+        CashRegisterSetup_PT."Select Customer" := CashRegisterSetup_PT."Select Customer"::Possible;
+        CashRegisterSetup_PT."Print Without Discount" := FALSE;
+        CashRegisterSetup_PT."Write Register" := FALSE;
+        CashRegisterSetup_PT."Default VAT" := 19;
+        CashRegisterSetup_PT."Device Timeout" := 600;
+        CashRegisterSetup_PT."Compoulsory Price Input" := FALSE;
+        CashRegisterSetup_PT.Currency := '';
+        CashRegisterSetup_PT."Reason Code" := '';
+        CashRegisterSetup_PT."Enter Voucher Message" := FALSE;
+        CashRegisterSetup_PT."Shortcut Description Branch" := '';
+        CashRegisterSetup_PT."POS active" := TRUE;
+        CashRegisterSetup_PT."Import active" := TRUE;
+        CashRegisterSetup_PT."Archive Sales Report File" := TRUE;
+        CashRegisterSetup_PT."Item Journal Template" := Text003_L;
+        CashRegisterSetup_PT."Item Journal Batch" := Text002_L;
+        CashRegisterSetup_PT."Gen. Journal Template" := Text004_L;
+        CashRegisterSetup_PT."Gen. Journal Batch" := Text002_L;
+        CashRegisterSetup_PT."Transfer Journal Template" := Text005_L;
+        CashRegisterSetup_PT."Transfer Journal Batch" := Text002_L;
+        CashRegisterSetup_PT."No. Series Item Posting" := '';
+        CashRegisterSetup_PT."No. Series General Posting" := '';
+        CashRegisterSetup_PT."Export Active" := TRUE;
+        CashRegisterSetup_PT."Res. Journal Template" := Text006_L;
+        CashRegisterSetup_PT."Res. Journal Batch" := Text002_L;
+        CashRegisterSetup_PT."No. Series Res. Posting" := '';
+        CashRegisterSetup_PT."Latency in Sec." := 1;
+        CashRegisterSetup_PT."Posting General Ledger Data" := TRUE;
+        CashRegisterSetup_PT."Item Journal automatic Posting" := FALSE;
+        CashRegisterSetup_PT."Compress Gen. Ledger Data" := TRUE;
+        CashRegisterSetup_PT."Interface Type" := 0;
+        CashRegisterSetup_PT."Archive Price Look Up File" := FALSE;
+        CashRegisterSetup_PT."Programming Infobar ON/OFF" := FALSE;
+        CashRegisterSetup_PT."No Series Voucher" := '';
+        CashRegisterSetup_PT."No. Series Journals" := Text008_L;
+        CashRegisterSetup_PT."Cashier = Salesperson" := FALSE;
+        CashRegisterSetup_PT."POS VAT Business Posting Group" := Text007_L;
+        CashRegisterSetup_PT."Archive Receipts" := FALSE;
+        CashRegisterSetup_PT."Print Line 1" := CashRegisterSetup_PT."Print Line 1"::ItemDescription;
+        CashRegisterSetup_PT."Print Line 2" := CashRegisterSetup_PT."Print Line 2"::ItemNo_Variant_Quantity;
+        CashRegisterSetup_PT."Print Line 3" := CashRegisterSetup_PT."Print Line 3"::Barcode;
+        CashRegisterSetup_PT."Fill Res. Journal" := TRUE;
+        CashRegisterSetup_PT."Ressource Automatic Posting" := FALSE;
+        CashRegisterSetup_PT."Generate Invoice" := FALSE;
+        CashRegisterSetup_PT."Post Invoice" := FALSE;
+        CashRegisterSetup_PT."Print Turnover Report" := TRUE;
+        CashRegisterSetup_PT."Print Cashier Analysis" := TRUE;
+        CashRegisterSetup_PT."Print Hourly Frequence Report" := TRUE;
+        CashRegisterSetup_PT."No. Series POS Invoice" := '';
+        CashRegisterSetup_PT."No. Series POS Credit Memo" := '';
+        CashRegisterSetup_PT."Shortcut Dimension 1 Code" := '';
+        CashRegisterSetup_PT."Name Turnover File" := '';
+        CashRegisterSetup_PT."Use EAN List" := FALSE;
+        CashRegisterSetup_PT."POS Business Posting Group" := Text007_L;
+        CashRegisterSetup_PT."Generate Receipt Data" := FALSE;
+        CashRegisterSetup_PT."No. Series Receipt File" := '';
+        CashRegisterSetup_PT."Generate Rec. Data Particular" := FALSE;
+        CashRegisterSetup_PT."Print Old Price" := TRUE;
+        CashRegisterSetup_PT."Customer Type" := CashRegisterSetup_PT."Customer Type"::Customer;
+
+        // TC100042 +++
+        {
+        CashRegisterSetup_PT."Receipt Printer Baud Rate" := Text022_L;
+        CashRegisterSetup_PT."Receipt Printer Data bits" := Text023_L;
+        CashRegisterSetup_PT."Receipt Printer Parity" := CashRegisterSetup_PT."Receipt Printer Parity"::None;
+        CashRegisterSetup_PT."Receipt Printer Stop bit" := Text019_L;
+        }
+        // TC100042 ---
+
+        CashRegisterSetup_PT."Receipt Printer Flow Control" := CashRegisterSetup_PT."Receipt Printer Flow Control"::"DTR/DSR";
+        CashRegisterSetup_PT."Allow Tender Cash" := TRUE;
+        CashRegisterSetup_PT."Allow Tender Voucher" := TRUE;
+        CashRegisterSetup_PT."Allow Tender Invoice" := FALSE;
+        CashRegisterSetup_PT."Allow Tender Deposit" := FALSE;
+        CashRegisterSetup_PT."Allow Tender Card" := TRUE;
+        CashRegisterSetup_PT."Item List to use" := CashRegisterSetup_PT."Item List to use"::Item;
+        CashRegisterSetup_PT."Sale with Quantity" := TRUE;
+
+        CashRegisterSetup_PT."Language Code" := Text88_L;
+        Language_LT.SETRANGE("Windows Language ID", GLOBALLANGUAGE());
+        IF Language_LT.FINDFIRST() THEN BEGIN
+          CashRegisterSetup_PT."Language Code" := Language_LT.Code;
+        END;
+
+        CashRegisterSetup_PT."Print Register" := FALSE;
+        CashRegisterSetup_PT."Rest Voucher without No.Series" := FALSE;
+        CashRegisterSetup_PT."Amount at Rest Voucher" := 0;
+        CashRegisterSetup_PT."Rest Voucher automatic" := FALSE;
+        CashRegisterSetup_PT."Print Voucher Barcode" := FALSE;
+        CashRegisterSetup_PT."Number of Daily Closing Copies" := 0;
+        CashRegisterSetup_PT."Print Daily Closing Report" := FALSE;
+        CashRegisterSetup_PT."Code Practice POS" := Text024_L;
+        CashRegisterSetup_PT."Practice Mode" := FALSE;
+        CashRegisterSetup_PT."Find Price with Sales Line" := FALSE;
+        CashRegisterSetup_PT."Enter Customer with F-Key" := FALSE;
+        CashRegisterSetup_PT."Carryover Amount Left" := TRUE;
+        CashRegisterSetup_PT."Close Receipt Automatic" := FALSE;
+        CashRegisterSetup_PT."Preallocate Tender Cash" := FALSE;
+        CashRegisterSetup_PT."Set Sale Active" := FALSE;
+        CashRegisterSetup_PT."Set Sale n+1 for free" := FALSE;
+        CashRegisterSetup_PT."Open Cash Drawer by Cash Paym." := FALSE;
+        CashRegisterSetup_PT."Use Receipt Discount/Reduce" := TRUE;
+        CashRegisterSetup_PT."Rounding Precision" := 0.01;
+        CashRegisterSetup_PT."Rounding Type" := CashRegisterSetup_PT."Rounding Type"::Nearest;
+        CashRegisterSetup_PT."Rights to the Salesperson" := FALSE;
+        CashRegisterSetup_PT."Belated Receipt Reversal" := FALSE;   // nachträgliches Bonstorno wird nicht mehr zugelassen
+        CashRegisterSetup_PT."Belated R. Reversal Transfer" := FALSE;
+        CashRegisterSetup_PT."Connected to EC-Cash Terminal" := FALSE;
+        CashRegisterSetup_PT."EC-Cash Terminal online" := FALSE;
+        CashRegisterSetup_PT."EC-Cash PIN as Amount" := 0;
+        CashRegisterSetup_PT."Allow EC-Cash Reversal" := FALSE;
+        CashRegisterSetup_PT."POS Warehouse Receipt" := FALSE;
+        CashRegisterSetup_PT."POS Whse Receipt completely" := FALSE;
+        CashRegisterSetup_PT."POS Return Order" := FALSE;
+        CashRegisterSetup_PT."Reclamation Location" := '';
+        CashRegisterSetup_PT."Transfer to Reclamation Loc." := FALSE;
+        CashRegisterSetup_PT."Use Reclamation Item Barcode" := FALSE;
+        CashRegisterSetup_PT."Location Code for Barcode" := '';
+        CashRegisterSetup_PT."Use POS Inventory" := FALSE;
+        CashRegisterSetup_PT."Use Customer Sales Prices" := FALSE;
+        CashRegisterSetup_PT."Campaign Code" := '';
+        CashRegisterSetup_PT."Cash Withdrawal at POS End" := FALSE;
+        CashRegisterSetup_PT."Voucher Value amortise" := FALSE;
+        CashRegisterSetup_PT."Disc. only for non red. good" := FALSE;
+        CashRegisterSetup_PT."Customer No." := '';
+        CashRegisterSetup_PT."Voucher Message Line 1" := '';
+        CashRegisterSetup_PT."Voucher Message Line 2" := '';
+        CashRegisterSetup_PT."Voucher Message Line 3" := '';
+        CashRegisterSetup_PT."Voucher Message Line 4" := '';
+        CashRegisterSetup_PT."Voucher Message Line 5" := '';
+        CashRegisterSetup_PT."Voucher Message Line 6" := '';
+        CashRegisterSetup_PT."Use unknowed Voucher" := TRUE;
+        CashRegisterSetup_PT."Use Voucher List" := TRUE;
+        CashRegisterSetup_PT."Register Customer Counter" := FALSE;
+        CashRegisterSetup_PT."Change Inventory" := 0;
+        CashRegisterSetup_PT."Transfer Change" := FALSE;
+        CashRegisterSetup_PT."Register Change Withdrawal" := FALSE;
+        CashRegisterSetup_PT."Use Reduce by New Price" := TRUE;
+        CashRegisterSetup_PT."Use Quick Discount Buttons" := TRUE;
+        CashRegisterSetup_PT."Mapping Drive" := '';
+        CashRegisterSetup_PT."Price Discount by Salesprice" := FALSE;
+        CashRegisterSetup_PT.VALIDATE("Template Code",Text002_L);
+        CashRegisterSetup_PT."Server Name" := Text_P;
+        CashRegisterSetup_PT.INSERT(TRUE);
+
+        CashRegisterSetup_PT.VALIDATE("Receipt Type Transfer",FALSE);
+        CashRegisterSetup_PT.VALIDATE("Receipt Type Warehouse Receipt",FALSE);
+        CashRegisterSetup_PT.VALIDATE("Receipt Type Selection",FALSE);
+        CashRegisterSetup_PT.VALIDATE("Receipt Type Open Item Balance",TRUE);
+        CashRegisterSetup_PT.VALIDATE("Voucher Management",CashRegisterSetup_PT."Voucher Management"::No);
+        CashRegisterSetup_PT.VALIDATE("POS Mode",CashRegisterSetup_PT."POS Mode"::Online);
+        CashRegisterSetup_PT.MODIFY(TRUE);
+
+        CashRegisterSetupII_LT.RESET();
+        IF NOT CashRegisterSetupII_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) THEN BEGIN
+          CashRegisterSetupII_LT.INIT();
+          CashRegisterSetupII_LT.Location := CashRegisterSetup_PT.Location;
+          CashRegisterSetupII_LT.POS := CashRegisterSetup_PT.POS;
+          CashRegisterSetupII_LT."Company Name" := COMPANYNAME;
+          IF (CashRegisterSetup_PT.Location = Text001_L) AND (COMPANYNAME = Text025_L) THEN
+            CashRegisterSetupII_LT."License Key" := Text026_L;
+
+          CashRegisterSetupII_LT.INSERT();
+
+          // WebService
+          CashRegisterSetupII_LT."WS-Server" := Text027_L;
+          CashRegisterSetupII_LT."WS-Port" := 7047;
+          CashRegisterSetupII_LT."WS-NavServer" := Text028_L;
+          CashRegisterSetupII_LT."WS-Company" := COMPANYNAME;
+          CashRegisterSetupII_LT."WS-Codeunit" := Text029_L;
+          CashRegisterSetupII_LT."WS-Page Inventory" := Text030_L;
+          CashRegisterSetupII_LT."WS-Page Retoure" := Text031_L;
+          CashRegisterSetupII_LT."WS-Page Selection Sale" := Text032_L;
+
+          CashRegisterSetupII_LT."Type Campaign Module" := CashRegisterSetupII_LT."Type Campaign Module"::Standard;
+          CashRegisterSetupII_LT."Lock closing POS Page" := FALSE;
+
+          CashRegisterSetupII_LT.MODIFY();
+        END;
+
+        EFTCashRegisterSetup_LT.RESET();
+        IF NOT EFTCashRegisterSetup_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) THEN BEGIN
+          EFTCashRegisterSetup_LT.INIT();
+          EFTCashRegisterSetup_LT.Location := CashRegisterSetup_PT.Location;
+          EFTCashRegisterSetup_LT.POS := CashRegisterSetup_PT.POS;
+          EFTCashRegisterSetup_LT.INSERT();
+        END;
+
+        // TC100051+++ neue Tabelle für Werbetexte
+        ReceiptAdvertisingText_LT.RESET();
+        IF NOT ReceiptAdvertisingText_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) THEN BEGIN
+          ReceiptAdvertisingText_LT.INIT();
+          ReceiptAdvertisingText_LT.Location := CashRegisterSetup_PT.Location;
+          ReceiptAdvertisingText_LT.POS := CashRegisterSetup_PT.POS;
+          ReceiptAdvertisingText_LT.INSERT();
+        END;
+
+        ReceiptAdvertisingText_LT."Advertising Text 1" := Text009_L;
+        ReceiptAdvertisingText_LT."Advertising Text 2" := Text017_L;
+        ReceiptAdvertisingText_LT."Advertising Text 3" := Text018_L;
+        ReceiptAdvertisingText_LT."Advertising Text 4" := Text009_L;
+        ReceiptAdvertisingText_LT.MODIFY();
+        // TC100051---
+      END;
+    END;
+
+    PROCEDURE FillPOSSetup@1117300021(Text_P@1117300018 : Text[100]);
+    VAR
+      Text001_L@1117300004 : TextConst 'DEU=NATIONAL;ENU=NATIONAL;ESP=NATIONAL;FRA=NATIONAL;ITA=NATIONAL;DES=NATIONAL;DEA=NATIONAL';
+      Text002_L@1117300003 : TextConst 'DEU=8400;ENU=8400;ESP=8400;FRA=8400;ITA=8400;DES=8400;DEA=8400';
+      Text003_L@1117300002 : TextConst 'DEU=2167;ENU=2167;ESP=2167;FRA=2167;ITA=2167;DES=2167;DEA=2167';
+      Text004_L@1117300001 : TextConst 'DEU=1005;ENU=1005;ESP=1005;FRA=1005;ITA=1005;DES=1005;DEA=1005';
+      Text005_L@1117300005 : TextConst 'DEU=000000;ENU=000000;ESP=000000;FRA=000000;ITA=000000;DES=000000;DEA=000000';
+      Text008_L@1117300008 : TextConst 'DEU=c:\Kasse\RTCJournal.txt;ENU=c:\Kasse\RTCJournal.txt;ESP=c:\Kasse\RTCJournal.txt;FRA=c:\Kasse\RTCJournal.txt;ITA=c:\Kasse\RTCJournal.txt;DES=c:\Kasse\RTCJournal.txt;DEA=c:\Kasse\RTCJournal.txt';
+      Text009_L@1117300009 : TextConst 'DEU=VOUCHER;ENU=VOUCHER;ESP=VOUCHER;FRA=VOUCHER;ITA=VOUCHER;DES=VOUCHER;DEA=VOUCHER';
+      Text010_L@1117300010 : TextConst 'DEU=C:\Kasse\Lizenz\;ENU=C:\POS\License\;ESP=C: \ Pedido \ license \;FRA=C: \ Commander \ license \;ITA=C: \ Checkout \ licenza \;DES=C:\Kasse\Lizenz\;DEA=C:\Kasse\Lizenz\';
+      Text011_L@1117300011 : TextConst 'DEU=C:\Kasse\;ENU=C:\POS\;ESP=C: \ Pedido \;FRA=C: \ Commander \;ITA=C: \ Checkout \;DES=C:\Kasse\;DEA=C:\Kasse\';
+      Text014_L@1117300014 : TextConst 'DEU=C:\Kasse\Journal.txt;ENU=C:\POS\Journal.txt;ESP=C: \ Pedido \ Journal.txt;FRA=C: \ Commander \ Journal.TXT;ITA=C: \ Checkout \ Journal.txt;DES=C:\Kasse\Journal.txt;DEA=C:\Kasse\Journal.txt';
+      Text015_L@1117300017 : TextConst 'DEU=localhost;ENU=localhost;ESP=localhost;FRA=localhost;ITA=localhost;DES=localhost;DEA=localhost';
+      POSSetup_LT@1117300015 : Record 5053260;
+      WcfManagement_LC@50000 : Codeunit 5053540;
+    BEGIN
+      POSSetup_LT.RESET();
+      POSSetup_LT.INIT();
+      POSSetup_LT.Key := '';
+
+      POSSetup_LT."Is POS Database" := FALSE;
+
+      POSSetup_LT."Default Sales Account" := Text002_L;
+      POSSetup_LT."Default Difference Account" := Text003_L;
+      POSSetup_LT."Default Tender Account (G/L)" := Text004_L;
+      POSSetup_LT."No. Series Voucher" := Text009_L;
+      POSSetup_LT."Electronic Register" := Text008_L;
+      POSSetup_LT."Def. Bus. Post. Group" := Text001_L;
+      POSSetup_LT."Def. VAT Bus. Post. Grp." := Text001_L;
+      POSSetup_LT."EC-Terminal Passwort" := Text005_L;
+      POSSetup_LT."Manage Base Data" := TRUE;
+      POSSetup_LT."INI Path" := Text011_L;
+      POSSetup_LT."Electronic Register" := Text014_L;
+      POSSetup_LT."Server Name" := Text_P;
+
+      POSSetup_LT."POS Module" := POSSetup_LT."POS Module"::Standard;
+
+      // TC100001 +++
+      {
+      IF (NOT Directory_LD.Exists(Text011_L)) THEN
+        Directory_LD.CreateDirectory(Text011_L);
+
+      IF (NOT Directory_LD.Exists(Text010_L)) THEN
+        Directory_LD.CreateDirectory(Text010_L);
+      }
+      // TC100001 ---
+
+      // TC100079 +++
+      IF POSSetup_LT."WCF Base Address" = '' THEN
+        POSSetup_LT."WCF Base Address" := WcfManagement_LC.GetDefaultBaseAddress();
+      // TC100079 ---
+
+      IF NOT POSSetup_LT.INSERT(TRUE) THEN
+        POSSetup_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillTender@1117300022(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Bar;ENU=Cash;ESP=bar;FRA=bar;ITA=bar;DES=Bar;DEA=Bar';
+      Text002_L@1117300005 : TextConst 'DEU=2710;ENU=2710;ESP=2710;FRA=2710;ITA=2710;DES=2710;DEA=2710';
+      Text003_L@1117300006 : TextConst 'DEU=EC Karte;ENU=EC Card;ESP=tarjeta EC;FRA=carte EC;ITA=carta EC;DES=EC Karte;DEA=EC Karte';
+      Text004_L@1117300008 : TextConst 'DEU=VISA;ENU=VISA;ESP=Visa;FRA=Visa;ITA=Visa;DES=VISA;DEA=VISA';
+      Text005_L@1117300009 : TextConst 'DEU=AMEX;ENU=AMEX;ESP=AMEX;FRA=AMEX;ITA=AMEX;DES=AMEX;DEA=AMEX';
+      Text006_L@1117300010 : TextConst 'DEU=Mastercard;ENU=Mastercard;ESP=Mastercard;FRA=Mastercard;ITA=Mastercard;DES=Mastercard;DEA=Mastercard';
+      Text007_L@1117300011 : TextConst 'DEU=VISA electron;ENU=VISA electron;ESP=VISA electron;FRA=VISA electron;ITA=VISA electron;DES=VISA electron;DEA=VISA electron';
+      Text008_L@1117300012 : TextConst 'DEU=Gutschein;ENU=Voucher;ESP=Vale;FRA=Bon;ITA=Voucher;DES=GUTSCHEIN;DEA=GUTSCHEIN';
+      Text009_L@1117300015 : TextConst 'DEU=Fremdgutschein;ENU=Unknown Voucher;ESP=Vale desconocido;FRA=Bon inconnu;ITA=Voucher sconosciuto;DES=Fremdgutschein;DEA=Fremdgutschein';
+      Text010_L@1117300001 : TextConst 'DEU=Scheck;ENU=Check;ESP=comprobar;FRA=vérifier;ITA=controllare;DES=Scheck;DEA=Scheck';
+      Text011_L@1117300002 : TextConst 'DEU=Karte;ENU=Card;ESP=mapa;FRA=carte;ITA=mappa;DES=Karte;DEA=Karte';
+      Text012_L@1117300007 : TextConst 'DEU=USD;ENU=USD;ESP=USD;FRA=USD;ITA=USD;DES=USD;DEA=USD';
+      Text013_L@1117300013 : TextConst 'DEU=CHF;ENU=CHF;ESP=CHF;FRA=CHF;ITA=CHF;DES=CHF;DEA=CHF';
+      Tender_LT@1117300004 : Record 5053256;
+      Text014_L@1117300014 : TextConst 'DEU=Rechnung;ENU=Invoice;ESP=proyecto de ley;FRA=facture;ITA=fattura;DES=Rechnung;DEA=Rechnung';
+      Text015_L@1117300016 : TextConst 'DEU=girocard;ENU=girocard;ESP=girocard;FRA=girocard;ITA=girocard;DES=girocard;DEA=girocard';
+      Text016_L@1117300017 : TextConst 'DEU=V PAY;ENU=V PAY;ESP=V PAY;FRA=V PAY;ITA=V PAY;DES=V PAY;DEA=V PAY';
+      Text017_L@5079200 : TextConst 'DEU=Maestro;ENU=Maestro;ESP=Maestro;FRA=Maestro;ITA=Maestro;DES=Maestro;DEA=Maestro';
+    BEGIN
+      Tender_LT.RESET();
+      Tender_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+      Tender_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      Tender_LT.DELETEALL(TRUE);
+
+      CreateTender(CashRegisterSetup_PT,1,Text001_L,1,'',TRUE,Text002_L,0,0,FALSE,'',TRUE,TRUE);
+      CreateTender(CashRegisterSetup_PT,2,Text003_L,3,'',FALSE,Text002_L,0,0,FALSE,'2',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,3,Text004_L,3,'',FALSE,Text002_L,1,0,FALSE,'10',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,4,Text005_L,3,'',FALSE,Text002_L,2,0,FALSE,'8',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,5,Text006_L,3,'',FALSE,Text002_L,4,0,FALSE,'6',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,6,Text007_L,3,'',FALSE,Text002_L,3,0,FALSE,'11',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,7,Text010_L,2,'',TRUE,Text002_L,0,0,FALSE,'',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,8,Text008_L,4,'',TRUE,Text002_L,0,0,FALSE,'',TRUE,TRUE);
+      CreateTender(CashRegisterSetup_PT,9,Text009_L,4,'',FALSE,Text002_L,0,2,FALSE,'',TRUE,TRUE);
+      CreateTender(CashRegisterSetup_PT,11,Text011_L,3,'',TRUE,Text002_L,0,0,TRUE,'',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,10,Text012_L,1,'USD',FALSE,Text002_L,0,0,FALSE,'',TRUE,TRUE);
+      CreateTender(CashRegisterSetup_PT,12,Text013_L,1,'CHF',FALSE,Text002_L,0,0,FALSE,'',TRUE,TRUE);
+      CreateTender(CashRegisterSetup_PT,13,Text014_L,6,'',TRUE,'',0,0,FALSE,'',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,14,Text015_L,3,'',FALSE,Text002_L,0,0,FALSE,'5',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,15,Text016_L,3,'',FALSE,Text002_L,0,0,FALSE,'13',FALSE,FALSE);
+      CreateTender(CashRegisterSetup_PT,16,Text017_L,3,'',FALSE,Text002_L,0,0,FALSE,'46',FALSE,FALSE);
+    END;
+
+    PROCEDURE CreateTender@1117300084(CashRegisterSetup_PT@1117300000 : Record 5053250;Tender_P@1117300002 : Integer;Description_P@1117300003 : Text[30];TenderGroup_P@1117300004 : Integer;Currency_P@1117300005 : Code[10];DeflaultTender_P@1117300006 : Boolean;GLAccount_P@1117300007 : Code[20];CardButton_P@1117300008 : Integer;VoucherButton_P@1117300009 : Integer;UniCard_P@1117300010 : Boolean;ReturnCode_P@1117300011 : Code[20];Overpay_P@1117300012 : Boolean;OpenDrawer_P@1117300014 : Boolean);
+    VAR
+      Tender_LT@1117300001 : Record 5053256;
+    BEGIN
+      Tender_LT.RESET();
+      Tender_LT.INIT();
+      Tender_LT.Tender := Tender_P;
+      Tender_LT.Branch := CashRegisterSetup_PT.Location;
+      Tender_LT.POS := CashRegisterSetup_PT.POS;
+      Tender_LT.Description := Description_P;
+      Tender_LT.Allowed := TRUE;
+      Tender_LT."Tender Group" := TenderGroup_P;
+      Tender_LT."Currency Code" := Currency_P;
+      Tender_LT."Default Tender Group" := DeflaultTender_P;
+      Tender_LT."G/L Account" := GLAccount_P;
+      IF (Tender_LT."Tender Group" = Tender_LT."Tender Group"::Voucher) AND NOT Tender_LT."Default Tender Group" THEN
+        Tender_LT."Unknown Voucher" := TRUE
+      ELSE
+        Tender_LT."Unknown Voucher" := FALSE;
+      Tender_LT."Tender-Card-Button" := CardButton_P;
+
+      // TC100252 +++
+      //Tender_LT."Tender-Voucher-Button" := VoucherButton_P;
+      // TC100252 ---
+
+      Tender_LT."EC-Cash Universal Card" := UniCard_P;
+      Tender_LT."EC-Cash Card Type" := ReturnCode_P;
+      Tender_LT."Overpay allowed" := Overpay_P;
+      Tender_LT."Open Drawer" := OpenDrawer_P;
+
+      IF NOT Tender_LT.INSERT(TRUE) THEN
+        Tender_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillTenderButtonSetup@1117300041(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      TenderButtonSetup_LT@1117300001 : Record 5053278;
+      Text001_L@1117300015 : TextConst 'DEU=5 Euro;ENU=5 Euro;ESP=5 Euro;FRA=5 Euro;ITA=5 Euro;DES=5 Euro;DEA=5 Euro';
+      Text002_L@1117300014 : TextConst 'DEU=10 Euro;ENU=10 Euro;ESP=10 Euro;FRA=10 Euro;ITA=10 Euro;DES=10 Euro;DEA=10 Euro';
+      Text003_L@1117300013 : TextConst 'DEU=20 Euro;ENU=20 Euro;ESP=20 Euro;FRA=20 Euro;ITA=20 Euro;DES=20 Euro;DEA=20 Euro';
+      Text004_L@1117300012 : TextConst 'DEU=50 Euro;ENU=50 Euro;ESP=50 Euro;FRA=50 Euro;ITA=50 Euro;DES=50 Euro;DEA=50 Euro';
+      Text005_L@1117300011 : TextConst 'DEU=100 Euro;ENU=100 Euro;ESP=100 Euro;FRA=100 Euro;ITA=100 Euro;DES=100 Euro;DEA=100 Euro';
+      Text006_L@1117300010 : TextConst 'DEU=200 Euro;ENU=200 Euro;ESP=200 Euro;FRA=200 Euro;ITA=200 Euro;DES=200 Euro;DEA=200 Euro';
+      Text007_L@1117300009 : TextConst 'DEU=500 Euro;ENU=500 Euro;ESP=500 Euro;FRA=500 Euro;ITA=500 Euro;DES=500 Euro;DEA=500 Euro';
+      Text010_L@1117300008 : TextConst 'DEU=5 ░;ENU=5 ░;ESP=5 ░;FRA=5 ░;ITA=5 ░;DES=5 ░;DEA=5 ░';
+      Text020_L@1117300007 : TextConst 'DEU=10 ░;ENU=10 ░;ESP=10 ░;FRA=10 ░;ITA=10 ░;DES=10 ░;DEA=10 ░';
+      Text030_L@1117300006 : TextConst 'DEU=20 ░;ENU=20 ░;ESP=20 ░;FRA=20 ░;ITA=20 ░;DES=20 ░;DEA=20 ░';
+      Text040_L@1117300005 : TextConst 'DEU=50 ░;ENU=50 ░;ESP=50 ░;FRA=50 ░;ITA=50 ░;DES=50 ░;DEA=50 ░';
+      Text050_L@1117300004 : TextConst 'DEU=100 ░;ENU=100 ░;ESP=100 ░;FRA=100 ░;ITA=100 ░;DES=100 ░;DEA=100 ░';
+      Text060_L@1117300003 : TextConst 'DEU=200 ░;ENU=200 ░;ESP=200 ░;FRA=200 ░;ITA=200 ░;DES=200 ░;DEA=200 ░';
+      Text070_L@1117300002 : TextConst 'DEU=500 ░;ENU=500 ░;ESP=500 ░;FRA=500 ░;ITA=500 ░;DES=500 ░;DEA=500 ░';
+    BEGIN
+      TenderButtonSetup_LT.RESET();
+      TenderButtonSetup_LT.SETRANGE(Tender,CashRegisterSetup_PT."Default Tender");
+      TenderButtonSetup_LT.DELETEALL(TRUE);
+
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text001_L,1,CashRegisterSetup_PT.Currency,5.0,1,Text010_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text002_L,1,CashRegisterSetup_PT.Currency,10.0,2,Text020_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text003_L,1,CashRegisterSetup_PT.Currency,20.0,3,Text030_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text004_L,1,CashRegisterSetup_PT.Currency,50.0,4,Text040_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text005_L,1,CashRegisterSetup_PT.Currency,100.0,5,Text050_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text006_L,1,CashRegisterSetup_PT.Currency,200.0,6,Text060_L,'');
+      CreateTenderButtonSetup(CashRegisterSetup_PT."Default Tender",Text007_L,1,CashRegisterSetup_PT.Currency,500.0,7,Text070_L,'');
+    END;
+
+    PROCEDURE CreateTenderButtonSetup@1117300049(Tender_P@1117300006 : Integer;Description_P@1117300005 : Text[30];Option_P@1117300004 : Integer;Currency_P@1117300003 : Code[10];Value_P@1117300001 : Decimal;ButtonNo_P@1117300008 : Integer;ButtonText1_P@1117300000 : Text[30];ButtonText2_P@1117300002 : Text[30]);
+    VAR
+      TenderButtonSetup_LT@1117300007 : Record 5053278;
+    BEGIN
+      TenderButtonSetup_LT.RESET();
+      TenderButtonSetup_LT.INIT();
+      TenderButtonSetup_LT.Tender := Tender_P;
+      TenderButtonSetup_LT.Currency := Currency_P;
+      TenderButtonSetup_LT.Value := Value_P;
+      TenderButtonSetup_LT.Type := Option_P;
+      TenderButtonSetup_LT.Description := Description_P;
+      TenderButtonSetup_LT."Button No." := ButtonNo_P;
+      TenderButtonSetup_LT."Button Caption" := ButtonText1_P;
+      TenderButtonSetup_LT."Button Caption 2" := ButtonText2_P;
+
+      IF NOT TenderButtonSetup_LT.INSERT(TRUE) THEN
+        TenderButtonSetup_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillDenomination@1117300053(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      Denomination_LT@1117300001 : Record 5053254;
+      Text001_L@1117300015 : TextConst 'DEU=5 Euro;ENU=5 Euro;ESP=5 Euro;FRA=5 Euro;ITA=5 Euro;DES=5 Euro;DEA=5 Euro';
+      Text002_L@1117300014 : TextConst 'DEU=10 Euro;ENU=10 Euro;ESP=10 Euro;FRA=10 Euro;ITA=10 Euro;DES=10 Euro;DEA=10 Euro';
+      Text003_L@1117300013 : TextConst 'DEU=20 Euro;ENU=20 Euro;ESP=20 Euro;FRA=20 Euro;ITA=20 Euro;DES=20 Euro;DEA=20 Euro';
+      Text004_L@1117300012 : TextConst 'DEU=50 Euro;ENU=50 Euro;ESP=50 Euro;FRA=50 Euro;ITA=50 Euro;DES=50 Euro;DEA=50 Euro';
+      Text005_L@1117300011 : TextConst 'DEU=100 Euro;ENU=100 Euro;ESP=100 Euro;FRA=100 Euro;ITA=100 Euro;DES=100 Euro;DEA=100 Euro';
+      Text006_L@1117300010 : TextConst 'DEU=200 Euro;ENU=200 Euro;ESP=200 Euro;FRA=200 Euro;ITA=200 Euro;DES=200 Euro;DEA=200 Euro';
+      Text007_L@1117300009 : TextConst 'DEU=500 Euro;ENU=500 Euro;ESP=500 Euro;FRA=500 Euro;ITA=500 Euro;DES=500 Euro;DEA=500 Euro';
+      Text010_L@1117300008 : TextConst 'DEU=1 Cent;ENU=1 Cent;ESP=1 Cent;FRA=1 Cent;ITA=1 Cent;DES=1 Cent;DEA=1 Cent';
+      Text020_L@1117300007 : TextConst 'DEU=2 Cent;ENU=2 Cent;ESP=2 Cent;FRA=2 Cent;ITA=2 Cent;DES=2 Cent;DEA=2 Cent';
+      Text030_L@1117300006 : TextConst 'DEU=5 Cent;ENU=5 Cent;ESP=5 Cent;FRA=5 Cent;ITA=5 Cent;DES=5 Cent;DEA=5 Cent';
+      Text040_L@1117300005 : TextConst 'DEU=10 Cent;ENU=10 Cent;ESP=10 Cent;FRA=10 Cent;ITA=10 Cent;DES=10 Cent;DEA=10 Cent';
+      Text050_L@1117300004 : TextConst 'DEU=20 Cent;ENU=20 Cent;ESP=20 Cent;FRA=20 Cent;ITA=20 Cent;DES=20 Cent;DEA=20 Cent';
+      Text060_L@1117300003 : TextConst 'DEU=50 Cent;ENU=50 Cent;ESP=50 Cent;FRA=50 Cent;ITA=50 Cent;DES=50 Cent;DEA=50 Cent';
+      Text070_L@1117300002 : TextConst 'DEU=1 Euro;ENU=1 Euro;ESP=1 Euro;FRA=1 Euro;ITA=1 Euro;DES=1 Euro;DEA=1 Euro';
+      GeneralLedgerSetup_LT@1117300016 : Record 98;
+      Text080_L@1117300017 : TextConst 'DEU=2 Euro;ENU=2 Euro;ESP=2 Euro;FRA=2 Euro;ITA=2 Euro;DES=2 Euro;DEA=2 Euro';
+      Text999_L@1117300018 : TextConst 'DEU=EUR;ENU=EUR;ESP=EUR;FRA=EUR;ITA=EUR;DES=EUR;DEA=EUR';
+    BEGIN
+      Denomination_LT.RESET();
+      Denomination_LT.SETRANGE(Tender,CashRegisterSetup_PT."Default Tender");
+      Denomination_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+      Denomination_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      Denomination_LT.DELETEALL(TRUE);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text001_L,1,CashRegisterSetup_PT.Currency,5.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text002_L,1,CashRegisterSetup_PT.Currency,10.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text003_L,1,CashRegisterSetup_PT.Currency,20.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text004_L,1,CashRegisterSetup_PT.Currency,50.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text005_L,1,CashRegisterSetup_PT.Currency,100.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text006_L,1,CashRegisterSetup_PT.Currency,200.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text007_L,1,CashRegisterSetup_PT.Currency,500.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text010_L,0,CashRegisterSetup_PT.Currency,0.01);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text020_L,0,CashRegisterSetup_PT.Currency,0.02);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text030_L,0,CashRegisterSetup_PT.Currency,0.05);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text040_L,0,CashRegisterSetup_PT.Currency,0.1);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text050_L,0,CashRegisterSetup_PT.Currency,0.2);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text060_L,0,CashRegisterSetup_PT.Currency,0.5);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text070_L,0,CashRegisterSetup_PT.Currency,1.0);
+      CreateDenomination(CashRegisterSetup_PT,CashRegisterSetup_PT."Default Tender",Text080_L,0,CashRegisterSetup_PT.Currency,2.0);
+    END;
+
+    PROCEDURE CreateDenomination@1117300051(CashRegisterSetup_PT@1117300000 : Record 5053250;Tender_P@1117300006 : Integer;Description_P@1117300005 : Text[30];Option_P@1117300004 : Integer;Currency_P@1117300003 : Code[10];Value_P@1117300001 : Decimal);
+    VAR
+      Denomination_LT@1117300007 : Record 5053254;
+    BEGIN
+      Denomination_LT.RESET();
+      Denomination_LT.INIT();
+      Denomination_LT.Tender := Tender_P;
+      Denomination_LT.Branch := CashRegisterSetup_PT.Location;
+      Denomination_LT.POS := CashRegisterSetup_PT.POS;
+      Denomination_LT.Currency := Currency_P;
+      Denomination_LT.Value := Value_P;
+      Denomination_LT.Type := Option_P;
+      Denomination_LT.Description := Description_P;
+      Denomination_LT.Usage := TRUE;
+
+      IF NOT Denomination_LT.INSERT(TRUE) THEN
+        Denomination_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillDiscountReason@1117300023();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Material;ENU=Material;ESP=Material;FRA=Material;ITA=Material;DES=Material;DEA=Material';
+      Text002_L@1117300001 : TextConst 'DEU=Nachlass;ENU=Reduce;ESP=Reducir;FRA=Remise;ITA=Ribasso;DES="Nachlass            ";DEA="Nachlass            "';
+      Text003_L@1117300002 : TextConst 'DEU=Reduce;ENU=Nachlass;ESP=reducir;FRA=réduire;ITA=ridurre;DES=Reduce;DEA=Reduce';
+      Text004_L@1117300005 : TextConst 'DEU=10%;ENU=10%;ESP=10%;FRA=10%;ITA=10%;DES=10%;DEA=10%';
+      Text005_L@1117300006 : TextConst 'DEU=20%;ENU=20%;ESP=20%;FRA=20%;ITA=20%;DES=20%;DEA=20%';
+      Text006_L@1117300008 : TextConst 'DEU=30%;ENU=30%;ESP=30%;FRA=30%;ITA=30%;DES=30%;DEA=30%';
+      Text007_L@1117300007 : TextConst 'DEU=50%;ENU=50%;ESP=50%;FRA=50%;ITA=50%;DES=50%;DEA=50%';
+      Text008_L@1117300009 : TextConst 'DEU=Sale 5%;ENU=Sale 5%;ESP=Sale 5%;FRA=Sale 5%;ITA=Sale 5%;DES=Sale 5%;DEA=Sale 5%';
+      Text009_L@1117300010 : TextConst 'DEU=Sale 15%;ENU=Sale 15%;ESP=Sale 15%;FRA=Sale 15%;ITA=Sale 15%;DES=Sale 15%;DEA=Sale 15%';
+      Text010_L@1117300011 : TextConst 'DEU=Aktionsrabatt;ENU=Campaign Discount;ESP=Aktionsrabatt;FRA=Aktionsrabatt;ITA=Aktionsrabatt;DES=Aktionsrabatt;DEA=Aktionsrabatt';
+      Text011_L@1117300012 : TextConst 'DEU=Aktion;ENU=Campaign;ESP=Acción;FRA=Action;ITA=Azione;DES=Aktion;DEA=Aktion';
+      Text012_L@1117300013 : TextConst 'DEU=Campaign;ENU=Aktion;ESP=campaña;FRA=campagne;ITA=campagna;DES=Campaign;DEA=Campaign';
+      Text013_L@1117300014 : TextConst 'DEU=Sale;ENU=Sale;ESP=Sale;FRA=Sale;ITA=Sale;DES=Sale;DEA=Sale';
+      Text014_L@1117300015 : TextConst 'DEU=Artikel ohne Preis;ENU=Item without price;ESP=Elemento sin precio;FRA=Article sans prix;ITA=Articolo senza prezzo;DES=Artikel ohne Preis;DEA=Artikel ohne Preis';
+      Text015_L@1117300016 : TextConst 'DEU=50░;ENU=50░;ESP=50░;FRA=50░;ITA=50░;DES=50░;DEA=50░';
+      Text016_L@1117300017 : TextConst 'DEU=100░;ENU=100░;ESP=100░;FRA=100░;ITA=100░;DES=100░;DEA=100░';
+      Text017_L@1117300018 : TextConst 'DEU=Rotpreis;ENU=Sale;ESP=Rotpreis;FRA=Rotpreis;ITA=Rotpreis;DES=Rotpreis;DEA=Rotpreis';
+      Text999_L@1117300003 : TextConst 'DEU=ENU;ENU=DEU;ESP=ENU;FRA=ENU;ITA=ITA;DES=ENU;DEA=ENU';
+      LanguageCode_L@1117300004 : Code[10];
+    BEGIN
+      CLEAR(LanguageCode_L);
+      LanguageCode_L := Text999_L;
+
+      CreateDiscountReason('1',Text001_L,0,5,2,1,FALSE,0,1,Text001_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'1','','','',0,LanguageCode_L,Text001_L,Text001_L,'');
+
+      CreateDiscountReason('10',Text002_L,0,0,0,2,FALSE,1,1,Text002_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'10','','','',0,LanguageCode_L,Text002_L,Text003_L,'');
+
+      CreateDiscountReason('100',Text004_L,0,10,0,1,FALSE,0,0,Text004_L,FALSE,'',0,FALSE,FALSE,'',TRUE,1);
+      CreatePOSTranslation(5053381,'100','','','',0,LanguageCode_L,Text004_L,Text004_L,'');
+
+      CreateDiscountReason('101',Text005_L,0,20,0,1,FALSE,0,0,Text005_L,FALSE,'',0,FALSE,FALSE,'',TRUE,2);
+      CreatePOSTranslation(5053381,'101','','','',0,LanguageCode_L,Text005_L,Text005_L,'');
+
+      CreateDiscountReason('11',Text008_L,0,5,0,3,FALSE,0,3,Text008_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'11','','','',0,LanguageCode_L,Text008_L,Text008_L,'');
+
+      CreateDiscountReason('12',Text009_L,0,15,0,3,FALSE,0,4,Text009_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'12','','','',0,LanguageCode_L,Text009_L,Text009_L,'');
+
+      CreateDiscountReason('15',Text002_L,0,0,0,1,FALSE,1,1,Text002_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'15','','','',0,LanguageCode_L,Text002_L,Text003_L,'');
+
+      CreateDiscountReason('2',Text010_L,0,3,0,2,FALSE,0,5,Text011_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'2','','','',0,LanguageCode_L,Text010_L,Text012_L,'');
+
+      CreateDiscountReason('3',Text013_L,0,25,0,2,FALSE,0,6,Text013_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'3','','','',0,LanguageCode_L,Text013_L,Text013_L,'');
+
+      CreateDiscountReason('4',Text014_L,0,0,0,1,FALSE,2,0,Text014_L,TRUE,'',0,FALSE,FALSE,'',FALSE,0);
+
+      CreateDiscountReason('50',Text015_L,0,0,0,1,FALSE,2,5,Text015_L,FALSE,'',50,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'50','','','',0,LanguageCode_L,Text015_L,Text015_L,'');
+
+      CreateDiscountReason('51',Text016_L,0,0,0,1,FALSE,2,6,Text016_L,FALSE,'',100,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'51','','','',0,LanguageCode_L,Text016_L,Text016_L,'');
+
+      CreateDiscountReason('52',Text017_L,0,0,0,1,FALSE,2,1,Text017_L,FALSE,'',0,FALSE,FALSE,'',FALSE,0);
+      CreatePOSTranslation(5053258,'52','','','',0,LanguageCode_L,Text017_L,Text013_L,'');
+    END;
+
+    PROCEDURE CreateDiscountReason@1117300085(Code_P@1117300001 : Code[10];Reason_P@1117300002 : Text[30];Max_P@1117300003 : Decimal;Discount_P@1117300004 : Decimal;PrintReason_P@1117300005 : Integer;Usage_P@1117300006 : Integer;Employee_P@1117300007 : Boolean;Type_P@1117300008 : Integer;ButtonNo_P@1117300009 : Integer;Caption_P@1117300010 : Text[30];WithoutPrice_P@1117300011 : Boolean;ReasonCode_P@1117300012 : Code[10];FixPrice_P@1117300013 : Decimal;GiveAway_P@1117300014 : Boolean;Text_P@1117300015 : Boolean;Caption2_P@1117300016 : Text[30];QuickDiscount_P@1117300017 : Boolean;QuickButtonNo_P@1117300018 : Integer);
+    VAR
+      DiscountReason_LT@1117300000 : Record 5053258;
+    BEGIN
+      DiscountReason_LT.RESET();
+      DiscountReason_LT.INIT();
+
+      DiscountReason_LT."Discount Code" := Code_P;
+      DiscountReason_LT."Discount Reason" := Reason_P;
+      DiscountReason_LT."Discount Maximum" := Max_P;
+      DiscountReason_LT."Discount %" := Discount_P;
+      DiscountReason_LT."Print Discount Reason" := PrintReason_P;
+      DiscountReason_LT."Discount Usage" := Usage_P;
+      DiscountReason_LT."Employee Discount" := Employee_P;
+      DiscountReason_LT."Price Change Type" := Type_P;
+      DiscountReason_LT."Button No." := ButtonNo_P;
+      DiscountReason_LT."Button Caption" := Caption_P;
+      DiscountReason_LT."Item without Price" := WithoutPrice_P;
+      DiscountReason_LT."Reason Code" := ReasonCode_P;
+      DiscountReason_LT."Fix Price" := FixPrice_P;
+      DiscountReason_LT."Give away" := GiveAway_P;
+      DiscountReason_LT."Text register" := Text_P;
+      DiscountReason_LT."Button Caption 2" := Caption2_P;
+      IF NOT DiscountReason_LT.INSERT(TRUE) THEN
+        DiscountReason_LT.MODIFY(TRUE);
+
+      // TC100009
+      // Fkt. CreateQuickDiscountReason entfernt
+    END;
+
+    PROCEDURE FillPOSService@1117300028();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Reparatur;ENU=Repair;ESP=reparación;FRA=réparation;ITA=riparazione;DES=Reparatur;DEA=Reparatur';
+      Text002_L@1117300001 : TextConst 'DEU=Repair;ENU=Reparatur;ESP=reparación;FRA=réparation;ITA=riparazione;DES=Repair;DEA=Repair';
+      Text003_L@1117300002 : TextConst 'DEU=Änderung;ENU=Modification;ESP=cambio;FRA=changement;ITA=cambiamento;DES=Änderung;DEA=Änderung';
+      Text004_L@1117300003 : TextConst 'DEU=Modification;ENU=Änderung;ESP=modificación;FRA=modification;ITA=modifica;DES=Modification;DEA=Modification';
+      Text005_L@1117300005 : TextConst 'DEU=6955;ENU=6955;ESP=6955;FRA=6955;ITA=6955;DES=6955;DEA=6955';
+      Text006_L@1117300006 : TextConst 'DEU=VAT19;ENU=VAT19;ESP=VAT19;FRA=VAT19;ITA=VAT19;DES=VAT19;DEA=VAT19';
+      Text999_L@1117300004 : TextConst 'DEU=ENU;ENU=DEU;ESP=ENU;FRA=ENU;ITA=ITA;DES=ENU;DEA=ENU';
+      LanguageCode_L@1117300007 : Code[10];
+    BEGIN
+      CLEAR(LanguageCode_L);
+      LanguageCode_L := Text999_L;
+
+      CreatePOSService('01',Text001_L,'',Text005_L,0,1,TRUE,Text006_L,0,1,Text001_L,'');
+      CreatePOSTranslation(5053267,'01','','','',0,LanguageCode_L,Text001_L,Text002_L,'');
+
+      CreatePOSService('02',Text003_L,'',Text005_L,15,1,FALSE,Text006_L,0,2,Text003_L,'');
+      CreatePOSTranslation(5053267,'02','','','',0,LanguageCode_L,Text003_L,Text004_L,'');
+    END;
+
+    PROCEDURE CreatePOSService@1117300029(Code_P@1117300002 : Code[10];Function_P@1117300001 : Text[30];Dimension_P@1117300003 : Code[10];GLAccount_P@1117300004 : Code[10];Option_P@1117300005 : Integer;Type_P@1117300006 : Integer;Text_P@1117300007 : Boolean;VAT_P@1117300008 : Code[10];Price_P@1117300009 : Decimal;ButtonNo_P@1117300010 : Integer;Caption_P@1117300011 : Text[30];Caption2_P@1117300012 : Text[30]);
+    VAR
+      POSService_LT@1117300000 : Record 5053267;
+    BEGIN
+      POSService_LT.RESET();
+      POSService_LT.INIT();
+      POSService_LT.Code := Code_P;
+      POSService_LT."Function" := Function_P;
+      POSService_LT."Shortcut Dimension 1 Code" := Dimension_P;
+      POSService_LT.Account := GLAccount_P;
+      POSService_LT.Option := Option_P;
+      POSService_LT."Account Type" := Type_P;
+      POSService_LT."Look for Description" := Text_P;
+      POSService_LT."VAT Prod. Posting Group" := VAT_P;
+      POSService_LT.Price := Price_P;
+      POSService_LT."Button No." := ButtonNo_P;
+      POSService_LT."Button Caption" := Caption_P;
+      POSService_LT."Button Caption 2" := Caption2_P;
+      IF NOT POSService_LT.INSERT(TRUE) THEN
+        POSService_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE FillCAB@1117300030();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Büro;ENU=Office;ESP=oficina;FRA=bureau;ITA=ufficio;DES=Büro;DEA=Büro';
+      Text002_L@1117300001 : TextConst 'DEU=Office;ENU=Büro;ESP=oficina;FRA=bureau;ITA=ufficio;DES=Office;DEA=Office';
+      Text003_L@1117300002 : TextConst 'DEU=4930;ENU=4930;ESP=4930;FRA=4930;ITA=4930;DES=4930;DEA=4930';
+      Text004_L@1117300003 : TextConst 'DEU=Porto;ENU=Postage;ESP=franqueo;FRA=affranchissement;ITA=affrancatura;DES=Porto;DEA=Porto';
+      Text005_L@1117300004 : TextConst 'DEU=Postage;ENU=Porto;ESP=franqueo;FRA=affranchissement;ITA=affrancatura;DES=Postage;DEA=Postage';
+      Text006_L@1117300005 : TextConst 'DEU=4910;ENU=4910;ESP=4910;FRA=4910;ITA=4910;DES=4910;DEA=4910';
+      Text007_L@1117300006 : TextConst 'DEU=Reise;ENU=Travel;ESP=viajes;FRA=Voyage;ITA=viaggio;DES=Reise;DEA=Reise';
+      Text008_L@1117300007 : TextConst 'DEU=Travel;ENU=Reise;ESP=viajes;FRA=Voyage;ITA=viaggio;DES=Travel;DEA=Travel';
+      Text009_L@1117300008 : TextConst 'DEU=4600;ENU=4600;ESP=4600;FRA=4600;ITA=4600;DES=4600;DEA=4600';
+      Text010_L@1117300009 : TextConst 'DEU=Tanken;ENU=Fuel;ESP=repostar;FRA=se ravitailler en carburant;ITA=rifornire di carburante;DES=Tanken;DEA=Tanken';
+      Text011_L@1117300010 : TextConst 'DEU=Fuel;ENU=Tanken;ESP=combustible;FRA=carburant;ITA=carburante;DES=Fuel;DEA=Fuel';
+      Text012_L@1117300011 : TextConst 'DEU=4500;ENU=4500;ESP=4500;FRA=4500;ITA=4500;DES=4500;DEA=4500';
+      Text999_L@1117300012 : TextConst 'DEU=ENU;ENU=DEU;ESP=ENU;FRA=ENU;ITA=ITA;DES=ENU;DEA=ENU';
+      LanguageCode_L@1117300013 : Code[10];
+    BEGIN
+      CLEAR(LanguageCode_L);
+      LanguageCode_L := Text999_L;
+
+      CreateCAB('01',Text001_L,Text003_L,FALSE,'',1,Text001_L,'',FALSE);
+      CreatePOSTranslation(5053303,'01','','','',0,LanguageCode_L,Text001_L,Text002_L,'');
+
+      CreateCAB('02',Text004_L,Text006_L,FALSE,'',2,Text004_L,'',FALSE);
+      CreatePOSTranslation(5053303,'02','','','',0,LanguageCode_L,Text004_L,Text005_L,'');
+
+      CreateCAB('03',Text007_L,Text009_L,FALSE,'',3,Text007_L,'',FALSE);
+      CreatePOSTranslation(5053303,'03','','','',0,LanguageCode_L,Text007_L,Text008_L,'');
+
+      CreateCAB('04',Text010_L,Text012_L,FALSE,'',4,Text010_L,'',FALSE);
+      CreatePOSTranslation(5053303,'04','','','',0,LanguageCode_L,Text010_L,Text011_L,'');
+    END;
+
+    PROCEDURE CreateCAB@1117300031(Code_P@1117300001 : Code[10];Description_P@1117300002 : Text[30];GLAccount_P@1117300003 : Code[10];Text_P@1117300004 : Boolean;JournalText_P@1117300005 : Text[30];ButtonNo_P@1117300006 : Integer;Caption_P@1117300007 : Text[30];Caption2_P@1117300008 : Text[30];Blocked_P@1117300009 : Boolean);
+    VAR
+      CABAccounts_LT@1117300000 : Record 5053303;
+    BEGIN
+      CABAccounts_LT.RESET();
+      CABAccounts_LT.INIT();
+      CABAccounts_LT.Code := Code_P;
+      CABAccounts_LT.Description := Description_P;
+      CABAccounts_LT."G/L Account" := GLAccount_P;
+      CABAccounts_LT."Added Text" := Text_P;
+      CABAccounts_LT."Journal Text" := JournalText_P;
+      CABAccounts_LT."Button No." := ButtonNo_P;
+      CABAccounts_LT."Button Caption" := Caption_P;
+      CABAccounts_LT."Button Caption 2" := Caption2_P;
+      CABAccounts_LT.Blocked := Blocked_P;
+      IF NOT CABAccounts_LT.INSERT(TRUE) THEN
+        CABAccounts_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE CreateVouchers@1117300034();
+    VAR
+      Voucher_LT@1117300000 : Record 5053259;
+      POSSetup_LT@1117300001 : Record 5053260;
+      NoSeriesMgmt_LC@1117300003 : Codeunit 396;
+      Count_L@1117300002 : Integer;
+      VoucherSetup_LT@1117300004 : Record 5053262;
+    BEGIN
+      POSSetup_LT.RESET();
+      POSSetup_LT.GET();
+      CLEAR(Count_L);
+      POSSetup_LT.TESTFIELD("No. Series Voucher");
+
+      IF NOT VoucherSetup_LT.GET() THEN BEGIN
+        VoucherSetup_LT.INIT();
+        VoucherSetup_LT.INSERT(TRUE);
+      END;
+
+      FOR Count_L := 1 TO 100 DO BEGIN
+        Voucher_LT.INIT;
+        Voucher_LT.VALIDATE("Voucher No.",NoSeriesMgmt_LC.GetNextNo(POSSetup_LT."No. Series Voucher",TODAY,TRUE));
+        Voucher_LT.State := Voucher_LT.State::frei;
+        Voucher_LT.INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE FillPOSReportSelection@1117300037();
+    BEGIN
+      CreatePOSReportSelection(1,1,5053256);
+      CreatePOSReportSelection(2,1,5053260);
+      CreatePOSReportSelection(3,1,5053256);
+      CreatePOSReportSelection(4,1,5053254);
+    END;
+
+    PROCEDURE CreatePOSReportSelection@1117300038(Usuage_P@1117300000 : Integer;Sequence_P@1117300001 : Integer;ReportID_P@1117300002 : Integer);
+    VAR
+      ReportSelectionPOS_LT@1117300003 : Record 5053312;
+    BEGIN
+      ReportSelectionPOS_LT.RESET();
+      ReportSelectionPOS_LT.INIT();
+      ReportSelectionPOS_LT.Usage := Usuage_P;
+      ReportSelectionPOS_LT.Sequence := Sequence_P;
+      ReportSelectionPOS_LT."Report ID" := ReportID_P;
+      ReportSelectionPOS_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE ClearPOS@1117300024();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      Denomination_LT@1117300001 : Record 5053254;
+      Tender_LT@1117300002 : Record 5053256;
+      DiscountReason_LT@1117300003 : Record 5053258;
+      POSSetup_LT@1117300004 : Record 5053260;
+      POSService_LT@1117300005 : Record 5053267;
+      CABAccounts_LT@1117300006 : Record 5053303;
+      Cashier_LT@1117300007 : Record 5053305;
+      ReportSelectionPOS_LT@1117300008 : Record 5053312;
+      POSProcess_LT@1117300010 : Record 5053253;
+      POSTranslation_LT@1117300011 : Record 5053396;
+      Voucher_LT@1117300012 : Record 5053259;
+      VoucherCashed_LT@1117300013 : Record 5053263;
+      GenJournalLog_LT@1117300014 : Record 5053310;
+      TenderButtonSetup_LT@1117300016 : Record 5053278;
+      POSProtocolLine_LT@1117300017 : Record 5053511;
+      POSProtocolLineArchive_LT@1117300018 : Record 5053512;
+      POSCountingHeader_LT@1117300019 : Record 5053283;
+      POSCountingHeader_Trans_LT@1117300020 : Record 5053285;
+      POSCountingLine_Trans_LT@1117300021 : Record 5053286;
+      POSReceiptLine_Trans_LT@1117300023 : Record 5053370;
+      POSReceipt_Trans_LT@1117300024 : Record 5053371;
+      ReceiptRoll_Trans_LT@1117300025 : Record 5053373;
+      DataTransferXml_LT@1117300027 : Record 5053550;
+      DataTransferXmlArchive_LT@1117300028 : Record 5053551;
+      POSProcess_Trans_LT@1117300029 : Record 5053372;
+      ECCashCardMapping_LT@72300 : Record 5053580;
+      ReceiptSlip_LT@1117300030 : Record 5053292;
+      ReceiptSlipTrans_LT@1117300022 : Record 5053293;
+      VoucherCardSetup_LT@50000 : Record 5053536;
+    BEGIN
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.DELETEALL(TRUE);
+      Denomination_LT.RESET();
+      Denomination_LT.DELETEALL(TRUE);
+      Tender_LT.RESET();
+      Tender_LT.DELETEALL(TRUE);
+      ECCashCardMapping_LT.RESET();
+      ECCashCardMapping_LT.DELETEALL(TRUE);
+      DiscountReason_LT.RESET();
+      DiscountReason_LT.DELETEALL(TRUE);
+      POSSetup_LT.RESET();
+      POSSetup_LT.DELETEALL(TRUE);
+      POSService_LT.RESET();
+      POSService_LT.DELETEALL(TRUE);
+      CABAccounts_LT.RESET();
+      CABAccounts_LT.DELETEALL(TRUE);
+      Cashier_LT.RESET();
+      Cashier_LT.DELETEALL(TRUE);
+      ReportSelectionPOS_LT.RESET();
+      ReportSelectionPOS_LT.DELETEALL(TRUE);
+      // TC100009 +++
+      // Tabelle gelöscht
+      //ActionQuickDiscountReason_LT.RESET();
+      //ActionQuickDiscountReason_LT.DELETEALL(TRUE);
+      // TC100009 ---
+      POSTranslation_LT.RESET();
+      POSTranslation_LT.DELETEALL(TRUE);
+      POSProcess_LT.RESET();
+      POSProcess_LT.DELETEALL(TRUE);
+      GenJournalLog_LT.RESET();
+      GenJournalLog_LT.DELETEALL(TRUE);
+      TenderButtonSetup_LT.RESET();
+      TenderButtonSetup_LT.DELETEALL(TRUE);
+      POSProtocolLine_LT.RESET();
+      POSProtocolLine_LT.DELETEALL(TRUE);
+      POSProtocolLineArchive_LT.RESET();
+      POSProtocolLineArchive_LT.DELETEALL(TRUE);
+      POSCountingHeader_LT.RESET();
+      POSCountingHeader_LT.DELETEALL(TRUE);
+      POSCountingHeader_Trans_LT.RESET();
+      POSCountingHeader_Trans_LT.DELETEALL(TRUE);
+      POSCountingLine_Trans_LT.RESET();
+      POSCountingLine_Trans_LT.DELETEALL(TRUE);
+      POSReceiptLine_Trans_LT.RESET();
+      POSReceiptLine_Trans_LT.DELETEALL(TRUE);
+      POSReceipt_Trans_LT.RESET();
+      POSReceipt_Trans_LT.DELETEALL(TRUE);
+      ReceiptRoll_Trans_LT.RESET();
+      ReceiptRoll_Trans_LT.DELETEALL(TRUE);
+
+      // TC100213 +++
+      //ForCurrTenderEntry_Trans_LT.RESET();
+      //ForCurrTenderEntry_Trans_LT.DELETEALL(TRUE);
+      // TC100213 ---
+
+      DataTransferXml_LT.RESET();
+      DataTransferXml_LT.DELETEALL(TRUE);
+      DataTransferXmlArchive_LT.RESET();
+      DataTransferXmlArchive_LT.DELETEALL(TRUE);
+      POSProcess_Trans_LT.RESET();
+      POSProcess_Trans_LT.DELETEALL(TRUE);
+
+      ReceiptSlip_LT.DELETEALL(TRUE);
+      ReceiptSlipTrans_LT.DELETEALL(TRUE);
+      VoucherCardSetup_LT.DELETEALL(TRUE); // TC100301
+    END;
+
+    PROCEDURE InitCRONUSPOS@1117300032();
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Wollen Sie die CRONUS-Kasse initialisieren?;ENU=Do you want to initialize the CRONUS POS?;ESP=¿Quieres inicializar el CRONUS-checkout?;FRA=Voulez-vous initialiser le CRONUS-caisse?;ITA=Vuoi inizializzare il CRONUS-out?;DES=Wollen Sie die CRONUS-Kasse initialisieren?;DEA=Wollen Sie die CRONUS-Kasse initialisieren?';
+      Text002_L@1117300002 : TextConst 'DEU=Achtung! Alle Kassendaten werden gelöscht! Fortfahren?;ENU=Attention! All POS data is deleted! Continue?;ESP=¡Precaución!;FRA=Attention!;ITA=Attenzione!;DES=Achtung! Alle Kassendaten werden gelöscht! Fortfahren?;DEA=Achtung! Alle Kassendaten werden gelöscht! Fortfahren?';
+      Text003_L@1117300003 : TextConst 'DEU=CRONUS Kasse wurde eingerichtet!;ENU=CRONUS POS was set up!;ESP=CRONUS fondo se creó!;FRA=fonds Cronos a été mis en place!;ITA=Fondo CRONUS è stato istituito!;DES=CRONUS Kasse wurde eingerichtet!;DEA=CRONUS Kasse wurde eingerichtet!';
+      POSProcess_LT@1117300000 : Record 5053253;
+      PasswordDialog_LP@1117300004 : Page 5053530;
+      ConfirmMessage_L@1117300007 : Text;
+      PasswordVerified_L@1117300005 : Boolean;
+      Text004_L@1117300006 : TextConst 'DEU=Das eingegebene Passwort ist falsch.;ENU=The password you entered is incorrect.;ESP=La contraseña introducida es incorrecta.;FRA=Le mot de passe saisi est incorrect.;ITA=La password immessa non è corretta.;DES=Das eingegebene Passwort ist falsch.;DEA=Das eingegebene Passwort ist falsch.';
+      Text005_L@1117300008 : TextConst 'DEU=Da bereits Kassenvorgänge vorhanden sind, ist für CRONUS Kasse initialisieren ein Passwort erforderlich. Fortfahren?;ENU=Since pos processes are already present, a password is required to initialize the CRONUS POS. Continue?;ESP=Dado que los procesos de punto de venta ya están presentes, se requiere una contraseña para inicializar el CRONUS POS. ¿Continuar?;FRA=Puisque les processus pos sont déjà présents, un mot de passe est nécessaire pour initialiser le CRONUS POS. Continuer?;ITA=Dal momento che i processi pos sono già presenti, è necessaria una password per inizializzare il CRONUS POS. Proseguire?;DES=Da bereits Kassenvorgänge vorhanden sind, ist für CRONUS Kasse initialisieren ein Passwort erforderlich. Fortfahren?;DEA=Da bereits Kassenvorgänge vorhanden sind, ist für CRONUS Kasse initialisieren ein Passwort erforderlich. Fortfahren?';
+      ChangeLog_LC@50000 : Codeunit 5053327;
+    BEGIN
+      IF POSProcess_LT.FINDFIRST THEN BEGIN
+        IF CONFIRM(Text005_L,FALSE) THEN BEGIN
+          PasswordDialog_LP.SetPassword('');
+          IF PasswordDialog_LP.RUNMODAL = ACTION::OK THEN BEGIN
+            IF PasswordDialog_LP.GetPassword() = 'BE.POS' THEN
+              PasswordVerified_L := TRUE
+            ELSE
+              MESSAGE(Text004_L);
+          END;
+        END;
+      END ELSE BEGIN
+        IF CONFIRM(Text001_L,FALSE) THEN
+          PasswordVerified_L := TRUE;
+      END;
+
+      IF PasswordVerified_L THEN BEGIN
+        IF CONFIRM(Text002_L,FALSE) THEN BEGIN
+          CreateNoSerie();
+          SetDirectPostGLAccount();
+          CreateCRONUSPOS();
+          MESSAGE(Text003_L);
+        END;
+      END;
+
+      // TC100290 +++
+      ChangeLog_LC.LogActivate;
+      // TC100290 ---
+    END;
+
+    PROCEDURE InitOfflinePOSSetup@1117300046();
+    VAR
+      Text001_L@1117300005 : TextConst 'DEU=BONDATEN;ENU=BONDATEN;ESP=BONDATEN;FRA=BONDATEN;ITA=BONDATEN;DES=BONDATEN;DEA=BONDATEN';
+      Text002_L@1117300004 : TextConst 'DEU=B000001;ENU=B000001;ESP=B000001;FRA=B000001;ITA=B000001;DES=B000001;DEA=B000001';
+      Text003_L@1117300003 : TextConst 'DEU=B000000;ENU=B000000;ESP=B000000;FRA=B000000;ITA=B000000;DES=B000000;DEA=B000000';
+      Text004_L@1117300002 : TextConst 'DEU=IMPORT;ENU=IMPORT;ESP=IMPORT;FRA=IMPORT;ITA=IMPORT;DES=IMPORT;DEA=IMPORT';
+      Text005_L@1117300001 : TextConst 'DEU=I000001;ENU=I000001;ESP=I000001;FRA=I000001;ITA=I000001;DES=I000001;DEA=I000001';
+      Text006_L@1117300000 : TextConst 'DEU=I000000;ENU=I000000;ESP=I000000;FRA=I000000;ITA=I000000;DES=I000000;DEA=I000000';
+      POSSetup_LT@1117300006 : Record 5053260;
+      Text007_L@1117300007 : TextConst 'DEU=c:\kasse\;ENU=c:\kasse\;ESP=C: \ Pedido \;FRA=C: \ Commander \;ITA=C: \ Checkout \;DES=C:\Kasse\;DEA=C:\Kasse\';
+      Text010_L@1117300010 : TextConst 'DEU=c:\kasse\journal.txt;ENU=c:\kasse\journal.txt;ESP=C: \ Pedido \ Journal.txt;FRA=C: \ Commander \ Journal.TXT;ITA=C: \ Checkout \ Journal.txt;DES=C:\Kasse\Journal.txt;DEA=C:\Kasse\Journal.txt';
+      NoSeries_LT@1117300012 : Record 308;
+      NoSeriesLine_LT@1117300011 : Record 309;
+      Resources_LC@1117300013 : Codeunit 5053332;
+      WcfManagement_LC@50000 : Codeunit 5053540;
+    BEGIN
+      POSSetup_LT.RESET();
+      InsertPOSRollCenter();
+
+      IF POSSetup_LT.GET() THEN
+        EXIT;
+
+      POSSetup_LT.INIT();
+      POSSetup_LT.Key := '';
+
+      // TC100090 +++
+      //POSSetup_LT."Is POS Database" := FALSE;
+      POSSetup_LT."Is POS Database" := TRUE;
+      // TC100090 ---
+
+      POSSetup_LT."No. Series Import Register" := Text004_L;
+      POSSetup_LT."INI Path" := Text007_L;
+      POSSetup_LT."Electronic Register" := Text010_L;
+      // TC100079 +++
+      POSSetup_LT."WCF Base Address" := WcfManagement_LC.GetDefaultBaseAddress();
+      // TC100079 ---
+      POSSetup_LT.INSERT();
+
+      NoSeries_LT.RESET();
+      NoSeries_LT.INIT();
+      NoSeries_LT.Code := Text001_L;
+      NoSeries_LT."Default Nos." := TRUE;
+      NoSeries_LT."Manual Nos." := TRUE;
+      IF NoSeries_LT.INSERT() THEN;
+
+      NoSeriesLine_LT.RESET();
+      NoSeriesLine_LT."Series Code" := Text001_L;
+      NoSeriesLine_LT."Line No." := 10000;
+      NoSeriesLine_LT."Starting No." := Text002_L;
+      NoSeriesLine_LT."Last No. Used" := Text003_L;
+      IF NoSeriesLine_LT.INSERT() THEN;
+
+      NoSeries_LT.RESET();
+      NoSeries_LT.INIT();
+      NoSeries_LT.Code := Text004_L;
+      NoSeries_LT."Default Nos." := TRUE;
+      NoSeries_LT."Manual Nos." := FALSE;
+      IF NoSeries_LT.INSERT() THEN;
+
+      NoSeriesLine_LT.RESET();
+      NoSeriesLine_LT."Series Code" := Text004_L;
+      NoSeriesLine_LT."Line No." := 10000;
+      NoSeriesLine_LT."Starting No." := Text005_L;
+      NoSeriesLine_LT."Last No. Used" := Text006_L;
+      IF NoSeriesLine_LT.INSERT() THEN;
+      Resources_LC.InsertAddIn();
+    END;
+
+    PROCEDURE InsertPOSRollCenter@1117300058();
+    VAR
+      Profile_LT@1117300000 : Record 2000000072;
+      Text001_L@1117300002 : TextConst 'DEU=POS Kassierer-Rollencenter;ENU=POS cashier role center;ESP=Centro de funciones del cajero POS;FRA=POS Caisse Role Center;ITA=POS Cassiere Role Center;DES=POS Kassierer-Rollencenter;DEA=POS Kassierer-Rollencenter';
+      Text002_L@1117300001 : TextConst 'DEU=Kassierer;ENU=Cashier;ESP=cajero;FRA=caissier;ITA=cassiere;DES=Kassierer;DEA=Kassierer';
+    BEGIN
+      // @InsertPOSRollCenter();
+
+      Profile_LT.RESET();
+      Profile_LT.MODIFYALL("Default Role Center",FALSE);
+
+      Profile_LT.RESET();
+      Profile_LT.INIT();
+      Profile_LT."Profile ID" := Text002_L;
+      Profile_LT.Description := Text001_L;
+      Profile_LT."Role Center ID" := 5053295;
+      Profile_LT."Default Role Center" := TRUE;
+      Profile_LT."Disable Personalization" := FALSE;
+      IF NOT Profile_LT.INSERT() THEN
+        Profile_LT.MODIFY();
+    END;
+
+    PROCEDURE CreateVoucherCardSetup@5079204(CashRegisterSetup_PT@5079200 : Record 5053250);
+    VAR
+      VoucherCardSetup_LT@5079201 : Record 5053536;
+    BEGIN
+      // TC100177
+
+      VoucherCardSetup_LT.INIT();
+      VoucherCardSetup_LT.Location := CashRegisterSetup_PT.Location;
+      VoucherCardSetup_LT.POS := CashRegisterSetup_PT.POS;
+      VoucherCardSetup_LT.INSERT();
+    END;
+
+    BEGIN
+    {
+      TC100001
+      TC100006
+      TC100009
+      TC100042
+      TC100043
+      TC100079
+      TC100090
+      TC100151
+      TC100177
+      TC100207
+      TC100210
+      TC100213
+      TC100252
+      TC100290
+      TC100293
+      TC100301
+    }
+    END.
+  }
+}
+

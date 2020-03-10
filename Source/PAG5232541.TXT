@@ -1,0 +1,606 @@
+﻿OBJECT Page 5232541 Sales Order Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufsauftragsstatistik;
+               ENU=Order Statistic];
+    SourceTable=Table5079411;
+    SourceTableView=SORTING(Document No.,Sell-to Customer No.);
+    PageType=Worksheet;
+    OnFindRecord=VAR
+                   Found_L@1140000 : Boolean;
+                 BEGIN
+                   SOStatTmp_GT.COPY(Rec);
+                   Found_L := SOStatTmp_GT.FIND(Which);
+                   Rec := SOStatTmp_GT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1140000 : Integer;
+                 BEGIN
+                   SOStatTmp_GT.COPY(Rec);
+                   ResultSteps_L := SOStatTmp_GT.NEXT(Steps);
+                   Rec := SOStatTmp_GT;
+
+                   IF ResultSteps_L = 0 THEN
+                     CalcValues;
+
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcValues;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140038 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Verkaufsauftragsstatistik;
+                                 ENU=&Order Statistic] }
+      { 1140100 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Verkaufsauftrag;
+                                 ENU=Show Order];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesHeader_LT@1140000 : Record 36;
+                               BEGIN
+                                 SalesHeader_LT.RESET;
+                                 SalesHeader_LT.SETRANGE("Document Type","Document Type");
+                                 SalesHeader_LT.SETRANGE("No.","Document No.");
+                                 PAGE.RUNMODAL(PAGE::"Fashion Sales Order",SalesHeader_LT);
+                               END;
+                                }
+      { 1140101 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsauftragszeilen;
+                                 ENU=Show Order Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SourceDocLine;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesLine_LT@1140000 : Record 37;
+                               BEGIN
+                                 SalesLine_LT.RESET;
+                                 SalesLine_LT.SETCURRENTKEY("No.","Variant Code","Location Code","Shipment Date",Type,"Latest Shipment Date");
+                                 SalesLine_LT.SETRANGE("Document Type","Document Type");
+                                 SalesLine_LT.SETRANGE("Document No.","Document No.");
+                                 SalesLine_LT.SETRANGE("Sell-to Customer No.","Sell-to Customer No.");
+                                 SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+                                 SalesLine_LT.SETRANGE("No.","No.");
+                                 SalesLine_LT.SETRANGE(Colour,Colour);
+                                 SalesLine_LT.SETRANGE("Size Run","Size Run");
+                                 PAGE.RUNMODAL(PAGE::"Sales Orders",SalesLine_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 1140011;2;Field     ;
+                SourceExpr="Sell-to Customer No." }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Sell-to Customer Name" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Bill-to Customer No.";
+                Visible=FALSE }
+
+    { 1140090;2;Field     ;
+                SourceExpr="Ship-to Code" }
+
+    { 1140088;2;Field     ;
+                SourceExpr="Ship-to Country/Region Code" }
+
+    { 1140086;2;Field     ;
+                SourceExpr="Agent No." }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Order Season" }
+
+    { 1140061;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1140055;2;Field     ;
+                SourceExpr="Shipment Date" }
+
+    { 1140057;2;Field     ;
+                SourceExpr="Latest Shipment Date" }
+
+    { 1140059;2;Field     ;
+                SourceExpr="Cancel Reason Code" }
+
+    { 1140084;2;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 1140005;2;Field     ;
+                SourceExpr="No." }
+
+    { 1140036;2;Field     ;
+                SourceExpr="No. 2";
+                Visible=FALSE }
+
+    { 1140032;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 1140030;2;Field     ;
+                SourceExpr=Brand }
+
+    { 1140007;2;Field     ;
+                SourceExpr=Colour }
+
+    { 1140034;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 1140015;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 1140017;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=Quantity }
+
+    { 1140065;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY)" }
+
+    { 1140051;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity Outst. Order" }
+
+    { 1140077;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY) Outst. Order" }
+
+    { 1140019;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity Canceled" }
+
+    { 1140069;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY) Canceled" }
+
+    { 1140021;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity Shipped" }
+
+    { 1140071;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY) Shipped" }
+
+    { 1140023;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity Invoiced" }
+
+    { 1140073;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY) Invoiced" }
+
+    { 1140025;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Whs. Shipment" }
+
+    { 1140075;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Amount (LCY)  in Whs. Shipm." }
+
+    { 1140001;1;Group     ;
+                CaptionML=[DEU=Summe;
+                           ENU=Total] }
+
+    { 1900075601;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1902933701;3;Group  ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total] }
+
+    { 1140039;4;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityTotal_G;
+                Editable=FALSE }
+
+    { 1140068;4;Field     ;
+                CaptionML=[DEU=Betrag (MW);
+                           ENU=Amount (LCY)];
+                BlankZero=Yes;
+                SourceExpr=AmountLCYTotal_G;
+                Editable=FALSE }
+
+    { 1900774201;3;Group  ;
+                CaptionML=[DEU=Rest Auftrag;
+                           ENU=Outst. Order] }
+
+    { 1140054;4;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=OutstQuantityOrder_G;
+                Editable=FALSE }
+
+    { 1140083;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=AmountLCYOutstOrder_G;
+                Editable=FALSE }
+
+    { 1907721901;3;Group  ;
+                CaptionML=[DEU=Storniert;
+                           ENU=Canceled] }
+
+    { 1140041;4;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityCanceled_G;
+                Editable=FALSE }
+
+    { 1140079;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=AmountLCYCanceled_G;
+                Editable=FALSE }
+
+    { 1903327801;3;Group  ;
+                CaptionML=[DEU=Geliefert;
+                           ENU=Shipped] }
+
+    { 1140044;4;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityShipped_G;
+                Editable=FALSE }
+
+    { 1140080;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=AmountLCYShipped_G;
+                Editable=FALSE }
+
+    { 1903386401;3;Group  ;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced] }
+
+    { 1140046;4;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityInvoiced_G;
+                Editable=FALSE }
+
+    { 1140081;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=AmountLCYInvoiced_G;
+                Editable=FALSE }
+
+    { 1904174601;3;Group  ;
+                CaptionML=[DEU=WA;
+                           ENU=Whs. Ship.] }
+
+    { 1140048;4;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityInWhsShipm_G;
+                Editable=FALSE }
+
+    { 1140082;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=AmountLCYInWhsShipm_G;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      SOStatTmp_GT@1140000 : TEMPORARY Record 5079411;
+      QuantityTotal_G@1140001 : Decimal;
+      QuantityCanceled_G@1140002 : Decimal;
+      QuantityShipped_G@1140003 : Decimal;
+      QuantityInvoiced_G@1140004 : Decimal;
+      QuantityInWhsShipm_G@1140005 : Decimal;
+      OutstQuantityOrder_G@1140006 : Decimal;
+      AmountLCYTotal_G@1140012 : Decimal;
+      AmountLCYCanceled_G@1140011 : Decimal;
+      AmountLCYShipped_G@1140010 : Decimal;
+      AmountLCYInvoiced_G@1140009 : Decimal;
+      AmountLCYInWhsShipm_G@1140008 : Decimal;
+      AmountLCYOutstOrder_G@1140007 : Decimal;
+
+    PROCEDURE CreateLines@1140000(VAR SOStatTmp_PT@1140000 : Record 5079411);
+    VAR
+      SalesLine_LT@1140001 : Record 37;
+      EntryNo_L@1140002 : Integer;
+      Customer_LT@1140003 : Record 18;
+      Item_LT@1140008 : Record 27;
+      Window_L@1140004 : Dialog;
+      Index_L@1140005 : Integer;
+      Count_L@1140006 : Integer;
+      Text002_L@1140009 : TextConst 'DEU=Bitte Filter eingeben.;ENU=Please insert a filter.';
+      OrderType_LT@1140010 : Record 5079204;
+      DecimalBuffer_L@1140011 : Decimal;
+      SalesOrderStatisticBuffer_LT@1140012 : Record 5079411;
+      Text001_L@1117300000 : TextConst 'DEU=Berechne Auftragsstatistik @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculate Orderstatistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      ERROR('Diese Funktion wird aktuell nicht mehr verwendet!');
+      IF SOStatTmp_PT.GETFILTERS = '' THEN
+        ERROR(Text002_L);
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+
+      SalesLine_LT.SETFILTER("Document No.",SOStatTmp_PT.GETFILTER("Document No. Filter"));
+      SalesLine_LT.SETFILTER("No.",SOStatTmp_PT.GETFILTER("Item No. Filter"));
+      SalesLine_LT.SETFILTER("Sell-to Customer No.",SOStatTmp_PT.GETFILTER("Sell-to Customer No. Filter"));
+      SalesLine_LT.SETFILTER("Location Code",SOStatTmp_PT.GETFILTER("Location Code Filter"));
+      SalesLine_LT.SETFILTER("Order Type (variable)",SOStatTmp_PT.GETFILTER("Order Type (var.) Filter"));
+      SalesLine_LT.SETFILTER("Shipment Date",SOStatTmp_PT.GETFILTER("Whs. Shipment Date Filter"));
+      SalesLine_LT.SETFILTER("Agent No.",SOStatTmp_PT.GETFILTER("Agent Filter"));
+      SalesLine_LT.SETFILTER("Order Season",SOStatTmp_PT.GETFILTER("Order Season Filter"));
+      SalesLine_LT.SETFILTER(Brand,SOStatTmp_PT.GETFILTER("Brand Filter"));
+      SalesLine_LT.SETFILTER("Latest Shipment Date",SOStatTmp_PT.GETFILTER("LatestWhs. Shipment DateFilter"));
+      SalesLine_LT.SETFILTER("Cancel Reason Code",SOStatTmp_PT.GETFILTER("Cancel Reason Filter"));
+
+      IF EVALUATE(SalesOrderStatisticBuffer_LT."Status Filter",SOStatTmp_PT.GETFILTER("Status Filter")) THEN BEGIN
+        CASE SalesOrderStatisticBuffer_LT."Status Filter" OF
+          SalesOrderStatisticBuffer_LT."Status Filter"::Open : SalesLine_LT.SETRANGE(Status,SalesLine_LT.Status::Open);
+          SalesOrderStatisticBuffer_LT."Status Filter"::Released : SalesLine_LT.SETRANGE(Status,SalesLine_LT.Status::Released);
+        END;
+      END;
+
+      // Sortierung
+      IF SOStatTmp_PT.GETFILTER("Location Code Filter") <> '' THEN
+        // SalesLine_LT.SETCURRENTKEY("Location Code","Shipment Date",Type);
+        SalesLine_LT.SETCURRENTKEY("Document Type","Document No.","Location Code");
+
+      IF SOStatTmp_PT.GETFILTER("Agent Filter") <> '' THEN
+        // SalesLine_LT.SETCURRENTKEY("Agent No.","Sell-to Customer No.");
+
+      IF SOStatTmp_PT.GETFILTER("Order Type (var.) Filter") <> '' THEN
+        SalesLine_LT.SETCURRENTKEY("No.","Order Type (variable)");
+
+      IF SOStatTmp_PT.GETFILTER("Whs. Shipment Date Filter") <> '' THEN
+        SalesLine_LT.SETCURRENTKEY("Location Code","Shipment Date",Type);
+
+      IF SOStatTmp_PT.GETFILTER("Item No. Filter") <> '' THEN
+        SalesLine_LT.SETCURRENTKEY(Type,"No.","Variant Code","Drop Shipment","Location Code","Document Type","Shipment Date");
+
+      IF SOStatTmp_PT.GETFILTER("Sell-to Customer No. Filter") <> '' THEN
+        // SalesLine_LT.SETCURRENTKEY("Sell-to Customer No.","Document Type",Type);
+        SalesLine_LT.SETCURRENTKEY("Document Type","Sell-to Customer No.");
+
+      IF SOStatTmp_PT.GETFILTER("Document No. Filter") <> '' THEN
+        SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+
+      IF SalesLine_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Count_L := SalesLine_LT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          IF (Index_L / 100) = ROUND(Index_L / 100) THEN
+            Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+
+          SOStatTmp_GT.RESET;
+          SOStatTmp_GT.SETRANGE("Document Type",SalesLine_LT."Document Type");
+          SOStatTmp_GT.SETRANGE("Document No.",SalesLine_LT."Document No.");
+          SOStatTmp_GT.SETRANGE("No.",SalesLine_LT."No.");
+          SOStatTmp_GT.SETRANGE(Colour,SalesLine_LT.Colour);
+          SOStatTmp_GT.SETRANGE("Size Run",SalesLine_LT."Size Run");
+          SOStatTmp_GT.SETRANGE("Shipment Date",SalesLine_LT."Shipment Date");
+          SOStatTmp_GT.SETRANGE("Latest Shipment Date",SalesLine_LT."Latest Shipment Date");
+          SOStatTmp_GT.SETRANGE("Cancel Reason Code",SalesLine_LT."Cancel Reason Code");
+          SOStatTmp_GT.SETRANGE("Order Season",SalesLine_LT."Order Season");
+          SOStatTmp_GT.SETRANGE("Bill-to Customer No.",SalesLine_LT."Bill-to Customer No.");
+
+          IF NOT SOStatTmp_GT.FINDFIRST THEN BEGIN
+            EntryNo_L := EntryNo_L + 1;
+            SOStatTmp_GT.INIT;
+            SOStatTmp_GT."Entry No." := EntryNo_L;
+            SOStatTmp_GT."Document Type" := SalesLine_LT."Document Type";
+            SOStatTmp_GT."Document No." := SalesLine_LT."Document No.";
+            SOStatTmp_GT."No." := SalesLine_LT."No.";
+            SOStatTmp_GT.Colour := SalesLine_LT.Colour;
+            SOStatTmp_GT."Size Run" := SalesLine_LT."Size Run";
+            SOStatTmp_GT."Shipment Date" := SalesLine_LT."Shipment Date";
+            SOStatTmp_GT."Latest Shipment Date" := SalesLine_LT."Latest Shipment Date";
+            SOStatTmp_GT."Cancel Reason Code" := SalesLine_LT."Cancel Reason Code";
+            SOStatTmp_GT."Order Season" := SalesLine_LT."Order Season";
+            SOStatTmp_GT."Bill-to Customer No." := SalesLine_LT."Bill-to Customer No.";
+
+            Customer_LT.RESET;
+            Customer_LT.GET(SalesLine_LT."Sell-to Customer No.");
+            SOStatTmp_GT."Sell-to Customer Name" := Customer_LT.Name;
+            SOStatTmp_GT."Sell-to Customer No." := SalesLine_LT."Sell-to Customer No.";
+            SOStatTmp_GT."Location Code" := SalesLine_LT."Location Code";
+            SOStatTmp_GT.Brand := SalesLine_LT.Brand;
+            SOStatTmp_GT."Item Description" := SalesLine_LT.Description;
+            SOStatTmp_GT."Colour Description" := SalesLine_LT."Colour Description";
+
+            Item_LT.RESET;
+            Item_LT.GET(SalesLine_LT."No.");
+            SOStatTmp_GT."No. 2" := Item_LT."No. 2";
+
+            OrderType_LT.RESET;
+            IF SalesLine_LT."Order Type (variable)" <> '' THEN
+              OrderType_LT.GET(OrderType_LT.Type::Sale,SalesLine_LT."Order Type (variable)");
+
+            SOStatTmp_GT."Order Type Description" := OrderType_LT.Description;
+            SOStatTmp_GT."Order Type (variable)" := SalesLine_LT."Order Type (variable)";
+            SOStatTmp_GT."Agent No." := SalesLine_LT."Agent No.";
+            SOStatTmp_GT."Item Category Code" := SalesLine_LT."Item Category Code";
+            SOStatTmp_GT."Ship-to Country/Region Code" := SalesLine_LT."Ship-to Country/Region Code";
+            SOStatTmp_GT."Ship-to Code" := SalesLine_LT."Ship-to Code";
+
+            SOStatTmp_GT.INSERT;
+          END;
+
+          DecimalBuffer_L := 0;
+          IF SalesLine_LT.Quantity <> 0 THEN
+            DecimalBuffer_L := SalesLine_LT."Amount (LCY)" / SalesLine_LT.Quantity;
+
+          SOStatTmp_GT.Quantity := SOStatTmp_GT.Quantity + SalesLine_LT.Quantity;
+          SOStatTmp_GT."Amount (LCY)" := SOStatTmp_GT."Amount (LCY)" + SalesLine_LT."Amount (LCY)";
+
+          SOStatTmp_GT."Quantity Canceled" := SOStatTmp_GT."Quantity Canceled" + SalesLine_LT."Canceled Quantity";
+          SOStatTmp_GT."Amount (LCY) Canceled" := SOStatTmp_GT."Amount (LCY) Canceled" + SalesLine_LT."Canceled Amount (LCY)";
+
+          SOStatTmp_GT."Quantity Shipped" := SOStatTmp_GT."Quantity Shipped" + SalesLine_LT."Quantity Shipped";
+          SOStatTmp_GT."Amount (LCY) Shipped" := SOStatTmp_GT."Amount (LCY) Shipped" + DecimalBuffer_L * SalesLine_LT."Quantity Shipped"
+      ;
+
+          SOStatTmp_GT."Quantity Invoiced" := SOStatTmp_GT."Quantity Invoiced" + SalesLine_LT."Quantity Invoiced";
+          SOStatTmp_GT."Amount (LCY) Invoiced" := SOStatTmp_GT."Amount (LCY) Invoiced" +
+                                                  DecimalBuffer_L * SalesLine_LT."Quantity Invoiced";
+
+          SalesLine_LT.CALCFIELDS("Outst. Qty. in Warehouse");
+          SOStatTmp_GT."Quantity in Whs. Shipment" := SOStatTmp_GT."Quantity in Whs. Shipment" + SalesLine_LT."Outst. Qty. in Warehouse"
+      ;
+          SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." +
+                                                         DecimalBuffer_L * SalesLine_LT."Outst. Qty. in Warehouse";
+
+          SOStatTmp_GT."Quantity Outst. Order" := SOStatTmp_GT."Quantity Outst. Order" + SalesLine_LT."Outstanding Quantity";
+          SOStatTmp_GT."Amount (LCY) Outst. Order" := SOStatTmp_GT."Amount (LCY) Outst. Order" +
+                                                      DecimalBuffer_L * SalesLine_LT."Outstanding Quantity";
+          SOStatTmp_GT.MODIFY;
+        UNTIL SalesLine_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+      SOStatTmp_GT.RESET;
+    END;
+
+    PROCEDURE CreateLinesFromPrecalculation@1140001(VAR SOStatTmp_PT@1140000 : Record 5079411);
+    VAR
+      Text001_L@1140007 : TextConst 'DEU=Berechne Auftragsstatistik @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculate Orderstatistik @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      SalesOrderStatistic_LT@1140012 : Record 5079411;
+      SalesOrderStatisticBuffer_LT@1140001 : Record 5079411;
+      Window_L@1140004 : Dialog;
+      Index_L@1140003 : Integer;
+      Count_L@1140002 : Integer;
+      DecimalBuffer_L@1140005 : Decimal;
+      BooleanBuffer_L@1140006 : Boolean;
+    BEGIN
+      ERROR('Diese Funktion wird aktuell nicht mehr verwendet!');
+      SalesOrderStatistic_LT.RESET;
+      SalesOrderStatistic_LT.LOCKTABLE;
+      BooleanBuffer_L := SalesOrderStatistic_LT.FINDFIRST;
+
+      COMMIT;
+
+      SalesOrderStatistic_LT.RESET;
+
+      SalesOrderStatistic_LT.SETFILTER("Document No.",SOStatTmp_PT.GETFILTER("Document No. Filter"));
+      SalesOrderStatistic_LT.SETFILTER("No.",SOStatTmp_PT.GETFILTER("Item No. Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Sell-to Customer No.",SOStatTmp_PT.GETFILTER("Sell-to Customer No. Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Location Code",SOStatTmp_PT.GETFILTER("Location Code Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Order Type (variable)",SOStatTmp_PT.GETFILTER("Order Type (var.) Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Shipment Date",SOStatTmp_PT.GETFILTER("Whs. Shipment Date Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Agent No.",SOStatTmp_PT.GETFILTER("Agent Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Order Season",SOStatTmp_PT.GETFILTER("Order Season Filter"));
+      SalesOrderStatistic_LT.SETFILTER(Brand,SOStatTmp_PT.GETFILTER("Brand Filter"));
+      SalesOrderStatistic_LT.SETFILTER("Latest Shipment Date",SOStatTmp_PT.GETFILTER("LatestWhs. Shipment DateFilter"));
+      SalesOrderStatistic_LT.SETFILTER("Cancel Reason Code",SOStatTmp_PT.GETFILTER("Cancel Reason Filter"));
+
+      IF EVALUATE(SalesOrderStatisticBuffer_LT."Status Filter",SOStatTmp_PT.GETFILTER("Status Filter")) THEN BEGIN
+        CASE SalesOrderStatisticBuffer_LT."Status Filter" OF
+          SalesOrderStatisticBuffer_LT."Status Filter"::Open : SalesOrderStatistic_LT.SETRANGE(Status,
+            SalesOrderStatistic_LT.Status::Open);
+          SalesOrderStatisticBuffer_LT."Status Filter"::Released : SalesOrderStatistic_LT.SETRANGE(Status,
+            SalesOrderStatistic_LT.Status::Released);
+        END;
+      END;
+
+      IF SOStatTmp_PT.GETFILTER("Agent Filter") <> '' THEN
+        SalesOrderStatistic_LT.SETCURRENTKEY("Agent No.");
+
+      IF SOStatTmp_PT.GETFILTER("Item No. Filter") <> '' THEN
+        SalesOrderStatistic_LT.SETCURRENTKEY("No.");
+
+      IF SOStatTmp_PT.GETFILTER("Sell-to Customer No. Filter") <> '' THEN
+        SalesOrderStatistic_LT.SETCURRENTKEY("Sell-to Customer No.");
+
+      IF SOStatTmp_PT.GETFILTER("Document No. Filter") <> '' THEN
+        SalesOrderStatistic_LT.SETCURRENTKEY("Document No.");
+
+      IF SalesOrderStatistic_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Count_L := SalesOrderStatistic_LT.COUNT;
+        REPEAT
+          SOStatTmp_GT.INIT;
+          SOStatTmp_GT.TRANSFERFIELDS(SalesOrderStatistic_LT);
+
+          DecimalBuffer_L := 0;
+          IF SalesOrderStatistic_LT.Quantity <> 0 THEN
+            DecimalBuffer_L := SalesOrderStatistic_LT."Amount (LCY)" / SalesOrderStatistic_LT.Quantity;
+
+          SOStatTmp_GT."Amount (LCY) Shipped" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Shipped";
+          SOStatTmp_GT."Amount (LCY) Invoiced" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Invoiced";
+          SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity in Whs. Shipment";
+          SOStatTmp_GT."Amount (LCY) Outst. Order" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Outst. Order";
+          SOStatTmp_GT.INSERT;
+
+          Index_L := Index_L + 1;
+          IF (Index_L / 100) = ROUND(Index_L / 100) THEN
+            Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+        UNTIL SalesOrderStatistic_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CalcValues@5079200();
+    BEGIN
+      SOStatTmp_GT.CALCSUMS(Quantity,"Quantity Canceled","Quantity Shipped","Quantity Invoiced","Quantity in Whs. Shipment",
+                           "Quantity Outst. Order","Amount (LCY)","Amount (LCY) Canceled","Amount (LCY) Shipped",
+                           "Amount (LCY) Invoiced","Amount (LCY)  in Whs. Shipm.","Amount (LCY) Outst. Order");
+      QuantityTotal_G := SOStatTmp_GT.Quantity;
+      QuantityCanceled_G := SOStatTmp_GT."Quantity Canceled";
+      QuantityShipped_G := SOStatTmp_GT."Quantity Shipped";
+      QuantityInvoiced_G := SOStatTmp_GT."Quantity Invoiced";
+      QuantityInWhsShipm_G := SOStatTmp_GT."Quantity in Whs. Shipment";
+      OutstQuantityOrder_G := SOStatTmp_GT."Quantity Outst. Order";
+
+      AmountLCYTotal_G := SOStatTmp_GT."Amount (LCY)";
+      AmountLCYCanceled_G := SOStatTmp_GT."Amount (LCY) Canceled";
+      AmountLCYShipped_G := SOStatTmp_GT."Amount (LCY) Shipped";
+      AmountLCYInvoiced_G := SOStatTmp_GT."Amount (LCY) Invoiced";
+      AmountLCYInWhsShipm_G := SOStatTmp_GT."Amount (LCY)  in Whs. Shipm.";
+      AmountLCYOutstOrder_G := SOStatTmp_GT."Amount (LCY) Outst. Order";
+    END;
+
+    PROCEDURE CopyTempRec@5079230(VAR SalesOrderStatistic_PT@5079201 : Record 5079411);
+    BEGIN
+      SOStatTmp_GT.COPY(SalesOrderStatistic_PT,TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

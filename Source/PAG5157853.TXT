@@ -263,7 +263,7 @@
                                BEGIN
                                  IF GLEntry2.GET("Entry No.") THEN BEGIN
                                    GLEntry2.SETRANGE("Entry No.","Entry No.");
-                                   PAGE.RUNMODAL(PAGE::Page5157854,GLEntry2);
+                                   PAGE.RUNMODAL(PAGE::"OPP Applied G/L Entries",GLEntry2);
                                  END;
                                END;
                                 }
@@ -1111,7 +1111,7 @@
       IF NOT GLEntry2.GET(EntryNo) THEN
         EXIT;
       GLEntry2.SETRANGE("Entry No.","Entry No.");
-      PAGE.RUNMODAL(PAGE::Page5157871,GLEntry2);
+      PAGE.RUNMODAL(PAGE::"OPP G/L Entry Card",GLEntry2);
       GLEntry2.RESET;
       // gbedv VAL -------------------------------------------------- END
     END;

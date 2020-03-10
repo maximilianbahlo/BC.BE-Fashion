@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5138714 Block Code-Isolierung Fct. 99
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=15:44:39;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

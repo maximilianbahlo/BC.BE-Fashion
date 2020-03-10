@@ -200,7 +200,8 @@
                 ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Beschreibung im Feld "Beschreibung" von Verkaufszeilen übereinstimmt.;
                            ENU=Specifies if the system will suggest to create a new item when no item matches the description that you enter in the Description field on sales lines.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Create Item from Description" }
+                SourceExpr="Create Item from Description";
+                Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Beschreibung auf Debitorenkarten bei der Buchung in Debitorenposteneinträge kopiert werden soll.;
@@ -582,6 +583,9 @@
   {
 
     BEGIN
+    {
+      beterna CLI 02.11.18 - #1117: Hide field 51 "Create Item from Description"
+    }
     END.
   }
 }

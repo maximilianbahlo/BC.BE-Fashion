@@ -251,7 +251,7 @@
         GenJnlTemplate.INIT;
         GenJnlTemplate.Name := Text1000;
         GenJnlTemplate.Description := Text1001;
-        GenJnlTemplate."Page ID" := PAGE::Page5157898;
+        GenJnlTemplate."Page ID" := PAGE::"OPP Ext. Payment Journal";
         GenJnlTemplate.Type := GenJnlTemplate.Type::Payments;
         GenJnlTemplate."Force Doc. Balance" := TRUE;
         GenJnlTemplate."Source Code" := Text1000;
@@ -4227,7 +4227,7 @@
           PmtSuppCode.SETRANGE(Type,PmtSuppCode.Type::Instruction);
           PmtSuppCode.SETRANGE("Payment Type Code",PmtType.Code);
           IF PmtSuppCode.FINDSET THEN
-            IF PAGE.RUNMODAL(PAGE::Page5157918,PmtSuppCode) = ACTION::LookupOK THEN
+            IF PAGE.RUNMODAL(PAGE::"OPP Payment Supp. Code",PmtSuppCode) = ACTION::LookupOK THEN
               DefaultInstructionCode := PmtSuppCode.Code;
         END ELSE
           ERROR(Text5157804,PmtMethodCode,PmtType.Code);
@@ -4932,7 +4932,7 @@
             GlobalPmtExpSetup."Action after Creating"::"Show Payment Proposal":
               BEGIN
                 COMMIT;
-                PAGE.RUN(PAGE::Page5157893,PaymentProposal);
+                PAGE.RUN(PAGE::"OPP Payment Proposals",PaymentProposal);
               END;
             GlobalPmtExpSetup."Action after Creating"::"Show Pmt. Head Overview":
               BEGIN
@@ -4941,7 +4941,7 @@
                 PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
                 PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
                 IF PaymentHead.FINDFIRST THEN;
-                PAGE.RUN(PAGE::Page5157895,PaymentHead);
+                PAGE.RUN(PAGE::"OPP Payment Proposal List",PaymentHead);
               END;
             GlobalPmtExpSetup."Action after Creating"::"Show Pmt. Line":
               BEGIN
@@ -4950,7 +4950,7 @@
                 PaymentLine.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
                 PaymentLine.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
                 IF PaymentLine.FINDFIRST THEN;
-                PAGE.RUN(PAGE::Page5157907,PaymentLine);
+                PAGE.RUN(PAGE::"OPP Payment Proposal Lines",PaymentLine);
               END;
             GlobalPmtExpSetup."Action after Creating"::"Show Pmt. Card":
               BEGIN
@@ -4959,7 +4959,7 @@
                 PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
                 PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
                 IF PaymentHead.FINDFIRST THEN
-                  PAGE.RUN(PAGE::Page5157896,PaymentHead);
+                  PAGE.RUN(PAGE::"OPP Pmt. Proposal Card",PaymentHead);
               END;
             GlobalPmtExpSetup."Action after Creating"::"Print Pmt. List":
               BEGIN
@@ -5823,7 +5823,7 @@
 
     PROCEDURE OpenSetupDataWizardPmt@5157893(ListEmptyNotification@1000 : Notification);
     BEGIN
-      PAGE.RUN(PAGE::Page5157939);
+      PAGE.RUN(PAGE::"OPP Data Wizard");
     END;
 
     PROCEDURE OpenSetupDataWizardSchemaOrderer@5157931(ListEmptyNotification@5157807 : Notification);
@@ -5912,12 +5912,12 @@
 
     PROCEDURE OpenPaymentReleaseUserSetup@515886(ListEmptyNotification@5157803 : Notification);
     BEGIN
-      PAGE.RUN(PAGE::Page5157955);
+      PAGE.RUN(PAGE::"OPP Payment Release Users");
     END;
 
     PROCEDURE OpenAdviceSendingSetup@5157974(ListEmptyNotification@5157803 : Notification);
     BEGIN
-      PAGE.RUN(PAGE::Page5157892);
+      PAGE.RUN(PAGE::"OPP Payment Export Setup");
     END;
 
     LOCAL PROCEDURE "++++PUBLISHER++++"@5157906();

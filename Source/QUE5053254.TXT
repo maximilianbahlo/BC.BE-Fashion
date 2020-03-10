@@ -1,0 +1,98 @@
+﻿OBJECT Query 5053254 POS Receipt Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bon Abfrage für Suchseite;
+               ENU=POS Receipt Query f. SearchPage;
+               ESP=Bon consulta de la página de búsqueda;
+               FRA=requête Bon pour la page de recherche;
+               ITA=interrogazione Bon per la pagina di ricerca;
+               DES=Bon Abfrage für Suchseite;
+               DEA=Bon Abfrage für Suchseite];
+  }
+  ELEMENTS
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table5053252 }
+
+    { 1117300018;1;Column;                   ;
+               DataSource=Location }
+
+    { 1117300019;1;Column;                   ;
+               DataSource=POS Process No. }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=POS }
+
+    { 1117300004;1;Column;                   ;
+               DataSource=Receipt No. }
+
+    { 1117300002;1;Column;                   ;
+               DataSource=Date }
+
+    { 1117300003;1;Column;                   ;
+               DataSource=Clock Time }
+
+    { 1117300005;1;Column;                   ;
+               DataSource=Salesperson Code }
+
+    { 1117300006;1;Column;                   ;
+               DataSource=Customer No. }
+
+    { 1117300007;1;Column;                   ;
+               DataSource=Only Sale Sum# }
+
+    { 1117300008;1;Column;                   ;
+               DataSource=Only VAT Sum# }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Only Line Discount Sum# }
+
+    { 1117300010;1;Column;                   ;
+               DataSource=Only Line Reduce Sum# }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=Balance (LCY)# }
+
+    { 1117300012;1;Column;                   ;
+               DataSource=Receipt Total# }
+
+    { 1117300013;1;Column;                   ;
+               DataSource=Sale Sum Real. Gr Sal. Price# }
+
+    { 1117300014;1;Column;                   ;
+               DataSource=Receipt Sale Sum new# }
+
+    { 1117300015;1;Column;                   ;
+               DataSource=Receipt Sum new# }
+
+    { 1117300016;1;Column;                   ;
+               DataSource=Action Type }
+
+    { 1117300017;1;Column;                   ;
+               DataSource=Line Type }
+
+    { 1117300020;1;Column;                   ;
+               DataSource=Receipt ID }
+
+    { 1117300021;1;Column;                   ;
+               DataSource=Cashier Code }
+
+    { 1117300022;1;Column;                   ;
+               DataSource=Return Receipt# }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

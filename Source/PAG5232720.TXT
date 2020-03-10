@@ -1,0 +1,476 @@
+﻿OBJECT Page 5232720 Picking Prpsl. Order Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissioniervorschlag Vorauswahl;
+               ENU=Picking Proposal Preselection];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5232718;
+    SourceTableView=SORTING(Document No.,Line No.,Line Type);
+    PageType=ListPart;
+    OnInit=BEGIN
+             SelltoNameVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 OnActivateForm;
+               END;
+
+    OnAfterGetRecord=VAR
+                       PickingProposalHeader_LT@1119402000 : Record 5232714;
+                     BEGIN
+                       Allocable_G := 0;
+                       IF PickingProposalHeader_LT.GET("Document No.") THEN BEGIN
+                         IF PickingProposalHeader_LT."Allocation sequence" =
+                         PickingProposalHeader_LT."Allocation sequence"::"2"
+                         THEN BEGIN
+                           IF "Max. Shipment Amount (LCY)" <> 0 THEN
+                             Allocable_G := ROUND("Allocable Amount (LCY)" * 10000 / "Max. Shipment Amount (LCY)",1);
+                         END ELSE BEGIN
+                           IF "Outstanding Amount (LCY)" <> 0 THEN
+                             Allocable_G := ROUND("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
+                         END;
+                       END;
+
+                       NoOnFormat;
+                       SelltoCustomerNoOnFormat;
+                       DescriptionOnFormat;
+                       OutstandingAmountLCYOnFormat;
+                       MaxShipmentAmountLCYOnFormat;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CurrPage.EDITABLE("Line Type" = "Line Type"::"Sales Order")
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079241 ;    ;ActionContainer;
+                      Name=<Action1900000004>;
+                      ActionContainerType=ActionItems }
+      { 5079240 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kommissioniervorschlag;
+                                 ENU=Picking Proposal] }
+      { 5079239 ;2   ;Action    ;
+                      CaptionML=[DEU=Zuteilbar Detail;
+                                 ENU=Allocatable Detail];
+                      RunObject=Page 5232714;
+                      RunPageLink=Document No.=FIELD(Document No.);
+                      Promoted=No;
+                      Image=View;
+                      PromotedCategory=Process }
+      { 5079238 ;1   ;ActionGroup;
+                      Name=<Action1906587504>;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5079237 ;2   ;Action    ;
+                      Name=<Action1906493804>;
+                      CaptionML=[DEU=Zuteilung vorschlagen;
+                                 ENU=Allocation Proposal];
+                      Promoted=No;
+                      Image=AutofillQtyToHandle;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallAllocationProposal();
+                               END;
+                                }
+      { 5079236 ;2   ;Action    ;
+                      Name=<Action1905476504>;
+                      CaptionML=[DEU=Zuteilungsvorschlag zurücksetzen;
+                                 ENU=Reset Allocation Proposal];
+                      Promoted=No;
+                      Image=DeleteQtyToHandle;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallResetAllocationProposal;
+                               END;
+                                }
+      { 5079235 ;2   ;Action    ;
+                      Name=<Action1903441304>;
+                      CaptionML=[DEU=Warenausgänge errichten;
+                                 ENU=Create Warehouse Shipments];
+                      Promoted=No;
+                      Image=NewWarehouseShipment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallCreateWhseShipment;
+                               END;
+                                }
+      { 5079234 ;1   ;ActionGroup;
+                      Name=<Action1907935204>;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5079201 ;2   ;Action    ;
+                      Name=<Action1903701704>;
+                      CaptionML=[DEU=Auftragszeilen;
+                                 ENU=Sales Order Lines];
+                      Promoted=No;
+                      Image=SourceDocLine;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallSalesOrderLines;
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      Name=<Action1905137104>;
+                      CaptionML=[DEU=Zuteilbar Detail;
+                                 ENU=Allocable Detail];
+                      Promoted=No;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallAllocableDetail;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079233;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079232;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Sell-to Name }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Line Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079230;2;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=NoEmphasize }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Sell-to Customer No.";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=SelltoCustomerNoEmphasize }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Sell-to Name";
+                Visible=SelltoNameVisible }
+
+    { 5079227;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=DescriptionEmphasize }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Ship-to Code";
+                Editable=FALSE }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Logistic Special Handling";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Allocation Comment";
+                Visible=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Shipping Agent";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Shipping Agent Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Shipping Advice";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Priority;
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Block Allocation";
+                OnValidate=BEGIN
+                             BlockAllocationOnAfterValidate;
+                           END;
+                            }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Blocking Code" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Blocking Code Description" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Order Date";
+                Editable=FALSE }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Shipment Date";
+                Editable=FALSE }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Fixed Shipment Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079213;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Outstanding Quantity";
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Outstanding Amount (LCY)";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=OutstandingAmountLCYEmphasize }
+
+    { 5079211;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Max. Shipment Quantity";
+                Visible=MaxShipmentQuantityVisible;
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Max. Shipment Amount (LCY)";
+                Visible=MaxShipmentAmountLCYVisible;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=MaxShipmentAmountLCYEmphasize }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Allocated;
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Allocable Quantity";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Allocable Amount (LCY)";
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                ExtendedDatatype=Ratio;
+                CaptionML=[DEU=Zuteilbar Betrag (MW)%;
+                           ENU=Allocatable Amount (LCY) %];
+                SourceExpr=Allocable_G }
+
+    { 5079205;2;Field     ;
+                OptionCaptionML=ENU=Bitmap37,Bitmap38;
+                SourceExpr="Not complete Allocated";
+                Editable=False }
+
+    { 5079204;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Not Allocable Quantity";
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Not Allocable Amount (LCY)";
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Whs. Shipment created";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Allocable_G@5079209 : Decimal;
+      PreselectionSubActive_G@5079208 : Boolean;
+      NoEmphasize@5079207 : Boolean INDATASET;
+      SelltoCustomerNoEmphasize@5079206 : Boolean INDATASET;
+      DescriptionEmphasize@5079205 : Boolean INDATASET;
+      OutstandingAmountLCYEmphasize@5079204 : Boolean INDATASET;
+      MaxShipmentAmountLCYEmphasize@5079203 : Boolean INDATASET;
+      SelltoNameVisible@5079202 : Boolean INDATASET;
+      MaxShipmentQuantityVisible@5079201 : Boolean INDATASET;
+      MaxShipmentAmountLCYVisible@5079200 : Boolean INDATASET;
+      Text001_G@5079210 : TextConst 'DEU=Zeilen in Vorauswahl markieren.;ENU=Mark lines from preselection.';
+
+    PROCEDURE GetSelectedLines@5079214(VAR PickingProposalPreselection_PT@5079200 : Record 5232718);
+    BEGIN
+      CLEAR(PickingProposalPreselection_PT);
+      CurrPage.SETSELECTIONFILTER(PickingProposalPreselection_PT);
+    END;
+
+    PROCEDURE SetupForm@5079213();
+    VAR
+      PickingProposalHeader_LT@5079200 : Record 5232714;
+    BEGIN
+      CLEAR(PickingProposalHeader_LT);
+      IF PickingProposalHeader_LT.GET("Document No.") AND (PickingProposalHeader_LT."Allocation sequence" =
+      PickingProposalHeader_LT."Allocation sequence"::"Order     Sort:Priority/Order Date")
+      THEN BEGIN
+        SelltoNameVisible := TRUE;
+        MaxShipmentQuantityVisible := FALSE;
+        MaxShipmentAmountLCYVisible := FALSE;
+      END ELSE BEGIN
+        SelltoNameVisible := FALSE;
+        MaxShipmentQuantityVisible := TRUE;
+        MaxShipmentAmountLCYVisible := TRUE;
+      END;
+    END;
+
+    PROCEDURE CallAllocationProposal@5079212();
+    VAR
+      PickingProposalPreselection_LT@5079202 : Record 5232718;
+      PickingProposalHeader_LT@5079201 : Record 5232714;
+      PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+    BEGIN
+      IF NOT PreselectionSubActive_G THEN
+        EXIT;
+
+      GetSelectedLines(PickingProposalPreselection_LT);
+      PickingProposalPreselection_LT.FINDFIRST;
+      PickingProposalHeader_LT.GET(PickingProposalPreselection_LT."Document No.");
+      CLEAR(PickingProposalMgt_LC);
+      PickingProposalMgt_LC.StartAllocationWithPreselect(PickingProposalHeader_LT,PickingProposalPreselection_LT);
+    END;
+
+    PROCEDURE CallResetAllocationProposal@5079211();
+    VAR
+      PickingProposalPreselection_LT@5079202 : Record 5232718;
+      PickingProposalHeader_LT@5079201 : Record 5232714;
+      PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+    BEGIN
+      IF NOT PreselectionSubActive_G THEN
+        EXIT;
+
+      GetSelectedLines(PickingProposalPreselection_LT);
+      PickingProposalPreselection_LT.FINDFIRST;
+      PickingProposalHeader_LT.GET(PickingProposalPreselection_LT."Document No.");
+      CLEAR(PickingProposalMgt_LC);
+      PickingProposalMgt_LC.DeleteAllocationFromPreselect(PickingProposalHeader_LT,PickingProposalPreselection_LT);
+    END;
+
+    PROCEDURE CallCreateWhseShipment@5079210();
+    VAR
+      PickingProposalPreselection_LT@5079202 : Record 5232718;
+      PickingProposalHeader_LT@5079201 : Record 5232714;
+      PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+    BEGIN
+      IF NOT PreselectionSubActive_G THEN
+        EXIT;
+
+      GetSelectedLines(PickingProposalPreselection_LT);
+      PickingProposalPreselection_LT.FINDFIRST;
+      PickingProposalHeader_LT.GET(PickingProposalPreselection_LT."Document No.");
+      CLEAR(PickingProposalMgt_LC);
+      PickingProposalMgt_LC.StartCreateWhsShpWithPresel(PickingProposalHeader_LT,PickingProposalPreselection_LT);
+    END;
+
+    PROCEDURE CallSalesOrderLines@5079209();
+    VAR
+      PickingProposalPreselection_LT@5079201 : Record 5232718;
+      PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+    BEGIN
+      IF NOT PreselectionSubActive_G THEN
+        EXIT;
+
+      GetSelectedLines(PickingProposalPreselection_LT);
+      CLEAR(PickingProposalMgt_LC);
+      PickingProposalMgt_LC.ShowSalesLineFromPresel(PickingProposalPreselection_LT);
+    END;
+
+    PROCEDURE CallAllocableDetail@5079208();
+    VAR
+      PickingProposalPreselection_LT@5079201 : Record 5232718;
+      PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+    BEGIN
+      IF NOT PreselectionSubActive_G THEN
+        EXIT;
+
+      GetSelectedLines(PickingProposalPreselection_LT);
+      CLEAR(PickingProposalMgt_LC);
+      PickingProposalMgt_LC.ShowPickPropLinesFromPresel(PickingProposalPreselection_LT,2);  // show all
+    END;
+
+    LOCAL PROCEDURE BlockAllocationOnAfterValidate@5079207();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE OnDeactivateForm@5079206();
+    BEGIN
+      PreselectionSubActive_G := FALSE;
+    END;
+
+    LOCAL PROCEDURE OnActivateForm@5079205();
+    BEGIN
+      PreselectionSubActive_G := TRUE;
+    END;
+
+    LOCAL PROCEDURE NoOnFormat@5079204();
+    BEGIN
+      IF "Line Type" = "Line Type"::Customer THEN
+        NoEmphasize := TRUE
+      ELSE
+        NoEmphasize := FALSE;
+    END;
+
+    LOCAL PROCEDURE SelltoCustomerNoOnFormat@5079203();
+    BEGIN
+      IF "Line Type" = "Line Type"::Customer THEN
+        SelltoCustomerNoEmphasize := TRUE
+      ELSE
+        SelltoCustomerNoEmphasize := FALSE;
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@5079202();
+    BEGIN
+      IF "Line Type" = "Line Type"::Customer THEN
+        DescriptionEmphasize := TRUE
+      ELSE
+        DescriptionEmphasize := FALSE;
+    END;
+
+    LOCAL PROCEDURE OutstandingAmountLCYOnFormat@5079201();
+    BEGIN
+      IF "Line Type" = "Line Type"::Customer THEN
+        OutstandingAmountLCYEmphasize := TRUE;
+    END;
+
+    LOCAL PROCEDURE MaxShipmentAmountLCYOnFormat@5079200();
+    BEGIN
+      IF "Line Type" = "Line Type"::Customer THEN
+        MaxShipmentAmountLCYEmphasize := TRUE;
+    END;
+
+    BEGIN
+    {
+      BEDAV FD 26.01.17 Felder Sperrcode und Beschreibung eingeblendet
+    }
+    END.
+  }
+}
+

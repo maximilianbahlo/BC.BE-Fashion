@@ -1,0 +1,216 @@
+﻿OBJECT Table 5407704 EDI Error Codes Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR('Verboten!');
+             END;
+
+    CaptionML=[DEU=EDI Fehlercode Einrichtung;
+               ENU=EDI Error Codes Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10         }
+    { 10  ;   ;EAN not Valid       ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=DEU=EAN ungültig }
+    { 11  ;   ;No Internal Participant;Code10     ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=DEU=Keine int. Teilnehmernr. }
+    { 12  ;   ;No EDI Partner      ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Kein EDI Partner Code;
+                                                              ENU=No EDI Partner] }
+    { 13  ;   ;No Process          ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Keine Verarbeitung im Mandant;
+                                                              ENU=No Process] }
+    { 14  ;   ;Error in Lines      ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Fehler in Zeilen;
+                                                              ENU=Error in Lines] }
+    { 15  ;   ;Default Error Code  ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Standard Fehlercode;
+                                                              ENU=Default Error Code] }
+    { 16  ;   ;EAN Not Existing    ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=EAN existiert nicht;
+                                                              ENU=EAN Not Existing] }
+    { 17  ;   ;Order Quantity not Valid;Code10    ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Bestellmenge nicht gültig;
+                                                              ENU=Order Quantity not Valid] }
+    { 18  ;   ;No Process EDI Partner;Code10      ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Keine Verarbeitung mit EDI Partner;
+                                                              ENU=No Process EDI Partner] }
+    { 19  ;   ;Model Status        ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Modelstatus;
+                                                              ENU=Model Status] }
+    { 20  ;   ;Document Copy       ;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=FILTER(' '));
+                                                   CaptionML=[DEU=Bericht doppelt;
+                                                              ENU=Document Copy] }
+    { 100 ;   ;IN PRICAT No Colours;Code10        ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Farben;
+                                                              ENU=IN PRICAT No Colours] }
+    { 101 ;   ;IN PRICAT No Vendor Item Descr;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Kred.-Artikelbeschreibung;
+                                                              ENU=IN PRICAT No Vendor Item Description] }
+    { 102 ;   ;IN PRICAT No Vendor Item No.;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Kred.-Artikelnummer;
+                                                              ENU=IN PRICAT No Vendor Item No.] }
+    { 103 ;   ;IN PRICAT No Colour Conversion;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Farbkonvertierung;
+                                                              ENU=IN PRICAT No Colour Conversion] }
+    { 104 ;   ;IN PRICAT No Item C Conversion;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Artikelkategoriekonvertierung;
+                                                              ENU=IN PRICAT No Item C Conversion] }
+    { 105 ;   ;IN PRICAT No Size Conversion;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Größenkonvertierung;
+                                                              ENU=IN PRICAT No Size Conversion] }
+    { 106 ;   ;IN PRICAT No Season Conversion;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Saisonkonvertierung;
+                                                              ENU=IN PRICAT No Season Conversion] }
+    { 107 ;   ;IN PRICAT No Brand Conversion;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Markenkonvertierung;
+                                                              ENU=IN PRICAT No Season Conversion] }
+    { 108 ;   ;IN PRICAT EAN Diff. V. Item No;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT EAN andere Kred.-Artikelnr.;
+                                                              ENU=IN PRICAT EAN Diff. Vendor Item No] }
+    { 109 ;   ;IN PRICAT No Purchase Price;Code10 ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT kein EK-Preis;
+                                                              ENU=IN PRICAT No Purchase Price] }
+    { 110 ;   ;IN PRICAT No Gr. Sales Price;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT kein VK-Preis;
+                                                              ENU=IN PRICAT No Gr. Sales Price] }
+    { 111 ;   ;IN PRICAT No Tariff Number;Code10  ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT keine Zolltarifnummer;
+                                                              ENU=IN PRICAT No Tariff Number] }
+    { 112 ;   ;IN PRICAT Item Variant Exist.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT Artikelvariante exist. bereits;
+                                                              ENU=IN PRICAT Item Variant Exist.] }
+    { 113 ;   ;IN PRICAT No Corr. Price Der.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN PRICAT));
+                                                   CaptionML=[DEU=IN PRICAT nicht ausreichend Preisableitungszeilen;
+                                                              ENU=IN PRICAT No Corr. Price Der.] }
+    { 200 ;   ;IN ORDRSP Ship. Date not Valid;Code10;
+                                                   CaptionML=[DEU=IN ORDRSP Lieferdatum nicht gültig;
+                                                              ENU=IN ORDRSP Ship. Date not Valid] }
+    { 201 ;   ;IN ORDRSP Currency Not Valid;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDRSP));
+                                                   CaptionML=[DEU=IN ORDRSP keine gültige Währung;
+                                                              ENU=IN ORDRSP Currency Not Valid] }
+    { 202 ;   ;IN ORDRSP Date not valid;Code10    ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDRSP));
+                                                   CaptionML=[DEU=IN ORDRSP Datum der Bestellbestätigung ungültig;
+                                                              ENU=IN ORDRSP Date not valid] }
+    { 203 ;   ;IN ORDRSP Net Price not valid;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDRSP));
+                                                   CaptionML=[DEU=IN ORDRSP Nettopreis nicht gültig;
+                                                              ENU=IN ORDRSP Net Price not valid] }
+    { 204 ;   ;IN ORDRSP Sug. Ret. Pri. nVali;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDRSP));
+                                                   CaptionML=[DEU=IN ORDRSP Empf. VK-Preis nicht gültig;
+                                                              ENU=IN ORDRSP Suggested Retail Price not valid] }
+    { 300 ;   ;IN DESADV Del. Rcpt. Date nVal;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN DESADV));
+                                                   CaptionML=[DEU=IN DESADV kein gültiges Lieferscheindatum;
+                                                              ENU=IN DESADV Delivery Receipt Date not Valid] }
+    { 301 ;   ;IN DESADV Existing Whse. Rcpt.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN DESADV));
+                                                   CaptionML=[DEU=IN DESADV Wareneingang existiert bereits;
+                                                              ENU=IN DESADV Existing Whse. Rcpt.] }
+    { 302 ;   ;IN DESADV Existing Po.Wh.Rcpt.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN DESADV));
+                                                   CaptionML=[DEU=IN DESADV Geb. Wareneingang existiert bereits;
+                                                              ENU=IN DESADV Existing Post. Whse. Receipt] }
+    { 303 ;   ;IN DESADV Order Date nVali;Code10  ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN DESADV));
+                                                   CaptionML=[DEU=IN DESADV Auftragsdatum nicht gültig;
+                                                              ENU=IN DESADV Order Date not valid] }
+    { 400 ;   ;IN SLSRPT S. Pd. Start n. val.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN SLSRPT));
+                                                   CaptionML=[DEU=IN SLSRPT Anfang Verkaufsperiode nicht gültig;
+                                                              ENU=IN SLSRPT S. Pd. Start n. val.] }
+    { 401 ;   ;IN SLSRPT S. Pd. End n. val.;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN SLSRPT));
+                                                   CaptionML=[DEU=IN SLSRPT Ende Verkaufsperiode nicht gültig;
+                                                              ENU=IN SLSRPT S. Pd. End n. val.] }
+    { 402 ;   ;IN SLSRPT Curr. Code n. val.;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN SLSRPT));
+                                                   CaptionML=[DEU=IN SLSRPT Währungscode nicht gültig;
+                                                              ENU=IN SLSRPT S. Pd. End n. val.] }
+    { 403 ;   ;IN SLSRPT Sales Quty n. val.;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN SLSRPT));
+                                                   CaptionML=[DEU=IN SLSRPT Abverkaufsmenge nicht gültig;
+                                                              ENU=IN SLSRPT S. Pd. End n. val.] }
+    { 404 ;   ;IN SLSRPT R. Gr. S. Pr n. val.;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN SLSRPT));
+                                                   CaptionML=[DEU=IN SLSRPT real. Abverkaufspreis nicht gültig;
+                                                              ENU=IN SLSRPT S. Pd. End n. val.] }
+    { 500 ;   ;IN INVRPT No Valid ID Receiver;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT keine gültige Empfänger ID;
+                                                              ENU=IN INVRPT No Valid ID Receiver] }
+    { 501 ;   ;IN INVRPT No Valid Doc. Type;Code10;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT keine gültige Dokumentenart;
+                                                              ENU=IN INVRPT No Valid Doc. Type] }
+    { 502 ;   ;IN INVRPT No Valid Ph. In. Dat;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT kein gültiger Inventurstichtag;
+                                                              ENU=IN INVRPT No Valid Ph. In. Dat] }
+    { 503 ;   ;IN INVRPT No Valid Ph. In. Loc;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT kein gültiger Inventurlagerort;
+                                                              ENU=IN INVRPT No Valid Ph. In. Loc] }
+    { 504 ;   ;IN INVRPT No Valid Tr. Se. Loc;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT kein gültiger Versandlagerort;
+                                                              ENU=IN INVRPT No Valid Tr. Se. Loc] }
+    { 505 ;   ;IN INVRPT No Valid Tr. Re. Loc;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT kein gültiger Empfängerlagerort;
+                                                              ENU=IN INVRPT No Valid Tr. Re. Loc] }
+    { 506 ;   ;IN INVRPT No Valid Tr. Date;Code10 ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT kein gültiges Umlagerungsdatum;
+                                                              ENU=IN INVRPT No Valid Tr. Date] }
+    { 507 ;   ;IN INVRPT No Valid Ph. In. Qty;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT keine gültige Zählmenge;
+                                                              ENU=IN INVRPT No Valid Ph. In. Qty] }
+    { 508 ;   ;IN INVRPT No Valid Tr. Qty;Code10  ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN INVRPT));
+                                                   CaptionML=[DEU=IN INVRPT keine gültige Umlagerungsmenge;
+                                                              ENU=IN INVRPT No Valid Tr. Qty] }
+    { 600 ;   ;IN ORDERS Date Not Valid;Code10    ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDERS));
+                                                   CaptionML=[DEU=IN ORDERS Datum ungültig;
+                                                              ENU=IN ORDERS Date not valid] }
+    { 601 ;   ;IN ORDERS ID Receiver NotValid;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDERS));
+                                                   CaptionML=[DEU=IN ORDERS keine gültige Empfänger ID;
+                                                              ENU=IN ORDERS ID Receiver NotValid] }
+    { 602 ;   ;IN ORDERS ID Sender Not Valid;Code10;
+                                                   TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDERS));
+                                                   CaptionML=[DEU=IN ORDERS keine gültige Absender ID;
+                                                              ENU=IN ORDERS ID Sender Not Valid] }
+    { 603 ;   ;IN ORDERS GLN Not Valid;Code10     ;TableRelation="EDI Error Codes" WHERE (Message Type=CONST(IN ORDERS));
+                                                   CaptionML=[DEU=IN ORDERS Keine gültige GLN;
+                                                              ENU=IN ORDERS GLN not valid] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 05.04.2016 : Error Codes für IN ORDERS eingefügt
+    }
+    END.
+  }
+}
+

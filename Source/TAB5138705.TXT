@@ -1,0 +1,66 @@
+﻿OBJECT Table 5138705 Material Producer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Material Hersteller;
+               ENU=Material Producer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 3   ;   ;Buy-From Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Einkauf von Kred.-Nr.;
+                                                              ENU=Buy-From Vendor No.] }
+    { 4   ;   ;Buy-From Vendor Name;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Buy-From Vendor No.)));
+                                                   CaptionML=[DEU=Einkauf von Kreditor Name;
+                                                              ENU=Buy-From Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 5   ;   ;Comment             ;Text30        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 6   ;   ;Search Name         ;Code30        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name] }
+    { 7   ;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 8   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 9   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Material,Accessoire;
+                                                                    ENU=Material,Accessoire];
+                                                   OptionString=Material,Accessoire }
+  }
+  KEYS
+  {
+    {    ;Type,Code,Start Date                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300001 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

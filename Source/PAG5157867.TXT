@@ -426,7 +426,7 @@
 
     LOCAL PROCEDURE LedgerComment@5157805();
     BEGIN
-      PAGE.RUNMODAL(PAGE::Page5157869,Rec);
+      PAGE.RUNMODAL(PAGE::"OPP Vendor Entry Card",Rec);
       CurrPage.UPDATE;
     END;
 

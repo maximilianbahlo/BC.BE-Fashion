@@ -1,0 +1,344 @@
+﻿OBJECT Page 5138644 Planning Document Levels
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungsbeleg Ebenen;
+               ENU=Planning Document Levels];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138643;
+    DataCaptionExpr="Planning Document No.";
+    SourceTableView=SORTING(Planning Document No.,Planning Document Level Index);
+    PageType=List;
+    ShowFilter=No;
+    OnInit=BEGIN
+             FunctionEnable_G := FALSE;
+           END;
+
+    OnOpenPage=VAR
+                 PlanDoc_LT@1117300000 : Record 5138642;
+                 PlanDocLevel_LT@1117300001 : Record 5138643;
+                 PlanView_LT@1117300002 : Record 5138649;
+                 PL3_Functions_LC@1117300003 : Codeunit 5138647;
+                 FilterText@1119402000 : Text[250];
+                 Text001_L@5079200 : TextConst 'DEU=" Ebenen";ENU=" Levels"';
+               BEGIN
+                 FILTERGROUP := 2;
+                 IF NOT PlanDoc_GT.GET(GETFILTER("Planning Document No.")) THEN BEGIN
+                   FILTERGROUP := 0;
+                   PlanDoc_GT.GET(GETFILTER("Planning Document No."));
+                 END;
+                 FILTERGROUP := 0;
+
+                 FunctionEnable_G := PlanDoc_GT."Planning Document Created" = 0DT;
+                 CurrPage.CAPTION := FORMAT(PlanDoc_GT."Document Type") + Text001_L;
+
+                 PlanDocLevel_LT.RESET;
+
+                 // ### Gesamtebene: Datumszeilen berechnen
+                 //IF PlanDocLevel_LT.GET(PlanDoc_GT."No.", 0) THEN
+                 //  UpdateNoOfRecords(PlanDocLevel_LT);
+
+                 PlanView_LT.RESET;
+                 PlanView_LT.SETRANGE("Planning Document No.", GETFILTER("Planning Document No."));
+
+                 PlanSetup_GT.GET();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "No. of Records" > PlanSetup_GT."No. of Records for Warning" THEN
+                         WarningStyle_G := 'Attention'
+                       ELSE
+                         WarningStyle_G := 'None';
+
+                       IF "No. of Records on Date Level" > PlanSetup_GT."No. of Records for Warning" THEN
+                         WarningStyleDate_G := 'Attention'
+                       ELSE
+                         WarningStyleDate_G := 'None';
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300014;1 ;ActionGroup;
+                      Name=Levels;
+                      CaptionML=[DEU=&Ebenen;
+                                 ENU=&Levels] }
+      { 1117300035;2 ;Action    ;
+                      ShortCutKey=Ctrl+T;
+                      CaptionML=[DEU=Ebenenstruktur von Beleg übernehmen;
+                                 ENU=Copy Levels from Planning Document];
+                      PromotedIsBig=Yes;
+                      Image=CopyBOM;
+                      OnAction=BEGIN
+                                 CopyLevelsFromPlanningDocument();
+                                 UpdateNoOfRecords(Rec);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300015;2 ;Action    ;
+                      ShortCutKey=Ctrl+N;
+                      CaptionML=[DEU=Ebene einfügen;
+                                 ENU=Insert Level];
+                      PromotedIsBig=Yes;
+                      Image=Add;
+                      OnAction=BEGIN
+                                 CreateNewLine();
+                               END;
+                                }
+      { 1117300008;2 ;Action    ;
+                      ShortCutKey=Ctrl+E;
+                      CaptionML=[DEU=Ebene löschen;
+                                 ENU=Delete Level];
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 DeleteLine();
+                               END;
+                                }
+      { 1117300012;1 ;ActionGroup;
+                      Name=Function;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300033;2 ;Action    ;
+                      CaptionML=[DEU=Quell-Datensätze bearbeiten;
+                                 ENU=Edit Source Records];
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      OnAction=VAR
+                                 PlanDoc_LT@1117300001 : Record 5138642;
+                               BEGIN
+                                 IF PlanDoc_LT.GET("Planning Document No.") AND (PlanDoc_LT.Status = PlanDoc_LT.Status::Open) THEN
+                                   ShowSourceRecords(Rec, (PlanDoc_LT."Planning Document Created" = 0DT));
+                               END;
+                                }
+      { 1119402000;2 ;Action    ;
+                      CaptionML=[DEU=Planung öffnen;
+                                 ENU=Open Planning Document];
+                      PromotedIsBig=Yes;
+                      Image=PlanningWorksheet;
+                      OnAction=BEGIN
+                                 OpenPlanningView(Rec);
+                               END;
+                                }
+      { 1119402002;2 ;Action    ;
+                      CaptionML=[DEU=Prozentschlüssel für Datum hinterlegen;
+                                 ENU=Enter Percent Data for Date];
+                      RunObject=Page 5138642;
+                      RunPageLink=Planning Document No.=FIELD(Planning Document No.);
+                      Visible=false;
+                      Enabled=false }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                IndentationColumnName="Planning Document Level Index";
+                GroupType=Repeater }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Ebene;
+                           ENU=Level];
+                OptionCaptionML=ENU=Integer;
+                SourceExpr="Planning Document Level Index";
+                Editable=False }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Index Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Index Description";
+                Editable=FALSE }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Index Table No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="No. of Source-Records";
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PlanDoc_LT@1117300001 : Record 5138642;
+                            BEGIN
+                              IF PlanDoc_LT.GET("Planning Document No.") THEN BEGIN
+                                ShowSourceRecords(Rec, (PlanDoc_LT."Planning Document Created" = 0DT));
+                                CalcBufferElements();
+                                CurrPage.UPDATE(FALSE);
+                              END;
+                            END;
+                             }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Activate Date Level";
+                Editable=FunctionEnable_G;
+                OnValidate=VAR
+                             PlanDoc_LT@5079201 : Record 5138642;
+                             PlanDocLevel_LT@5079200 : Record 5138643;
+                           BEGIN
+                             IF PlanDoc_LT.GET("Planning Document No.") THEN
+                               IF PlanDoc_LT."Planning Document Created" <> 0DT THEN
+                                 ERROR(Text012_G);
+
+                             IF "Activate Date Level" THEN BEGIN
+                               "No. of Records on Date Level" := "No. of Records" * PlanDoc_LT."No. of Date-Records";
+                             END ELSE
+                               "No. of Records on Date Level" := 0;
+
+                             PlanDocLevel_LT.RESET;
+                             PlanDocLevel_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+                             PlanDocLevel_LT.SETFILTER("Index Code", '<>%1', "Index Code");    //### alle anderen Ebenen mit anpassen
+                             IF PlanDocLevel_LT.FIND('-') THEN BEGIN
+                               REPEAT
+                                 PlanDocLevel_LT."Activate Date Level" := "Activate Date Level";
+                                 IF "Activate Date Level" THEN BEGIN
+                                   PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" * PlanDoc_LT."No. of Date-Records";
+                                 END ELSE
+                                   PlanDocLevel_LT."No. of Records on Date Level" := 0;
+                                 PlanDocLevel_LT.MODIFY;
+                               UNTIL PlanDocLevel_LT.NEXT = 0;
+                             END;
+
+                             CurrPage.UPDATE();
+                           END;
+                            }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="No. of Records";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=WarningStyle_G }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="No. of Records on Date Level";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=WarningStyleDate_G }
+
+  }
+  CODE
+  {
+    VAR
+      PlanSetup_GT@5079203 : Record 5138637;
+      PlanDoc_GT@1117300010 : Record 5138642;
+      Text004_G@1117300012 : TextConst 'DEU=Keine Quell-Datensätze gefunden.;ENU=No Source-Records found.';
+      Text006_G@1117300014 : TextConst 'DEU=Planungsbeleg wurde bereits angelegt. Änderung der Ebenen nicht erlaubt.;ENU=Planning Document already created. Changing Levels not allowed.';
+      Text011_G@1117300008 : TextConst 'DEU=Ebene %1 darf nicht nach Ebene %2 eingefügt werden. \Bitte überprüfen Sie die Einrichtung der Planungsebenen.;ENU=Level %1 can not be inserted after Level %2.\Please check the Setup of Planninglevels.';
+      Text012_G@1117300011 : TextConst 'DEU=Planungsbeleg wurde bereits angelegt.\Keine Änderung an den Ebenen möglich.;ENU=Planning Document already created. No alteration of Levels possible.';
+      FunctionEnable_G@5079200 : Boolean;
+      WarningStyle_G@5079201 : Text;
+      WarningStyleDate_G@5079202 : Text;
+
+    PROCEDURE CreateNewLine@1117300000();
+    VAR
+      PlanDocLevel_LT@1117300000 : Record 5138643;
+      PlanDocMgmt_LC@1117300001 : Codeunit 5138633;
+    BEGIN
+      //### neue Ebene immer ganz unten einfügen:
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      PlanDocLevel_LT.FINDLAST;
+
+      PlanDocMgmt_LC.CreateNewLevelLine(PlanDocLevel_LT);
+    END;
+
+    PROCEDURE DeleteLine@1117300001();
+    VAR
+      PlanDocLevel_LT@5079200 : Record 5138643;
+      PlanDocMgmt_LC@1117300002 : Codeunit 5138633;
+    BEGIN
+      //### immer unterste Ebene löschen:
+      //PlanDocMgmt_LC.DeleteLevelLine(Rec);
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      PlanDocLevel_LT.SETRANGE("Path End", TRUE);
+      PlanDocLevel_LT.FINDLAST;
+      PlanDocMgmt_LC.DeleteLevelLine(PlanDocLevel_LT);
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ShowSourceRecords@1117300005(PlanDocLevel_PT@1117300000 : Record 5138643;EditYN_P@1117300001 : Boolean);
+    VAR
+      PlanDocLevelBuffer_LT@1117300002 : Record 5138645;
+    BEGIN
+      PlanDocLevelBuffer_LT.FILTERGROUP := 2;
+      PlanDocLevelBuffer_LT.SETRANGE("Planning Document No.", PlanDocLevel_PT."Planning Document No.");
+      PlanDocLevelBuffer_LT.SETRANGE("Planning Document Level", PlanDocLevel_PT."Planning Document Level Index");
+
+      PlanDocLevelBuffer_LT.FILTERGROUP := 0;
+      IF NOT PlanDocLevelBuffer_LT.FIND('-') THEN
+        ERROR(Text004_G);
+      IF EditYN_P THEN BEGIN
+        PAGE.RUNMODAL(5138647, PlanDocLevelBuffer_LT);
+      END ELSE
+        PAGE.RUNMODAL(5138646, PlanDocLevelBuffer_LT);
+
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE OpenLevelForm@1117300006();
+    VAR
+      LevelBuffer_LT@1117300000 : Record 5138645;
+    BEGIN
+      LevelBuffer_LT.RESET;
+      LevelBuffer_LT.FILTERGROUP := 2;
+      LevelBuffer_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      LevelBuffer_LT.SETRANGE("Planning Document Level", "Planning Document Level Index");
+      LevelBuffer_LT.FILTERGROUP := 0;
+      PAGE.RUNMODAL(5138649, LevelBuffer_LT);
+    END;
+
+    PROCEDURE CopyLevelsFromPlanningDocument@1117300004();
+    VAR
+      PlanDoc_LT@1117300001 : Record 5138642;
+      PlanDocMgmt_LC@1117300000 : Codeunit 5138633;
+    BEGIN
+      IF PlanDoc_LT.GET("Planning Document No.") AND (PlanDoc_LT."Planning Document Created" = 0DT) THEN BEGIN
+        PlanDocMgmt_LC.CopyLevelsFromPlanningDocument(PlanDoc_LT, TRUE);   // TRUE: Confirm + händische Belegauswahl
+      END ELSE
+        ERROR(Text006_G);
+    END;
+
+    PROCEDURE CalcBufferElements@1117300007();
+    VAR
+      PlanDocMgmt_LC@1117300000 : Codeunit 5138633;
+    BEGIN
+      PlanDocMgmt_LC.CountBufferPerLevel(PlanDoc_GT."No.");
+    END;
+
+    PROCEDURE OpenPlanningView@1119402000(PlanDocLevel_PT@1119402000 : Record 5138643);
+    VAR
+      PlanView_LT@1119402001 : Record 5138649;
+      PlanDoc_LT@1119402002 : Record 5138642;
+    BEGIN
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_LT.SETRANGE("Planning Document No.", PlanDocLevel_PT."Planning Document No.");
+      PlanView_LT.SETRANGE("Planning Document Level", PlanDocLevel_PT."Planning Document Level Index");
+
+      IF PlanDoc_LT.GET(PlanDocLevel_PT."Planning Document No.") THEN BEGIN
+        CASE PlanDoc_LT."Document Type" OF
+          PlanDoc_LT."Document Type"::"Planning Document" : PAGE.RUN(5138653, PlanView_LT);
+          PlanDoc_LT."Document Type"::"Control Document" : PAGE.RUN(5138669, PlanView_LT);
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -431,15 +431,15 @@
                                                               ENU=Association No.];
                                                    Description=EXT }
     { 5157862;;OPP Entry Comment   ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist(Table5157862 WHERE (Field1=CONST(0),
-                                                                                         Field2=FIELD(Customer No.),
-                                                                                         Field9=FIELD(Entry No.)));
+                                                   CalcFormula=Exist("OPP Ledger Entry Comment Line" WHERE (Table Name=CONST(Customer),
+                                                                                                            No.=FIELD(Customer No.),
+                                                                                                            Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Postenbemerkung;
                                                               ENU=Entry Comment];
                                                    Description=VAL;
                                                    Editable=No }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation=Table5157913.Field5 WHERE (Field1=CONST(0),
-                                                                                            Field2=FIELD(Customer No.));
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                                Account No.=FIELD(Customer No.));
                                                    DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Mandatsreferenz;
                                                               ENU=Mandate ID];

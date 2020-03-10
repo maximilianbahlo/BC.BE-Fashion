@@ -1,0 +1,121 @@
+﻿OBJECT Page 5053284 POS Receipt Lines SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:15:18;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bonzeilen Übersicht;
+               ENU=Receipt Lines List;
+               ESP=Bonzeilen general;
+               FRA=Bonzeilen Vue d'ensemble;
+               ITA=Bonzeilen Panoramica;
+               DES=Bonzeilen Übersicht;
+               DEA=Bonzeilen Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053251;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Identification No." }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Action Type" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Line Type" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr=Name }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=Reversal }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Discount Reason" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="PLU-Price" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Price (LCY)" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Amount (LCY)" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Realised Cross Sales Amount" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Price (ACY)" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Amount (ACY)" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Variant Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Salesperson Code" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Item Category" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Campaign Code" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Coupon }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Reduced Item" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Campaign Discount %" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Campaign Reduce Amount" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

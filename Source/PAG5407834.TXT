@@ -1,0 +1,187 @@
+﻿OBJECT Page 5407834 Component Providing Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Komponenten Bereitstellung Karte;
+               ENU=Component Providing Card];
+    SourceTable=Table5407832;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 5079220 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079219 ;1   ;ActionGroup;
+                      Name=Function;
+                      CaptionML=DEU=F&unktion }
+      { 5079217 ;2   ;Action    ;
+                      Name=GetLines;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Komponenten holen;
+                                 ENU=Get components];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ComponentProvidingMgt_GC);
+                                 ComponentProvidingMgt_GC.CreateComponentProvidingLinesFromPurchaseOrder(Rec);
+                               END;
+                                }
+      { 5079213 ;2   ;Action    ;
+                      Name=UpdateInventory;
+                      CaptionML=[DEU=Aktualisiere Bestände;
+                                 ENU=Update Inventory];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Recalculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ComponentProvidingMgt_GC);
+                                 ComponentProvidingMgt_GC.UpdateInventory(Rec,TRUE,TRUE);
+                               END;
+                                }
+      { 5079216 ;2   ;Action    ;
+                      Name=CreateTransferShipment;
+                      CaptionML=[DEU=Registrieren;
+                                 ENU=Register];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostedShipment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ComponentProvidingMgt_GC);
+                                 ComponentProvidingMgt_GC.CallRegisterComponentProviding(Rec,TRUE);
+                               END;
+                                }
+      { 5079221 ;2   ;Action    ;
+                      Name=CancelRegistration;
+                      CaptionML=[DEU=Registrierung stornieren;
+                                 ENU=Cancel registration];
+                      Image=ReopenCancelled;
+                      OnAction=VAR
+                                 RegisterComponentProviding_LC@5079200 : Codeunit 5407732;
+                               BEGIN
+                                 CLEAR(RegisterComponentProviding_LC);
+                                 RegisterComponentProviding_LC.UndoRegistration(Rec,TRUE);
+                               END;
+                                }
+      { 5079207 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079223 ;1   ;Action    ;
+                      Name=PurchOrders;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      Image=OrderList;
+                      OnAction=BEGIN
+                                 CLEAR(ComponentProvidingMgt_GC);
+                                 ComponentProvidingMgt_GC.GetPurchaseOrders(Rec);
+                               END;
+                                }
+      { 5079212 ;1   ;Action    ;
+                      Name=TransferOrder;
+                      CaptionML=[DEU=Umlagerungsaufträge;
+                                 ENU=Transfer Orders];
+                      RunObject=Page 5742;
+                      RunPageLink=Source Type=CONST(5407832),
+                                  Source No.=FIELD(No.);
+                      Image=TransferOrder }
+      { 5079222 ;1   ;Action    ;
+                      CaptionML=[DEU=&Geb. Umlag.-Ausgänge;
+                                 ENU=S&hipments];
+                      ToolTipML=[DEU=Zeigt die zugehörigen gebuchten Umlagerungseingangsausgänge an.;
+                                 ENU=View related posted transfer shipments.];
+                      ApplicationArea=#Location;
+                      RunObject=Page 5752;
+                      RunPageLink=Source Type=CONST(5407832),
+                                  Source No.=FIELD(No.);
+                      Image=Shipment }
+      { 5079211 ;1   ;Action    ;
+                      CaptionML=[DEU=Geb. &Umlag.-Eingänge;
+                                 ENU=Re&ceipts];
+                      ToolTipML=[DEU=Zeigt die zugehörigen gebuchten Umlagerungseingangseingänge an.;
+                                 ENU=View related posted transfer receipts.];
+                      ApplicationArea=#Location;
+                      RunObject=Page 5753;
+                      RunPageLink=Source Type=CONST(5407832),
+                                  Source No.=FIELD(No.);
+                      Image=PostedReceipts }
+      { 5079209 ;1   ;Action    ;
+                      Name=SalesInv;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      RunObject=Page 143;
+                      RunPageView=SORTING(Comp. Prov. Document No.);
+                      RunPageLink=Comp. Prov. Document No.=FIELD(No.);
+                      Image=ItemInvoice }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                Editable=NOT "Providing Registered";
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               AssistEdit;
+                             END;
+                              }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Vendor Name" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Vendor Component Location Code";
+                Editable=false }
+
+    { 5079206;2;Group     ;
+                GroupType=Group }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Shipment Date" }
+
+    { 5079210;3;Field     ;
+                SourceExpr="Initial Shipment Date";
+                Editable=false }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Providing Registered";
+                Editable=false }
+
+    { 5079214;1;Part      ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407835;
+                Editable=NOT "Providing Registered";
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ComponentProvidingMgt_GC@5079200 : Codeunit 5407731;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

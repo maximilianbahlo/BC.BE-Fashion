@@ -1,0 +1,149 @@
+﻿OBJECT Page 5407606 Webshop Doc. Header Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopbeleg Detail;
+               ENU=Webshop Document Detail];
+    PopulateAllFields=Yes;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5079205; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079202;1;Field     ;
+                Name=TotalAmount;
+                CaptionML=[DEU=Gesamtbetrag;
+                           ENU=Total Amount];
+                SourceExpr=TotalAmount_G }
+
+    { 5079203;1;Field     ;
+                Name=subtotal;
+                CaptionML=[DEU=Zwischensumme;
+                           ENU=Sub Total];
+                SourceExpr=Subtotal_G }
+
+    { 5079200;1;Field     ;
+                Name=ShippingCosts;
+                CaptionML=[DEU=Versandkosten;
+                           ENU=Shipping costs];
+                SourceExpr=ShippingCosts_G }
+
+    { 5079201;1;Field     ;
+                Name=VoucherTotal;
+                CaptionML=[DEU=Gutschein;
+                           ENU=VoucherTotal];
+                SourceExpr=VoucherTotal_G;
+                OnDrillDown=VAR
+                              WebshopDocumentLinesArch_LP@50003 : Page 5407589;
+                              WebshopDocumentLines_LP@50000 : Page 5407585;
+                              WebshopDocumentLine_LT@50001 : Record 5407561;
+                              WebshopDocumentLineArch_LT@50002 : Record 5407563;
+                            BEGIN
+                              IF NOT WebshopArchive_G THEN BEGIN
+                                WebshopDocumentLine_LT.SETRANGE("Document No.", WebshopDocumentNo_G);
+                                WebshopDocumentLine_LT.SETRANGE(type,'5');
+                                WebshopDocumentLines_LP.SETTABLEVIEW(WebshopDocumentLine_LT);
+                                WebshopDocumentLines_LP.RUN;
+                              END ELSE BEGIN
+                                WebshopDocumentLineArch_LT.SETRANGE("Document No.", WebshopDocumentNo_G);
+                                WebshopDocumentLineArch_LT.SETRANGE(type,'5');
+                                WebshopDocumentLinesArch_LP.SETTABLEVIEW(WebshopDocumentLineArch_LT);
+                                WebshopDocumentLinesArch_LP.RUN;
+                              END;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      WebshopDocumentNo_G@5079201 : Code[20];
+      Subtotal_G@5079205 : Decimal;
+      TotalAmount_G@5079204 : Decimal;
+      ShippingCosts_G@5079203 : Decimal;
+      VoucherTotal_G@5079202 : Decimal;
+      WebshopArchive_G@5079200 : Boolean;
+
+    PROCEDURE SetDocHeader@5079200(WebshopDocumentHeaderNo_P@5079200 : Code[20]);
+    VAR
+      WebshopDocumentHeader_LT@5079210 : Record 5407560;
+      WebshopDocumentLine_LT@5079209 : Record 5407561;
+      WebshopDocumentHeaderArch_LT@5079208 : Record 5407562;
+      WebshopDocumentLineArch_LT@5079207 : Record 5407563;
+      WebshopDocumentImportMgt_LC@5079206 : Codeunit 5407552;
+      TotalAmount_L@5079205 : Decimal;
+      Subtotal_L@5079204 : Decimal;
+      ShippingCosts_L@5079203 : Decimal;
+      VoucherSinglePrize_L@5079202 : Decimal;
+      VoucherSum_L@5079201 : Decimal;
+    BEGIN
+      CLEAR(VoucherTotal_G);
+      CLEAR(WebshopArchive_G);
+      CLEAR(WebshopDocumentImportMgt_LC);
+
+
+      WebshopDocumentNo_G := WebshopDocumentHeaderNo_P;
+      IF WebshopDocumentHeader_LT.GET(WebshopDocumentHeaderNo_P) THEN BEGIN
+        IF NOT WebshopDocumentImportMgt_LC.EvaluateValue(TotalAmount_G, WebshopDocumentHeader_LT.totalAmount, WebshopDocumentHeader_LT."Currency Code") THEN BEGIN
+          TotalAmount_G := 0;
+        END;
+
+        IF NOT WebshopDocumentImportMgt_LC.EvaluateValue(Subtotal_G, WebshopDocumentHeader_LT.subtotal, WebshopDocumentHeader_LT."Currency Code") THEN BEGIN
+          Subtotal_G := 0;
+        END;
+
+        IF NOT WebshopDocumentImportMgt_LC.EvaluateValue(ShippingCosts_G, WebshopDocumentHeader_LT.shippingCosts, WebshopDocumentHeader_LT."Currency Code") THEN BEGIN
+          ShippingCosts_G := 0;
+        END;
+
+        WebshopDocumentLine_LT.RESET;
+        WebshopDocumentLine_LT.SETRANGE("Document No.", WebshopDocumentHeaderNo_P);
+        WebshopDocumentLine_LT.SETRANGE(type, '5');
+        IF NOT WebshopDocumentLine_LT.ISEMPTY THEN BEGIN
+          REPEAT
+            IF NOT WebshopDocumentImportMgt_LC.EvaluateValue(VoucherSinglePrize_L, WebshopDocumentLine_LT.singlePrice, WebshopDocumentHeader_LT."Currency Code" ) THEN BEGIN
+              VoucherSinglePrize_L := 0;
+            END;
+            VoucherTotal_G := VoucherTotal_G + VoucherSinglePrize_L;
+          UNTIL WebshopDocumentLine_LT.NEXT = 0;
+        END;
+      END ELSE IF WebshopDocumentHeaderArch_LT.GET(WebshopDocumentHeaderNo_P) THEN BEGIN
+        // Archiv
+        WebshopArchive_G := TRUE;
+
+        Subtotal_G := WebshopDocumentHeaderArch_LT."Sub Total";
+        ShippingCosts_G := WebshopDocumentHeaderArch_LT."Shipping Cost";
+        TotalAmount_G := WebshopDocumentHeaderArch_LT."Total Amount";
+
+        WebshopDocumentLineArch_LT.RESET;
+        WebshopDocumentLineArch_LT.SETRANGE("Document No.", WebshopDocumentHeaderNo_P);
+        WebshopDocumentLineArch_LT.SETRANGE(type, '5');
+        IF NOT WebshopDocumentLineArch_LT.ISEMPTY THEN BEGIN
+          REPEAT
+            IF NOT WebshopDocumentImportMgt_LC.EvaluateValue(VoucherSinglePrize_L, WebshopDocumentLineArch_LT.singlePrice, WebshopDocumentHeaderArch_LT."Currency Code") THEN BEGIN
+              VoucherSinglePrize_L := 0;
+            END;
+            VoucherTotal_G := VoucherTotal_G + VoucherSinglePrize_L;
+          UNTIL WebshopDocumentLineArch_LT.NEXT = 0;
+        END;
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

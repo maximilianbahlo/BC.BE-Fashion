@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN12.00,INV,KONSI;
   }
   PROPERTIES
   {
@@ -68,6 +68,10 @@
       SourceCodeSetup@1000 : Record 242;
       InventorySetup@1001 : Record 313;
       PhysInvtCountMgt@1002 : Codeunit 7380;
+      PstPhysInvOrderLine_LT@5079200 : Record 5880;
+      PhysInventoryManagement_LT@5079201 : Record 5407531;
+      PhysInventoryMgt_LC@5079202 : Codeunit 5407530;
+      ConsignmentMgt_LC@1117300000 : Codeunit 5407705;
     BEGIN
       WITH PhysInvtOrderHeader DO BEGIN
         TESTFIELD(Status,Status::Finished);
@@ -93,7 +97,7 @@
 
         IF ModifyHeader THEN BEGIN
           MODIFY;
-          COMMIT;
+          // COMMIT;  // Fashion BEDAV CLI 12.10.15
         END;
 
         CheckDim;
@@ -166,6 +170,17 @@
             PostPhysInventoryOrderLine;
           UNTIL PhysInvtOrderLine.NEXT = 0;
 
+        // Fashion...
+        PstPhysInvOrderLine_LT.RESET;
+        PstPhysInvOrderLine_LT.SETRANGE("Document No.",PstdPhysInvtOrderHdr."No.");
+        PstPhysInvOrderLine_LT.CALCSUMS("Cost Amount");
+        IF PstPhysInvOrderLine_LT."Cost Amount" < 0 THEN
+          PstdPhysInvtOrderHdr."Difference Value" := ABS(PstPhysInvOrderLine_LT."Cost Amount")
+        ELSE
+          PstdPhysInvtOrderHdr."Difference Value" := 0;
+        PstdPhysInvtOrderHdr.MODIFY;
+        // ...Fashion
+
         // Insert posted expected phys. invt. tracking Lines
         ExpPhysInvtTracking.RESET;
         ExpPhysInvtTracking.SETRANGE("Order No","No.");
@@ -205,6 +220,18 @@
         "Last Posting No." := "Posting No.";
 
         FinalizePost("No.");
+        // Fashion...
+        IF PhysInvtOrderHeader."Created by Phys. Inv. Mgt." THEN BEGIN
+          PhysInventoryManagement_LT.RESET;
+          PhysInventoryManagement_LT.SETRANGE("Document No.",PstdPhysInvtOrderHdr."Pre-Assigned No.");
+          IF PhysInventoryManagement_LT.FINDSET THEN BEGIN
+            PhysInventoryManagement_LT."Phys. Inventory Posted" := TRUE;
+            PhysInventoryManagement_LT."Posted Document No." := PstdPhysInvtOrderHdr."No.";  // BEDAV SF 22.04.15
+            PhysInventoryManagement_LT.MODIFY;
+            PhysInventoryMgt_LC.ArchivePhysInventoryDate(PhysInventoryManagement_LT);
+          END;
+        END;
+        // ...Fashion
       END;
     END;
 
@@ -274,8 +301,16 @@
           "Entry Type" := "Entry Type"::"Positive Adjmt."
         ELSE
           "Entry Type" := "Entry Type"::"Negative Adjmt.";
-        "Item No." := PhysInvtOrderLine."Item No.";
-        "Variant Code" := PhysInvtOrderLine."Variant Code";
+        // Fashion...
+        // statt:
+        // "Item No." := PhysInvtOrderLine."Item No.";
+        // "Variant Code":= PhysInvtOrderLine."Variant Code";
+        VALIDATE("Item No.",PhysInvtOrderLine."Item No.");
+        VALIDATE("Variant Code",PhysInvtOrderLine."Variant Code");
+
+        "Gross Sales Price (LCY)" := PhysInvtOrderLine."Gross Sales Price (LCY)";
+        "Valuation Price" := "Gross Sales Price (LCY)";
+        // ...Fashion
         Description := PhysInvtOrderLine.Description;
         "Item Category Code" := PhysInvtOrderLine."Item Category Code";
         "Location Code" := PhysInvtOrderLine."Location Code";
@@ -306,6 +341,7 @@
         VALIDATE("Unit Cost",PhysInvtOrderLine."Unit Cost");
         "Phys Invt Counting Period Code" := PhysInvtOrderLine."Phys Invt Counting Period Code";
         "Phys Invt Counting Period Type" := PhysInvtOrderLine."Phys Invt Counting Period Type";
+        "Retail Consigment Type" := PhysInvtOrderLine."Retail Consigment Type";  // Fashion BEDAV CZ 12.02.16
         PhysInvtTrackingMgt.TransferResEntryToItemJnlLine(PhysInvtOrderLine,ItemJnlLine,Qty,Positive);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
       END;
@@ -507,6 +543,17 @@
     END;
 
     BEGIN
+    {
+      Fashion INV,KONSI
+
+      BEDAV SF 22.04.15 auf geb. Inventurterminverwaltung auch den geb. Inv.Auftrag schreiben
+      BEDAV CLI 12.10.15 Ticket #553 -> Commit auskommentiert
+      BEDAV CZ 12.02.16 Konsignation
+      BEDAV TK 18.04.2016 Ticket 574
+      beterna CLI 25.10.2018 - Ticket #574: Code von TK 18.04.16 ein-/auskommentiert
+      beterna SKe 08.04.2019 - KONSI entfernt (EPIC #12679).
+      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (COD5005359) ⁿbernommen
+    }
     END.
   }
 }

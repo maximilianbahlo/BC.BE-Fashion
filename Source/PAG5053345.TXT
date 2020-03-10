@@ -1,0 +1,86 @@
+﻿OBJECT Page 5053345 Change Salesperson Password
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:25:56;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kennwort ändern;
+               ENU=Change Password;
+               ESP=cambio de contraseña;
+               FRA=changement mot de passe;
+               ITA=modifica della password;
+               DES=Kennwort ändern;
+               DEA=Kennwort ändern];
+    SourceTable=Table5053305;
+    PageType=NavigatePage;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=altes Kennwort;
+                           ENU=old Password;
+                           ESP=contraseña antigua;
+                           FRA=ancien mot de passe;
+                           ITA=vecchia password;
+                           DES=altes Kennwort;
+                           DEA=altes Kennwort];
+                SourceExpr=OLDPW;
+                HideValue=False }
+
+    { 1117300002;1;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=neues Kennwort;
+                           ENU=new Password;
+                           ESP=nueva contraseña;
+                           FRA=nouveau mot de passe;
+                           ITA=nuova password;
+                           DES=neues Kennwort;
+                           DEA=neues Kennwort];
+                SourceExpr=NEWPW }
+
+    { 1117300003;1;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=neues Kennwort bestätigen;
+                           ENU=confirm new Password;
+                           ESP=confirmar la nueva contraseña;
+                           FRA=confirmer le nouveau mot de passe;
+                           ITA=confermare la nuova password;
+                           DES=neues Kennwort bestätigen;
+                           DEA=neues Kennwort bestätigen];
+                SourceExpr=CFNEWPW;
+                OnValidate=VAR
+                             POSBaseDataManagement_LT@1117300001 : Codeunit 5053262;
+                           BEGIN
+
+                             POSBaseDataManagement_LT.ChangeCashierPassword(Rec, OLDPW, NEWPW, CFNEWPW);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      OLDPW@1117300002 : Text[50];
+      NEWPW@1117300001 : Text[50];
+      CFNEWPW@1117300000 : Text[50];
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

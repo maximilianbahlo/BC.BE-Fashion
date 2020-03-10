@@ -463,14 +463,14 @@
                                                                       "Mandate Date" := CustomerBankAccount."OPP Mandate Date";
                                                                       "Mandate Type" := CustomerBankAccount."OPP Mandate Type";
                                                                     END;
-                                                                    IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"1" THEN BEGIN
+                                                                    IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"Recurrent Payment" THEN BEGIN
                                                                       CASE BankAccMandat."Mandate Status" OF
                                                                         0 : "Mandate Status" := '';
-                                                                        BankAccMandat."Mandate Status"::"1" : "Mandate Status" := 'FRST';
-                                                                        BankAccMandat."Mandate Status"::"2" : "Mandate Status" := 'RCUR';
-                                                                        BankAccMandat."Mandate Status"::"3" : "Mandate Status" := 'FNAL';
+                                                                        BankAccMandat."Mandate Status"::FRST : "Mandate Status" := 'FRST';
+                                                                        BankAccMandat."Mandate Status"::RCUR : "Mandate Status" := 'RCUR';
+                                                                        BankAccMandat."Mandate Status"::FNAL : "Mandate Status" := 'FNAL';
                                                                       END;
-                                                                    END ELSE IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"0" THEN
+                                                                    END ELSE IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"One-off Payment" THEN
                                                                       "Mandate Status" := 'OOFF';
                                                                     "Routing No." := CustomerBankAccount."OPP Routing No.";
 
@@ -503,14 +503,14 @@
                                                                       "Mandate Type" := VendorBankAccount."OPP Mandate Type";
                                                                     END;
 
-                                                                    IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"1" THEN BEGIN
+                                                                    IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"Recurrent Payment" THEN BEGIN
                                                                       CASE BankAccMandat."Mandate Status" OF
                                                                         0 : "Mandate Status" := '';
-                                                                        BankAccMandat."Mandate Status"::"1" : "Mandate Status" := 'FRST';
-                                                                        BankAccMandat."Mandate Status"::"2" : "Mandate Status" := 'RCUR';
-                                                                        BankAccMandat."Mandate Status"::"3" : "Mandate Status" := 'FNAL';
+                                                                        BankAccMandat."Mandate Status"::FRST : "Mandate Status" := 'FRST';
+                                                                        BankAccMandat."Mandate Status"::RCUR : "Mandate Status" := 'RCUR';
+                                                                        BankAccMandat."Mandate Status"::FNAL : "Mandate Status" := 'FNAL';
                                                                       END;
-                                                                    END ELSE IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"0" THEN
+                                                                    END ELSE IF BankAccMandat."Mandate Frequency" = BankAccMandat."Mandate Frequency"::"One-off Payment" THEN
                                                                       "Mandate Status" := 'OOFF';
                                                                     "Routing No." := VendorBankAccount."OPP Routing No.";
 
@@ -700,9 +700,9 @@
                                                    CaptionML=[DEU=Ortsuche;
                                                               ENU=CitySearch] }
     { 27  ;   ;Payment Amount      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field22 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch),
-                                                                                               Field3=FIELD(Gen. Journal Line)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Posting Applied Amount" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                               Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                                               Journal Line No.=FIELD(Gen. Journal Line)));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -764,25 +764,25 @@
                                                    CaptionML=[DEU=Verwendungszweck 14;
                                                               ENU=Reason Row 14] }
     { 45  ;   ;Position Counter    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field34 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch),
-                                                                                               Field3=FIELD(Gen. Journal Line)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line".Counter WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                              Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                              Journal Line No.=FIELD(Gen. Journal Line)));
                                                    CaptionML=[DEU=Postenzähler;
                                                               ENU=Position Counter];
                                                    DecimalPlaces=0:0;
                                                    Editable=No }
     { 46  ;   ;Pmt. Discount Amount;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field10 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch),
-                                                                                               Field3=FIELD(Gen. Journal Line)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Posting Payment Discount" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                                 Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                                                 Journal Line No.=FIELD(Gen. Journal Line)));
                                                    CaptionML=[DEU=Skontobetrag;
                                                               ENU=Pmt. Discount Amount];
                                                    Editable=No }
     { 47  ;   ;Errortext           ;Text250       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157898.Field5 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                                 Field2=FIELD(Gen. Journal Batch),
-                                                                                                 Field3=FIELD(Gen. Journal Line),
-                                                                                                 Field6=CONST(No)));
+                                                   CalcFormula=Lookup("OPP Payment Proposal Error"."Error Description" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                              Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                                              Journal Line No.=FIELD(Gen. Journal Line),
+                                                                                                                              Warning Message=CONST(No)));
                                                    CaptionML=[DEU=Fehlertext;
                                                               ENU=Errortext];
                                                    Editable=No }
@@ -925,9 +925,9 @@
                                                                     ENU=Share,Orderer,Beneficiary];
                                                    OptionString=Share,Orderer,Beneficiary }
     { 72  ;   ;No. of Reports      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157903 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                         Field2=FIELD(Gen. Journal Batch),
-                                                                                         Field3=FIELD(Gen. Journal Line)));
+                                                   CalcFormula=Count("OPP Bundesbank Report" WHERE (Gen. Journal Template=FIELD(Gen. Journal Template),
+                                                                                                    Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                                                                                                    Gen. Journal Line=FIELD(Gen. Journal Line)));
                                                    CaptionML=[DEU=Meldesätze AWV;
                                                               ENU=Reports Bundesbank];
                                                    Description=DTAZV;
@@ -958,14 +958,14 @@
                                                    CaptionML=[DEU=Zlg. Währungscode;
                                                               ENU=Pmt. Currency Code] }
     { 77  ;   ;Pmt. Amount (LCY)   ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field57 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch),
-                                                                                               Field3=FIELD(Gen. Journal Line)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Pmt. Amount (LCY)" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                          Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                                          Journal Line No.=FIELD(Gen. Journal Line)));
                                                    CaptionML=[DEU=Zahlungsbetrag (MW);
                                                               ENU=Payment Amount (LCY)];
                                                    Editable=No }
-    { 78  ;   ;Instruction 1       ;Code10        ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(Payment Type Code));
+    { 78  ;   ;Instruction 1       ;Code10        ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(Payment Type Code));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -973,8 +973,8 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Weisungsschlüssel;
                                                               ENU=Instruction Code] }
-    { 79  ;   ;Instruction 2       ;Code10        ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(Payment Type Code));
+    { 79  ;   ;Instruction 2       ;Code10        ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(Payment Type Code));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -982,8 +982,8 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Weisungsschlüssel 2;
                                                               ENU=Instruction Code 2] }
-    { 80  ;   ;Instruction 3       ;Code10        ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(Payment Type Code));
+    { 80  ;   ;Instruction 3       ;Code10        ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(Payment Type Code));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -991,8 +991,8 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Weisungsschlüssel 3;
                                                               ENU=Instruction Code 3] }
-    { 81  ;   ;Instruction 4       ;Code10        ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(Payment Type Code));
+    { 81  ;   ;Instruction 4       ;Code10        ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(Payment Type Code));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -1008,22 +1008,22 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Auszuzahlende Währung;
                                                               ENU=Pay in Currency] }
-    { 90  ;   ;Mandate ID          ;Code35        ;TableRelation=Table5157913 WHERE (Field2=FIELD(Account No.),
-                                                                                     Field4=FIELD(Bank Code));
+    { 90  ;   ;Mandate ID          ;Code35        ;TableRelation="OPP Bank Account Mandate" WHERE (Account No.=FIELD(Account No.),
+                                                                                                   Code=FIELD(Bank Code));
                                                    OnValidate=VAR
                                                                 BankAccMandate@5157998 : Record 5157913;
                                                               BEGIN
                                                                 IF ("Mandate ID" <> xRec."Mandate ID") AND ("Mandate ID" <> '') THEN BEGIN
                                                                   BankAccMandate.GET("Mandate ID");
                                                                   "Mandate Date" := BankAccMandate."Mandate Date";
-                                                                  IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"1" THEN BEGIN
+                                                                  IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"Recurrent Payment" THEN BEGIN
                                                                     CASE BankAccMandate."Mandate Status" OF
                                                                       0 : "Mandate Status" := '';
-                                                                      BankAccMandate."Mandate Status"::"1" : "Mandate Status" := 'FRST';
-                                                                      BankAccMandate."Mandate Status"::"2" : "Mandate Status" := 'RCUR';
-                                                                      BankAccMandate."Mandate Status"::"3" : "Mandate Status" := 'FNAL';
+                                                                      BankAccMandate."Mandate Status"::FRST : "Mandate Status" := 'FRST';
+                                                                      BankAccMandate."Mandate Status"::RCUR : "Mandate Status" := 'RCUR';
+                                                                      BankAccMandate."Mandate Status"::FNAL : "Mandate Status" := 'FNAL';
                                                                     END;
-                                                                  END ELSE IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"0" THEN
+                                                                  END ELSE IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"One-off Payment" THEN
                                                                     "Mandate Status" := 'OOFF';
 
                                                                   "SEPA Due Days" := OPPPmtExpTools.GetSEPADueDays(
@@ -1067,10 +1067,10 @@
                                                    CaptionML=[DEU=Neuer Kopf ab Zeile;
                                                               ENU=Limit Lines per Head] }
     { 97  ;   ;WarningText         ;Text250       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157898.Field5 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                                 Field2=FIELD(Gen. Journal Batch),
-                                                                                                 Field3=FIELD(Gen. Journal Line),
-                                                                                                 Field6=CONST(Yes)));
+                                                   CalcFormula=Lookup("OPP Payment Proposal Error"."Error Description" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                              Journal Batch Name=FIELD(Gen. Journal Batch),
+                                                                                                                              Journal Line No.=FIELD(Gen. Journal Line),
+                                                                                                                              Warning Message=CONST(Yes)));
                                                    CaptionML=[DEU=Warnhinweis;
                                                               ENU=Warning];
                                                    Editable=No }
@@ -1083,8 +1083,8 @@
                                                               ENU=Int. Bank Code];
                                                    Editable=No }
     { 100 ;   ;Payment Amount Sum  ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field22 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Posting Applied Amount" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                               Journal Batch Name=FIELD(Gen. Journal Batch)));
                                                    OnValidate=BEGIN
                                                                 CheckPaymentType;
                                                               END;
@@ -1093,8 +1093,8 @@
                                                               ENU=Payment Amount Sum];
                                                    Editable=No }
     { 101 ;   ;Pmt. Amount (LCY) Sum;Decimal      ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field57 WHERE (Field1=FIELD(Gen. Journal Template),
-                                                                                               Field2=FIELD(Gen. Journal Batch)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Pmt. Amount (LCY)" WHERE (Journal Template Name=FIELD(Gen. Journal Template),
+                                                                                                                          Journal Batch Name=FIELD(Gen. Journal Batch)));
                                                    CaptionML=[DEU=Zahlungsbetrag Gesamtsumme (MW);
                                                               ENU=Payment Amount (LCY) Sum];
                                                    Editable=No }
@@ -1112,7 +1112,7 @@
                                                                     ENU=" ,Transit Trade,Service,Capital Trade"];
                                                    OptionString=[ ,Transit,Service,Capital];
                                                    Description=DTAZV }
-    { 105 ;   ;Service No.         ;Code10        ;TableRelation=Table5157905;
+    { 105 ;   ;Service No.         ;Code10        ;TableRelation="OPP Bundesbank Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Leistungsnummer;
                                                               ENU=Service No.];
@@ -1123,7 +1123,7 @@
                                                               BEGIN
                                                                 PmtExpSetup.GET;
                                                                 IF BankAccMandate.GET("Mandate ID") THEN BEGIN
-                                                                  IF BankAccMandate."Mandate Type" = BankAccMandate."Mandate Type"::"0" THEN BEGIN
+                                                                  IF BankAccMandate."Mandate Type" = BankAccMandate."Mandate Type"::CORE THEN BEGIN
                                                                     CASE "Mandate Status" OF
                                                                       'OOFF': "SEPA Due Days" := PmtExpSetup."Adj. DD CORE one-off payment";
                                                                       'FRST': "SEPA Due Days" := PmtExpSetup."Adj. DD CORE first payment";
@@ -1135,7 +1135,7 @@
                                                                             ERROR(MandateErr,"Mandate Status");
                                                                         END;
                                                                     END;
-                                                                  END ELSE IF BankAccMandate."Mandate Type" = BankAccMandate."Mandate Type"::"1" THEN BEGIN
+                                                                  END ELSE IF BankAccMandate."Mandate Type" = BankAccMandate."Mandate Type"::B2B THEN BEGIN
                                                                     "SEPA Due Days" := PmtExpSetup."Adj. DD B2B";
                                                                   END;
                                                                 END;
@@ -1598,28 +1598,28 @@
       PmtTrSchema.GetPmtTransactSchemaPmtHead(PmtTrSchema,PaymentHead);
       IF PmtTrSchema."Payment Type Code" <> '' THEN BEGIN // Schema found
         IF (PmtTrSchema."Ben. Bank Code required" IN
-           [PmtTrSchema."Ben. Bank Code required"::"1",
-           PmtTrSchema."Ben. Bank Code required"::"0"]) AND PaymentType."SWIFT Code required"
+           [PmtTrSchema."Ben. Bank Code required"::Yes,
+           PmtTrSchema."Ben. Bank Code required"::" "]) AND PaymentType."SWIFT Code required"
         THEN
-          PmtTrSchema."Content Ben. Bank Code" := PmtTrSchema."Content Ben. Bank Code"::"2";
+          PmtTrSchema."Content Ben. Bank Code" := PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC Code";
 
         IF (PmtTrSchema."Ord. Bank Code required" IN
-           [PmtTrSchema."Ord. Bank Code required"::"1",
-           PmtTrSchema."Ord. Bank Code required"::"0"]) AND PaymentType."SWIFT Code required"
+           [PmtTrSchema."Ord. Bank Code required"::Yes,
+           PmtTrSchema."Ord. Bank Code required"::" "]) AND PaymentType."SWIFT Code required"
         THEN
-          PmtTrSchema."Content Ord. Bank Code" := PmtTrSchema."Content Ord. Bank Code"::"2";
+          PmtTrSchema."Content Ord. Bank Code" := PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC Code";
 
         IF (PmtTrSchema."Ben. Bank Account required" IN
-           [PmtTrSchema."Ben. Bank Account required"::"1",
-           PmtTrSchema."Ben. Bank Account required"::"0"]) AND PaymentType."IBAN required"
+           [PmtTrSchema."Ben. Bank Account required"::Yes,
+           PmtTrSchema."Ben. Bank Account required"::" "]) AND PaymentType."IBAN required"
         THEN
-          PmtTrSchema."Content Ben. Account No." := PmtTrSchema."Content Ben. Account No."::"2";
+          PmtTrSchema."Content Ben. Account No." := PmtTrSchema."Content Ben. Account No."::IBAN;
 
         IF (PmtTrSchema."Ben. Bank Account required" IN
-           [PmtTrSchema."Ben. Bank Account required"::"1",
-           PmtTrSchema."Ben. Bank Account required"::"0"]) AND PaymentType."Bank Account No. required"
+           [PmtTrSchema."Ben. Bank Account required"::Yes,
+           PmtTrSchema."Ben. Bank Account required"::" "]) AND PaymentType."Bank Account No. required"
         THEN
-          PmtTrSchema."Content Ben. Account No." := PmtTrSchema."Content Ben. Account No."::"1";
+          PmtTrSchema."Content Ben. Account No." := PmtTrSchema."Content Ben. Account No."::"Bank Account No. (BBAN)";
       END ELSE
         // call the integration event
         OnCheckPmtTypeInitPmtTrSchema(Rec,PmtTrSchema);
@@ -1672,7 +1672,7 @@
             IF PaymentProposalLine.FINDSET THEN BEGIN
               REPEAT
                 CASE PaymentProposalLine."Account Type" OF
-                  PaymentProposalLine."Account Type"::"1":
+                  PaymentProposalLine."Account Type"::Customer:
                     BEGIN
                       IF CustLedgerEntry.GET(PaymentProposalLine."ID Applied-Entry") THEN BEGIN
                         IF CustLedgerEntry."Recipient Bank Account" = '' THEN
@@ -1680,7 +1680,7 @@
                       END ELSE
                         InsertWarningBank := TRUE;
                     END;
-                  PaymentProposalLine."Account Type"::"2":
+                  PaymentProposalLine."Account Type"::Vendor:
                     BEGIN
                       IF VendorLedgerEntry.GET(PaymentProposalLine."ID Applied-Entry") THEN BEGIN
                         IF VendorLedgerEntry."Recipient Bank Account" = '' THEN
@@ -1725,7 +1725,7 @@
             IF PaymentProposalLine.FINDSET THEN BEGIN
               REPEAT
                 CASE PaymentProposalLine."Account Type" OF
-                  PaymentProposalLine."Account Type"::"1":
+                  PaymentProposalLine."Account Type"::Customer:
                     BEGIN
                       IF CustLedgerEntry.GET(PaymentProposalLine."ID Applied-Entry") THEN BEGIN
                         IF CustLedgerEntry."Recipient Bank Account" = '' THEN
@@ -1733,7 +1733,7 @@
                       END ELSE
                         InsertWarningBank := TRUE;
                     END;
-                  PaymentProposalLine."Account Type"::"2":
+                  PaymentProposalLine."Account Type"::Vendor:
                     BEGIN
                       IF VendorLedgerEntry.GET(PaymentProposalLine."ID Applied-Entry") THEN BEGIN
                         IF VendorLedgerEntry."Recipient Bank Account" = '' THEN
@@ -1812,31 +1812,31 @@
         CheckSWIFTCoderequired("Orderer Bank BIC Code",FIELDCAPTION("Orderer Bank BIC Code"));
         CheckSWIFTCoderequired("Bank BIC Code",FIELDCAPTION("Bank BIC Code"));
       END;
-      IF PmtTrSchema."Ben. Bank Code required" = PmtTrSchema."Ben. Bank Code required"::"1" THEN
+      IF PmtTrSchema."Ben. Bank Code required" = PmtTrSchema."Ben. Bank Code required"::Yes THEN
         IF PmtTrSchema."Content Ben. Bank Code" IN [
-          PmtTrSchema."Content Ben. Bank Code"::"2",
-          PmtTrSchema."Content Ben. Bank Code"::"3"]
+          PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC Code",
+          PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC if not empty"]
         THEN BEGIN
           BenBICreq := TRUE;
-          IF (PmtTrSchema."Content Ben. Bank Code" = PmtTrSchema."Content Ben. Bank Code"::"3") AND
+          IF (PmtTrSchema."Content Ben. Bank Code" = PmtTrSchema."Content Ben. Bank Code"::"SWIFT/BIC if not empty") AND
              ("Bank BIC Code" = '')
           THEN BEGIN
             BenBICreq := FALSE;
             CheckBankBranchRequired("Bank Branch No.",FIELDCAPTION("Bank Branch No."));
           END ELSE
             CheckSWIFTCoderequired("Bank BIC Code",FIELDCAPTION("Bank BIC Code"));
-        END ELSE IF PmtTrSchema."Content Ben. Bank Code" = PmtTrSchema."Content Ben. Bank Code"::"1" THEN BEGIN
+        END ELSE IF PmtTrSchema."Content Ben. Bank Code" = PmtTrSchema."Content Ben. Bank Code"::"Bank Branch Code" THEN BEGIN
           BenBICreq := FALSE;
           CheckBankBranchRequired("Bank Branch No.",FIELDCAPTION("Bank Branch No."));
         END;
 
-      IF PmtTrSchema."Ord. Bank Code required" = PmtTrSchema."Ord. Bank Code required"::"1" THEN
+      IF PmtTrSchema."Ord. Bank Code required" = PmtTrSchema."Ord. Bank Code required"::Yes THEN
         IF PmtTrSchema."Content Ord. Bank Code" IN
-          [PmtTrSchema."Content Ord. Bank Code"::"2",
-          PmtTrSchema."Content Ord. Bank Code"::"3"]
+          [PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC Code",
+          PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC if not empty"]
         THEN BEGIN
           OrdBICreq := TRUE;
-          IF (PmtTrSchema."Content Ord. Bank Code" = PmtTrSchema."Content Ord. Bank Code"::"3") AND
+          IF (PmtTrSchema."Content Ord. Bank Code" = PmtTrSchema."Content Ord. Bank Code"::"SWIFT/BIC if not empty") AND
              ("Orderer Bank BIC Code" = '')
           THEN BEGIN
             OrdBICreq := FALSE;
@@ -1844,22 +1844,22 @@
           END ELSE
             CheckSWIFTCoderequired("Orderer Bank BIC Code",FIELDCAPTION("Orderer Bank BIC Code"));
         END ELSE IF PmtTrSchema."Content Ord. Bank Code" =
-           PmtTrSchema."Content Ord. Bank Code"::"1"
+           PmtTrSchema."Content Ord. Bank Code"::"Bank Branch Code"
         THEN BEGIN
           OrdBICreq := FALSE;
           CheckBankBranchRequired("Orderer Bank Branch No.",FIELDCAPTION("Orderer Bank Branch No."));
         END;
 
-      IF PmtTrSchema."Ben. Bank Account required" = PmtTrSchema."Ben. Bank Account required"::"1" THEN
-        IF PmtTrSchema."Content Ben. Account No." = PmtTrSchema."Content Ben. Account No."::"1"
+      IF PmtTrSchema."Ben. Bank Account required" = PmtTrSchema."Ben. Bank Account required"::Yes THEN
+        IF PmtTrSchema."Content Ben. Account No." = PmtTrSchema."Content Ben. Account No."::"Bank Account No. (BBAN)"
         THEN BEGIN
           CheckAccountNoRequired("Bank Account No.",FIELDCAPTION("Bank Account No."));
         END ELSE IF PmtTrSchema."Content Ben. Account No." IN
-           [PmtTrSchema."Content Ben. Account No."::"2",
-            PmtTrSchema."Content Ben. Account No."::"3"]
+           [PmtTrSchema."Content Ben. Account No."::IBAN,
+            PmtTrSchema."Content Ben. Account No."::"IBAN if not empty"]
         THEN BEGIN
           BenIBANreq := TRUE;
-          IF (PmtTrSchema."Content Ben. Account No." = PmtTrSchema."Content Ben. Account No."::"3") AND
+          IF (PmtTrSchema."Content Ben. Account No." = PmtTrSchema."Content Ben. Account No."::"IBAN if not empty") AND
              ("Bank IBAN Code" = '')
           THEN BEGIN
             BenIBANreq := FALSE;
@@ -1868,16 +1868,16 @@
             CheckIBANrequired("Bank IBAN Code",FIELDCAPTION("Bank IBAN Code"));
         END;
 
-      IF PmtTrSchema."Ord. Bank Account required" = PmtTrSchema."Ord. Bank Account required"::"1" THEN
-        IF PmtTrSchema."Content Ord. Account No." = PmtTrSchema."Content Ord. Account No."::"1"
+      IF PmtTrSchema."Ord. Bank Account required" = PmtTrSchema."Ord. Bank Account required"::Yes THEN
+        IF PmtTrSchema."Content Ord. Account No." = PmtTrSchema."Content Ord. Account No."::"Bank Account No. (BBAN)"
         THEN BEGIN
           CheckAccountNoRequired("Orderer Bank Account No.",FIELDCAPTION("Orderer Bank Account No."));
         END ELSE IF PmtTrSchema."Content Ord. Account No." IN
-           [PmtTrSchema."Content Ord. Account No."::"2",
-            PmtTrSchema."Content Ord. Account No."::"3"]
+           [PmtTrSchema."Content Ord. Account No."::IBAN,
+            PmtTrSchema."Content Ord. Account No."::"IBAN if not empty"]
         THEN BEGIN
           OrdIBANreq := TRUE;
-          IF (PmtTrSchema."Content Ord. Account No." = PmtTrSchema."Content Ord. Account No."::"3") AND
+          IF (PmtTrSchema."Content Ord. Account No." = PmtTrSchema."Content Ord. Account No."::"IBAN if not empty") AND
              ("Orderer Bank IBAN Code" = '')
           THEN BEGIN
             OrdIBANreq := FALSE;
@@ -1886,15 +1886,15 @@
             CheckIBANrequired("Orderer Bank IBAN Code",FIELDCAPTION("Orderer Bank IBAN Code"));
         END;
 
-      IF PmtTrSchema."Ben. Routing No. required" = PmtTrSchema."Ben. Routing No. required"::"1" THEN
-        IF PmtTrSchema."Content Ben. Routing No." = PmtTrSchema."Content Ben. Routing No."::"2"
+      IF PmtTrSchema."Ben. Routing No. required" = PmtTrSchema."Ben. Routing No. required"::Yes THEN
+        IF PmtTrSchema."Content Ben. Routing No." = PmtTrSchema."Content Ben. Routing No."::"Transit No."
         THEN BEGIN
           CheckTransitNoRequired("Transit No.",FIELDCAPTION("Transit No."));
         END ELSE IF PmtTrSchema."Content Ben. Routing No." IN
-           [PmtTrSchema."Content Ben. Routing No."::"1",
-            PmtTrSchema."Content Ben. Routing No."::"3"]
+           [PmtTrSchema."Content Ben. Routing No."::"Routing No.",
+            PmtTrSchema."Content Ben. Routing No."::"Routing No. if not empty"]
         THEN BEGIN
-          IF (PmtTrSchema."Content Ben. Routing No." = PmtTrSchema."Content Ben. Routing No."::"3") AND
+          IF (PmtTrSchema."Content Ben. Routing No." = PmtTrSchema."Content Ben. Routing No."::"Routing No. if not empty") AND
             ("Routing No." = '')
           THEN BEGIN
             CheckTransitNoRequired("Transit No.",FIELDCAPTION("Transit No."));
@@ -1903,26 +1903,26 @@
         END;
 
       // Mandatory in Schema
-      IF PmtTrSchema."Ben. BIC mandatory" = PmtTrSchema."Ben. BIC mandatory"::"1" THEN BEGIN
+      IF PmtTrSchema."Ben. BIC mandatory" = PmtTrSchema."Ben. BIC mandatory"::Yes THEN BEGIN
         IF "Bank BIC Code" = '' THEN
           AddError(STRSUBSTNO(Text003,FIELDCAPTION("Bank BIC Code")));
-      END ELSE IF PmtTrSchema."Ben. BIC mandatory" = PmtTrSchema."Ben. BIC mandatory"::"0" THEN BEGIN
+      END ELSE IF PmtTrSchema."Ben. BIC mandatory" = PmtTrSchema."Ben. BIC mandatory"::" " THEN BEGIN
         IF PmtSchemaOrdererBank.GET(PaymentProposal."Bal. Account No.","Payment Type Code",PaymentProposal."Bank Country/Region Code") THEN BEGIN
           // Schema Setup SEPA Version with SEPA 3.0 and SEPA Payment Type
-          IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"3"))
+          IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"SEPA 3.0 (2016)"))
              OR
-             ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"3"))
+             ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"SEPA 3.0 (2016)"))
           THEN BEGIN
             IF ("Bank BIC Code" = '') AND (COPYSTR("Bank IBAN Code",1,2) <> COPYSTR("Orderer Bank IBAN Code",1,2)) THEN
               AddWarning(STRSUBSTNO(BankBICWarnTxt,FIELDCAPTION("Bank BIC Code"),"Bank Name"));
           // Schema Setup with empty SEPA Version and Payment Setup with SEPA 3.0 and SEPA Payment Type
           END ELSE IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND
              (PmtExpSetup."SEPA Version SDD" = PmtExpSetup."SEPA Version SDD"::"SEPA 3.0 (2016)") AND
-             (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"0"))
+             (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::" "))
              OR
              ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND
              (PmtExpSetup."SEPA Version SCT" = PmtExpSetup."SEPA Version SCT"::"SEPA 3.0 (2016)") AND
-             (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"0"))
+             (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::" "))
           THEN BEGIN
             IF ("Bank BIC Code" = '') AND (COPYSTR("Bank IBAN Code",1,2) <> COPYSTR("Orderer Bank IBAN Code",1,2)) THEN
               AddWarning(STRSUBSTNO(BankBICWarnTxt,FIELDCAPTION("Bank BIC Code"),"Bank Name"));
@@ -1950,19 +1950,19 @@
           AddError(STRSUBSTNO(Text003,FIELDCAPTION("Country/Region Code")));
       END;
 
-      IF PmtTrSchema."Ben. Cntry. req. if BIC is N/A" = PmtTrSchema."Ben. Cntry. req. if BIC is N/A"::"1" THEN BEGIN
+      IF PmtTrSchema."Ben. Cntry. req. if BIC is N/A" = PmtTrSchema."Ben. Cntry. req. if BIC is N/A"::Yes THEN BEGIN
         IF ("Country/Region Code" = '') AND ("Bank BIC Code" = '') AND (PmtExpSetup."Default Country/Region Code" = '') THEN
           AddError(STRSUBSTNO(Text069,FIELDCAPTION("Country/Region Code"),FIELDCAPTION("Bank BIC Code"),
             PmtExpSetup.FIELDCAPTION("Default Country/Region Code")));
       END;
 
-      IF PmtTrSchema."Full address of Ben. Bank req." = PmtTrSchema."Full address of Ben. Bank req."::"1" THEN BEGIN
+      IF PmtTrSchema."Full address of Ben. Bank req." = PmtTrSchema."Full address of Ben. Bank req."::Yes THEN BEGIN
         IF ("Bank Name" = '') OR (("Bank Address" = '') AND ("Bank Address 2" = '')) OR ("Bank City" = '')
         OR (("Bank Country/Region Code" = '') AND (PmtExpSetup."Default Country/Region Code" = '')) THEN
           AddError(Text066);
       END;
 
-      IF PmtTrSchema."Transfer Postal Address" = PmtTrSchema."Transfer Postal Address"::"1" THEN BEGIN
+      IF PmtTrSchema."Transfer Postal Address" = PmtTrSchema."Transfer Postal Address"::Yes THEN BEGIN
         IF (Name = '') OR ((Address = '') AND ("Address 2"= '')) OR (City = '') OR ("Country/Region Code" = '') THEN
           AddError(TransferPostalAddressTxt);
       END;
@@ -2013,7 +2013,7 @@
           AddError(STRSUBSTNO(Text044,FIELDCAPTION("Mandate ID"),"Mandate ID",BankAccMandate.TABLECAPTION))
         ELSE BEGIN
 
-          IF BankAccMandate."Mandate Status" = BankAccMandate."Mandate Status"::"3" THEN BEGIN
+          IF BankAccMandate."Mandate Status" = BankAccMandate."Mandate Status"::FNAL THEN BEGIN
             BankAccMandateHistory.SETRANGE("Account No.",BankAccMandate."Account No.");
             BankAccMandateHistory.SETRANGE("Account Type",BankAccMandate."Account Type");
             BankAccMandateHistory.SETRANGE(IBAN,BankAccMandate.IBAN);
@@ -2025,30 +2025,30 @@
             BankAccMandateHistory.SETRANGE("Mandate Date",BankAccMandate."Mandate Date");
             BankAccMandateHistory.SETRANGE("Mandate Type",BankAccMandate."Mandate Type");
             BankAccMandateHistory.SETRANGE("Mandate Frequency",BankAccMandate."Mandate Frequency");
-            BankAccMandateHistory.SETRANGE("Mandate Status",BankAccMandateHistory."Mandate Status"::"3");
+            BankAccMandateHistory.SETRANGE("Mandate Status",BankAccMandateHistory."Mandate Status"::FNAL);
             IF BankAccMandateHistory.FINDFIRST THEN
               AddError(STRSUBSTNO(Text004,BankAccMandate.FIELDCAPTION("Mandate Status"),BankAccMandate."Mandate Status"));
           END;
 
-          IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"0" THEN BEGIN
+          IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"One-off Payment" THEN BEGIN
             BankAccMandateHistory.SETRANGE("Mandate ID",BankAccMandate."Mandate ID");
             IF BankAccMandateHistory.FINDFIRST THEN
               AddError(STRSUBSTNO(Text059,BankAccMandate.FIELDCAPTION("Mandate Frequency"),BankAccMandate."Mandate Frequency"));
           END;
 
-          IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"1" THEN
-            IF BankAccMandate."Mandate Status" = BankAccMandate."Mandate Status"::"0" THEN
+          IF BankAccMandate."Mandate Frequency" = BankAccMandate."Mandate Frequency"::"Recurrent Payment" THEN
+            IF BankAccMandate."Mandate Status" = BankAccMandate."Mandate Status"::" " THEN
               AddError(STRSUBSTNO(Text003,BankAccMandate.FIELDCAPTION("Mandate Status")));
           IF "Payment Type Code" = OPPPmtExpTools.GetSepaDD THEN
-            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::"0" THEN
+            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::CORE THEN
               AddError(STRSUBSTNO(Text039,BankAccMandate.FIELDCAPTION("Mandate Type"),
                 'CORE',"Payment Type Code",BankAccMandate.TABLECAPTION));
           IF "Payment Type Code" = OPPPmtExpTools.GetSepaB2B THEN
-            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::"1" THEN
+            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::B2B THEN
               AddError(STRSUBSTNO(Text039,BankAccMandate.FIELDCAPTION("Mandate Type"),
                 'B2B',"Payment Type Code",BankAccMandate.TABLECAPTION));
           IF "Payment Type Code" = OPPPmtExpTools.GetSepaCor1 THEN
-            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::"0" THEN
+            IF BankAccMandate."Mandate Type" <> BankAccMandate."Mandate Type"::CORE THEN
               AddError(STRSUBSTNO(Text039,BankAccMandate.FIELDCAPTION("Mandate Type"),
                 'CORE',"Payment Type Code",BankAccMandate.TABLECAPTION));
           IF NOT PaymentHead.CheckMandateDateValid(Rec) THEN
@@ -2070,7 +2070,7 @@
 
       IF ("Payment Type Code" = OPPPmtExpTools.GetSepaCor1) AND (PaymentProposal."Bal. Account Type" = PaymentProposal."Bal. Account Type"::"Bank Account") THEN BEGIN
         IF PmtSchemaOrdererBank.GET(PaymentProposal."Bal. Account No.","Payment Type Code",PaymentProposal."Bank Country/Region Code") THEN BEGIN
-          IF PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"3" THEN
+          IF PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"SEPA 3.0 (2016)" THEN
             AddWarning(SEPA30WarningTxt);
         END ELSE BEGIN
           IF PmtExpSetup."SEPA Version SDD" = PmtExpSetup."SEPA Version SDD"::"SEPA 3.0 (2016)" THEN
@@ -2080,23 +2080,23 @@
 
       IF PmtSchemaOrdererBank.GET(PaymentProposal."Bal. Account No.","Payment Type Code",PaymentProposal."Bank Country/Region Code") THEN BEGIN
         // mandatory in Schema
-        IF (PmtSchemaOrdererBank."BIC mandatory" = PmtSchemaOrdererBank."BIC mandatory"::"1") AND ("Orderer Bank BIC Code" = '') THEN
+        IF (PmtSchemaOrdererBank."BIC mandatory" = PmtSchemaOrdererBank."BIC mandatory"::Yes) AND ("Orderer Bank BIC Code" = '') THEN
           AddError(STRSUBSTNO(Text003,FIELDCAPTION("Orderer Bank BIC Code")));
-        IF (PmtSchemaOrdererBank."BIC mandatory" = PmtSchemaOrdererBank."BIC mandatory"::"0") AND ("Orderer Bank BIC Code" = '') THEN BEGIN
+        IF (PmtSchemaOrdererBank."BIC mandatory" = PmtSchemaOrdererBank."BIC mandatory"::" ") AND ("Orderer Bank BIC Code" = '') THEN BEGIN
           // Schema Setup SEPA Version with SEPA 3.0 and SEPA Payment Type
-          IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"3"))
+          IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"SEPA 3.0 (2016)"))
              OR
-             ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"3"))
+             ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"SEPA 3.0 (2016)"))
           THEN
               IF (COPYSTR("Bank IBAN Code",1,2) <> COPYSTR("Orderer Bank IBAN Code",1,2)) THEN
                 AddWarning(STRSUBSTNO(OrdererBankBICWarnTxt,FIELDCAPTION("Orderer Bank BIC Code"),"Orderer Bank Name"))
           ELSE IF ((OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code")) AND
              (PmtExpSetup."SEPA Version SDD" = PmtExpSetup."SEPA Version SDD"::"SEPA 3.0 (2016)") AND
-             (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::"0"))
+             (PmtSchemaOrdererBank."SEPA Version SDD" = PmtSchemaOrdererBank."SEPA Version SDD"::" "))
              OR
              ((OPPPmtExpTools.IsSepaPmtType("Payment Type Code")) AND
              (PmtExpSetup."SEPA Version SCT" = PmtExpSetup."SEPA Version SCT"::"SEPA 3.0 (2016)") AND
-             (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::"0"))
+             (PmtSchemaOrdererBank."SEPA Version SCT" = PmtSchemaOrdererBank."SEPA Version SCT"::" "))
           THEN
             IF (COPYSTR("Bank IBAN Code",1,2) <> COPYSTR("Orderer Bank IBAN Code",1,2)) THEN
               AddWarning(STRSUBSTNO(OrdererBankBICWarnTxt,FIELDCAPTION("Orderer Bank BIC Code"),"Orderer Bank Name"));

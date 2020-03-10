@@ -43,7 +43,7 @@
                                                               ENU=Pmt. Import Interfaces];
                                                    Editable=No }
     { 7   ;   ;Reg. Pmt. Import Interface;Integer ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5158000);
+                                                   CalcFormula=Count("OPP Registered Pmt. Interface");
                                                    CaptionML=[DEU=Reg. Zahlungsimportschnittstellen;
                                                               ENU=Reg. Pmt. Import Interfaces];
                                                    Editable=No }

@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -271,8 +271,8 @@
                                                               ENU=Date Filter];
                                                    Description=GLOE }
     { 5157853;;OPP Remaining Amount;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157852.Field7 WHERE (Field2=FIELD(Entry No.),
-                                                                                              Field4=FIELD(OPP Date Filter)));
+                                                   CalcFormula=Sum("OPP Detailed Gen. Ledg. Entry".Amount WHERE (Gen. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                 Posting Date=FIELD(OPP Date Filter)));
                                                    CaptionML=[DEU=Restbetrag;
                                                               ENU=Remaining Amount];
                                                    Description=GLOE;
@@ -320,9 +320,9 @@
                                                               ENU=Positive];
                                                    Description=GLOE }
     { 5157862;;OPP Entry Comment   ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist(Table5157862 WHERE (Field1=CONST(2),
-                                                                                         Field2=FIELD(G/L Account No.),
-                                                                                         Field9=FIELD(Entry No.)));
+                                                   CalcFormula=Exist("OPP Ledger Entry Comment Line" WHERE (Table Name=CONST(G/L Account),
+                                                                                                            No.=FIELD(G/L Account No.),
+                                                                                                            Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Postenbemerkung;
                                                               ENU=Entry Comment];
                                                    Description=VAL;
@@ -331,6 +331,10 @@
                                                    CaptionML=[DEU=Belegeingangsdatum;
                                                               ENU=Document Entrance Date];
                                                    Description=TAX }
+    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
+                                                              ENU=IC Transaction No.];
+                                                   Description=FN IC;
+                                                   Editable=No }
   }
   KEYS
   {

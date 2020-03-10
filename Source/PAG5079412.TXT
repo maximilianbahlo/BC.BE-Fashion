@@ -1,0 +1,522 @@
+﻿OBJECT Page 5079412 Sales per Location an Period
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkauf pro Lagerort und Periode;
+               ENU=Sales per Location an Period];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table14;
+    DataCaptionExpr=Text001_G;
+    SourceTableView=WHERE(Active=CONST(Yes));
+    PageType=Document;
+    ShowFilter=Yes;
+    OnOpenPage=BEGIN
+                 SetColumns(SetWanted_G::First);
+                 SETFILTER(Code,BranchFilter_G);
+               END;
+
+    OnAfterGetRecord=VAR
+                       Index_L@1117300000 : Integer;
+                     BEGIN
+                       FOR Index_L := 1 TO CurrSetLength_G DO BEGIN
+                         MATRIXOnAfterGetRecord(Index_L);
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300024;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300030;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1117300028;1 ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=ENU=Previous Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::Previous);
+                               END;
+                                }
+      { 1117300027;1 ;Action    ;
+                      CaptionML=[DEU=Vorherige Spalte;
+                                 ENU=Previous Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::PreviousColumn);
+                               END;
+                                }
+      { 1117300026;1 ;Action    ;
+                      CaptionML=[DEU=Nächste Spalte;
+                                 ENU=Next Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::NextColumn);
+                               END;
+                                }
+      { 1117300025;1 ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=ENU=Next Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted_G::Next);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000007;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300029;2;Field  ;
+                CaptionML=[DEU=Filialfilter;
+                           ENU=Branch Filter];
+                SourceExpr=BranchFilter_G;
+                TableRelation=Location WHERE (Active=CONST(Yes));
+                OnValidate=BEGIN
+                             SetBranchFilter;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300031;2;Field  ;
+                CaptionML=[DEU=Artikelkategorienfilter;
+                           ENU=Item Category Filter];
+                SourceExpr=ItemCategoryFilter_G;
+                TableRelation="Item Category";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Artikelnummernfilter;
+                           ENU=Item No. Filter];
+                SourceExpr=ItemNoFilter_G;
+                TableRelation=Item;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter];
+                SourceExpr=DateFilter_G;
+                OnValidate=VAR
+                             TextManagement_LC@1001 : Codeunit 41;
+                           BEGIN
+                             IF TextManagement_LC.MakeDateFilter(DateFilter_G) = 0 THEN;  // beterna CLI 07.12.18
+                             SetColumns(SetWanted_G::First);
+                           END;
+                            }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Anzeigen nach;
+                           ENU=View by];
+                OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
+                                 ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                SourceExpr=PeriodType_G;
+                OnValidate=BEGIN
+                             SetColumns(SetWanted_G::First);
+                           END;
+                            }
+
+    { 1117300008;2;Field  ;
+                CaptionML=[DEU=Anzeigen als;
+                           ENU=View as];
+                OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
+                                 ENU=Net Change,Balance at Date];
+                SourceExpr=QtyType_G;
+                OnValidate=BEGIN
+                             QtyTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300033;2;Field  ;
+                CaptionML=DEU=Umsatz anzeigen als;
+                OptionCaptionML=[DEU=Brutto,Netto;
+                                 ENU=Gross,Net];
+                SourceExpr=ValueType_G;
+                OnValidate=BEGIN
+                             ValueTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300023;2;Field  ;
+                CaptionML=[DEU=Spaltennamen anzeigen;
+                           ENU=Show Column Name];
+                SourceExpr=ShowColumnName_G;
+                OnValidate=BEGIN
+                             ShowColumnNameOnPush;
+                           END;
+                            }
+
+    { 1117300006;1;Group  ;
+                CaptionML=DEU=Zeilen;
+                GroupType=Group }
+
+    { 1117300010;2;Group  ;
+                GroupType=Repeater }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=Name }
+
+    { 1117300004;3;Field  ;
+                SourceExpr=Address;
+                Visible=False }
+
+    { 1117300005;3;Field  ;
+                SourceExpr=City;
+                Visible=False }
+
+    { 1117300022;3;Field  ;
+                Name=Field1;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[1];
+                CaptionClass='3,' + MatrixColumnCaptions_G[1];
+                Visible=Field1Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(1);
+                            END;
+                             }
+
+    { 1117300021;3;Field  ;
+                Name=Field2;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[2];
+                CaptionClass='3,' + MatrixColumnCaptions_G[2];
+                Visible=Field2Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(2);
+                            END;
+                             }
+
+    { 1117300020;3;Field  ;
+                Name=Field3;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[3];
+                CaptionClass='3,' + MatrixColumnCaptions_G[3];
+                Visible=Field3Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(3);
+                            END;
+                             }
+
+    { 1117300019;3;Field  ;
+                Name=Field4;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[4];
+                CaptionClass='3,' + MatrixColumnCaptions_G[4];
+                Visible=Field4Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(4);
+                            END;
+                             }
+
+    { 1117300018;3;Field  ;
+                Name=Field5;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[5];
+                CaptionClass='3,' + MatrixColumnCaptions_G[5];
+                Visible=Field5Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(5);
+                            END;
+                             }
+
+    { 1117300017;3;Field  ;
+                Name=Field6;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[6];
+                CaptionClass='3,' + MatrixColumnCaptions_G[6];
+                Visible=Field6Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(6);
+                            END;
+                             }
+
+    { 1117300016;3;Field  ;
+                Name=Field7;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[7];
+                CaptionClass='3,' + MatrixColumnCaptions_G[7];
+                Visible=Field7Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(7);
+                            END;
+                             }
+
+    { 1117300015;3;Field  ;
+                Name=Field8;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[8];
+                CaptionClass='3,' + MatrixColumnCaptions_G[8];
+                Visible=Field8Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(8);
+                            END;
+                             }
+
+    { 1117300014;3;Field  ;
+                Name=Field9;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[9];
+                CaptionClass='3,' + MatrixColumnCaptions_G[9];
+                Visible=Field9Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(9);
+                            END;
+                             }
+
+    { 1117300013;3;Field  ;
+                Name=Field10;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[10];
+                CaptionClass='3,' + MatrixColumnCaptions_G[10];
+                Visible=Field10Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(10);
+                            END;
+                             }
+
+    { 1117300012;3;Field  ;
+                Name=Field11;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[11];
+                CaptionClass='3,' + MatrixColumnCaptions_G[11];
+                Visible=Field11Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(11);
+                            END;
+                             }
+
+    { 1117300011;3;Field  ;
+                Name=Field12;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData_G[12];
+                CaptionClass='3,' + MatrixColumnCaptions_G[12];
+                Visible=Field12Visible_G;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(12);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixRecords_GT@5079226 : ARRAY [12] OF Record 2000000007;
+      PeriodType_G@5079225 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      QtyType_G@5079224 : 'Net Change,Balance at Date';
+      ValueType_G@5079223 : 'Gross,Net';
+      DateFilter_G@5079222 : Text[30];
+      ShowColumnName_G@5079221 : Boolean;
+      MatrixColumnCaptions_G@5079220 : ARRAY [12] OF Text[1024];
+      ColumnSet_G@5079219 : Text[1024];
+      SetWanted_G@5079218 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
+      PKFirstRecInCurrSet_G@5079217 : Text[100];
+      CurrSetLength_G@5079216 : Integer;
+      MATRIX_CellData_G@5079215 : ARRAY [12] OF Decimal;
+      BranchFilter_G@5079214 : Text[100];
+      ItemNoFilter_G@5079213 : Text[100];
+      ItemCategoryFilter_G@5079212 : Text[100];
+      Field1Visible_G@5079211 : Boolean INDATASET;
+      Field2Visible_G@5079210 : Boolean INDATASET;
+      Field3Visible_G@5079209 : Boolean INDATASET;
+      Field4Visible_G@5079208 : Boolean INDATASET;
+      Field5Visible_G@5079207 : Boolean INDATASET;
+      Field6Visible_G@5079206 : Boolean INDATASET;
+      Field7Visible_G@5079205 : Boolean INDATASET;
+      Field8Visible_G@5079204 : Boolean INDATASET;
+      Field9Visible_G@5079203 : Boolean INDATASET;
+      Field10Visible_G@5079202 : Boolean INDATASET;
+      Field11Visible_G@5079201 : Boolean INDATASET;
+      Field12Visible_G@5079200 : Boolean INDATASET;
+      Text001_G@5079227 : TextConst 'DEU=Verkauf pro Lagerort und Periode;ENU=Sales per Location an Period ML';
+
+    PROCEDURE SetColumns@6(SetWanted_P@5079200 : 'Initial,Previous,Same,Next,PreviousSet,NextSet');
+    VAR
+      MatrixMgt_LC@5079201 : Codeunit 9200;
+    BEGIN
+      MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P,ARRAYLEN(MatrixRecords_GT),ShowColumnName_G,PeriodType_G,DateFilter_G,PKFirstRecInCurrSet_G,
+        MatrixColumnCaptions_G,ColumnSet_G,CurrSetLength_G,MatrixRecords_GT);
+      SetMatrix;
+    END;
+
+    PROCEDURE SetMatrix@1102601000();
+    VAR
+      Index_L@5079200 : Integer;
+    BEGIN
+      FOR Index_L := 1 TO ARRAYLEN(MatrixRecords_GT) DO BEGIN
+        IF MatrixColumnCaptions_G[Index_L] = '' THEN
+          MatrixColumnCaptions_G[Index_L] := ' ';
+      END;
+
+      SetVisible;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE QtyTypeOnAfterValidate@19050715();
+    BEGIN
+      SetMatrix;
+    END;
+
+    LOCAL PROCEDURE ValueTypeOnAfterValidate@1117300001();
+    BEGIN
+      SetMatrix;
+    END;
+
+    LOCAL PROCEDURE MatrixOnDrillDown@1099(ColumnID_P@5079200 : Integer);
+    VAR
+      ValueEntry_LT@5079201 : Record 5802;
+    BEGIN
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Location Code","Item Ledger Entry Type","Posting Date","Item No.","Item Category Code");
+      ValueEntry_LT.SETRANGE("Location Code",Code);
+      ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+      SetDateFilter(ColumnID_P,ValueEntry_LT);
+      ValueEntry_LT.SETFILTER("Item No.",ItemNoFilter_G);
+      ValueEntry_LT.SETFILTER("Item Category Code",ItemCategoryFilter_G);
+      PAGE.RUN(0,ValueEntry_LT);
+    END;
+
+    LOCAL PROCEDURE MATRIXOnAfterGetRecord@1102(ColumnOrdinal_P@5079200 : Integer);
+    VAR
+      ValueEntry_LT@5079201 : Record 5802;
+    BEGIN
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Location Code","Item Ledger Entry Type","Posting Date","Item No.","Item Category Code");
+      ValueEntry_LT.SETRANGE("Location Code",Code);
+      ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+      SetDateFilter(ColumnOrdinal_P,ValueEntry_LT);
+      ValueEntry_LT.SETFILTER("Item No.",ItemNoFilter_G);
+      ValueEntry_LT.SETFILTER("Item Category Code",ItemCategoryFilter_G);
+      IF NOT ValueEntry_LT.ISEMPTY THEN BEGIN
+        IF ValueType_G = ValueType_G::Gross THEN BEGIN
+          ValueEntry_LT.CALCSUMS("Realized Gross Sales Amount");
+          MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Realized Gross Sales Amount";
+        END ELSE BEGIN
+          ValueEntry_LT.CALCSUMS("Sales Amount (Actual)","Sales Amount (Expected)");
+
+          // BEDAV USC 13.07.16...
+          // statt:
+          // MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Sales Amount (Actual)" +
+          //                                       - ValueEntry_LT."Sales Amount (Expected)";
+          MATRIX_CellData_G[ColumnOrdinal_P] :=  ValueEntry_LT."Sales Amount (Actual)" +
+                                                 ValueEntry_LT."Sales Amount (Expected)";
+          // ...BEDAV USC 13.07.16
+        END;
+      END ELSE
+        MATRIX_CellData_G[ColumnOrdinal_P] := 0;
+    END;
+
+    PROCEDURE SetVisible@1();
+    BEGIN
+      Field1Visible_G := MatrixColumnCaptions_G[1] <> '';
+      Field2Visible_G := MatrixColumnCaptions_G[2] <> '';
+      Field3Visible_G := MatrixColumnCaptions_G[3] <> '';
+      Field4Visible_G := MatrixColumnCaptions_G[4] <> '';
+      Field5Visible_G := MatrixColumnCaptions_G[5] <> '';
+      Field6Visible_G := MatrixColumnCaptions_G[6] <> '';
+      Field7Visible_G := MatrixColumnCaptions_G[7] <> '';
+      Field8Visible_G := MatrixColumnCaptions_G[8] <> '';
+      Field9Visible_G := MatrixColumnCaptions_G[9] <> '';
+      Field10Visible_G := MatrixColumnCaptions_G[10] <> '';
+      Field11Visible_G := MatrixColumnCaptions_G[11] <> '';
+      Field12Visible_G := MatrixColumnCaptions_G[12] <> '';
+    END;
+
+    LOCAL PROCEDURE ShowColumnNameOnPush@19040364();
+    BEGIN
+      SetColumns(SetWanted_G::Same);
+    END;
+
+    LOCAL PROCEDURE SetDateFilter@1097(ColumnID_P@5079201 : Integer;VAR ValueEntry_PT@5079200 : Record 5802);
+    BEGIN
+      IF DateFilter_G <> '' THEN
+        MatrixRecords_GT[ColumnID_P].SETFILTER("Period Start",DateFilter_G)
+      ELSE
+        MatrixRecords_GT[ColumnID_P].SETRANGE("Period Start");
+
+      IF QtyType_G = QtyType_G::"Net Change" THEN
+        IF MatrixRecords_GT[ColumnID_P]."Period Start" = MatrixRecords_GT[ColumnID_P]."Period End" THEN
+          ValueEntry_PT.SETRANGE("Posting Date",MatrixRecords_GT[ColumnID_P]."Period Start")
+        ELSE
+          ValueEntry_PT.SETRANGE("Posting Date",MatrixRecords_GT[ColumnID_P]."Period Start",MatrixRecords_GT[ColumnID_P]."Period End")
+      ELSE
+        ValueEntry_PT.SETRANGE("Posting Date",0D,MatrixRecords_GT[ColumnID_P]."Period End");
+    END;
+
+    PROCEDURE SetBranchFilter@1117300000();
+    BEGIN
+      SETFILTER(Code,BranchFilter_G);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 01.07.14 Übernahme aus Hagemeyer
+      BEDAV USC 13.07.16 Netto-Werte nicht negativ darstellen (Ticket 720)
+      beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
+    }
+    END.
+  }
+}
+

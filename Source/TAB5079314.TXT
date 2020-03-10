@@ -1,0 +1,259 @@
+﻿OBJECT Table 5079314 Shop Classes Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,DISTR;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Filialklassen zugeordnet;
+               ENU=Shop Classes Assigned];
+    LookupPageID=Page5079317;
+    DrillDownPageID=Page5079317;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location Code       ;Code20        ;TableRelation=Location.Code WHERE (Shop=CONST(Yes));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20 }
+    { 2   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 5   ;   ;Shop Class Code     ;Code10        ;TableRelation="Shop Class";
+                                                   CaptionML=[DEU=Filialklassencode;
+                                                              ENU=Shop Class Code] }
+    { 50  ;   ;Location Turnover   ;Decimal       ;CaptionML=[DEU=Lagerort Umsatz;
+                                                              ENU=Location Turnover] }
+    { 100 ;   ;Location Active     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Location.Active WHERE (Code=FIELD(Location Code)));
+                                                   CaptionML=[DEU=Lagerort Aktiv;
+                                                              ENU=Location Activ];
+                                                   Editable=No }
+    { 101 ;   ;Item Category Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Artikelkategorie Beschreibung;
+                                                              ENU=Item Category Description];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Location Code,Item Category Code        ;Clustered=Yes }
+    {    ;Location Turnover                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CalcTurnoverDistribution@5079200(LocFilter_P@5079216 : Text;CatFilter_P@5079217 : Text);
+    VAR
+      ShopClass_LT@5079209 : Record 5079312;
+      ShopClassesAssigned_LT@5079200 : Record 5079314;
+      FashionSetup_LT@5079203 : Record 5079200;
+      ValueEntry_LT@5079202 : Record 5802;
+      ItemCategory_LT@5079212 : Record 5722;
+      Location_LT@5079213 : Record 14;
+      DialogMgt_LC@5079211 : Codeunit 5232540;
+      OverallTurnover_L@5079204 : Decimal;
+      "LocTurnover%_L"@5079210 : Decimal;
+      Date_L@5079206 : Date;
+      EndDate_L@5079207 : Date;
+      StartDate_L@5079208 : Date;
+      TempItemCat_L@5079214 : Code[10];
+      AllText_L@5079201 : TextConst 'DEU=Möchten Sie die Tabelle %1 vor der Berechnung neu befüllen?;ENU=Do You want to refill table %1 befor calculation?';
+      SingleText_L@5079219 : TextConst 'DEU=Möchten Sie die Tabelle %1 für\ \ %2 \ vor der Berechnung neu befüllen?;ENU=Do You want to refill table %1 for\ \ %2 %3\ \ befor calculation?';
+      Text001_L@5079220 : TextConst 'DEU=%1: %2';
+      Text002_L@5079215 : TextConst 'DEU=Berechne Zeilen;ENU=Calculate lines';
+      ConfirmText_L@5079218 : Text;
+      TempText_L@5079221 : Text;
+    BEGIN
+
+      CLEAR(TempText_L);
+      CLEAR(ConfirmText_L);
+
+      IF (LocFilter_P = '') AND (CatFilter_P = '') THEN BEGIN
+        ConfirmText_L := STRSUBSTNO(AllText_L,ShopClassesAssigned_LT.TABLECAPTION);
+      END ELSE BEGIN
+        IF LocFilter_P <> '' THEN
+          TempText_L := STRSUBSTNO(Text001_L,ShopClassesAssigned_LT.FIELDCAPTION("Location Code"),LocFilter_P) + '\';
+
+        IF CatFilter_P <> '' THEN
+          TempText_L := TempText_L + STRSUBSTNO(Text001_L,ShopClassesAssigned_LT.FIELDCAPTION("Item Category Code"),CatFilter_P) + '\';
+
+        ConfirmText_L := STRSUBSTNO(SingleText_L,ShopClassesAssigned_LT.TABLECAPTION,TempText_L);
+      END;
+
+      IF CONFIRM(ConfirmText_L,TRUE,ShopClassesAssigned_LT.TABLECAPTION) THEN BEGIN
+
+        ShopClassesAssigned_LT.RESET;
+        IF LocFilter_P <> '' THEN
+          ShopClassesAssigned_LT.SETFILTER("Location Code",LocFilter_P);
+        IF CatFilter_P <> '' THEN
+          ShopClassesAssigned_LT.SETFILTER("Item Category Code",CatFilter_P);
+        ShopClassesAssigned_LT.DELETEALL;
+
+        Location_LT.RESET;
+        IF LocFilter_P <> '' THEN
+          Location_LT.SETFILTER(Code,LocFilter_P);
+        Location_LT.SETRANGE(Shop,TRUE);
+        Location_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          ItemCategory_LT.RESET;
+          IF CatFilter_P <> '' THEN
+            ItemCategory_LT.SETFILTER(Code,CatFilter_P);
+          ItemCategory_LT.FINDSET(TRUE,FALSE);
+          REPEAT
+            ShopClassesAssigned_LT.INIT;
+            ShopClassesAssigned_LT.VALIDATE("Location Code",Location_LT.Code);
+            ShopClassesAssigned_LT.VALIDATE("Item Category Code",ItemCategory_LT.Code);
+            ShopClassesAssigned_LT.INSERT(TRUE);
+          UNTIL ItemCategory_LT.NEXT = 0;
+        UNTIL Location_LT.NEXT = 0;
+      END;
+
+      Date_L := TODAY;
+
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Shop Class Sales Period");
+      StartDate_L := CALCDATE(FashionSetup_LT."Shop Class Sales Period",Date_L);
+
+      EndDate_L := Date_L - 1;
+
+      CLEAR(TempItemCat_L);
+
+      ShopClassesAssigned_LT.RESET;
+      ShopClassesAssigned_LT.SETCURRENTKEY("Item Category Code","Location Code");
+      IF LocFilter_P <> '' THEN
+        ShopClassesAssigned_LT.SETFILTER("Location Code",LocFilter_P);
+      IF CatFilter_P <> '' THEN
+        ShopClassesAssigned_LT.SETFILTER("Item Category Code",CatFilter_P);
+      ShopClassesAssigned_LT.FINDSET(TRUE,FALSE);
+
+      CLEAR(DialogMgt_LC);
+      DialogMgt_LC.OpenDialog(ShopClassesAssigned_LT.COUNT,Text002_L);
+
+      REPEAT
+
+        IF FashionSetup_LT."Calculation Type Shop Class" = FashionSetup_LT."Calculation Type Shop Class"::"Turnover Distribution %" THEN BEGIN
+          IF TempItemCat_L <> ShopClassesAssigned_LT."Item Category Code" THEN BEGIN
+            TempItemCat_L := ShopClassesAssigned_LT."Item Category Code";
+
+            ValueEntry_LT.RESET;
+            ValueEntry_LT.SETCURRENTKEY("Item No.","Posting Date","Item Ledger Entry Type");
+            ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+            ValueEntry_LT.SETRANGE("Item Category Code",ShopClassesAssigned_LT."Item Category Code");
+            ValueEntry_LT.SETRANGE("Posting Date",StartDate_L,EndDate_L);
+            ValueEntry_LT.CALCSUMS("Realized Gross Sales Amount");
+
+            CLEAR(OverallTurnover_L);
+            OverallTurnover_L := -ROUND(ValueEntry_LT."Realized Gross Sales Amount",1);
+          END;
+        END;
+
+        ShopClassesAssigned_LT."Shop Class Code" := '';
+
+        ValueEntry_LT.RESET;
+        ValueEntry_LT.SETCURRENTKEY(Division,"Item Category Code","Location Code",Season,"Gross Sales Price (LCY)","Main Waregroup",Brand,"Posting Date","Sales Zone","Item Ledger Entry Type");
+        ValueEntry_LT.SETRANGE("Item Category Code",ShopClassesAssigned_LT."Item Category Code");
+        ValueEntry_LT.SETRANGE("Location Code",ShopClassesAssigned_LT."Location Code");
+        ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+        ValueEntry_LT.SETRANGE("Posting Date",StartDate_L,EndDate_L);
+        ValueEntry_LT.CALCSUMS("Realized Gross Sales Amount");
+
+        ShopClassesAssigned_LT."Location Turnover" := ROUND(ValueEntry_LT."Realized Gross Sales Amount",1);   // Negativ lassen - für Sortierung
+
+        IF OverallTurnover_L <> 0 THEN BEGIN
+          CLEAR("LocTurnover%_L");
+
+          "LocTurnover%_L" := - (100 * ShopClassesAssigned_LT."Location Turnover") / OverallTurnover_L;
+
+          IF FashionSetup_LT."Calculation Type Shop Class" = FashionSetup_LT."Calculation Type Shop Class"::"Turnover Distribution %" THEN BEGIN
+            ShopClass_LT.RESET;
+            ShopClass_LT.SETCURRENTKEY("Default Turnover Distrib. %");
+            ShopClass_LT.SETFILTER("Default Turnover Distrib. %",'<=%1',"LocTurnover%_L");
+            IF ShopClass_LT.FINDLAST THEN
+              ShopClassesAssigned_LT."Shop Class Code" := ShopClass_LT.Code;
+           END;
+        END;
+
+        ShopClassesAssigned_LT.MODIFY;
+
+        DialogMgt_LC.UpdateDialog(0);
+
+      UNTIL ShopClassesAssigned_LT.NEXT = 0;
+
+      IF FashionSetup_LT."Calculation Type Shop Class" = FashionSetup_LT."Calculation Type Shop Class"::"Share of Branches %" THEN BEGIN
+        ItemCategory_LT.RESET;
+        IF CatFilter_P <> '' THEN
+          ItemCategory_LT.SETFILTER(Code,CatFilter_P);
+        ItemCategory_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+
+          CreateClassification(ItemCategory_LT.Code);
+
+        UNTIL ItemCategory_LT.NEXT = 0;
+      END;
+
+
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    LOCAL PROCEDURE CreateClassification@5079201(ItemCatCode_P@5079200 : Code[10]);
+    VAR
+      ShopClass_LT@1117300001 : Record 5079312;
+      ShopClassesAssigned_LT@1117300000 : Record 5079314;
+      ShopClassLimit_L@1117300006 : Integer;
+      ShopCount_L@1117300004 : Integer;
+      ShopIndex_L@1117300005 : Integer;
+      LastClassCode_L@1117300002 : Code[10];
+      SumOfShare_L@1117300007 : Decimal;
+    BEGIN
+      ShopClass_LT.TestShare;
+
+      CLEAR(ShopIndex_L);
+      CLEAR(SumOfShare_L);
+      CLEAR(ShopClassLimit_L);
+
+      ShopClass_LT.RESET;
+      ShopClass_LT.SETCURRENTKEY(Sequence);
+      ShopClass_LT.FINDSET;
+
+      ShopClassesAssigned_LT.RESET;
+      ShopClassesAssigned_LT.SETCURRENTKEY("Location Turnover");
+      ShopClassesAssigned_LT.SETFILTER("Item Category Code",ItemCatCode_P);
+      ShopClassesAssigned_LT.FINDSET(TRUE);
+
+      ShopCount_L := ShopClassesAssigned_LT.COUNT;
+      IF ShopCount_L = 0 THEN
+        EXIT;
+
+      REPEAT
+        ShopIndex_L += 1;
+
+        IF LastClassCode_L <> ShopClass_LT.Code THEN BEGIN
+          LastClassCode_L := ShopClass_LT.Code;
+          ShopClassLimit_L := ShopClassLimit_L + ROUND(ShopCount_L * ShopClass_LT."Share of Branches %" / 100,1);
+        END;
+
+        IF ShopIndex_L > ShopClassLimit_L THEN
+          IF ShopClass_LT.NEXT = 0 THEN
+            ShopClassLimit_L := ShopCount_L;
+
+        ShopClassesAssigned_LT."Shop Class Code" := ShopClass_LT.Code;
+        ShopClassesAssigned_LT.MODIFY;
+
+      UNTIL ShopClassesAssigned_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    }
+    END.
+  }
+}
+

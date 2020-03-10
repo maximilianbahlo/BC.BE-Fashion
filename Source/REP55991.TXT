@@ -1,0 +1,110 @@
+﻿OBJECT Report 55991 Aktualisieren benöt. Obj.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.01.13;
+    Time=11:47:44;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 9608;    ;DataItem;                    ;
+               DataItemTable=Table55990;
+               OnAfterGetRecord=BEGIN
+                                  Anwendungsobjekte_GT.SETRANGE(Anwendungsobjekte_GT.Projekt,Anwendung.Projekt);
+                                  IF Anwendungsobjekte_GT.FIND('-') THEN
+                                    Anwendungsobjekte_GT.MODIFYALL(neu,FALSE);
+                                END;
+
+               ReqFilterFields=Projekt }
+
+    { 7294;1   ;DataItem;                    ;
+               DataItemTable=Table2000000001;
+               DataItemTableView=SORTING(Type,Company Name,ID)
+                                 WHERE(Type=FILTER(Table|Page|Report|Codeunit|Query|XMLport),
+                                       ID=FILTER(50000..99999));
+               OnPreDataItem=BEGIN
+                               LastFieldNo := FIELDNO(Type);
+                               Fenster.OPEN('#1############# #2#############');
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Anwendungsobjekte_GT.SETRANGE(Projekt,Anwendung.Projekt);
+                                  CASE Object.Type OF
+                                    Object.Type::Table : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::Table);
+                                    Object.Type::Report : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::Report);
+                                    Object.Type::Codeunit : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::Codeunit);
+                                    Object.Type::XMLport : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::XMLport);
+                                    Object.Type::Page : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::Page);
+                                    Object.Type::Query : Anwendungsobjekte_GT.SETRANGE(Art,Anwendungsobjekte_GT.Art::Query);
+                                  END;
+                                  Anwendungsobjekte_GT.SETRANGE(Nummer,Object.ID);
+                                  Anwendungsobjekte_GT.LOCKTABLE;
+                                  Fenster.UPDATE(1,Object.Type);
+                                  Fenster.UPDATE(2,Object.ID);
+
+                                  IF NOT Anwendungsobjekte_GT.FIND('-') THEN BEGIN
+                                    Anwendungsobjekte_GT.INIT;
+                                    Anwendungsobjekte_GT.Projekt:=Anwendung.Projekt;
+                                    Anwendungsobjekte_GT.Art:=Object.Type-1;
+                                    CASE Object.Type OF
+                                      Object.Type::Table : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::Table;
+                                      Object.Type::Report : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::Report;
+                                      Object.Type::Codeunit : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::Codeunit;
+                                      Object.Type::XMLport : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::XMLport;
+                                      Object.Type::Page : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::Page;
+                                      Object.Type::Query : Anwendungsobjekte_GT.Art := Anwendungsobjekte_GT.Art::Query;
+                                    END;
+
+                                    Anwendungsobjekte_GT.Nummer := Object.ID;
+                                    Anwendungsobjekte_GT.Bezeichnung := Object.Name;
+                                  //  Anwendungsobjekte_GT.benötigt:=TRUE;
+                                    Anwendungsobjekte_GT.Benötigt := FALSE;
+                                    Anwendungsobjekte_GT."letztes Änd.-Datum" := Date;
+                                    Anwendungsobjekte_GT.neu := TRUE;
+                                    Anwendungsobjekte_GT."Versions Liste" := "Version List";
+                                    Anwendungsobjekte_GT.INSERT;
+                                  END ELSE BEGIN
+                                    IF Date <> Anwendungsobjekte_GT."letztes Änd.-Datum" THEN BEGIN
+                                      Anwendungsobjekte_GT."letztes Änd.-Datum" := Date;
+                                      Anwendungsobjekte_GT.Bezeichnung := Name;
+                                      Anwendungsobjekte_GT."Versions Liste" := "Version List";
+                                      Anwendungsobjekte_GT.MODIFY;
+                                    END;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      LastFieldNo@1000 : Integer;
+      FooterPrinted@1001 : Boolean;
+      Anwendungsobjekte_GT@1002 : Record 55991;
+      Fenster@1003 : Dialog;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

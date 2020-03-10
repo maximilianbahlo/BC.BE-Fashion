@@ -131,8 +131,8 @@
                       CaptionML=[DEU=Posten inkl. &Restbetrag;
                                  ENU=Entries incl. &Rem. Amount];
                       RunObject=Page 5157858;
-                      RunPageView=SORTING(Field3,Field4);
-                      RunPageLink=Field3=FIELD(No.);
+                      RunPageView=SORTING(G/L Account No.,Posting Date);
+                      RunPageLink=G/L Account No.=FIELD(No.);
                       Promoted=Yes;
                       Image=OverdueEntries;
                       PromotedCategory=Process }

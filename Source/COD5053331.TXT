@@ -1,0 +1,427 @@
+﻿OBJECT Codeunit 5053331 POS Ereceipt Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.04.18;
+    Time=09:00:04;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300001 : TextConst 'DEU=Es wurde keine E-Mail-Adresse angegeben.;ENU=There was no e-mail address.;ESP=No había ninguna dirección de correo electrónico.;FRA=Il n''y avait pas d''adresse e-mail.;ITA=Non c''era nessun indirizzo di posta elettronica.;DES=Es wurde keine E-Mail-Adresse angegeben.;DEA=Es wurde keine E-Mail-Adresse angegeben.';
+      Text002_G@1117300002 : TextConst 'DEU=Die E-Mail-Adresse ''%1'' ist ungültig.;ENU=The e-mail address ''%1'' is invalid.;ESP=La dirección de correo electrónico '' %1'' no es válido.;FRA=L''adresse e-mail « %1 » est pas valide.;ITA=L''indirizzo e-mail '' %1'' non è valido.;DES=Die E-Mail-Adresse ''%1'' ist ungültig.;DEA=Die E-Mail-Adresse ''%1'' ist ungültig.';
+      Text003_G@1117300000 : TextConst 'DEU=Es wurde kein Bonbeleg gefunden.;ENU=No receipt slip was found.;ESP=No se encuentra un Bonbeleg.;FRA=Vous ne trouvez pas un Bonbeleg.;ITA=Impossibile trovare un Bonbeleg.;DES=Es wurde kein Bonbeleg gefunden.;DEA=Es wurde kein Bonbeleg gefunden.';
+      Text004_G@1117300003 : TextConst 'DEU=Bon-%1.pdf;ENU=Receipt-%1.pdf;ESP=Bon %1.pdf;FRA=Bon %1.pdf;ITA=Bon %1.pdf;DES=Bon-%1.pdf;DEA=Bon-%1.pdf';
+      Text005_G@1117300004 : TextConst 'DEU=Keine anhängbaren Bonbelegdaten verfügbar.;ENU=There is no attachable receipt slip data.;ESP=Sin Bonbelegdaten acoplable disponible.;FRA=Non disponible attachable Bonbelegdaten.;ITA=Non attaccabile Bonbelegdaten disponibili.;DES=Keine anhängbaren Bonbelegdaten verfügbar.;DEA=Keine anhängbaren Bonbelegdaten verfügbar.';
+      Text006_G@1117300005 : TextConst 'DEU=Es wurde kein Bon gefunden.;ENU=No receipt was found.;ESP=No se puede encontrar un recibo.;FRA=Vous ne trouvez pas un reçu.;ITA=Non riesci a trovare una ricevuta.;DES=Es wurde kein Bon gefunden.;DEA=Es wurde kein Bon gefunden.';
+      Text007_G@1117300006 : TextConst 'DEU=Kassenbuchbons können nicht per E-Mail versendet werden.;ENU=Cash account book receipts cannot be send by e-mail.;ESP=Kassenbuchbons no se puede enviar por correo electrónico.;FRA=Kassenbuchbons ne peut être envoyé par e-mail.;ITA=Kassenbuchbons non può essere inviato via e-mail.;DES=Kassenbuchbons können nicht per E-Mail versendet werden.;DEA=Kassenbuchbons können nicht per E-Mail versendet werden.';
+      Text008_G@1117300007 : TextConst 'DEU=Anmeldebons können nicht per E-Mail versendet werden.;ENU=Login receipts cannot be send by e-mail.;ESP=Anmeldebons no se pueden enviar por correo electrónico.;FRA=Anmeldebons ne peuvent pas être envoyés par e-mail.;ITA=Anmeldebons non possono essere inviati via e-mail.;DES=Anmeldebons können nicht per E-Mail versendet werden.;DEA=Anmeldebons können nicht per E-Mail versendet werden.';
+      Text009_G@1117300008 : TextConst 'DEU=Kassenabschlussbons können nicht per E-Mail versendet werden.;ENU=Pos close receipts cannot be send by e-mail.;ESP=Kassenabschlussbons no se puede enviar por correo electrónico.;FRA=Kassenabschlussbons ne peut être envoyé par e-mail.;ITA=Kassenabschlussbons non può essere inviato via e-mail.;DES=Kassenabschlussbons können nicht per E-Mail versendet werden.;DEA=Kassenabschlussbons können nicht per E-Mail versendet werden.';
+      Text010_G@1117300009 : TextConst 'DEU=Protokollbons können nicht per E-Mail versendet werden.;ENU=Log receipts cannot be send by e-mail.;ESP=Protokollbons no se pueden enviar por correo electrónico.;FRA=Protokollbons ne peuvent pas être envoyés par e-mail.;ITA=Protokollbons non possono essere inviati via e-mail.;DES=Protokollbons können nicht per E-Mail versendet werden.;DEA=Protokollbons können nicht per E-Mail versendet werden.';
+      Text011_G@1117300010 : TextConst 'DEU=Abgebrochene Bons können nicht per E-Mail versendet werden.;ENU=Canceled receipts cannot be send by e-mail.;ESP=Bons roto no puede ser enviado por correo electrónico.;FRA=Brisé ne peut pas être Bons envoyé par e-mail.;ITA=Rotto Bons non può essere inviato via e-mail.;DES=Abgebrochene Bons können nicht per E-Mail versendet werden.;DEA=Abgebrochene Bons können nicht per E-Mail versendet werden.';
+      Text012_G@1117300011 : TextConst 'DEU=Stornobons können nicht per E-Mail versendet werden.;ENU=Reversal receipts cannot be send by e-mail.;ESP=Stornobons no se pueden enviar por correo electrónico.;FRA=Stornobons ne peuvent pas être envoyés par e-mail.;ITA=Stornobons non possono essere inviati via e-mail.;DES=Stornobons können nicht per E-Mail versendet werden.;DEA=Stornobons können nicht per E-Mail versendet werden.';
+      Text013_G@1117300012 : TextConst 'DEU=Umlagerungsbons können nicht per E-Mail versendet werden.;ENU=Transfer receipts cannot be send by e-mail.;ESP=Umlagerungsbons no se pueden enviar por correo electrónico.;FRA=Umlagerungsbons ne peuvent pas être envoyés par e-mail.;ITA=Umlagerungsbons non possono essere inviati via e-mail.;DES=Umlagerungsbons können nicht per E-Mail versendet werden.;DEA=Umlagerungsbons können nicht per E-Mail versendet werden.';
+      Text014_G@50000 : TextConst 'DEU=Es konnte keine PDF erzeugt werden, da kein Bericht mit der ID ''%1'' existiert.;ENU=Could not create pdf, because a report with id ''%1'' does not exist.;ESP=No se pudo crear el pdf porque no existe un informe con el id ''%1''.;FRA=Impossible de créer un pdf, car un rapport avec l''identifiant ''%1'' n''existe pas.;ITA=Impossibile creare il pdf, perché non esiste un rapporto con ID ''%1''.;DES=Es konnte keine PDF erzeugt werden, da kein Bericht mit der ID ''%1'' existiert.;DEA=Es konnte keine PDF erzeugt werden, da kein Bericht mit der ID ''%1'' existiert.';
+      Text015_G@50001 : TextConst 'DEU="Es wurde kein Bon gefunden. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";ENU="Receipt was not found. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";ESP="Recibo no fue encontrado. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";FRA="La réception n''a pas été trouvée. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";ITA="Ricevuta non trovata. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";DES="Es wurde kein Bon gefunden. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''";DEA="Es wurde kein Bon gefunden. ''%1''=''%2'';''%3''=''%4'';''%5''=''%6'';''%7''=''%8''"';
+      Text016_G@50002 : TextConst 'DEU=Die PDF konnte nicht erstellt werden. %1;ENU=Could not create the pdf. %1;ESP=No se pudo crear el pdf. %1;FRA=Impossible de créer un pdf. %1;ITA=Impossibile creare pdf. %1;DES=Die PDF konnte nicht erstellt werden. %1;DEA=Die PDF konnte nicht erstellt werden. %1';
+      Text017_G@50003 : TextConst 'DEU=Es existiert keine E-Receipt Einrichtung.;ENU=E-receipt setup does not exist.;DES=Es existiert keine E-Receipt Einrichtung.;DEA=Es existiert keine E-Receipt Einrichtung.';
+      Text018_G@50004 : TextConst 'DEU=Es existiert kein E-Receipt Text für ''%1''.;ENU=E-receipt text does not exist for ''%1''.;DES=Es existiert kein E-Receipt Text für ''%1''.;DEA=Es existiert kein E-Receipt Text für ''%1''.';
+      Text019_G@50005 : TextConst 'DEU=Es wurde kein E-Receipt Text gefunden. Unbekannter Sprachcode ''%1''.;ENU=Could not find e-receipt text. Unknown language code ''%1''.;DES=Es wurde kein E-Receipt Text gefunden. Unbekannter Sprachcode ''%1''.;DEA=Es wurde kein E-Receipt Text gefunden. Unbekannter Sprachcode ''%1''.';
+
+    PROCEDURE LogEreceipt@1117300000(ReceiptSlip_PT@1117300000 : Record 5053292;Recipient_P@1117300001 : Text[250];VAR ErrorMessage_P@1117300002 : Text) : Boolean;
+    BEGIN
+      EXIT(LogEreceipt2(ReceiptSlip_PT.Location, ReceiptSlip_PT.POS, ReceiptSlip_PT."Process No.", ReceiptSlip_PT."Receipt No.", Recipient_P, ErrorMessage_P));
+    END;
+
+    PROCEDURE LogEreceipt2@1117300001(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];ProcessNo_P@1117300002 : Integer;ReceiptNo_P@1117300003 : Integer;Recipient_P@1117300005 : Text[250];VAR ErrorMessage_P@1117300006 : Text) : Boolean;
+    VAR
+      ReceiptSlip_LT@1117300004 : Record 5053292;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+      IF NOT ReceiptSlip_LT.GET(Location_P, POS_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+        ErrorMessage_P := Text003_G;
+        EXIT;
+      END;
+
+      IF NOT IsValidReceipt2(Location_P, POS_P, ProcessNo_P, ReceiptNo_P, ErrorMessage_P) THEN
+        EXIT;
+
+      IF NOT IsValidEMailAddress(Recipient_P, ErrorMessage_P) THEN
+        EXIT;
+
+      // TC100234 +++
+      //InsertEntry(Recipient_P, ReceiptSlip_LT);
+      //EXIT(TRUE);
+      EXIT(InsertEntry(Recipient_P, ReceiptSlip_LT, ErrorMessage_P));
+      // TC100234 ---
+    END;
+
+    PROCEDURE LogLastReceipt@50000(Recipient_P@1117300005 : Text[250]);
+    VAR
+      Receipt_LT@50000 : Record 5053252;
+      TableInstanceMgt_LC@1117300004 : Codeunit 5053348;
+      ErrorMessage_L@50001 : Text;
+    BEGIN
+      // TC100082
+      TableInstanceMgt_LC.GetReceipt(Receipt_LT);
+      IF NOT LogEreceipt2(Receipt_LT.Location, Receipt_LT.POS, Receipt_LT."POS Process No.", Receipt_LT."Receipt No." - 1, Recipient_P, ErrorMessage_L) THEN
+        MESSAGE(ErrorMessage_L);
+    END;
+
+    PROCEDURE GetAssignedRecipient@1117300004(Receipt_PT@1117300000 : Record 5053252) : Text;
+    BEGIN
+      EXIT(GetAssignedRecipient2(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT."POS Process No.", Receipt_PT."Receipt No."));
+    END;
+
+    PROCEDURE GetAssignedRecipient2@1117300005(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];ProcessNo_P@1117300002 : Integer;ReceiptNo_P@1117300003 : Integer) : Text;
+    VAR
+      Receipt_LT@1117300006 : Record 5053252;
+      Customer_LT@1117300004 : Record 18;
+      Contact_LT@1117300005 : Record 5050;
+    BEGIN
+      IF Receipt_LT.GET(Location_P, POS_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+        IF Receipt_LT."Customer No." <> '' THEN BEGIN
+          IF Customer_LT.GET(Receipt_LT."Customer No.") THEN
+            EXIT(Customer_LT."E-Mail");
+
+          IF Contact_LT.GET(Receipt_LT."Customer No.") THEN
+            EXIT(Contact_LT."E-Mail");
+        END;
+      END;
+    END;
+
+    PROCEDURE GetAssignedLanguageCode@1117300003(CashRegisterSetup_PT@1117300000 : Record 5053250;Receipt_PT@1117300001 : Record 5053252) : Code[10];
+    BEGIN
+      EXIT(GetAssignedLanguageCode2(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS,
+                                    Receipt_PT.Location, Receipt_PT.POS, Receipt_PT."POS Process No.", Receipt_PT."Receipt No."));
+    END;
+
+    PROCEDURE GetAssignedLanguageCode2@1117300012(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];ReceiptLocation_P@1117300002 : Code[10];ReceiptPOS_P@1117300008 : Code[10];ProcessNo_P@1117300009 : Integer;ReceiptNo_P@1117300010 : Integer) : Code[10];
+    VAR
+      Receipt_LT@1117300006 : Record 5053252;
+      Customer_LT@1117300005 : Record 18;
+      Contact_LT@1117300004 : Record 5050;
+      CashRegisterSetup_LT@1117300007 : Record 5053250;
+      Language_LT@50000 : Record 8;
+    BEGIN
+      IF Receipt_LT.GET(ReceiptLocation_P, ReceiptPOS_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+        IF Receipt_LT."Customer No." <> '' THEN BEGIN
+          IF Customer_LT.GET(Receipt_LT."Customer No.") THEN BEGIN
+            IF Customer_LT."Language Code" <> '' THEN
+              EXIT(Customer_LT."Language Code");
+          END;
+
+          IF Contact_LT.GET(Receipt_LT."Customer No.") THEN BEGIN
+            IF Contact_LT."Language Code" <> '' THEN
+              EXIT(Contact_LT."Language Code");
+          END;
+        END;
+      END;
+
+      IF CashRegisterSetup_LT.GET(Location_P, POS_P) THEN
+        EXIT(CashRegisterSetup_LT."Language Code");
+    END;
+
+    PROCEDURE IsValidEMailAddress@1117300002(EMailAddress_P@1117300000 : Text;VAR ErrorMessage_P@1117300001 : Text) : Boolean;
+    VAR
+      Utility_LC@1117300004 : Codeunit 5053330;
+      PositionOfAtSign_L@1117300002 : Integer;
+      PositionOfLastDot_L@1117300003 : Integer;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      IF EMailAddress_P <> '' THEN BEGIN
+        PositionOfAtSign_L := STRPOS(EMailAddress_P, '@');
+        PositionOfLastDot_L := Utility_LC.StrLastPos(EMailAddress_P, '.');
+
+        IF (PositionOfAtSign_L = 0) OR (PositionOfLastDot_L < PositionOfAtSign_L) THEN
+          ErrorMessage_P := STRSUBSTNO(Text002_G, EMailAddress_P);
+      END ELSE BEGIN
+        ErrorMessage_P := Text001_G;
+      END;
+
+      EXIT(ErrorMessage_P = '');
+    END;
+
+    PROCEDURE IsValidReceipt@1117300010(Receipt_PT@1117300000 : Record 5053252;VAR ErrorMessage_P@1117300004 : Text) : Boolean;
+    BEGIN
+      EXIT(IsValidReceipt2(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT."POS Process No.", Receipt_PT."Receipt No.", ErrorMessage_P));
+    END;
+
+    PROCEDURE IsValidReceipt2@1117300006(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];ProcessNo_P@1117300002 : Integer;ReceiptNo_P@1117300003 : Integer;VAR ErrorMessage_P@1117300004 : Text) : Boolean;
+    VAR
+      Receipt_LT@1117300005 : Record 5053252;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+
+      IF Receipt_LT.GET(Location_P, POS_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+        IF Receipt_LT.Reversal THEN BEGIN
+          ErrorMessage_P := Text011_G
+        END ELSE BEGIN
+          CASE Receipt_LT."Receipt Type" OF
+            Receipt_LT."Receipt Type"::"Receipt Reversal": ErrorMessage_P := Text012_G;
+            Receipt_LT."Receipt Type"::Transfer: ErrorMessage_P := Text013_G;
+            Receipt_LT."Receipt Type"::"Cash Account Book":
+            BEGIN
+              CASE Receipt_LT."Cash Account Type" OF
+                Receipt_LT."Cash Account Type"::Login: ErrorMessage_P := Text008_G;
+                Receipt_LT."Cash Account Type"::PosClosing,
+                Receipt_LT."Cash Account Type"::DailyReport: ErrorMessage_P := Text009_G;
+                Receipt_LT."Cash Account Type"::LogOpenDrawer: ErrorMessage_P := Text010_G;
+                ELSE ErrorMessage_P := Text007_G;
+              END;
+            END;
+          END;
+        END;
+      END ELSE BEGIN
+        ErrorMessage_P := Text006_G;
+      END;
+
+      EXIT(ErrorMessage_P = '');
+    END;
+
+    PROCEDURE CreateAndSendEMail@1117300022(Recipient_P@1117300000 : Text[250];LanguageCode_P@1117300009 : Code[10];ReceiptSlip_PT@1117300001 : Record 5053292;VAR ErrorMessage_P@1117300002 : Text) : Boolean;
+    BEGIN
+      EXIT(CreateAndSendEMail2(Recipient_P, LanguageCode_P, ReceiptSlip_PT, ErrorMessage_P, FALSE));
+    END;
+
+    PROCEDURE CreateAndSendEMailWithoutReceipt@1117300016(Recipient_P@1117300001 : Text[250];LanguageCode_P@1117300002 : Code[10];VAR ErrorMessage_P@1117300003 : Text) : Boolean;
+    VAR
+      EmptyReceiptSlip_LT@1117300000 : Record 5053292;
+    BEGIN
+      EXIT(CreateAndSendEMail2(Recipient_P, LanguageCode_P, EmptyReceiptSlip_LT, ErrorMessage_P, TRUE));
+    END;
+
+    LOCAL PROCEDURE CreateAndSendEMail2@1117300015(Recipient_P@1117300000 : Text[250];LanguageCode_P@1117300009 : Code[10];ReceiptSlip_PT@1117300001 : Record 5053292;VAR ErrorMessage_P@1117300002 : Text;IgnoreAttachment_P@1117300015 : Boolean) : Boolean;
+    VAR
+      EReceiptSetup_LT@1117300004 : Record 5053331;
+      EReceiptTranslations_LT@1117300013 : Record 5053332;
+      TempBlob_LT@1117300018 : Record 99008535;
+      Object_LT@50000 : Record 2000000001;
+      Receipt_LT@50001 : Record 5053252;
+      Language_LT@50002 : Record 8;
+      SmtpMail_LC@1117300003 : Codeunit 400;
+      FileManagement_LC@1117300006 : Codeunit 419;
+      Converter_LC@1117300010 : Codeunit 5053258;
+      Utility_LC@1117300012 : Codeunit 5053330;
+      ClientFilePath_L@1117300007 : Text;
+      ServerFilePath_L@1117300005 : Text;
+      Flags_L@1117300011 : Text;
+      ImageAttachmentFilePath_L@1117300014 : Text;
+      ImageTempFilePath_L@1117300020 : Text;
+      ImageFileExtension_L@1117300019 : Text;
+      ImageHtml_L@1117300016 : Text;
+      FileName_L@1117300021 : Text;
+      AttachmentCount_L@1117300008 : Integer;
+      Mail_LC@1117300017 : Codeunit 397;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+      // TC100234 +++
+      //EReceiptSetup_LT.GET();
+      //EReceiptTranslations_LT.GET(LanguageCode_P);
+      IF NOT EReceiptSetup_LT.GET() THEN BEGIN
+        ErrorMessage_P := Text017_G;
+        EXIT(FALSE);
+      END;
+
+      IF NOT EReceiptTranslations_LT.GET(LanguageCode_P) THEN BEGIN
+        IF Language_LT.GET(LanguageCode_P) THEN
+          ErrorMessage_P := STRSUBSTNO(Text018_G, Language_LT.Name)
+        ELSE
+          ErrorMessage_P := STRSUBSTNO(Text019_G, LanguageCode_P);
+
+        EXIT(FALSE);
+      END;
+      // TC100234 ---
+
+      SmtpMail_LC.CreateMessage(EReceiptSetup_LT."Sender Name",
+                                EReceiptSetup_LT."Sender Address",
+                                Recipient_P,
+                                EReceiptTranslations_LT.Subject,
+                                '',
+                                TRUE); // E-Mail mit HTML-Inhalt versenden
+
+      // TC100147 +++
+      //SmtpMail_LC.AppendBody(EReceiptTranslations_LT.GetBodyHtml());
+      IF EReceiptSetup_LT."Manual Message Formatting" THEN BEGIN
+        SmtpMail_LC.AppendBody(EReceiptTranslations_LT.GetBody());
+      END ELSE BEGIN
+        SmtpMail_LC.AppendBody(EReceiptTranslations_LT.GetBodyHtml());
+      END;
+      // TC100147 ---
+      // Bild hinzufügen, Hinweis: Content-ID wird nicht von allen E-Mail-Clients akzeptiert
+      EReceiptSetup_LT.CALCFIELDS(Image);
+      IF EReceiptSetup_LT.Image.HASVALUE AND (EReceiptSetup_LT."Image Name" <> '') THEN BEGIN
+        TempBlob_LT.Blob := EReceiptSetup_LT.Image;
+        // Dateipfade für Anhänge werden NUR auf dem Server gesucht
+        ImageFileExtension_L := FileManagement_LC.GetExtension(EReceiptSetup_LT."Image Name");
+        ImageTempFilePath_L := FileManagement_LC.ServerTempFileName(ImageFileExtension_L);
+        ImageAttachmentFilePath_L := STRSUBSTNO('%1\image001.%2', FileManagement_LC.GetDirectoryName(ImageTempFilePath_L), ImageFileExtension_L);
+        FileManagement_LC.BLOBExportToServerFile(TempBlob_LT, ImageTempFilePath_L);
+        FileManagement_LC.CopyServerFile(ImageTempFilePath_L, ImageAttachmentFilePath_L, TRUE);
+        FileName_L := FileManagement_LC.GetFileName(ImageAttachmentFilePath_L);
+        //SmtpMail_LC.AddAttachment(ImageAttachmentFilePath_L); // NAV 2013 R2
+        SmtpMail_LC.AddAttachment(ImageAttachmentFilePath_L, FileName_L); // NAV 2015
+        // Bild-Tag-Source ist gleich der Content-ID (cid) des eben angehangenen Bildes
+        ImageHtml_L := STRSUBSTNO('<br><img style="width: %1px;height: %2px;" src="cid:%3" width=%1 height=%2>', EReceiptSetup_LT."Image Width", EReceiptSetup_LT."Image Height", FileName_L);
+        SmtpMail_LC.AppendBody(ImageHtml_L);
+      END;
+
+      IF NOT IgnoreAttachment_P THEN BEGIN
+        // TC100147 +++
+        CASE EReceiptSetup_LT."Create PDF by" OF
+          EReceiptSetup_LT."Create PDF by"::PrintData:
+          BEGIN
+        // TC100147 ---
+            ClientFilePath_L := FileManagement_LC.ClientTempFileName('pdf');
+            Flags_L := Utility_LC.AppendTextListElementIfNotExists(Flags_L, Converter_LC.GetCopyFlag(), TRUE);
+            Flags_L := Utility_LC.AppendTextListElementIfNotExists(Flags_L, Converter_LC.GetTextAndCodesFlag(), TRUE);
+            Converter_LC.ConvertToPdfFiles(ReceiptSlip_PT.GetReceiptSlip(), Flags_L);
+            WHILE Converter_LC.CreateNextPdfFile(ClientFilePath_L) DO BEGIN
+              // Datei umbenennen und auf den Server hochladen. Dateipfade für Anhänge werden NUR auf dem Server gesucht.
+              AttachmentCount_L += 1;
+              FileName_L := STRSUBSTNO(Text004_G, AttachmentCount_L);
+              ClientFilePath_L := FileManagement_LC.MoveAndRenameClientFile(ClientFilePath_L, FileName_L, '');
+              ServerFilePath_L := FileManagement_LC.UploadFile('', ClientFilePath_L);
+              //SmtpMail_LC.AddAttachment(ServerFilePath_L); // NAV 2013 R2
+              SmtpMail_LC.AddAttachment(ServerFilePath_L, FileName_L); // NAV 2015
+              // Nächsten temporären Dateipfad abholen
+              ClientFilePath_L := FileManagement_LC.ClientTempFileName('pdf');
+            END;
+        // TC100147 +++
+          END;
+          EReceiptSetup_LT."Create PDF by"::Report:
+          BEGIN
+            Object_LT.SETRANGE(Type, Object_LT.Type::Report);
+            Object_LT.SETRANGE(ID, EReceiptSetup_LT."Report-ID");
+            IF NOT Object_LT.FINDFIRST() THEN BEGIN
+              ErrorMessage_P := STRSUBSTNO(Text014_G, EReceiptSetup_LT."Report-ID");
+            END ELSE BEGIN
+              // Mit SETRANGE den Filter für den später aufgerufenen Report setzen
+              Receipt_LT.SETRANGE(Location, ReceiptSlip_PT.Location);
+              Receipt_LT.SETRANGE(POS, ReceiptSlip_PT.POS);
+              Receipt_LT.SETRANGE("POS Process No.", ReceiptSlip_PT."Process No.");
+              Receipt_LT.SETRANGE("Receipt No.", ReceiptSlip_PT."Receipt No.");
+              IF NOT Receipt_LT.FINDFIRST() THEN BEGIN
+                ErrorMessage_P := STRSUBSTNO(Text015_G, ReceiptSlip_PT.FIELDCAPTION(Location),ReceiptSlip_PT.Location,
+                                                        ReceiptSlip_PT.FIELDCAPTION(POS),ReceiptSlip_PT.POS,
+                                                        ReceiptSlip_PT.FIELDCAPTION("Process No."),ReceiptSlip_PT."Process No.",
+                                                        ReceiptSlip_PT.FIELDCAPTION("Receipt No."),ReceiptSlip_PT."Receipt No.");
+              END ELSE BEGIN
+                ServerFilePath_L := FileManagement_LC.ServerTempFileName('pdf');
+                // Berichte werden von NAV implizit auf dem Server gespeichert
+                IF REPORT.SAVEASPDF(EReceiptSetup_LT."Report-ID", ServerFilePath_L, Receipt_LT) THEN BEGIN
+                  AttachmentCount_L += 1;
+                  FileName_L := STRSUBSTNO(Text004_G, AttachmentCount_L);
+                  //SmtpMail_LC.AddAttachment(ServerFilePath_L); // NAV 2013 R2
+                  SmtpMail_LC.AddAttachment(ServerFilePath_L, FileName_L); // NAV 2015
+                END ELSE BEGIN
+                  ErrorMessage_P := STRSUBSTNO(Text016_G, GETLASTERRORTEXT);
+                END;
+              END;
+            END;
+          END;
+        END;
+        // TC100147 ---
+      END;
+
+      IF IgnoreAttachment_P OR (AttachmentCount_L > 0) THEN BEGIN
+        IF NOT SmtpMail_LC.TrySend() THEN
+          ErrorMessage_P := SmtpMail_LC.GetLastSendMailErrorText();
+      END ELSE BEGIN
+        // TC100147 +++
+        //ErrorMessage_P := Text005_G;
+        IF ErrorMessage_P = '' THEN BEGIN
+          ErrorMessage_P := Text005_G;
+        END;
+        // TC100147 ---
+      END;
+
+      EXIT(ErrorMessage_P = '');
+    END;
+
+    LOCAL PROCEDURE InsertEntry@1117300009(Recipient_P@1117300001 : Text[250];ReceiptSlip_P@1117300000 : Record 5053292;VAR ErrorMessage_P@50003 : Text) Success_R : Boolean;
+    VAR
+      EReceipt_LT@1117300003 : Record 5053330;
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      POSSetup_LT@50000 : Record 5053260;
+      TableInstanceMgt_LC@1117300004 : Codeunit 5053348;
+      SalesDataXml_LC@1117300002 : Codeunit 5053550;
+      Location_L@1117300006 : Code[10];
+      POS_L@1117300007 : Code[10];
+      LanguageCode_L@50001 : Code[10];
+      LineNo_L@1117300008 : Integer;
+      CashRegisterSetupExists_L@50002 : Boolean;
+    BEGIN
+      // TC100234 +++
+      CLEAR(ErrorMessage_P);
+      // TC100234 ---
+      IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        Location_L := CashRegisterSetup_LT.Location;
+        POS_L := CashRegisterSetup_LT.POS;
+        CashRegisterSetupExists_L := TRUE; // TC100234
+      END;
+
+      EReceipt_LT.RESET();
+      EReceipt_LT.SETRANGE(Location, Location_L);
+      EReceipt_LT.SETRANGE(POS, POS_L);
+      IF EReceipt_LT.FINDLAST() THEN
+        LineNo_L := EReceipt_LT."Line No." + 1
+      ELSE
+        LineNo_L := 1;
+
+      EReceipt_LT.RESET();
+      EReceipt_LT.INIT();
+      EReceipt_LT.Location := Location_L;
+      EReceipt_LT.POS := POS_L;
+      EReceipt_LT."Line No." := LineNo_L;
+      EReceipt_LT.Recipient := Recipient_P;
+      EReceipt_LT."Created Date" := TODAY;
+      EReceipt_LT."Created Time" := TIME;
+      EReceipt_LT."Receipt Location" := ReceiptSlip_P.Location;
+      EReceipt_LT."Receipt POS" := ReceiptSlip_P.POS;
+      EReceipt_LT."Receipt Process No." := ReceiptSlip_P."Process No.";
+      EReceipt_LT."Receipt No." := ReceiptSlip_P."Receipt No.";
+      EReceipt_LT.Exported := FALSE;
+      // TC100234 +++
+      //EReceipt_LT."Language Code" := GetAssignedLanguageCode2(Location_L, POS_L, ReceiptSlip_P.Location, ReceiptSlip_P.POS, ReceiptSlip_P."Process No.", ReceiptSlip_P."Receipt No.");
+      LanguageCode_L := GetAssignedLanguageCode2(Location_L, POS_L, ReceiptSlip_P.Location, ReceiptSlip_P.POS, ReceiptSlip_P."Process No.", ReceiptSlip_P."Receipt No.");
+      EReceipt_LT."Language Code" := LanguageCode_L;
+      // TC100234 ---
+      EReceipt_LT.INSERT(TRUE);
+
+      // TC100234 +++
+      //SalesDataXml_LC.WriteEreceipt();
+      POSSetup_LT.GET();
+      IF POSSetup_LT."Is POS Database" THEN BEGIN
+        SalesDataXml_LC.WriteEreceipt();
+        Success_R := TRUE;
+      END ELSE BEGIN
+        Success_R := CreateAndSendEMail(Recipient_P, LanguageCode_L, ReceiptSlip_P, ErrorMessage_P);
+        // Ohne Kassenstamm würde ein exportierter Abverkaufsdatensatz nie importiert werden.
+        IF Success_R OR (NOT CashRegisterSetupExists_L) THEN BEGIN
+          EReceipt_LT.Exported := TRUE;
+          EReceipt_LT.MODIFY(TRUE);
+        END;
+      END;
+      // TC100234 ---
+    END;
+
+    BEGIN
+    {
+
+      TC100082
+      TC100147
+      TC100234
+    }
+    END.
+  }
+}
+

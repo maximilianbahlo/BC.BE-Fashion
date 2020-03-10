@@ -428,8 +428,8 @@
                   ApplicationArea=#All;
                   SourceExpr=PaymentProposalTemplate.Name;
                   Importance=Additional;
-                  LookupPageID=Page5157909;
-                  DrillDownPageID=Page5157909;
+                  LookupPageID=OPP Payment Proposal Templates;
+                  DrillDownPageID=OPP Payment Proposal Templates;
                   OnValidate=BEGIN
                                PaymentProposalTemplateNameOnA;
                              END;

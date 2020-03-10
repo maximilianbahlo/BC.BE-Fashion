@@ -1,0 +1,44 @@
+﻿OBJECT Codeunit 5407737 C_21_ItemJnlCheckLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.04.19;
+    Time=10:38:03;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,21,OnAfterCheckItemJnlLine)]
+    LOCAL PROCEDURE OnAfterCheckItemJnlLine_FN@5079200(VAR ItemJnlLine@5079200 : Record 83);
+    VAR
+      ItemJnlCheckLineFunctions_LC@5079201 : Codeunit 5079435;
+    BEGIN
+      // Fashion Prüfungen ausführen
+      ItemJnlCheckLineFunctions_LC.CallFashionCheckMgt(ItemJnlLine);
+    END;
+
+    [EventSubscriber(Codeunit,21,OnBeforeCheckDimensions)]
+    LOCAL PROCEDURE OnBeforeCheckDimensions_FN@5079201(VAR ItemJournalLine@5079200 : Record 83;CalledFromAdjustment@5079201 : Boolean;VAR CheckDone@5079202 : Boolean);
+    VAR
+      ItemJnlCheckLineFunctions_LC@5079203 : Codeunit 5079435;
+    BEGIN
+      // Fashion Dimensionsprüfung
+      ItemJnlCheckLineFunctions_LC.CheckDimensions_FN(ItemJournalLine,CalledFromAdjustment,CheckDone);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 03.04.2019 #11588 #11587 Objekt angelegt.
+      beterna SKe 15.04.2019 OnBeforeCheckDimensions_FN.
+    }
+    END.
+  }
+}
+

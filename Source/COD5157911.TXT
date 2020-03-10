@@ -938,7 +938,7 @@
             SinglePmtBankAcc.SETCURRENTKEY("Document No.","Posting Date");
             SinglePmtBankAcc.SETFILTER("Document No.",DocNoFilter);
             SinglePmtBankAcc.SETFILTER("Posting Date",PostingDateFilter);
-            PAGE.RUN(PAGE::Page5157904,SinglePmtBankAcc);
+            PAGE.RUN(PAGE::"OPP Single Pmt. Bank Account",SinglePmtBankAcc);
           END;
       END;
     END;

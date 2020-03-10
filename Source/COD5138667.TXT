@@ -1,0 +1,118 @@
+﻿OBJECT Codeunit 5138667 Warehouse Entry Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.05.19;
+    Time=13:22:30;
+    Version List=FN13.01,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnInitWhseEntryCopyFromWhseJnlLine@5079200(VAR WarehouseEntry_PT@5079202 : Record 7312;WarehouseJournalLine_PT@5079201 : Record 7311);
+    BEGIN
+      // beterna CLI 07.05.19
+      WITH WarehouseJournalLine_PT DO BEGIN
+        IF "Phys. Inventory" THEN BEGIN
+          WarehouseEntry_PT."Registering Date" := "Registering Date";
+          WarehouseEntry_PT."Registering Time" := 0T;
+        END ELSE BEGIN
+          WarehouseEntry_PT."Registering Date" := WORKDATE;
+          WarehouseEntry_PT."Registering Time" := TIME;
+        END;
+
+        // Fashion WHS...
+        WarehouseEntry_PT."Item Ledger Entry No." := "Item Ledger Entry No.";
+        WarehouseEntry_PT."Item No. 2" := "Item No. 2";
+        WarehouseEntry_PT.Description := Description;
+        WarehouseEntry_PT."Vendor Item No." := "Vendor Item No.";
+        WarehouseEntry_PT."Size Run" := "Size Run";
+        WarehouseEntry_PT.Size := Size;
+        WarehouseEntry_PT.Colour := Colour;
+        WarehouseEntry_PT."Item Category Code" := "Item Category Code";
+
+        // beterna MTH 13.03.18 ...
+        //statt: WarehouseEntry_PT.Open := TRUE;
+        WarehouseEntry_PT.Open := (WarehouseEntry_PT.Quantity <> 0);
+        // ... beterna MTH 13.03.18
+
+        WarehouseEntry_PT.Positive := (WarehouseEntry_PT.Quantity > 0);
+        WarehouseEntry_PT."Remaining Quantity" := WarehouseEntry_PT.Quantity;
+        WarehouseEntry_PT."Remaining Quantity (Base)" := WarehouseEntry_PT."Qty. (Base)";
+        // ...Fashion WHS
+      END;
+    END;
+
+    PROCEDURE CloseEntry@1119402022(VAR WhseEntry_PT@5079200 : Record 7312);
+    VAR
+      WhseEntry1_LT@1119402002 : Record 7312;
+      WhseEntry2_LT@1119402001 : Record 7312;
+    BEGIN
+      // beterna CLI 07.05.19
+      // Fashion WHS...
+      WhseEntry1_LT.RESET;
+      // Faschion YB 25.11.16 ...
+      // statt ..  WhseEntry1_LT.SETCURRENTKEY("Item No.","Bin Code","Variant Code","Location Code","Unit of Measure Code",Positive,Open);
+      WhseEntry1_LT.SETCURRENTKEY("Location Code","Bin Code","Item No.","Variant Code",Open);
+      //.. Faschion YB 25.11.16
+      WhseEntry1_LT.SETRANGE(Open,TRUE);
+      WhseEntry1_LT.SETRANGE(Positive,NOT WhseEntry_PT.Positive);
+      WhseEntry1_LT.SETRANGE("Location Code",WhseEntry_PT."Location Code");
+      WhseEntry1_LT.SETRANGE("Bin Code",WhseEntry_PT."Bin Code");
+      WhseEntry1_LT.SETRANGE("Item No.",WhseEntry_PT."Item No.");
+      WhseEntry1_LT.SETRANGE("Variant Code",WhseEntry_PT."Variant Code");
+      WhseEntry1_LT.SETRANGE("Unit of Measure Code",WhseEntry_PT."Unit of Measure Code");
+      IF WhseEntry1_LT.FINDSET(TRUE,FALSE) THEN REPEAT
+        WhseEntry2_LT.GET(WhseEntry1_LT."Entry No.");
+        IF (ABS(WhseEntry2_LT."Remaining Quantity") > ABS(- WhseEntry_PT."Remaining Quantity")) THEN BEGIN
+          WhseEntry2_LT."Remaining Quantity" := WhseEntry2_LT."Remaining Quantity" + WhseEntry_PT."Remaining Quantity";
+          WhseEntry2_LT."Remaining Quantity (Base)" := WhseEntry2_LT."Remaining Quantity (Base)" +
+                                                       WhseEntry_PT."Remaining Quantity (Base)";
+          WhseEntry_PT."Remaining Quantity" := 0;
+          WhseEntry_PT."Remaining Quantity (Base)" := 0;
+          WhseEntry_PT.Open := FALSE;
+          WhseEntry_PT."To Location Code" := '';
+
+          WhseEntry_PT."Closed by Entry No." := WhseEntry2_LT."Entry No."
+        END ELSE
+          IF (ABS(WhseEntry2_LT."Remaining Quantity") < ABS(- WhseEntry_PT."Remaining Quantity")) THEN BEGIN
+            WhseEntry_PT."Remaining Quantity" := WhseEntry_PT."Remaining Quantity" + WhseEntry2_LT."Remaining Quantity";
+            WhseEntry_PT."Remaining Quantity (Base)" := WhseEntry_PT."Remaining Quantity (Base)" +
+                                                        WhseEntry2_LT."Remaining Quantity (Base)";
+            WhseEntry2_LT."Remaining Quantity" := 0;
+            WhseEntry2_LT."Remaining Quantity (Base)" := 0;
+            WhseEntry2_LT.Open := FALSE;
+            WhseEntry2_LT."To Location Code" := '';
+            WhseEntry2_LT."Closed by Entry No." := WhseEntry_PT."Entry No."
+          END ELSE BEGIN
+            // Posten gleichen sich gegenseitig aus
+            WhseEntry2_LT."Remaining Quantity" := 0;
+            WhseEntry2_LT."Remaining Quantity (Base)" := 0;
+            WhseEntry_PT."Remaining Quantity" := 0;
+            WhseEntry_PT."Remaining Quantity (Base)" := 0;
+            WhseEntry2_LT.Open := FALSE;
+            WhseEntry2_LT."To Location Code" := '';
+            WhseEntry_PT.Open := FALSE;
+            WhseEntry_PT."To Location Code" := '';
+            WhseEntry2_LT."Closed by Entry No." := WhseEntry_PT."Entry No.";
+            WhseEntry_PT."Closed by Entry No." := WhseEntry2_LT."Entry No.";
+          END;
+        WhseEntry2_LT.MODIFY;
+      UNTIL (WhseEntry1_LT.NEXT = 0) OR (NOT WhseEntry_PT.Open);
+      // ...Fashion WHS
+    END;
+
+    BEGIN
+    {
+      beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert, Fkt. SetDontCheckNegativeInventory und
+    }
+    END.
+  }
+}
+

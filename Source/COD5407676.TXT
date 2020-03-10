@@ -1,0 +1,1153 @@
+﻿OBJECT Codeunit 5407676 Movement MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      BEWarehouseSetup_GT@5079201 : Record 5232650;
+
+    LOCAL PROCEDURE "---Allgemein---"@5079208();
+    BEGIN
+    END;
+
+    [TryFunction]
+    PROCEDURE PrepareWhseActiveDocForStartPicking@5079215(VAR WarehouseActivityHeader_PT@5079201 : Record 5766;TestUserID_P@5079203 : Boolean);
+    BEGIN
+      WarehouseActivityHeader_PT.TESTFIELD("Whse. Status",WarehouseActivityHeader_PT."Whse. Status"::"Released for Stacking");
+      WarehouseActivityHeader_PT.GET(WarehouseActivityHeader_PT.Type,WarehouseActivityHeader_PT."No.");
+
+      IF WarehouseActivityHeader_PT."Assigned User ID" = '' THEN BEGIN
+        WarehouseActivityHeader_PT.VALIDATE("Assigned User ID",USERID);
+        WarehouseActivityHeader_PT.MODIFY;
+      END;
+
+      IF TestUserID_P THEN
+        WarehouseActivityHeader_PT.TESTFIELD("Assigned User ID",USERID);
+    END;
+
+    LOCAL PROCEDURE ReduceWhseActivityRequestLine@5079216(WarehouseActivityHeader_PT@5079200 : Record 5766;ItemNo_P@5079202 : Code[20];VariantCode_P@5079203 : Code[10];WhseReplenishmentfromZone_P@5079204 : Code[10];TargetBinCode_P@5079205 : Code[20];Quantity_P@5079206 : Decimal);
+    VAR
+      WarehouseActivityRequest_LT@5079201 : Record 5407674;
+    BEGIN
+      IF Quantity_P = 0 THEN
+        EXIT;
+
+      WarehouseActivityRequest_LT.RESET;
+      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityRequest_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      WarehouseActivityRequest_LT.SETRANGE("Location Code",WarehouseActivityHeader_PT."Location Code");
+      WarehouseActivityRequest_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseActivityRequest_LT.SETRANGE("Variant Code",VariantCode_P);
+      WarehouseActivityRequest_LT.SETRANGE("Whse. Replenishment from Zone",WhseReplenishmentfromZone_P);
+      WarehouseActivityRequest_LT.SETRANGE("Bin Code",TargetBinCode_P);
+      WarehouseActivityRequest_LT.FINDFIRST;
+
+      WarehouseActivityRequest_LT."Qty. Outstanding" -= Quantity_P;
+      IF WarehouseActivityRequest_LT."Qty. Outstanding" < 0 THEN
+        WarehouseActivityRequest_LT."Qty. Outstanding" := 0;
+
+      WarehouseActivityRequest_LT."Qty. Handled" += Quantity_P;
+      WarehouseActivityRequest_LT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "--- Lagerplatzumlagerungsbeleg -------"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE CreateMovementDocument@1117300001(ProcessType_P@5079208 : ' ,Stacking,Whse. Replenishment,Transfer';VAR ItemJournalLine_PT@5079200 : TEMPORARY Record 83;VAR ToTransportMedium_P@5079202 : Code[20];AssignedToUserID_P@5079201 : Code[20]);
+    VAR
+      "-------"@1117300005 : Integer;
+      TransferHeader_LT@1117300016 : Record 5740;
+      SourceLocationCode_L@1117300012 : Code[10];
+      SourceZoneCode_L@1117300007 : Code[10];
+      SourceBinCode_L@1117300006 : Code[20];
+      SourceQuantity_L@1117300008 : Decimal;
+      TargetLocationCode_L@1117300015 : Code[10];
+      TargetZoneCode_L@1117300014 : Code[10];
+      TargetBinCode_L@1117300013 : Code[20];
+      "------------------------------"@5079203 : Integer;
+      WarehouseActivityHeader_LT@5079207 : Record 5766;
+      GeneralMDE_LC@5079204 : Codeunit 5407672;
+      ToLocation_L@5079205 : Code[10];
+      FromLocation_L@5079206 : Code[10];
+      Text001_L@5079209 : TextConst 'DEU=Von Lagerort %1 und An Lagerort %2 sind unterschiedlich.;ENI=From Loacation %1 and To Locaton %2 are not the same.';
+    BEGIN
+      ItemJournalLine_PT.FINDSET(TRUE,FALSE);
+
+      FromLocation_L := ItemJournalLine_PT."Location Code";
+      ToLocation_L := ItemJournalLine_PT."New Location Code";
+
+      // Für akt. temp. ItemJnlLine eine neue Movementbelegzeile schreiben...
+
+      // Prüfungen....
+      GeneralMDE_LC.CheckLocationBinMandatory(FromLocation_L);
+      GeneralMDE_LC.CheckLocationBinMandatory(ToLocation_L);
+
+      // Wenn VonLagerort und AnLagerort gleich, dann Lagerplatzumlagerungsbeleg erstellen, sonst einen Umlagerungsauftrag (letzterer zunächst nicht realisiert)
+      CASE TRUE OF
+        (ToLocation_L = '') OR (FromLocation_L = ToLocation_L):
+          BEGIN
+            // Lagerplatumlagerungsbelegkopf anlegen...
+            GetOrCreateOpenWhseActivityHeader(WarehouseActivityHeader_LT,ItemJournalLine_PT."Location Code",AssignedToUserID_P,ProcessType_P,ToTransportMedium_P);
+
+            // Lagerplatzumlagerungsbelegzeile anlegen...
+            CreateWhseActivityLine(WarehouseActivityHeader_LT,
+                                  ItemJournalLine_PT."Zone Code",
+                                  ItemJournalLine_PT."Bin Code",
+                                  ItemJournalLine_PT."New Zone Code",
+                                  ItemJournalLine_PT."New Bin Code",
+                                  ItemJournalLine_PT."Container No.",
+                                  ItemJournalLine_PT."Item No.",
+                                  ItemJournalLine_PT."Variant Code",
+                                  ItemJournalLine_PT."Serial No.",
+                                  ItemJournalLine_PT.Quantity);
+
+          END;
+        FromLocation_L <> ToLocation_L:
+          BEGIN
+            // Dies ist noch zu realisieren für UA, deshalb zunächst ERROR.....
+            IF (ToLocation_L <> '') AND (FromLocation_L <> ToLocation_L) THEN
+              ERROR(STRSUBSTNO(Text001_L,FromLocation_L,ToLocation_L));
+          END;
+      END;
+    END;
+
+    PROCEDURE GetOrCreateOpenWhseActivityHeader@1117300011(VAR WarehouseActivityHeader_PT@1117300000 : Record 5766;LocationCode_P@1117300001 : Code[10];AssignedToUserID_P@1117300003 : Code[20];ProcessType_P@1117300004 : ' ,Stacking,Whse. Replenishment,Transfer';TransportMedium_P@5079200 : Code[20]);
+    VAR
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      Text001_L@5079203 : TextConst 'DEU=Für %1 gibt es bereits einen Lagerplatzumlagerungsbeleg, jedoch mit dem Logistik Status %2.;ENU=For %1 Whse. Movement with Whse. Status %1 existing.';
+      Text002_L@5079201 : TextConst 'DEU=Für Lagerplatzumlagerungsbeleg %1 muss Feld %2  der Wert %3 zugeordnet sein.;ENU=For Whse. Movement Document %1 hast to be for field %2 the value %3 assigned.';
+      Text003_L@5079204 : TextConst 'DEU=Zugeordneter Benutzer ist leer.;ENU=Assigned User is empty.';
+    BEGIN
+      //Zunächst Prüfen ob ein aktiver Lagerumlagerungskopf gefunden wird, sonst anlegen
+
+      IF AssignedToUserID_P = '' THEN BEGIN
+        ERROR(Text003_L);
+      END;
+
+      // Prüfen, ob es bereits einen Belgkopf gibt...
+      WarehouseActivityHeader_PT.RESET;
+      WarehouseActivityHeader_PT.SETRANGE(Type,WarehouseActivityHeader_PT.Type::Movement);
+      WarehouseActivityHeader_PT.SETRANGE("Transport Medium",TransportMedium_P);
+      IF WarehouseActivityHeader_PT.FINDLAST THEN BEGIN
+
+        // zugeordneter Lagerort muss gleich sein
+        IF WarehouseActivityHeader_PT."Location Code" <> LocationCode_P THEN
+          ERROR(STRSUBSTNO(Text002_L,WarehouseActivityHeader_PT."No.",WarehouseActivityHeader_PT.FIELDCAPTION("Location Code"),WarehouseActivityHeader_PT."Location Code"));
+
+        // zugeordneter Prozesstyp muss gleich sein
+        IF WarehouseActivityHeader_PT."Process Type" <> ProcessType_P THEN
+          ERROR(STRSUBSTNO(Text002_L,WarehouseActivityHeader_PT."No.",WarehouseActivityHeader_PT.FIELDCAPTION("Process Type"),WarehouseActivityHeader_PT."Process Type"));
+
+        // zugeordneter Benutzer muss gleich sein
+        IF WarehouseActivityHeader_PT."Assigned User ID" <> AssignedToUserID_P THEN
+          ERROR(STRSUBSTNO(Text002_L,WarehouseActivityHeader_PT."No.",WarehouseActivityHeader_PT.FIELDCAPTION("Assigned User ID"),WarehouseActivityHeader_PT."Assigned User ID"));
+
+        // Wenn Log. Umlag. Beleg mit Status <> offen vorhanden ist, dann Fehler...
+        IF WarehouseActivityHeader_PT."Whse. Status" <> WarehouseActivityHeader_PT."Whse. Status"::"Released for Stacking" THEN
+          ERROR(STRSUBSTNO(Text001_L,GeneralMDE_LC.InitToTransportMediumText(2,TransportMedium_P),FORMAT(WarehouseActivityHeader_PT."Whse. Status")));
+
+      END ELSE BEGIN
+        // Neuen Umlagerungsbeleg anlegen
+        CreateWhseActivityHeader(WarehouseActivityHeader_PT,LocationCode_P,AssignedToUserID_P,ProcessType_P,TransportMedium_P);
+      END;
+    END;
+
+    PROCEDURE CreateWhseActivityHeader@5079204(VAR WarehouseActivityHeader_PT@5079204 : Record 5766;LocationCode_P@5079203 : Code[10];AssignedToUserID_P@5079202 : Code[20];ProcessType_P@5079201 : ' ,Stacking,Whse. Replenishment,Transfer';TransportMedium_P@5079200 : Code[20]);
+    BEGIN
+      // Neuen Umlagerungsbeleg anlegen
+      CLEAR(WarehouseActivityHeader_PT);
+      WarehouseActivityHeader_PT.INIT;
+      WarehouseActivityHeader_PT.VALIDATE(Type,WarehouseActivityHeader_PT.Type::Movement);
+      WarehouseActivityHeader_PT."No." := '';
+      WarehouseActivityHeader_PT.INSERT(TRUE);
+      WarehouseActivityHeader_PT.VALIDATE("Location Code",LocationCode_P);
+      WarehouseActivityHeader_PT.VALIDATE("Assigned User ID",AssignedToUserID_P);
+      WarehouseActivityHeader_PT.VALIDATE("Process Type",ProcessType_P);
+      WarehouseActivityHeader_PT.VALIDATE("Transport Medium",TransportMedium_P);
+      WarehouseActivityHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE CreateWhseActivityLine@1117300024(VAR WarehouseActivityHeader_PT@1117300000 : Record 5766;FromZone_P@5079207 : Code[10];FromBin_P@5079201 : Code[20];ToZone_P@5079209 : Code[10];ToBin_P@5079208 : Code[20];Container_P@5079205 : Code[20];ItemNo_P@5079204 : Code[20];ItemVariant_P@5079203 : Code[10];SerialNo_P@5079202 : Code[20];Quantity_P@5079200 : Decimal);
+    VAR
+      ActionType_L@5079206 : ' ,Take,Place';
+    BEGIN
+      //Lagerentnahme.................................................................................................................
+      ActionType_L := ActionType_L::Take;
+      CreateWhseActivityLineTakePut(WarehouseActivityHeader_PT,ActionType_L,FromZone_P,FromBin_P,Container_P,ItemNo_P,ItemVariant_P,SerialNo_P,Quantity_P);
+
+
+      //Einlagerung.................................................................................................................
+      // Für die Place Zeile kann u.U. der Zielstellplatz noch leer sein, jedoch die Zone vorgegeben werden/ sein, da zu dem Zeitpunkt noch nicht klar ist, wohin der Artikel/ Behälter soll
+      // ggf. kann aber auch der Behälter bereits den Zielstellplatz / die Zielzone vorgeben
+
+      ActionType_L := ActionType_L::Place;
+      CreateWhseActivityLineTakePut(WarehouseActivityHeader_PT,ActionType_L,ToZone_P,ToBin_P,Container_P,ItemNo_P,ItemVariant_P,SerialNo_P,Quantity_P);
+    END;
+
+    LOCAL PROCEDURE CreateWhseActivityLineTakePut@1117300032(VAR WarehouseActivityHeader_PT@1117300000 : Record 5766;ActionType_P@1117300002 : ' ,Take,Place';Zone_P@5079203 : Code[10];Bin_P@5079202 : Code[20];Container_P@1117300009 : Code[20];ItemNo_P@1117300003 : Code[20];ItemVariant_P@1117300004 : Code[10];SerialNo_P@5079200 : Code[20];Quantity_P@1117300007 : Decimal);
+    VAR
+      WarehouseActivityLine_LT@1117300008 : Record 5767;
+      NextCounter_L@5079201 : Integer;
+    BEGIN
+      // Für die Place Zeile kann u.U. der Zielstellplatz noch leer sein, jedoch die Zone vorgegeben werden/ sein, da zu dem Zeitpunkt noch nicht klar ist, wohin der Artikel/ Behälter soll
+      // ggf. kann aber auch der Behälter bereits den Zielstellplatz / die Zielzone vorgeben
+
+      WarehouseActivityLine_LT.RESET;
+      WarehouseActivityLine_LT.SETCURRENTKEY("No.");
+      WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      WarehouseActivityLine_LT.SETRANGE("Action Type",ActionType_P);
+      WarehouseActivityLine_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseActivityLine_LT.SETRANGE("Variant Code",ItemVariant_P);
+      WarehouseActivityLine_LT.SETRANGE(Breakbulk,FALSE);
+      WarehouseActivityLine_LT.SETRANGE("Serial No.",SerialNo_P);
+      WarehouseActivityLine_LT.SETRANGE("Lot No.",'');
+      WarehouseActivityLine_LT.SETRANGE("Zone Code",Zone_P);
+      WarehouseActivityLine_LT.SETRANGE("Bin Code",Bin_P);
+      WarehouseActivityLine_LT.SETRANGE("Container No.",Container_P);
+      IF NOT WarehouseActivityLine_LT.FINDFIRST THEN BEGIN
+        WarehouseActivityLine_LT.RESET;
+        WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+        WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+        IF WarehouseActivityLine_LT.FINDLAST THEN
+          NextCounter_L := WarehouseActivityLine_LT."Line No." + 10000
+        ELSE
+          NextCounter_L := 10000;
+
+        CLEAR(WarehouseActivityLine_LT);
+        WarehouseActivityLine_LT.INIT;
+        WarehouseActivityLine_LT."Activity Type" := WarehouseActivityHeader_PT.Type;
+        WarehouseActivityLine_LT."No." := WarehouseActivityHeader_PT."No.";
+        WarehouseActivityLine_LT."Line No." := NextCounter_L;
+        WarehouseActivityLine_LT.VALIDATE("Action Type",ActionType_P);
+        WarehouseActivityLine_LT.VALIDATE("Item No.",ItemNo_P);
+        WarehouseActivityLine_LT.VALIDATE("Variant Code",ItemVariant_P);
+        WarehouseActivityLine_LT.VALIDATE("Location Code",WarehouseActivityHeader_PT."Location Code");
+        WarehouseActivityLine_LT.VALIDATE("Zone Code",Zone_P);
+        WarehouseActivityLine_LT.VALIDATE("Bin Code",Bin_P);
+        WarehouseActivityLine_LT.VALIDATE("Container No.",Container_P);
+        WarehouseActivityLine_LT.VALIDATE(Quantity,Quantity_P);
+        WarehouseActivityLine_LT.VALIDATE("Qty. to Handle",0);
+        WarehouseActivityLine_LT.INSERT(TRUE);
+      END ELSE BEGIN
+        WarehouseActivityLine_LT.VALIDATE(Quantity,WarehouseActivityLine_LT.Quantity + Quantity_P);
+        WarehouseActivityLine_LT.VALIDATE("Qty. to Handle",0);
+        WarehouseActivityLine_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE SetQtyToHandleInWhseActivityLines@5079200(VAR WarehouseActivityHeader_PT@5079211 : Record 5766;VAR ItemJournalLine_PT@5079202 : TEMPORARY Record 83;VAR FromTransportMedium_P@5079201 : Code[20];PostWhseActivityHeader_P@5079207 : Boolean);
+    VAR
+      WarehouseActivityHeader_LT@5079203 : Record 5766;
+      WarehouseActivityLine_LT@5079204 : Record 5767;
+      GeneralMDE_LC@5079205 : Codeunit 5407672;
+      Text001_L@5079206 : TextConst 'DEU=Für %1 gibt es bereits einen Lagerplatzumlagerungsbeleg, jedoch mit dem Logistik Status %2.;ENU=For %1 Whse. Movement with Whse. Status %1 existing.';
+      WhseActivityRegister_LC@5079208 : Codeunit 7307;
+      TakeOutstandingQty_L@5079209 : Decimal;
+      PlaceOutstandingQty_L@5079210 : Decimal;
+    BEGIN
+      // Belgkopf finden...
+      IF WarehouseActivityHeader_PT."No." <> '' THEN BEGIN
+        WarehouseActivityHeader_LT := WarehouseActivityHeader_PT;
+        WarehouseActivityHeader_LT.TESTFIELD(Type,WarehouseActivityHeader_LT.Type::Movement);
+        WarehouseActivityHeader_LT.TESTFIELD("Transport Medium",FromTransportMedium_P);
+        WarehouseActivityHeader_LT.TESTFIELD("Location Code",ItemJournalLine_PT."New Location Code");
+        WarehouseActivityHeader_LT.TESTFIELD("Assigned User ID",USERID);
+      END ELSE BEGIN
+        WarehouseActivityHeader_LT.RESET;
+        WarehouseActivityHeader_LT.SETRANGE(Type,WarehouseActivityHeader_LT.Type::Movement);
+        WarehouseActivityHeader_LT.SETRANGE("Transport Medium",FromTransportMedium_P);
+        WarehouseActivityHeader_LT.SETRANGE("Location Code",ItemJournalLine_PT."New Location Code");
+        //!!WarehouseActivityHeader_LT.SETRANGE("Process Type",WarehouseActivityHeader_LT."Process Type"::Stacking);
+        WarehouseActivityHeader_LT.SETRANGE("Assigned User ID",USERID);
+        WarehouseActivityHeader_LT.FINDLAST;
+      END;
+
+      // Wenn Log. Umlag. Beleg mit Status <> offen vorhanden ist, dann Fehler...
+      IF WarehouseActivityHeader_LT."Whse. Status" <> WarehouseActivityHeader_LT."Whse. Status"::"Released for Destacking" THEN
+        ERROR(STRSUBSTNO(Text001_L,GeneralMDE_LC.InitToTransportMediumText(2,FromTransportMedium_P),FORMAT(WarehouseActivityHeader_LT."Whse. Status")));
+
+      // zunächst alle Zeilen "Zu liefern" auf 0 setzen...
+      SetQtyToHandleToZeroForWhseActivityHeader(WarehouseActivityHeader_LT);
+
+      // Menge zu Liefern setzen...
+      ItemJournalLine_PT.RESET;
+      ItemJournalLine_PT.SETFILTER(Quantity,'>0');
+      IF ItemJournalLine_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+
+          // Lagerennahmezeilen finden und "Bewegungsmenge" füllen.....
+          // Abgebender Stellplatz uninteressant...
+          TakeOutstandingQty_L := ItemJournalLine_PT.Quantity;
+
+          SetQtyToHandleInWhseActivityLine(WarehouseActivityHeader_LT,
+                                           1,
+                                           ItemJournalLine_PT."Item No.",
+                                           ItemJournalLine_PT."Variant Code",
+                                           '<>''''',
+                                           '',
+                                           ItemJournalLine_PT."Container No.",
+                                           TakeOutstandingQty_L,
+                                           TRUE);
+
+          // Lagerzugangszeile finden und "Bewegungsmenge" füllen --- FÜR entsprechenden Stellplatz .....
+          PlaceOutstandingQty_L := ItemJournalLine_PT.Quantity;
+
+          SetQtyToHandleInWhseActivityLine(WarehouseActivityHeader_LT,
+                                           2,
+                                           ItemJournalLine_PT."Item No.",
+                                           ItemJournalLine_PT."Variant Code",
+                                           ItemJournalLine_PT."New Bin Code",
+                                           ItemJournalLine_PT."New Bin Code",
+                                           ItemJournalLine_PT."Container No.",
+                                           PlaceOutstandingQty_L,
+                                           FALSE);
+
+
+          // Lagerzugangszeile finden und "Bewegungsmenge" füllen --- FÜR LEEREN Stellplatz .....
+
+          SetQtyToHandleInWhseActivityLine(WarehouseActivityHeader_LT,
+                                           2,
+                                           ItemJournalLine_PT."Item No.",
+                                           ItemJournalLine_PT."Variant Code",
+                                           '',
+                                           ItemJournalLine_PT."New Bin Code",
+                                           ItemJournalLine_PT."Container No.",
+                                           PlaceOutstandingQty_L,
+                                           TRUE);
+
+        UNTIL ItemJournalLine_PT.NEXT = 0;
+
+        //Lagerplatzumlagerung buchen..........
+        IF PostWhseActivityHeader_P THEN BEGIN
+          CLEAR(WhseActivityRegister_LC);
+
+          WarehouseActivityLine_LT.RESET;
+          WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_LT.Type);
+          WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_LT."No.");
+          WarehouseActivityLine_LT.FINDFIRST;
+
+          WhseActivityRegister_LC.RUN(WarehouseActivityLine_LT);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetQtyToHandleInWhseActivityLine@5079212(WarehouseActivityHeader_PT@5079203 : Record 5766;LineActionType_P@5079204 : Option;ItemNo_P@5079205 : Code[20];VariantCode_P@5079206 : Code[10];BinCode_P@5079207 : Code[20];TargetBinCode_P@5079211 : Code[20];ContainerNo_P@5079208 : Code[20];VAR OutstandingQty_L@5079209 : Decimal;CheckEmptyOutstandingQtyAtTheEnd_L@5079210 : Boolean);
+    VAR
+      WarehouseActivityLine_LT@5079200 : Record 5767;
+      GeneralMDE_LC@5079201 : Codeunit 5407672;
+      Text002_L@5079202 : TextConst 'DEU=Restmenge kleiner Ursprungsmenge für Artikel %1, Variante %2 in %3.;ENU=Qty. Outstanding less than Source Qty. for Item %1, Variant Code %2 in %3.';
+    BEGIN
+      IF OutstandingQty_L <= 0 THEN
+        EXIT;
+
+      WarehouseActivityLine_LT.RESET;
+      WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      WarehouseActivityLine_LT.SETRANGE("Action Type",LineActionType_P);
+      WarehouseActivityLine_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseActivityLine_LT.SETRANGE("Variant Code",VariantCode_P);
+      WarehouseActivityLine_LT.SETFILTER("Bin Code",BinCode_P);
+      WarehouseActivityLine_LT.SETRANGE("Container No.",ContainerNo_P);
+      WarehouseActivityLine_LT.SETFILTER("Qty. Outstanding",'>0');
+      IF WarehouseActivityLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IF (WarehouseActivityLine_LT."Action Type" = WarehouseActivityLine_LT."Action Type"::Place) AND (WarehouseActivityLine_LT."Bin Code" = '') THEN
+            WarehouseActivityLine_LT.VALIDATE("Bin Code",TargetBinCode_P);
+
+          IF WarehouseActivityLine_LT."Qty. Outstanding" - WarehouseActivityLine_LT."Qty. to Handle" > OutstandingQty_L THEN BEGIN
+            WarehouseActivityLine_LT.VALIDATE("Qty. to Handle",WarehouseActivityLine_LT."Qty. to Handle" + OutstandingQty_L);
+            WarehouseActivityLine_LT.MODIFY;
+            OutstandingQty_L := 0;
+          END ELSE BEGIN
+            OutstandingQty_L := OutstandingQty_L - (WarehouseActivityLine_LT."Qty. Outstanding" - WarehouseActivityLine_LT."Qty. to Handle");
+            WarehouseActivityLine_LT.VALIDATE("Qty. to Handle",WarehouseActivityLine_LT."Qty. to Handle" + (WarehouseActivityLine_LT."Qty. Outstanding" - WarehouseActivityLine_LT."Qty. to Handle"));
+            WarehouseActivityLine_LT.MODIFY;
+          END;
+        UNTIL (WarehouseActivityLine_LT.NEXT = 0) OR (OutstandingQty_L = 0);
+
+      // Wenn Restmenge vorhanden, dann Fehler, da im Transportbeleg zu wenig enthalten ist...
+      IF CheckEmptyOutstandingQtyAtTheEnd_L THEN
+        IF OutstandingQty_L > 0 THEN
+          ERROR(STRSUBSTNO(Text002_L,ItemNo_P,VariantCode_P,GeneralMDE_LC.InitContainerText(3,WarehouseActivityHeader_PT."Transport Medium")));
+    END;
+
+    LOCAL PROCEDURE SetQtyToHandleToZeroForWhseActivityHeader@5079206(WarehouseActivityHeader_PT@5079201 : Record 5766);
+    VAR
+      WarehouseActivityLine_LT@5079200 : Record 5767;
+    BEGIN
+      // zunächst alle Zeilen "Zu liefern" auf 0 setzen...
+      WarehouseActivityLine_LT.RESET;
+      WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      IF WarehouseActivityLine_LT.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          WarehouseActivityLine_LT.VALIDATE("Qty. to Handle",0);
+          WarehouseActivityLine_LT.MODIFY;
+        UNTIL WarehouseActivityLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE SetAssignedUserInWhseActivityHeader@5079202(TransportMedium_P@5079202 : Code[20];AssignedToUserID_P@5079201 : Code[50]);
+    VAR
+      WarehouseActivityHeader_LT@5079200 : Record 5766;
+    BEGIN
+      WarehouseActivityHeader_LT.RESET;
+      WarehouseActivityHeader_LT.SETRANGE(Type,WarehouseActivityHeader_LT.Type::Movement);
+      WarehouseActivityHeader_LT.SETRANGE("Transport Medium",TransportMedium_P);
+      WarehouseActivityHeader_LT.FINDFIRST;
+
+      WarehouseActivityHeader_LT.TESTFIELD("Whse. Status",WarehouseActivityHeader_LT."Whse. Status"::"Released for Destacking");
+      IF WarehouseActivityHeader_LT."Assigned User ID" = '' THEN BEGIN
+        WarehouseActivityHeader_LT.VALIDATE("Assigned User ID",AssignedToUserID_P);
+        WarehouseActivityHeader_LT.MODIFY;
+      END;
+      WarehouseActivityHeader_LT.TESTFIELD("Assigned User ID",AssignedToUserID_P);
+    END;
+
+    PROCEDURE CreateWhseActivityRequest@5079203(WarehouseActivityHeader_PT@5079209 : Record 5766;VAR WarehouseActivityRequest_PT@5079210 : Record 5407674;VAR NextCounter_P@5079211 : Integer;ToZone_P@5079206 : Code[10];ToBin_P@5079205 : Code[20];ItemNo_P@5079203 : Code[20];ItemVariant_P@5079202 : Code[10];ReplenishQuantity_P@5079200 : Decimal;SourceType_P@5079201 : Integer;SourceSubtype_P@5079204 : Option;SourceNo_P@5079207 : Code[20];SourceLineNo_P@5079208 : Integer;SourceSublineNo_P@5079212 : Integer;SourceDocument_P@5079213 : Option);
+    VAR
+      WarehouseActivityRequest_LT@5079214 : Record 5407674;
+    BEGIN
+      IF NextCounter_P = 0 THEN BEGIN
+        WarehouseActivityRequest_LT.RESET;
+        WarehouseActivityRequest_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+        WarehouseActivityRequest_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+        IF WarehouseActivityRequest_LT.FINDLAST THEN
+          NextCounter_P := WarehouseActivityRequest_LT."Line No.";
+      END;
+
+      NextCounter_P += 10000;
+
+      CLEAR(WarehouseActivityRequest_LT);
+      WarehouseActivityRequest_LT.INIT;
+      WarehouseActivityRequest_LT."Activity Type" := WarehouseActivityHeader_PT.Type;
+      WarehouseActivityRequest_LT."No." := WarehouseActivityHeader_PT."No.";
+      WarehouseActivityRequest_LT."Line No." := NextCounter_P;
+
+      WarehouseActivityRequest_LT.VALIDATE("Item No.",ItemNo_P);
+      WarehouseActivityRequest_LT.VALIDATE("Variant Code",ItemVariant_P);
+      //!!WarehouseActivityRequest_LT.validate("EAN-Code"
+
+      WarehouseActivityRequest_LT.VALIDATE("Location Code",WarehouseActivityHeader_PT."Location Code");
+      WarehouseActivityRequest_LT.VALIDATE("Zone Code",ToZone_P);
+      WarehouseActivityRequest_LT.VALIDATE("Bin Code",ToBin_P);
+      WarehouseActivityRequest_LT.VALIDATE(Quantity,ReplenishQuantity_P);
+
+      WarehouseActivityRequest_LT."Source Type" := SourceType_P;
+      WarehouseActivityRequest_LT."Source Subtype" := SourceSubtype_P;
+      WarehouseActivityRequest_LT."Source No." := SourceNo_P;
+      WarehouseActivityRequest_LT."Source Line No." := SourceLineNo_P;
+      WarehouseActivityRequest_LT."Source Subline No." := SourceSublineNo_P;
+      WarehouseActivityRequest_LT."Source Document" := SourceDocument_P;
+      WarehouseActivityRequest_LT.INSERT(TRUE);
+
+      WarehouseActivityRequest_PT := WarehouseActivityRequest_LT;
+    END;
+
+    PROCEDURE CheckWhseActivityRequestExists@5079225(WarehouseActivityHeader_PT@5079209 : Record 5766;ToZone_P@5079206 : Code[10];ToBin_P@5079205 : Code[20];ItemNo_P@5079203 : Code[20];ItemVariant_P@5079202 : Code[10];SourceType_P@5079201 : Integer;SourceSubtype_P@5079204 : Option;SourceNo_P@5079207 : Code[20];SourceLineNo_P@5079208 : Integer;SourceSublineNo_P@5079212 : Integer;SourceDocument_P@5079213 : Option;ShowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      WarehouseActivityRequest_LT@5079214 : Record 5407674;
+      Text001_L@5079210 : TextConst 'DEU=Es gibt bereits eine %1 (%2 - %3) für diese Belegzeile.;ENU=For the document line the %1 (%2 - %3) existing.';
+    BEGIN
+      CLEAR(WarehouseActivityRequest_LT);
+      WarehouseActivityRequest_LT.RESET;
+      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityRequest_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      WarehouseActivityRequest_LT.SETRANGE("Item No.",ItemNo_P);
+      WarehouseActivityRequest_LT.SETRANGE("Variant Code",ItemVariant_P);
+      WarehouseActivityRequest_LT.SETRANGE("Location Code",WarehouseActivityHeader_PT."Location Code");
+      WarehouseActivityRequest_LT.SETRANGE("Zone Code",ToZone_P);
+      WarehouseActivityRequest_LT.SETRANGE("Bin Code",ToBin_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source Type",SourceType_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source Subtype",SourceSubtype_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source No.",SourceNo_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source Line No.",SourceLineNo_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source Subline No.",SourceSublineNo_P);
+      WarehouseActivityRequest_LT.SETRANGE("Source Document",SourceDocument_P);
+      IF ShowError_P THEN
+        IF NOT WarehouseActivityRequest_LT.ISEMPTY THEN BEGIN
+          WarehouseActivityRequest_LT.FINDFIRST;
+          ERROR(Text001_L,WarehouseActivityRequest_LT.TABLECAPTION,WarehouseActivityRequest_LT."No.",WarehouseActivityRequest_LT."Line No.");
+        END;
+      EXIT(NOT WarehouseActivityRequest_LT.ISEMPTY)
+    END;
+
+    PROCEDURE "---Lagplatzumlag. Beleg Sortierung für die Anzeige der Auswahl------"@5079207();
+    BEGIN
+    END;
+
+    PROCEDURE SelectWhseAcitivitytHeaders@5079205(VAR WarehouseActivityHeader_PT@5079200 : Record 5766;LocationFilter_P@5079202 : Text;UseWhseEmployee_P@5079206 : Boolean;ProcessType_P@5079210 : ' ,Stacking,Whse. Replenishment,Transfer,Pick');
+    VAR
+      WarehouseActivityHeader_LT@5079203 : Record 5766;
+      WarehouseEmployee_LT@5079204 : Record 7301;
+      GeneralMDE_LC@5079201 : Codeunit 5407672;
+      Location_LT@5079205 : Record 14;
+      Location_LTT@5079207 : TEMPORARY Record 14;
+      SortingSequence_L@5079208 : Integer;
+      MaxNoOfWhseDoc_L@5079209 : Integer;
+    BEGIN
+      //!! ACHTUNG: WarehouseShipmentHeader_PT muss von außen ein TEMP REC sein!!!
+      GeneralMDE_LC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+      CASE ProcessType_P OF
+        ProcessType_P::"Whse. Replenishment":  MaxNoOfWhseDoc_L := BEWarehouseSetup_GT."MDE Whs. Re. max. No. of Whse.";
+        ProcessType_P::Pick:  MaxNoOfWhseDoc_L := BEWarehouseSetup_GT."MDE 2 Ste Pick - max. Docs s.";
+      END;
+      // Auch wenn keine Einrichtung vorhanden, nur die ersten 100 anzeigen
+      IF MaxNoOfWhseDoc_L = 0 THEN
+        MaxNoOfWhseDoc_L := 20;
+
+      WarehouseActivityHeader_PT.DELETEALL;
+
+      // Lagerorte filtern entweder für Lagermitarbeiter oder ohne!!!
+      Location_LTT.DELETEALL;
+
+      IF UseWhseEmployee_P THEN BEGIN
+        WarehouseEmployee_LT.RESET;
+        WarehouseEmployee_LT.SETFILTER("User ID",USERID);
+        WarehouseEmployee_LT.SETFILTER("Location Code",LocationFilter_P);
+        IF WarehouseEmployee_LT.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF Location_LT.GET(WarehouseEmployee_LT."Location Code") AND Location_LT."Bin Mandatory" THEN BEGIN
+              Location_LTT := Location_LT;
+              Location_LTT.INSERT;
+            END;
+          UNTIL WarehouseEmployee_LT.NEXT = 0;
+      END ELSE BEGIN
+       Location_LT.RESET;
+       Location_LT.SETRANGE("Require Shipment",TRUE);
+       Location_LT.SETFILTER(Code,LocationFilter_P);
+       Location_LT.SETRANGE("Bin Mandatory",TRUE);
+       IF Location_LT.FINDSET(FALSE,FALSE) THEN
+         REPEAT
+           Location_LTT := Location_LT;
+           Location_LTT.INSERT;
+         UNTIL Location_LT.NEXT = 0;
+      END;
+
+      // Über temp. Lagerort die zugehörigen WAs suchen und diese nach einem im Kundenprojekt zu definierenden Reihenfolge zu sortieren...
+      SortingSequence_L := 10;
+
+      Location_LTT.RESET;
+      IF Location_LTT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          // 1.Reihenfolge der WAs festlegen
+          // 1.1 Alle bereits dem User zugeordneten WAs
+          WarehouseActivityHeader_LT.RESET;
+          WarehouseActivityHeader_LT.SETCURRENTKEY("Location Code",{"Priority Sequence",}"Assigned User ID");
+          WarehouseActivityHeader_LT.SETRANGE("Location Code",Location_LTT.Code);
+          WarehouseActivityHeader_LT.SETRANGE("Process Type",ProcessType_P);
+          WarehouseActivityHeader_LT.SETRANGE("Whse. Status",WarehouseActivityHeader_PT."Whse. Status"::"Released for Stacking");
+          WarehouseActivityHeader_LT.SETFILTER("Assigned User ID",USERID);
+          IF WarehouseActivityHeader_LT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT WarehouseActivityHeader_PT.GET(WarehouseActivityHeader_LT.Type,WarehouseActivityHeader_LT."No.") THEN BEGIN
+                WarehouseActivityHeader_PT := WarehouseActivityHeader_LT;
+                WarehouseActivityHeader_PT."MDE Sorting Sequence" := SortingSequence_L;
+                WarehouseActivityHeader_PT.INSERT;
+                SortingSequence_L += 10;
+                MaxNoOfWhseDoc_L -= 1;
+              END;
+              IF MaxNoOfWhseDoc_L = 0 THEN
+                WarehouseActivityHeader_LT.FINDLAST;
+            UNTIL WarehouseActivityHeader_LT.NEXT = 0;
+
+
+          // 1.2 ... --> weitere Sortierungen und Reihenfolgen... --> zu definieren im Kundenprojekt
+          // ...
+
+
+          // 1.3 nach dem Erstellungsdatum Datum, (Priorität)
+          WarehouseActivityHeader_LT.RESET;
+          WarehouseActivityHeader_LT.SETCURRENTKEY("Location Code","Created Date");
+          WarehouseActivityHeader_LT.SETRANGE("Location Code",Location_LTT.Code);
+          WarehouseActivityHeader_LT.SETRANGE("Process Type",ProcessType_P);
+          WarehouseActivityHeader_LT.SETRANGE("Whse. Status",WarehouseActivityHeader_PT."Whse. Status"::"Released for Stacking");
+          WarehouseActivityHeader_LT.SETFILTER("Assigned User ID",'=%1','');
+          IF WarehouseActivityHeader_LT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              IF NOT WarehouseActivityHeader_PT.GET(WarehouseActivityHeader_LT.Type,WarehouseActivityHeader_LT."No.") THEN BEGIN
+                WarehouseActivityHeader_PT := WarehouseActivityHeader_LT;
+                WarehouseActivityHeader_PT."MDE Sorting Sequence" := SortingSequence_L;
+                WarehouseActivityHeader_PT.INSERT;
+                SortingSequence_L += 10;
+                MaxNoOfWhseDoc_L -= 1;
+              END;
+              IF MaxNoOfWhseDoc_L = 0 THEN
+                WarehouseActivityHeader_LT.FINDLAST;
+            UNTIL WarehouseActivityHeader_LT.NEXT = 0;
+
+          IF MaxNoOfWhseDoc_L = 0 THEN
+            Location_LTT.FINDLAST;
+        UNTIL Location_LTT.NEXT = 0;
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageSingleStepSingleWhseActivityCard@5079250(InfoText_P@5079207 : Text;VAR InfoTextStyleExpression_P@5079213 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+    END;
+
+    PROCEDURE "---Umlagerung mit Beleg --> Nachsortierung Aufstapeln-----"@5079209();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageWhseReplenishment@5079213(VAR InfoText_P@5079207 : Text;VAR ToTransportMediumText_P@5079212 : Text;VAR FromBinText_P@5079206 : Text;VAR FromContainerText_P@5079205 : Text;VAR BarcodeText_P@5079203 : Text;VAR RemainQuantityText_P@5079200 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;Quantity_P@5079208 : Decimal;RemainQuantity_P@5079204 : Decimal;QuantityPicked_P@5079211 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+
+      ToTransportMediumText_P := GeneralMDE_LC.InitToTransportMediumText(0,'');
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(0,'');
+      FromContainerText_P := GeneralMDE_LC.InitFromContainerText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      RemainQuantityText_P := GeneralMDE_LC.InitRemainQuantityText(2,RemainQuantity_P,QuantityPicked_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageWhseReplenishment@5079210(InfoText_P@5079207 : Text;ToTransportMedium_P@5079200 : Code[20];FromBin_P@5079206 : Code[20];FromContainer_P@5079205 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR ToTransportmediumStyleExpression_P@5079201 : Text;VAR FromBinStyleExpression_P@5079212 : Text;VAR FromContainerStyleExpression_P@5079211 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      ToTransportmediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(ToTransportMedium_P);
+      FromBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromBin_P);
+      FromContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromContainer_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE GetShownValuesWhseReplenishment@5079211(ToTransportMedium_P@5079200 : Code[20];FromBin_P@5079208 : Code[20];FromContainer_P@5079207 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;RemainQuantity_P@5079206 : Decimal;VAR ToTransportMediumText_P@5079201 : Text;VAR FromBinText_P@5079214 : Text;VAR FromContainerText_P@5079213 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079203 : Text;VAR RemainQuantityText_P@5079204 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      ToTransportMediumText_P := GeneralMDE_LC.InitToTransportMediumText(2,ToTransportMedium_P);
+      FromBinText_P := GeneralMDE_LC.InitFromBinText(2,FromBin_P);
+      FromContainerText_P := GeneralMDE_LC.InitFromContainerText(2,FromContainer_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      RemainQuantityText_P := GeneralMDE_LC.InitRemainQuantityText3(2,RemainQuantity_P);
+    END;
+
+    PROCEDURE CheckCloseFormWhseReplenishment@1119402086(VAR WarehouseActivityHeader_PT@1119402000 : Record 5766;AskQuestion_P@1117300003 : Boolean);
+    VAR
+      WarehouseActivityHeader_LT@1119402001 : Record 5766;
+      Text001_L@1119402004 : TextConst 'DEU=Ist der Umlagerungsbeleg fertig gescannt und es werden KEINE weiteren Artikel zu diesem Beleg entnommen???;ENU=Whse. Document finished and no Qty necessary?';
+      GeneralMDE_LC@5079200 : Codeunit 5407672;
+      Confirm_L@1117300001 : Boolean;
+      Text002_L@5079201 : TextConst 'DEU=Sind Sie sich wirklich sicher?;ENU=Are you shure?';
+    BEGIN
+      IF AskQuestion_P THEN BEGIN
+        Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text001_L,FALSE);
+        // Doppelte Nachfrage...
+        IF Confirm_L THEN
+          Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text002_L,FALSE);
+      END ELSE
+        Confirm_L := TRUE;
+
+      IF Confirm_L THEN BEGIN
+        WarehouseActivityHeader_LT.GET(WarehouseActivityHeader_PT.Type,WarehouseActivityHeader_PT."No.");
+        WarehouseActivityHeader_LT.VALIDATE("Whse. Status",WarehouseActivityHeader_LT."Whse. Status"::"Released for Destacking");
+        WarehouseActivityHeader_LT.MODIFY;
+      END;
+    END;
+
+    [TryFunction]
+    PROCEDURE WhseReplenishmentProcess@5079214(VAR WarehouseActivityHeader_PT@5079211 : Record 5766;VAR PickingLineMDETEMP_PT@5079206 : Record 5407673;VAR Input_P@5079200 : Text;VAR ToTransportMedium_P@5079203 : Code[20];VAR FromLocation_P@5079228 : Code[10];VAR FromBin_P@5079208 : Code[20];VAR FromContainer_P@5079207 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      WarehouseActivityHeader_LT@5079230 : Record 5766;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      GeneralScanMgt_LC@5079229 : Codeunit 5407507;
+      WhseShipmentMDE_LC@5079231 : Codeunit 5407678;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE UML';
+      Text003_L@5079232 : TextConst 'DEU=Transportmedium %1 ist bereits dem anderen %2 %3 zugeordnet.;ENU=Transportmedium %1 is allready attached to %2 %3.';
+      xrecInput_L@5079224 : Text;
+      Text004_L@5079233 : TextConst 'DEU=Sie müssen zunächst das Transportmedium scannen.;ENU=Scan Transportmedium first.';
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich entnommen.;ENU=" %1 sucessfully picked."';
+    BEGIN
+      // MDE Kommissionierung Einstufig - Ein Warenausgang -------------------------------------------------------
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      xrecInput_L := Input_P;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,ToTransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+          END;
+
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,FromLocation_P,FromBin_P);
+
+            InfoText_P := GeneralMDE_LC.InitFromContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,FromContainer_P);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+
+          END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+      //Lagerplatzumlagerungskopf Felder pflegen....
+      IF ToTransportMedium_P <> '' THEN BEGIN
+        WarehouseActivityHeader_LT.RESET;
+        WarehouseActivityHeader_LT.SETFILTER("No.",'<>%1',WarehouseActivityHeader_PT."No.");
+        WarehouseActivityHeader_LT.SETRANGE("Transport Medium",ToTransportMedium_P);
+        IF WarehouseActivityHeader_LT.FINDFIRST THEN
+          ERROR(Text003_L,ToTransportMedium_P,WarehouseActivityHeader_PT.TABLECAPTION,WarehouseActivityHeader_LT."No.");
+
+        IF WarehouseActivityHeader_PT."Transport Medium" = '' THEN BEGIN
+          WarehouseActivityHeader_PT.VALIDATE("Transport Medium",ToTransportMedium_P);
+          WarehouseActivityHeader_PT.MODIFY;
+        END;
+        WarehouseActivityHeader_PT.TESTFIELD("Transport Medium",ToTransportMedium_P);
+      END;
+
+      // Prüfung das nur die vorgeschlagenen Werte gescannt werden dürfen...
+      WhseShipmentMDE_LC.CheckScannedValueIsAllowed(PickingLineMDETEMP_PT,ScanType_L,xrecInput_L);
+
+      // Prüfung, das als erstes das Transportmedium gescannt wird...
+      IF (ToTransportMedium_P = '') AND ((FromBin_P <> '') OR (ItemNo_P <> '')) THEN
+        ERROR(Text004_L);
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      // nachfolgende Zeile anstatt darauffolgender verwenden, wenn mit Behältern gearbeitet wird!!!
+      //!!Further_L := (ToTransportMedium_P <> '') and (FromBin_P <> '') AND (fromContainer_P <> '') and (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0);
+
+      Further_L := (ToTransportMedium_P <> '') AND (FromBin_P <> '') AND (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0);
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+      IF Further_L THEN BEGIN
+
+        // Überführung Artikel ind temp. Artikelbuchblattzeile, da ggf. später auch ein kompl. Behälter gescannt werden könnte...
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,FALSE,FromContainer_P,FromLocation_P,FromBin_P,
+                                                      PickingLineMDETEMP_PT."To Location Code",PickingLineMDETEMP_PT."To Bin Code",
+                                                      Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            // Prüfung Bestand auf Abgangsstellplatz
+            GeneralMDE_LC.CheckQuantityInBin(ItemJournalLine_LTT."Item No.",ItemJournalLine_LTT."Variant Code",ItemJournalLine_LTT."Location Code",'',ItemJournalLine_LTT."Bin Code",ItemJournalLine_LTT.Quantity);
+
+            // Lagerplatzumlagerungsbelegzeile anlegen...
+            CreateWhseActivityLine(WarehouseActivityHeader_PT,
+                                  ItemJournalLine_LTT."Zone Code",
+                                  ItemJournalLine_LTT."Bin Code",
+                                  ItemJournalLine_LTT."New Zone Code",
+                                  ItemJournalLine_LTT."New Bin Code",
+                                  ItemJournalLine_LTT."Container No.",
+                                  ItemJournalLine_LTT."Item No.",
+                                  ItemJournalLine_LTT."Variant Code",
+                                  ItemJournalLine_LTT."Serial No.",
+                                  ItemJournalLine_LTT.Quantity);
+
+            // Lagerplatzumlagerungsbeleg - Nachschubzeile muss reduziert werden...
+            ReduceWhseActivityRequestLine(WarehouseActivityHeader_PT,
+                                          ItemJournalLine_LTT."Item No.",
+                                          ItemJournalLine_LTT."Variant Code",
+                                          ItemJournalLine_LTT."Zone Code",
+                                          ItemJournalLine_LTT."New Bin Code",
+                                          ItemJournalLine_LTT.Quantity);
+
+            // Temp. Rec. für die Anzeige was zu scannen ist, muss reduziert werden...
+            WhseShipmentMDE_LC.ReducePickingLineMDETEMP(PickingLineMDETEMP_PT,ItemJournalLine_LTT);
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+        // Text für erfolgreiche Verarbeitung...
+        SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"));
+        InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen...
+
+        IF PickingLineMDETEMP_PT."From Bin Code" <> FromBin_P THEN
+          CLEAR(FromBin_P);
+        CLEAR(FromContainer_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+
+        WarehouseActivityHeader_PT.CALCFIELDS("Total Quantity Outstanding Rep","Total Quantity Take");
+      END;
+    END;
+
+    PROCEDURE "---Umlagerung mit Beleg --> Nachsortierung Abstapeln-----"@5079222();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageWhseReplenishment2@5079221(VAR InfoText_P@5079207 : Text;VAR FromTransportMediumText_P@5079212 : Text;VAR ToBinText_P@5079206 : Text;VAR ContainerText_P@5079205 : Text;VAR BarcodeText_P@5079203 : Text;VAR RemainQuantityText_P@5079200 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;Quantity_P@5079208 : Decimal;RemainQuantity_P@5079204 : Decimal;QuantityPicked_P@5079211 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+
+      FromTransportMediumText_P := GeneralMDE_LC.InitFromTransportMediumText(0,'');
+      ToBinText_P := GeneralMDE_LC.InitToBinText(0,'');
+      ContainerText_P := GeneralMDE_LC.InitContainerText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      RemainQuantityText_P := GeneralMDE_LC.InitRemainQuantityText(2,RemainQuantity_P,QuantityPicked_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageWhseReplenishment2@5079220(InfoText_P@5079207 : Text;FromTransportMedium_P@5079200 : Code[20];ToBin_P@5079206 : Code[20];Container_P@5079205 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR FromTransportmediumStyleExpression_P@5079201 : Text;VAR ToBinStyleExpression_P@5079212 : Text;VAR ContainerStyleExpression_P@5079211 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      FromTransportmediumStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(FromTransportMedium_P);
+      ToBinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(ToBin_P);
+      ContainerStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Container_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    [TryFunction]
+    PROCEDURE WhseReplenishmentEntryProcess@5079223(VAR WarehouseActivityHeader_PT@5079207 : Record 5766;VAR Input_P@5079201 : Text;VAR FromTransportMedium_P@5079200 : Code[20];VAR InfoText_P@5079212 : Text;VAR SuccessText_P@5079208 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079217 : Integer;
+      WarehouseActivityHeader_LT@5079214 : Record 5766;
+      GeneralMDE_LC@5079205 : Codeunit 5407672;
+      ScanType_L@5079211 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079210 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      EntryType_L@5079204 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079203 : Text;
+      xrecInput_L@5079202 : Text;
+      Text001_L@5079206 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      Text002_L@5079215 : TextConst 'DEU=Beleg für Transportmedium %1 nicht gefunden.;ENU=Document for Transportmedium %1 not found.';
+      Text003_L@5079216 : TextConst 'DEU=ist nicht erlaubt.;ENU=is not valid.';
+      TextSuccess_L@5079213 : TextConst 'DEU=Beleg erfolgreich ausgewählt.;ENU=Document sucessfully choosen.';
+    BEGIN
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      xrecInput_L := Input_P;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,FromTransportMedium_P);
+
+            //InfoText_P := GeneralMDE_LC.InitfromtransportmediumText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+      //Lagerplatzumlagerungskopf Felder pflegen....
+      Further_L := (FromTransportMedium_P <> '');
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+      IF Further_L THEN BEGIN
+        WarehouseActivityHeader_LT.RESET;
+        WarehouseActivityHeader_LT.SETRANGE("Transport Medium",FromTransportMedium_P);
+        IF NOT WarehouseActivityHeader_LT.FINDFIRST THEN
+          ERROR(Text002_L,FromTransportMedium_P);
+
+        IF WarehouseActivityHeader_PT."Process Type" = WarehouseActivityHeader_PT."Process Type"::Pick THEN
+          WarehouseActivityHeader_PT.FIELDERROR(WarehouseActivityHeader_PT."Process Type",Text003_L);
+
+        WarehouseActivityHeader_LT.TESTFIELD("Whse. Status",WarehouseActivityHeader_LT."Whse. Status"::"Released for Destacking");
+        IF WarehouseActivityHeader_LT."Assigned User ID" = '' THEN BEGIN
+          WarehouseActivityHeader_LT."Assigned User ID" := USERID;
+          WarehouseActivityHeader_LT.MODIFY;
+        END;
+        WarehouseActivityHeader_LT.TESTFIELD("Assigned User ID",USERID);
+
+        WarehouseActivityHeader_PT := WarehouseActivityHeader_LT;
+      END;
+
+      // Text für erfolgreiche Verarbeitung...
+      SuccessText_P := STRSUBSTNO(TextSuccess_L);
+      InfoText_P := GeneralMDE_LC.InitFromTransportMediumText(1,'');
+
+      // anschließend die gescannten Werte zurücksetzen...
+      // ggf. gewisse Init Werte nicht zurücksetzen...
+      CLEAR(FromTransportMedium_P);
+    END;
+
+    PROCEDURE GetShownValuesWhseReplenishment2@5079219(FromTransportMedium_P@5079200 : Code[20];ToBin_P@5079208 : Code[20];Container_P@5079207 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;RemainQuantity_P@5079206 : Decimal;VAR FromTransportMediumText_P@5079201 : Text;VAR ToBinText_P@5079214 : Text;VAR ContainerText_P@5079213 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079203 : Text;VAR RemainQuantityText_P@5079204 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      FromTransportMediumText_P := GeneralMDE_LC.InitFromTransportMediumText(2,FromTransportMedium_P);
+      ToBinText_P := GeneralMDE_LC.InitToBinText(2,ToBin_P);
+      ContainerText_P := GeneralMDE_LC.InitContainerText(2,Container_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      RemainQuantityText_P := GeneralMDE_LC.InitRemainQuantityText3(2,RemainQuantity_P);
+    END;
+
+    PROCEDURE CheckCloseFormWhseReplenishment2@5079218(VAR WarehouseActivityHeader_PT@1119402000 : Record 5766;AskQuestion_P@1117300003 : Boolean);
+    VAR
+      WarehouseActivityHeader_LT@1119402001 : Record 5766;
+      Text001_L@1119402004 : TextConst 'DEU=Ist der Umlagerungsbeleg fertig gescannt und es werden KEINE weiteren Artikel von diesem Beleg eingelagert?;ENU=Whse. Document finished and no Qty necessary?';
+      GeneralMDE_LC@5079200 : Codeunit 5407672;
+      Confirm_L@1117300001 : Boolean;
+      Text002_L@5079201 : TextConst 'DEU=Sind Sie sich wirklich sicher?;ENU=Are you shure?';
+    BEGIN
+      IF AskQuestion_P THEN BEGIN
+        Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text001_L,FALSE);
+        // Doppelte Nachfrage...
+        IF Confirm_L THEN
+          Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text002_L,FALSE);
+      END ELSE
+        Confirm_L := TRUE;
+
+      IF Confirm_L THEN BEGIN
+        ERROR('NAV TBD --> Restliche Zeilen noch löschen');
+
+        //!!WarehouseActivityHeader_LT.GET(WarehouseActivityHeader_PT.Type,WarehouseActivityHeader_PT."No.");
+      END;
+    END;
+
+    [TryFunction]
+    PROCEDURE WhseReplenishmentProcess2@5079217(VAR WarehouseActivityHeader_PT@5079211 : Record 5766;VAR PickingLineMDETEMP_PT@5079206 : Record 5407673;VAR Input_P@5079200 : Text;VAR FromTransportMedium_P@5079203 : Code[20];VAR ToLocation_P@5079228 : Code[10];VAR ToBin_P@5079208 : Code[20];VAR Container_P@5079207 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      WarehouseActivityHeader_LT@5079230 : Record 5766;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      GeneralScanMgt_LC@5079229 : Codeunit 5407507;
+      WhseShipmentMDE_LC@5079231 : Codeunit 5407678;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      Text002_L@5079225 : TextConst 'DEU=MDE UML';
+      Text003_L@5079232 : TextConst 'DEU=Für Transportmedium %1 wurde kein %2 gefunden.;ENU=For Transportmedium %1 no %2 was found.';
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich eingelagert.;ENU=" %1 sucessfully picked."';
+      xrecInput_L@5079224 : Text;
+    BEGIN
+      // MDE Kommissionierung Einstufig - Ein Warenausgang -------------------------------------------------------
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      xrecInput_L := Input_P;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Transport Medium":
+          BEGIN
+            GeneralMDE_LC.GetTransportMedium(Input_P,FromTransportMedium_P);
+
+            InfoText_P := GeneralMDE_LC.InitToBinText(1,'');
+          END;
+
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,ToLocation_P,ToBin_P);
+
+            InfoText_P := GeneralMDE_LC.InitContainerText(1,'');
+          END;
+
+        ScanType_L::"Container No.":
+          BEGIN
+            GeneralMDE_LC.GetContainer(Input_P,Container_P);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+
+          END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitToBinText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+      // Prüfung das nur die vorgeschlagenen Werte gescannt werden dürfen...
+      WhseShipmentMDE_LC.CheckScannedValueIsAllowed(PickingLineMDETEMP_PT,ScanType_L,xrecInput_L);
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      // nachfolgende Zeile anstatt darauffolgender verwenden, wenn mit Behältern gearbeitet wird!!!
+      //!!Further_L := (FromTransportMedium_P <> '') and (ToBin_P <> '') AND (Container_P <> '') and (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0);
+
+      Further_L := (FromTransportMedium_P <> '') AND (ToBin_P <> '') AND (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0);
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+      IF Further_L THEN BEGIN
+        // Prüfungen....
+        WarehouseActivityHeader_PT.TESTFIELD("Transport Medium",FromTransportMedium_P);
+        WarehouseActivityHeader_PT.TESTFIELD("Whse. Status",WarehouseActivityHeader_PT."Whse. Status"::"Released for Destacking");
+        WarehouseActivityHeader_PT.TESTFIELD("Assigned User ID",USERID);
+
+
+        // Überführung Artikel ind temp. Artikelbuchblattzeile, da ggf. später auch ein kompl. Behälter gescannt werden könnte...
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.DELETEALL;
+        GeneralMDE_LC.CompressItemVariantAndContainer(ItemJournalLine_LTT,FALSE,Container_P,ToLocation_P,ToBin_P,
+                                                      ToLocation_P,ToBin_P,
+                                                      Barcode_P,ItemNo_P,ItemVariant_P,Quantity_P);
+
+        // Erstellung & Verbuchung Lagerplatzumlagerungsbeleg / -belegzeile ......
+        SetQtyToHandleInWhseActivityLines(WarehouseActivityHeader_PT,ItemJournalLine_LTT,FromTransportMedium_P,TRUE);
+
+        ItemJournalLine_LTT.RESET;
+        ItemJournalLine_LTT.FINDSET(FALSE,FALSE);
+          REPEAT
+            // Temp. Rec. für die Anzeige was zu scannen ist, muss reduziert werden...
+            WhseShipmentMDE_LC.ReducePickingLineMDETEMP(PickingLineMDETEMP_PT,ItemJournalLine_LTT);
+          UNTIL ItemJournalLine_LTT.NEXT = 0;
+
+        // Text für erfolgreiche Verarbeitung...
+        SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,ItemJournalLine_LTT."EAN-Code"));
+        InfoText_P := GeneralMDE_LC.InitToTransportMediumText(1,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        // ggf. gewisse Init Werte nicht zurücksetzen...
+
+        IF PickingLineMDETEMP_PT."To Bin Code" <> ToBin_P THEN
+          CLEAR(ToBin_P);
+        CLEAR(Container_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+
+        WarehouseActivityHeader_PT.CALCFIELDS("Total Quantity Outstanding Rep","Total Quantity Take");
+      END;
+    END;
+
+    PROCEDURE SetNextItemToPickInfoTextToBin@5079224(VAR PickingLineMDETEMP_PT@5079201 : Record 5407673;VAR NextItemToPickInfoText_P@5079200 : Text;ShowOption_P@5079202 : 'First,before,Current,Next,Last';VAR ToLocation_P@5079214 : Code[10];VAR ToBin_P@5079213 : Code[20];VAR ToContainer_P@5079212 : Code[20];VAR Barcode_P@5079211 : Code[20];VAR ItemNo_P@5079210 : Code[20];VAR ItemVariant_P@5079209 : Code[10];VAR Quantity_P@5079208 : Decimal;VAR InfoText_P@5079207 : Text);
+    VAR
+      GeneralMDE_LC@5079203 : Codeunit 5407672;
+      Text001_L@5079204 : TextConst 'DEU=An Stellplatz: %1, Artikel %2, Menge %3.;ENU=Bin %1, Item %2, Quantity %3.';
+      BinInfo_L@5079205 : Code[10];
+      ItemNoInfo_L@5079206 : Code[20];
+      ItemVariantInfo_L@5079215 : Code[10];
+      Quantity_L@5079217 : Decimal;
+    BEGIN
+      CLEAR(NextItemToPickInfoText_P);
+
+      CASE ShowOption_P OF
+        ShowOption_P::First: IF PickingLineMDETEMP_PT.FIND('-') THEN;
+        ShowOption_P::before: PickingLineMDETEMP_PT.NEXT(-1);
+        ShowOption_P::Current:   ;// nichts...
+        ShowOption_P::Next: PickingLineMDETEMP_PT.NEXT(1);
+        ShowOption_P::Last: IF PickingLineMDETEMP_PT.FIND('+') THEN;
+      END;
+
+      IF ShowOption_P <> ShowOption_P::Current THEN BEGIN
+        BinInfo_L := PickingLineMDETEMP_PT."To Bin Code";
+        ItemNoInfo_L := PickingLineMDETEMP_PT."Item No.";
+        ItemVariantInfo_L := PickingLineMDETEMP_PT."Variant Code";
+
+        CLEAR(ToLocation_P);
+        CLEAR(ToBin_P);
+        CLEAR(ToContainer_P);
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+        InfoText_P := GeneralMDE_LC.InitFromBinText(1,'');
+      END ELSE BEGIN
+        IF ToBin_P <> '' THEN
+          BinInfo_L := ToBin_P
+        ELSE
+          BinInfo_L := PickingLineMDETEMP_PT."To Bin Code";
+
+        IF ItemNo_P <> '' THEN
+          ItemNoInfo_L := ItemNo_P
+        ELSE
+          ItemNoInfo_L := PickingLineMDETEMP_PT."Item No.";
+
+        IF ItemVariant_P <> '' THEN
+          ItemVariantInfo_L := ItemVariant_P
+        ELSE
+          ItemVariantInfo_L := PickingLineMDETEMP_PT."Variant Code";
+      END;
+
+      Quantity_L := PickingLineMDETEMP_PT."Remaining Quantity";
+      NextItemToPickInfoText_P := STRSUBSTNO(Text001_L,GeneralMDE_LC.GetBinDescription(BinInfo_L),GeneralMDE_LC.GetItemVariantDescription(ItemNoInfo_L,ItemVariantInfo_L),Quantity_L);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

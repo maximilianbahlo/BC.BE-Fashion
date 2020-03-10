@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=26.04.19;
+    Time=12:19:06;
+    Version List=NAVW114.00,FN11.00,WHS;
   }
   PROPERTIES
   {
@@ -204,7 +204,9 @@
         IF NOT HideDialog THEN
           Window.CLOSE;
         OnBeforeCommit(WhseActivHeader);
-        COMMIT;
+        // Fashion WHS...
+        // COMMIT;
+        // ...Fashion WHS
         CLEAR(WhseJnlRegisterLine);
       END;
 
@@ -345,6 +347,8 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
+
+      OnAfterCreateRegActivHeader_FN(WhseActivHeader);  // beterna CLI 26.04.19
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -1898,11 +1902,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateRegActivHeader_FN@5079200(VAR WhseActivityHeader@5079200 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeTempTrackingSpecificationInsert@59(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;WarehouseActivityLine@1001 : Record 5767);
     BEGIN
     END;
 
     BEGIN
+    {
+      Fashion WHS
+
+      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
+      beterna CLI 26.04.19 Code-Isolierung: FN-Code ausgelagert, OnAfterCreateRegActivHeader_FN eingefügt
+    }
     END.
   }
 }

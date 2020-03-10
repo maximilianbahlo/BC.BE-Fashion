@@ -1,0 +1,56 @@
+﻿OBJECT Table 5232547 Purch. Inv. Header Extended
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiteter Einkaufsrechnungskopf;
+               ENU=Purch. Inv. Header Exended];
+  }
+  FIELDS
+  {
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InsertPurchInvHeaderExtFromPurchInvHeader@5079200(PurchInvHeader_PT@5079200 : Record 122);
+    VAR
+      PurchInvHeaderExtended_LT@5079201 : Record 5232547;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      PurchInvHeaderExtended_LT.INIT;
+      PurchInvHeaderExtended_LT."No." := PurchInvHeader_PT."No.";
+      PurchInvHeaderExtended_LT.INSERT;
+    END;
+
+    PROCEDURE DeletePurchInvHeaderExtFromPurchInvHeader@5079201(PurchInvHeader_pt@5079201 : Record 122);
+    VAR
+      PurchInvHeaderExtended_LT@5079200 : Record 5232547;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      IF PurchInvHeaderExtended_LT.GET(PurchInvHeader_pt."No.") THEN
+        PurchInvHeaderExtended_LT.DELETE;
+    END;
+
+    BEGIN
+    {
+      beterna USC 28.04.2017 Objekt angelegt (#901)
+    }
+    END.
+  }
+}
+

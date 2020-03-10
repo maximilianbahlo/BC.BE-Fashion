@@ -1,0 +1,93 @@
+﻿OBJECT Page 5053447 POS Check Assig. Acc. -Balance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:35:15;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=zugeordnete Sachkonten;
+               ENU=Assigned G/L Accounts;
+               ESP=cuentas del libro mayor asignados;
+               FRA=comptes du grand livre Assigned;
+               ITA=Assegnato Sachkonten;
+               DES=zugeordnete Sachkonten;
+               DEA=zugeordnete Sachkonten];
+    SourceTable=Table5053345;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION; // CLEANUP_os
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           POSCheck_LT@1117300000 : Record 5053344;
+                         BEGIN
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300002;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300003;1 ;Action    ;
+                      CaptionML=[DEU=Hinzufügen;
+                                 ENU=Add;
+                                 ESP=añadir;
+                                 FRA=ajouter;
+                                 ITA=aggiungere;
+                                 DES=Hinzufügen;
+                                 DEA=Hinzufügen];
+                      OnAction=VAR
+                                 POSCheckCode_L@1117300001 : Code[10];
+                                 POSCheckFillAccounts_LP@1117300002 : Page 5053449;
+                               BEGIN
+                                 CLEAR(POSCheckFillAccounts_LP);
+                                 POSCheckFillAccounts_LP.SetPOSCheckCode("POS Check Code");
+                                 POSCheckFillAccounts_LP.RUNMODAL;
+                               END;
+                                }
+      { 1117300004;1 ;Action    ;
+                      CaptionML=[DEU=Leeren;
+                                 ENU=Remove;
+                                 ESP=vacía;
+                                 FRA=vide;
+                                 ITA=vuoto;
+                                 DES=Leeren;
+                                 DEA=Leeren];
+                      OnAction=VAR
+                                 POSCheckAssignedAccounts_LT@1117300000 : Record 5053345;
+                               BEGIN
+                                 POSCheckAssignedAccounts_LT.SETRANGE("POS Check Code","POS Check Code");
+                                 POSCheckAssignedAccounts_LT.DELETEALL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Account No." }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Balance Check" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

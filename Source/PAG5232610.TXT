@@ -1,0 +1,161 @@
+﻿OBJECT Page 5232610 Logistician Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,QS,Scan;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232581;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079216 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079217 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079213;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079212;1;Group     ;
+                CaptionML=[DEU=Eingänge;
+                           ENU=Inbound];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079223 ;    ;Action    ;
+                                  Name=Physical Whse. Receipt;
+                                  CaptionML=[DEU=Erwartete Wareneingänge;
+                                             ENU=Physical Whse. Receipt];
+                                  OnAction=VAR
+                                             AdviceInformationBufferMDE_LTT@5079200 : TEMPORARY Record 5407681;
+                                           BEGIN
+                                             AdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvices(TRUE);
+                                           END;
+                                            }
+                  { 5079222 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Wareneingang;
+                                             ENU=New Warehouse Receipt];
+                                  RunObject=Page 5768;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Advices - All";
+                DrillDownPageID=Advice List }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Warehouse Receipts - All";
+                DrillDownPageID=Warehouse Receipts }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=Ausgänge;
+                           ENU=Outbound];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079206 ;    ;Action    ;
+                                  CaptionML=[DEU=Neuer Kommissioniervorschlag;
+                                             ENU=New Picking Proposal];
+                                  RunObject=Page 5232717;
+                                  RunPageMode=Create }
+                  { 5079207 ;    ;Action    ;
+                                  CaptionML=[DEU=Kommissionierung;
+                                             ENU=Picking];
+                                  RunObject=Page 5407507 }
+                }
+                 }
+
+    { 5079205;2;Field     ;
+                DrillDown=Yes;
+                SourceExpr="Warehouse Shipments - All";
+                DrillDownPageID=Warehouse Shipment List }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Whse.Ship.Prepayment to Create";
+                LookupPageID=Warehouse Shipment List;
+                DrillDownPageID=Warehouse Shipment List }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Whse.Ship.Prepayment not Payed";
+                LookupPageID=Warehouse Shipment List;
+                DrillDownPageID=Warehouse Shipment List }
+
+    { 5079202;1;Group     ;
+                CaptionML=[DEU=Druckaufträge;
+                           ENU=Printjobs];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079201 ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Druckauftrag;
+                                             ENU=New Printjob];
+                                  RunObject=Page 5079321;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Printjobs - All";
+                DrillDownPageID=Printjob List }
+
+    { 5079215;1;Group     ;
+                CaptionML=[DEU=Qualitätskontrollen;
+                           ENU=Quality Checks];
+                GroupType=CueGroup }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Not Relased QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Not Finished QC Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion Scan Kommissionierung
+      BEDAV CLI 18.12.15 Action Page Picking Proposal -> neue Page hinterlegt
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

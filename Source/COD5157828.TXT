@@ -87,7 +87,7 @@
           GenJnlTemplate.INIT;
           GenJnlTemplate.Name := TextCheckBook;
           GenJnlTemplate.Description := TextCheckBookDesc;
-          GenJnlTemplate."Page ID" := PAGE::Page5157830;
+          GenJnlTemplate."Page ID" := PAGE::"OPP Check Receipt Journal";
           GenJnlTemplate.Type := GenJnlTemplate.Type::General;
           GenJnlTemplate."Force Doc. Balance" := TRUE;
           GenJnlTemplate."Source Code" := TextCheckBook;
@@ -104,7 +104,7 @@
           GenJnlTemplate.INIT;
           GenJnlTemplate.Name := TextCashBook;
           GenJnlTemplate.Description := TextCashBookDesc;
-          GenJnlTemplate."Page ID" := PAGE::Page5157831;
+          GenJnlTemplate."Page ID" := PAGE::"OPP Cash Book Journal";
           GenJnlTemplate.Type := GenJnlTemplate.Type::General;
           GenJnlTemplate."Force Doc. Balance" := TRUE;
           GenJnlTemplate."Source Code" := TextCashBook;

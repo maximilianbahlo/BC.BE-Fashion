@@ -1,0 +1,487 @@
+﻿OBJECT Page 5053388 POS Gen. Journal Log SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053342;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Journal Template Name" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Account Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Account No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Posting Date" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="General Journal Doc. No." }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="VAT %" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Bal. Account No." }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr=Amount }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Debit Amount" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Credit Amount" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Amount (LCY)" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Balance (LCY)" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Currency Factor" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Sales/Purch. (LCY)" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Profit (LCY)" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Inv. Discount (LCY)" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Bill-to/Pay-to No." }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Posting Group" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Salespers./Purch. Code" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Source Code" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="System-Created Entry" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="On Hold" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Due Date" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Pmt. Discount Date" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Payment Discount %" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Job No." }
+
+    { 1117300036;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="VAT Amount" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="VAT Posting" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Payment Terms Code" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Applies-to ID" }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Business Unit Code" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Journal Batch Name" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Reason Code" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Recurring Method" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Expiration Date" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Recurring Frequency" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Allocated Amt. (LCY)" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Gen. Posting Type" }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="VAT Calculation Type" }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="EU 3-Party Trade" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Allow Application" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Bal. Account Type" }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Bal. Gen. Posting Type" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Bal. Gen. Bus. Posting Group" }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Bal. Gen. Prod. Posting Group" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Bal. VAT Calculation Type" }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Bal. VAT %" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Bal. VAT Amount" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Bank Payment Type" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="VAT Base Amount" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Bal. VAT Base Amount" }
+
+    { 1117300064;2;Field  ;
+                SourceExpr=Correction }
+
+    { 1117300065;2;Field  ;
+                SourceExpr="Check Printed" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Document Date" }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="External Document No." }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Source Type" }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Source No." }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Posting No. Series" }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="Tax Area Code" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Tax Liable" }
+
+    { 1117300073;2;Field  ;
+                SourceExpr="Tax Group Code" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Use Tax" }
+
+    { 1117300075;2;Field  ;
+                SourceExpr="Bal. Tax Area Code" }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Bal. Tax Liable" }
+
+    { 1117300077;2;Field  ;
+                SourceExpr="Bal. Tax Group Code" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Bal. Use Tax" }
+
+    { 1117300079;2;Field  ;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 1117300081;2;Field  ;
+                SourceExpr="Bal. VAT Bus. Posting Group" }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Bal. VAT Prod. Posting Group" }
+
+    { 1117300083;2;Field  ;
+                SourceExpr="Additional-Currency Posting" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="FA Add.-Currency Factor" }
+
+    { 1117300085;2;Field  ;
+                SourceExpr="Source Currency Code" }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Source Currency Amount" }
+
+    { 1117300087;2;Field  ;
+                SourceExpr="Source Curr. VAT Base Amount" }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Source Curr. VAT Amount" }
+
+    { 1117300089;2;Field  ;
+                SourceExpr="VAT Base Discount %" }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="VAT Amount (LCY)" }
+
+    { 1117300091;2;Field  ;
+                SourceExpr="VAT Base Amount (LCY)" }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="Bal. VAT Amount (LCY)" }
+
+    { 1117300093;2;Field  ;
+                SourceExpr="Bal. VAT Base Amount (LCY)" }
+
+    { 1117300094;2;Field  ;
+                SourceExpr="Reversing Entry" }
+
+    { 1117300095;2;Field  ;
+                SourceExpr="Allow Zero-Amount Posting" }
+
+    { 1117300096;2;Field  ;
+                SourceExpr="Ship-to/Order Address Code" }
+
+    { 1117300097;2;Field  ;
+                SourceExpr="VAT Difference" }
+
+    { 1117300098;2;Field  ;
+                SourceExpr="Bal. VAT Difference" }
+
+    { 1117300099;2;Field  ;
+                SourceExpr="IC Partner Code" }
+
+    { 1117300100;2;Field  ;
+                SourceExpr="IC Direction" }
+
+    { 1117300101;2;Field  ;
+                SourceExpr="IC Partner G/L Acc. No." }
+
+    { 1117300102;2;Field  ;
+                SourceExpr="IC Partner Transaction No." }
+
+    { 1117300103;2;Field  ;
+                SourceExpr="Sell-to/Buy-from No." }
+
+    { 1117300104;2;Field  ;
+                SourceExpr="VAT Registration No." }
+
+    { 1117300105;2;Field  ;
+                SourceExpr="Country/Region Code" }
+
+    { 1117300106;2;Field  ;
+                SourceExpr=Prepayment }
+
+    { 1117300107;2;Field  ;
+                SourceExpr="Financial Void" }
+
+    { 1117300108;2;Field  ;
+                SourceExpr="Dimension Set ID" }
+
+    { 1117300109;2;Field  ;
+                SourceExpr="Credit Card No." }
+
+    { 1117300110;2;Field  ;
+                SourceExpr="Job Task No." }
+
+    { 1117300111;2;Field  ;
+                SourceExpr="Job Unit Price (LCY)" }
+
+    { 1117300112;2;Field  ;
+                SourceExpr="Job Total Price (LCY)" }
+
+    { 1117300113;2;Field  ;
+                SourceExpr="Job Quantity" }
+
+    { 1117300114;2;Field  ;
+                SourceExpr="Job Unit Cost (LCY)" }
+
+    { 1117300115;2;Field  ;
+                SourceExpr="Job Line Discount %" }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="Job Line Disc. Amount (LCY)" }
+
+    { 1117300117;2;Field  ;
+                SourceExpr="Job Unit Of Measure Code" }
+
+    { 1117300118;2;Field  ;
+                SourceExpr="Job Line Type" }
+
+    { 1117300119;2;Field  ;
+                SourceExpr="Job Unit Price" }
+
+    { 1117300120;2;Field  ;
+                SourceExpr="Job Total Price" }
+
+    { 1117300121;2;Field  ;
+                SourceExpr="Job Unit Cost" }
+
+    { 1117300122;2;Field  ;
+                SourceExpr="Job Total Cost" }
+
+    { 1117300123;2;Field  ;
+                SourceExpr="Job Line Discount Amount" }
+
+    { 1117300124;2;Field  ;
+                SourceExpr="Job Line Amount" }
+
+    { 1117300125;2;Field  ;
+                SourceExpr="Job Total Cost (LCY)" }
+
+    { 1117300126;2;Field  ;
+                SourceExpr="Job Line Amount (LCY)" }
+
+    { 1117300127;2;Field  ;
+                SourceExpr="Job Currency Factor" }
+
+    { 1117300128;2;Field  ;
+                SourceExpr="Job Currency Code" }
+
+    { 1117300129;2;Field  ;
+                SourceExpr="Job Planning Line No." }
+
+    { 1117300130;2;Field  ;
+                SourceExpr="Job Remaining Qty." }
+
+    { 1117300131;2;Field  ;
+                SourceExpr="Campaign No." }
+
+    { 1117300132;2;Field  ;
+                SourceExpr="Prod. Order No." }
+
+    { 1117300133;2;Field  ;
+                SourceExpr="FA Posting Date" }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="FA Posting Type" }
+
+    { 1117300135;2;Field  ;
+                SourceExpr="Depreciation Book Code" }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Salvage Value" }
+
+    { 1117300137;2;Field  ;
+                SourceExpr="No. of Depreciation Days" }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="Depr. until FA Posting Date" }
+
+    { 1117300139;2;Field  ;
+                SourceExpr="Depr. Acquisition Cost" }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="Maintenance Code" }
+
+    { 1117300141;2;Field  ;
+                SourceExpr="Insurance No." }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Budgeted FA No." }
+
+    { 1117300143;2;Field  ;
+                SourceExpr="Duplicate in Depreciation Book" }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="Use Duplication List" }
+
+    { 1117300145;2;Field  ;
+                SourceExpr="FA Reclassification Entry" }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="FA Error Entry No." }
+
+    { 1117300147;2;Field  ;
+                SourceExpr="Index Entry" }
+
+    { 1117300148;2;Field  ;
+                SourceExpr="Source Line No." }
+
+    { 1117300149;2;Field  ;
+                SourceExpr=Comment }
+
+    { 1117300150;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300151;2;Field  ;
+                SourceExpr="POS Document No." }
+
+    { 1117300152;2;Field  ;
+                SourceExpr=ActionType }
+
+    { 1117300153;2;Field  ;
+                SourceExpr="POS Process No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

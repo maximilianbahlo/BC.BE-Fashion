@@ -27,8 +27,8 @@
                                  ENU=Card];
                       ApplicationArea=#All;
                       RunObject=Page 5157820;
-                      RunPageView=SORTING(Field1);
-                      RunPageLink=Field1=FIELD(Entry No.);
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Entry No.);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Card;

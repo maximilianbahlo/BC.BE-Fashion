@@ -1,0 +1,283 @@
+﻿OBJECT Page 5232590 User Defined Shortcuts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzerdefinierte Verknüpfungen;
+               ENU=User Defined Shortcuts];
+    SourceTable=Table5232590;
+    SourceTableView=SORTING(Field13);
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             IsGroup := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 FILTERGROUP := 9;
+                 SETFILTER("User ID",'%1|%2','',USERID);
+                 SETFILTER(Company,'%1|%2','',COMPANYNAME);
+                 FILTERGROUP := 0;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsGroup := Type = Type::"9";
+                       IF "Entry No." <> 0 THEN BEGIN
+                         Name := GetName;
+                         ExecuteEnabled := CanBeRun;
+                       END;
+                     END;
+
+    OnNewRecord=BEGIN
+                  Name := '';
+                  ClearRec(TRUE);
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300009;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300007;1 ;Action    ;
+                      ShortCutKey=Ctrl+R;
+                      CaptionML=[DEU=Ausführen;
+                                 ENU=Run];
+                      Promoted=Yes;
+                      Enabled=ExecuteEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RunLink;
+                               END;
+                                }
+      { 1117300010;1 ;Action    ;
+                      CaptionML=[DEU=Verknüpfung bearbeiten;
+                                 ENU=Edit Link];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EditLink;
+                               END;
+                                }
+      { 1117300011;1 ;Separator  }
+      { 1117300012;1 ;Action    ;
+                      CaptionML=[DEU=Einrücken;
+                                 ENU=Indent];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300001 : Record 5232590;
+                               BEGIN
+                                 CurrPage.SAVERECORD;
+                                 CurrPage.SETSELECTIONFILTER(UserDefinedShortcut);
+                                 IF UserDefinedShortcut.FINDSET THEN BEGIN
+                                   REPEAT
+                                     UserDefinedShortcut.Level := UserDefinedShortcut.Level + 1;
+                                     UserDefinedShortcut.MODIFY;
+                                   UNTIL UserDefinedShortcut.NEXT = 0;
+                                 END ELSE
+                                   Level := Level + 1;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300013;1 ;Action    ;
+                      CaptionML=[DEU=Ausrücken;
+                                 ENU=Outdent];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300001 : Record 5232590;
+                               BEGIN
+                                 CurrPage.SAVERECORD;
+                                 CurrPage.SETSELECTIONFILTER(UserDefinedShortcut);
+                                 IF UserDefinedShortcut.FINDSET THEN BEGIN
+                                   REPEAT
+                                     UserDefinedShortcut.Level := UserDefinedShortcut.Level - 1;
+                                     IF UserDefinedShortcut.Level < 0 THEN
+                                       UserDefinedShortcut.Level := 0;
+                                     UserDefinedShortcut.MODIFY;
+                                   UNTIL UserDefinedShortcut.NEXT = 0;
+                                 END ELSE BEGIN
+                                   Level := Level - 1;
+                                   IF Level < 0 THEN
+                                     Level := 0;
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300008;1 ;Action    ;
+                      CaptionML=[DEU=Nach oben;
+                                 ENU=Move Up];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=MoveUp;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300000 : Record 5232590;
+                               BEGIN
+                                 UserDefinedShortcut.COPY(Rec);
+                                 UserDefinedShortcut.SETCURRENTKEY(Sorting);
+                                 IF UserDefinedShortcut.FIND('<') THEN BEGIN
+                                   IF Sorting = UserDefinedShortcut.Sorting THEN
+                                     Sorting := UserDefinedShortcut.Sorting - 1
+                                   ELSE
+                                     Sorting := UserDefinedShortcut.Sorting;
+
+                                   UserDefinedShortcut.SETFILTER(Sorting,'<%1',UserDefinedShortcut.Sorting);
+                                   UserDefinedShortcut := Rec;
+                                   IF UserDefinedShortcut.FIND('<') THEN
+                                     Sorting := Sorting - ((Sorting - UserDefinedShortcut.Sorting) DIV 2)
+                                   ELSE
+                                     Sorting := Sorting - (Sorting DIV 2);
+
+                                   MODIFY;
+                                   xRec := Rec;
+                                   CurrPage.UPDATE;
+                                 END;
+                               END;
+                                }
+      { 1117300016;1 ;Action    ;
+                      CaptionML=[DEU=Nach unten;
+                                 ENU=Move Down];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=MoveDown;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300000 : Record 5232590;
+                               BEGIN
+                                 UserDefinedShortcut.COPY(Rec);
+                                 IF UserDefinedShortcut.FIND('>') THEN BEGIN
+                                   IF Sorting = UserDefinedShortcut.Sorting THEN
+                                     Sorting := UserDefinedShortcut.Sorting + 1
+                                   ELSE
+                                     Sorting := UserDefinedShortcut.Sorting;
+
+                                   UserDefinedShortcut.SETFILTER(Sorting,'>%1',UserDefinedShortcut.Sorting);
+                                   UserDefinedShortcut := Rec;
+                                   IF UserDefinedShortcut.FIND('>') THEN
+                                     Sorting := Sorting + ((UserDefinedShortcut.Sorting - Sorting) DIV 2)
+                                   ELSE
+                                     Sorting := Sorting + (Sorting DIV 2);
+
+                                   MODIFY;
+                                   xRec := Rec;
+                                   CurrPage.UPDATE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                IndentationColumnName=Level;
+                IndentationControls=Name;
+                GroupType=Repeater }
+
+    { 1117300020;2;Field  ;
+                CaptionML=[DEU=" ";
+                           ENU=" "];
+                SourceExpr=Icon }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Type;
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Verknüpfung zu:;
+                           ENU=Link to:];
+                SourceExpr=Name;
+                Style=Strong;
+                StyleExpr=IsGroup;
+                OnValidate=BEGIN
+                             NameOnValidate(Name);
+                           END;
+
+                OnLookup=BEGIN
+                           IF Type <> Type::"9" THEN
+                             IF Name = '' THEN
+                               EditLink
+                             ELSE
+                               RunLink;
+                         END;
+
+                OnAssistEdit=BEGIN
+                               EditLink;
+                             END;
+                              }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Short URL";
+                Visible=FALSE }
+
+    { 1117300004;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300005;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1117300006;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      Name@1117300001 : Text[1024];
+      Text001@1117300002 : TextConst 'DEU=Sollen %1 Einträge gelöscht werden?;ENU=Do You want to delete %1 records?';
+      IsGroup@1117300003 : Boolean INDATASET;
+      ExecuteEnabled@1117300004 : Boolean INDATASET;
+
+    LOCAL PROCEDURE EditLink@1117300000();
+    VAR
+      UserDefinedShortcut@1117300000 : Record 5232590;
+    BEGIN
+      IF "Entry No." = 0 THEN BEGIN
+        Name := '';
+        ClearRec(TRUE);
+        //Speichern erzwingen
+        IF GETFILTER(Type) <> '' THEN
+          IF EVALUATE(Type,GETFILTER(Type)) THEN;
+        Description := ' ';
+        CurrPage.SAVERECORD;
+        Description := '';
+        IF NOT MODIFY THEN
+          EXIT;
+      END ELSE
+        CurrPage.SAVERECORD;
+
+      IF FIND THEN BEGIN
+      //  UserDefinedShortcut.COPY(Rec);
+        UserDefinedShortcut := Rec;
+        PAGE.RUN(PAGE::Page5232591,UserDefinedShortcut);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

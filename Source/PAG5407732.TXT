@@ -1,0 +1,80 @@
+﻿OBJECT Page 5407732 Package Line Info MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079416;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       IF "Item No. 2" <> '' THEN
+                         ItemNo_G := "Item No. 2"
+                       ELSE
+                         ItemNo_G := "Item No.";
+
+                       CALCFIELDS("Colour Description");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr=ItemNo_G }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour + ' - ' + "Colour Description" + ' - ' + Size }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079208;2;Field     ;
+                SourceExpr="EAN-Code" }
+
+  }
+  CODE
+  {
+    VAR
+      ItemNo_G@5079201 : Code[20];
+
+    PROCEDURE SetPackageHeader@5079200(PackageHeaderNo_P@5079200 : Code[20]);
+    VAR
+      PackageHeader_LT@5079201 : Record 5079415;
+      WhseShipmentMDE_LC@5079202 : Codeunit 5407678;
+    BEGIN
+      CLEAR(Rec);
+
+      IF ISTEMPORARY THEN
+        DELETEALL;
+
+      IF PackageHeaderNo_P = '' THEN
+        EXIT;
+
+      IF NOT PackageHeader_LT.GET(PackageHeaderNo_P) THEN
+        EXIT;
+
+      WhseShipmentMDE_LC.CompressPackageLineSKU(PackageHeader_LT,Rec);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

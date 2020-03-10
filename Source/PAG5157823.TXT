@@ -28,8 +28,8 @@
                       ApplicationArea=#All;
                       RunObject=Page 5157957;
                       RunPageOnRec=Yes;
-                      RunPageView=SORTING(Field1);
-                      RunPageLink=Field1=FIELD(Code);
+                      RunPageView=SORTING(Code);
+                      RunPageLink=Code=FIELD(Code);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Edit;

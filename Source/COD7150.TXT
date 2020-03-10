@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=17.05.19;
+    Time=11:05:22;
+    Version List=NAVW114.00,FN7.02;
   }
   PROPERTIES
   {
@@ -84,7 +84,13 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       ItemAnalysisView2@1002 : Record 7152;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateAll(IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ItemAnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         ItemAnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -568,11 +574,20 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAll@12(VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnUpdateEntriesOnAfterSetFilters@8(VAR ItemAnalysisView@1000 : Record 7152);
     BEGIN
     END;
 
     BEGIN
+    {
+      beterna CLI 20.03.19 Code-Isolierung: Event OnBeforeUpdateAll_FN eingefügt, FN-Code ausgelagert
+      beterna CLI 17.05.19 FN-Event "OnBeforeUpdateAll_FN" vom 20.03.19 durch Standard-Event "OnBeforeUpdateAll" aus zukünftigem Release ersetzt
+    }
     END.
   }
 }

@@ -204,7 +204,7 @@
           GenJnlTemplate.INIT;
           GenJnlTemplate.Name := Text001;
           GenJnlTemplate.Description := Text003;
-          GenJnlTemplate."Page ID" := PAGE::Page5157811;
+          GenJnlTemplate."Page ID" := PAGE::"OPP Ext. Cash Receipt Journal";
           GenJnlTemplate.Type := GenJnlTemplate.Type::"Cash Receipts";
           GenJnlTemplate."Force Doc. Balance" := TRUE;
           GenJnlTemplate."Source Code" := Text001;

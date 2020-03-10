@@ -1,0 +1,58 @@
+﻿OBJECT Codeunit 5407722 T_5407799_FTLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,50001,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsertEvent@1117300002(VAR Rec@1117300000 : Record 5407799;RunTrigger@1117300001 : Boolean);
+    VAR
+      FileTransferMgt_LC@1117300003 : Codeunit 5407720;
+    BEGIN
+      IF (Rec.ISTEMPORARY) OR (NOT RunTrigger) THEN
+        EXIT;
+      FileTransferMgt_LC.TestStatusOnHold(Rec."Document No.");
+      FileTransferMgt_LC.InitFileTransferLine(Rec);
+      FileTransferMgt_LC.SetUserModifiedLine(Rec);
+    END;
+
+    [EventSubscriber(Table,50001,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyEvent@1117300001(VAR Rec@1117300000 : Record 5407799;VAR xRec@1117300001 : Record 5407799;RunTrigger@1117300002 : Boolean);
+    VAR
+      FileTransferMgt_LC@1117300003 : Codeunit 5407720;
+    BEGIN
+      IF (Rec.ISTEMPORARY) OR (NOT RunTrigger) THEN
+        EXIT;
+      FileTransferMgt_LC.TestStatusOnHold(Rec."Document No.");
+      FileTransferMgt_LC.SetUserModifiedLine(Rec);
+    END;
+
+    [EventSubscriber(Table,50001,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDeleteEvent@1117300003(VAR Rec@1117300000 : Record 5407799;RunTrigger@1117300001 : Boolean);
+    VAR
+      FileTransferMgt_LC@1117300003 : Codeunit 5407720;
+    BEGIN
+      IF (Rec.ISTEMPORARY) OR (NOT RunTrigger) THEN
+        EXIT;
+      FileTransferMgt_LC.TestStatusOnHold(Rec."Document No.");
+    END;
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

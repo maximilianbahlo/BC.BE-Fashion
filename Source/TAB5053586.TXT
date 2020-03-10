@@ -1,0 +1,87 @@
+﻿OBJECT Table 5053586 DataRecordingProtocol_Trans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Integer        }
+    { 2   ;   ;Location            ;Code10         }
+    { 3   ;   ;POS                 ;Code10         }
+    { 4   ;   ;Receipt Location    ;Code10         }
+    { 5   ;   ;Receipt POS         ;Code10         }
+    { 6   ;   ;Process No.         ;Integer        }
+    { 7   ;   ;Receipt No.         ;Integer        }
+    { 8   ;   ;Type                ;Option        ;OptionCaptionML=[DEU=Nullbeleg,Standardbeleg,Stornobeleg,Trainingsbeleg,Startbeleg;
+                                                                    ENU=Zero document,Standard document,Reversal document,Training document,Start document;
+                                                                    ESP=prueba de cero, documento estándar, el documento de anulación, documento de formación, a partir del documento;
+                                                                    FRA=preuve zéro, document standard, le document d'inversion, document de formation, document de départ;
+                                                                    ITA=prova di Zero, documento uniforme, il documento di storno, documento di formazione, documento di partenza;
+                                                                    DES=Nullbeleg,Standardbeleg,Stornobeleg,Trainingsbeleg,Startbeleg;
+                                                                    DEA=Nullbeleg,Standardbeleg,Stornobeleg,Trainingsbeleg,Startbeleg];
+                                                   OptionString=ZeroDocument,StandardDocument,ReversalDocument,TrainingDocument,StartDocument }
+    { 9   ;   ;Receipt Date        ;Date           }
+    { 10  ;   ;Receipt Time        ;Time           }
+    { 11  ;   ;Signature Status    ;Option        ;OptionCaptionML=[DEU=Nicht signiert,Signatureinheit ausgefallen,Signiert,Nachsigniert;
+                                                                    ENU=Not signed,Signaturedevice out of order,Signed,Resigned;
+                                                                    ESP=, Unidad de la firma fallado sin firmar, Firmado, Nachsigniert;
+                                                                    FRA=Unsigned, unité de signature a échoué, signé, Nachsigniert;
+                                                                    ITA=Unsigned, unità firma fallito, Firmato, Nachsigniert;
+                                                                    DES=Nicht signiert,Signatureinheit ausgefallen,Signiert,Nachsigniert;
+                                                                    DEA=Nicht signiert,Signatureinheit ausgefallen,Signiert,Nachsigniert];
+                                                   OptionString=Unsigned,SignatureDeviceDamaged,Signed,Resigned }
+    { 12  ;   ;Status Message      ;Text250        }
+    { 13  ;   ;JWS Compact Representation;BLOB     }
+    { 14  ;   ;Certificate Serial No.;BLOB         }
+    { 15  ;   ;Zda-Id              ;Text250        }
+    { 16  ;   ;Certificate         ;BLOB           }
+    { 17  ;   ;Signature Date      ;Date           }
+    { 18  ;   ;Signature Time      ;Time           }
+    { 19  ;   ;Last Modified Date  ;Date           }
+    { 20  ;   ;Last Modified Time  ;Time           }
+    { 21  ;   ;Resigned on Document No.;Integer    }
+    { 22  ;   ;Turnover Counter    ;BigInteger     }
+    { 23  ;   ;Certificate Authorities;BLOB        }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Imported;
+                                                              ESP=Importado;
+                                                              FRA=Importé;
+                                                              ITA=Importato;
+                                                              DES=Verarbeitet;
+                                                              DEA=Verarbeitet] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Location,POS               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

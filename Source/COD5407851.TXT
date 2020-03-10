@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5407851 T_5722_ItemCategory_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5722,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteItemCategory@5079200(VAR Rec@5079200 : Record 5722;RunTrigger@5079201 : Boolean);
+    VAR
+      ItemCategoryFunctions_LC@5079202 : Codeunit 5079411;
+    BEGIN
+      ItemCategoryFunctions_LC.DeleteFashionDefaultDimFromItemCategory(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.11.18 Object created
+    }
+    END.
+  }
+}
+

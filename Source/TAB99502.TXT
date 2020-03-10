@@ -1,0 +1,60 @@
+﻿OBJECT Table 99502 Job Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.12.12;
+    Time=11:21:51;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    LookupPageID=Page99504;
+    DrillDownPageID=Page99504;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=ENU=No.;
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=ENU=Description }
+    { 3   ;   ;Command             ;Text50        ;CaptionML=ENU=Command }
+    { 4   ;   ;Show Profile        ;Boolean       ;CaptionML=ENU=Show Profile }
+    { 5   ;   ;Print Profile       ;Boolean       ;CaptionML=ENU=Print Profile }
+    { 6   ;   ;Transaction Type    ;Option        ;CaptionML=ENU=Transaction Type;
+                                                   OptionCaptionML=ENU=" ,Master,Document,Journal";
+                                                   OptionString=[ ,Master,Document,Journal] }
+    { 7   ;   ;Account Type        ;Option        ;CaptionML=ENU=Account Type;
+                                                   OptionCaptionML=ENU=" ,G/L Account,Bank Account,Customer,Vendor,Item,Service Item,Resource";
+                                                   OptionString=[ ,G/L Account,Bank Account,Customer,Vendor,Item,Service Item,Resource] }
+    { 10  ;   ;Parameter I         ;Code20        ;CaptionML=ENU=Parameter I }
+    { 11  ;   ;Parameter II        ;Code20        ;CaptionML=ENU=Parameter II }
+    { 12  ;   ;Parameter III       ;Code20        ;CaptionML=ENU=Parameter III }
+    { 13  ;   ;Parameter IV        ;Code20        ;CaptionML=ENU=Parameter IV }
+    { 14  ;   ;Parameter V         ;Code20        ;CaptionML=ENU=Parameter V }
+    { 20  ;   ;No. of Master Entry Fields;Integer  }
+    { 21  ;   ;No. of Sub Entry Fields;Integer     }
+    { 30  ;   ;Get next Master Account;Boolean     }
+    { 31  ;   ;Get Item Array      ;Boolean        }
+    { 40  ;   ;Object Number       ;Integer       ;TableRelation="Codeunit List" }
+    { 41  ;   ;Object Name         ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Codeunit List".Name WHERE (Object ID=FIELD(Object Number)));
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      JF FD 05.11.08 Feld 61700 um Schleife um Filialen über den Filialkreis machen zu können
+    }
+    END.
+  }
+}
+

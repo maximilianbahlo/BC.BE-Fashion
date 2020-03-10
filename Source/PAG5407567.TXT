@@ -1,0 +1,116 @@
+﻿OBJECT Page 5407567 Dynamic Attributes Ass. Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Attribute zugeordnet Sub;
+               ENU=Dynamic Attributes Assigned Sub];
+    SourceTable=Table5407550;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnNewRecord=VAR
+                  WebshopMgt_LC@50000 : Codeunit 5407541;
+                BEGIN
+                  "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 50003   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50002   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeilen;
+                                 ENU=Lines] }
+      { 50001   ;2   ;Action    ;
+                      CaptionML=[DEU=Kopiere Eigenschaften an Artikelauswahlen;
+                                 ENU=Copy to Item Selections];
+                      Image=Copy;
+                      OnAction=VAR
+                                 DynamicAttributeAssigned_LT@50000 : Record 5407550;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(DynamicAttributeAssigned_LT);
+                                 CopyDynamicAttributesToItems(DynamicAttributeAssigned_LT);
+                               END;
+                                }
+      { 50004   ;2   ;Action    ;
+                      CaptionML=[DEU=Kopiere Eigenschaften an Vertriebskanäle;
+                                 ENU=Copy to Channels];
+                      Image=Copy;
+                      OnAction=VAR
+                                 DynamicAttributeAssigned_LT@50000 : Record 5407550;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(DynamicAttributeAssigned_LT);
+                                 CopyDynamicAttributesToChannels(DynamicAttributeAssigned_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079206;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079205;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Dynamic Attribute Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Dyn. Attribute Description";
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50001 : Codeunit 5407544;
+                           DynamicAttribute_LT@50002 : Record 5407548;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Dynamic Attribute",
+                                                                      "Dynamic Attribute Code",
+                                                                      '',
+                                                                      '',
+                                                                      '',
+                                                                      TRUE,
+                                                                      FALSE,
+                                                                      DynamicAttribute_LT.FIELDNO(Description));
+                         END;
+                          }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Dynamic Attribute Value Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Description;
+                OnLookup=VAR
+                           WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                           DynamicAttributeValue_LT@50002 : Record 5407549;
+                         BEGIN
+                           WebshopTextMgt_LC.LookUpWebshopDescription(DATABASE::"Dynamic Attribute Value",
+                                                                      "Dynamic Attribute Code",
+                                                                      "Dynamic Attribute Value Code",
+                                                                      '',
+                                                                      '',
+                                                                      TRUE,
+                                                                      FALSE,
+                                                                      DynamicAttributeValue_LT.FIELDNO(Description));
+                         END;
+                          }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

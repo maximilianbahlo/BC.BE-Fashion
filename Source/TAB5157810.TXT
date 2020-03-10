@@ -372,7 +372,7 @@
                                                    OptionCaptionML=[DEU=LglSeqNb,ElctrncSeqNb;
                                                                     ENU=LglSeqNb,ElctrncSeqNb];
                                                    OptionString=LglSeqNb,ElctrncSeqNb }
-    { 47  ;   ;Payment Provider Code Input;Code20 ;TableRelation=Table5157827;
+    { 47  ;   ;Payment Provider Code Input;Code20 ;TableRelation="OPP Payment Provider";
                                                    OnValidate=VAR
                                                                 BankAccount@5157802 : Record 270;
                                                               BEGIN

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN6.02;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
             ReturnRcptLine.SETCURRENTKEY("Bill-to Customer No.");
             ReturnRcptLine.SETRANGE("Bill-to Customer No.",SalesHeader."Bill-to Customer No.");
             ReturnRcptLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
-            ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
+
+            // Fashion...
+            // statt: ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
+            ReturnRcptLine.SETRANGE("Currency Code Normal",SalesHeader."Currency Code");
+            // ...Fashion
 
             GetReturnRcptLines.SETTABLEVIEW(ReturnRcptLine);
             GetReturnRcptLines.LOOKUPMODE := TRUE;

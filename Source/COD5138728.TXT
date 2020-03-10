@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5138728 Block Code-Isolierung Fct. 113
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=15:46:29;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -37,12 +37,12 @@
                                                    CaptionML=[DEU=Dateiname;
                                                               ENU=Filename] }
     { 4   ;   ;No. of Entries      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157824 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Count("OPP Pmt. Imp. Line Archive" WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Zeilen importiert;
                                                               ENU=No. of Lines imported];
                                                    Editable=No }
     { 5   ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157824.Field12 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Sum("OPP Pmt. Imp. Line Archive".Amount WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    Editable=No }

@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP365.14.00;
+    Version List=NAVW113.00,OPP365.14.00,FN7.01;
   }
   PROPERTIES
   {
@@ -69,6 +69,16 @@
                                                               ENU=User ID] }
     { 15  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
+    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Storniert;
+                                                              ENU=Canceled];
+                                                   Description=FN }
+    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
+                                                              ENU=Canceled by];
+                                                   Description=FN }
+    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
+                                                              ENU=Canceling Date];
+                                                   Description=FN }
     { 5157842;;OPP Entry Type      ;Option        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];

@@ -261,7 +261,7 @@
         // Commit as in other NAV Versions necessary
         COMMIT;
         DocumentSendingProfile.Description := FORMAT(GlobalReportUsage);
-        IF PAGE.RUNMODAL(PAGE::Page5157937,DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
+        IF PAGE.RUNMODAL(PAGE::"OPP Select Sending Options",DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
           Rec := DocumentSendingProfile;
           EXIT(TRUE);
         END;
@@ -296,7 +296,7 @@
         // Commit as in other NAV Versions necessary
         COMMIT;
         DocumentSendingProfile.Description := FORMAT(GlobalReportUsage);
-        IF PAGE.RUNMODAL(PAGE::Page5157937,DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
+        IF PAGE.RUNMODAL(PAGE::"OPP Select Sending Options",DocumentSendingProfile) = ACTION::LookupOK THEN BEGIN
           Rec := DocumentSendingProfile;
           EXIT(TRUE);
         END;

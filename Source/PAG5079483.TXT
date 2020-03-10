@@ -1,0 +1,183 @@
+﻿OBJECT Page 5079483 IN ORDRSP Archive List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN ORDRSP Archiv Übersicht;
+               ENU=IN ORDRSP Archive List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079471;
+    PageType=List;
+    CardPageID=IN ORDRSP Archive;
+    ActionList=ACTIONS
+    {
+      { 72301   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 72300   ;1   ;Action    ;
+                      Name=Open Document;
+                      CaptionML=DEU=Öffne Beleg;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchaseHeader_LT@71500 : Record 38;
+                                 FashionPurchaseOrder_LP@71501 : Page 5079403;
+                               BEGIN
+                                 // BEDAV OL CZ 14.11.14
+                                 PurchaseHeader_LT.RESET;
+                                 PurchaseHeader_LT.SETRANGE("Source Type",DATABASE::"IN ORDRSP Header");
+                                 PurchaseHeader_LT.SETRANGE("Source Subtype",0);
+                                 PurchaseHeader_LT.SETRANGE("Source No.","No.");
+                                 IF PurchaseHeader_LT.FINDSET THEN BEGIN
+                                   CLEAR(FashionPurchaseOrder_LP);
+                                   FashionPurchaseOrder_LP.SETTABLEVIEW(PurchaseHeader_LT);
+                                   FashionPurchaseOrder_LP.RUN;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Version No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Document created" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Document Creation Date" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Document Creation Time" }
+
+    { 71501;2  ;Field     ;
+                SourceExpr="Manual Archived" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Date Archived" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Time Archived" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Archived By" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Import Date" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Import Time" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="GLN Vendor (internal)" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Pay-to Vendor No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Currency Code (internal)" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Currency Factor (internal)" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Customer Order No. (internal)" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Vendor Order No. (internal)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Order Response No. (internal)" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Order Response Date (internal)" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 02.02.2017 Layout
+    }
+    END.
+  }
+}
+

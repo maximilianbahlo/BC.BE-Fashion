@@ -217,17 +217,17 @@
                                                                     ENU=Open,Finished,Released,Payment Done,Posting in Process,Posted];
                                                    OptionString=Open,Finished,Released,Payment Done,Posting in Process,Posted }
     { 19  ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field22 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                               Field2=FIELD(Journal Batch Name),
-                                                                                               Field32=FILTER(<>0)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Posting Applied Amount" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                               Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                               Payment Type Code=FILTER(<>0)));
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 20  ;   ;Amount (LCY)        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field57 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                               Field2=FIELD(Journal Batch Name),
-                                                                                               Field32=FILTER(<>0)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Pmt. Amount (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                          Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                          Payment Type Code=FILTER(<>0)));
                                                    CaptionML=[DEU=Betrag (MW);
                                                               ENU=Amount (LCY)];
                                                    Editable=No }
@@ -308,9 +308,9 @@
                                                    CaptionML=[DEU=Zahlungsartenfilter;
                                                               ENU=Payment Type Filter] }
     { 51  ;   ;Errortext           ;Text250       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157898.Field5 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                                 Field2=FIELD(Journal Batch Name),
-                                                                                                 Field6=CONST(No)));
+                                                   CalcFormula=Lookup("OPP Payment Proposal Error"."Error Description" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                              Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                              Warning Message=CONST(No)));
                                                    CaptionML=[DEU=Fehlertext;
                                                               ENU=Errortext];
                                                    Editable=No }
@@ -345,9 +345,9 @@
                                                                     ENU=Due Date,Document Date,Document No.,External Document No.];
                                                    OptionString=DueDate,DocDate,DocNo,ExtDocNo }
     { 58  ;   ;WarningText         ;Text250       ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157898.Field5 WHERE (Field1=FIELD(Journal Template Name),
-                                                                                                 Field2=FIELD(Journal Batch Name),
-                                                                                                 Field6=CONST(Yes)));
+                                                   CalcFormula=Lookup("OPP Payment Proposal Error"."Error Description" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                              Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                              Warning Message=CONST(Yes)));
                                                    CaptionML=[DEU=Warnhinweis;
                                                               ENU=Warning];
                                                    Editable=No }
@@ -554,7 +554,7 @@
         PaymentLine.SETFILTER("Posting Applied Amount",'<>0');
         IF PaymentLine.FINDSET(TRUE,FALSE) THEN
           REPEAT
-            IF PaymentLine."Account Type" = PaymentLine."Account Type"::"1" THEN BEGIN
+            IF PaymentLine."Account Type" = PaymentLine."Account Type"::Customer THEN BEGIN
               IF CustLedgEntry.GET(PaymentLine."ID Applied-Entry") THEN
                 IF NOT CustLedgEntry.Open THEN BEGIN
                   PaymentLine."Posting Payment Discount" := 0;
@@ -564,7 +564,7 @@
                 END ELSE
                   PaymentLine.VALIDATE("ID Applied-Entry");
             END;
-            IF PaymentLine."Account Type" = PaymentLine."Account Type"::"2" THEN BEGIN
+            IF PaymentLine."Account Type" = PaymentLine."Account Type"::Vendor THEN BEGIN
               IF VendLedgEntry.GET(PaymentLine."ID Applied-Entry") THEN
                 IF NOT VendLedgEntry.Open THEN BEGIN
                   PaymentLine."Posting Payment Discount" := 0;

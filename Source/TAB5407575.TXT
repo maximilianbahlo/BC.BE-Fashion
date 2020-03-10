@@ -1,0 +1,98 @@
+﻿OBJECT Table 5407575 Webshop Contact Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopkontakte;
+               ENU=Webshop Contact];
+    LookupPageID=Page5407595;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error];
+                                                   Editable=No }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehler Text;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 6   ;   ;Success             ;Boolean       ;CaptionML=[DEU=Erfolgreich;
+                                                              ENU=Success] }
+    { 9   ;   ;Import Date         ;Date          ;CaptionML=[DEU=Import Datum;
+                                                              ENU=Import Date];
+                                                   Editable=No }
+    { 10  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 12  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Import Zeit;
+                                                              ENU=Import Time];
+                                                   Editable=No }
+    { 13  ;   ;Event No.           ;Integer       ;CaptionML=[DEU=Vorgangsnr;
+                                                              ENU=Event No.];
+                                                   Editable=No }
+    { 14  ;   ;Warning             ;Boolean       ;CaptionML=[DEU=Warnung;
+                                                              ENU=Warning];
+                                                   Editable=No }
+    { 100 ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Liefer an,Newsletter;
+                                                                    ENU=Ship To,Newsletter];
+                                                   OptionString=Ship To,Newsletter }
+    { 101 ;   ;Contact No.         ;Code20        ;TableRelation=Contact.No.;
+                                                   CaptionML=[DEU=Kontakt Nr.;
+                                                              ENU=Contact No.];
+                                                   Editable=No }
+    { 104 ;   ;Address 1           ;Text50        ;CaptionML=[DEU=Adresse 1;
+                                                              ENU=Address 1] }
+    { 107 ;   ;Ship to Code        ;Code10        ;CaptionML=[DEU=Liefer an Code;
+                                                              ENU=Ship to Code] }
+    { 110 ;   ;Country/Region Code ;Code10        ;CaptionML=[DEU=Länder-/Regions- Code;
+                                                              ENU=Country/Region Code] }
+    { 111 ;   ;Post Code           ;Code20        ;CaptionML=[DEU=Postleitzahl;
+                                                              ENU=Post Code] }
+    { 117 ;   ;Saluation Code      ;Code10        ;TableRelation=Salutation.Code;
+                                                   CaptionML=[DEU=Anredecode;
+                                                              EUQ=Saluation Code] }
+    { 1000;   ;importtype          ;Text10         }
+    { 1001;   ;contactNo           ;Text20         }
+    { 1002;   ;contactname         ;Text50         }
+    { 1003;   ;contactName2        ;Text50         }
+    { 1004;   ;contactAddress      ;Text50         }
+    { 1005;   ;contactAddress2     ;Text50         }
+    { 1006;   ;contactCity         ;Text30         }
+    { 1007;   ;shiptoCode          ;Text30         }
+    { 1009;   ;phoneNo             ;Text30         }
+    { 1010;   ;iso_contactCountry  ;Text10         }
+    { 1011;   ;postCode            ;Text30         }
+    { 1012;   ;contactCounty       ;Text30         }
+    { 1013;   ;contactEmail        ;Text80         }
+    { 1014;   ;firstName           ;Text30         }
+    { 1015;   ;contactSurname      ;Text30         }
+    { 1016;   ;contactSalutation   ;Text10         }
+    { 1017;   ;contactHouseNo      ;Text10         }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Has Error,Success                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

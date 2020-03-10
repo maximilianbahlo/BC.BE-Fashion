@@ -58,8 +58,8 @@
                                  ENU=Ledger E&ntries];
                       ApplicationArea=#All;
                       RunObject=Page 5157876;
-                      RunPageView=SORTING(Field3);
-                      RunPageLink=Field3=FIELD(No.);
+                      RunPageView=SORTING(Vendor No.);
+                      RunPageLink=Vendor No.=FIELD(No.);
                       Promoted=Yes;
                       Image=VendorLedger;
                       PromotedCategory=Process }

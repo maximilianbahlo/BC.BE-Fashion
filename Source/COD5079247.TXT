@@ -1,0 +1,147 @@
+﻿OBJECT Codeunit 5079247 Post Gratification
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,Bonus;
+  }
+  PROPERTIES
+  {
+    TableNo=5079247;
+    OnRun=BEGIN
+            GratificationHeader_GT.COPY(Rec);
+            Code;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GratificationHeader_GT@62000 : Record 5079247;
+
+    PROCEDURE Code@62000();
+    BEGIN
+      PostGratificationDocument(GratificationHeader_GT);
+    END;
+
+    PROCEDURE PostGratificationDocument@62001(VAR GratificationHeader_PT@62000 : Record 5079247);
+    VAR
+      PostedGratificationHeader_LT@62001 : Record 5079242;
+      GratificationDetailLines_LT@62004 : Record 5079249;
+      DialogMgt_LC@62002 : Codeunit 5232540;
+      Text0001_L@62003 : TextConst 'DEU=Buche Bonusbeleg ...;ENU=Posting Document ....';
+      GratificationEntry_LT@1117300001 : Record 5079244;
+      GratificationLine_LT@1117300003 : Record 5079248;
+      NextEntryNo_L@1117300002 : Integer;
+    BEGIN
+      GratificationHeader_PT.TESTFIELD(Status,GratificationHeader_PT.Status::Released);
+
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETCURRENTKEY("Document No.");
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+
+      DialogMgt_LC.OpenDialog(GratificationDetailLines_LT.COUNT,Text0001_L);
+
+      IF GratificationDetailLines_LT.FINDSET THEN BEGIN
+        CreatePostedDocument(GratificationHeader_PT,PostedGratificationHeader_LT);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(100);
+
+          GratificationEntry_LT.RESET;
+          IF GratificationEntry_LT.FINDLAST THEN
+            NextEntryNo_L := GratificationEntry_LT."Entry No."
+          ELSE
+            NextEntryNo_L := 0;
+
+          CreateEntries(PostedGratificationHeader_LT,GratificationDetailLines_LT,NextEntryNo_L);
+        UNTIL GratificationDetailLines_LT.NEXT = 0;
+      END;
+
+      GratificationHeader_PT.Status := GratificationHeader_PT.Status::Posted;
+      GratificationHeader_PT.MODIFY;
+
+      GratificationLine_LT.RESET;
+      GratificationLine_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationLine_LT.MODIFYALL(Status,GratificationLine_LT.Status::Posted);
+
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      GratificationDetailLines_LT.MODIFYALL(Status,GratificationDetailLines_LT.Status::Posted);
+
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE CreatePostedDocument@62011(VAR GratificationHeader_PT@62000 : Record 5079247;VAR PostedGratificationHeader_PT@62001 : Record 5079242);
+    VAR
+      GratificationLine_LT@62003 : Record 5079248;
+      PostedGratificationLine_LT@62002 : Record 5079243;
+    BEGIN
+      PostedGratificationHeader_PT.INIT;
+      PostedGratificationHeader_PT.TRANSFERFIELDS(GratificationHeader_PT);
+      PostedGratificationHeader_PT."No." := '';
+      PostedGratificationHeader_PT."No. Series" := '';
+      PostedGratificationHeader_PT."Source Document No." := GratificationHeader_PT."No.";
+      PostedGratificationHeader_PT.INSERT(TRUE);
+
+      GratificationLine_LT.RESET;
+      GratificationLine_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      IF GratificationLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          GratificationLine_LT.CALCFIELDS("Calculated Gratification %","Calculated Grat. Amount (LCY)");
+          PostedGratificationLine_LT.INIT;
+          PostedGratificationLine_LT.TRANSFERFIELDS(GratificationLine_LT);
+          PostedGratificationLine_LT."Document No." := PostedGratificationHeader_PT."No.";
+          PostedGratificationLine_LT."Source Document No." := GratificationHeader_PT."No.";
+          PostedGratificationLine_LT."Posting Date" := PostedGratificationHeader_PT."Posting Date";
+          PostedGratificationLine_LT.INSERT;
+        UNTIL GratificationLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateEntries@62002(VAR PostedGratificationHeader_PT@62000 : Record 5079242;VAR GratificationDetailLines_PT@62001 : Record 5079249;VAR NextEntryNo_P@1117300000 : Integer);
+    VAR
+      GratificationEntry_LT@62002 : Record 5079244;
+    BEGIN
+      GratificationEntry_LT.INIT;
+      NextEntryNo_P += 1;
+      GratificationEntry_LT.TRANSFERFIELDS(GratificationDetailLines_PT);
+      GratificationEntry_LT."Entry No." := NextEntryNo_P;
+      GratificationEntry_LT."Document No." := PostedGratificationHeader_PT."No.";
+      GratificationEntry_LT."Source Document No." := GratificationDetailLines_PT."Document No.";
+      GratificationEntry_LT."Posting Date" := WORKDATE;
+      GratificationEntry_LT.Open := TRUE;
+      GratificationEntry_LT.INSERT;
+    END;
+
+    PROCEDURE DeleteGratificationDocument@62007(GratificationHeader_PT@62000 : Record 5079247);
+    VAR
+      GratificationHeader_LT@62001 : Record 5079247;
+      GratificationLine_LT@62002 : Record 5079248;
+      GratificationDetailLines_LT@62003 : Record 5079249;
+    BEGIN
+      GratificationHeader_LT.RESET;
+      GratificationHeader_LT.GET(GratificationHeader_PT."No.");
+      IF GratificationHeader_LT.HASLINKS THEN
+        GratificationHeader_LT.DELETELINKS;
+      GratificationHeader_LT.DELETE;
+
+      GratificationLine_LT.RESET;
+      GratificationLine_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      IF NOT GratificationLine_LT.ISEMPTY THEN
+        GratificationLine_LT.DELETEALL;
+
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationHeader_PT."No.");
+      IF NOT GratificationDetailLines_LT.ISEMPTY THEN
+        GratificationDetailLines_LT.DELETEALL;
+    END;
+
+    BEGIN
+    {
+      BEDAV THK 23.04.14 - komplett überarbeitet
+    }
+    END.
+  }
+}
+

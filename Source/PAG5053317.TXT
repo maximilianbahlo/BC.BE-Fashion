@@ -1,0 +1,214 @@
+﻿OBJECT Page 5053317 Employee Discount Page
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.12.17;
+    Time=13:31:10;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Mitarbeiterrabatt Auswertung;
+               ENU=Employee Discount Report;
+               ESP=Evaluación de descuento para empleados;
+               FRA=évaluation des rabais des employés;
+               ITA=la valutazione sconto per i dipendenti;
+               DES=Mitarbeiterrabatt Auswertung;
+               DEA=Mitarbeiterrabatt Auswertung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5200;
+    PageType=List;
+    OnOpenPage=VAR
+                 POSEmployeeDiscountMgmt_LC@72300 : Codeunit 5053744;
+               BEGIN
+
+                 DateFilter_G := '0101' + FORMAT(DATE2DWY(TODAY, 3)) + '..' + '3112' + FORMAT(DATE2DWY(TODAY, 3));
+                 POSEmployeeDiscountMgmt_LC.FillEmployeeDiscountTable(DateFilter_G);
+               END;
+
+    OnClosePage=VAR
+                  EmployeeDiscountLines_LT@1117300000 : Record 5053744;
+                BEGIN
+                  EmployeeDiscountLines_LT.SETRANGE("User ID",USERID);
+                  EmployeeDiscountLines_LT.DELETEALL;
+                END;
+
+    OnAfterGetRecord=VAR
+                       POSEmployeeDiscountMgmt_LC@72300 : Codeunit 5053744;
+                     BEGIN
+                       CLEAR(EmployeeDiscount_G);
+                       // TCDK +++
+                       //EmployeeDiscount_G := ABS(POSEmployeeDiscountMgmt_LC.CalculateEmployeeDiscount("No."));
+                       EmployeeDiscount_G := POSEmployeeDiscountMgmt_LC.CalculateEmployeeDiscount("No.");
+                       // TCDK ---
+                       SetColor;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 72301   ;    ;ActionContainer;
+                      CaptionML=[DEU=t;
+                                 ESP=t;
+                                 FRA=t;
+                                 ITA=t;
+                                 DES=t;
+                                 DEA=t];
+                      ActionContainerType=NewDocumentItems }
+      { 1117300000;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 72302   ;2   ;Action    ;
+                      Name=Calculate;
+                      CaptionML=[DEU=Rabatt berechnen;
+                                 ENU=Calculate Discount;
+                                 ESP=el cálculo de descuento;
+                                 FRA=calculer réduction;
+                                 ITA=calcolare sconto;
+                                 DES=Rabatt berechnen;
+                                 DEA=Rabatt berechnen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSEmployeeDiscountMgmt_LC@72300 : Codeunit 5053744;
+                               BEGIN
+                                 POSEmployeeDiscountMgmt_LC.FillEmployeeDiscountTable(DateFilter_G);
+                               END;
+                                }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Mitarbeiterauswertung;
+                                 ENU=Emloyee Report;
+                                 ESP=evaluación de los empleados;
+                                 FRA=évaluation des employés;
+                                 ITA=valutazione dei dipendenti;
+                                 DES=Mitarbeiterauswertung;
+                                 DEA=Mitarbeiterauswertung];
+                      RunObject=Report 5053253;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 66000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 66005;1  ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           ESP=Filter;
+                           FRA=Filter;
+                           ITA=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 66006;2  ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           ESP=fecha;
+                           FRA=date;
+                           ITA=data;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=DateFilter_G;
+                OnValidate=VAR
+                             POSEmployeeDiscountMgmt_LC@72300 : Codeunit 5053744;
+                           BEGIN
+                             POSEmployeeDiscountMgmt_LC.FillEmployeeDiscountTable(DateFilter_G);
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 66007;1  ;Group     ;
+                CaptionML=[DEU=Mitarbeiter;
+                           ENU=Salesperson / Cashier;
+                           ESP=empleado;
+                           FRA=employé;
+                           ITA=dipendente;
+                           DES=Mitarbeiter;
+                           DEA=Mitarbeiter];
+                GroupType=Group }
+
+    { 66001;2  ;Group     ;
+                Name=Group;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 66002;3  ;Field     ;
+                SourceExpr="No.";
+                StyleExpr=StyleText_G }
+
+    { 66003;3  ;Field     ;
+                SourceExpr="First Name";
+                StyleExpr=StyleText_G }
+
+    { 66008;3  ;Field     ;
+                SourceExpr="Last Name";
+                StyleExpr=StyleText_G }
+
+    { 66004;3  ;Field     ;
+                CaptionML=[DEU=Rabattbetrag;
+                           ENU=Discount Amount;
+                           ESP=importe de descuento;
+                           FRA=montant de la remise;
+                           ITA=importo dello sconto;
+                           DES=Rabattbetrag;
+                           DEA=Rabattbetrag];
+                SourceExpr=EmployeeDiscount_G;
+                StyleExpr=StyleText_G }
+
+    { 72300;3  ;Field     ;
+                Name=<AmountOver_G>;
+                CaptionML=[DEU=Betrag über Freibetrag;
+                           ENU=Amount over freeamount;
+                           ESP=Cantidad por encima subsidio;
+                           FRA=Montant sur l'allocation;
+                           ITA=Importo over assegno;
+                           DES=Betrag über Freibetrag;
+                           DEA=Betrag über Freibetrag];
+                SourceExpr=AmountOver_G;
+                StyleExpr=StyleText_G }
+
+    { 66009;2  ;Part      ;
+                CaptionML=[DEU=Rabattzeilen;
+                           ENU=Discount Lines;
+                           ESP=Off-line;
+                           FRA=Hors ligne;
+                           ITA=Off-line;
+                           DES=Rabattzeilen;
+                           DEA=Rabattzeilen];
+                SubPageLink=Discount Receiver=FIELD(No.);
+                PagePartID=Page5053318;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      EmployeeDiscount_G@66000 : Decimal;
+      DateFilter_G@66001 : Text;
+      StyleText_G@72300 : Text;
+      AmountOver_G@72301 : Decimal;
+
+    LOCAL PROCEDURE SetColor@72301();
+    VAR
+      POSSetup_LT@72300 : Record 5053260;
+    BEGIN
+      CLEAR(StyleText_G);
+      CLEAR(AmountOver_G);
+      POSSetup_LT.GET;
+      IF EmployeeDiscount_G > POSSetup_LT."Employee Discountamount" THEN BEGIN
+        StyleText_G := 'Unfavorable';
+        AmountOver_G := EmployeeDiscount_G - POSSetup_LT."Employee Discountamount";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

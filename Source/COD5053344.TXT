@@ -1,0 +1,259 @@
+﻿OBJECT Codeunit 5053344 POS Import Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.08.18;
+    Time=09:21:39;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            PostPOSImportJournal_LC@72300 : Codeunit 5053347;
+            POSImportJournalonlinePOS_LT@72302 : Record 5053308;
+            POSFinanceManagement_LC@1117300000 : Codeunit 5053340;
+          BEGIN
+            //für Rollencenter
+
+            POSFinanceManagement_LC.ValidateList(TRUE);
+            PostPOSImportJournal_LC.RUN;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Silent_G@1117300000 : Boolean;
+      Text001_L@1117300001 : TextConst 'DEU=Wollen Sie wirklich Import %1 buchen? Dieser Import wurde bereits verbucht und zurückgesetzt.;ENU="Do you really want to post Import %1? This Import was post and reset. ";ESP=Es lo que realmente quiere reservar de importación %1?;FRA=Voulez-vous vraiment réserver l''importation %1?;ITA=Vuoi davvero prenotare importazione %1?;DES=Wollen Sie wirklich Import %1 buchen? Dieser Import wurde bereits verbucht und zurückgesetzt.;DEA=Wollen Sie wirklich Import %1 buchen? Dieser Import wurde bereits verbucht und zurückgesetzt.';
+
+    PROCEDURE Posting@1117300001(VAR POSImportJournalOnlinePOS_PT@1117300008 : Record 5053308);
+    VAR
+      GenJnlLn_LT@1117300007 : Record 81;
+      GenJnlLn2_LT@72301 : Record 81;
+      POSGenJnlLn_LT@1117300006 : Record 5053340;
+      POSGenJnlLn2_LT@72300 : Record 5053340;
+      GLEntry_LT@1117300005 : Record 17;
+      CountEntries_L@1117300004 : Integer;
+      CountEntriesGLEntry_L@1117300003 : Integer;
+      Row_L@1117300002 : Integer;
+      POSGenJournalLog_LT@1117300001 : Record 5053342;
+      POSGenJournalLog2_LT@1117300015 : Record 5053342;
+      RowLog_L@1117300000 : Integer;
+      Text000@1117300009 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.;ESP=No hay nada de reserva.;FRA=Il n''y a rien à réserver.;ITA=Non c''è niente di prenotare.;DES=Es gibt nichts zu buchen.;DEA=Es gibt nichts zu buchen.';
+      CashRegisterSetup_LT@1117300011 : Record 5053250;
+      PostingDesc@1117300010 : Text[50];
+      ErrorText_L@1117300012 : Text[1024];
+      Text001_L@1117300013 : TextConst 'DEU=Das Buchblatt %1 %2 ist nicht leer. Bitte prüfen!;ESP=La revista de libros %1 %2 no está vacío.;FRA=Le journal comptable %1 %2 n''est pas vide.;ITA=La rivista libro %1 %2 non è vuoto.;DES=Das Buchblatt %1 %2 ist nicht leer. Bitte prüfen!;DEA=Das Buchblatt %1 %2 ist nicht leer. Bitte prüfen!';
+      Text002_L@1117300014 : TextConst 'DEU=Der Status wurde zurückgesetzt oder es gab für diesen Import bereits einen Fehler bei der Verbuchung. Möchten Sie wirklich buchen?;ENU=The Status was reseted or there was an error at the posting. Do you really want to post?;ESP=El estado era de reposición, o que era para esta importación habido un error en la actualización.;FRA=Le statut a été remis à zéro, ou il était pour cette importation une erreur dans la mise à jour.;ITA=Lo stato è stato di reset, o è stato per questa importazione verificato un errore nell''aggiornamento.;DES=Der Status wurde zurückgesetzt oder es gab für diesen Import bereit einen Fehler bei der Verbuchung. Möchten Sie wirklich buchen?;DEA=Der Status wurde zurückgesetzt oder es gab für diesen Import bereit einen Fehler bei der Verbuchung. Möchten Sie wirklich buchen?';
+      Text003_L@72302 : TextConst 'DEU=Der Status muss Buchbar oder Offen sein!;ENU=The status has to be Postable or Open!;ESP=El estado debe ser reservada o abierta!;FRA=L''état doit être réservé ou ouvert!;ITA=Lo stato deve essere prenotato o aperto!;DES=Der Status muss Buchbar oder Offen sein!;DEA=Der Status muss Buchbar oder Offen sein!';
+    BEGIN
+      //SELECTLATESTVERSION; // CLEANUP_MSC
+      POSGenJournalLog_LT.LOCKTABLE;
+
+      GenJnlLn_LT.LOCKTABLE; // TC100012
+
+      // TC100010 +++
+      //IF NOT (POSImportJournalOnlinePOS_PT.Status = POSImportJournalOnlinePOS_PT.Status::Open) AND NOT (POSImportJournalOnlinePOS_PT.Status = POSImportJournalOnlinePOS_PT.Status::Postable) THEN
+      IF NOT (POSImportJournalOnlinePOS_PT.Status = POSImportJournalOnlinePOS_PT.Status::Open) AND NOT (POSImportJournalOnlinePOS_PT.Status = POSImportJournalOnlinePOS_PT.Status::Postable)
+        AND NOT (POSImportJournalOnlinePOS_PT.Status = POSImportJournalOnlinePOS_PT.Status::Check)
+      THEN
+      // TC100010 ---
+        ERROR(Text003_L)
+      ELSE BEGIN
+
+        IF (POSImportJournalOnlinePOS_PT."Posting Error") OR (POSImportJournalOnlinePOS_PT."Reset Status") THEN
+          IF NOT CONFIRM(Text002_L,FALSE) THEN
+            EXIT;
+
+        GenJnlLn_LT.RESET;
+        GenJnlLn_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+        GenJnlLn_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+        IF GenJnlLn_LT.FINDLAST THEN
+          Row_L := GenJnlLn_LT."Line No.";
+        GenJnlLn_LT.RESET;
+
+        POSGenJnlLn_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+        POSGenJnlLn_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+        POSGenJnlLn_LT.SETRANGE("POS Document No.",POSImportJournalOnlinePOS_PT."POS Document No.");
+        POSGenJnlLn_LT.SETFILTER(Amount,'<>0');
+        POSGenJnlLn_LT.SETRANGE(Transferred,FALSE);
+        POSGenJnlLn_LT.LOCKTABLE; // CLEANUP_MSC
+        IF POSGenJnlLn_LT.FINDSET THEN BEGIN
+          GenJnlLn_LT.RESET;
+          GenJnlLn_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+          GenJnlLn_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+          GenJnlLn_LT.SETFILTER(Amount,'<>0');
+          IF GenJnlLn_LT.FINDLAST THEN
+            ERROR(Text001_L,POSImportJournalOnlinePOS_PT."Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+
+          // CLEANUP_MSC +++
+          CashRegisterSetup_LT.LOCKTABLE;
+          POSGenJnlLn2_LT.LOCKTABLE;
+          // CLEANUP_MSC ---
+          REPEAT
+            Row_L += 1;
+            GenJnlLn_LT.RESET;
+            GenJnlLn_LT.INIT;
+            GenJnlLn_LT.TRANSFERFIELDS(POSGenJnlLn_LT);
+            FieldValidate(GenJnlLn_LT,POSGenJnlLn_LT);
+
+            CashRegisterSetup_LT.GET(POSImportJournalOnlinePOS_PT.Location,POSImportJournalOnlinePOS_PT.POS);
+            IF CashRegisterSetup_LT."Compensation Account" <> '' THEN BEGIN
+              PostingDesc := GenJnlLn_LT.Description;
+              IF GenJnlLn_LT."Account No." = '' THEN BEGIN
+                GenJnlLn_LT.VALIDATE("Account Type",GenJnlLn_LT."Account Type"::"G/L Account");
+                GenJnlLn_LT.VALIDATE("Account No.",CashRegisterSetup_LT."Compensation Account");
+              END ELSE BEGIN
+                IF GenJnlLn_LT."Bal. Account No." = '' THEN BEGIN
+                  GenJnlLn_LT.VALIDATE("Bal. Account Type",GenJnlLn_LT."Bal. Account Type"::"G/L Account");
+                  GenJnlLn_LT.VALIDATE("Bal. Account No.",CashRegisterSetup_LT."Compensation Account");
+                END;
+              END;
+              GenJnlLn_LT.Description := PostingDesc;
+
+              IF POSGenJnlLn_LT."Shortcut Dimension 1 Code" <> '' THEN
+                GenJnlLn_LT.VALIDATE("Shortcut Dimension 1 Code",POSGenJnlLn_LT."Shortcut Dimension 1 Code");
+
+              IF POSGenJnlLn_LT."Shortcut Dimension 2 Code" <> '' THEN
+                GenJnlLn_LT.VALIDATE("Shortcut Dimension 2 Code",POSGenJnlLn_LT."Shortcut Dimension 2 Code");
+
+            END;
+
+            CashRegisterSetup_LT.GET(POSImportJournalOnlinePOS_PT.Location,POSImportJournalOnlinePOS_PT.POS);
+            IF CashRegisterSetup_LT."Compensation Account" <> '' THEN BEGIN
+              IF POSGenJnlLn_LT."Account No." = '' THEN BEGIN
+                POSGenJnlLn_LT."Account Type" :=  POSGenJnlLn_LT."Account Type"::"0";
+                POSGenJnlLn_LT."Account No." := CashRegisterSetup_LT."Compensation Account";
+              END ELSE BEGIN
+                IF POSGenJnlLn_LT."Bal. Account No." = '' THEN BEGIN
+                  POSGenJnlLn_LT."Bal. Account Type" := POSGenJnlLn_LT."Bal. Account Type"::"0";
+                  POSGenJnlLn_LT."Bal. Account No." := CashRegisterSetup_LT."Compensation Account";
+                END;
+              END;
+            END;
+
+            GenJnlLn_LT."Line No." := Row_L;
+
+            GenJnlLn_LT.INSERT(TRUE);
+
+            POSGenJnlLn2_LT.GET(POSGenJnlLn_LT."Journal Template Name",
+                                  POSGenJnlLn_LT."Journal Batch Name",
+                                  POSGenJnlLn_LT."Line No.",
+                                  POSGenJnlLn_LT."POS Document No.");
+            POSGenJnlLn2_LT.Transferred := TRUE;
+            POSGenJnlLn2_LT.MODIFY;
+
+          UNTIL POSGenJnlLn_LT.NEXT = 0;
+        END ELSE
+          ERROR(Text000);
+
+        POSImportJournalOnlinePOS_PT."Posting Error" := TRUE;
+        POSImportJournalOnlinePOS_PT.MODIFY();
+        COMMIT();
+
+        // !!! WICHTIG: Jede Kasse benötigt ihr eigenes Buchblatt!!!
+        GenJnlLn_LT.RESET();
+        GenJnlLn_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+        GenJnlLn_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+        //GenJnlLn_LT.SETRANGE("POS Document No.",POSImportJournalOnlinePOS_PT."POS Document No.");             // ToDo in Standard
+        IF CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLn_LT) THEN BEGIN
+
+          POSImportJournalOnlinePOS_PT.Status := POSImportJournalOnlinePOS_PT.Status::Processed;
+          POSImportJournalOnlinePOS_PT."Posting Error" := FALSE;
+          POSImportJournalOnlinePOS_PT."Posting Error Text1" := '';
+          POSImportJournalOnlinePOS_PT."Posting Error Text2" := '';
+
+          POSImportJournalOnlinePOS_PT.MODIFY();
+
+          COMMIT;
+
+          POSGenJnlLn_LT.RESET();
+          POSGenJnlLn_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+          POSGenJnlLn_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+
+          POSGenJnlLn_LT.SETRANGE(Transferred,TRUE);
+          POSGenJnlLn_LT.SETRANGE("POS Document No.",POSImportJournalOnlinePOS_PT."POS Document No.");
+
+          IF POSGenJnlLn_LT.FINDSET() THEN BEGIN
+            REPEAT
+
+              POSGenJournalLog_LT.INIT();
+              POSGenJournalLog_LT.TRANSFERFIELDS(POSGenJnlLn_LT);
+              POSGenJournalLog_LT.INSERT();
+              POSGenJnlLn2_LT.GET(POSGenJnlLn_LT."Journal Template Name",
+                                    POSGenJnlLn_LT."Journal Batch Name",
+                                    POSGenJnlLn_LT."Line No.",
+                                    POSGenJnlLn_LT."POS Document No.");
+                POSGenJnlLn2_LT.DELETE;
+            UNTIL POSGenJnlLn_LT.NEXT = 0;
+          END;
+        END ELSE BEGIN
+
+          ErrorText_L := GETLASTERRORTEXT;
+          IF STRLEN(ErrorText_L) > 500 THEN BEGIN
+            POSImportJournalOnlinePOS_PT."Posting Error Text1" := COPYSTR(ErrorText_L,1,250);
+            POSImportJournalOnlinePOS_PT."Posting Error Text2" := COPYSTR(ErrorText_L,251,250);
+          END ELSE BEGIN
+            IF STRLEN(ErrorText_L) > 250  THEN BEGIN
+              POSImportJournalOnlinePOS_PT."Posting Error Text1" := COPYSTR(ErrorText_L,1,250);
+              POSImportJournalOnlinePOS_PT."Posting Error Text2" := COPYSTR(ErrorText_L,251);
+            END ELSE
+              POSImportJournalOnlinePOS_PT."Posting Error Text1" := ErrorText_L;
+          END;
+          POSImportJournalOnlinePOS_PT.MODIFY();
+
+          POSGenJnlLn_LT.RESET;
+          POSGenJnlLn_LT.SETRANGE("POS Document No.",POSImportJournalOnlinePOS_PT."POS Document No.");
+          POSGenJnlLn_LT.MODIFYALL(Transferred,FALSE);
+
+          GenJnlLn2_LT.RESET;
+          GenJnlLn2_LT.SETRANGE("Journal Template Name",POSImportJournalOnlinePOS_PT."Journal Template Name");
+          GenJnlLn2_LT.SETRANGE("Journal Batch Name",POSImportJournalOnlinePOS_PT."Journal Batch Name");
+
+          GenJnlLn2_LT.LOCKTABLE; // CLEANUP_MSC
+          GenJnlLn2_LT.DELETEALL(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE FieldValidate@1117300004(Record_PT@1117300002 : Record 81;POSGenJnlLn_PT@1117300004 : Record 5053340);
+    VAR
+      Field_LT@1117300000 : Record 2000000041;
+      RecordRef_L@1117300001 : RecordRef;
+      FieldRef_L@1117300003 : FieldRef;
+    BEGIN
+      Record_PT.VALIDATE("Document Type");
+      Record_PT.VALIDATE("Account Type",POSGenJnlLn_PT."Account Type");
+      Record_PT.VALIDATE("Account No.",POSGenJnlLn_PT."Account No.");
+      Record_PT.VALIDATE("Gen. Posting Type",POSGenJnlLn_PT."Gen. Posting Type");
+      Record_PT.VALIDATE("Gen. Bus. Posting Group",POSGenJnlLn_PT."Gen. Bus. Posting Group");
+      Record_PT.VALIDATE("Gen. Prod. Posting Group",POSGenJnlLn_PT."Gen. Prod. Posting Group");
+      Record_PT.VALIDATE("VAT Bus. Posting Group",POSGenJnlLn_PT."VAT Bus. Posting Group");
+      Record_PT.VALIDATE("VAT Prod. Posting Group",POSGenJnlLn_PT."VAT Prod. Posting Group");
+      Record_PT.VALIDATE("Bal. Account Type",POSGenJnlLn_PT."Bal. Account Type");
+      Record_PT.VALIDATE("Bal. Account No.",POSGenJnlLn_PT."Bal. Account No.");
+      Record_PT.VALIDATE("Bal. Gen. Posting Type",POSGenJnlLn_PT."Bal. Gen. Posting Type");
+      Record_PT.VALIDATE("Bal. Gen. Bus. Posting Group",POSGenJnlLn_PT."Bal. Gen. Bus. Posting Group");
+      Record_PT.VALIDATE("Bal. Gen. Prod. Posting Group",POSGenJnlLn_PT."Bal. Gen. Prod. Posting Group");
+      Record_PT.VALIDATE("Bal. VAT Bus. Posting Group",POSGenJnlLn_PT."Bal. VAT Bus. Posting Group");
+      Record_PT.VALIDATE("Bal. VAT Prod. Posting Group",POSGenJnlLn_PT."Bal. VAT Prod. Posting Group");
+
+      Record_PT.VALIDATE("Currency Code",POSGenJnlLn_PT."Currency Code");
+      Record_PT.VALIDATE(Amount,POSGenJnlLn_PT.Amount);
+      Record_PT.VALIDATE("Amount (LCY)",POSGenJnlLn_PT."Amount (LCY)");
+      Record_PT."Dimension Set ID" := POSGenJnlLn_PT."Dimension Set ID";
+      Record_PT."Shortcut Dimension 1 Code" := POSGenJnlLn_PT."Shortcut Dimension 1 Code";
+      Record_PT."Shortcut Dimension 2 Code" := POSGenJnlLn_PT."Shortcut Dimension 2 Code";
+      Record_PT.Description := POSGenJnlLn_PT.Description;
+    END;
+
+    BEGIN
+    {
+      TC100010
+      TC100012
+      CLEANUP_MSC
+    }
+    END.
+  }
+}
+

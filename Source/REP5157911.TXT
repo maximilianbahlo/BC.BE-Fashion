@@ -118,7 +118,7 @@
                          PmtExpSetup."Action after Creating"::"Show Payment Proposal":
                            BEGIN
                              COMMIT;
-                             PAGE.RUN(PAGE::Page5157893,PaymentProposal);
+                             PAGE.RUN(PAGE::"OPP Payment Proposals",PaymentProposal);
                            END;
                          PmtExpSetup."Action after Creating"::"Show Pmt. Head Overview":
                            BEGIN
@@ -127,7 +127,7 @@
                              PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
                              PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
                              IF PaymentHead.FINDFIRST THEN;
-                             PAGE.RUN(PAGE::Page5157895,PaymentHead);
+                             PAGE.RUN(PAGE::"OPP Payment Proposal List",PaymentHead);
                            END;
                          PmtExpSetup."Action after Creating"::"Show Pmt. Line":
                            BEGIN
@@ -136,7 +136,7 @@
                              PaymentLine.SETRANGE("Journal Template Name",PaymentProposal."Journal Template Name");
                              PaymentLine.SETRANGE("Journal Batch Name",PaymentProposal."Journal Batch Name");
                              IF PaymentLine.FINDFIRST THEN;
-                             PAGE.RUN(PAGE::Page5157907,PaymentLine);
+                             PAGE.RUN(PAGE::"OPP Payment Proposal Lines",PaymentLine);
                            END;
 
                          PmtExpSetup."Action after Creating"::"Show Pmt. Card":
@@ -146,7 +146,7 @@
                              PaymentHead.SETRANGE("Gen. Journal Template",PaymentProposal."Journal Template Name");
                              PaymentHead.SETRANGE("Gen. Journal Batch",PaymentProposal."Journal Batch Name");
                              IF PaymentHead.FINDFIRST THEN
-                               PAGE.RUN(PAGE::Page5157896,PaymentHead);
+                               PAGE.RUN(PAGE::"OPP Pmt. Proposal Card",PaymentHead);
                            END;
                          PmtExpSetup."Action after Creating"::"Print Pmt. List":
                            BEGIN
@@ -328,8 +328,8 @@
                   ApplicationArea=#All;
                   SourceExpr=PaymentProposalTemplate.Name;
                   Importance=Additional;
-                  LookupPageID=Page5157909;
-                  DrillDownPageID=Page5157909;
+                  LookupPageID=OPP Payment Proposal Templates;
+                  DrillDownPageID=OPP Payment Proposal Templates;
                   OnValidate=BEGIN
                                PaymentProposalTemplateNameOnAfterValidate;
                              END;

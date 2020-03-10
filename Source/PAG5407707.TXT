@@ -1,0 +1,408 @@
+﻿OBJECT Page 5407707 Whse. Replenish Stacking MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Nachsortierung Aufstapeln;
+               ENU=Whse. Replenish Stacking MDE];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5766;
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // Temp. Record für zu scannende Werte füllen....
+                 PickingLineMDETEMP_GTT.CreatePickingLinesFromWhseActivityDocument(WarehouseActivityHeader_GT,PickingLineMDETEMP_GTT,DATABASE::"Warehouse Activity Request",0);
+
+                 InitQuantity;
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+
+                 MovementMDE_GC.InitAllTextsShownInMDEPageWhseReplenishment(InfoText_G,ToTransportMediumText_G,FromBinText_G,FromContainerText_G,BarcodeText_G,RemainQuantityText_G,QuantityText_G,SKUInfoText_G,
+                                                                            Quantity_G,PickingLineMDETEMP_GTT."Remaining Quantity",PickingLineMDETEMP_GTT."Quantity in Package");
+
+                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                 ShowNextItemToPickInfoText(ShowOption_G::Current);
+
+                 SuccessText_G := '.';
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+
+                 MovementMDE_GC.SetStyleExpressionMDEPageWhseReplenishment(Input_G,ToTransportMedium_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                                           InfoTextStyleExpression_G,ToTransportMediumStyleExpression_G,FromBinStyleExpression_G,FromContainerStyleExpression_G,BarcodeStyleExpression_G,QuantityStyleExpression_G);
+               END;
+
+    OnClosePage=BEGIN
+                  MovementMDE_GC.CheckCloseFormWhseReplenishment(Rec,NOT SkipAksQuestionInClosingForm_G);
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Total Quantity Outstanding Rep","Total Quantity Take");
+
+                       // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+                       CheckIfPickingLineIsEmpty;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079217 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079221 ;1   ;Action    ;
+                      Name=UpdateQty;
+                      CaptionML=[DEU=Menge ändern;
+                                 ENU=Update Quantity];
+                      Promoted=Yes;
+                      Image=Add;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptMDE_LC@5079202 : Codeunit 5407673;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                                 ErrorText_L@5079201 : Text;
+                               BEGIN
+                                 // Deaktivieren des Controles...
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 CLEAR(InformationMDE_LC);
+                                 IF NOT InformationMDE_LC.GetQuantityPage_Process(Quantity_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+                                   GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 // Aktivieren des Controles...
+                                 CurrPage.BeMobileControl.Activate;
+
+                                 // Anzeige der gescannten Werte....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Current);
+                               END;
+                                }
+      { 5079220 ;1   ;Action    ;
+                      Name=Picture;
+                      CaptionML=[DEU=Bild;
+                                 ENU=Picture];
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptMDE_LC@5079202 : Codeunit 5407673;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 // Deaktivieren des Controles...
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 IF NOT InformationMDE_LC.SKUInformationShowPicture(Barcode_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+                                   GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 // Aktivieren des Controles...
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+      { 5079209 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079222 ;1   ;Action    ;
+                      Name=First Item;
+                      CaptionML=[DEU=<< - Erster Artikel;
+                                 ENU=<< - First Item];
+                      Promoted=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::First);
+                               END;
+                                }
+      { 5079223 ;1   ;Action    ;
+                      Name=Item Before;
+                      CaptionML=[DEU=< - Vorheriger Artikel;
+                                 ENU=< - Item before];
+                      Promoted=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::before);
+                               END;
+                                }
+      { 5079224 ;1   ;Action    ;
+                      Name=Next Item;
+                      CaptionML=[DEU=> - Nächster Artikel;
+                                 ENU=> - Next Item];
+                      Promoted=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Next);
+                               END;
+                                }
+      { 5079225 ;1   ;Action    ;
+                      Name=Last Item;
+                      CaptionML=[DEU=>> - Letzter Artikel;
+                                 ENU=>> - Last Item];
+                      Promoted=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+                                 ShowNextItemToPickInfoText(ShowOption_G::Last);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=STRSUBSTNO(Text002_G,"No.","Total Quantity Outstanding Rep","Total Quantity Take");
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079213;2;Field     ;
+                SourceExpr=ToTransportMediumText_G;
+                Editable=false;
+                StyleExpr=toTransportMediumStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=FromBinText_G;
+                Editable=false;
+                StyleExpr=FromBinStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079207;2;Field     ;
+                SourceExpr=FromContainerText_G;
+                Editable=false;
+                StyleExpr=FromContainerStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079210;2;Field     ;
+                SourceExpr=BarcodeText_G;
+                Editable=false;
+                StyleExpr=BarcodeStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079211;2;Field     ;
+                SourceExpr=SKUInfoText_G;
+                Editable=false;
+                StyleExpr=BarcodeStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079226;2;Field     ;
+                SourceExpr=RemainQuantityText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079212;2;Field     ;
+                SourceExpr=QuantityText_G;
+                Editable=false;
+                StyleExpr=QuantityStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079227;2;Field     ;
+                SourceExpr=NextItemToPickText_G;
+                Editable=false;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079215;2;Field     ;
+                SourceExpr=SuccessText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      "----Werte-------"@5079218 : Integer;
+      WarehouseActivityHeader_GT@5079224 : Record 5766;
+      PickingLineMDETEMP_GTT@5079231 : TEMPORARY Record 5407673;
+      Input_G@5079200 : Text;
+      TempValue_G@5079232 : Code[20];
+      ToTransportMedium_G@5079207 : Code[20];
+      FromLocation_G@5079216 : Code[10];
+      FromBin_G@5079202 : Code[20];
+      FromContainer_G@5079203 : Code[20];
+      Barcode_G@5079205 : Code[20];
+      ItemNo_G@5079228 : Code[20];
+      ItemVariant_G@5079229 : Code[10];
+      Quantity_G@5079213 : Decimal;
+      RemainQuantity_G@5079240 : Decimal;
+      QuantityPicked_G@5079241 : Decimal;
+      ShowOption_G@5079238 : 'First,before,Current,Next,Last';
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      ToTransportMediumText_G@5079206 : Text;
+      FromBinText_G@5079211 : Text;
+      FromContainerText_G@5079210 : Text;
+      BarcodeText_G@5079208 : Text;
+      RemainQuantityText_G@5079239 : Text;
+      QuantityText_G@5079212 : Text;
+      SKUInfoText_G@5079217 : Text;
+      SuccessText_G@5079230 : Text;
+      NextItemToPickText_G@5079237 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      InfoTextStyleExpression_G@5079227 : Text;
+      ToTransportMediumStyleExpression_G@5079204 : Text;
+      FromBinStyleExpression_G@5079226 : Text;
+      FromContainerStyleExpression_G@5079225 : Text;
+      BarcodeStyleExpression_G@5079223 : Text;
+      QuantityStyleExpression_G@5079222 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      SkipAksQuestionInClosingForm_G@5079236 : Boolean;
+      "---------------------"@5079214 : Integer;
+      GeneralMDE_GC@5079233 : Codeunit 5407672;
+      MovementMDE_GC@5079243 : Codeunit 5407676;
+      BEWarehouseSetup_GT@5079215 : Record 5232650;
+      Text001_G@5079209 : TextConst 'DEU=Nachsortierung Aufstapeln;ENU=Whs. Repl. Stacking';
+      Text002_G@5079221 : TextConst 'DEU=Beleg: %1 (%2/%3);ENU=Document: %1 (%2/%3)';
+      Text003_G@5079234 : TextConst 'DEU=Umlagerungsbeleg vollständig kommissioniert!;ENU=Document picked ready!';
+      Text004_G@5079242 : TextConst 'DEU=Es gibt noch zu kommissionierende Artikel für diesen UA. Diese liegen jedoch nicht in der Kommissionierzone.;ENU=Qty. to the Whse. Repl. Doc. existing, but this quantity are not in the picking zone.';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      MovementMDE_LC@5079200 : Codeunit 5407676;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(MovementMDE_LC);
+      IF NOT MovementMDE_LC.WhseReplenishmentProcess(WarehouseActivityHeader_GT,PickingLineMDETEMP_GTT,Input_G,ToTransportMedium_G,FromLocation_G,FromBin_G,FromContainer_G,Barcode_G,ItemNo_G,ItemVariant_G,Quantity_G,InfoText_G,SuccessText_G) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END ELSE BEGIN
+        // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+        ShowNextItemToPickInfoText(ShowOption_G::Current);
+
+        // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+        CheckIfPickingLineIsEmpty;
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    LOCAL PROCEDURE InitQuantity@5079201();
+    BEGIN
+      GeneralMDE_GC.SetInitQuantity(Quantity_G);
+    END;
+
+    [TryFunction]
+    PROCEDURE SetWhseActivitytHeader@5079202(WarehouseActivityHeader_PT@5079200 : Record 5766;TestUserID_P@5079203 : Boolean);
+    VAR
+      MovementMDE_LC@5079201 : Codeunit 5407676;
+    BEGIN
+      WarehouseActivityHeader_GT := WarehouseActivityHeader_PT;
+      SETRANGE(Type,WarehouseActivityHeader_PT.Type);
+      SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(MovementMDE_LC);
+      MovementMDE_LC.PrepareWhseActiveDocForStartPicking(WarehouseActivityHeader_GT,TestUserID_P);
+    END;
+
+    LOCAL PROCEDURE ShowNextItemToPickInfoText@5079206(ShowOption_P@5079200 : 'First,before,Current,Next,Last');
+    VAR
+      WhseShipmentMDE_LC@5079201 : Codeunit 5407678;
+    BEGIN
+      // Anzeige, welcher Artikel als nächstes gescannt werden soll....
+      WhseShipmentMDE_LC.SetNextItemToPickInfoText(PickingLineMDETEMP_GTT,NextItemToPickText_G,ShowOption_P,TempValue_G,FromLocation_G,FromBin_G,FromContainer_G,Barcode_G,ItemNo_G,ItemVariant_G,Quantity_G,InfoText_G);
+
+      // Anzeige der gescannten Werte....
+
+      MovementMDE_GC.GetShownValuesWhseReplenishment(ToTransportMedium_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                     PickingLineMDETEMP_GTT."Remaining Quantity",
+                                                     ToTransportMediumText_G,FromBinText_G,FromContainerText_G,BarcodeText_G,QuantityText_G,SKUInfoText_G,RemainQuantityText_G);
+
+      // Farbige Anzeige der gescannten Werte...
+        MovementMDE_GC.SetStyleExpressionMDEPageWhseReplenishment(Input_G,ToTransportMedium_G,FromBin_G,FromContainer_G,Barcode_G,Quantity_G,
+                                                                  InfoTextStyleExpression_G,ToTransportMediumStyleExpression_G,FromBinStyleExpression_G,FromContainerStyleExpression_G,BarcodeStyleExpression_G,QuantityStyleExpression_G);
+    END;
+
+    LOCAL PROCEDURE CheckIfPickingLineIsEmpty@5079205();
+    BEGIN
+      // Wenn nichts mehr zu kommissionieren ist, dann Page schließen...
+      IF PickingLineMDETEMP_GTT.ISEMPTY THEN BEGIN
+        //COMMIT;  --> Prüfen ob notwendig!!!
+
+        GeneralMDE_GC.ShowMessageText(Text003_G);
+
+        SkipAksQuestionInClosingForm_G := TRUE;
+
+        CurrPage.CLOSE;
+      END;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(25);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

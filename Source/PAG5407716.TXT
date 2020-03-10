@@ -1,0 +1,94 @@
+﻿OBJECT Page 5407716 Weight - Shipment Com. L. S. O
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungen Aufträge;
+               ENU=Comments Sales Orders];
+    SourceTable=Table44;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 // Initial keine Zeilen anzeigen....
+                 SETRANGE("Document Type","Document Type"::"Blanket Order");
+                 SETRANGE("No.",'XXXXXXX');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No.";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Comment }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Picking Document" }
+
+  }
+  CODE
+  {
+
+    PROCEDURE FiltereLines@1117300001(WhsShipNo_P@1117300000 : Code[20]);
+    VAR
+      WhsShipLine_LT@1119402000 : Record 7321;
+      SalesHeader_LTT@1119402001 : TEMPORARY Record 36;
+      CodeBuffer_L@1119402002 : Code[1024];
+    BEGIN
+      RESET;
+
+      SETRANGE("Document Type","Document Type"::Order);
+      SETRANGE("Document Line No.",0);
+      SETRANGE("Picking Document",TRUE);
+      IF WhsShipNo_P = '' THEN BEGIN
+        SETRANGE("Document Type","Document Type"::"Blanket Order");
+        SETRANGE("No.",'XXXXXXX');  //keines anzeigen
+      END ELSE BEGIN
+        WhsShipLine_LT.RESET;
+        WhsShipLine_LT.SETRANGE("No.",WhsShipNo_P);
+        IF WhsShipLine_LT.FIND('-') THEN BEGIN
+          SalesHeader_LTT.RESET;
+          SalesHeader_LTT.DELETEALL;
+          REPEAT
+            IF NOT SalesHeader_LTT.GET(SalesHeader_LTT."Document Type"::Order,WhsShipLine_LT."Source No.") THEN BEGIN
+              SalesHeader_LTT.INIT;
+              SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
+              SalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
+              SalesHeader_LTT.INSERT;
+              IF CodeBuffer_L = '' THEN
+                CodeBuffer_L := WhsShipLine_LT."Source No."
+              ELSE
+                CodeBuffer_L := CodeBuffer_L + '|' + WhsShipLine_LT."Source No.";
+            END;
+          UNTIL WhsShipLine_LT.NEXT = 0;
+        END;
+
+        SETFILTER("No.",CodeBuffer_L);
+      END;
+      IF FIND('-') THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE UpdatePage@1119402000();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

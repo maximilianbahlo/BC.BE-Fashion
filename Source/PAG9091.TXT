@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.00;
   }
   PROPERTIES
   {
@@ -126,7 +126,8 @@
 
     LOCAL PROCEDURE ShowDetails@1102601000();
     BEGIN
-      PAGE.RUN(PAGE::"Item Card",Rec);
+      // Fashion: PAGE.RUN(PAGE::"Item Card",Rec);
+      OpenItemDetailsPage_FN(Rec);  // Fashion
     END;
 
     BEGIN

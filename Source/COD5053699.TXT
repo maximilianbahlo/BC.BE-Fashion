@@ -1,0 +1,160 @@
+﻿OBJECT Codeunit 5053699 BEPOS Cleanup Notes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.18;
+    Time=08:06:08;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      DATUM       |BENUTZER                     |TRACKING-CODE        |Objekt                   |BESCHREIBUNG
+      -----------------------------------------------------------------------------------------------------------
+      14.05.2018  |EE                           |CLEANUP_EE           |C 5053281                |"ReadTenderAmount" -> "Rundung" entfernt
+                                                                                                |"WriteReceiptLine" -> doppelten Code entfernt
+                                                                                                |"ReceiptLineInfo" -> Temp-Records immer leer
+                                                                                                |"POSActivate" -> Unnötiges "GetReceipt" entfernt
+      -----------------------------------------------------------------------------------------------------------
+      14.05.2018  |EE                           |CLEANUP_EE           |C 5053281                |"NewReceiptRollLine" entfernt
+                                                                                                |"SplitReceiptDiscount_old" entfernt
+                                                                                                |"CABButtonCheck" entfernt
+                                                                                                |"ResetFunctionButton" entfernt
+                                                                                                |"EvaluateCashCountingLCY" entfernt
+                                                                                                |"ReadInvoiceNo" entfernt
+                                                                                                |"ReadInvoiceAmount" entfernt
+                                                                                                |"GetCurrentInvoiceLine" entfernt
+                                                                                                |"TransferCountingAmount" enfernt
+                                                                                                |"CheckPrintReceiptCopy" entfernt
+                                                                                                |"SetGiftcardTender" entfernt
+      -----------------------------------------------------------------------------------------------------------
+      18.05.2018  |EE                           |CLEANUP_EE           |C 5053261                |"WriteReceiptRoll1" entfernt
+                                                                                                |"SalespersonCheck" entfernt
+                                                                                                |"CustomerCounterRegister" entfernt
+                                                                                                |"OpenDrawerPassword" entfernt
+                                                                                                |"ContactCustomerSaleListFill" entfernt
+                                                                                                |"CheckPrintFinalReportCopy" entfernt
+                                                                                                |"VATFromItemCategory" entfernt
+                                                                                                |"CheckResetCustomer" entfernt
+                                                                                                |"CheckDeliveryNote" entfernt
+                                                                                                |"CashToSave" entfernt
+                                                                                                |"POSProcessCashToBank" entfernt
+                                                                                                |"RenumberReceiptRoll" entfernt
+                                                                                                |"DailyClosingPassword" entfernt
+                                                                                                |"ReceiptRetoureComplete" entfernt
+                                                                                                |"ReceiptRetoureScan" entfernt
+      -----------------------------------------------------------------------------------------------------------
+      22.05.2018  |MSC                          |CLEANUP_MSC          |                         |Entfernen von SELECTLATESTVERSION
+                                                                      |C 5053268                |Funktionen "ProcessCounting", "ReversalCounting"
+                                                                      |C 5053281                |Funktionen: "CheckInputField", "CheckButton", "CheckToolbar", "CheckOnCashCounting", "CheckOnTenderCounting",
+                                                                      |                         | "CheckReceiptReturn", "CheckSignPad", "CheckSelectionSale", "CheckCollectiveSale", "CheckMainWareItem",
+                                                                      |                         | "CheckNewCustomer", "CheckBreakEvent", "CheckDemoscopic", "CheckCustomerSale", "CheckOnlineReserve",
+                                                                      |                         | "POSFormRun", "POSFormOnOpen", "GetProcess", "GetProcessAndReceipt", "GetReceipt", "GetReceiptInfo2", "CaptionInit",
+                                                                      |                         | "ReceiptStart", "POSActivate"
+                                                                      |C 5053304                |Funktionen: "GetReceiptDataRetoure", "GetReceiptDataSelection", "RegisterSelectionSale", "GetCustomerInformation",
+                                                                      |                         | "GetCustomerSelections", "RegisterCashierBillStart", "RegisterCashierBillEnd", "GetChangeForCashier",
+                                                                      |                         | "GetCollectiveSaleData", "RegisterCollectiveSale", "GetReceiptLineCustomerSale", "GetReceiptDataInvoice",
+                                                                      |                         | "RegisterOnlineOrder", "GetEmployeePurchases"
+      -----------------------------------------------------------------------------------------------------------
+      25.05.2018  |os                           |CLEANUP_os           |T 5053253                |Captions Felder 31, 54, 55, 63, 64, 75, 238, 304, 1052, 1053, 1055, 1112, 1115, 1238, 1249 korrigiert
+      -----------------------------------------------------------------------------------------------------------
+      28.05.2018  |EE                           |CLEANUP_EE           |T 5053250                |Options "Print Line 1" - "Print Line 4" überarbeitet
+                                                                      |T 5053400                |Options "Print Line 1" - "Print Line 4" überarbeitet
+      -----------------------------------------------------------------------------------------------------------
+      25.06.2018  |MSC                          |CLEANUP_MSC          |C 5053250                |Fkt. "LockSession": Nicht mehr verwendete lokale Variablen entfernt
+      -----------------------------------------------------------------------------------------------------------
+      28.06.2018  |os                           |CLEANUP_os           |P 5053250, 5053251       |OnOpenPage - SELECTLATESTVERSION entfernt
+                                                                      |P 5053254, 5053255
+                                                                      |P 5053256, 5053258, 5053260, 5053261, 5053262, 5053263, 5053264, 5053268, 5053269, 5053273
+                                                                      |P 5053278, 5053279, 5053280, 5053281, 5053282, 5053283, 5053284, 5053285, 5053286, 5053287
+                                                                      |P 5053288, 5053289, 5053290, 5053291, 5053292, 5053296, 5053300, 5053301, 5053312, 5053313
+                                                                      |P 5053314, 5053315, 5053324, 5053335, 5053336, 5053338, 5053340, 5053341, 5053344, 5053345
+                                                                      |P 5053346, 5053347, 5053352, 5053370, 5053371, 5053382, 5053390, 5053396, 5053402, 5053410
+                                                                      |P 5053411, 5053412, 5053433, 5053434, 5053435, 5053442, 5053444, 5053446, 5053447, 5053450
+                                                                      |P 5053451, 5053452, 5053453, 5053454, 5053455, 5053456, 5053457, 5053458, 5053459, 5053460
+                                                                      |P 5053461, 5053462, 5053463, 5053464, 5053465, 5053466, 5053468, 5053469, 5053480, 5053481
+                                                                      |P 5053482, 5053483, 5053484, 5053485, 5053486, 5053487, 5053488, 5053600, 5053703, 5053720
+                                                                      |P 5053721, 5053722
+      -----------------------------------------------------------------------------------------------------------
+      09.07.2018  |EE                           |CLEANUP_EE           |C 5053281                |Funktion "WindowInit" entfernt
+                                                                                                |"POSDefine" -> Aufruf von "WindowInit" auskommentiert
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2018  |os                           |CLEANUP_os           |T 5053366                |Feld 303 Länge 20 --> 50
+                                                                      |T 5053490                |Feld 303 Länge 20 --> 50
+      -----------------------------------------------------------------------------------------------------------
+      20.07.2018  |os                           |CLEANUP_MSC          |                         |TableRelations & Code aus REPL-Tabellen entfernt
+                                                                      |T 5053400                |TableRelations entfernt für Feld 18
+                                                                      |T 5053401                |Funktionen "ResetCount", "CheckCashTender" entfernt
+                                                                      |T 5053413                |Trigger "OnInsert", "Code - OnValidate", "Code - OnLookup", "Position - OnValidate": Lokale Variablen entfernt
+                                                                      |                         |TableRelations entfernt, Felder: 1, 2
+                                                                      |T 5053414                |TableRelations entfernt, Felder: 17, 18
+                                                                      |                         |Trigger "Active - OnValidate": Lokale Variablen entfernt
+                                                                      |T 5053415                |TableRelations entfernt, Felder: 1, 17, 18
+                                                                      |                         |Trigger "POS Line Type - OnValidate", "Button No. - OnValidate": Lokale Variablen & Textkonstanten entfernt
+                                                                      |T 5053422                |Trigger "ISO Code - OnValidate": Textkonstanten entfernt
+                                                                      |T 5053425                |TableRelations entfernt für Feld 1700
+                                                                      |                         |Trigger "Account Subcategory Entry No. - OnValidate": Lokale Variablen entfernt
+                                                                      |T 5053426                |TableRelations entfernt für Feld 11
+                                                                      |                         |Trigger "Head Establishment - OnValidate", "GLN - OnValidate": Lokale Variablen & Textkonstanten entfernt
+                                                                      |T 5053428                |Trigger "GLN - OnValidate": Lokale Variablen entfernt
+                                                                      |T 5053429                |TableRelations entfernt, Felder: 110, 111, 112, 113
+                                                                      |T 5053441                |Feld 2: TableRelations & lokale Variablen entfernt
+                                                                      |T 5053446                |Trigger "Purchase Type - OnValidate", "Production BOM No. - OnValidate", "Order Tracking Policy - OnValidate": Lokale Variablen & Textkonstanten entfernt
+                                                                      |T 5053451                |Fkt. "CheckDelimiter" entfernt
+                                                                      |T 5053468              |LookupPageID, DrillDownPageID entfernt
+                                                                      |T 5053470              |Globale Variablen, Textkonstanten gelöscht
+                                                                      |T 5053472              |LookupPageID entfernt
+                                                              |                         |Feld 5079200 lokale Textkonstante OnValidate gelöscht
+                                                                      |T 5053481              |LookupPageID entfernt
+                                                              |                         |Felder 1, 17, 31, 32 TableRelation entfernt
+                                                                      |T 5053484                |Table OnInsert lokale Variable, Textkonstante gelöscht
+                                                                      |T 5053486              |LookupPageID, DrillDownPageID entfernt
+                                                              |                         |Globale Variablen gelöscht
+                                                              |                         |Felder 2, 3, 4 TableRelation entfernt
+                                                              |                         |Feld 3 lokale Variable OnValidate gelöscht
+                                                                      |T 5053487              |LookupPageID, DrillDownPageID entfernt
+                                                              |                         |Felder 3, 11, 21, 22, 23, 24, 25, 27, 28, 50, 52, 66, 67, 85, 172, 288, 480, 1200 TableRelation entfernt
+                                                              |                         |Felder 6, 27 lokale Variable OnLookup gelöscht
+                                                              |                         |Feld 37 lokale Variablen OnValidate gelöscht
+                                                                      |T 5053488              |Permissions, LookupPageID, DrillDownPageID entfernt
+                                                              |                         |Felder 9, 10, 11, 12, 15, 21, 22, 24, 25, 30, 31, 38, 41 TableRelation entfernt
+                                                              |                         |Feld 11 lokale Variable OnLookup gelöscht
+                                                                      |T 5053489              |Feld 1 TableRelation entfernt
+                                                                      |T 5053490              |LookupPageID, DrillDownPageID entfernt
+                                                              |                         |Felder 5, 100, 112, 116, 303 TableRelation entfernt
+                                                              |                         |Felder 100, 119 lokale Variable OnValidate gelöscht
+                                                                      |T 5053491              |Code OnValidate "Confirmed Quantity" gelöscht
+                                                              |                         |Felder 104, 105 TableRelation entfernt
+                                                              |                         |Table OnInsert; Felder 104, 105 lokale Variable OnValidate gelöscht
+                                                                      |T 5053492              |Sekundärschlüssel "Security Token" gelöscht
+                                                              |                         |Feld 7 TableRelation entfernt
+                                                                      |T 5053493              |Feld 3 TableRelation entfernt
+                                                                      |T 5053494              |Feld 3 lokale Variable OnValidate gelöscht
+                                                                      |T 5053497              |Feld 1 TableRelation entfernt
+      -----------------------------------------------------------------------------------------------------------
+      08.08.2018  |os                           |CLEANUP_os           |C 5053281                |Fkt. TotalReceipt --> GetReceipt entfernt
+      -----------------------------------------------------------------------------------------------------------
+      13.08.2018  |MSC                          |CLEANUP_MSC          |                         |Entfernen von SELECTLATESTVERSION
+                                                                      |C 5053306                |Fkt. "CheckCashierPOSStart"
+                                                                      |C 5053344                |Fkt. "Posting"
+      -----------------------------------------------------------------------------------------------------------
+      16.08.2018  |MSC                          |CLEANUP_MSC          |T 5053424                |Trigger "Type - OnValidate", "Deliver with In-Transit - OnValidate": Lokale Variablen entfernt
+                                                                      |T 5053425                |Feld 80 "Account Subcategory Entry No.": TableRelation entfernt
+                                                                      |T 5053426                |Trigger "GLN - OnValidate": Lokale Variablen entfernt
+                                                                      |T 5053446                |Felder 1700 "Default Deferral Template Code", 7300 "Warehouse Class Code": TableRelation entfernt
+                                                                      |T 5053472                |Trigger "ISO Code - OnValidate": Lokale Textkonstante entfernt
+                                                                      |T 5053496                |Felder 1 "Location", 2 "POS": TableRelation entfernt
+    }
+    END.
+  }
+}
+

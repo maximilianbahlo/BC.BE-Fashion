@@ -1,0 +1,51 @@
+﻿OBJECT Codeunit 5079455 AssemblyInfoPaneMgt. Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.05.19;
+    Time=11:51:12;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE LookupItem_FN@7(AsmLine_PT@1000 : Record 901;VAR IsHandled_P@5079201 : Boolean);
+    VAR
+      Item_LT@5079202 : Record 27;
+      IsHandled_L@5079200 : Boolean;
+    BEGIN
+      // beterna CLI 17.05.19 analog COD915
+      AsmLine_PT.TESTFIELD(Type,AsmLine_PT.Type::Item);
+      AsmLine_PT.TESTFIELD("No.");
+      GetItem_FN(AsmLine_PT,Item_LT);
+      Item_LT.OpenItemDetailsPage_FN(Item_LT);
+      IsHandled_P := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetItem_FN@24(AsmLine_PT@1000 : Record 901;VAR Item_PT@5079200 : Record 27) : Boolean;
+    BEGIN
+      // beterna CLI 17.05.19 analog COD915
+      WITH Item_PT DO BEGIN
+        IF (AsmLine_PT.Type <> AsmLine_PT.Type::Item) OR (AsmLine_PT."No." = '') THEN
+          EXIT(FALSE);
+
+        IF AsmLine_PT."No." <> "No." THEN
+          GET(AsmLine_PT."No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 17.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD915 ausgelagert
+    }
+    END.
+  }
+}
+

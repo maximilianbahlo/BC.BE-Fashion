@@ -1,0 +1,72 @@
+﻿OBJECT Page 5053397 POS Multiline Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.18;
+    Time=08:25:04;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Text;
+               ENU=Text;
+               DES=Text;
+               DEA=Text];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Text;
+                CaptionML=[DEU=Text;
+                           ENU=Text;
+                           DES=Text;
+                           DEA=Text];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=Text;
+                           ENU=Text;
+                           DES=Text;
+                           DEA=Text];
+                SourceExpr=Text_G;
+                Editable=IsEditable_G;
+                MultiLine=Yes }
+
+  }
+  CODE
+  {
+    VAR
+      Text_G@50000 : Text;
+      IsEditable_G@50001 : Boolean;
+
+    PROCEDURE Initialize@50003(Text_P@50000 : Text);
+    BEGIN
+      Initialize2(Text_P, FALSE);
+    END;
+
+    PROCEDURE Initialize2@50006(Text_P@50000 : Text;IsEditable_P@50001 : Boolean);
+    BEGIN
+      Text_G := Text_P;
+      IsEditable_G := IsEditable_P;
+    END;
+
+    PROCEDURE GetText@50004() : Text;
+    BEGIN
+      EXIT(Text_G);
+    END;
+
+    BEGIN
+    {
+
+      TC100250
+    }
+    END.
+  }
+}
+

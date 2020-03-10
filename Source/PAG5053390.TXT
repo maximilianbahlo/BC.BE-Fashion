@@ -1,0 +1,884 @@
+﻿OBJECT Page 5053390 POS Account Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:30:41;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Konten Schnellsuche;
+               ENU="POS Account Search ";
+               ESP=Cuentas Búsqueda Rápida;
+               FRA=Comptes Recherche rapide;
+               ITA=Conti Ricerca veloce;
+               DES=Konten Schnellsuche;
+               DEA=Konten Schnellsuche];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053340;
+    PageType=List;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+                 ResetFilter();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300050;  ;ActionContainer;
+                      Name=Test;
+                      ActionContainerType=ActionItems }
+      { 1117300049;1 ;Action    ;
+                      Name=Reset;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ResetFilter();
+                               END;
+                                }
+      { 1117300172;1 ;Action    ;
+                      Name=OpenCard;
+                      CaptionML=[DEU=Karte öffnen;
+                                 ENU=Open Card;
+                                 ESP=mapa abierto;
+                                 FRA=Ouvrir la carte;
+                                 ITA=mappa aperto;
+                                 DES=Karte öffnen;
+                                 DEA=Karte öffnen];
+                      RunObject=Page 5053370;
+                      RunPageLink=POS Document No.=FIELD(Field5053252);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300041;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           ESP=Filter;
+                           FRA=Filter;
+                           ITA=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 1117300043;2;Field  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location;
+                           ESP=ubicación de almacenamiento;
+                           FRA=emplacement de stockage;
+                           ITA=posizione di memorizzazione;
+                           DES=Lagerort;
+                           DEA=Lagerort];
+                SourceExpr=LocationFilter_G;
+                TableRelation=Location.Code;
+                OnValidate=VAR
+                             CashRegSet_LT@1117300000 : Record 5053250;
+                           BEGIN
+
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300052;2;Field  ;
+                CaptionML=[DEU=Kasse;
+                           ENU=Cash;
+                           ESP=caja;
+                           FRA=caisse;
+                           ITA=cassa;
+                           DES=Kasse;
+                           DEA=Kasse];
+                SourceExpr=POSFilter_G;
+                OnValidate=VAR
+                             CashRegSet_LT@1117300000 : Record 5053250;
+                           BEGIN
+
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           CashRegSet_LT@1117300000 : Record 5053250;
+                         BEGIN
+                           CashRegSet_LT.RESET;
+
+                           IF LocationFilter_G <> '' THEN
+                             CashRegSet_LT.SETFILTER(Location,LocationFilter_G)
+                           ELSE
+                             CashRegSet_LT.SETRANGE(Location);
+
+                           IF CashRegSet_LT.FINDSET() THEN BEGIN
+                             IF PAGE.RUNMODAL(5053261,CashRegSet_LT) = ACTION::LookupOK THEN BEGIN
+                               POSFilter_G := CashRegSet_LT.POS;
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300046;2;Field  ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           ESP=fecha;
+                           FRA=date;
+                           ITA=data;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=DateFilter_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300167;2;Field  ;
+                CaptionML=[DEU=Vorgang;
+                           ENU=Action;
+                           ESP=proceso;
+                           FRA=processus;
+                           ITA=processo;
+                           DES=Vorgang;
+                           DEA=Vorgang];
+                OptionCaptionML=[DEU=" ,Erlös,Zahlung,Differenz,Kassenbuch,Debitor,Sonstige";
+                                 ENU=" ,Sale,Payment,Difference,CAB,Customer,Other";
+                                 ESP=, Ingresos, pagos, diferencia, libro de caja, cliente, Otros;
+                                 FRA=, Revenu, paiement, la différence, livre de caisse, client, Autres;
+                                 ITA=, Entrate, il pagamento, differenza, libro cassa, clienti, Altro;
+                                 DES=" ,Erlös,Zahlung,Differenz,Kassenbuch,Debitor,Sonstige";
+                                 DEA=" ,Erlös,Zahlung,Differenz,Kassenbuch,Debitor,Sonstige"];
+                SourceExpr=Action_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300048;2;Field  ;
+                Lookup=Yes;
+                CaptionML=[DEU=Kontonr.;
+                           ENU=Account No.;
+                           ESP=Nº de cuenta.;
+                           FRA=N ° de compte.;
+                           ITA=Conto n.;
+                           DES=Kontonr.;
+                           DEA=Kontonr.];
+                SourceExpr=Account_G;
+                LookupPageID=G/L Account List;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+
+                OnLookup=VAR
+                           GLAccount_LT@1117300000 : Record 15;
+                         BEGIN
+                           GLAccount_LT.RESET;
+                           IF GLAccount_LT.FINDSET() THEN BEGIN
+                             IF PAGE.RUNMODAL(18,GLAccount_LT) = ACTION::LookupOK THEN BEGIN
+                               Account_G := GLAccount_LT."No.";
+                             END;
+                           END;
+
+                           SetPageFilter();
+                         END;
+                          }
+
+    { 1117300171;2;Field  ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount;
+                           ESP=cantidad;
+                           FRA=montant;
+                           ITA=importo;
+                           DES=Betrag;
+                           DEA=Betrag];
+                SourceExpr=AmountFilter_G;
+                OnValidate=BEGIN
+                             SetPageFilter();
+                           END;
+                            }
+
+    { 1117300051;1;Group  ;
+                Editable=false;
+                GroupType=Group }
+
+    { 1117300001;2;Group  ;
+                Name=Group;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 1117300002;3;Field  ;
+                SourceExpr="Journal Template Name" }
+
+    { 1117300003;3;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="Account Type" }
+
+    { 1117300005;3;Field  ;
+                SourceExpr="Account No." }
+
+    { 1117300006;3;Field  ;
+                SourceExpr="Posting Date" }
+
+    { 1117300007;3;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300008;3;Field  ;
+                SourceExpr="General Journal Doc. No." }
+
+    { 1117300009;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300010;3;Field  ;
+                SourceExpr="VAT %" }
+
+    { 1117300011;3;Field  ;
+                SourceExpr="Bal. Account No." }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300013;3;Field  ;
+                SourceExpr=Amount }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Debit Amount" }
+
+    { 1117300015;3;Field  ;
+                SourceExpr="Credit Amount" }
+
+    { 1117300016;3;Field  ;
+                SourceExpr="Amount (LCY)" }
+
+    { 1117300017;3;Field  ;
+                SourceExpr="Balance (LCY)" }
+
+    { 1117300018;3;Field  ;
+                SourceExpr="Currency Factor" }
+
+    { 1117300019;3;Field  ;
+                SourceExpr="Sales/Purch. (LCY)" }
+
+    { 1117300020;3;Field  ;
+                SourceExpr="Profit (LCY)" }
+
+    { 1117300021;3;Field  ;
+                SourceExpr="Inv. Discount (LCY)" }
+
+    { 1117300022;3;Field  ;
+                SourceExpr="Bill-to/Pay-to No." }
+
+    { 1117300023;3;Field  ;
+                SourceExpr="Posting Group" }
+
+    { 1117300024;3;Field  ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 1117300025;3;Field  ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 1117300026;3;Field  ;
+                SourceExpr="Salespers./Purch. Code" }
+
+    { 1117300027;3;Field  ;
+                SourceExpr="Source Code" }
+
+    { 1117300028;3;Field  ;
+                SourceExpr="System-Created Entry" }
+
+    { 1117300029;3;Field  ;
+                SourceExpr="On Hold" }
+
+    { 1117300030;3;Field  ;
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 1117300031;3;Field  ;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 1117300032;3;Field  ;
+                SourceExpr="Due Date" }
+
+    { 1117300033;3;Field  ;
+                SourceExpr="Pmt. Discount Date" }
+
+    { 1117300034;3;Field  ;
+                SourceExpr="Payment Discount %" }
+
+    { 1117300035;3;Field  ;
+                SourceExpr="Job No." }
+
+    { 1117300036;3;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300037;3;Field  ;
+                SourceExpr="VAT Amount" }
+
+    { 1117300038;3;Field  ;
+                SourceExpr="VAT Posting" }
+
+    { 1117300039;3;Field  ;
+                SourceExpr="Payment Terms Code" }
+
+    { 1117300040;3;Field  ;
+                SourceExpr="Applies-to ID" }
+
+    { 1117300042;3;Field  ;
+                SourceExpr="Business Unit Code" }
+
+    { 1117300044;3;Field  ;
+                SourceExpr="Journal Batch Name" }
+
+    { 1117300045;3;Field  ;
+                SourceExpr="Reason Code" }
+
+    { 1117300047;3;Field  ;
+                SourceExpr="Recurring Method" }
+
+    { 1117300053;3;Field  ;
+                SourceExpr="Expiration Date" }
+
+    { 1117300054;3;Field  ;
+                SourceExpr="Recurring Frequency" }
+
+    { 1117300055;3;Field  ;
+                SourceExpr="Allocated Amt. (LCY)" }
+
+    { 1117300056;3;Field  ;
+                SourceExpr="Gen. Posting Type" }
+
+    { 1117300057;3;Field  ;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 1117300058;3;Field  ;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 1117300059;3;Field  ;
+                SourceExpr="VAT Calculation Type" }
+
+    { 1117300060;3;Field  ;
+                SourceExpr="EU 3-Party Trade" }
+
+    { 1117300061;3;Field  ;
+                SourceExpr="Allow Application" }
+
+    { 1117300062;3;Field  ;
+                SourceExpr="Bal. Account Type";
+                Visible=false }
+
+    { 1117300063;3;Field  ;
+                SourceExpr="Bal. Gen. Posting Type";
+                Visible=false }
+
+    { 1117300064;3;Field  ;
+                SourceExpr="Bal. Gen. Bus. Posting Group";
+                Visible=false }
+
+    { 1117300065;3;Field  ;
+                SourceExpr="Bal. Gen. Prod. Posting Group";
+                Visible=false }
+
+    { 1117300066;3;Field  ;
+                SourceExpr="Bal. VAT Calculation Type";
+                Visible=false }
+
+    { 1117300067;3;Field  ;
+                SourceExpr="Bal. VAT %";
+                Visible=false }
+
+    { 1117300068;3;Field  ;
+                SourceExpr="Bal. VAT Amount";
+                Visible=false }
+
+    { 1117300069;3;Field  ;
+                SourceExpr="Bank Payment Type";
+                Visible=false }
+
+    { 1117300070;3;Field  ;
+                SourceExpr="VAT Base Amount";
+                Visible=false }
+
+    { 1117300071;3;Field  ;
+                SourceExpr="Bal. VAT Base Amount";
+                Visible=false }
+
+    { 1117300072;3;Field  ;
+                SourceExpr=Correction;
+                Visible=false }
+
+    { 1117300073;3;Field  ;
+                SourceExpr="Check Printed";
+                Visible=false }
+
+    { 1117300074;3;Field  ;
+                SourceExpr="Document Date";
+                Visible=false }
+
+    { 1117300075;3;Field  ;
+                SourceExpr="External Document No.";
+                Visible=false }
+
+    { 1117300076;3;Field  ;
+                SourceExpr="Source Type";
+                Visible=false }
+
+    { 1117300077;3;Field  ;
+                SourceExpr="Source No.";
+                Visible=false }
+
+    { 1117300078;3;Field  ;
+                SourceExpr="Posting No. Series";
+                Visible=false }
+
+    { 1117300079;3;Field  ;
+                SourceExpr="Tax Area Code";
+                Visible=false }
+
+    { 1117300080;3;Field  ;
+                SourceExpr="Tax Liable";
+                Visible=false }
+
+    { 1117300081;3;Field  ;
+                SourceExpr="Tax Group Code";
+                Visible=false }
+
+    { 1117300082;3;Field  ;
+                SourceExpr="Use Tax";
+                Visible=false }
+
+    { 1117300083;3;Field  ;
+                SourceExpr="Bal. Tax Area Code";
+                Visible=false }
+
+    { 1117300084;3;Field  ;
+                SourceExpr="Bal. Tax Liable";
+                Visible=false }
+
+    { 1117300085;3;Field  ;
+                SourceExpr="Bal. Tax Group Code";
+                Visible=false }
+
+    { 1117300086;3;Field  ;
+                SourceExpr="Bal. Use Tax";
+                Visible=false }
+
+    { 1117300087;3;Field  ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=false }
+
+    { 1117300088;3;Field  ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=false }
+
+    { 1117300089;3;Field  ;
+                SourceExpr="Bal. VAT Bus. Posting Group";
+                Visible=false }
+
+    { 1117300090;3;Field  ;
+                SourceExpr="Bal. VAT Prod. Posting Group";
+                Visible=false }
+
+    { 1117300091;3;Field  ;
+                SourceExpr="Additional-Currency Posting";
+                Visible=false }
+
+    { 1117300092;3;Field  ;
+                SourceExpr="FA Add.-Currency Factor";
+                Visible=false }
+
+    { 1117300093;3;Field  ;
+                SourceExpr="Source Currency Code";
+                Visible=false }
+
+    { 1117300094;3;Field  ;
+                SourceExpr="Source Currency Amount";
+                Visible=false }
+
+    { 1117300095;3;Field  ;
+                SourceExpr="Source Curr. VAT Base Amount";
+                Visible=false }
+
+    { 1117300096;3;Field  ;
+                SourceExpr="Source Curr. VAT Amount";
+                Visible=false }
+
+    { 1117300097;3;Field  ;
+                SourceExpr="VAT Base Discount %";
+                Visible=false }
+
+    { 1117300098;3;Field  ;
+                SourceExpr="VAT Amount (LCY)";
+                Visible=false }
+
+    { 1117300099;3;Field  ;
+                SourceExpr="VAT Base Amount (LCY)";
+                Visible=false }
+
+    { 1117300100;3;Field  ;
+                SourceExpr="Bal. VAT Amount (LCY)";
+                Visible=false }
+
+    { 1117300101;3;Field  ;
+                SourceExpr="Bal. VAT Base Amount (LCY)";
+                Visible=false }
+
+    { 1117300102;3;Field  ;
+                SourceExpr="Reversing Entry";
+                Visible=false }
+
+    { 1117300103;3;Field  ;
+                SourceExpr="Allow Zero-Amount Posting";
+                Visible=false }
+
+    { 1117300104;3;Field  ;
+                SourceExpr="Ship-to/Order Address Code";
+                Visible=false }
+
+    { 1117300105;3;Field  ;
+                SourceExpr="VAT Difference";
+                Visible=false }
+
+    { 1117300106;3;Field  ;
+                SourceExpr="Bal. VAT Difference";
+                Visible=false }
+
+    { 1117300107;3;Field  ;
+                SourceExpr="IC Partner Code";
+                Visible=false }
+
+    { 1117300108;3;Field  ;
+                SourceExpr="IC Direction";
+                Visible=false }
+
+    { 1117300109;3;Field  ;
+                SourceExpr="IC Partner G/L Acc. No.";
+                Visible=false }
+
+    { 1117300110;3;Field  ;
+                SourceExpr="IC Partner Transaction No.";
+                Visible=false }
+
+    { 1117300111;3;Field  ;
+                SourceExpr="Sell-to/Buy-from No.";
+                Visible=false }
+
+    { 1117300112;3;Field  ;
+                SourceExpr="VAT Registration No.";
+                Visible=false }
+
+    { 1117300113;3;Field  ;
+                SourceExpr="Country/Region Code";
+                Visible=false }
+
+    { 1117300114;3;Field  ;
+                SourceExpr=Prepayment;
+                Visible=false }
+
+    { 1117300115;3;Field  ;
+                SourceExpr="Financial Void";
+                Visible=false }
+
+    { 1117300116;3;Field  ;
+                SourceExpr="Dimension Set ID";
+                Visible=false }
+
+    { 1117300117;3;Field  ;
+                SourceExpr="Credit Card No.";
+                Visible=false }
+
+    { 1117300118;3;Field  ;
+                SourceExpr="Job Task No.";
+                Visible=false }
+
+    { 1117300119;3;Field  ;
+                SourceExpr="Job Unit Price (LCY)";
+                Visible=false }
+
+    { 1117300120;3;Field  ;
+                SourceExpr="Job Total Price (LCY)";
+                Visible=false }
+
+    { 1117300121;3;Field  ;
+                SourceExpr="Job Quantity";
+                Visible=false }
+
+    { 1117300122;3;Field  ;
+                SourceExpr="Job Unit Cost (LCY)";
+                Visible=false }
+
+    { 1117300123;3;Field  ;
+                SourceExpr="Job Line Discount %";
+                Visible=false }
+
+    { 1117300124;3;Field  ;
+                SourceExpr="Job Line Disc. Amount (LCY)";
+                Visible=false }
+
+    { 1117300125;3;Field  ;
+                SourceExpr="Job Unit Of Measure Code";
+                Visible=false }
+
+    { 1117300126;3;Field  ;
+                SourceExpr="Job Line Type";
+                Visible=false }
+
+    { 1117300127;3;Field  ;
+                SourceExpr="Job Unit Price";
+                Visible=false }
+
+    { 1117300128;3;Field  ;
+                SourceExpr="Job Total Price";
+                Visible=false }
+
+    { 1117300129;3;Field  ;
+                SourceExpr="Job Unit Cost";
+                Visible=false }
+
+    { 1117300130;3;Field  ;
+                SourceExpr="Job Total Cost";
+                Visible=false }
+
+    { 1117300131;3;Field  ;
+                SourceExpr="Job Line Discount Amount";
+                Visible=false }
+
+    { 1117300132;3;Field  ;
+                SourceExpr="Job Line Amount";
+                Visible=false }
+
+    { 1117300133;3;Field  ;
+                SourceExpr="Job Total Cost (LCY)";
+                Visible=false }
+
+    { 1117300134;3;Field  ;
+                SourceExpr="Job Line Amount (LCY)";
+                Visible=false }
+
+    { 1117300135;3;Field  ;
+                SourceExpr="Job Currency Factor";
+                Visible=false }
+
+    { 1117300136;3;Field  ;
+                SourceExpr="Job Currency Code";
+                Visible=false }
+
+    { 1117300137;3;Field  ;
+                SourceExpr="Job Planning Line No.";
+                Visible=false }
+
+    { 1117300138;3;Field  ;
+                SourceExpr="Job Remaining Qty.";
+                Visible=false }
+
+    { 1117300139;3;Field  ;
+                SourceExpr="Campaign No.";
+                Visible=false }
+
+    { 1117300140;3;Field  ;
+                SourceExpr="Prod. Order No.";
+                Visible=false }
+
+    { 1117300141;3;Field  ;
+                SourceExpr="FA Posting Date";
+                Visible=false }
+
+    { 1117300142;3;Field  ;
+                SourceExpr="FA Posting Type";
+                Visible=false }
+
+    { 1117300143;3;Field  ;
+                SourceExpr="Depreciation Book Code";
+                Visible=false }
+
+    { 1117300144;3;Field  ;
+                SourceExpr="Salvage Value";
+                Visible=false }
+
+    { 1117300145;3;Field  ;
+                SourceExpr="No. of Depreciation Days";
+                Visible=false }
+
+    { 1117300146;3;Field  ;
+                SourceExpr="Depr. until FA Posting Date";
+                Visible=false }
+
+    { 1117300147;3;Field  ;
+                SourceExpr="Depr. Acquisition Cost";
+                Visible=false }
+
+    { 1117300148;3;Field  ;
+                SourceExpr="Maintenance Code";
+                Visible=false }
+
+    { 1117300149;3;Field  ;
+                SourceExpr="Insurance No.";
+                Visible=false }
+
+    { 1117300150;3;Field  ;
+                SourceExpr="Budgeted FA No.";
+                Visible=false }
+
+    { 1117300151;3;Field  ;
+                SourceExpr="Duplicate in Depreciation Book";
+                Visible=false }
+
+    { 1117300152;3;Field  ;
+                SourceExpr="Use Duplication List";
+                Visible=false }
+
+    { 1117300153;3;Field  ;
+                SourceExpr="FA Reclassification Entry";
+                Visible=false }
+
+    { 1117300154;3;Field  ;
+                SourceExpr="FA Error Entry No.";
+                Visible=false }
+
+    { 1117300155;3;Field  ;
+                SourceExpr="Index Entry";
+                Visible=false }
+
+    { 1117300156;3;Field  ;
+                SourceExpr="Source Line No.";
+                Visible=false }
+
+    { 1117300157;3;Field  ;
+                SourceExpr=Comment;
+                Visible=false }
+
+    { 1117300158;3;Field  ;
+                SourceExpr=Location }
+
+    { 1117300159;3;Field  ;
+                SourceExpr=POS }
+
+    { 1117300160;3;Field  ;
+                SourceExpr="POS Document No." }
+
+    { 1117300161;3;Field  ;
+                SourceExpr=ActionType }
+
+    { 1117300166;3;Field  ;
+                SourceExpr=Transferred }
+
+    { 1117300170;1;Group  ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 1117300169;2;Group  ;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 1117300168;3;Field  ;
+                CaptionML=[DEU=Summe Betrag;
+                           ENU=Sum Amount;
+                           ESP=cantidad total;
+                           FRA=montant total;
+                           ITA=importo totale;
+                           DES=Summe Betrag;
+                           DEA=Summe Betrag];
+                SourceExpr=Sum_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      DateFilter_G@1117300003 : Text[30];
+      LocationFilter_G@1117300002 : Text;
+      POSFilter_G@1117300001 : Text;
+      AmountFilter_G@1117300007 : Text;
+      Action_G@1117300004 : ' ,Sale,Payment,Diff,CAB,Customer,Other';
+      TextManagement_GC@1117300005 : Codeunit 41;
+      Account_G@1117300000 : Text;
+      Sum_G@1117300006 : Decimal;
+
+    PROCEDURE SetPageFilter@1117300001();
+    VAR
+      POSReceipt_L@1117300000 : Record 5053252;
+    BEGIN
+      RESET();
+
+      TextManagement_GC.MakeDateFilter(DateFilter_G);
+      IF DateFilter_G <> '' THEN
+        SETFILTER("Posting Date",DateFilter_G)
+      ELSE
+        SETRANGE("Posting Date");
+
+      IF LocationFilter_G <> '' THEN
+        SETFILTER(Location,LocationFilter_G)
+      ELSE
+        SETRANGE(Location);
+
+      IF POSFilter_G <> '' THEN
+        SETFILTER(POS,POSFilter_G)
+      ELSE
+        SETRANGE(POS);
+
+      IF Account_G <> '' THEN
+        SETFILTER("Account No.",Account_G)
+      ELSE
+        SETRANGE("Account No.");
+
+      IF AmountFilter_G <> '' THEN
+        SETFILTER(Amount,AmountFilter_G)
+      ELSE
+        SETRANGE(Amount);
+
+
+      CASE Action_G OF
+        Action_G::Sale : SETRANGE(ActionType,ActionType::"1");
+        Action_G::Payment : SETRANGE(ActionType,ActionType::"2");
+        Action_G::Diff : SETRANGE(ActionType,ActionType::"3");
+        Action_G::CAB : SETRANGE(ActionType,ActionType::"4");
+        Action_G::Customer : SETRANGE(ActionType,ActionType::"5");
+        Action_G::Other : SETRANGE(ActionType,ActionType::"6");
+        ELSE
+          SETRANGE(ActionType);
+      END;
+
+      CalcSum();
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ResetFilter@1117300000();
+    BEGIN
+      DateFilter_G := '';
+      LocationFilter_G := '';
+      CLEAR(Action_G);
+      POSFilter_G := '';
+      CLEAR(Account_G);
+      SetPageFilter();
+      CLEAR(AmountFilter_G);
+    END;
+
+    PROCEDURE CalcSum@1117300002();
+    BEGIN
+      CLEAR(Sum_G);
+
+      IF FINDSET THEN BEGIN
+        REPEAT
+          Sum_G += "Amount (LCY)";
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

@@ -202,9 +202,9 @@
                                                    CaptionML=[DEU=Inaktiv;
                                                               ENU=Inactive] }
     { 42  ;   ;Payment Total (LCY) ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157897.Field57 WHERE (Field1=FIELD(Journal Template Name Filter),
-                                                                                               Field2=FIELD(Journal Batch Name Filter),
-                                                                                               Field32=FIELD(Code)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Line"."Pmt. Amount (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name Filter),
+                                                                                                                          Journal Batch Name=FIELD(Journal Batch Name Filter),
+                                                                                                                          Payment Type Code=FIELD(Code)));
                                                    CaptionML=[DEU=Zahlungssumme (MW);
                                                               ENU=Payment Total (LCY)];
                                                    Editable=No }
@@ -241,8 +241,8 @@
                                                    CaptionML=[DEU=Weisungsschlüssel werden ausgewertet;
                                                               ENU=Instruction Codes are evaluated];
                                                    Editable=No }
-    { 49  ;   ;Default Instruction Code;Code10    ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(Code));
+    { 49  ;   ;Default Instruction Code;Code10    ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(Code));
                                                    OnValidate=BEGIN
                                                                 IF "Default Instruction Code" <> '' THEN
                                                                   TESTFIELD("Instruction Codes Evaluated",TRUE);
@@ -252,9 +252,9 @@
                                                    CaptionML=[DEU=Vorgabe Weisungsschlüssel;
                                                               ENU=Default Instruction Code] }
     { 50  ;   ;No. of Payment Heads;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157896 WHERE (Field28=FIELD(Journal Template Name Filter),
-                                                                                         Field30=FIELD(Journal Batch Name Filter),
-                                                                                         Field25=FIELD(Code)));
+                                                   CalcFormula=Count("OPP Payment Proposal Head" WHERE (Gen. Journal Template=FIELD(Journal Template Name Filter),
+                                                                                                        Gen. Journal Batch=FIELD(Journal Batch Name Filter),
+                                                                                                        Payment Type Code=FIELD(Code)));
                                                    CaptionML=[DEU=Anzahl Zahlungsköpfe;
                                                               ENU=No. of Payment Heads];
                                                    Editable=No }

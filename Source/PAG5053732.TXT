@@ -1,0 +1,67 @@
+﻿OBJECT Page 5053732 Tax Free Setup List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.18;
+    Time=15:11:55;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Tax-Free Einrichtung;
+               ENU=Tax-free setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053735;
+    PageType=List;
+    CardPageID=Tax Free Setup Card;
+    OnOpenPage=BEGIN
+
+                 IF ISEMPTY THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 50000;2  ;Field     ;
+                SourceExpr=POS }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Allowed }
+
+    { 50001;2  ;Field     ;
+                SourceExpr=Provider }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Send Retries" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100022
+      TC100309
+    }
+    END.
+  }
+}
+

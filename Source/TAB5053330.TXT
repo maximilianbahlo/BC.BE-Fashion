@@ -1,0 +1,121 @@
+﻿OBJECT Table 5053330 POS Ereceipt Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS E-Receipt Log;
+               ENU=POS E-Receipt Log;
+               ESP=TPV E-Tiquet log;
+               FRA=Caisse E-Réception registre;
+               ITA=POS E-Ricevuta protocollo;
+               DES=POS E-Receipt Log;
+               DEA=POS E-Receipt Log];
+    LookupPageID=Page5053331;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilen Nr.;
+                                                              ENU=Line No.;
+                                                              ESP=Línea no.;
+                                                              FRA=Ligne no.;
+                                                              ITA=Linea n.;
+                                                              DES=Zeilen Nr.;
+                                                              DEA=Zeilen Nr.] }
+    { 4   ;   ;Recipient           ;Text250       ;CaptionML=[DEU=Empfänger;
+                                                              ENU=Recipient;
+                                                              ESP=Receptor;
+                                                              FRA=Récepteur;
+                                                              ITA=Ricevitore;
+                                                              DES=Empfänger;
+                                                              DEA=Empfänger] }
+    { 5   ;   ;Created Date        ;Date          ;CaptionML=[DEU=Erstellt Datum;
+                                                              ENU=Created Date;
+                                                              ESP=fecha de creación;
+                                                              FRA=date de création;
+                                                              ITA=data creato;
+                                                              DES=Erstellt Datum;
+                                                              DEA=Erstellt Datum] }
+    { 6   ;   ;Created Time        ;Time          ;CaptionML=[DEU=Erstellt Uhrzeit;
+                                                              ENU=Created Time;
+                                                              ESP=Hora de creación;
+                                                              FRA=Temps créé;
+                                                              ITA=Tempo creato;
+                                                              DES=Erstellt Uhrzeit;
+                                                              DEA=Erstellt Uhrzeit] }
+    { 7   ;   ;Receipt Location    ;Code10        ;CaptionML=[DEU=Bon Lagerort;
+                                                              ENU=Receipt Location;
+                                                              ESP=Recibo Ubicación;
+                                                              FRA=Bon Site;
+                                                              ITA=Scontrino Ubicazione;
+                                                              DES=Bon Lagerort;
+                                                              DEA=Bon Lagerort] }
+    { 8   ;   ;Receipt POS         ;Code10        ;CaptionML=[DEU=Bon Kasse;
+                                                              ENU=Receipt POS;
+                                                              ESP=Recibo TPV;
+                                                              FRA=Bon caisse;
+                                                              ITA=Scontrino POS;
+                                                              DES=Bon Kasse;
+                                                              DEA=Bon Kasse] }
+    { 9   ;   ;Receipt Process No. ;Integer       ;CaptionML=[DEU=Bon Vorgangs Nr.;
+                                                              ENU=Receipt Process No.;
+                                                              ESP=Recibo Nº proceso TPV;
+                                                              FRA=Bon Nº processus caisse;
+                                                              ITA=Scontrino Processo POS num.;
+                                                              DES=Bon Vorgangs Nr.;
+                                                              DEA=Bon Vorgangs Nr.] }
+    { 10  ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 20  ;   ;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 21  ;   ;Language Code       ;Code10        ;CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code;
+                                                              ESP=Código idioma;
+                                                              FRA=Code langue;
+                                                              ITA=Codice lingua;
+                                                              DES=Sprachcode;
+                                                              DEA=Sprachcode] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

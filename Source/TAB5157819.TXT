@@ -73,17 +73,17 @@
                                                    CaptionML=[DEU=Zuständigkeitseinheit;
                                                               ENU=Responsibility Center] }
     { 17  ;   ;No. of Log Entries  ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157820 WHERE (Field4=FIELD(Entry No.)));
+                                                   CalcFormula=Count("OPP Payment Transaction Entry" WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Anzahl Meldungen;
                                                               ENU=No. of Log Entries];
                                                    Editable=No }
     { 18  ;   ;Assigned Amount     ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157820.Field12 WHERE (Field4=FIELD(Entry No.)));
+                                                   CalcFormula=Sum("OPP Payment Transaction Entry".Amount WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Zugeordneter Betrag;
                                                               ENU=Assigned Amount];
                                                    Editable=No }
     { 19  ;   ;Assigned Amount (LCY);Decimal      ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157820.Field13 WHERE (Field4=FIELD(Entry No.)));
+                                                   CalcFormula=Sum("OPP Payment Transaction Entry"."Amount (LCY)" WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Zugeordneter Betrag (MW);
                                                               ENU=Assigned Amount (LCY)];
                                                    Editable=No }

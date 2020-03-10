@@ -214,7 +214,7 @@
                                BEGIN
                                  IF PmtImportLine2.GET("OPP Pmt. Import Entry No.") THEN BEGIN
                                    PmtImportLine2.SETRECFILTER;
-                                   PAGE.RUNMODAL(PAGE::Page5157820,PmtImportLine2);
+                                   PAGE.RUNMODAL(PAGE::"OPP Pmt. Import Line",PmtImportLine2);
                                  END;
                                END;
                                 }
@@ -613,8 +613,8 @@
     { 5157818;2;Part      ;
                 Name=AllVend;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field36,Field3,Field62)
-                            WHERE(Field36=CONST(Yes));
+                SubPageView=SORTING(Open,Vendor No.,Document Date)
+                            WHERE(Open=CONST(Yes));
                 PagePartID=Page5157805;
                 ProviderID=4;
                 Visible=AllVendVisible;
@@ -623,8 +623,8 @@
     { 5157802;2;Part      ;
                 Name=AllCust;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field36,Field3,Field62)
-                            WHERE(Field36=CONST(Yes));
+                SubPageView=SORTING(Open,Customer No.,Document Date)
+                            WHERE(Open=CONST(Yes));
                 PagePartID=Page5157804;
                 ProviderID=4;
                 Visible=AllCustVisible;
@@ -633,7 +633,7 @@
     { 5157805;2;Part      ;
                 Name=OpenGL;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field3,Field4);
+                SubPageView=SORTING(G/L Account No.,Posting Date);
                 PagePartID=Page5157809;
                 ProviderID=4;
                 Visible=OpenGLVisible;
@@ -642,7 +642,7 @@
     { 5157809;2;Part      ;
                 Name=ReasonForTransfer2;
                 ApplicationArea=#All;
-                SubPageLink=Field1=FIELD(OPP Pmt. Import Entry No.);
+                SubPageLink=Entry No.=FIELD(OPP Pmt. Import Entry No.);
                 PagePartID=Page5157998;
                 PartType=Page }
 

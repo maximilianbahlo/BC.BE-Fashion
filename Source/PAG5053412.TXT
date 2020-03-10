@@ -1,0 +1,85 @@
+﻿OBJECT Page 5053412 POS Sale Activity Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:32:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassen Verkaufsaktivitäten Karte;
+               ENU=POS Sale Activity Card;
+               ESP=Ficha actividades Taquilla;
+               FRA=Box Carte d'activité de bureau;
+               ITA=Box carta di attività d'ufficio;
+               DES=Kassen Verkaufsaktivitäten Karte;
+               DEA=Kassen Verkaufsaktivitäten Karte];
+    SourceTable=Table5053395;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item Category Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Item Category Description#" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Fix Price" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Starting Date" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Ending Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Discount %" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Discount Text" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Print Discount Text" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Discount Reason" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

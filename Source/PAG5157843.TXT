@@ -67,8 +67,8 @@
                                  ENU=Statistics];
                       ApplicationArea=#All;
                       RunObject=Page 5157848;
-                      RunPageLink=Field1=FIELD(Type),
-                                  Field2=FIELD(No.);
+                      RunPageLink=Type=FIELD(Type),
+                                  No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process }

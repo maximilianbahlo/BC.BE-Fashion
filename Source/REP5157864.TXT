@@ -140,7 +140,7 @@
 
                                   CLEAR(URL_Ass);
                                   RecRef.GETTABLE("OPP Association");
-                                  URL_Ass := OPPTriggerMgt.GenerateHyperlink(FORMAT(RecRef.RECORDID,0,10),PAGE::Page5157843);
+                                  URL_Ass := OPPTriggerMgt.GenerateHyperlink(FORMAT(RecRef.RECORDID,0,10),PAGE::"OPP Association Card");
                                 END;
 
                OnPostDataItem=BEGIN

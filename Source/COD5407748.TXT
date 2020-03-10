@@ -1,0 +1,52 @@
+﻿OBJECT Codeunit 5407748 C_5776_WhseDocumentPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.19;
+    Time=14:40:17;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5776,OnBeforePrintRcptHeader_FN)]
+    LOCAL PROCEDURE OnBeforePrintRcptHeader_FN@5079201(VAR RcptHeader@5079200 : Record 7316;VAR IsHandled@5079201 : Boolean);
+    VAR
+      WhseDocumentPrintFunctions_LC@5079202 : Codeunit 5079450;
+    BEGIN
+      // beterna CLI 10.05.19
+      WhseDocumentPrintFunctions_LC.PrintRcptHeader_FN(RcptHeader,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,5776,OnBeforePrintPostedRcptHeader_FN)]
+    LOCAL PROCEDURE OnBeforePrintPostedRcptHeader_FN@5079202(VAR PostedRcptHeader@5079200 : Record 7318;VAR IsHandled@5079201 : Boolean);
+    VAR
+      WhseDocumentPrintFunctions_LC@5079202 : Codeunit 5079450;
+    BEGIN
+      // beterna CLI 10.05.19
+      WhseDocumentPrintFunctions_LC.PrintPostedRcptHeader_FN(PostedRcptHeader,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,5776,OnBeforePrintPostedShptHeader_FN)]
+    LOCAL PROCEDURE OnBeforePrintPostedShptHeader_FN@5079203(VAR PostedShptHeader@5079200 : Record 7322;VAR IsHandled@5079201 : Boolean);
+    VAR
+      WhseDocumentPrintFunctions_LC@5079202 : Codeunit 5079450;
+    BEGIN
+      // beterna CLI 10.05.19
+      WhseDocumentPrintFunctions_LC.PrintPostedShptHeader_FN(PostedShptHeader,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 10.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5776 ausgelagert
+    }
+    END.
+  }
+}
+

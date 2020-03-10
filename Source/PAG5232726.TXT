@@ -1,0 +1,69 @@
+﻿OBJECT Page 5232726 Ship. Agent own Authentication
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Labels - eigene Anmeldung;
+               ENU=Ship. Agent own Authentication];
+    SourceTable=Table5232721;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 63000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 63001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 63002;2  ;Field     ;
+                SourceExpr="Interface Type" }
+
+    { 63003;2  ;Field     ;
+                SourceExpr="Own Auth. Type" }
+
+    { 63004;2  ;Field     ;
+                SourceExpr="Own Auth. Code" }
+
+    { 63008;2  ;Field     ;
+                SourceExpr="UPS Shipper No." }
+
+    { 63005;2  ;Field     ;
+                SourceExpr="UPS Access License No." }
+
+    { 63007;2  ;Field     ;
+                SourceExpr="UPS User ID" }
+
+    { 63009;2  ;Field     ;
+                SourceExpr="UPS Password" }
+
+    { 63012;2  ;Field     ;
+                SourceExpr="UPS Test Shipper No." }
+
+    { 63006;2  ;Field     ;
+                SourceExpr="UPS Test Access License No." }
+
+    { 63010;2  ;Field     ;
+                SourceExpr="UPS Test User ID" }
+
+    { 63011;2  ;Field     ;
+                SourceExpr="UPS Test Password" }
+
+    { 63013;2  ;Field     ;
+                SourceExpr="UPS negotiated Rates" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

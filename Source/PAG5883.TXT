@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN8.02;
   }
   PROPERTIES
   {
@@ -12,9 +12,22 @@
                ENU=Posted Phys. Invt. Order];
     ApplicationArea=#Warehouse;
     InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5879;
     PageType=Document;
-    UsageCategory=History;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -203,8 +216,15 @@
   }
   CODE
   {
+    VAR
+      PrintDocumentComfort@1140001 : Codeunit 5005396;
 
     BEGIN
+    {
+      Fashion INV
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005358) ⁿbernommen
+    }
     END.
   }
 }

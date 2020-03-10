@@ -1,0 +1,116 @@
+﻿OBJECT Table 5079213 Size Run Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Größengang Gruppe;
+               ENU=Size Run Group];
+    LookupPageID=Page5079372;
+    DrillDownPageID=Page5079372;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CalledBySizeRun_G@5079200 : Code[10];
+
+    PROCEDURE CheckSizeRunGroup@1117300000(SizeRunGroup_PT@1117300000 : Record 5079213;VAR SizesAssignedTemp_PT@1117300003 : Record 5079208);
+    VAR
+      SizeRunsTotal_LT@1117300001 : Record 5079205;
+      SizesAssigned_LT@1117300002 : Record 5079208;
+      EndLoop_L@1117300005 : Boolean;
+      EndLoopComp_L@1117300006 : Boolean;
+      Text001_L@1117300007 : TextConst 'DEU=%1 %2 ist inkonsistent.;ENU=%1 %2 is not consistent.';
+    BEGIN
+      SizeRunsTotal_LT.RESET;
+      SizeRunsTotal_LT.SETRANGE("Size Run Group",SizeRunGroup_PT.Code);
+
+      IF CalledBySizeRun_G <> '' THEN
+        SizeRunsTotal_LT.SETFILTER(Code,'<>%1',CalledBySizeRun_G);
+
+      IF SizeRunsTotal_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SizesAssigned_LT.RESET;
+          SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+          SizesAssigned_LT.SETRANGE("Size Run",SizeRunsTotal_LT.Code);
+          IF SizesAssigned_LT.FIND('-') THEN BEGIN
+            SizesAssignedTemp_PT.RESET;
+            SizesAssignedTemp_PT.SETCURRENTKEY("Size Run",Sequence,Size);
+            SizesAssignedTemp_PT.FIND('-');
+            REPEAT
+              IF SizesAssigned_LT.Size <> SizesAssignedTemp_PT.Size THEN
+                ERROR(Text001_L,SizeRunGroup_PT.TABLECAPTION,SizeRunGroup_PT.Code);
+              EndLoop_L := SizesAssigned_LT.NEXT = 0;
+              EndLoopComp_L := SizesAssignedTemp_PT.NEXT = 0;
+            UNTIL EndLoop_L OR EndLoopComp_L;
+            IF EndLoop_L <> EndLoopComp_L THEN
+              ERROR(Text001_L,SizeRunGroup_PT.TABLECAPTION,SizeRunGroup_PT.Code);
+          END;
+        UNTIL SizeRunsTotal_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateSizesAssignedComp@1117300001(VAR SizesAssignedTemp_PT@1117300000 : Record 5079208;SizeRunCode_P@1117300001 : Code[10]);
+    VAR
+      SizesAssigned_LT@1117300002 : Record 5079208;
+    BEGIN
+      SizesAssigned_LT.RESET;
+      SizesAssigned_LT.SETRANGE("Size Run",SizeRunCode_P);
+      IF SizesAssigned_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SizesAssignedTemp_PT.INIT;
+          SizesAssignedTemp_PT.TRANSFERFIELDS(SizesAssigned_LT);
+          SizesAssignedTemp_PT.INSERT;
+        UNTIL SizesAssigned_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE AlterSizesAssignedComp@1117300002(VAR SizesAssignedTemp_PT@1117300000 : Record 5079208;CurrentSizesAssigned_PT@1117300003 : Record 5079208;AlterationType_P@1117300004 : 'insert,modify,delete');
+    BEGIN
+      CASE AlterationType_P OF
+        AlterationType_P::insert : BEGIN
+          SizesAssignedTemp_PT.INIT;
+          SizesAssignedTemp_PT.TRANSFERFIELDS(CurrentSizesAssigned_PT);
+          SizesAssignedTemp_PT.INSERT;
+        END;
+        AlterationType_P::modify : BEGIN
+          SizesAssignedTemp_PT.GET(CurrentSizesAssigned_PT."Size Run",CurrentSizesAssigned_PT.Size);
+          SizesAssignedTemp_PT.TRANSFERFIELDS(CurrentSizesAssigned_PT);
+          SizesAssignedTemp_PT.MODIFY;
+        END;
+        AlterationType_P::delete : BEGIN
+          SizesAssignedTemp_PT.GET(CurrentSizesAssigned_PT."Size Run",CurrentSizesAssigned_PT.Size);
+          SizesAssignedTemp_PT.DELETE;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetCalledBySizeRun@1117300003(SizeRunCode_P@1117300000 : Code[10]);
+    BEGIN
+      CalledBySizeRun_G := SizeRunCode_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

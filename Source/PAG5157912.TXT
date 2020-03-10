@@ -14,7 +14,7 @@
     SourceTable=Table5157912;
     PageType=ListPlus;
     UsageCategory=Administration;
-    CardPageID=Page5157951;
+    CardPageID=OPP Pmt. Sch. Ord. Bank Card;
     ActionList=ACTIONS
     {
       { 5157814 ;    ;ActionContainer;

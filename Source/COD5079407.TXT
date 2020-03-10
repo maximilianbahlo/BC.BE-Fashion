@@ -1,0 +1,147 @@
+﻿OBJECT Codeunit 5079407 Item Journal Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.05.19;
+    Time=11:46:22;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CopyFromSalesLineToItemJrnlLine_FN@5079200(VAR ItemJournalLine_PT@5079200 : Record 83;SalesLine_PT@5079201 : Record 37);
+    VAR
+      BEWarehouseSetup_LT@5079202 : Record 5232650;
+    BEGIN
+      // beterna CLI 12.10.2018
+      // FN-Felder füllen in CopyFromSalesLine().
+      WITH ItemJournalLine_PT DO BEGIN
+        "VAT Prod. Posting Group" := SalesLine_PT."VAT Prod. Posting Group";
+        "Whse. Source Code" := SalesLine_PT."Sell-to Customer No.";
+
+        // FN WHS
+        BEWarehouseSetup_LT.GET;
+        IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
+          "Whse. Source Type" := DATABASE::"Sales Line";
+          "Whse. Source Subtype" := SalesLine_PT."Document Type";
+          "Whse. Source No." := SalesLine_PT."Document No.";
+          "Whse. Source Line No." := SalesLine_PT."Line No.";
+          "Whse. Source Subline No." := 0;
+          CASE SalesLine_PT."Document Type" OF
+            SalesLine_PT."Document Type"::Order :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Order";
+            SalesLine_PT."Document Type"::Invoice :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Invoice";
+            SalesLine_PT."Document Type"::"Credit Memo" :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Credit Memo";
+            SalesLine_PT."Document Type"::"Return Order" :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Return Order";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CopyFromPurchLineToItemJrnlLine_FN@5079201(VAR ItemJournalLine_PT@5079201 : Record 83;PurchLine_PT@5079200 : Record 39);
+    VAR
+      BEWarehouseSetup_LT@5079202 : Record 5232650;
+    BEGIN
+      // beterna CLI 12.10.2018
+      // FN-Felder füllen in CopyFromPurchLine().
+      WITH ItemJournalLine_PT DO BEGIN
+        "VAT Prod. Posting Group" := PurchLine_PT."VAT Prod. Posting Group";
+
+        // FN WHS
+        BEWarehouseSetup_LT.GET;
+        IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
+          "Whse. Source Type" := DATABASE::"Purchase Line";
+          "Whse. Source Subtype" := PurchLine_PT."Document Type";
+          "Whse. Source No." := PurchLine_PT."Document No.";
+          "Whse. Source Line No." := PurchLine_PT."Line No.";
+          "Whse. Source Subline No." := 0;
+          CASE PurchLine_PT."Document Type" OF
+            PurchLine_PT."Document Type"::Order :
+              "Whse. Source Document" := "Whse. Source Document"::"P. Order";
+            PurchLine_PT."Document Type"::Invoice :
+              "Whse. Source Document" := "Whse. Source Document"::"P. Invoice";
+            PurchLine_PT."Document Type"::"Credit Memo" :
+              "Whse. Source Document" := "Whse. Source Document"::"P. Credit Memo";
+            PurchLine_PT."Document Type"::"Return Order" :
+              "Whse. Source Document" := "Whse. Source Document"::"P. Return Order";
+          END;
+          "Whse. Source Code" := PurchLine_PT."Buy-from Vendor No.";
+        END;
+      END;
+    END;
+
+    PROCEDURE CopyFromOrigValueEntryToItemJnlLine_FN@5079203(VAR ItemJnlLine_PT@5079201 : Record 83;ValueEntry_PT@5079200 : Record 5802);
+    BEGIN
+      // beterna CLI 03.04.2019
+      // FN-Felder füllen
+      WITH ValueEntry_PT DO BEGIN
+        ItemJnlLine_PT.Colour := Colour;
+        ItemJnlLine_PT."Size Run" := "Size Run";
+        ItemJnlLine_PT.Size := Size;
+        ItemJnlLine_PT.Season := Season;
+        ItemJnlLine_PT."Order Season" := "Order Season";
+        ItemJnlLine_PT.Brand := Brand;
+        ItemJnlLine_PT.Division := Division;
+        ItemJnlLine_PT."Main Waregroup" := "Main Waregroup";
+        ItemJnlLine_PT."Vendor No." := "Vendor No.";
+        ItemJnlLine_PT."Vendor Item No." := "Vendor Item No.";
+        ItemJnlLine_PT."Statistic Colour Code" := "Statistic Colour Code";
+        ItemJnlLine_PT."Campaign No." := "Campaign No.";
+        ItemJnlLine_PT."EAN-Code" := "EAN-Code";
+        ItemJnlLine_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        ItemJnlLine_PT."Label Price (LCY)" := "Label Price (LCY)";
+        ItemJnlLine_PT."Ident Numbers Type" := "Ident Numbers Type";
+        ItemJnlLine_PT."Order Type (fix)" := "Order Type (fix)";
+        ItemJnlLine_PT."Order Type (variable)" := "Order Type (variable)";
+        ItemJnlLine_PT."Purchase Type" := "Purchase Type";
+        ItemJnlLine_PT."Sales Zone" := "Sales Zone";
+        ItemJnlLine_PT."Item Category Code" := "Item Category Code";
+        ItemJnlLine_PT."Salespers./Purch. Code" := "Salespers./Purch. Code";
+        ItemJnlLine_PT.FDim1 := FDim1;
+        ItemJnlLine_PT.FDim2 := FDim2;
+        ItemJnlLine_PT.FDim3 := FDim3;
+        ItemJnlLine_PT.FDim4 := FDim4;
+        ItemJnlLine_PT.FDim5 := FDim5;
+        ItemJnlLine_PT.FDim6 := FDim6;
+        ItemJnlLine_PT.FDim7 := FDim7;
+        ItemJnlLine_PT.FDim8 := FDim8;
+        ItemJnlLine_PT.FDim9 := FDim9;
+        ItemJnlLine_PT.FDim10 := FDim10;
+        ItemJnlLine_PT."EAN-Code" := "EAN-Code";
+        ItemJnlLine_PT."Shipment Posted" := "Shipment Posted";
+      END;
+    END;
+
+    PROCEDURE CopyItemJnlLineFromSalesHeader_FN@5079204(VAR ItemJournalLine_PT@5079201 : Record 83;SalesHeader_PT@5079200 : Record 36);
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in CopyFromSalesLine().
+      WITH ItemJournalLine_PT DO BEGIN
+        "Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
+        "Contact No." := SalesHeader_PT."Sell-to Contact No.";  // BEDAV THK 23.04.14
+        "Is IC Sale" := SalesHeader_PT."Sell-to IC Partner Code" <> '';
+      END;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Quellcode aus C22 ausgelagert
+      beterna CLI 12.10.2018 - #1215 MwSt.-Produktbuchungsgruppe in Artikelbuchblatt übernehmen
+      beterna CLI 03.04.2019 - Code-Isolierung: FN-Code aus COD5895 ausgelagert
+      beterna SKe 24.04.2019 - CopyItemJnlLineFromSalesHeader_FN().
+    }
+    END.
+  }
+}
+

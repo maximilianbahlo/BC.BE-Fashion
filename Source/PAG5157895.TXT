@@ -15,7 +15,7 @@
     ModifyAllowed=No;
     SourceTable=Table5157896;
     PageType=List;
-    CardPageID=Page5157896;
+    CardPageID=OPP Pmt. Proposal Card;
     OnOpenPage=BEGIN
                  PmtHeadVisible := NOT CurrPage.LOOKUPMODE;
                  IF NOT MarkMergeVisible THEN
@@ -290,18 +290,18 @@
 
     { 5157821;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field28,Field30,Field29);
-                SubPageLink=Field28=FIELD(Gen. Journal Template),
-                            Field30=FIELD(Gen. Journal Batch),
-                            Field29=FIELD(Gen. Journal Line);
+                SubPageView=SORTING(Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line);
+                SubPageLink=Gen. Journal Template=FIELD(Gen. Journal Template),
+                            Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                            Gen. Journal Line=FIELD(Gen. Journal Line);
                 PagePartID=Page5157935;
                 PartType=Page }
 
     { 5157826;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field3);
-                SubPageLink=Field1=CONST(0),
-                            Field2=FIELD(Mandate ID);
+                SubPageView=SORTING(Table Name,No.,Line No.);
+                SubPageLink=Table Name=CONST(Bank Account Mandat),
+                            No.=FIELD(Mandate ID);
                 PagePartID=Page5157934;
                 PartType=Page }
 

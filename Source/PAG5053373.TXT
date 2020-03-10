@@ -1,0 +1,235 @@
+﻿OBJECT Page 5053373 POS Journal Line Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.01.18;
+    Time=16:59:08;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=POS Buchblattzeilen Factbox;
+               ENU=POS Journal Line Factbox;
+               ESP=POS líneas de la hoja de papel Cuadro;
+               FRA=POS lignes de feuille de papier Factbox;
+               ITA=POS linee foglio di carta Factbox;
+               DES=POS Buchblattzeilen Factbox;
+               DEA=POS Buchblattzeilen Factbox];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053340;
+    PageType=CardPart;
+    ShowFilter=No;
+    OnAfterGetCurrRecord=BEGIN
+                           CalcValues();
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300002;1;Field  ;
+                CaptionML=[DEU=Konto;
+                           ENU=Account No.;
+                           ESP=cuenta;
+                           FRA=compte;
+                           ITA=conto;
+                           DES=Konto;
+                           DEA=Konto];
+                SourceExpr=Account_G + ' ' + AccountName_G;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300007;1;Field  ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Account Carried Forward;
+                           ESP=conferencia;
+                           FRA=conférence;
+                           ITA=lezione;
+                           DES=Vortrag;
+                           DEA=Vortrag];
+                SourceExpr=AccountCarriedForward_G }
+
+    { 1117300001;1;Field  ;
+                CaptionML=[DEU=Bewegung;
+                           ENU=Flow;
+                           ESP=movimiento;
+                           FRA=mouvement;
+                           ITA=mozione;
+                           DES=Bewegung;
+                           DEA=Bewegung];
+                SourceExpr=AccountFlow_G }
+
+    { 1117300010;1;Field  ;
+                CaptionML=[DEU=Saldo nach Buchung;
+                           ENU=Balance after Posting;
+                           ESP=El equilibrio después de la reserva;
+                           FRA=Solde après réservation;
+                           ITA=Balance dopo la prenotazione;
+                           DES=Saldo nach Buchung;
+                           DEA=Saldo nach Buchung];
+                SourceExpr=AccountCarriedForward_G + AccountFlow_G }
+
+    { 50000;1  ;Field     ;
+                SourceExpr=Decompressed }
+
+    { 1117300003;1;Field  ;
+                CaptionML=[DEU=Gegenkonto;
+                           ENU=Bal. Account No.;
+                           ESP=cuenta de contrapartida;
+                           FRA=compte de compensation;
+                           ITA=conto di contropartita;
+                           DES=Gegenkonto;
+                           DEA=Gegenkonto];
+                SourceExpr=BalAccount_G + ' ' + BalAccountName_G;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300011;1;Field  ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Account Carried Forward;
+                           ESP=conferencia;
+                           FRA=conférence;
+                           ITA=lezione;
+                           DES=Vortrag;
+                           DEA=Vortrag];
+                SourceExpr=BalAccountCarriedForward_G }
+
+    { 1117300004;1;Field  ;
+                CaptionML=[DEU=Bewegung;
+                           ENU=Flow;
+                           ESP=movimiento;
+                           FRA=mouvement;
+                           ITA=mozione;
+                           DES=Bewegung;
+                           DEA=Bewegung];
+                SourceExpr=BalAccountFlow_G }
+
+    { 1117300009;1;Field  ;
+                CaptionML=[DEU=Saldo nach Buchung;
+                           ENU=Balance after Posting;
+                           ESP=El equilibrio después de la reserva;
+                           FRA=Solde après réservation;
+                           ITA=Balance dopo la prenotazione;
+                           DES=Saldo nach Buchung;
+                           DEA=Saldo nach Buchung];
+                SourceExpr=BalAccountCarriedForward_G + BalAccountFlow_G }
+
+  }
+  CODE
+  {
+    VAR
+      Account_G@1117300002 : Code[20];
+      BalAccount_G@1117300003 : Code[20];
+      AccountCarriedForward_G@1117300000 : Decimal;
+      BalAccountCarriedForward_G@1117300001 : Decimal;
+      AccountFlow_G@1117300004 : Decimal;
+      BalAccountFlow_G@1117300005 : Decimal;
+      AccountName_G@1117300006 : Text;
+      BalAccountName_G@1117300007 : Text;
+
+    PROCEDURE CalcValues@1117300000();
+    VAR
+      GLAccount_LT@1117300000 : Record 15;
+      Customer_LT@1117300002 : Record 18;
+      Vendor_LT@1117300003 : Record 23;
+      POSGenJournalLine_LT@1117300001 : Record 5053340;
+    BEGIN
+      Account_G := '';
+      BalAccount_G := '';
+      AccountCarriedForward_G := 0;
+      BalAccountCarriedForward_G := 0;
+      AccountFlow_G := 0;
+      BalAccountFlow_G := 0;
+      AccountName_G := '';
+      BalAccountName_G := '';
+
+      IF ("Account No." <> '') THEN BEGIN
+        IF GLAccount_LT.GET("Account No.") THEN BEGIN
+          GLAccount_LT.CALCFIELDS(Balance);
+          Account_G := GLAccount_LT."No.";
+          AccountName_G := GLAccount_LT.Name;
+          AccountCarriedForward_G := GLAccount_LT.Balance;
+        END;
+        IF Customer_LT.GET("Account No.") THEN BEGIN
+          Customer_LT.CALCFIELDS("Balance (LCY)");
+          Account_G := Customer_LT."No.";
+          AccountName_G := Customer_LT.Name;
+          AccountCarriedForward_G := Customer_LT."Balance (LCY)";
+        END;
+        IF Vendor_LT.GET("Account No.") THEN BEGIN
+          Vendor_LT.CALCFIELDS("Balance (LCY)");
+          Account_G := Vendor_LT."No.";
+          AccountName_G := Vendor_LT.Name;
+          AccountCarriedForward_G := Vendor_LT."Balance (LCY)";
+        END;
+        POSGenJournalLine_LT.RESET;
+        POSGenJournalLine_LT.SETRANGE("Journal Template Name","Journal Template Name");
+        POSGenJournalLine_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
+        POSGenJournalLine_LT.SETRANGE("Account No.","Account No.");
+        POSGenJournalLine_LT.SETRANGE("General Journal Doc. No.","General Journal Doc. No.");
+        IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+          REPEAT
+            AccountFlow_G += POSGenJournalLine_LT."Amount (LCY)";
+          UNTIL POSGenJournalLine_LT.NEXT = 0;
+        END;
+        POSGenJournalLine_LT.SETRANGE("Account No.");
+        POSGenJournalLine_LT.SETRANGE("Bal. Account No.","Account No.");
+        IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+          REPEAT
+            AccountFlow_G += -POSGenJournalLine_LT."Amount (LCY)";
+          UNTIL POSGenJournalLine_LT.NEXT = 0;
+        END;
+      END;
+
+      IF ("Bal. Account No." <> '') THEN BEGIN
+        IF GLAccount_LT.GET("Bal. Account No.") THEN BEGIN
+          GLAccount_LT.CALCFIELDS(Balance);
+          BalAccount_G := GLAccount_LT."No.";
+          BalAccountName_G := GLAccount_LT.Name;
+          BalAccountCarriedForward_G := GLAccount_LT.Balance;
+        END;
+        IF Customer_LT.GET("Bal. Account No.") THEN BEGIN
+          Customer_LT.CALCFIELDS("Balance (LCY)");
+          BalAccount_G := Customer_LT."No.";
+          BalAccountName_G := Customer_LT.Name;
+          BalAccountCarriedForward_G := Customer_LT."Balance (LCY)";
+        END;
+        IF Vendor_LT.GET("Bal. Account No.") THEN BEGIN
+          Vendor_LT.CALCFIELDS("Balance (LCY)");
+          BalAccount_G := Vendor_LT."No.";
+          BalAccountName_G := Vendor_LT.Name;
+          BalAccountCarriedForward_G := Vendor_LT."Balance (LCY)";
+        END;
+        POSGenJournalLine_LT.RESET;
+        POSGenJournalLine_LT.SETRANGE("Journal Template Name","Journal Template Name");
+        POSGenJournalLine_LT.SETRANGE("Journal Batch Name","Journal Batch Name");
+        POSGenJournalLine_LT.SETRANGE("Account No.","Bal. Account No.");
+        POSGenJournalLine_LT.SETRANGE("General Journal Doc. No.","General Journal Doc. No.");
+        IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+          REPEAT
+            BalAccountFlow_G += POSGenJournalLine_LT."Amount (LCY)";
+          UNTIL POSGenJournalLine_LT.NEXT = 0;
+        END;
+        POSGenJournalLine_LT.SETRANGE("Account No.");
+        POSGenJournalLine_LT.SETRANGE("Bal. Account No.","Bal. Account No.");
+        IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+          REPEAT
+            BalAccountFlow_G += -POSGenJournalLine_LT."Amount (LCY)";
+          UNTIL POSGenJournalLine_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100135
+    }
+    END.
+  }
+}
+

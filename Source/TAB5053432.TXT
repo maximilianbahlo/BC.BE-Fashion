@@ -1,0 +1,492 @@
+﻿OBJECT Table 5053432 GeneralPostingSetup_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.18;
+    Time=17:19:28;
+    Version List=BE.POS 10.00 SIL,REPL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchungsmatrix Einrichtung_Repl;
+               ENU=General Posting Setup_Repl;
+               ESP=Ajuste publicación general_Repl;
+               FRA=Paramètres comptabilisation_Repl;
+               ITA=Impostazioni registrazione generale_Repl;
+               DES=Buchungsmatrix Einrichtung_Repl;
+               DEA=Buchungsmatrix Einrichtung_Repl];
+    LookupPageID=Page314;
+    DrillDownPageID=Page314;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Gen. Bus. Posting Group;Code10     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios general;
+                                                              FRA=Groupe comptabilisation commerciale;
+                                                              ITA=Gruppo di registrazione vendite di base;
+                                                              DES=Geschäftsbuchungsgruppe;
+                                                              DEA=Geschäftsbuchungsgruppe] }
+    { 2   ;   ;Gen. Prod. Posting Group;Code10    ;CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group;
+                                                              ESP=Grupo publicación producto general;
+                                                              FRA=Groupe compta. marché;
+                                                              ITA=Gruppo di registrazione prodotti di base;
+                                                              DES=Produktbuchungsgruppe;
+                                                              DEA=Produktbuchungsgruppe];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Sales Account       ;Code20        ;CaptionML=[DEU=Warenverkaufskonto;
+                                                              ENU=Sales Account;
+                                                              ESP=Cuenta de ventas;
+                                                              FRA=Compte ventes;
+                                                              ITA=Conto vendite;
+                                                              DES=Warenverkaufskonto;
+                                                              DEA=Warenverkaufskonto] }
+    { 11  ;   ;Sales Line Disc. Account;Code20    ;CaptionML=[DEU=Verk.-Zeilenrabattkonto;
+                                                              ENU=Sales Line Disc. Account;
+                                                              ESP=Cuenta desc. línea ventas;
+                                                              FRA=Compte remise ligne ventes;
+                                                              ITA=Conto vendite sconto riga;
+                                                              DES=Verk.-Zeilenrabattkonto;
+                                                              DEA=Verk.-Zeilenrabattkonto] }
+    { 12  ;   ;Sales Inv. Disc. Account;Code20    ;CaptionML=[DEU=Verk.-Rechnungsrabattkonto;
+                                                              ENU=Sales Inv. Disc. Account;
+                                                              ESP=Cuenta desc. factura ventas;
+                                                              FRA=Compte remise facture ventes;
+                                                              ITA=Conto vendite sconto fattura;
+                                                              DES=Verk.-Rechnungsrabattkonto;
+                                                              DEA=Verk.-Rechnungsrabattkonto] }
+    { 13  ;   ;Sales Pmt. Disc. Debit Acc.;Code20 ;CaptionML=[DEU=Verk.-Skonto Sollkonto;
+                                                              ENU=Sales Pmt. Disc. Debit Acc.;
+                                                              ESP=Cuenta débito desc. pago ventas;
+                                                              FRA=Compte débit escompte ventes;
+                                                              ITA=Conto vendite con saldo passivo sconto;
+                                                              DES=Verk.-Skonto Sollkonto;
+                                                              DEA=Verk.-Skonto Sollkonto] }
+    { 14  ;   ;Purch. Account      ;Code20        ;CaptionML=[DEU=Wareneinkaufskonto;
+                                                              ENU=Purch. Account;
+                                                              ESP=Cuenta compras;
+                                                              FRA=Compte achat;
+                                                              ITA=Conto acquisti;
+                                                              DES=Wareneinkaufskonto;
+                                                              DEA=Wareneinkaufskonto] }
+    { 15  ;   ;Purch. Line Disc. Account;Code20   ;CaptionML=[DEU=Eink.-Zeilenrabattkonto;
+                                                              ENU=Purch. Line Disc. Account;
+                                                              ESP=Cuenta desc. línea compras;
+                                                              FRA=Compte remise ligne achat;
+                                                              ITA=Conto acquisti sconto riga;
+                                                              DES=Eink.-Zeilenrabattkonto;
+                                                              DEA=Eink.-Zeilenrabattkonto] }
+    { 16  ;   ;Purch. Inv. Disc. Account;Code20   ;CaptionML=[DEU=Eink.-Rechnungsrabattkonto;
+                                                              ENU=Purch. Inv. Disc. Account;
+                                                              ESP=Cuenta desc. factura compras;
+                                                              FRA=Compte remise facture achat;
+                                                              ITA=Conto acquisti sconto fattura;
+                                                              DES=Eink.-Rechnungsrabattkonto;
+                                                              DEA=Eink.-Rechnungsrabattkonto] }
+    { 17  ;   ;Purch. Pmt. Disc. Credit Acc.;Code20;
+                                                   CaptionML=[DEU=Eink.-Skonto Habenkonto;
+                                                              ENU=Purch. Pmt. Disc. Credit Acc.;
+                                                              ESP=Cuenta crédito desc. pago compras;
+                                                              FRA=Compte crédit escompte achat;
+                                                              ITA=Conto acquisti con saldo attivo sconto;
+                                                              DES=Eink.-Skonto Habenkonto;
+                                                              DEA=Eink.-Skonto Habenkonto] }
+    { 18  ;   ;COGS Account        ;Code20        ;CaptionML=[DEU=Lagerverbrauchskonto;
+                                                              ENU=COGS Account;
+                                                              ESP=Cuenta COGS;
+                                                              FRA=Compte variation stock;
+                                                              ITA=Conto adeguamento magazzino;
+                                                              DES=Lagerverbrauchskonto;
+                                                              DEA=Lagerverbrauchskonto] }
+    { 19  ;   ;Inventory Adjmt. Account;Code20    ;CaptionML=[DEU=Lagerkorrekturkonto;
+                                                              ENU=Inventory Adjmt. Account;
+                                                              ESP=Cuenta ajuste inventario;
+                                                              FRA=Compte ajust. stock;
+                                                              ITA=Conto adeguamento magazzino;
+                                                              DES=Lagerkorrekturkonto;
+                                                              DEA=Lagerkorrekturkonto] }
+    { 27  ;   ;Sales Credit Memo Account;Code20   ;CaptionML=[DEU=Verk.-Gutschriftskonto;
+                                                              ENU=Sales Credit Memo Account;
+                                                              ESP=Cuenta nota crédito ventas;
+                                                              FRA=Compte avoir vente;
+                                                              ITA=Conto vendite nota di credito;
+                                                              DES=Verk.-Gutschriftskonto;
+                                                              DEA=Verk.-Gutschriftskonto] }
+    { 28  ;   ;Purch. Credit Memo Account;Code20  ;CaptionML=[DEU=Eink.-Gutschriftskonto;
+                                                              ENU=Purch. Credit Memo Account;
+                                                              ESP=Cuenta nota crédito compras;
+                                                              FRA=Compte avoir achat;
+                                                              ITA=Conto acquisti nota di credito;
+                                                              DES=Eink.-Gutschriftskonto;
+                                                              DEA=Eink.-Gutschriftskonto] }
+    { 30  ;   ;Sales Pmt. Disc. Credit Acc.;Code20;CaptionML=[DEU=Verk.-Skonto Habenkonto;
+                                                              ENU=Sales Pmt. Disc. Credit Acc.;
+                                                              ESP=Cuenta crédito desc. pago ventas;
+                                                              FRA=Compte crédit escompte ventes;
+                                                              ITA=Conto vendite con saldo attivo sconto;
+                                                              DES=Verk.-Skonto Habenkonto;
+                                                              DEA=Verk.-Skonto Habenkonto] }
+    { 31  ;   ;Purch. Pmt. Disc. Debit Acc.;Code20;CaptionML=[DEU=Eink.-Skonto Sollkonto;
+                                                              ENU=Purch. Pmt. Disc. Debit Acc.;
+                                                              ESP=Cuenta débito desc. pago compras;
+                                                              FRA=Compte débit escompte achat;
+                                                              ITA=Conto acquisti con saldo passivo sconto;
+                                                              DES=Eink.-Skonto Sollkonto;
+                                                              DEA=Eink.-Skonto Sollkonto] }
+    { 32  ;   ;Sales Pmt. Tol. Debit Acc.;Code20  ;CaptionML=[DEU=Verk.-Zahlungstol. Sollkonto;
+                                                              ENU=Sales Pmt. Tol. Debit Acc.;
+                                                              ESP=Cuenta débito tol. pago ventas;
+                                                              FRA=Cpte écart règl. vente débit;
+                                                              ITA=Conto vendite con saldo passivo tolleranza pagamento;
+                                                              DES=Verk.-Zahlungstol. Sollkonto;
+                                                              DEA=Verk.-Zahlungstol. Sollkonto] }
+    { 33  ;   ;Sales Pmt. Tol. Credit Acc.;Code20 ;CaptionML=[DEU=Verk.-Zahlungstol. Habenkonto;
+                                                              ENU=Sales Pmt. Tol. Credit Acc.;
+                                                              ESP=Cuenta crédito tol. pago ventas;
+                                                              FRA=Cpte écart règl. vente crédit;
+                                                              ITA=Conto vendite con saldo attivo tolleranza pagamento;
+                                                              DES=Verk.-Zahlungstol. Habenkonto;
+                                                              DEA=Verk.-Zahlungstol. Habenkonto] }
+    { 34  ;   ;Purch. Pmt. Tol. Debit Acc.;Code20 ;CaptionML=[DEU=Eink.-Zahlungstol. Sollkonto;
+                                                              ENU=Purch. Pmt. Tol. Debit Acc.;
+                                                              ESP=Cuenta débito tol. pago compras;
+                                                              FRA=Cpte écart règl. achat débit;
+                                                              ITA=Conto acquisti con saldo passivo tolleranza pagamento;
+                                                              DES=Eink.-Zahlungstol. Sollkonto;
+                                                              DEA=Eink.-Zahlungstol. Sollkonto] }
+    { 35  ;   ;Purch. Pmt. Tol. Credit Acc.;Code20;CaptionML=[DEU=Eink.-Zahlungstol. Habenkonto;
+                                                              ENU=Purch. Pmt. Tol. Credit Acc.;
+                                                              ESP=Cuenta crédito tol. pago compras;
+                                                              FRA=Cpte écart règl. achat crédit;
+                                                              ITA=Conto acquisti con saldo attivo tolleranza pagamento;
+                                                              DES=Eink.-Zahlungstol. Habenkonto;
+                                                              DEA=Eink.-Zahlungstol. Habenkonto] }
+    { 36  ;   ;Sales Prepayments Account;Code20   ;CaptionML=[DEU=Verkaufsvorauszahlungs-Konto;
+                                                              ENU=Sales Prepayments Account;
+                                                              ESP=Cuenta prepago ventas;
+                                                              FRA=Compte acomptes ventes;
+                                                              ITA=Conto vendite prepagamenti;
+                                                              DES=Verkaufsvorauszahlungs-Konto;
+                                                              DEA=Verkaufsvorauszahlungs-Konto] }
+    { 37  ;   ;Purch. Prepayments Account;Code20  ;CaptionML=[DEU=Einkaufsvorauszahlungs-Konto;
+                                                              ENU=Purch. Prepayments Account;
+                                                              ESP=Cuenta prepagos compras;
+                                                              FRA=Compte acomptes achat;
+                                                              ITA=Conto acquisti prepagamenti;
+                                                              DES=Einkaufsvorauszahlungs-Konto;
+                                                              DEA=Einkaufsvorauszahlungs-Konto] }
+    { 5600;   ;Purch. FA Disc. Account;Code20     ;CaptionML=[DEU=Eink.-Anlagenrabattkonto;
+                                                              ENU=Purch. FA Disc. Account;
+                                                              ESP=Cuenta desc. FA compras;
+                                                              FRA=Compte remise achat immo.;
+                                                              ITA=Conto acquisti sconto;
+                                                              DES=Eink.-Anlagenrabattkonto;
+                                                              DEA=Eink.-Anlagenrabattkonto] }
+    { 5801;   ;Invt. Accrual Acc. (Interim);Code20;CaptionML=[DEU=Lagerzugangskonto (Interim);
+                                                              ENU=Invt. Accrual Acc. (Interim);
+                                                              ESP=Cuenta acumulación inventario (Interim);
+                                                              FRA=Compte ajust. stock (attente);
+                                                              ITA=Conti per competenza (Interim);
+                                                              DES=Lagerzugangskonto (Interim);
+                                                              DEA=Lagerzugangskonto (Interim)] }
+    { 5803;   ;COGS Account (Interim);Code20      ;CaptionML=[DEU=Lagerverbrauchskonto (Interim);
+                                                              ENU=COGS Account (Interim);
+                                                              ESP=Cuenta COGS (Interim);
+                                                              FRA=Compte variation stock (attente);
+                                                              ITA=Conto adeguamento magazzino (Interim);
+                                                              DES=Lagerverbrauchskonto (Interim);
+                                                              DEA=Lagerverbrauchskonto (Interim)] }
+    { 5053300;;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 5053301;;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 5053302;;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 5053303;;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4;
+                                                              ESP=Repl Reserve Text4;
+                                                              FRA=Repl Reserve Text4;
+                                                              ITA=Repl Reserve Text4;
+                                                              DES=Repl Reserve Text4;
+                                                              DEA=Repl Reserve Text4] }
+    { 5053304;;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5;
+                                                              ESP=Repl Reserve Text5;
+                                                              FRA=Repl Reserve Text5;
+                                                              ITA=Repl Reserve Text5;
+                                                              DES=Repl Reserve Text5;
+                                                              DEA=Repl Reserve Text5] }
+    { 5053305;;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1;
+                                                              ESP=Repl Reserve Boolean1;
+                                                              FRA=Repl Reserve Boolean1;
+                                                              ITA=Repl Reserve Boolean1;
+                                                              DES=Repl Reserve Boolean1;
+                                                              DEA=Repl Reserve Boolean1] }
+    { 5053306;;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2;
+                                                              ESP=Repl Reserve Boolean2;
+                                                              FRA=Repl Reserve Boolean2;
+                                                              ITA=Repl Reserve Boolean2;
+                                                              DES=Repl Reserve Boolean2;
+                                                              DEA=Repl Reserve Boolean2] }
+    { 5053307;;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3;
+                                                              ESP=Repl Reserve Boolean3;
+                                                              FRA=Repl Reserve Boolean3;
+                                                              ITA=Repl Reserve Boolean3;
+                                                              DES=Repl Reserve Boolean3;
+                                                              DEA=Repl Reserve Boolean3] }
+    { 5053308;;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4;
+                                                              ESP=Repl Reserve Boolean4;
+                                                              FRA=Repl Reserve Boolean4;
+                                                              ITA=Repl Reserve Boolean4;
+                                                              DES=Repl Reserve Boolean4;
+                                                              DEA=Repl Reserve Boolean4] }
+    { 5053309;;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5;
+                                                              ESP=Repl Reserve Boolean5;
+                                                              FRA=Repl Reserve Boolean5;
+                                                              ITA=Repl Reserve Boolean5;
+                                                              DES=Repl Reserve Boolean5;
+                                                              DEA=Repl Reserve Boolean5] }
+    { 5053310;;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1;
+                                                              ESP=Repl Reserve Option1;
+                                                              FRA=Repl Reserve Option1;
+                                                              ITA=Repl Reserve Option1;
+                                                              DES=Repl Reserve Option1;
+                                                              DEA=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 5053311;;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2;
+                                                              ESP=Repl Reserve Option2;
+                                                              FRA=Repl Reserve Option2;
+                                                              ITA=Repl Reserve Option2;
+                                                              DES=Repl Reserve Option2;
+                                                              DEA=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 5053312;;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3;
+                                                              ESP=Repl Reserve Option3;
+                                                              FRA=Repl Reserve Option3;
+                                                              ITA=Repl Reserve Option3;
+                                                              DES=Repl Reserve Option3;
+                                                              DEA=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 5053313;;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4;
+                                                              ESP=Repl Reserve Option4;
+                                                              FRA=Repl Reserve Option4;
+                                                              ITA=Repl Reserve Option4;
+                                                              DES=Repl Reserve Option4;
+                                                              DEA=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 5053314;;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5;
+                                                              ESP=Repl Reserve Option5;
+                                                              FRA=Repl Reserve Option5;
+                                                              ITA=Repl Reserve Option5;
+                                                              DES=Repl Reserve Option5;
+                                                              DEA=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 5053315;;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1;
+                                                              ESP=Repl Reserve Integer1;
+                                                              FRA=Repl Reserve Integer1;
+                                                              ITA=Repl Reserve Integer1;
+                                                              DES=Repl Reserve Integer1;
+                                                              DEA=Repl Reserve Integer1] }
+    { 5053316;;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2;
+                                                              ESP=Repl Reserve Integer2;
+                                                              FRA=Repl Reserve Integer2;
+                                                              ITA=Repl Reserve Integer2;
+                                                              DES=Repl Reserve Integer2;
+                                                              DEA=Repl Reserve Integer2] }
+    { 5053317;;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3;
+                                                              ESP=Repl Reserve Integer3;
+                                                              FRA=Repl Reserve Integer3;
+                                                              ITA=Repl Reserve Integer3;
+                                                              DES=Repl Reserve Integer3;
+                                                              DEA=Repl Reserve Integer3] }
+    { 5053318;;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4;
+                                                              ESP=Repl Reserve Integer4;
+                                                              FRA=Repl Reserve Integer4;
+                                                              ITA=Repl Reserve Integer4;
+                                                              DES=Repl Reserve Integer4;
+                                                              DEA=Repl Reserve Integer4] }
+    { 5053319;;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5;
+                                                              ESP=Repl Reserve Integer5;
+                                                              FRA=Repl Reserve Integer5;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer5;
+                                                              DEA=Repl Reserve Integer5] }
+    { 5053320;;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1;
+                                                              ESP=Repl Reserve Code1;
+                                                              FRA=Repl Reserve Code1;
+                                                              ITA=Repl Reserve Code1;
+                                                              DES=Repl Reserve Code1;
+                                                              DEA=Repl Reserve Code1] }
+    { 5053321;;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2;
+                                                              ESP=Repl Reserve Code2;
+                                                              FRA=Repl Reserve Code2;
+                                                              ITA=Repl Reserve Code2;
+                                                              DES=Repl Reserve Code2;
+                                                              DEA=Repl Reserve Code2] }
+    { 5053322;;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3;
+                                                              ESP=Repl Reserve Code3;
+                                                              FRA=Repl Reserve Code3;
+                                                              ITA=Repl Reserve Code3;
+                                                              DES=Repl Reserve Code3;
+                                                              DEA=Repl Reserve Code3] }
+    { 5053323;;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4;
+                                                              ESP=Repl Reserve Code4;
+                                                              FRA=Repl Reserve Code4;
+                                                              ITA=Repl Reserve Code4;
+                                                              DES=Repl Reserve Code4;
+                                                              DEA=Repl Reserve Code4] }
+    { 5053324;;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5;
+                                                              ESP=Repl Código reserva 5;
+                                                              FRA=Repl Reserve Code5;
+                                                              ITA=Repl Reserve Code5;
+                                                              DES="Repl Reserve Code5 ";
+                                                              DEA="Repl Reserve Code5 "] }
+    { 5053325;;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 5053326;;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 5053327;;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 5053328;;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4;
+                                                              ESP=Repl Reserve Decimal4;
+                                                              FRA=Repl Reserve Decimal4;
+                                                              ITA=Repl Reserve Decimal4;
+                                                              DES=Repl Reserve Decimal4;
+                                                              DEA=Repl Reserve Decimal4] }
+    { 5053329;;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5;
+                                                              ESP=Repl Reserve Decimal5;
+                                                              FRA=Repl Reserve Decimal5;
+                                                              ITA=Repl Reserve Decimal5;
+                                                              DES=Repl Reserve Decimal5;
+                                                              DEA=Repl Reserve Decimal5] }
+    { 5053330;;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1;
+                                                              ESP=Repl Reserve Time1;
+                                                              FRA=Repl Reserve Time1;
+                                                              ITA=Repl Reserve Time1;
+                                                              DES=Repl Reserve Time1;
+                                                              DEA=Repl Reserve Time1] }
+    { 5053331;;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2;
+                                                              ESP=Repl Reserve Time2;
+                                                              FRA=Repl Reserve Time2;
+                                                              ITA=Repl Reserve Time2;
+                                                              DES=Repl Reserve Time2;
+                                                              DEA=Repl Reserve Time2] }
+    { 5053332;;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1;
+                                                              ESP=Repl Reserve Date1;
+                                                              FRA=Repl Reserve Date1;
+                                                              ITA=Repl Reserve Date1;
+                                                              DES=Repl Reserve Date1;
+                                                              DEA=Repl Reserve Date1] }
+    { 5053333;;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2;
+                                                              ESP=Repl Reserve Date2;
+                                                              FRA=Repl Reserve Date2;
+                                                              ITA=Repl Reserve Date2;
+                                                              DES=Repl Reserve Date2;
+                                                              DEA=Repl Reserve Date2] }
+    { 5053334;;Repl Reserve DateTime1;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime1;
+                                                              ENU=Repl Reserve DateTime1] }
+    { 5053335;;Repl Reserve DateTime2;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime2;
+                                                              ENU=Repl Reserve DateTime2] }
+    { 5053336;;Repl Reserve Blob1  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob1;
+                                                              ENU=Repl Reserve Blob1] }
+    { 5053337;;Repl Reserve Blob2  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob2;
+                                                              ENU=Repl Reserve Blob2] }
+    { 99000752;;Direct Cost Applied Account;Code20;CaptionML=[DEU=Direkte Kosten Verrech.-Konto;
+                                                              ENU=Direct Cost Applied Account;
+                                                              ESP=Cuenta aplicada coste directo;
+                                                              FRA=Compte coût direct lettré;
+                                                              ITA=Conto di regolamento costi diretti;
+                                                              DES=Direkte Kosten Verrech.-Konto;
+                                                              DEA=Direkte Kosten Verrech.-Konto] }
+    { 99000753;;Overhead Applied Account;Code20   ;CaptionML=[DEU=Gemeinkostenverrechnungskonto;
+                                                              ENU=Overhead Applied Account;
+                                                              ESP=Cuenta aplicada gastos;
+                                                              FRA=Compte frais généraux lettrés;
+                                                              ITA=Conto di regolamento spese generali;
+                                                              DES=Gemeinkostenverrechnungskonto;
+                                                              DEA=Gemeinkostenverrechnungskonto] }
+    { 99000754;;Purchase Variance Account;Code20  ;CaptionML=[DEU=Einkaufsabweichungskonto;
+                                                              ENU=Purchase Variance Account;
+                                                              ESP=Cuenta variancia compra;
+                                                              FRA=Compte écart achat;
+                                                              ITA=Conto scostamento acquisto;
+                                                              DES=Einkaufsabweichungskonto;
+                                                              DEA=Einkaufsabweichungskonto] }
+  }
+  KEYS
+  {
+    {    ;Gen. Bus. Posting Group,Gen. Prod. Posting Group;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100211
+    }
+    END.
+  }
+}
+

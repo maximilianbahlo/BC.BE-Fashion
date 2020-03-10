@@ -1,0 +1,75 @@
+﻿OBJECT Page 5232704 Control Line Company Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+               ENU=Controll Line Company Setup];
+    SourceTable=Table5232608;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 InitTable;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079210;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079209;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Company Name";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Show in EDI Control Center" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Show in IC Control Center" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Show in Job Que Contol Center" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Show in WWS Control Center" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Show in POS Control Center" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Show in FICO Control Center" }
+
+    { 5079202; ;Container ;
+                Name=<Show in POS Control Center>;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt NEU
+      #807 BE.Terna FL 20.03.17 Feld 15
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5079417 Block Code-Isolierung Fct. 6
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

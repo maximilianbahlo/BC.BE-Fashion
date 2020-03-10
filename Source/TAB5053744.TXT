@@ -1,0 +1,147 @@
+﻿OBJECT Table 5053744 Employee Discount Lines_Temp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.03.18;
+    Time=10:21:42;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10         }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=caja;
+                                                              FRA=caisse;
+                                                              ITA=cassa;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Kassenvorgangsnr.;
+                                                              FRA=Kassenvorgangsnr.;
+                                                              ITA=Kassenvorgangsnr.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=número de recibo;
+                                                              FRA=numéro de réception;
+                                                              ITA=numero di ricevuta;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Ser. No.            ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Ser. No.;
+                                                              ESP=Lfd.-Nr.;
+                                                              FRA=Lfd.-Nr.;
+                                                              ITA=Lfd.-Nr.;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 6   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+                                                              ENU=Entry No.;
+                                                              ESP=Postennr.;
+                                                              FRA=Postennr.;
+                                                              ITA=Postennr.;
+                                                              DES=Postennr.;
+                                                              DEA=Postennr.] }
+    { 7   ;   ;Discount Receiver   ;Code20        ;CaptionML=[DEU=Rabattempfänger;
+                                                              ENU=Discount Receiver;
+                                                              ESP=receptor de descuento;
+                                                              FRA=récepteur rabais;
+                                                              ITA=ricevitore sconto;
+                                                              DES=Rabattempfänger;
+                                                              DEA=Rabattempfänger] }
+    { 8   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Artículo no.;
+                                                              FRA=Référence article.;
+                                                              ITA=N. di articolo.;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.] }
+    { 9   ;   ;Discount Reason     ;Code10        ;CaptionML=[DEU=Rabattgrund;
+                                                              ENU=Discount Reason;
+                                                              ESP=razón de descuento;
+                                                              FRA=raison rabais;
+                                                              ITA=motivo di sconto;
+                                                              DES=Rabattgrund;
+                                                              DEA=Rabattgrund] }
+    { 10  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY);
+                                                              ESP=Cantidad (MW);
+                                                              FRA=Montant (MW);
+                                                              ITA=Quantità (MW);
+                                                              DES=Betrag (MW);
+                                                              DEA=Betrag (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 11  ;   ;Amount_afterDiscount;Decimal       ;CaptionML=[DEU=erz. Betrag ohne Personalrabatt;
+                                                              ENU=realised amount without employee disc.;
+                                                              ESP=mena.;
+                                                              FRA=minerai.;
+                                                              ITA=minerale.;
+                                                              DES=erz. Betrag ohne Personalrabatt;
+                                                              DEA=erz. Betrag ohne Personalrabatt] }
+    { 12  ;   ;Amount_afterEmloyeeDisc.;Decimal   ;CaptionML=[DEU=erz. Betrag;
+                                                              ENU=realised amount;
+                                                              ESP=mena.;
+                                                              FRA=minerai.;
+                                                              ITA=minerale.;
+                                                              DES=erz. Betrag;
+                                                              DEA=erz. Betrag] }
+    { 13  ;   ;Employee Discount Amount;Decimal   ;CaptionML=[DEU=Mitarbeiterrabattbetrag;
+                                                              ENU=Employee Discount Amount;
+                                                              ESP=Empleado Cantidad de Descuento;
+                                                              FRA=Montant du rabais des employés;
+                                                              ITA=Importo sconto per i dipendenti;
+                                                              DES=Mitarbeiterrabattbetrag;
+                                                              DEA=Mitarbeiterrabattbetrag] }
+    { 14  ;   ;Discount Level      ;Option        ;CaptionML=[DEU=Rabattebene;
+                                                              ENU=Discount Level;
+                                                              ESP=nivel de descuento;
+                                                              FRA=niveau de remise;
+                                                              ITA=livello di sconto;
+                                                              DES=Rabattebene;
+                                                              DEA=Rabattebene];
+                                                   OptionCaptionML=[DEU=Zeile,Bon;
+                                                                    ENU=Line,Receipt;
+                                                                    ESP=Línea, Bon;
+                                                                    FRA=Ligne, Bon;
+                                                                    ITA=Linea, Bon;
+                                                                    DES=Zeile,Bon;
+                                                                    DEA=Zeile,Bon];
+                                                   OptionString=Line,Receipt }
+    { 15  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID;
+                                                              DES=Benutzer-ID;
+                                                              DEA=Benutzer-ID];
+                                                   Description=TC100193 }
+    { 16  ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=fecha;
+                                                              FRA=date;
+                                                              ITA=data;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+  }
+  KEYS
+  {
+    {    ;User ID,Location,POS,POS Process No.,Receipt No.,Ser. No.,Discount Level;
+                                                   Clustered=Yes }
+    {    ;Discount Receiver                       ;SumIndexFields=Employee Discount Amount }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100193
+    }
+    END.
+  }
+}
+

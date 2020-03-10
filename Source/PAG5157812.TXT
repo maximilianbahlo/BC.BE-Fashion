@@ -488,7 +488,7 @@
     { 5157864;1;Part      ;
                 Name=Lines;
                 ApplicationArea=#All;
-                SubPageLink=Field1=FIELD(Code);
+                SubPageLink=Code=FIELD(Code);
                 PagePartID=Page5157813;
                 PartType=Page }
 

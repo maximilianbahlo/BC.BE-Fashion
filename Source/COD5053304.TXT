@@ -1,0 +1,1711 @@
+﻿OBJECT Codeunit 5053304 ERP Webservice Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.18;
+    Time=15:37:55;
+    Version List=BE.POS 10.00 SIL,TAX,OMNI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@72300 : TextConst 'DEU=Kundenanlage erfolgt extern!;ENU=Customer creation is done by external partners!;ESP=planta del cliente es externamente!;FRA=usine client est à l''extérieur!;ITA=impianto del cliente è esternamente!;DES=Kundenanlage erfolgt extern!;DEA=Kundenanlage erfolgt extern!';
+      ReceiptRollMgt_GC@50000 : Codeunit 5053280;
+
+    PROCEDURE GetItemInventory@1117300001(Item_P@1117300000 : Code[20]) EntryNo_R : BigInteger;
+    BEGIN
+      // @GetItemInventory
+      // TC100070
+
+      EXIT(GetItemInventory3('', '', Item_P, '', '', '', '', FALSE));
+    END;
+
+    PROCEDURE GetItemInventory2@1117300020(Item_P@1117300005 : Code[20];Location_P@1117300006 : Code[10]) EntryNo_R : BigInteger;
+    VAR
+      Item_LT@1117300004 : Record 27;
+      POSWSItemInventory_LT@1117300003 : Record 5053320;
+      ItemVariant_LT@1117300002 : Record 5401;
+      ItemLedgerEntry_LT@1117300001 : Record 32;
+      Location_LT@1117300000 : Record 14;
+    BEGIN
+      // @GetItemInventory2
+      // TC100070
+
+      EXIT(GetItemInventory3('', '', Item_P, Location_P, '', '', '', FALSE));
+    END;
+
+    PROCEDURE GetItemInventory3@50002(ClientLocation_P@50013 : Code[10];ClientPOS_P@50011 : Code[10];Item_P@50000 : Code[20];Location_P@50001 : Code[10];Color_P@50004 : Code[10];SizeRun_P@50003 : Code[10];Size_P@50002 : Code[10];MainWare_P@50012 : Boolean) EntryNo_R : BigInteger;
+    VAR
+      Item_LT@50009 : Record 27;
+      Variant_LT@50007 : Record 5401;
+      ItemLedgerEntry_LT@50006 : Record 32;
+      Location_LT@50005 : Record 14;
+      Inventory_LT@50008 : Record 5053320;
+      FashionMgt_LC@50010 : Codeunit 5053553;
+      FirstLocation_L@50014 : Code[10];
+    BEGIN
+      // @GetItemInventory2
+      // TC100070
+
+      IF (ClientLocation_P <> '') AND (ClientPOS_P <> '') THEN
+        Inventory_LT.DeleteOldEntries(ClientLocation_P, ClientPOS_P);
+
+      IF Item_LT.GET(Item_P) THEN BEGIN
+        Variant_LT.SETRANGE("Item No.", Item_P);
+        FashionMgt_LC.SetVariantFilter(Variant_LT, Color_P, SizeRun_P, Size_P);
+        IF Variant_LT.FINDSET(TRUE, FALSE) THEN;
+
+        EntryNo_R := Inventory_LT.GetNextEntryNo;
+
+        REPEAT
+          IF MainWare_P THEN BEGIN
+            FashionMgt_LC.SetRange_Location_MainWarehouse(Location_LT, TRUE);
+          END ELSE BEGIN
+            FashionMgt_LC.SetRange_Location_Shop(Location_LT, TRUE);
+          END;
+          IF Location_P <> '' THEN
+            Location_LT.SETRANGE(Code, Location_P);
+          IF Location_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+            IF FirstLocation_L = '' THEN
+              FirstLocation_L := Location_LT.Code;
+            Item_LT.SETFILTER("Location Filter", '%1', Location_LT.Code);
+            IF Variant_LT.Code <> '' THEN
+              Item_LT.SETFILTER("Variant Filter",'%1', Variant_LT.Code);
+            Item_LT.CALCFIELDS(Inventory);
+            IF (Item_LT.Inventory > 0) OR (Location_LT.Code = FirstLocation_L) THEN BEGIN
+              Inventory_LT.INIT;
+              Inventory_LT."Entry No." := EntryNo_R;
+              Inventory_LT."Item No." := Item_LT."No.";
+              Inventory_LT.Location := Location_LT.Code;
+              IF Variant_LT.Description <> '' THEN
+                Inventory_LT.Description := Variant_LT.Description
+              ELSE
+                Inventory_LT.Description := Item_LT.Description;
+              Inventory_LT.Inventory := Item_LT.Inventory;
+              Inventory_LT."Item Variant" := Variant_LT.Code;
+              Inventory_LT.Sequence := FashionMgt_LC.Get_ItemVariant_SequenceSize(Variant_LT);
+              Inventory_LT."Client Location" := ClientLocation_P;
+              Inventory_LT."Client POS" := ClientPOS_P;
+              Inventory_LT.INSERT;
+            END;
+          UNTIL Location_LT.NEXT = 0;
+        UNTIL Variant_LT.NEXT = 0;
+
+        Inventory_LT.RESET();
+        Inventory_LT.SETRANGE("Entry No.", EntryNo_R);
+        IF Inventory_LT.ISEMPTY THEN
+          EntryNo_R := 0;
+      END;
+    END;
+
+    PROCEDURE GetReceiptDataRetoure@1117300003(ClientLocation_P@1117300007 : Code[10];ClientPOS_P@1117300008 : Code[10];Location_P@1117300003 : Code[10];POS_P@1117300002 : Code[10];ReceiptNo_P@1117300001 : Integer) EntryNo_R : BigInteger;
+    VAR
+      POSWSReceiptRetoure_LT@1117300006 : Record 5053321;
+      POSReceiptLine_LQ@1117300005 : Query 5053250;
+      Found_L@1117300004 : Boolean;
+      Lines_L@1117300000 : Integer;
+      SalesInvoiceHeader_LT@1117300009 : Record 112;
+      SalesInvoiceLine_LT@1117300010 : Record 113;
+      Text0003_L@1117300011 : TextConst 'DEU=<precision,2:2><sign><integer thousand><decimals>;ENU=<precision,2:2><sign><integer thousand><decimals>;ESP=<precision,2:2><sign><integer thousand><decimals>;FRA=<precision,2:2><sign><integer thousand><decimals>;ITA=<precision,2:2><sign><integer thousand><decimals>;DES=<precision,2:2><sign><integer thousand><decimals>;DEA=<precision,2:2><sign><integer thousand><decimals>';
+      Item_LT@1117300012 : Record 27;
+    BEGIN
+      // @GetReceiptDataRetoure()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+      POSWSReceiptRetoure_LT.RESET();
+      POSWSReceiptRetoure_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSReceiptRetoure_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSReceiptRetoure_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSReceiptRetoure_LT.DELETEALL();
+
+      POSWSReceiptRetoure_LT.RESET();
+      POSWSReceiptRetoure_LT.ASCENDING(TRUE);
+
+      IF POSWSReceiptRetoure_LT.FINDLAST() THEN
+        EntryNo_R := POSWSReceiptRetoure_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Location, Location_P);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.POS, POS_P);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Receipt_No, ReceiptNo_P);
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Action_Type, '1'); //Sale
+      //POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Line_Type, '4'); //Idno   // TC100104
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Line_Type,'4|11'); // TC100142
+
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Reversal, FALSE);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Addition_Item,FALSE);
+
+      POSReceiptLine_LQ.SETRANGE(BOM_Component, FALSE);
+      Lines_L += WriteReceiptDataRetoure(POSReceiptLine_LQ, EntryNo_R, ClientLocation_P, ClientPOS_P);
+      POSReceiptLine_LQ.SETRANGE(BOM_Component);
+      POSReceiptLine_LQ.SETRANGE(Parent_Item, TRUE);
+      Lines_L += WriteReceiptDataRetoure(POSReceiptLine_LQ, EntryNo_R, ClientLocation_P, ClientPOS_P);
+      Found_L := (Lines_L > 0);
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE WriteReceiptDataRetoure@1117300017(POSReceiptLine_PQ@1117300004 : Query 5053250;EntryNo_P@1117300005 : BigInteger;ClientLocation_P@1117300007 : Code[10];ClientPOS_P@1117300006 : Code[10]) Lines_R : Integer;
+    VAR
+      POSWSReceiptRetoure_LT@1117300003 : Record 5053321;
+      Item_LT@1117300002 : Record 27;
+      Receipt_LT@50000 : Record 5053252;
+      ReceiptLine_LT@50001 : Record 5053251;
+      POSFunction_LC@1117300001 : Codeunit 5053261;
+      POSMgmt_LC@1117300000 : Codeunit 5053250;
+      IsReceiptClosed_L@50002 : Boolean;
+      CheckTaxFree_L@50003 : Boolean;
+    BEGIN
+
+      IF POSReceiptLine_PQ.OPEN THEN BEGIN
+        WHILE POSReceiptLine_PQ.READ() DO BEGIN
+          // TC100185 +++
+          IsReceiptClosed_L := FALSE;
+          CheckTaxFree_L := FALSE;
+          Receipt_LT.RESET();
+          IF Receipt_LT.GET(POSReceiptLine_PQ.Location, POSReceiptLine_PQ.POS, POSReceiptLine_PQ.POS_Process_No, POSReceiptLine_PQ.Receipt_No) THEN BEGIN
+            IsReceiptClosed_L := Receipt_LT."Receipt Closed" OR (Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Closed);
+            CheckTaxFree_L := Receipt_LT."Tax-Free" OR (Receipt_LT."Tax-Free Status" = Receipt_LT."Tax-Free Status"::paid);
+          END;
+
+          //IF (POSReceiptLine_PQ.Quantity > 0) AND ((POSReceiptLine_PQ.Quantity - POSReceiptLine_PQ.Posted_Return_Quantity) > 0) THEN BEGIN
+          IF IsReceiptClosed_L AND (POSReceiptLine_PQ.Quantity > 0) AND ((POSReceiptLine_PQ.Quantity - POSReceiptLine_PQ.Posted_Return_Quantity) > 0) THEN BEGIN
+          // TC100185 ---
+            POSWSReceiptRetoure_LT.RESET();
+            POSWSReceiptRetoure_LT.INIT();
+            POSWSReceiptRetoure_LT."Entry No." := EntryNo_P;
+            POSWSReceiptRetoure_LT."Client Location" := ClientLocation_P;
+            POSWSReceiptRetoure_LT."Client POS" := ClientPOS_P;
+            POSWSReceiptRetoure_LT.Location := POSReceiptLine_PQ.Location;
+            POSWSReceiptRetoure_LT.POS := POSReceiptLine_PQ.POS;
+            POSWSReceiptRetoure_LT."POS Process No." := POSReceiptLine_PQ.POS_Process_No;
+            POSWSReceiptRetoure_LT."Receipt No." := POSReceiptLine_PQ.Receipt_No;
+            POSWSReceiptRetoure_LT."Ser. No." := POSReceiptLine_PQ.Ser_No;
+            POSWSReceiptRetoure_LT."Salesperson Code" := POSReceiptLine_PQ.Salesperson_Code;
+            POSWSReceiptRetoure_LT."Item No." := POSReceiptLine_PQ.Item_No;
+            POSWSReceiptRetoure_LT."Item Variant" := POSReceiptLine_PQ.Variant_Code;
+            POSWSReceiptRetoure_LT.Colour := POSReceiptLine_PQ.Colour;
+            POSWSReceiptRetoure_LT.Size := POSReceiptLine_PQ.Size;
+            POSWSReceiptRetoure_LT."Discount Reason" := POSReceiptLine_PQ.Discount_Reason;
+            POSWSReceiptRetoure_LT."Customer No." := POSReceiptLine_PQ.Customer_No;
+            POSWSReceiptRetoure_LT.Quantity := POSReceiptLine_PQ.Quantity - POSReceiptLine_PQ.Posted_Return_Quantity;
+            POSWSReceiptRetoure_LT."Return Quantity" := 0;
+            IF NOT POSReceiptLine_PQ.Parent_Item THEN BEGIN
+              POSWSReceiptRetoure_LT."Realised Cross Sales Amount" := ABS(POSReceiptLine_PQ.Realised_Cross_Sales_Amount / POSReceiptLine_PQ.Quantity);
+              POSWSReceiptRetoure_LT."Realised Cross Sales Amount 2" := ABS(POSReceiptLine_PQ.Realised_Cross_Sales_Amount);
+            END ELSE
+              POSWSReceiptRetoure_LT."Realised Cross Sales Amount" := ABS(POSReceiptLine_PQ.BOM_Real_Cross_Sales_Amount / POSReceiptLine_PQ.Quantity);
+            // TC100107 +++
+            //POSWSReceiptRetoure_LT.Description := POSReceiptLine_PQ.Description;
+            POSWSReceiptRetoure_LT.Description := POSReceiptLine_PQ.Name;
+            // TC100107 ---
+            POSWSReceiptRetoure_LT."Description 2" := POSReceiptLine_PQ.Description_2;
+            // TC100288 +++
+            //POSWSReceiptRetoure_LT."Receipt Column" := FORMAT(POSFunction_LC.GetReceiptRollText(POSReceiptLine_PQ), 240);
+            POSWSReceiptRetoure_LT."Receipt Column" := FORMAT(ReceiptRollMgt_GC.GetPositionText2(POSReceiptLine_PQ), 240);
+            // TC100288 ---
+            POSWSReceiptRetoure_LT."Employee Discount Amount (LCY)" := POSReceiptLine_PQ.Employee_Discount_Amount_LCY;
+            // TC100108 +++
+            POSWSReceiptRetoure_LT."Action Type" := POSReceiptLine_PQ.Action_Type;
+            POSWSReceiptRetoure_LT."Line Type" := POSReceiptLine_PQ.Line_Type;
+            // TC100108 ---
+            Item_LT.RESET();
+            IF Item_LT.GET(POSReceiptLine_PQ.Item_No) THEN
+              POSWSReceiptRetoure_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+
+            // TC100174 +++
+            POSWSReceiptRetoure_LT."TAX Free" := FALSE;
+            // TC100185 +++
+            //Receipt_LT.RESET();
+            //IF Receipt_LT.GET(POSWSReceiptRetoure_LT.Location,POSWSReceiptRetoure_LT.POS,
+            //                  POSWSReceiptRetoure_LT."POS Process No.",POSWSReceiptRetoure_LT."Receipt No.") AND
+            //   (Receipt_LT."Tax-Free" OR (Receipt_LT."Tax-Free Status" = Receipt_LT."Tax-Free Status"::paid))
+            //THEN BEGIN
+            IF CheckTaxFree_L THEN BEGIN
+            // TC100185 ---
+              ReceiptLine_LT.RESET();
+              IF ReceiptLine_LT.GET(POSWSReceiptRetoure_LT.Location,POSWSReceiptRetoure_LT.POS,
+                                    POSWSReceiptRetoure_LT."POS Process No.",POSWSReceiptRetoure_LT."Receipt No.",
+                                    POSWSReceiptRetoure_LT."Ser. No.") AND (ReceiptLine_LT."VAT %" <> 0 )
+              THEN BEGIN
+                POSWSReceiptRetoure_LT."Realised Cross Sales Amount" := POSWSReceiptRetoure_LT."Realised Cross Sales Amount" / ( 1 + (ReceiptLine_LT."VAT %" / 100));
+                POSWSReceiptRetoure_LT."Realised Cross Sales Amount 2" := POSWSReceiptRetoure_LT."Realised Cross Sales Amount 2" / ( 1 + (ReceiptLine_LT."VAT %" / 100));
+                POSWSReceiptRetoure_LT."TAX Free" := TRUE;
+              END;
+            END;
+            POSWSReceiptRetoure_LT."Gen. Bus. Posting Group" := POSReceiptLine_PQ.Gen_Bus_Posting_Group;
+            POSWSReceiptRetoure_LT."VAT Bus. Posting Group" := POSReceiptLine_PQ.VAT_Bus_Posting_Group;
+            // TC1000174 ---
+
+
+            IF POSWSReceiptRetoure_LT.INSERT() THEN
+              Lines_R += 1;
+          END;
+        END;
+      END;
+      POSReceiptLine_PQ.CLOSE();
+    END;
+
+    PROCEDURE GetReceiptDataSelection@1117300004(ClientLocation_P@1117300008 : Code[10];ClientPOS_P@1117300007 : Code[10];Location_P@1117300001 : Code[10];POS_P@1117300002 : Code[10];ReceiptNo_P@1117300003 : Integer;OrderNo_P@1117300015 : Code[30]) EntryNo_R : BigInteger;
+    VAR
+      POSWSSelectionSale_LT@1117300000 : Record 5053322;
+      POSReceiptLine_LT@1117300004 : Record 5053251;
+      ReceiptLine2_LT@1117300012 : Record 5053251;
+      Item_LT@1117300006 : Record 27;
+      POSFunction_LC@1117300010 : Codeunit 5053261;
+      POSMgmt_LC@1117300011 : Codeunit 5053250;
+      POSLogFileMgmt_LC@1117300016 : Codeunit 5053326;
+      POSReceiptLine_LQ@1117300014 : Query 5053250;
+      POSReceiptLine2_LQ@1117300013 : Query 5053250;
+      Found_L@1117300005 : Boolean;
+      Text_L@1117300009 : Text[250];
+    BEGIN
+      // @GetReceiptDataSelection()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      // TC100019+++
+      IF OrderNo_P <> '' THEN
+        EXIT(GetOnlineOrderData(ClientLocation_P,ClientPOS_P,OrderNo_P));
+      // TC100019---
+
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSSelectionSale_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSSelectionSale_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSSelectionSale_LT.DELETEALL();
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.ASCENDING(TRUE);
+
+      IF POSWSSelectionSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSSelectionSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Receipt_No, ReceiptNo_P);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Location, Location_P);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.POS, POS_P);
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Action_Type, '11'); //Selection Slip
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Line_Type, '4'); //Idno
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Reversal, FALSE);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Addition_Item, FALSE);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Selection_Sale, FALSE);
+      IF POSReceiptLine_LQ.OPEN() THEN BEGIN
+        WHILE POSReceiptLine_LQ.READ() DO BEGIN
+          IF POSReceiptLine_LQ.Quantity > 0 THEN BEGIN
+            POSWSSelectionSale_LT.RESET();
+            POSWSSelectionSale_LT.INIT();
+            POSWSSelectionSale_LT."Entry No." := EntryNo_R;
+            POSWSSelectionSale_LT."Client Location" := ClientLocation_P;
+            POSWSSelectionSale_LT."Client POS" := ClientPOS_P;
+            POSWSSelectionSale_LT.Location := POSReceiptLine_LQ.Location;
+            POSWSSelectionSale_LT.POS := POSReceiptLine_LQ.POS;
+            POSWSSelectionSale_LT."POS Process No." := POSReceiptLine_LQ.POS_Process_No;
+            POSWSSelectionSale_LT."Receipt No." := POSReceiptLine_LQ.Receipt_No;
+            POSWSSelectionSale_LT."Ser. No." := POSReceiptLine_LQ.Ser_No;
+            POSWSSelectionSale_LT."Salesperson Code" := POSReceiptLine_LQ.Salesperson_Code;
+            POSWSSelectionSale_LT."Item No." := POSReceiptLine_LQ.Item_No;
+            POSWSSelectionSale_LT."Item Variant" := POSReceiptLine_LQ.Variant_Code;
+            POSWSSelectionSale_LT.Colour := POSReceiptLine_LQ.Colour;
+            POSWSSelectionSale_LT.Size := POSReceiptLine_LQ.Size;
+            POSWSSelectionSale_LT."Discount Reason" := POSReceiptLine_LQ.Discount_Reason;
+            POSWSSelectionSale_LT."Customer No." := POSReceiptLine_LQ.Customer_No;
+            POSWSSelectionSale_LT.Quantity := POSReceiptLine_LQ.Quantity;
+            POSWSSelectionSale_LT."Sales Price" := POSReceiptLine_LQ.Price_LCY;
+            POSWSSelectionSale_LT."Realised Cross Sales Amount" := ABS(POSReceiptLine_LQ.Realised_Cross_Sales_Amount / POSReceiptLine_LQ.Quantity);
+            POSWSSelectionSale_LT.Description := POSReceiptLine_LQ.Description;
+            POSWSSelectionSale_LT."Description 2" := POSReceiptLine_LQ.Description_2;
+            POSWSSelectionSale_LT."Selection Location" := POSReceiptLine_LQ.New_Location;
+            POSWSSelectionSale_LT."Identification No." := POSReceiptLine_LQ.Identification_No;
+            POSWSSelectionSale_LT."Ident No." := POSReceiptLine_LQ.Ident_No;
+            POSWSSelectionSale_LT.EAN := POSReceiptLine_LQ.EAN;
+            POSWSSelectionSale_LT."Line Type" := POSWSSelectionSale_LT."Line Type"::Idno;
+            POSWSSelectionSale_LT."Receipt Line Entry No." := POSReceiptLine_LQ.Entry_No;
+            // TC100288 +++
+            //POSWSSelectionSale_LT."Receipt Column" := POSFunction_LC.GetReceiptRollText(POSReceiptLine_LQ);
+            POSWSSelectionSale_LT."Receipt Column" := ReceiptRollMgt_GC.GetPositionText2(POSReceiptLine_LQ);
+            // TC100288 ---
+            Item_LT.RESET();
+            IF Item_LT.GET(POSReceiptLine_LQ.Item_No) THEN
+              POSWSSelectionSale_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+            IF POSWSSelectionSale_LT.INSERT() THEN
+              Found_L := TRUE;
+
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Receipt_No, ReceiptNo_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Location, Location_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.POS, POS_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Entry_No, POSReceiptLine_LQ.Entry_No);
+            POSReceiptLine2_LQ.SETFILTER(POSReceiptLine2_LQ.Action_Type, '2'); //Discount
+            POSReceiptLine2_LQ.SETFILTER(POSReceiptLine2_LQ.Line_Type, '8'); //Discount%
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Reversal, FALSE);
+            IF POSReceiptLine2_LQ.OPEN() THEN BEGIN
+              WHILE POSReceiptLine2_LQ.READ() DO BEGIN
+                POSWSSelectionSale_LT.RESET();
+                POSWSSelectionSale_LT.INIT();
+                POSWSSelectionSale_LT."Entry No." := EntryNo_R;
+                POSWSSelectionSale_LT."Client Location" := ClientLocation_P;
+                POSWSSelectionSale_LT."Client POS" := ClientPOS_P;
+                POSWSSelectionSale_LT.Location := POSReceiptLine2_LQ.Location;
+                POSWSSelectionSale_LT.POS := POSReceiptLine2_LQ.POS;
+                POSWSSelectionSale_LT."POS Process No." := POSReceiptLine2_LQ.POS_Process_No;
+                POSWSSelectionSale_LT."Receipt No." := POSReceiptLine2_LQ.Receipt_No;
+                POSWSSelectionSale_LT."Ser. No." := POSReceiptLine2_LQ.Ser_No;
+                POSWSSelectionSale_LT."Salesperson Code" := POSReceiptLine2_LQ.Salesperson_Code;
+                POSWSSelectionSale_LT."Item No." := POSReceiptLine2_LQ.Item_No;
+                POSWSSelectionSale_LT."Item Variant" := POSReceiptLine2_LQ.Variant_Code;
+                POSWSSelectionSale_LT."Discount Reason" := POSReceiptLine2_LQ.Discount_Reason;
+                POSWSSelectionSale_LT."Customer No." := POSReceiptLine2_LQ.Customer_No;
+                POSWSSelectionSale_LT.Quantity := POSReceiptLine2_LQ.Quantity;
+                POSWSSelectionSale_LT."Sales Price" := POSReceiptLine2_LQ.Price_LCY;
+                POSWSSelectionSale_LT."Realised Cross Sales Amount" := 0;
+                POSWSSelectionSale_LT."Identification No." := POSReceiptLine2_LQ.Identification_No;
+                POSWSSelectionSale_LT."Ident No." := POSReceiptLine2_LQ.Ident_No;
+                POSWSSelectionSale_LT.EAN := POSReceiptLine2_LQ.EAN;
+                POSWSSelectionSale_LT."Line Type" := POSWSSelectionSale_LT."Line Type"::Discount;
+                POSWSSelectionSale_LT."Price Change" := FALSE;
+                POSWSSelectionSale_LT."Campaign Code" := POSReceiptLine2_LQ.Campaign_Code;
+                POSWSSelectionSale_LT."Receipt Line Entry No." := POSReceiptLine2_LQ.Entry_No;
+                POSWSSelectionSale_LT.INSERT();
+              END;
+            END;
+            POSReceiptLine2_LQ.CLOSE();
+
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Receipt_No, ReceiptNo_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Location, Location_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.POS, POS_P);
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Entry_No, POSReceiptLine_LQ.Entry_No);
+            POSReceiptLine2_LQ.SETFILTER(POSReceiptLine2_LQ.Action_Type, '3'); //Reduce
+            POSReceiptLine2_LQ.SETFILTER(POSReceiptLine2_LQ.Line_Type, '9'); //Amount
+            POSReceiptLine2_LQ.SETRANGE(POSReceiptLine2_LQ.Reversal, FALSE);
+            IF POSReceiptLine2_LQ.OPEN() THEN BEGIN
+              WHILE POSReceiptLine2_LQ.READ() DO BEGIN
+                POSWSSelectionSale_LT.RESET();
+                POSWSSelectionSale_LT.INIT();
+                POSWSSelectionSale_LT."Entry No." := EntryNo_R;
+                POSWSSelectionSale_LT."Client Location" := ClientLocation_P;
+                POSWSSelectionSale_LT."Client POS" := ClientPOS_P;
+                POSWSSelectionSale_LT.Location := POSReceiptLine2_LQ.Location;
+                POSWSSelectionSale_LT.POS := POSReceiptLine2_LQ.POS;
+                POSWSSelectionSale_LT."POS Process No." := POSReceiptLine2_LQ.POS_Process_No;
+                POSWSSelectionSale_LT."Receipt No." := POSReceiptLine2_LQ.Receipt_No;
+                POSWSSelectionSale_LT."Ser. No." := POSReceiptLine2_LQ.Ser_No;
+                POSWSSelectionSale_LT."Salesperson Code" := POSReceiptLine2_LQ.Salesperson_Code;
+                POSWSSelectionSale_LT."Item No." := POSReceiptLine2_LQ.Item_No;
+                POSWSSelectionSale_LT."Item Variant" := POSReceiptLine2_LQ.Variant_Code;
+                POSWSSelectionSale_LT."Discount Reason" := POSReceiptLine2_LQ.Discount_Reason;
+                POSWSSelectionSale_LT."Customer No." := POSReceiptLine2_LQ.Customer_No;
+                POSWSSelectionSale_LT.Quantity := POSReceiptLine2_LQ.Quantity;
+                POSWSSelectionSale_LT."Sales Price" := POSReceiptLine2_LQ.Price_LCY;
+                POSWSSelectionSale_LT."Realised Cross Sales Amount" := 0;
+                POSWSSelectionSale_LT."Identification No." := POSReceiptLine2_LQ.Identification_No;
+                POSWSSelectionSale_LT."Ident No." := POSReceiptLine2_LQ.Ident_No;
+                POSWSSelectionSale_LT.EAN := POSReceiptLine2_LQ.EAN;
+                POSWSSelectionSale_LT."Line Type" := POSWSSelectionSale_LT."Line Type"::Reduce;
+                POSWSSelectionSale_LT."Price Change" := POSReceiptLine2_LQ.Price_Change;
+                POSWSSelectionSale_LT."Campaign Code" := POSReceiptLine2_LQ.Campaign_Code;
+                POSWSSelectionSale_LT."Receipt Line Entry No." := POSReceiptLine2_LQ.Entry_No;
+                POSWSSelectionSale_LT.INSERT();
+              END;
+            END;
+            POSReceiptLine2_LQ.CLOSE();
+          END;
+        END;
+      END;
+      POSReceiptLine_LQ.CLOSE();
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE RegisterSelectionSale@1117300005(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];ProcessNo_P@1117300002 : Integer;ReceiptNo_P@1117300003 : Integer;ReceiptLineNo_P@1117300006 : Integer);
+    VAR
+      Receipt_LT@1117300004 : Record 5053252;
+      ReceiptLine_LT@1117300005 : Record 5053251;
+      POSMgmt_LC@1117300009 : Codeunit 5053250;
+      Text_L@1117300007 : Text[100];
+    BEGIN
+      // @RegisterSelectionSale()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+      Receipt_LT.RESET();
+      Receipt_LT.LOCKTABLE; // CLEANUP_MSC
+      IF Receipt_LT.GET(Location_P,POS_P,ProcessNo_P,ReceiptNo_P) THEN BEGIN
+
+        ReceiptLine_LT.RESET();
+        ReceiptLine_LT.SETRANGE(Location,Receipt_LT.Location);
+        ReceiptLine_LT.SETRANGE(POS,Receipt_LT.POS);
+        ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_LT."POS Process No.");
+        ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_LT."Receipt No.");
+        ReceiptLine_LT.SETRANGE("Ser. No.",ReceiptLineNo_P);
+        IF ReceiptLine_LT.FINDFIRST() THEN BEGIN
+          ReceiptLine_LT."Selection Sale" := TRUE;
+          ReceiptLine_LT.MODIFY(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCustomerInformation@1117300010(Customer_P@1117300000 : Code[20];VAR SelectionLimit_P@1117300006 : Decimal;VAR SelectionAllowed_P@1117300005 : Boolean;VAR InvoiceAllowed_P@1117300004 : Boolean;VAR Balance_P@1117300003 : Decimal;VAR CreditLimit_P@1117300002 : Decimal;VAR SelectionBalance_P@1117300007 : Decimal);
+    VAR
+      Customer_LT@1117300001 : Record 18;
+      POSSelectionMgmt_LC@1117300008 : Codeunit 5053285;
+    BEGIN
+      // @GetICustomerInformation()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      Customer_LT.RESET();
+      Customer_LT.LOCKTABLE; // CLEANUP_MSC
+      IF Customer_LT.GET(Customer_P) THEN BEGIN
+        //SelectionLimit_P := Customer_LT."Selection Limit (LCY)";
+        SelectionLimit_P := 0;
+        // SelectionAllowed_P := Customer_LT."Selection Allowed";
+        SelectionAllowed_P := TRUE;
+        // InvoiceAllowed_P := Customer_LT."Invoice Allowed";
+        InvoiceAllowed_P := TRUE;
+        Customer_LT.CALCFIELDS("Balance (LCY)");
+        Balance_P := Customer_LT."Balance (LCY)";
+        //CreditLimit_P := Customer_LT."Credit Limit (LCY)" + Customer_LT.CalcCurrExtraCreditLimit(Customer_LT);
+        CreditLimit_P := 0;
+        SelectionBalance_P := POSSelectionMgmt_LC.GetCustomerSelectionBalance(Customer_P);
+      END;
+    END;
+
+    PROCEDURE GetCustomerSelections@1117300006(ClientLocation_P@1117300004 : Code[10];ClientPOS_P@1117300003 : Code[10];Customer_P@1117300000 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      POSReceipt_LT@1117300001 : Record 5053252;
+      POSWSSelectionSale_LT@1117300002 : Record 5053322;
+    BEGIN
+      // @GetCustomerSelections()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSSelectionSale_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSSelectionSale_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSSelectionSale_LT.DELETEALL();
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.ASCENDING(TRUE);
+
+      IF POSWSSelectionSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSSelectionSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      POSReceipt_LT.RESET();
+      POSReceipt_LT.SETRANGE("Receipt Type", POSReceipt_LT."Receipt Type"::"Selection Slip");
+      POSReceipt_LT.SETRANGE("Settle Receipt Done",FALSE);
+      POSReceipt_LT.SETRANGE(POSReceipt_LT."Customer No.", Customer_P);
+      POSReceipt_LT.SETRANGE(Reversal,FALSE);
+      POSReceipt_LT.LOCKTABLE; // CLEANUP_MSC
+      IF POSReceipt_LT.FIND('-') THEN BEGIN
+        REPEAT
+          POSWSSelectionSale_LT.RESET();
+          POSWSSelectionSale_LT.INIT();
+          POSWSSelectionSale_LT."Entry No." := EntryNo_R;
+          POSWSSelectionSale_LT."Client Location" := ClientLocation_P;
+          POSWSSelectionSale_LT."Client POS" := ClientPOS_P;
+          POSWSSelectionSale_LT.Location := POSReceipt_LT.Location;
+          POSWSSelectionSale_LT.POS := POSReceipt_LT.POS;
+          POSWSSelectionSale_LT."POS Process No." := POSReceipt_LT."POS Process No.";
+          POSWSSelectionSale_LT."Receipt No." := POSReceipt_LT."Receipt No.";
+          POSWSSelectionSale_LT.INSERT(TRUE);
+        UNTIL POSReceipt_LT.NEXT() = 0;
+      END ELSE
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE RegisterCashierBillStart@1117300007(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];POSProcessNo_P@1117300002 : Integer;Cashier_P@1117300003 : Code[10];MoneyAtStart_P@1117300004 : Decimal);
+    VAR
+      POSCashierBill_LT@1117300005 : Record 5053361;
+      Cashier_LT@1117300006 : Record 5053305;
+      EntryNo_L@1117300007 : Integer;
+    BEGIN
+      // @RegisterCashierBillStart()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      CLEAR(EntryNo_L);
+      EntryNo_L := 1;
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETRANGE("Cashier Code",Cashier_P);
+      POSCashierBill_LT.LOCKTABLE; // CLEANUP_MSC
+      IF POSCashierBill_LT.FINDLAST() THEN
+        EntryNo_L := EntryNo_L + POSCashierBill_LT."Entry No.";
+
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETCURRENTKEY("POS Process No.",Location,POS);
+      POSCashierBill_LT.SETRANGE("POS Process No.",POSProcessNo_P);
+      POSCashierBill_LT.SETRANGE(Location,Location_P);
+      POSCashierBill_LT.SETRANGE(POS,POS_P);
+      IF NOT POSCashierBill_LT.FINDFIRST() THEN BEGIN
+        POSCashierBill_LT.INIT();
+        POSCashierBill_LT."Cashier Code" := Cashier_P;
+        POSCashierBill_LT."Entry No." := EntryNo_L;
+        POSCashierBill_LT.Location := Location_P;
+        POSCashierBill_LT.POS := POS_P;
+        POSCashierBill_LT."POS Process No." := POSProcessNo_P;
+        POSCashierBill_LT.INSERT();
+      END;
+
+      POSCashierBill_LT."Cash Money at Start" := MoneyAtStart_P;
+      POSCashierBill_LT."POS Mode" := POSCashierBill_LT."POS Mode"::"Sales Mode";
+      POSCashierBill_LT.Date := TODAY;
+      POSCashierBill_LT.Time := TIME;
+
+      Cashier_LT.RESET();
+      Cashier_LT.LOCKTABLE; // CLEANUP_MSC
+      IF Cashier_LT.GET(Cashier_P) THEN
+        POSCashierBill_LT."Cashier Name" := Cashier_LT.Name;
+      POSCashierBill_LT.MODIFY();
+    END;
+
+    PROCEDURE RegisterCashierBillEnd@1117300012(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];POSProcessNo_P@1117300002 : Integer;Cashier_P@1117300003 : Code[10];MoneyClosingBalance_P@1117300004 : Decimal);
+    VAR
+      POSCashierBill_LT@1117300005 : Record 5053361;
+      Cashier_LT@1117300006 : Record 5053305;
+      EntryNo_L@1117300007 : Integer;
+      Text_L@1117300008 : Text[250];
+      POSMgmt_LC@1117300009 : Codeunit 5053250;
+      SalespersonCashierPOS_LT@72300 : Record 5053305;
+    BEGIN
+      // @RegisterCashierBillEnd()
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETCURRENTKEY("POS Process No.",Location,POS);
+      POSCashierBill_LT.SETRANGE("POS Process No.",POSProcessNo_P);
+      POSCashierBill_LT.SETRANGE(Location,Location_P);
+      POSCashierBill_LT.SETRANGE(POS,POS_P);
+      POSCashierBill_LT.LOCKTABLE; // CLEANUP_MSC
+      IF NOT POSCashierBill_LT.FINDFIRST() THEN BEGIN
+        CLEAR(EntryNo_L);
+        EntryNo_L := 1;
+        POSCashierBill_LT.RESET();
+        POSCashierBill_LT.SETRANGE("Cashier Code",Cashier_P);
+        IF POSCashierBill_LT.FINDLAST() THEN
+          EntryNo_L := EntryNo_L + POSCashierBill_LT."Entry No.";
+        POSCashierBill_LT.INIT();
+        POSCashierBill_LT."Cashier Code" := Cashier_P;
+        POSCashierBill_LT."Entry No." := EntryNo_L;
+        POSCashierBill_LT.Location := Location_P;
+        POSCashierBill_LT.POS := POS_P;
+        POSCashierBill_LT."POS Process No." := POSProcessNo_P;
+        Cashier_LT.RESET();
+        Cashier_LT.LOCKTABLE; // CLEANUP_MSC
+        IF Cashier_LT.GET(Cashier_P) THEN
+          POSCashierBill_LT."Cashier Name" := Cashier_LT.Name;
+        POSCashierBill_LT.INSERT();
+      END;
+
+      POSCashierBill_LT."POS Mode" := POSCashierBill_LT."POS Mode"::Finished;
+      POSCashierBill_LT."Closing Date" := TODAY;
+      POSCashierBill_LT."Closing Time" := TIME;
+      POSCashierBill_LT."Cash Money Closing Balance" := MoneyClosingBalance_P;
+      POSCashierBill_LT.MODIFY();
+    END;
+
+    PROCEDURE GetChangeForCashier@1117300008(Cashier_P@1117300000 : Code[10];VAR Change_P@1117300001 : Decimal;VAR POSStart_P@1117300003 : Boolean);
+    VAR
+      POSCashierBill_LT@1117300002 : Record 5053361;
+      SalespersonCashierPOS_LT@72300 : Record 5053305;
+      POSProcess_LT@72301 : Record 5053253;
+    BEGIN
+      // @GetChangeForCashier()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      CLEAR(Change_P);
+      POSStart_P := FALSE;
+
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETRANGE("Cashier Code",Cashier_P);
+      POSCashierBill_LT.SETFILTER("POS Mode",'<>%1',POSCashierBill_LT."POS Mode"::Finished);
+      POSCashierBill_LT.LOCKTABLE; // CLEANUP_MSC
+      IF NOT POSCashierBill_LT.ISEMPTY() THEN
+        EXIT;
+
+      POSCashierBill_LT.RESET();
+
+      POSCashierBill_LT.SETCURRENTKEY(Finished,"Closing Date","Closing Time");
+      POSCashierBill_LT.SETRANGE(Finished,FALSE);
+
+      IF POSCashierBill_LT.ISEMPTY() THEN BEGIN
+        POSStart_P := TRUE;
+        SalespersonCashierPOS_LT.LOCKTABLE; // CLEANUP_MSC
+        SalespersonCashierPOS_LT.GET(Cashier_P);
+        Change_P := SalespersonCashierPOS_LT."Balance of cash";
+        EXIT;
+        // CLEANUP_MSC +++
+        {POSCashierBill_LT.RESET();
+        POSCashierBill_LT.SETCURRENTKEY("Cashier Code","Entry No.");
+        POSCashierBill_LT.SETRANGE("Cashier Code",Cashier_P);
+        IF POSCashierBill_LT.FINDLAST() THEN BEGIN
+          IF POSCashierBill_LT."Closing Date" = TODAY THEN
+            Change_P := POSCashierBill_LT."Cash Money Closing Balance";
+        END;}
+        // CLEANUP_MSC ---
+      END ELSE BEGIN
+        POSCashierBill_LT.FINDLAST;
+        Change_P := POSCashierBill_LT."Cash Money Closing Balance";
+        POSStart_P := TRUE;
+      END;
+    END;
+
+    PROCEDURE GetItemMainWareInventory@1117300009(Item_P@1117300000 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      Item_LT@1117300001 : Record 27;
+      POSWSItemInventory_LT@1117300002 : Record 5053320;
+      ItemVariant_LT@1117300003 : Record 5401;
+      ItemLedgerEntry_LT@1117300004 : Record 32;
+      Location_LT@1117300005 : Record 14;
+    BEGIN
+      // @GetItemMainWareInventory()
+      // TC100070
+
+      EXIT(GetItemInventory3('', '', Item_P, '', '', '', '', TRUE));
+    END;
+
+    PROCEDURE GetCollectiveSaleData@1117300011(ClientLocation_P@1117300000 : Code[10];ClientPOS_P@1117300001 : Code[10];DocumentNo_P@1117300002 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      POSWSCollectiveSale_LT@1117300003 : Record 5053323;
+      CollectiveSaleHeader_LT@1117300004 : Record 5053363;
+      CollectiveSaleLine_LT@1117300005 : Record 5053364;
+      Found_L@1117300006 : Boolean;
+    BEGIN
+      // @GetCollectiveSaleData()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+      POSWSCollectiveSale_LT.RESET();
+      POSWSCollectiveSale_LT.SETRANGE("Client Location", ClientLocation_P);
+      POSWSCollectiveSale_LT.SETRANGE("Client POS", ClientPOS_P);
+      IF POSWSCollectiveSale_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSCollectiveSale_LT.DELETEALL();
+
+      POSWSCollectiveSale_LT.RESET();
+      POSWSCollectiveSale_LT.ASCENDING(TRUE);
+
+      IF POSWSCollectiveSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSCollectiveSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      CollectiveSaleHeader_LT.RESET();
+      CollectiveSaleHeader_LT.LOCKTABLE; // CLEANUP_MSC
+      IF CollectiveSaleHeader_LT.GET(DocumentNo_P) AND (CollectiveSaleHeader_LT.Status = CollectiveSaleHeader_LT.Status::Open)
+      THEN BEGIN
+        CollectiveSaleLine_LT.RESET();
+        CollectiveSaleLine_LT.SETRANGE("Document No.",CollectiveSaleHeader_LT."No.");
+        // CLEANUP_MSC +++
+        //IF CollectiveSaleLine_LT.FINDSET() THEN BEGIN
+        IF CollectiveSaleLine_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        // CLEANUP_MSC ---
+          REPEAT
+            POSWSCollectiveSale_LT.RESET();
+            POSWSCollectiveSale_LT.INIT();
+            POSWSCollectiveSale_LT."Entry No." := EntryNo_R;
+            POSWSCollectiveSale_LT."Client Location" := ClientLocation_P;
+            POSWSCollectiveSale_LT."Client POS" := ClientPOS_P;
+            POSWSCollectiveSale_LT."Document No." := CollectiveSaleLine_LT."Document No.";
+            POSWSCollectiveSale_LT."Line No." := CollectiveSaleLine_LT."Line No.";
+            POSWSCollectiveSale_LT.VALIDATE("Item No.",CollectiveSaleLine_LT."Item No.");
+            POSWSCollectiveSale_LT.VALIDATE("Variant Code",CollectiveSaleLine_LT."Variant Code");
+            POSWSCollectiveSale_LT.Quantity := CollectiveSaleLine_LT.Quantity;
+            POSWSCollectiveSale_LT."Salesperson Code" := CollectiveSaleLine_LT."Salesperson Code";
+            POSWSCollectiveSale_LT."GTIN/EAN" := CollectiveSaleLine_LT."GTIN/EAN";
+            POSWSCollectiveSale_LT.EPC := CollectiveSaleLine_LT.EPC;
+            POSWSCollectiveSale_LT.Package := CollectiveSaleLine_LT.Package;
+            POSWSCollectiveSale_LT."Ident No." := CollectiveSaleLine_LT."Ident No.";    // TC100167
+            IF POSWSCollectiveSale_LT.INSERT() THEN
+              Found_L := TRUE;
+          UNTIL CollectiveSaleLine_LT.NEXT = 0;
+        END;
+      END;
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE RegisterCollectiveSale@1117300013(DocumentNo_P@1117300000 : Code[20]);
+    VAR
+      CollectiveSaleHeader_LT@1117300001 : Record 5053363;
+    BEGIN
+      // @RegisterCollectiveSale()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      CollectiveSaleHeader_LT.RESET();
+      CollectiveSaleHeader_LT.LOCKTABLE; // CLEANUP_MSC
+      IF CollectiveSaleHeader_LT.GET(DocumentNo_P) THEN BEGIN
+        CollectiveSaleHeader_LT.Status := CollectiveSaleHeader_LT.Status::Closed;
+        CollectiveSaleHeader_LT.MODIFY();
+      END;
+    END;
+
+    PROCEDURE InsertCustomer@66000(Location_P@66001 : Code[10];Pos_P@66000 : Code[10];Name_P@66016 : Text[50];Name2_P@66015 : Text[50];Address_P@66014 : Text[50];Address2_P@66013 : Text[50];City_P@66012 : Text[30];PostCode_P@66011 : Text[20];PhoneNo_P@66010 : Text[30];Mail_P@66009 : Text[80];Region_P@66021 : Code[10]) : Code[20];
+    VAR
+      Location_LT@66019 : Record 14;
+      CashRegisterSetup_LT@66002 : Record 5053250;
+      CashRegisterSetupII_LT@1117300000 : Record 5053261;
+      Customer_LT@66003 : Record 18;
+      Contact_LT@66004 : Record 5050;
+      POSSetup_LT@66005 : Record 5053260;
+      CountryRegion_LT@66017 : Record 9;
+      CustomerTemplate_LT@66018 : Record 5105;
+      UpdateContFromCust_LC@66020 : Codeunit 5056;
+      NoSeriesManagement_LC@66006 : Codeunit 396;
+      Series_L@66007 : Code[20];
+      Code_L@66008 : Code[10];
+    BEGIN
+      // @InsertCustomer
+
+      CashRegisterSetup_LT.RESET();
+      IF CashRegisterSetup_LT.GET(Location_P, Pos_P) THEN BEGIN
+        CASE CashRegisterSetup_LT."Customer Type" OF
+          CashRegisterSetup_LT."Customer Type"::Customer:
+          BEGIN
+            CashRegisterSetupII_LT.RESET();
+            CashRegisterSetupII_LT.GET(CashRegisterSetup_LT.Location,CashRegisterSetup_LT.POS);
+            Customer_LT.INIT();
+            POSSetup_LT.GET();
+            IF POSSetup_LT."No. Series Customers" <> '' THEN BEGIN
+              NoSeriesManagement_LC.InitSeries(POSSetup_LT."No. Series Customers", '', 0D, Series_L, Code_L);
+              Customer_LT."No." := Series_L;
+            END;
+
+            Customer_LT.INSERT(TRUE);
+
+            Customer_LT.VALIDATE(Name,Name_P);
+            Customer_LT."Name 2" := Name2_P;
+            Customer_LT.Address := Address_P;
+            Customer_LT."Address 2" := Address2_P;
+            Customer_LT.City := City_P;
+            Customer_LT."Post Code" := PostCode_P;
+            Customer_LT."Phone No." := PhoneNo_P;
+            Customer_LT."E-Mail" := Mail_P;
+            Customer_LT.VALIDATE("Country/Region Code",Region_P);
+            CashRegisterSetupII_LT.RESET();
+            CashRegisterSetupII_LT.GET(CashRegisterSetup_LT.Location,CashRegisterSetup_LT.POS);
+            IF CashRegisterSetupII_LT."Cust.Templ. Cust. from POS" <> '' THEN BEGIN
+              CustomerTemplate_LT.GET(CashRegisterSetupII_LT."Cust.Templ. Cust. from POS" );
+
+              Customer_LT."Territory Code" := CustomerTemplate_LT."Territory Code";
+              Customer_LT."Currency Code" := CustomerTemplate_LT."Currency Code";
+              IF CustomerTemplate_LT."Country/Region Code" <> '' THEN
+                Customer_LT."Country/Region Code" := CustomerTemplate_LT."Country/Region Code";
+              Customer_LT."Customer Posting Group" := CustomerTemplate_LT."Customer Posting Group";
+              Customer_LT."Customer Price Group" := CustomerTemplate_LT."Customer Price Group";
+              Customer_LT."Invoice Disc. Code" := CustomerTemplate_LT."Invoice Disc. Code";
+              Customer_LT."Customer Disc. Group" := CustomerTemplate_LT."Customer Disc. Group";
+              Customer_LT."Allow Line Disc." := CustomerTemplate_LT."Allow Line Disc.";
+              Customer_LT."Gen. Bus. Posting Group" := CustomerTemplate_LT."Gen. Bus. Posting Group";
+              Customer_LT."VAT Bus. Posting Group" := CustomerTemplate_LT."VAT Bus. Posting Group";
+              Customer_LT."Payment Terms Code" := CustomerTemplate_LT."Payment Terms Code";
+              Customer_LT."Payment Method Code" := CustomerTemplate_LT."Payment Method Code";
+              Customer_LT."Shipment Method Code" := CustomerTemplate_LT."Shipment Method Code";
+            END;
+
+            Customer_LT.MODIFY;
+            UpdateContFromCust_LC.OnModify(Customer_LT);    //Kontakt aktualisieren
+
+            EXIT(Customer_LT."No.");
+          END;
+          CashRegisterSetup_LT."Customer Type"::Contact:
+          BEGIN
+            Contact_LT.INIT();
+            Contact_LT.VALIDATE(Name,Name_P); //TC100062
+            Contact_LT."Name 2" := Name2_P;
+            Contact_LT.Address := Address_P;
+            Contact_LT."Address 2" := Address2_P;
+            Contact_LT.City := City_P;
+            Contact_LT."Post Code" := PostCode_P;
+            Contact_LT."Phone No." := PhoneNo_P;
+            Contact_LT."E-Mail" := Mail_P;
+            Contact_LT.INSERT(TRUE);
+            EXIT(Contact_LT."No.");
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ModifyCustomer@66002(Location_P@66009 : Code[10];Pos_P@66008 : Code[10];Code_P@66011 : Code[20];Name_P@66007 : Text[50];Name2_P@66006 : Text[50];Address_P@66005 : Text[50];Address2_P@66004 : Text[50];City_P@66003 : Text[30];PostCode_P@66002 : Text[20];PhoneNo_P@66001 : Text[30];Mail_P@66000 : Text[80];Region_P@66010 : Code[10]) : Boolean;
+    VAR
+      CashRegisterSetup_LT@66014 : Record 5053250;
+      Customer_LT@66013 : Record 18;
+      Contact_LT@66012 : Record 5050;
+      UpdateContFromCust_LC@66015 : Codeunit 5056;
+    BEGIN
+      // @ModifyCustomer
+
+      CashRegisterSetup_LT.RESET();
+      IF CashRegisterSetup_LT.GET(Location_P, Pos_P) THEN BEGIN
+        CASE CashRegisterSetup_LT."Customer Type" OF
+          CashRegisterSetup_LT."Customer Type"::Customer:
+          BEGIN
+            IF Customer_LT.GET(Code_P) THEN BEGIN
+              Customer_LT.VALIDATE(Name,Name_P); //TC100062
+              Customer_LT."Name 2" := Name2_P;
+              Customer_LT.Address := Address_P;
+              Customer_LT."Address 2" := Address2_P;
+              Customer_LT.City := City_P;
+              Customer_LT."Post Code" := PostCode_P;
+              Customer_LT."Phone No." := PhoneNo_P;
+              Customer_LT."E-Mail" := Mail_P;
+              Customer_LT.VALIDATE("Country/Region Code", Region_P);
+              Customer_LT.MODIFY;
+              UpdateContFromCust_LC.OnModify(Customer_LT);    //Kontakt aktualisieren
+              EXIT(Customer_LT.MODIFY());
+            END;
+          END;
+          CashRegisterSetup_LT."Customer Type"::Contact:
+          BEGIN
+            IF Contact_LT.GET(Code_P) THEN BEGIN
+              Contact_LT.VALIDATE(Name,Name_P); //TC100062
+              Contact_LT."Name 2" := Name2_P;
+              Contact_LT.Address := Address_P;
+              Contact_LT."Address 2" := Address2_P;
+              Contact_LT.City := City_P;
+              Contact_LT."Post Code" := PostCode_P;
+              Contact_LT."Phone No." := PhoneNo_P;
+              Contact_LT."E-Mail" := Mail_P;
+              Contact_LT.VALIDATE("Country/Region Code", Region_P);
+              EXIT(Contact_LT.MODIFY());
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetReceiptSlipXml@1117300014(Location_P@1117300003 : Code[10];Pos_P@1117300002 : Code[10];Process_P@1117300001 : Integer;Receipt_P@1117300000 : Integer;VAR ReceiptType_P@1117300005 : Integer) : Text;
+    VAR
+      ReceiptSlip_LT@1117300004 : Record 5053292;
+      Receipt_LT@1117300007 : Record 5053252;
+      ReceiptPrint_LC@1117300006 : Codeunit 5053254;
+      CreatedNavReportsCount_L@1117300008 : Integer;
+      MissingNavReports_L@1117300009 : Text;
+    BEGIN
+      IF NOT ReceiptSlip_LT.GET(Location_P, Pos_P, Process_P, Receipt_P) THEN BEGIN
+        ReceiptSlip_LT.SETRANGE(Location, Location_P);
+        ReceiptSlip_LT.SETRANGE(POS, Pos_P);
+        ReceiptSlip_LT.SETRANGE("Receipt No.", Receipt_P);
+        IF NOT ReceiptSlip_LT.FINDFIRST() THEN
+          EXIT;
+      END;
+      ReceiptType_P := ReceiptSlip_LT."Receipt Type";
+      EXIT(ReceiptSlip_LT.GetReceiptSlipWithReplacedImageReferences());
+    END;
+
+    PROCEDURE GetReceiptLineCustomerSale@1117300015(ClientLocation_P@1117300007 : Code[10];ClientPOS_P@1117300008 : Code[10];Customer_P@1117300003 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      POSWSCustomerSale_LT@1117300000 : Record 5053324;
+      Item_LT@71001 : Record 27;
+      POSFunctions_LC@1117300009 : Codeunit 5053261;
+      POSWSFunctions_LC@1117300001 : Codeunit 5053305;
+      POSReceiptLine_LQ@1117300004 : Query 5053250;
+      Found_L@1117300005 : Boolean;
+      LineNo_L@71002 : Integer;
+    BEGIN
+      // @GetReceiptLineCustomerSale()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+      POSWSCustomerSale_LT.RESET();
+      POSWSCustomerSale_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSCustomerSale_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSCustomerSale_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSCustomerSale_LT.DELETEALL();
+
+      POSWSCustomerSale_LT.RESET();
+      POSWSCustomerSale_LT.ASCENDING(TRUE);
+
+      IF POSWSCustomerSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSCustomerSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Customer_No, Customer_P);
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Action_Type, '1');  // Sale
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Line_Type, '4');    // Idno
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Reversal, FALSE);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Addition_Item,FALSE);
+      IF POSReceiptLine_LQ.OPEN THEN BEGIN
+        WHILE POSReceiptLine_LQ.READ() DO BEGIN
+          IF (POSReceiptLine_LQ.Quantity > 0) AND ((POSReceiptLine_LQ.Quantity - POSReceiptLine_LQ.Posted_Return_Quantity) > 0) THEN BEGIN
+            POSWSCustomerSale_LT.RESET();
+            POSWSCustomerSale_LT.INIT();
+            POSWSCustomerSale_LT."Entry No." := EntryNo_R;
+            POSWSCustomerSale_LT."Client Location" := ClientLocation_P;
+            POSWSCustomerSale_LT."Client POS" := ClientPOS_P;
+            POSWSCustomerSale_LT.Location := POSReceiptLine_LQ.Location;
+            POSWSCustomerSale_LT.POS := POSReceiptLine_LQ.POS;
+            POSWSCustomerSale_LT."POS Process No." := POSReceiptLine_LQ.POS_Process_No;
+            POSWSCustomerSale_LT."Receipt No." := POSReceiptLine_LQ.Receipt_No;
+            POSWSCustomerSale_LT."Ser. No." := POSReceiptLine_LQ.Ser_No;
+            POSWSCustomerSale_LT."Salesperson Code" := POSReceiptLine_LQ.Salesperson_Code;
+            POSWSCustomerSale_LT."Item No." := POSReceiptLine_LQ.Item_No;
+            POSWSCustomerSale_LT."Item Variant" := POSReceiptLine_LQ.Variant_Code;
+            POSWSCustomerSale_LT.Colour := POSReceiptLine_LQ.Colour;
+            POSWSCustomerSale_LT.Size := POSReceiptLine_LQ.Size;
+            POSWSCustomerSale_LT."Discount Reason" := POSReceiptLine_LQ.Discount_Reason;
+            POSWSCustomerSale_LT."Customer No." := POSReceiptLine_LQ.Customer_No;
+
+            POSWSCustomerSale_LT.Quantity := POSReceiptLine_LQ.Quantity - POSReceiptLine_LQ.Posted_Return_Quantity;
+            POSWSCustomerSale_LT."Return Quantity" := 0;
+            POSWSCustomerSale_LT."Realised Cross Sales Amount" := ABS(POSReceiptLine_LQ.Realised_Cross_Sales_Amount / POSReceiptLine_LQ.Quantity);
+            POSWSCustomerSale_LT."Realised Cross Sales Amount 2" := ABS(POSReceiptLine_LQ.Realised_Cross_Sales_Amount);
+            POSWSCustomerSale_LT.Description :=  POSReceiptLine_LQ.Description;
+            POSWSCustomerSale_LT."Description 2" :=  POSReceiptLine_LQ.Description_2;
+            POSWSCustomerSale_LT.Description :=  POSReceiptLine_LQ.Name;
+            // TC100166+++
+            POSWSCustomerSale_LT."Ident No." := POSReceiptLine_LQ.Ident_No;
+            POSWSCustomerSale_LT.EAN := POSReceiptLine_LQ.EAN;
+            // TC100166---
+            POSWSCustomerSale_LT."Employee Discount Amount (LCY)" := POSReceiptLine_LQ.Employee_Discount_Amount_LCY;
+            POSWSCustomerSale_LT.Brand := POSReceiptLine_LQ.Brand;
+            POSWSCustomerSale_LT."Receipt Date" := POSReceiptLine_LQ.Receipt_Date;
+
+            Item_LT.RESET();
+            IF Item_LT.GET(POSReceiptLine_LQ.Item_No) THEN
+              POSWSCustomerSale_LT."Vendor Item No." := COPYSTR(Item_LT."Vendor Item No.",1,20);
+            IF POSWSCustomerSale_LT.INSERT() THEN
+              Found_L := TRUE;
+          END;
+        END;
+      END;
+      POSReceiptLine_LQ.CLOSE();
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE SetPOSEndValues@1117300016(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];POSProcess_P@1117300002 : Integer;TenderNo_P@1117300003 : Integer;TenderValue_P@1117300004 : Integer) : Boolean;
+    VAR
+      TenderDenominationExp_LT@1117300005 : Record 5053540;
+      i_L@1117300006 : Integer;
+    BEGIN
+      TenderDenominationExp_LT.RESET;
+      IF TenderDenominationExp_LT.GET(Location_P,POS_P,POSProcess_P,TenderNo_P) THEN
+        TenderDenominationExp_LT.DELETE;
+      TenderDenominationExp_LT.INIT;
+      TenderDenominationExp_LT.Location := Location_P;
+      TenderDenominationExp_LT.POS := POS_P;
+      TenderDenominationExp_LT."POS Process No." := POSProcess_P;
+      TenderDenominationExp_LT."Tender Code" := TenderNo_P;
+      TenderDenominationExp_LT."Amount Expected" := TenderValue_P/100;
+      TenderDenominationExp_LT.INSERT;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetReceiptDataInvoice@1117300018(ClientLocation_P@1117300007 : Code[10];ClientPOS_P@1117300008 : Code[10];InvoiceNo_P@1117300001 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      SalesInvoiceHeader_LT@1117300009 : Record 112;
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+      POSWSReceiptRetoure_LT@1117300006 : Record 5053321;
+      Item_LT@1117300012 : Record 27;
+      Text003_L@1117300011 : TextConst 'DEU=<precision,2:2><sign><integer thousand><decimals>;ENU=<precision,2:2><sign><integer thousand><decimals>;ESP=<precision,2:2><sign><integer thousand><decimals>;FRA=<precision,2:2><sign><integer thousand><decimals>;ITA=<precision,2:2><sign><integer thousand><decimals>;DES=<precision,2:2><sign><integer thousand><decimals>;DEA=<precision,2:2><sign><integer thousand><decimals>';
+      POSSetup_LT@1117300005 : Record 5053260;
+      POSFunction_LC@1117300004 : Codeunit 5053261;
+      POSMgmt_LC@1117300000 : Codeunit 5053250;
+      POSFashionMgmt_LC@1117300014 : Codeunit 5053553;
+      POSLogFileMgmt_LC@1117300015 : Codeunit 5053326;
+      Found_L@1117300010 : Boolean;
+      Retoure_L@1117300013 : Boolean;
+      Text_L@1117300003 : Text[250];
+      T_L@1117300016 : Text;
+    BEGIN
+      // @GetReceiptDataInvoice()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      // TC100015+++
+      CutPrefix(InvoiceNo_P,1);
+
+      SalesInvoiceHeader_LT.RESET();
+      SalesInvoiceHeader_LT.LOCKTABLE; // CLEANUP_MSC
+      IF NOT SalesInvoiceHeader_LT.GET(InvoiceNo_P) THEN
+        EXIT(0);
+
+      POSWSReceiptRetoure_LT.RESET();
+      POSWSReceiptRetoure_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSReceiptRetoure_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSReceiptRetoure_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSReceiptRetoure_LT.DELETEALL();
+
+      POSWSReceiptRetoure_LT.RESET();
+      POSWSReceiptRetoure_LT.ASCENDING(TRUE);
+      IF POSWSReceiptRetoure_LT.FINDLAST() THEN
+        EntryNo_R := POSWSReceiptRetoure_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      POSSetup_LT.RESET();
+      POSSetup_LT.GET();
+
+      SalesInvoiceLine_LT.SETRANGE("Document No.",SalesInvoiceHeader_LT."No.");
+      SalesInvoiceLine_LT.SETRANGE(Type,SalesInvoiceLine_LT.Type::Item);
+      SalesInvoiceLine_LT.LOCKTABLE; // CLEANUP_MSC
+      IF SalesInvoiceLine_LT.FINDFIRST THEN BEGIN
+        REPEAT
+          Retoure_L := FALSE;
+          CASE POSSetup_LT."POS Module" OF
+            POSSetup_LT."POS Module"::Standard : Retoure_L := SalesInvoiceLine_LT.Quantity > 0;
+            POSSetup_LT."POS Module"::Fashion : Retoure_L := POSFashionMgmt_LC.Set_SalesInvoiceLineQuantity(SalesInvoiceLine_LT);
+          END;
+          T_L := FORMAT(Retoure_L);
+          IF Retoure_L THEN BEGIN
+            POSWSReceiptRetoure_LT.RESET();
+            POSWSReceiptRetoure_LT.INIT();
+            POSWSReceiptRetoure_LT."Entry No." := EntryNo_R;
+            POSWSReceiptRetoure_LT."Client Location" := ClientLocation_P;
+            POSWSReceiptRetoure_LT."Client POS" := ClientPOS_P;
+            POSWSReceiptRetoure_LT.Location := COPYSTR(SalesInvoiceLine_LT."Document No.",1,10);
+            IF STRLEN(SalesInvoiceLine_LT."Document No.") > 10 THEN
+              POSWSReceiptRetoure_LT.POS := COPYSTR(SalesInvoiceLine_LT."Document No.",11,10)
+            ELSE
+              POSWSReceiptRetoure_LT.POS := '';
+            POSWSReceiptRetoure_LT."POS Process No." := -1;
+            POSWSReceiptRetoure_LT."Receipt No." := -1;
+            POSWSReceiptRetoure_LT."Ser. No." := SalesInvoiceLine_LT."Line No.";
+            POSWSReceiptRetoure_LT."Salesperson Code" := SalesInvoiceHeader_LT."Salesperson Code";
+            POSWSReceiptRetoure_LT."Item No." := SalesInvoiceLine_LT."No.";
+            POSWSReceiptRetoure_LT."Item Variant" := SalesInvoiceLine_LT."Variant Code";
+            POSWSReceiptRetoure_LT."Customer No." := SalesInvoiceLine_LT."Sell-to Customer No.";
+            POSWSReceiptRetoure_LT.Quantity := SalesInvoiceLine_LT.Quantity;
+            CASE POSSetup_LT."POS Module" OF
+              POSSetup_LT."POS Module"::Standard : POSWSReceiptRetoure_LT."Return Quantity" := 0;
+              POSSetup_LT."POS Module"::Fashion : BEGIN
+                POSFashionMgmt_LC.Get_ReceiptDataRetoureFromSalesInvoiceLine(POSWSReceiptRetoure_LT,SalesInvoiceLine_LT);
+                POSWSReceiptRetoure_LT."Return Quantity" := POSFashionMgmt_LC.Get_SalesInvoiceLineQuantity(SalesInvoiceLine_LT);
+                POSWSReceiptRetoure_LT. Quantity := POSWSReceiptRetoure_LT. Quantity - POSWSReceiptRetoure_LT."Return Quantity";
+                POSWSReceiptRetoure_LT."Return Quantity" := 0;
+
+              END;
+            END;
+            POSWSReceiptRetoure_LT."Realised Cross Sales Amount" := ABS(SalesInvoiceLine_LT."Amount Including VAT" / SalesInvoiceLine_LT.Quantity);
+            POSWSReceiptRetoure_LT."Realised Cross Sales Amount 2" := ABS(SalesInvoiceLine_LT."Amount Including VAT");
+            POSWSReceiptRetoure_LT.Description := SalesInvoiceLine_LT.Description;
+            POSWSReceiptRetoure_LT."Description 2" := SalesInvoiceLine_LT."Description 2";
+            POSWSReceiptRetoure_LT."Receipt Column" := FORMAT(SalesInvoiceLine_LT.Description,29) +
+                                                       FORMAT(POSWSReceiptRetoure_LT."Realised Cross Sales Amount 2",11,Text003_L) +
+                                                       FORMAT(SalesInvoiceLine_LT."Description 2",40) +
+                                                       FORMAT(FORMAT(SalesInvoiceLine_LT.Quantity) + ' x ' + SalesInvoiceLine_LT."No." + '-' + SalesInvoiceLine_LT."Variant Code",40);
+
+            // TC100296 +++
+            POSWSReceiptRetoure_LT."Action Type" := POSWSReceiptRetoure_LT."Action Type"::Sale;
+            POSWSReceiptRetoure_LT."Line Type" := POSWSReceiptRetoure_LT."Line Type"::Idno;
+            // TC100296 ---
+
+            Item_LT.RESET();
+            IF Item_LT.GET(SalesInvoiceLine_LT."No.") THEN
+              POSWSReceiptRetoure_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+            IF POSWSReceiptRetoure_LT.INSERT() THEN
+              Found_L := TRUE;
+          END;
+        UNTIL SalesInvoiceLine_LT.NEXT = 0;
+      END;
+
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE CutPrefix@5079205(VAR Barcode_P@5079200 : Code[20];Type_P@1117300000 : Integer);
+    VAR
+      POSBarcodePrefix_LT@5079201 : Record 5053280;
+    BEGIN
+      // @CutPrefix()    // TC100015
+
+      POSBarcodePrefix_LT.RESET();
+      CASE Type_P OF
+        1 : BEGIN
+          POSBarcodePrefix_LT.SETRANGE("Barcode Type",POSBarcodePrefix_LT."Barcode Type"::Invoice);
+          IF POSBarcodePrefix_LT.ISEMPTY() THEN
+            EXIT;
+          POSBarcodePrefix_LT.FINDFIRST();
+          IF STRPOS(UPPERCASE(Barcode_P),POSBarcodePrefix_LT.Code) = 1 THEN
+            Barcode_P := COPYSTR(Barcode_P, STRLEN(POSBarcodePrefix_LT.Code) + 1);
+        END;
+        2 : BEGIN
+          POSBarcodePrefix_LT.SETRANGE("Barcode Type",POSBarcodePrefix_LT."Barcode Type"::Order);
+          IF POSBarcodePrefix_LT.ISEMPTY() THEN
+            EXIT;
+
+          POSBarcodePrefix_LT.FINDFIRST();
+          IF STRPOS(UPPERCASE(Barcode_P),POSBarcodePrefix_LT.Code) = 1 THEN
+            Barcode_P := COPYSTR(Barcode_P, STRLEN(POSBarcodePrefix_LT.Code) + 1);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetOnlineOrderData@5079201(ClientLocation_P@1117300008 : Code[10];ClientPOS_P@1117300007 : Code[10];OrderNo_P@5079200 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+      POSWSSelectionSale_LT@1117300000 : Record 5053322;
+      Item_LT@1117300006 : Record 27;
+      POSSetup_LT@1117300002 : Record 5053260;
+      SalesLine_LT@1117300001 : Record 37;
+      POSMgmt_LC@1117300011 : Codeunit 5053250;
+      POSFashionMgmt_LC@1117300003 : Codeunit 5053553;
+      POSLogFileMgmt_LC@1117300010 : Codeunit 5053326;
+      Found_L@1117300005 : Boolean;
+      Text_L@1117300009 : Text[250];
+      Text003_L@1117300004 : TextConst 'DEU=<precision,2:2><sign><integer thousand><decimals>;ENU=<precision,2:2><sign><integer thousand><decimals>;ESP=<precision,2:2><sign><integer thousand><decimals>;FRA=<precision,2:2><sign><integer thousand><decimals>;ITA=<precision,2:2><sign><integer thousand><decimals>;DES=<precision,2:2><sign><integer thousand><decimals>;DEA=<precision,2:2><sign><integer thousand><decimals>';
+    BEGIN
+      // @GetOnlineOrderData()   // TC100019
+
+      CutPrefix(OrderNo_P,2);
+
+      POSSetup_LT.RESET();
+      POSSetup_LT.GET();
+
+      SalesHeader_LT.RESET();
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+      SalesHeader_LT.SETRANGE("No.",OrderNo_P);
+      IF POSSetup_LT."POS Module" = POSSetup_LT."POS Module"::Fashion THEN
+        POSFashionMgmt_LC.SetRange_SalesHeader_ReserveStatus(SalesHeader_LT,0);
+      IF SalesHeader_LT.ISEMPTY() THEN
+        EXIT(0);
+
+      SalesHeader_LT.FINDFIRST();
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSSelectionSale_LT.SETRANGE(POS, ClientPOS_P);
+      POSWSSelectionSale_LT.DELETEALL();
+
+      POSWSSelectionSale_LT.RESET();
+      POSWSSelectionSale_LT.ASCENDING(TRUE);
+
+      IF POSWSSelectionSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSSelectionSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      SalesLine_LT.RESET();
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_LT."No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      IF SalesLine_LT.FINDFIRST THEN BEGIN
+        REPEAT
+          IF SalesLine_LT."Quantity Shipped" > 0 THEN BEGIN
+            POSWSSelectionSale_LT.RESET();
+            POSWSSelectionSale_LT.INIT();
+            POSWSSelectionSale_LT."Entry No." := EntryNo_R;
+            POSWSSelectionSale_LT."Client Location" := ClientLocation_P;
+            POSWSSelectionSale_LT."Client POS" := ClientPOS_P;
+            POSWSSelectionSale_LT.Location := COPYSTR(SalesLine_LT."Document No.",1,10);
+            IF STRLEN(SalesLine_LT."Document No.") > 10 THEN
+              POSWSSelectionSale_LT.POS := COPYSTR(SalesLine_LT."Document No.",11,10)
+            ELSE
+              POSWSSelectionSale_LT.POS := '';
+            POSWSSelectionSale_LT."POS Process No." := -1;
+            POSWSSelectionSale_LT."Receipt No." := -1;
+            POSWSSelectionSale_LT."Ser. No." := SalesLine_LT."Line No.";
+            POSWSSelectionSale_LT."Item No." := SalesLine_LT."No.";
+            POSWSSelectionSale_LT."Item Variant" := SalesLine_LT."Variant Code";
+            CASE POSSetup_LT."POS Module" OF
+              POSSetup_LT."POS Module"::Standard : POSWSSelectionSale_LT."Selection Location" := SalesHeader_LT."Location Code";
+              POSSetup_LT."POS Module"::Fashion : POSFashionMgmt_LC.Get_ReceiptDataSelectionFromOnlineOrder(POSWSSelectionSale_LT,SalesLine_LT,SalesHeader_LT);
+            END;
+            POSWSSelectionSale_LT."Customer No." := SalesLine_LT."Sell-to Customer No.";
+            POSWSSelectionSale_LT.Quantity := SalesLine_LT."Quantity Shipped";
+            POSWSSelectionSale_LT."Sales Price" := ABS(SalesLine_LT."Amount Including VAT" / SalesLine_LT.Quantity);;
+            POSWSSelectionSale_LT."Realised Cross Sales Amount" := ABS(SalesLine_LT."Amount Including VAT");
+
+            POSWSSelectionSale_LT.Description := SalesLine_LT.Description;
+            POSWSSelectionSale_LT."Description 2" := SalesLine_LT."Description 2";
+            POSWSSelectionSale_LT."Receipt Column" := FORMAT(SalesLine_LT.Description,29) +
+                                                      FORMAT(POSWSSelectionSale_LT."Realised Cross Sales Amount",11,Text003_L) +
+                                                      FORMAT(SalesLine_LT."Description 2",40) +
+                                                      FORMAT(FORMAT(SalesLine_LT.Quantity) + ' x ' + SalesLine_LT."No." + '-' + SalesLine_LT."Variant Code",40);
+            Item_LT.RESET();
+            IF Item_LT.GET(SalesLine_LT."No.") THEN
+              POSWSSelectionSale_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+            IF POSWSSelectionSale_LT.INSERT() THEN
+              Found_L := TRUE;
+          END;
+        UNTIL SalesLine_LT.NEXT() = 0;
+      END;
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE RegisterOnlineOrder@5079203(OrderNo_P@5079200 : Code[20]);
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+      POSSetup_LT@1117300000 : Record 5053260;
+      POSFashionMgmt_LC@1117300001 : Codeunit 5053553;
+    BEGIN
+      // @RegisterOnlineOrder()     TC100019
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      POSSetup_LT.RESET();
+      POSSetup_LT.GET();
+
+      IF POSSetup_LT."POS Module" = POSSetup_LT."POS Module"::Standard THEN
+        EXIT;
+
+      SalesHeader_LT.RESET();
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+      SalesHeader_LT.SETRANGE("No.",OrderNo_P);
+      SalesHeader_LT.LOCKTABLE; // CLEANUP_MSC
+      IF SalesHeader_LT.FINDFIRST() THEN BEGIN
+        POSFashionMgmt_LC.RegisterWSOnlineOrder(SalesHeader_LT);
+        SalesHeader_LT.MODIFY();
+      END
+    END;
+
+    PROCEDURE GetVoucherData@1117300019();
+    BEGIN
+      // @GetVoucherData
+    END;
+
+    PROCEDURE GetEmployeePurchases@1117300021(ClientLocation_P@1117300004 : Code[10];ClientPOS_P@1117300005 : Code[10];Employee_P@1117300000 : Code[20]) EntryNo_R : BigInteger;
+    VAR
+      Employee_LT@1117300001 : Record 5200;
+      POSReceiptLine_LQ@1117300002 : Query 5053250;
+      POSWSCustomerSale_LT@1117300003 : Record 5053324;
+      Found_L@1117300006 : Boolean;
+      Item_LT@1117300007 : Record 27;
+    BEGIN
+
+      IF NOT Employee_LT.GET(Employee_P) THEN EXIT;
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+      POSWSCustomerSale_LT.RESET();
+      POSWSCustomerSale_LT.SETRANGE(Location, ClientLocation_P);
+      POSWSCustomerSale_LT.SETRANGE(POS, ClientPOS_P);
+      IF POSWSCustomerSale_LT.FINDSET(TRUE, FALSE) THEN // CLEANUP_MSC
+        POSWSCustomerSale_LT.DELETEALL();
+
+      POSWSCustomerSale_LT.RESET();
+      POSWSCustomerSale_LT.ASCENDING(TRUE);
+
+      IF POSWSCustomerSale_LT.FINDLAST() THEN
+        EntryNo_R := POSWSCustomerSale_LT."Entry No." + 1
+      ELSE
+        EntryNo_R := 1;
+
+      Found_L := FALSE;
+
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Discount_Receiver, Employee_P);
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Action_Type, '1');  // Sale
+      POSReceiptLine_LQ.SETFILTER(POSReceiptLine_LQ.Line_Type, '4');    // Idno
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Reversal, FALSE);
+      POSReceiptLine_LQ.SETRANGE(POSReceiptLine_LQ.Addition_Item,FALSE);
+      IF POSReceiptLine_LQ.OPEN THEN BEGIN
+        WHILE POSReceiptLine_LQ.READ() DO BEGIN
+          IF (POSReceiptLine_LQ.Quantity > 0) AND ((POSReceiptLine_LQ.Quantity - POSReceiptLine_LQ.Posted_Return_Quantity) > 0) THEN BEGIN
+            POSWSCustomerSale_LT.RESET();
+            POSWSCustomerSale_LT.INIT();
+            POSWSCustomerSale_LT."Entry No." := EntryNo_R;
+            POSWSCustomerSale_LT."Client Location" := ClientLocation_P;
+            POSWSCustomerSale_LT."Client POS" := ClientPOS_P;
+            POSWSCustomerSale_LT.Location := POSReceiptLine_LQ.Location;
+            POSWSCustomerSale_LT.POS := POSReceiptLine_LQ.POS;
+            POSWSCustomerSale_LT."POS Process No." := POSReceiptLine_LQ.POS_Process_No;
+            POSWSCustomerSale_LT."Receipt No." := POSReceiptLine_LQ.Receipt_No;
+            POSWSCustomerSale_LT."Ser. No." := POSReceiptLine_LQ.Ser_No;
+            POSWSCustomerSale_LT."Salesperson Code" := POSReceiptLine_LQ.Salesperson_Code;
+            POSWSCustomerSale_LT."Item No." := POSReceiptLine_LQ.Item_No;
+            POSWSCustomerSale_LT."Item Variant" := POSReceiptLine_LQ.Variant_Code;
+            POSWSCustomerSale_LT.Colour := POSReceiptLine_LQ.Colour;
+            POSWSCustomerSale_LT.Size := POSReceiptLine_LQ.Size;
+            POSWSCustomerSale_LT."Discount Reason" := POSReceiptLine_LQ.Discount_Reason;
+            POSWSCustomerSale_LT."Customer No." := POSReceiptLine_LQ.Discount_Receiver;
+            POSWSCustomerSale_LT.Quantity := POSReceiptLine_LQ.Quantity - POSReceiptLine_LQ.Posted_Return_Quantity;
+            POSWSCustomerSale_LT."Return Quantity" := 0;
+            POSWSCustomerSale_LT."Realised Cross Sales Amount" := ABS(POSReceiptLine_LQ.Realised_Cross_Sales_Amount / POSReceiptLine_LQ.Quantity);
+            POSWSCustomerSale_LT."Realised Cross Sales Amount 2" := ABS(POSReceiptLine_LQ.Realised_Cross_Sales_Amount);
+            POSWSCustomerSale_LT.Description :=  POSReceiptLine_LQ.Description;
+            POSWSCustomerSale_LT."Description 2" :=  POSReceiptLine_LQ.Description_2;
+            POSWSCustomerSale_LT.Description :=  POSReceiptLine_LQ.Name;
+
+            POSWSCustomerSale_LT."Employee Discount Amount (LCY)" := POSReceiptLine_LQ.Employee_Discount_Amount_LCY;
+            POSWSCustomerSale_LT.Brand := POSReceiptLine_LQ.Brand;
+            POSWSCustomerSale_LT."Receipt Date" := POSReceiptLine_LQ.Receipt_Date;
+
+            Item_LT.RESET();
+            IF Item_LT.GET(POSReceiptLine_LQ.Item_No) THEN
+              POSWSCustomerSale_LT."Vendor Item No." := COPYSTR(Item_LT."Vendor Item No.",1,20);
+
+            Found_L := POSWSCustomerSale_LT.INSERT
+          END;
+        END;
+      END;
+      POSReceiptLine_LQ.CLOSE();
+
+      IF NOT Found_L THEN
+        EntryNo_R := 0;
+    END;
+
+    PROCEDURE VoucherNoAvailable@72300(VoucherNo_P@72300 : Code[20];Location_P@72302 : Code[10];Pos_P@72301 : Code[10];ProcessNo_P@72306 : Integer;ReceiptNo_P@72305 : Integer;ReceiptLineNo_P@72304 : Integer) ReturnValue_R : Boolean;
+    VAR
+      Voucher_LT@72303 : Record 5053259;
+    BEGIN
+      // @VoucherNoAvailable
+
+      InsertVoucherActivityEntry(VoucherNo_P,0,0,Location_P,Pos_P,ProcessNo_P,ReceiptNo_P,ReceiptLineNo_P);
+
+      IF Voucher_LT.GET(VoucherNo_P) THEN
+        EXIT((Voucher_LT.State = Voucher_LT.State::frei) AND NOT Voucher_LT.Canceled AND
+             NOT Voucher_LT."Voucher Redeemed" AND (Voucher_LT."Voucher Type" <> Voucher_LT."Voucher Type"::Webshop))
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE ChargeVoucher@72301(VoucherNo_P@72300 : Code[20];Location_P@72304 : Code[10];Pos_P@72303 : Code[10];ReceiptMode_P@72302 : Integer;SalesPerson_P@72306 : Code[10];ReceiptNo_P@72305 : Code[20];ReceiptLineNo_P@72307 : Integer;PosProcessNo_P@72308 : Integer) : Boolean;
+    VAR
+      Voucher_LT@72309 : Record 5053259;
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      Integer_L@72310 : Integer;
+    BEGIN
+      // @ChargeVoucher
+
+      EVALUATE(Integer_L,ReceiptNo_P);
+
+      CashRegisterSetup_LT.GET(Location_P,Pos_P);
+      IF CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Replication THEN BEGIN
+        IF Voucher_LT.GET(VoucherNo_P) THEN BEGIN
+          Voucher_LT.State := Voucher_LT.State::gedruckt;
+          //Unterscheidung, ob Warengutschein (=> Restgutschein)
+          IF ReceiptMode_P = 2 THEN //Payment
+            Voucher_LT."Voucher Type" := Voucher_LT."Voucher Type"::Goods
+          ELSE
+            Voucher_LT."Voucher Type" := Voucher_LT."Voucher Type"::Present;
+          Voucher_LT.Location := Location_P;
+          Voucher_LT.POS := Pos_P;
+          Voucher_LT.Salesperson := SalesPerson_P;
+          Voucher_LT."Receipt No." := ReceiptNo_P;
+          Voucher_LT."Date Of Issue" := TODAY;
+          Voucher_LT."POS Process" := PosProcessNo_P;
+          Voucher_LT."Receipt Line No." := ReceiptLineNo_P;
+          Voucher_LT.MODIFY(TRUE);
+        END;
+      END;
+
+      InsertVoucherActivityEntry(VoucherNo_P,1,0,Location_P,Pos_P,PosProcessNo_P,Integer_L,ReceiptLineNo_P);
+    END;
+
+    PROCEDURE SellVoucher@72303(VoucherNo_P@1117300002 : Code[20];Location_P@1117300001 : Code[10];Pos_P@1117300000 : Code[10];ReceiptMode_P@72301 : Integer;ProcessNo_P@72304 : Integer;ReceiptNo_P@72303 : Integer;ReceiptLineNo_P@72302 : Integer;Amount_P@72305 : Decimal) : Boolean;
+    VAR
+      Voucher_LT@72300 : Record 5053259;
+      CashRegisterSetup_LT@1117300003 : Record 5053250;
+    BEGIN
+      // @SellVoucher
+
+      CashRegisterSetup_LT.GET(Location_P,Pos_P);
+      IF CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Replication THEN BEGIN
+        IF Voucher_LT.GET(VoucherNo_P) THEN BEGIN
+          Voucher_LT.State := Voucher_LT.State::verkauft;
+          Voucher_LT.Paid := TRUE;
+          IF ReceiptMode_P = 2 THEN //Payment
+            Voucher_LT."Voucher Type" := Voucher_LT."Voucher Type"::Goods
+          ELSE
+            Voucher_LT."Voucher Type" := Voucher_LT."Voucher Type"::Present;
+
+          Voucher_LT.Amount := Amount_P;
+          Voucher_LT."Amount left" := Amount_P;
+          Voucher_LT.MODIFY(TRUE);
+        END;
+      END;
+
+      EXIT(InsertVoucherActivityEntry(VoucherNo_P,2,Amount_P,Location_P,Pos_P,ProcessNo_P,ReceiptNo_P,ReceiptLineNo_P));
+    END;
+
+    PROCEDURE ResetVoucher@72302(VoucherNo_P@1117300002 : Code[20];Location_P@1117300001 : Code[10];Pos_P@1117300000 : Code[10];ProcessNo_P@72303 : Integer;ReceiptNo_P@72302 : Integer;ReceiptLineNo_P@72301 : Integer) : Boolean;
+    VAR
+      Voucher_LT@72300 : Record 5053259;
+      CashRegisterSetup_LT@1117300003 : Record 5053250;
+    BEGIN
+      // @ResetVoucher
+
+      CashRegisterSetup_LT.GET(Location_P,Pos_P);
+      IF CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Replication THEN BEGIN
+        IF Voucher_LT.GET(VoucherNo_P) AND NOT Voucher_LT.Canceled THEN BEGIN
+          Voucher_LT.Location := '';
+          Voucher_LT.POS := '';
+          Voucher_LT.Salesperson := '';
+          Voucher_LT."Customer Code" := '';
+          Voucher_LT.Amount := 0;
+          Voucher_LT."Date Of Issue" := 0D;
+          Voucher_LT."Expiration Date" := 0D;
+          Voucher_LT."Customer Search Name" := '';
+          Voucher_LT.Text2 := '';
+          Voucher_LT.Paid := FALSE;
+          Voucher_LT."Receipt No." := '';
+          Voucher_LT.Currency := '';
+          Voucher_LT.Canceled := FALSE;
+          Voucher_LT."POS Process" := 0;
+          Voucher_LT."Receipt Line No." := 0;
+          Voucher_LT.State := Voucher_LT.State::frei;
+          Voucher_LT."Return Voucher" := FALSE;
+          Voucher_LT."Amount left" := 0;
+          Voucher_LT.MODIFY(TRUE);
+        END;
+      END;
+
+      EXIT(InsertVoucherActivityEntry(VoucherNo_P,3,0,Location_P,Pos_P,ProcessNo_P,ReceiptNo_P,ReceiptLineNo_P));
+    END;
+
+    PROCEDURE RedeemVoucher@72306(VoucherNo_P@72300 : Code[20];Location_P@72302 : Code[10];Pos_P@72303 : Code[10];Amount_P@72306 : Decimal;SalesPerson_P@72314 : Code[10];ReceiptNo_P@72315 : Code[20];ProcessNo_P@72305 : Integer;ReceiptLineNo_P@72304 : Integer;Redeemed_P@50000 : Boolean) : Boolean;
+    VAR
+      Voucher_LT@72316 : Record 5053259;
+      POSReceipt_LT@72313 : TEMPORARY Record 5053252;
+      POSReceiptLine_LT@72312 : TEMPORARY Record 5053251;
+      CashRegisterSetup_LT@72301 : Record 5053250;
+      CurrencyExchangeRate_LT@72308 : Record 330;
+      VoucherCashed_LT@72310 : Record 5053263;
+      POSVoucherManagement_LC@72311 : Codeunit 5053264;
+      EntryNo_L@72309 : Integer;
+      Decimal_L@72307 : Decimal;
+      Integer_L@72317 : Integer;
+    BEGIN
+      // @RedeemVoucher
+
+      EVALUATE(Integer_L,ReceiptNo_P);
+
+      CashRegisterSetup_LT.GET(Location_P,Pos_P);
+      IF CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Replication THEN BEGIN
+        IF Voucher_LT.GET(VoucherNo_P) THEN BEGIN
+          // TC100081 +++
+          //Voucher_LT."Voucher Redeemed" := TRUE;
+          Voucher_LT."Voucher Redeemed" := Redeemed_P;
+          // TC100081 ---
+
+          Voucher_LT."Amount left" -= Amount_P;
+          Voucher_LT.MODIFY(TRUE);
+
+          POSReceipt_LT.INIT;
+          POSReceipt_LT.Date := TODAY;
+          POSReceipt_LT.Location := Location_P;
+          POSReceipt_LT.POS := Pos_P;
+          POSReceipt_LT."Salesperson Code" := SalesPerson_P;
+          IF EVALUATE(POSReceipt_LT."Receipt No.",ReceiptNo_P) THEN;
+
+          POSReceiptLine_LT.INIT;
+          POSReceiptLine_LT."Price (LCY)" := Amount_P;
+          POSReceiptLine_LT.Quantity := -1;
+
+          POSVoucherManagement_LC.RegisterVoucherPayment(POSReceipt_LT,Voucher_LT,POSReceiptLine_LT);
+        END;
+      END;
+
+      EXIT(InsertVoucherActivityEntry(VoucherNo_P,4,-Amount_P,Location_P,Pos_P,ProcessNo_P,Integer_L,ReceiptLineNo_P));
+    END;
+
+    LOCAL PROCEDURE InsertVoucherActivityEntry@72304(VoucherNo_P@72301 : Code[20];Action_P@72302 : Integer;Amount_P@72303 : Decimal;Location_P@72304 : Code[10];POS_P@72305 : Code[10];ProcessNo_P@72306 : Integer;ReceiptNo_P@72308 : Integer;ReceiptLineNo_P@72307 : Integer) : Boolean;
+    VAR
+      POSVoucherActivityEntry_LT@72300 : Record 5053298;
+      EntryNo_L@72309 : Integer;
+    BEGIN
+      // @InsertVoucherActivityEntry
+
+      POSVoucherActivityEntry_LT.RESET;
+      IF POSVoucherActivityEntry_LT.FINDLAST THEN
+        EntryNo_L := POSVoucherActivityEntry_LT."Entry No.";
+
+      POSVoucherActivityEntry_LT.INIT;
+      POSVoucherActivityEntry_LT."Entry No." := EntryNo_L + 1;
+      POSVoucherActivityEntry_LT.Date := TODAY;
+      POSVoucherActivityEntry_LT.Time := TIME;
+      POSVoucherActivityEntry_LT."Voucher No." := VoucherNo_P;
+      POSVoucherActivityEntry_LT."Event" := Action_P;
+      POSVoucherActivityEntry_LT.Amount := Amount_P;
+      POSVoucherActivityEntry_LT.Location := Location_P;
+      POSVoucherActivityEntry_LT.POS := POS_P;
+      POSVoucherActivityEntry_LT."POS Process No." := ProcessNo_P;
+      POSVoucherActivityEntry_LT."Receipt No." := ReceiptNo_P;
+      POSVoucherActivityEntry_LT."Receipt Line No." := ReceiptLineNo_P;
+
+      EXIT(POSVoucherActivityEntry_LT.INSERT(TRUE));
+    END;
+
+    PROCEDURE CheckTaxFreeReceipt@1117300022(Location_P@1117300000 : Code[10];Pos_P@1117300001 : Code[10];ProcessNo_P@1117300002 : Integer;ReceiptNo_P@1117300003 : Integer;VAR Barcode_P@1117300005 : Text) : Boolean;
+    VAR
+      PrintLines_LT@1117300004 : Record 5053736;
+      Log_LT@1117300006 : Record 5053737;
+      Receipt_LT@1117300007 : Record 5053252;
+    BEGIN
+      // TC100022
+
+      PrintLines_LT.SETRANGE(Location, Location_P);
+      PrintLines_LT.SETRANGE(POS, Pos_P);
+      PrintLines_LT.SETRANGE("POS Process No.", ProcessNo_P);
+      PrintLines_LT.SETRANGE("Receipt No.", ReceiptNo_P);
+      IF PrintLines_LT.FINDFIRST THEN BEGIN
+        Log_LT.SETRANGE(Location, Location_P);
+        Log_LT.SETRANGE(POS, Pos_P);
+        Log_LT.SETRANGE("POS Process No.", ProcessNo_P);
+        Log_LT.SETRANGE("Receipt No.", ReceiptNo_P);
+        Log_LT.SETRANGE("Function", 'VoidVoucher');
+        Log_LT.SETRANGE(Successfully, TRUE);
+        IF NOT Log_LT.FINDFIRST THEN BEGIN
+          IF Receipt_LT.GET(Location_P, Pos_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+            Barcode_P := Receipt_LT."Receipt ID";
+            EXIT(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ConfirmDeliveryToStore@50000(No_P@50001 : Code[20]) : Boolean;
+    VAR
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+      // TC100068
+
+      IF OmnichannelHeader_LT.GET(No_P) THEN BEGIN
+        OmnichannelHeader_LT."All Parts Confirmed from Store" := TRUE;
+        OmnichannelHeader_LT."Confirmation To Customer Sent" := TRUE;
+        OmnichannelHeader_LT."Confirmation Time To Customer" := TODAY;
+        OmnichannelHeader_LT."Confirmation Sent To Customer"  := USERID;
+        EXIT(OmnichannelHeader_LT.MODIFY);
+      END;
+    END;
+
+    PROCEDURE GetOrderNoFromReceiptNo@50001(Location_P@50000 : Code[20];POS_P@50002 : Code[10];ReceiptNo_P@50003 : Integer) : Code[20];
+    VAR
+      POSReceipt_LT@50001 : Record 5053252;
+    BEGIN
+      // TC100068
+      POSReceipt_LT.SETRANGE(Location,Location_P);
+      POSReceipt_LT.SETRANGE(POS,POS_P);
+      POSReceipt_LT.SETRANGE("Receipt No.",ReceiptNo_P);
+      IF POSReceipt_LT.FINDFIRST THEN
+        EXIT(POSReceipt_LT."Click & Reserve Order No.");
+    END;
+
+    LOCAL PROCEDURE "***** CAB TAX FREE*****"@73700();
+    BEGIN
+    END;
+
+    PROCEDURE GetReceiptTAXFreeAmount@73701(VATReceiptID_P@73700 : Code[20];CurrentReceiptID_P@73705 : Code[20]) VATAmount_R : Decimal;
+    VAR
+      CashRegisterSetup_LT@73704 : Record 5053250;
+      Receipt_LT@73701 : Record 5053252;
+      ReceiptLine_LT@73702 : Record 5053251;
+      POSFunctions_LC@73703 : Codeunit 5053261;
+      ReceiptNo_L@73706 : Integer;
+    BEGIN
+      // @GetReceiptTAXFreeAmount()  TC100174
+
+
+      CLEAR(VATAmount_R);
+      CLEAR(ReceiptNo_L);
+
+      IF STRLEN(VATReceiptID_P) <> 13 THEN
+        EXIT(VATAmount_R);
+
+      IF COPYSTR(VATReceiptID_P,1,1) <> '1' THEN
+        EXIT(VATAmount_R);
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.SETRANGE("Cash Register ID",COPYSTR(VATReceiptID_P,2,4));
+      IF CashRegisterSetup_LT.ISEMPTY() THEN
+        EXIT(VATAmount_R);
+
+      CashRegisterSetup_LT.FINDFIRST();
+
+      IF NOT EVALUATE(ReceiptNo_L,COPYSTR(VATReceiptID_P,6,7)) THEN
+        EXIT(VATAmount_R);
+
+      Receipt_LT.RESET();
+      Receipt_LT.SETRANGE("Receipt No.",ReceiptNo_L);
+      Receipt_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+      Receipt_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+      IF Receipt_LT.ISEMPTY() THEN
+        EXIT(VATAmount_R);
+
+      Receipt_LT.FINDFIRST();
+      IF Receipt_LT."Tax-Free Status" = Receipt_LT."Tax-Free Status"::paid THEN
+        EXIT(VATAmount_R);
+
+      IF POSFunctions_LC.GetVATPaymentAmount(Receipt_LT,VATAmount_R) THEN BEGIN
+        Receipt_LT."Tax-Free Status" := Receipt_LT."Tax-Free Status"::requested;
+        Receipt_LT."Tax-Free Receipt-ID" := CurrentReceiptID_P;
+        Receipt_LT.MODIFY();
+        EXIT(VATAmount_R)
+      END ELSE BEGIN
+        VATAmount_R := 0;
+        EXIT(VATAmount_R);
+      END;
+
+      EXIT(VATAmount_R);
+    END;
+
+    PROCEDURE SetStatusTaxFree@73702(VATReceiptID_P@73701 : Code[20];CurrentReceiptID_P@73700 : Code[20]) : Boolean;
+    VAR
+      CashRegisterSetup_LT@73703 : Record 5053250;
+      Receipt_LT@73702 : Record 5053252;
+      ReceiptNo_L@73704 : Integer;
+    BEGIN
+      // @SetStatusTaxFree()  // TC100174
+
+      CLEAR(ReceiptNo_L);
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.SETRANGE("Cash Register ID",COPYSTR(VATReceiptID_P,2,4));
+      IF CashRegisterSetup_LT.FINDFIRST() AND EVALUATE(ReceiptNo_L,COPYSTR(VATReceiptID_P,6,7)) THEN BEGIN
+        Receipt_LT.RESET();
+        Receipt_LT.SETRANGE("Receipt No.",ReceiptNo_L);
+        Receipt_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+        Receipt_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+        IF Receipt_LT.FINDFIRST() THEN BEGIN
+          Receipt_LT."Tax-Free Status" := Receipt_LT."Tax-Free Status"::paid;
+          Receipt_LT."Tax-Free Receipt-ID" := CurrentReceiptID_P;
+          Receipt_LT.MODIFY();
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      TC100015
+      TC100019
+      TC100022
+      TC100062
+      TC100068
+      TC100070
+      TC100081
+      TC100104
+      TC100107
+      TC100108
+      TC100142
+      TC100166
+      TC100167
+      TC100174
+      TC100185
+      CLEANUP_MSC
+      TC100288
+      TC100296
+    }
+    END.
+  }
+}
+

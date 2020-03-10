@@ -520,9 +520,9 @@
     { 5157853;1;Part      ;
                 Name=LineDetails;
                 ApplicationArea=#All;
-                SubPageLink=Field1=FIELD(Gen. Journal Template),
-                            Field2=FIELD(Gen. Journal Batch),
-                            Field3=FIELD(Gen. Journal Line);
+                SubPageLink=Journal Template Name=FIELD(Gen. Journal Template),
+                            Journal Batch Name=FIELD(Gen. Journal Batch),
+                            Journal Line No.=FIELD(Gen. Journal Line);
                 PagePartID=Page5157897 }
 
     { 5157926;1;Group     ;

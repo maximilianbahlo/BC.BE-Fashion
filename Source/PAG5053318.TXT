@@ -1,0 +1,110 @@
+﻿OBJECT Page 5053318 POS Pers. Disc. Receipt L Subp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.08.17;
+    Time=13:55:07;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table5053744;
+    PageType=ListPart;
+    OnAfterGetRecord=VAR
+                       Item_LT@66000 : Record 27;
+                     BEGIN
+                       FILTERGROUP(2);
+                       SETFILTER("User ID","User ID");
+                       FILTERGROUP(0);
+
+                       CLEAR(ItemNo2_G);
+                       Item_LT.RESET;
+                       IF Item_LT.GET("Item No.") THEN
+                         ItemNo2_G := Item_LT."No. 2";
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 66000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 66001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 72306;2  ;Field     ;
+                SourceExpr="Discount Receiver" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Receipt Date" }
+
+    { 72300;2  ;Field     ;
+                SourceExpr=Location }
+
+    { 72301;2  ;Field     ;
+                SourceExpr=POS }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="POS Process No.";
+                Visible=false }
+
+    { 72303;2  ;Field     ;
+                SourceExpr="Receipt No." }
+
+    { 72304;2  ;Field     ;
+                SourceExpr="Ser. No.";
+                Visible=false }
+
+    { 72305;2  ;Field     ;
+                SourceExpr="Entry No.";
+                Visible=false }
+
+    { 72307;2  ;Field     ;
+                SourceExpr="Item No." }
+
+    { 72314;2  ;Field     ;
+                CaptionML=[DEU=Artikelnr. 2;
+                           ENU=Item No.2;
+                           ESP=Artículo no.;
+                           FRA=Référence article.;
+                           ITA=N. di articolo.;
+                           DES=Artikelnr. 2;
+                           DEA=Artikelnr. 2];
+                SourceExpr=ItemNo2_G }
+
+    { 72308;2  ;Field     ;
+                SourceExpr="Discount Reason";
+                Visible=false }
+
+    { 72309;2  ;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 72310;2  ;Field     ;
+                SourceExpr=Amount_afterDiscount }
+
+    { 72311;2  ;Field     ;
+                SourceExpr="Amount_afterEmloyeeDisc." }
+
+    { 72312;2  ;Field     ;
+                SourceExpr="Employee Discount Amount" }
+
+    { 72313;2  ;Field     ;
+                SourceExpr="Discount Level";
+                Visible=false }
+
+    { 72315;2  ;Field     ;
+                SourceExpr="User ID" }
+
+  }
+  CODE
+  {
+    VAR
+      ItemNo2_G@66000 : Code[20];
+
+    BEGIN
+    END.
+  }
+}
+

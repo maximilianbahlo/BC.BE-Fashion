@@ -103,9 +103,9 @@
                                  ENU=Pmt. Entries];
                       ApplicationArea=#All;
                       RunObject=Page 5157980;
-                      RunPageView=SORTING(Field8,Field10);
-                      RunPageLink=Field8=FIELD(Journal Template Name),
-                                  Field10=FIELD(Journal Batch Name);
+                      RunPageView=SORTING(Gen. Journal Template,Gen. Journal Batch);
+                      RunPageLink=Gen. Journal Template=FIELD(Journal Template Name),
+                                  Gen. Journal Batch=FIELD(Journal Batch Name);
                       Image=CostEntries }
       { 5157830 ;0   ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -420,10 +420,10 @@
 
     { 5157823;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1);
-                SubPageLink=Field43=FIELD(Journal Template Name),
-                            Field44=FIELD(Journal Batch Name),
-                            Field42=FILTER(<>0);
+                SubPageView=SORTING(Code);
+                SubPageLink=Journal Template Name Filter=FIELD(Journal Template Name),
+                            Journal Batch Name Filter=FIELD(Journal Batch Name),
+                            Payment Total (LCY)=FILTER(<>0);
                 PagePartID=Page5157913;
                 PartType=Page }
 
@@ -431,10 +431,10 @@
                 CaptionML=[DEU=Fehlertexte;
                            ENU=Error Messages];
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field3,Field4)
-                            WHERE(Field6=CONST(No));
-                SubPageLink=Field1=FIELD(Journal Template Name),
-                            Field2=FIELD(Journal Batch Name);
+                SubPageView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.)
+                            WHERE(Warning Message=CONST(No));
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name);
                 PagePartID=Page5157914;
                 PartType=Page }
 
@@ -442,10 +442,10 @@
                 CaptionML=[DEU=Warnhinweise;
                            ENU=Warning Messages];
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field3,Field4)
-                            WHERE(Field6=CONST(Yes));
-                SubPageLink=Field1=FIELD(Journal Template Name),
-                            Field2=FIELD(Journal Batch Name);
+                SubPageView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.)
+                            WHERE(Warning Message=CONST(Yes));
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name);
                 PagePartID=Page5157914;
                 PartType=Page }
 

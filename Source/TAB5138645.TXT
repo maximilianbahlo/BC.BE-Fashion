@@ -1,0 +1,106 @@
+﻿OBJECT Table 5138645 Planning Document Level Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Index Code");
+             END;
+
+    CaptionML=[DEU=Planungsbeleg Ebenenpuffer;
+               ENU=Planning Document Level Buffer];
+    LookupPageID=Page5138646;
+    DrillDownPageID=Page5138646;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Planning Document No.;Code20       ;TableRelation="Planning Document";
+                                                   CaptionML=[DEU=Planungsbelegnummer;
+                                                              ENU=Planning Document No.] }
+    { 2   ;   ;Planning Document Level;Integer    ;CaptionML=[DEU=Planungsbelegebene;
+                                                              ENU=Planning Document Level] }
+    { 1000;   ;Index Code          ;Code20        ;CaptionML=DEU=Index Code }
+    { 1001;   ;Index Description   ;Text50        ;CaptionML=[DEU=Index Beschreibung;
+                                                              ENU=Index Description] }
+    { 1003;   ;Percentage          ;Decimal       ;CaptionML=[DEU=Prozent;
+                                                              ENU=Percentage] }
+    { 1007;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 1008;   ;Weight              ;Decimal       ;OnValidate=BEGIN
+                                                                CheckPercentage(TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Gewichtung;
+                                                              ENU=Weight] }
+  }
+  KEYS
+  {
+    {    ;Planning Document No.,Planning Document Level,Index Code;
+                                                   SumIndexFields=Weight;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CheckPercentage@1117300010(UseRecWeight_P@1119402002 : Boolean);
+    VAR
+      LevelBuffer_LT@1117300001 : Record 5138645;
+      Percentage_L@1117300000 : Decimal;
+      WeightTotal_L@1119402001 : Decimal;
+      PercentTotal_L@1119402000 : Decimal;
+    BEGIN
+      LevelBuffer_LT.RESET;
+      LevelBuffer_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      LevelBuffer_LT.SETRANGE("Planning Document Level", "Planning Document Level");
+      LevelBuffer_LT.SETRANGE(Active, TRUE);
+      LevelBuffer_LT.SETFILTER("Index Code", '<>%1', "Index Code");
+
+      WeightTotal_L := 0;
+
+      IF LevelBuffer_LT.FIND('-') THEN BEGIN
+        REPEAT
+          WeightTotal_L += LevelBuffer_LT.Weight;
+        UNTIL LevelBuffer_LT.NEXT = 0;
+      END;
+
+      IF UseRecWeight_P THEN
+        WeightTotal_L += Weight;
+
+      PercentTotal_L := 0;
+
+      IF LevelBuffer_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF WeightTotal_L = 0 THEN
+            LevelBuffer_LT.Percentage := 0
+          ELSE
+            LevelBuffer_LT.Percentage := LevelBuffer_LT.Weight / WeightTotal_L * 100;
+          LevelBuffer_LT.MODIFY;
+          PercentTotal_L += LevelBuffer_LT.Percentage;
+        UNTIL LevelBuffer_LT.NEXT = 0;
+      END;
+
+      IF (WeightTotal_L + Weight) = 0 THEN
+        Percentage := 0
+      ELSE
+        IF Active THEN
+          Percentage := 100 - PercentTotal_L
+        ELSE
+          Percentage := 0;
+      COMMIT;
+      MODIFY(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

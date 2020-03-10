@@ -52,8 +52,8 @@
                                  ENU=SEPA Mandates];
                       ApplicationArea=#All;
                       RunObject=Page 5157982;
-                      RunPageView=SORTING(Field1,Field2,Field4);
-                      RunPageLink=Field5=FIELD(Mandate ID);
+                      RunPageView=SORTING(Account Type,Account No.,Code);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
                       Image=Add }
     }
   }

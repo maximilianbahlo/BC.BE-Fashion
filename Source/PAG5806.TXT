@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN8.02;
   }
   PROPERTIES
   {
@@ -252,6 +252,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Posting Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -612,7 +612,7 @@
       CustEntry.RESET;
       CustEntry.GET("Entry No.");
       CustEntry.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157865,CustEntry);
+      PAGE.RUNMODAL(PAGE::"OPP Customer Entry Card",CustEntry);
       CurrPage.UPDATE(FALSE);
       // gbedv VAL --------------------------------------------------- END
     END;

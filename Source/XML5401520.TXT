@@ -1,0 +1,100 @@
+﻿OBJECT XMLport 5401520 BEM Transfer Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.01.16;
+    Time=16:15:23;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    TransactionType=Browse;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{8F6DA332-BFD7-4097-93E8-F1533A727722}];  ;Transfers           ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{F85646CE-0873-4FF9-B434-7ECF1C433E55}];1 ;Transfer            ;Element ;Table   ;
+                                                  SourceTable=Table5740;
+                                                  MinOccurs=Zero }
+
+    { [{F81F5479-7C31-488B-A218-29202F89921C}];2 ;No                  ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Header::No. }
+
+    { [{CDFDA0E7-95DF-4C31-9F0E-3A9CBFB9BAF3}];2 ;TransferFromCode    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Header::Transfer-from Code }
+
+    { [{CE793C2C-1DA7-4623-8D35-C840CDDF1529}];2 ;TransferToCode      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Header::Transfer-to Code }
+
+    { [{E43BCF34-8027-49F3-AA6B-B7A1454D5FEF}];2 ;CreationFromUser    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Header::Creation From User }
+
+    { [{46A3DA92-01D2-4D52-ADE3-F515F482E789}];2 ;SumQuantity         ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Transfer Header::Quantity }
+
+    { [{4DDCA9CE-7E2C-4F19-B15E-7EF59E906647}];2 ;TransferLine        ;Element ;Table   ;
+                                                  SourceTable=Table5741;
+                                                  SourceTableView=WHERE(Field4=FILTER(>0),
+                                                                        Field40=FILTER(=0));
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Transfer Header;
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         IF SkipTransferLines_G THEN
+                                                                           currXMLport.BREAK;
+                                                                       END;
+                                                                        }
+
+    { [{85BDFB40-DDD2-4FE8-934A-A16AF938007D}];3 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Transfer Line::Line No. }
+
+    { [{4FC37998-4EA2-4DF8-A055-2CCA8ABEC636}];3 ;ItemNo              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Line::Item No. }
+
+    { [{EDF548FA-14DC-4EE9-9750-F64CF6423267}];3 ;VariantCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Transfer Line::Variant Code }
+
+    { [{DC5DF025-BCAE-4BC7-B075-4A8CD80A7CEC}];3 ;Quantity            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Transfer Line::Quantity (Base) }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      SkipTransferLines_G@5079200 : Boolean;
+
+    PROCEDURE SkipTransferLines@5079200(SkipTransferLines_P@5079200 : Boolean);
+    BEGIN
+      SkipTransferLines_G := SkipTransferLines_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

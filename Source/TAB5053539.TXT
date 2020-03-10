@@ -1,0 +1,195 @@
+﻿OBJECT Table 5053539 Wcf Command Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.10.17;
+    Time=15:12:13;
+    Version List=BE.POS 10.00 SIL,WCF;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location,POS,Ser. No.,Uri;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10         }
+    { 2   ;   ;POS                 ;Code10         }
+    { 3   ;   ;Ser. No.            ;Integer        }
+    { 4   ;   ;Uri                 ;Text250        }
+    { 5   ;   ;Request             ;BLOB           }
+    { 6   ;   ;Response            ;BLOB           }
+    { 7   ;   ;Continue Only If Ok ;Boolean        }
+    { 8   ;   ;Status              ;Text250        }
+    { 9   ;   ;Code                ;Text250        }
+    { 10  ;   ;Message             ;Text250        }
+    { 11  ;   ;Label               ;Text250        }
+    { 12  ;   ;Additional Data     ;BLOB           }
+    { 13  ;   ;Result Parse Error  ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Ser. No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@65600 : TextConst 'DEU=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;ENU=Expected a temporary record for the internal processing of json data.;DES=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.;DEA=Für die interne Verarbeitung der JSON-Daten wurde eine temporäre Tabelle erwartet.';
+
+    PROCEDURE AppendCommand@65604(Location_P@65600 : Code[10];POS_P@65601 : Code[10];Uri_P@65602 : Text;Data_P@65603 : Text);
+    VAR
+      WcfCommandQueue_LT@65605 : Record 5053539;
+    BEGIN
+      AppendCommand2(Location_P, POS_P, Uri_P, Data_P, FALSE, '');
+    END;
+
+    PROCEDURE AppendCommand2@65605(Location_P@65600 : Code[10];POS_P@65601 : Code[10];Uri_P@65602 : Text;Data_P@65603 : Text;ContinueOnlyIfOk_P@65604 : Boolean;Label_P@65606 : Text);
+    VAR
+      WcfCommandQueue_LT@65605 : Record 5053539;
+    BEGIN
+      WcfCommandQueue_LT.INIT();
+      WcfCommandQueue_LT.Location := Location_P;
+      WcfCommandQueue_LT.POS := POS_P;
+      WcfCommandQueue_LT."Ser. No." := GetNextSerNo(Location_P, POS_P);
+      WcfCommandQueue_LT.Uri := Uri_P;
+      WcfCommandQueue_LT.SetRequest(Data_P);
+      WcfCommandQueue_LT."Continue Only If Ok" := ContinueOnlyIfOk_P;
+      WcfCommandQueue_LT.Label := Label_P;
+      WcfCommandQueue_LT.INSERT();
+    END;
+
+    PROCEDURE Execute@65606();
+    VAR
+      Wcf_LP@65602 : Page 5053542;
+    BEGIN
+      COMMIT();
+      Wcf_LP.SETTABLEVIEW(Rec);
+      Wcf_LP.RUNMODAL();
+    END;
+
+    PROCEDURE CheckSuccess@65614() : Boolean;
+    VAR
+      WcfManagement_LC@65600 : Codeunit 5053540;
+    BEGIN
+      EXIT((Status = WcfManagement_LC.GetWcfStatusOk()) AND (NOT "Result Parse Error"));
+    END;
+
+    PROCEDURE CheckIfContinue@65613() : Boolean;
+    BEGIN
+      IF ("Continue Only If Ok") THEN BEGIN
+        EXIT(CheckSuccess());
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetNextSerNo@65603(Location_P@65600 : Code[10];POS_P@65601 : Code[10]) : Integer;
+    VAR
+      WcfCommandQueue_LT@65602 : Record 5053539;
+    BEGIN
+      WcfCommandQueue_LT.SETRANGE(Location, Location_P);
+      WcfCommandQueue_LT.SETRANGE(POS, POS_P);
+      IF WcfCommandQueue_LT.FINDLAST() THEN
+        EXIT(WcfCommandQueue_LT."Ser. No." + 1);
+
+      EXIT(1);
+    END;
+
+    PROCEDURE GetJsonData@65602(VAR JsonData_PTT@65600 : TEMPORARY Record 5053538) : Boolean;
+    VAR
+      Message_L@65601 : Text;
+    BEGIN
+      IF NOT JsonData_PTT.ISTEMPORARY THEN
+        ERROR(Text001_G);
+
+      JsonData_PTT.RESET();
+      JsonData_PTT.DELETEALL();
+      EXIT(JsonData_PTT.Parse(GetResponse(), Message_L));
+    END;
+
+    PROCEDURE GetRequest@65600() Result_R : Text;
+    VAR
+      BigText_L@65600 : BigText;
+      InStream_L@65601 : InStream;
+    BEGIN
+      CALCFIELDS(Request);
+      IF Request.HASVALUE() THEN BEGIN
+        Request.CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        BigText_L.GETSUBTEXT(Result_R, 1);
+      END;
+    END;
+
+    PROCEDURE SetRequest@65601(Value_P@65600 : Text);
+    VAR
+      BigText_L@65601 : BigText;
+      OutStream_L@65602 : OutStream;
+    BEGIN
+      CALCFIELDS(Request);
+      CLEAR(Request);
+      Request.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.ADDTEXT(Value_P);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    PROCEDURE GetResponse@65609() Result_R : Text;
+    VAR
+      BigText_L@65600 : BigText;
+      InStream_L@65601 : InStream;
+    BEGIN
+      CALCFIELDS(Response);
+      IF Response.HASVALUE() THEN BEGIN
+        Response.CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        BigText_L.GETSUBTEXT(Result_R, 1);
+      END;
+    END;
+
+    PROCEDURE SetResponse@65608(Value_P@65600 : Text);
+    VAR
+      BigText_L@65601 : BigText;
+      OutStream_L@65602 : OutStream;
+    BEGIN
+      CALCFIELDS(Response);
+      CLEAR(Response);
+      Response.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.ADDTEXT(Value_P);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    PROCEDURE GetAdditionalData@65611() Result_R : Text;
+    VAR
+      BigText_L@65600 : BigText;
+      InStream_L@65601 : InStream;
+    BEGIN
+      CALCFIELDS("Additional Data");
+      IF "Additional Data".HASVALUE() THEN BEGIN
+        "Additional Data".CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+        BigText_L.GETSUBTEXT(Result_R, 1);
+      END;
+    END;
+
+    PROCEDURE SetAdditionalData@65610(Value_P@65600 : Text);
+    VAR
+      BigText_L@65601 : BigText;
+      OutStream_L@65602 : OutStream;
+    BEGIN
+      CALCFIELDS("Additional Data");
+      CLEAR("Additional Data");
+      "Additional Data".CREATEOUTSTREAM(OutStream_L);
+      BigText_L.ADDTEXT(Value_P);
+      BigText_L.WRITE(OutStream_L);
+    END;
+
+    BEGIN
+    {
+
+      TC100079
+    }
+    END.
+  }
+}
+

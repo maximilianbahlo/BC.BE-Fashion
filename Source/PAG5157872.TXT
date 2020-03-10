@@ -158,11 +158,11 @@
                 CaptionML=[DEU=Posten;
                            ENU=Entries];
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field3,Field4);
-                SubPageLink=Field3=FIELD(No.),
-                            Field4=FIELD(Date Filter),
-                            Field23=FIELD(Global Dimension 1 Filter),
-                            Field24=FIELD(Global Dimension 2 Filter);
+                SubPageView=SORTING(G/L Account No.,Posting Date);
+                SubPageLink=G/L Account No.=FIELD(No.),
+                            Posting Date=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter);
                 PagePartID=Page5157879;
                 PartType=Page }
 
@@ -183,10 +183,10 @@
 
     { 5157819;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field9,Field3)
-                            WHERE(Field1=CONST(2));
-                SubPageLink=Field2=FIELD(Field3),
-                            Field9=FIELD(Field1);
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
+                            WHERE(Table Name=CONST(G/L Account));
+                SubPageLink=No.=FIELD(G/L Account No.),
+                            Entry No.=FIELD(Entry No.);
                 PagePartID=Page5157881;
                 ProviderID=5157802;
                 PartType=Page }

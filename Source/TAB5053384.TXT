@@ -1,0 +1,79 @@
+﻿OBJECT Table 5053384 POS Campaign Request
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;PK                  ;Integer       ;AutoIncrement=No }
+    { 2   ;   ;Valid From Date     ;Date          ;CaptionML=[DEU=Gültig-ab-Datum;
+                                                              ENU=Valid From Date;
+                                                              ESP=Válido fecha de inicio;
+                                                              FRA=Valable date de début de;
+                                                              ITA=Data Valido da;
+                                                              DES=Gültig-ab-Datum;
+                                                              DEA=Gültig-ab-Datum] }
+    { 3   ;   ;Valid From Time     ;Time          ;CaptionML=[DEU=Gültig-ab-Zeit;
+                                                              ENU=Valid From Time;
+                                                              ESP=Válido del tiempo;
+                                                              FRA=Valide du temps;
+                                                              ITA=Valido dal tempo;
+                                                              DES=Gültig-ab-Zeit;
+                                                              DEA=Gültig-ab-Zeit] }
+    { 4   ;   ;Valid To Date       ;Date          ;CaptionML=[DEU=Gültig-bis-Datum;
+                                                              ENU=Valid To Date;
+                                                              ESP=Válida hasta la fecha;
+                                                              FRA=Valable à ce jour;
+                                                              ITA=Valido-ad oggi;
+                                                              DES=Gültig-bis-Datum;
+                                                              DEA=Gültig-bis-Datum] }
+    { 5   ;   ;Valid To Time       ;Time          ;CaptionML=[DEU=Gültig-bis-Zeit;
+                                                              ENU=Valid To Time;
+                                                              ESP=Válido a tiempo;
+                                                              FRA=Valable à temps;
+                                                              ITA=Valido da tempo;
+                                                              DES=Gültig-bis-Zeit;
+                                                              DEA=Gültig-bis-Zeit] }
+    { 6   ;   ;EAN                 ;Code20        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN;
+                                                              ESP=EAN;
+                                                              FRA=EAN;
+                                                              ITA=EAN;
+                                                              DES=EAN;
+                                                              DEA=EAN] }
+    { 7   ;   ;ColorFilter         ;Boolean       ;CaptionML=[DEU=Farbe filtern;
+                                                              ENU=Filter Color;
+                                                              ESP=Filtro de color;
+                                                              FRA=filtre couleur;
+                                                              ITA=filtro colore;
+                                                              DES=Farbe filtern;
+                                                              DEA=Farbe filtern] }
+    { 8   ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price;
+                                                              ESP=precio al por menor;
+                                                              FRA=prix au détail;
+                                                              ITA=prezzo al minuto;
+                                                              DES=VK-Preis;
+                                                              DEA=VK-Preis] }
+  }
+  KEYS
+  {
+    {    ;PK                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

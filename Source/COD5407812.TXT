@@ -1,0 +1,68 @@
+﻿OBJECT Codeunit 5407812 T_27_Item_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,27,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079200(VAR Rec@5079200 : Record 27;VAR xRec@5079201 : Record 27;RunTrigger@5079202 : Boolean);
+    VAR
+      ItemFunctions_LC@5079203 : Codeunit 5079410;
+    BEGIN
+      // beterna OST 12.01.18
+      ItemFunctions_LC.WebshopCallUpdateItem(Rec,xRec);  // beterna CLI 19.10.2018
+    END;
+
+    [EventSubscriber(Table,27,OnAfterValidateEvent,"Net Weight")]
+    LOCAL PROCEDURE OnAfterValidateNetWeight@60601(VAR Rec@60600 : Record 27;VAR xRec@60601 : Record 27;CurrFieldNo@60602 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+    BEGIN
+      // beterna CLI 19.10.2018...
+      //UpdateWeights(Rec,xRec,CurrFieldNo);    // beterna MTH 27.07.18
+      ItemFunctions_LC.UpdateWeights(Rec,xRec,CurrFieldNo);
+      // ...beterna CLI 19.10.2018
+    END;
+
+    [EventSubscriber(Table,27,OnAfterValidateEvent,"Gross Weight")]
+    LOCAL PROCEDURE OnAfterValidateGrossWeight@60602(VAR Rec@60600 : Record 27;VAR xRec@60601 : Record 27;CurrFieldNo@60602 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+    BEGIN
+      // beterna CLI 19.10.2018...
+      //UpdateWeights(Rec,xRec,CurrFieldNo);    // beterna MTH 27.07.18
+      ItemFunctions_LC.UpdateWeights(Rec,xRec,CurrFieldNo);
+      // ...beterna CLI 19.10.2018
+    END;
+
+    [EventSubscriber(Table,27,OnAfterValidateEvent,"Item Category Code")]
+    LOCAL PROCEDURE OnAfterValidateItemCategory@5079202(VAR Rec@5079200 : Record 27;VAR xRec@5079201 : Record 27;CurrFieldNo@5079202 : Integer);
+    VAR
+      ItemFunctions_LC@5079203 : Codeunit 5079410;
+    BEGIN
+      ItemFunctions_LC.OnAfterValidateItemCategory(Rec,xRec);
+    END;
+
+    BEGIN
+    {
+      beterna OST 12.01.18 OnAfterModifyEvent für BE.Commerce
+      beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
+      beterna CLI 19.10.2018 - EventSubscriber-Funktionen angepasst
+                             - Funktionen "WebshopCallUpdateItem" und "UpdateWeights" in Codeunit 5079410 Item Functions ausgelagert
+                             - Funktion OnAfterValidateItemCategory hinzugefügt
+    }
+    END.
+  }
+}
+

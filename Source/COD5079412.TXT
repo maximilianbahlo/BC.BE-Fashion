@@ -1,0 +1,82 @@
+﻿OBJECT Codeunit 5079412 Whse.-Jnl.-Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.19;
+    Time=12:00:00;
+    Version List=FN12.00,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Item_LT@5079200 : Record 27;
+
+    PROCEDURE InsertFashionAttributes_FN@5079200(VAR WhseJnlLine_PT@5079200 : Record 7311;WarehouseActivityLine_PT@5079201 : Record 5767);
+    BEGIN
+      // beterna CLI 24.02.19
+      // Fashion WHS...
+      WhseJnlLine_PT."Item No. 2" := WarehouseActivityLine_PT."Item No. 2";
+      WhseJnlLine_PT.Description := WarehouseActivityLine_PT.Description;
+      WhseJnlLine_PT."Size Run" := WarehouseActivityLine_PT."Size Run";
+      WhseJnlLine_PT.Size := WarehouseActivityLine_PT.Size;
+      WhseJnlLine_PT.Colour := WarehouseActivityLine_PT.Colour;
+      IF Item_LT.GET(WhseJnlLine_PT."Item No.") THEN BEGIN
+        WhseJnlLine_PT."Item Category Code" := Item_LT."Item Category Code";
+        WhseJnlLine_PT."Vendor Item No." := Item_LT."Vendor Item No.";
+      END;
+      // ...Fashion WHS
+    END;
+
+    PROCEDURE InsertFashionFieldsFromItemJnlLine_FN@5079201(VAR WarehouseJournalLine_PT@5079201 : Record 7311;ItemJnlLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna CLI 20.03.19
+      // Fashion WHS...
+      WITH WarehouseJournalLine_PT DO BEGIN
+        EAN := ItemJnlLine_PT."EAN-Code";
+        "Vendor Item No." := ItemJnlLine_PT."Vendor Item No.";
+        "Size Run" := ItemJnlLine_PT."Size Run";
+        Size := ItemJnlLine_PT.Size;
+        Colour := ItemJnlLine_PT.Colour;
+        "Item Category Code" := ItemJnlLine_PT."Item Category Code";
+        "Item No. 2" := ItemJnlLine_PT."Item No. 2";
+        Description := ItemJnlLine_PT.Description;
+      END;
+      // ...Fashion WHS
+    END;
+
+    PROCEDURE OnBeforeWhseJnlRegisterLine_FN@5079202(VAR WarehouseJournalLine_PT@5079201 : Record 7311;WarehouseActivityLine_PT@5079200 : Record 5767);
+    VAR
+      Item_LT@5079202 : Record 27;
+    BEGIN
+      // beterna CLI 26.04.19
+      // Fashion WHS...
+      WITH WarehouseActivityLine_PT DO BEGIN
+        Item_LT.GET(WarehouseJournalLine_PT."Item No.");
+        WarehouseJournalLine_PT."Item No. 2" := "Item No. 2";
+        WarehouseJournalLine_PT.Description := Description;
+        WarehouseJournalLine_PT."Vendor Item No." := Item_LT."Vendor Item No.";
+        WarehouseJournalLine_PT."Size Run" := "Size Run";
+        WarehouseJournalLine_PT.Size := Size;
+        WarehouseJournalLine_PT.Colour := Colour;
+        WarehouseJournalLine_PT."Item Category Code" := Item_LT."Item Category Code";
+      END;
+      // ...Fashion WHS
+    END;
+
+    BEGIN
+    {
+      beterna CLI 24.02.19 Objekt erstellt, Code-Isolierung: Code aus COD7324 in Fkt. InsertFashionAttributes_FN ausgelagert
+      beterna CLI 20.03.19 Code-Isolierung: FN-Code aus COD7302 ausgelagert
+      beterna CLI 26.04.19 Code-Isolierung: FN-Code aus COD7307 ausgelagert
+      beterna CLI 15.05.19 keine Änderungen
+    }
+    END.
+  }
+}
+

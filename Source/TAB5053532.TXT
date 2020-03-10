@@ -1,0 +1,664 @@
+﻿OBJECT Table 5053532 EFSTA Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.18;
+    Time=08:57:57;
+    Version List=BE.POS 10.00 SIL,EFSTA,DEV,REPL;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               CashRegisterSetup_LT@1117300001 : Record 5053250;
+               EfstaMgmt_LC@1117300002 : Codeunit 5053530;
+               HasLogEntries_L@1117300003 : Boolean;
+             BEGIN
+               HasLogEntries_L := EfstaMgmt_LC.HasLogEntries(Location, POS);
+               IF HasLogEntries_L THEN BEGIN
+                 ERROR(Text007_G, Location, POS);
+               END;
+
+               PopulateFields();
+             END;
+
+    OnDelete=BEGIN
+               IF "In Use" THEN BEGIN
+                 ERROR(Text004_G, Location, POS);
+               END;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text003_G);
+             END;
+
+    CaptionML=[DEU=EFSTA Einrichtung;
+               ENU=EFSTA Setup;
+               ESP=instalación EFSTA;
+               FRA=installation EFSTA;
+               ITA=impianto EFSTA;
+               DES=EFSTA Einrichtung;
+               DEA=EFSTA Einrichtung];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   OnValidate=BEGIN
+                                                                PopulateFields();
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=ubicación de almacenamiento;
+                                                              FRA=emplacement de stockage;
+                                                              ITA=posizione di memorizzazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   OnValidate=BEGIN
+                                                                PopulateFields();
+                                                              END;
+
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=caja;
+                                                              FRA=caisse;
+                                                              ITA=cassa;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Request Uri         ;Text250       ;CaptionML=[DEU=Anfrage URI;
+                                                              ENU=Request URI;
+                                                              ESP=URI de la solicitud;
+                                                              FRA=URI de la demande;
+                                                              ITA=URI della richiesta;
+                                                              DES=Anfrage URI;
+                                                              DEA=Anfrage URI] }
+    { 4   ;   ;In Use              ;Boolean       ;OnValidate=BEGIN
+                                                                UpdateActiveFlag();
+                                                              END;
+
+                                                   CaptionML=[DEU=Wird verwendet;
+                                                              ENU=In Use;
+                                                              ESP=se usa;
+                                                              FRA=est utilisé;
+                                                              ITA=è usato;
+                                                              DES=Wird verwendet;
+                                                              DEA=Wird verwendet];
+                                                   Editable=No }
+    { 5   ;   ;Signature Print     ;Option        ;OnValidate=BEGIN
+                                                                ConfirmSignaturePrintSettings();
+                                                              END;
+
+                                                   CaptionML=[DEU=Signaturdruck;
+                                                              ENU=Signature Print;
+                                                              ESP=impresión de la firma;
+                                                              FRA=impression de signature;
+                                                              ITA=stampa firma;
+                                                              DES=Signaturdruck;
+                                                              DEA=Signaturdruck];
+                                                   OptionCaptionML=[DEU=Code,EPSON-QR,Link;
+                                                                    ENU=Code,EPSON-QR,Link;
+                                                                    ESP=Code,EPSON-QR,Link;
+                                                                    FRA=Code,EPSON-QR,Link;
+                                                                    ITA=Code,EPSON-QR,Link;
+                                                                    DES=Code,EPSON-QR,Link;
+                                                                    DEA=Code,EPSON-QR,Link];
+                                                   OptionString=Code,EPSONQR,Link }
+    { 6   ;   ;Active              ;Boolean       ;OnValidate=BEGIN
+                                                                UpdateActiveFlag();
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktiv;
+                                                              ENU=Active;
+                                                              ESP=activamente;
+                                                              FRA=activement;
+                                                              ITA=attivamente;
+                                                              DES=Aktiv;
+                                                              DEA=Aktiv] }
+    { 7   ;   ;Cash Register ID    ;Text50        ;OnValidate=VAR
+                                                                MaxLength_L@1117300001 : Integer;
+                                                              BEGIN
+                                                                ValidateFieldChange("Cash Register ID", xRec."Cash Register ID", FIELDCAPTION("Cash Register ID"));
+
+                                                                CASE Module OF
+                                                                  Module::Czechia:
+                                                                    BEGIN
+                                                                      MaxLength_L := 20;
+                                                                      IF STRLEN("Cash Register ID") > MaxLength_L THEN BEGIN
+                                                                        ERROR(Text011_G, FIELDCAPTION("Cash Register ID"), MaxLength_L);
+                                                                      END;
+                                                                    END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kassen ID;
+                                                              ENU=Cash Register ID;
+                                                              ESP=Identificación de efectivo;
+                                                              FRA=ID de trésorerie;
+                                                              ITA=ID contanti;
+                                                              DES=Kassen ID;
+                                                              DEA=Kassen ID] }
+    { 8   ;   ;Module              ;Option        ;OnValidate=VAR
+                                                                EfstaManagement_LC@50000 : Codeunit 5053530;
+                                                                HasChanged_L@1117300000 : Boolean;
+                                                              BEGIN
+                                                                HasChanged_L := Module <> xRec.Module;
+                                                                CASE TRUE OF
+                                                                  "In Use":
+                                                                    BEGIN
+                                                                      IF HasChanged_L THEN BEGIN
+                                                                        ERROR(Text005_G, Location, POS);
+                                                                      END;
+                                                                    END;
+                                                                  Active:
+                                                                    BEGIN
+                                                                      IF HasChanged_L THEN BEGIN
+                                                                        IF NOT CONFIRM(STRSUBSTNO(Text009_G, Location, POS), FALSE) THEN BEGIN
+                                                                          Module := xRec.Module;
+                                                                          HasChanged_L := FALSE;
+                                                                        END;
+                                                                      END;
+                                                                    END;
+                                                                END;
+
+                                                                // TC100138 +++
+                                                                //IF HasChanged_L AND ("Default Tax Rate" = GetDefaultTaxRateForModule(xRec.Module)) THEN BEGIN
+                                                                //  "Default Tax Rate" := GetDefaultTaxRateForModule(Module);
+                                                                IF HasChanged_L AND ("Default Tax Rate" =  EfstaManagement_LC.GetDefaultTaxRateForModule(xRec.Module)) THEN BEGIN
+                                                                  "Default Tax Rate" := EfstaManagement_LC.GetDefaultTaxRateForModule(Module);
+                                                                END;
+                                                                // TC100138 ---
+                                                              END;
+
+                                                   CaptionML=[DEU=Modul;
+                                                              ENU=Module;
+                                                              ESP=módulo;
+                                                              FRA=module;
+                                                              ITA=modulo;
+                                                              DES=Modul;
+                                                              DEA=Modul];
+                                                   OptionCaptionML=[DEU=Österreich,Tschechien,Frankreich;
+                                                                    ENU=Austria,Czechia,France;
+                                                                    ESP=Austria, la República Checa,Francia;
+                                                                    FRA=Autriche, la République tchèque,France;
+                                                                    ITA=Austria, Repubblica Ceca,Francia;
+                                                                    DES=Österreich,Tschechien,Frankreich;
+                                                                    DEA=Österreich,Tschechien,Frankreich];
+                                                   OptionString=Austria,Czechia,France;
+                                                   Description=TC100126 }
+    { 9   ;   ;Ignore Warnings     ;Boolean       ;CaptionML=[DEU=Warnungen ignorieren;
+                                                              ENU=Ignore Warnings;
+                                                              ESP=ignorar las advertencias;
+                                                              FRA=ignorer les avertissements;
+                                                              ITA=ignorare gli avvertimenti;
+                                                              DES=Warnungen ignorieren;
+                                                              DEA=Warnungen ignorieren] }
+    { 10  ;   ;Business Premises ID;Text50        ;OnValidate=VAR
+                                                                MaxLength_L@1117300000 : Integer;
+                                                              BEGIN
+                                                                CASE Module OF
+                                                                  Module::Czechia:
+                                                                    BEGIN
+                                                                      ValidateFieldChange("Business Premises ID", xRec."Business Premises ID", FIELDCAPTION("Business Premises ID"));
+                                                                    END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Gewerberaum ID;
+                                                              ENU=Business Premises ID;
+                                                              ESP=ID de espacio comercial;
+                                                              FRA=ID espace commercial;
+                                                              ITA=ID spazio commerciale;
+                                                              DES=Gewerberaum ID;
+                                                              DEA=Gewerberaum ID] }
+    { 11  ;   ;Location ID         ;Text50        ;OnValidate=BEGIN
+                                                                ValidateFieldChange("Location ID", xRec."Location ID", FIELDCAPTION("Location ID"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerort ID;
+                                                              ENU=Location ID;
+                                                              ESP=ID del sitio;
+                                                              FRA=ID du site;
+                                                              ITA=ID sito;
+                                                              DES=Lagerort ID;
+                                                              DEA=Lagerort ID] }
+    { 12  ;   ;Default Tax Rate    ;Decimal       ;CaptionML=[DEU=Standard Steuersatz;
+                                                              ENU=Default Tax Rate;
+                                                              ESP=tipo de gravamen general;
+                                                              FRA=Taux d'imposition standard;
+                                                              ITA=aliquota standard;
+                                                              DES=Standard Steuersatz;
+                                                              DEA=Standard Steuersatz] }
+    { 5053300;;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 5053301;;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 5053302;;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 5053303;;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4;
+                                                              ESP=Repl Reserve Text4;
+                                                              FRA=Repl Reserve Text4;
+                                                              ITA=Repl Reserve Text4;
+                                                              DES=Repl Reserve Text4;
+                                                              DEA=Repl Reserve Text4] }
+    { 5053304;;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5;
+                                                              ESP=Repl Reserve Text5;
+                                                              FRA=Repl Reserve Text5;
+                                                              ITA=Repl Reserve Text5;
+                                                              DES=Repl Reserve Text5;
+                                                              DEA=Repl Reserve Text5] }
+    { 5053305;;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1;
+                                                              ESP=Repl Reserve Boolean1;
+                                                              FRA=Repl Reserve Boolean1;
+                                                              ITA=Repl Reserve Boolean1;
+                                                              DES=Repl Reserve Boolean1;
+                                                              DEA=Repl Reserve Boolean1] }
+    { 5053306;;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2;
+                                                              ESP=Repl Reserve Boolean2;
+                                                              FRA=Repl Reserve Boolean2;
+                                                              ITA=Repl Reserve Boolean2;
+                                                              DES=Repl Reserve Boolean2;
+                                                              DEA=Repl Reserve Boolean2] }
+    { 5053307;;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3;
+                                                              ESP=Repl Reserve Boolean3;
+                                                              FRA=Repl Reserve Boolean3;
+                                                              ITA=Repl Reserve Boolean3;
+                                                              DES=Repl Reserve Boolean3;
+                                                              DEA=Repl Reserve Boolean3] }
+    { 5053308;;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4;
+                                                              ESP=Repl Reserve Boolean4;
+                                                              FRA=Repl Reserve Boolean4;
+                                                              ITA=Repl Reserve Boolean4;
+                                                              DES=Repl Reserve Boolean4;
+                                                              DEA=Repl Reserve Boolean4] }
+    { 5053309;;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5;
+                                                              ESP=Repl Reserve Boolean5;
+                                                              FRA=Repl Reserve Boolean5;
+                                                              ITA=Repl Reserve Boolean5;
+                                                              DES=Repl Reserve Boolean5;
+                                                              DEA=Repl Reserve Boolean5] }
+    { 5053310;;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1;
+                                                              ESP=Repl Reserve Option1;
+                                                              FRA=Repl Reserve Option1;
+                                                              ITA=Repl Reserve Option1;
+                                                              DES=Repl Reserve Option1;
+                                                              DEA=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 5053311;;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2;
+                                                              ESP=Repl Reserve Option2;
+                                                              FRA=Repl Reserve Option2;
+                                                              ITA=Repl Reserve Option2;
+                                                              DES=Repl Reserve Option2;
+                                                              DEA=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 5053312;;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3;
+                                                              ESP=Repl Reserve Option3;
+                                                              FRA=Repl Reserve Option3;
+                                                              ITA=Repl Reserve Option3;
+                                                              DES=Repl Reserve Option3;
+                                                              DEA=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 5053313;;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4;
+                                                              ESP=Repl Reserve Option4;
+                                                              FRA=Repl Reserve Option4;
+                                                              ITA=Repl Reserve Option4;
+                                                              DES=Repl Reserve Option4;
+                                                              DEA=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 5053314;;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5;
+                                                              ESP=Repl Reserve Option5;
+                                                              FRA=Repl Reserve Option5;
+                                                              ITA=Repl Reserve Option5;
+                                                              DES=Repl Reserve Option5;
+                                                              DEA=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 5053315;;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1;
+                                                              ESP=Repl Reserve Integer1;
+                                                              FRA=Repl Reserve Integer1;
+                                                              ITA=Repl Reserve Integer1;
+                                                              DES=Repl Reserve Integer1;
+                                                              DEA=Repl Reserve Integer1] }
+    { 5053316;;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2;
+                                                              ESP=Repl Reserve Integer2;
+                                                              FRA=Repl Reserve Integer2;
+                                                              ITA=Repl Reserve Integer2;
+                                                              DES=Repl Reserve Integer2;
+                                                              DEA=Repl Reserve Integer2] }
+    { 5053317;;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3;
+                                                              ESP=Repl Reserve Integer3;
+                                                              FRA=Repl Reserve Integer3;
+                                                              ITA=Repl Reserve Integer3;
+                                                              DES=Repl Reserve Integer3;
+                                                              DEA=Repl Reserve Integer3] }
+    { 5053318;;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4;
+                                                              ESP=Repl Reserve Integer4;
+                                                              FRA=Repl Reserve Integer4;
+                                                              ITA=Repl Reserve Integer4;
+                                                              DES=Repl Reserve Integer4;
+                                                              DEA=Repl Reserve Integer4] }
+    { 5053319;;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5;
+                                                              ESP=Repl Reserve Integer5;
+                                                              FRA=Repl Reserve Integer5;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer5;
+                                                              DEA=Repl Reserve Integer5] }
+    { 5053320;;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1;
+                                                              ESP=Repl Reserve Code1;
+                                                              FRA=Repl Reserve Code1;
+                                                              ITA=Repl Reserve Code1;
+                                                              DES=Repl Reserve Code1;
+                                                              DEA=Repl Reserve Code1] }
+    { 5053321;;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2;
+                                                              ESP=Repl Reserve Code2;
+                                                              FRA=Repl Reserve Code2;
+                                                              ITA=Repl Reserve Code2;
+                                                              DES=Repl Reserve Code2;
+                                                              DEA=Repl Reserve Code2] }
+    { 5053322;;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3;
+                                                              ESP=Repl Reserve Code3;
+                                                              FRA=Repl Reserve Code3;
+                                                              ITA=Repl Reserve Code3;
+                                                              DES=Repl Reserve Code3;
+                                                              DEA=Repl Reserve Code3] }
+    { 5053323;;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4;
+                                                              ESP=Repl Reserve Code4;
+                                                              FRA=Repl Reserve Code4;
+                                                              ITA=Repl Reserve Code4;
+                                                              DES=Repl Reserve Code4;
+                                                              DEA=Repl Reserve Code4] }
+    { 5053324;;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5;
+                                                              ESP=Repl Código reserva 5;
+                                                              FRA=Repl Reserve Code5;
+                                                              ITA=Repl Reserve Code5;
+                                                              DES="Repl Reserve Code5 ";
+                                                              DEA="Repl Reserve Code5 "] }
+    { 5053325;;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 5053326;;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 5053327;;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 5053328;;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4;
+                                                              ESP=Repl Reserve Decimal4;
+                                                              FRA=Repl Reserve Decimal4;
+                                                              ITA=Repl Reserve Decimal4;
+                                                              DES=Repl Reserve Decimal4;
+                                                              DEA=Repl Reserve Decimal4] }
+    { 5053329;;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5;
+                                                              ESP=Repl Reserve Decimal5;
+                                                              FRA=Repl Reserve Decimal5;
+                                                              ITA=Repl Reserve Decimal5;
+                                                              DES=Repl Reserve Decimal5;
+                                                              DEA=Repl Reserve Decimal5] }
+    { 5053330;;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1;
+                                                              ESP=Repl Reserve Time1;
+                                                              FRA=Repl Reserve Time1;
+                                                              ITA=Repl Reserve Time1;
+                                                              DES=Repl Reserve Time1;
+                                                              DEA=Repl Reserve Time1] }
+    { 5053331;;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2;
+                                                              ESP=Repl Reserve Time2;
+                                                              FRA=Repl Reserve Time2;
+                                                              ITA=Repl Reserve Time2;
+                                                              DES=Repl Reserve Time2;
+                                                              DEA=Repl Reserve Time2] }
+    { 5053332;;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1;
+                                                              ESP=Repl Reserve Date1;
+                                                              FRA=Repl Reserve Date1;
+                                                              ITA=Repl Reserve Date1;
+                                                              DES=Repl Reserve Date1;
+                                                              DEA=Repl Reserve Date1] }
+    { 5053333;;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2;
+                                                              ESP=Repl Reserve Date2;
+                                                              FRA=Repl Reserve Date2;
+                                                              ITA=Repl Reserve Date2;
+                                                              DES=Repl Reserve Date2;
+                                                              DEA=Repl Reserve Date2] }
+    { 5053334;;Repl Reserve DateTime1;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime1;
+                                                              ENU=Repl Reserve DateTime1] }
+    { 5053335;;Repl Reserve DateTime2;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime2;
+                                                              ENU=Repl Reserve DateTime2] }
+    { 5053336;;Repl Reserve Blob1  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob1;
+                                                              ENU=Repl Reserve Blob1] }
+    { 5053337;;Repl Reserve Blob2  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob2;
+                                                              ENU=Repl Reserve Blob2] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300001 : TextConst 'DEU=http://localhost:5618/register;ENU=http://localhost:5618/register;ESP=http://localhost:5618/register;FRA=http://localhost:5618/register;ITA=http://localhost:5618/register;DES=http://localhost:5618/register;DEA=http://localhost:5618/register';
+      Text002_G@1117300000 : TextConst 'DEU=Wenn Ihr Drucker QR-Codes nicht unterstützt, kann der Ausdruck unvollständig sein. Fortfahren?;ENU=If your printer does not support QR-codes, the printout can be incomplete. Continue?;ESP=Si la impresora no es compatible con los códigos QR, el término puede ser incompleta.;FRA=Si votre imprimante ne prend pas en charge les codes QR, le terme peut être incomplète.;ITA=Se la stampante non supporta i codici QR, il termine può essere incompleto.;DES=Wenn Ihr Drucker QR-Codes nicht unterstützt, kann der Ausdruck unvollständig sein. Fortfahren?;DEA=Wenn Ihr Drucker QR-Codes nicht unterstützt, kann der Ausdruck unvollständig sein. Fortfahren?';
+      Text003_G@1117300002 : TextConst 'DEU=Ein Umbenennen des Datensatzes ist nicht erlaubt.;ENU=Rename of the record is not allowed.;ESP=No se permite el cambio de nombre del conjunto de datos.;FRA=Changement de nom de l''ensemble de données ne sont pas permis.;ITA=Rinominare del set di dati non è permesso.;DES=Ein Umbenennen des Datensatzes ist nicht erlaubt.;DEA=Ein Umbenennen des Datensatzes ist nicht erlaubt.';
+      Text004_G@1117300003 : TextConst 'DEU=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' kann nicht gelöscht werden, da diese in Verwendung ist.;ENU=The EFSTA setup for cash register ''%1''-''%2'' cannot be deleted, because it''s in use.;ESP=El EFSTA significa dinero en efectivo para la cepa %1 - %2 no se puede eliminar porque está en uso.;FRA=Le EFSTA signifie pour la souche de trésorerie %1 - %2 ne peut pas être supprimé car il est utilisé.;ITA=L''EFSTA significa per il ceppo di cassa %1 - %2 non può essere eliminata perché è in uso.;DES=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' kann nicht gelöscht werden, da diese in Verwendung ist.;DEA=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' kann nicht gelöscht werden, da diese in Verwendung ist.';
+      Text005_G@1117300005 : TextConst 'DEU=Diese Änderung an der EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist nicht erlaubt, da diese in Verwendung ist.;ENU=This change of EFSTA setup for cash register ''%1''-''%2'' is not allowed, because it''s in use.;ESP=Este cambio en la EFSTA significa para la cepa de efectivo " %1" - " %2" no está permitido, ya que está en uso.;FRA=Ce changement dans le EFSTA signifie pour la souche de trésorerie « %1 » - « %2 » est pas autorisé, car il est utilisé.;ITA=Questo cambiamento nella EFSTA significa per ceppo di cassa " %1" - " %2" non è consentito, perché è in uso.;DES=Diese Änderung an der EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist nicht erlaubt, da diese in Verwendung ist.;DEA=Diese Änderung an der EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist nicht erlaubt, da diese in Verwendung ist.';
+      Text006_G@1117300004 : TextConst 'DEU=Das Feld ''%1'' muss gefüllt sein.;ENU=The field ''%1'' must be set.;ESP=debe ser llenado El campo '' %1''.;FRA=doit être rempli Le champ « %1 ».;ITA=devono essere riempiti Il campo '' %1''.;DES=Das Feld ''%1'' muss gefüllt sein.;DEA=Das Feld ''%1'' muss gefüllt sein.';
+      Text007_G@1117300006 : TextConst 'DEU=Es existieren bereits EFSTA-Log-Einträge für Kassenstamm ''%1''-''%2''.;ENU=There are existing EFSTA log entries for cash register ''%1''-''%2''.;ESP=Ya hay entradas de registro EFSTA para la cepa de caja %1 - %2.;FRA=Il existe déjà des entrées EFSTA du journal pour la souche de trésorerie %1 - %2.;ITA=Ci sono già voci di registro EFSTA per ceppo di cassa %1 - %2.;DES=Es existieren bereits EFSTA-Log-Einträge für Kassenstamm ''%1''-''%2''.;DEA=Es existieren bereits EFSTA-Log-Einträge für Kassenstamm ''%1''-''%2''.';
+      Text008_G@1117300008 : TextConst
+        'DEU=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Feld ''%3'' können zu unerwünschtem Verhalten führen. Dennoch fortfahren?',
+        'ENU=The EFSTA setup for cash register ''%1''-''%2'' is already active, changing the field ''%3'' can lead to undesired behaviour. Do you want to continue?',
+        'ESP=La instalación EFSTA para la cepa efectivo %1 - %2 ya está activo, los cambios en el campo '' %3'' pueden provocar un funcionamiento no deseado.',
+        'FRA=L''installation de EFSTA pour la souche de trésorerie %1 - %2 est déjà actif, les modifications du champ « %3 » peuvent provoquer un comportement indésirable.',
+        'ITA=L''impianto EFSTA per il ceppo di cassa %1 - %2 è già attivo, le modifiche al campo '' %3'' possono causare un comportamento indesiderato.',
+        'DES=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Feld ''%3'' können zu unerwünschtem Verhalten führen. Dennoch fortfahren?',
+        'DEA=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Feld ''%3'' können zu unerwünschtem Verhalten führen. Dennoch fortfahren?';
+      Text009_G@1117300007 : TextConst
+        'DEU=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Modul können zu unerwünschtem Verhalten führen. Dennoch fortfahren?',
+        'ENU=The EFSTA setup for cash register ''%1''-''%2'' is already active, changing the module can lead to undesired behaviour. Do you want to continue?',
+        'ESP=La instalación EFSTA para la cepa efectivo %1 - %2 ya está activo, los cambios en el módulo pueden provocar un comportamiento no deseado.',
+        'FRA=L''installation de EFSTA pour la souche de trésorerie %1 - %2 est déjà actif, les modifications du module peut entraîner un comportement indésirable.',
+        'ITA=L''impianto EFSTA per deformazione contanti %1 - %2 è già attivo, modifiche al modulo possono causare un comportamento indesiderato.',
+        'DES=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Modul können zu unerwünschtem Verhalten führen. Dennoch fortfahren?',
+        'DEA=Die EFSTA Einrichtung für Kassenstamm ''%1''-''%2'' ist bereits aktiv, Änderungen an dem Modul können zu unerwünschtem Verhalten führen. Dennoch fortfahren?';
+      Text010_G@1117300009 : TextConst 'DEU=Sollen die Steuergruppen überschrieben werden?;ENU=Do you want to overwrite the tax groups?;ESP=Si se sobrescribirán los grupos de control?;FRA=Si les groupes témoins seront remplacés?;ITA=Se verranno sovrascritti i gruppi di controllo?;DES=Sollen die Steuergruppen überschrieben werden?;DEA=Sollen die Steuergruppen überschrieben werden?';
+      Text011_G@1117300010 : TextConst 'DEU=Für die elektronische Erfassung von Verkäufen in Tschechien ist das Feld ''%1'' auf %2 Zeichen begrenzt.;ENU=For the electronic registration of sales in czechia the field ''%1'' is limited to %2 characters.;ESP=Para el registro electrónico de las ventas en la República Checa es el campo %1 %2 limita a caracteres.;FRA=Pour l''enregistrement électronique des ventes en République tchèque est le %1 %2 champ limité aux caractères.;ITA=Per la registrazione elettronica delle vendite nella Repubblica Ceca è il campo %1 %2 limitato a caratteri.;DES=Für die elektronische Erfassung von Verkäufen in Tschechien ist das Feld ''%1'' auf %2 Zeichen begrenzt.;DEA=Für die elektronische Erfassung von Verkäufen in Tschechien ist das Feld ''%1'' auf %2 Zeichen begrenzt.';
+      Text012_G@1117300011 : TextConst 'DEU=Das Feld ''%1'' darf nur aus Ziffern bestehen und kann nicht mit Ziffer ''0'' beginnen.;ENU=The field ''%1'' can only contain digits and cannot start with zero.;ESP=El campo '' %1'' sólo puede consistir en números y no puede comenzar con el dígito ''0''.;FRA=Le « %1 » champ ne peut se composer de chiffres et ne peut pas commencer par le chiffre « 0 ».;ITA=Il campo '' %1'' essere costituito solo da numeri e non può iniziare con cifre ''0''.;DES=Das Feld ''%1'' darf nur aus Ziffern bestehen und kann nicht mit Ziffer ''0'' beginnen.;DEA=Das Feld ''%1'' darf nur aus Ziffern bestehen und kann nicht mit Ziffer ''0'' beginnen.';
+
+    PROCEDURE InitializeForRksv@1117300000(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]);
+    VAR
+      EfstaSetup_LT@1117300002 : Record 5053532;
+      EfstaMgmt_LC@1117300004 : Codeunit 5053530;
+      Overwrite_L@1117300005 : Boolean;
+    BEGIN
+      EfstaSetup_LT.INIT();
+      EfstaSetup_LT.Location := Location_P;
+      EfstaSetup_LT.POS := POS_P;
+      EfstaSetup_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE ConfirmSignaturePrintSettings@1117300001();
+    BEGIN
+      IF "Signature Print" = "Signature Print"::EPSONQR THEN BEGIN
+        IF NOT CONFIRM(Text002_G, FALSE) THEN BEGIN
+          "Signature Print" := "Signature Print"::Code;
+        END;
+      END;
+    END;
+
+    PROCEDURE CopySetup@1117300002(Location_P@1117300001 : Code[10];POS_P@1117300002 : Code[10]);
+    VAR
+      EfstaSetup_LT@1117300003 : Record 5053532;
+      EfstaMgmt_LC@1117300000 : Codeunit 5053530;
+    BEGIN
+      IF NOT EfstaSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+        EfstaSetup_LT.INIT();
+        EfstaSetup_LT.TRANSFERFIELDS(Rec);
+        // TC100029 +++
+        EfstaSetup_LT.Active := FALSE;
+        EfstaSetup_LT.VALIDATE("In Use", EfstaMgmt_LC.HasLogEntries(Location_P, POS_P));
+        EfstaSetup_LT.VALIDATE(Location, Location_P);
+        EfstaSetup_LT.VALIDATE(POS, POS_P);
+        //EfstaSetup_LT.VALIDATE("In Use", EfstaMgmt_LC.HasLogEntries(Location_P, POS_P));
+        EfstaSetup_LT.INSERT();
+      //END ELSE BEGIN
+        //EfstaSetup_LT.TRANSFERFIELDS(Rec);
+        //EfstaSetup_LT.Location := Location_P;
+        //EfstaSetup_LT.POS := POS_P;
+        //EfstaSetup_LT.VALIDATE("In Use", EfstaMgmt_LC.HasLogEntries(Location_P, POS_P));
+        //EfstaSetup_LT.MODIFY();
+        // TC100029 ---
+      END;
+    END;
+
+    PROCEDURE UpdateActiveFlag@1117300003();
+    BEGIN
+      IF "In Use" THEN
+        Active := TRUE
+    END;
+
+    PROCEDURE ValidateModuleFeatures@1117300004();
+    VAR
+      MaxLength_L@1117300000 : Integer;
+    BEGIN
+      // @ValidateModuleFeatures()
+
+      VALIDATE("Cash Register ID");
+      VALIDATE("Location ID");
+      VALIDATE("Business Premises ID");
+    END;
+
+    LOCAL PROCEDURE PopulateFields@1117300005();
+    BEGIN
+      // @PopulateFields()
+
+      IF (Location <> '') AND (POS <> '') THEN BEGIN
+        IF ("Cash Register ID" = '') OR ("Cash Register ID" = xRec.POS) THEN BEGIN
+          VALIDATE("Cash Register ID", POS);
+        END;
+
+        IF ("Location ID" = '') OR ("Location ID" = xRec.Location) THEN BEGIN
+          VALIDATE("Location ID", Location);
+        END;
+
+        IF ("Business Premises ID" = '') OR ("Business Premises ID" = GenerateBusinessPremisesId(xRec.Location)) THEN BEGIN
+          VALIDATE("Business Premises ID", GenerateBusinessPremisesId(Location));
+        END;
+      END;
+
+      IF "Request Uri" = '' THEN BEGIN
+        "Request Uri" := Text001_G;
+      END;
+    END;
+
+    LOCAL PROCEDURE ValidateFieldChange@1117300012(VAR NewValue_P@1117300000 : Text[250];OldValue_P@1117300001 : Text[250];FieldName_P@1117300003 : Text[250]);
+    VAR
+      HasChanged_L@1117300002 : Boolean;
+    BEGIN
+      // @ValidateFieldChange()
+
+      HasChanged_L := NewValue_P <> OldValue_P;
+      CASE TRUE OF
+        "In Use":
+          BEGIN
+            IF HasChanged_L THEN BEGIN
+              ERROR(Text005_G, Location, POS);
+            END;
+          END;
+        NewValue_P = '':
+          BEGIN
+            ERROR(Text006_G, FieldName_P);
+          END;
+        Active:
+          BEGIN
+            IF HasChanged_L THEN BEGIN
+              IF NOT CONFIRM(STRSUBSTNO(Text008_G, Location, POS, FieldName_P), FALSE) THEN BEGIN
+                NewValue_P := OldValue_P;
+              END;
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE GenerateBusinessPremisesId@1117300006(Source_P@1117300000 : Text[50]) BusinessPremisesId_R : Text[50];
+    BEGIN
+      // @GenerateBusinessPremisesId()
+
+      BusinessPremisesId_R := DELCHR(Source_P, '=', DELCHR(Source_P, '=', '0123456789'));
+      IF BusinessPremisesId_R <> '' THEN BEGIN
+        IF BusinessPremisesId_R[1] = '0' THEN BEGIN
+          BusinessPremisesId_R := COPYSTR(BusinessPremisesId_R, 2);
+        END;
+      END;
+
+      IF BusinessPremisesId_R = '' THEN BEGIN
+        BusinessPremisesId_R := '1';
+      END;
+
+      BusinessPremisesId_R := COPYSTR(BusinessPremisesId_R, 1, 6);
+    END;
+
+    BEGIN
+    {
+
+      TC100029
+      TC100126
+      TC100138
+      TC100211
+    }
+    END.
+  }
+}
+

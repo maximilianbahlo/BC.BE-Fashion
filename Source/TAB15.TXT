@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00,FN6.02;
   }
   PROPERTIES
   {
@@ -591,6 +591,9 @@
                                                               ENU=VAT Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
+    { 5079200;;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
+                                                              ENU=Create Cr. Memo];
+                                                   Description=FN }
     { 5157802;;OPP Dim. for System Entries;Option ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimension für Systembuchung;
                                                               ENU=Dim. for System Entries];
@@ -653,17 +656,17 @@
                                                               ENU=Acc. Schedule Line 3];
                                                    BlankZero=Yes;
                                                    Description=TAX }
-    { 5157888;;OPP Account Group 1 ;Code10        ;TableRelation=Table5157884;
+    { 5157888;;OPP Account Group 1 ;Code10        ;TableRelation="OPP G/L Account Group";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontengruppe 1;
                                                               ENU=Account Group 1];
                                                    Description=TAX }
-    { 5157889;;OPP Account Group 2 ;Code10        ;TableRelation=Table5157884;
+    { 5157889;;OPP Account Group 2 ;Code10        ;TableRelation="OPP G/L Account Group";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontengruppe 2;
                                                               ENU=Account Group 2];
                                                    Description=TAX }
-    { 5157890;;OPP Account Group 3 ;Code10        ;TableRelation=Table5157884;
+    { 5157890;;OPP Account Group 3 ;Code10        ;TableRelation="OPP G/L Account Group";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontengruppe 3;
                                                               ENU=Account Group 3];
@@ -692,7 +695,7 @@
                                                               ENU=Acc. Sched. Line Description 3];
                                                    Description=TAX;
                                                    Editable=No }
-    { 5157894;;OPP Account Group 4 ;Code10        ;TableRelation=Table5157884;
+    { 5157894;;OPP Account Group 4 ;Code10        ;TableRelation="OPP G/L Account Group";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontengruppe 4;
                                                               ENU=Account Group 4];

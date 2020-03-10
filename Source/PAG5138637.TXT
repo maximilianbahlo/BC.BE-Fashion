@@ -1,0 +1,286 @@
+﻿OBJECT Page 5138637 Planning Layout Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Planungslayout Vorlage;
+               ENU=Planning Layout Templates];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5138639;
+    PageType=List;
+    CardPageID=Planning Layout Template;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Plan Sales Amount" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Plan Sal. Am. Difference %" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Plan Sal. Am. incl. Discount" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Plan Sales Percentage" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Plan Sales Discount" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Plan Sales Discount %" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Plan Sales Init. Inv." }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Plan Sales Closing Inv." }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Plan Sales Inv. Change" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Plan Gross Sales Pr. Reduction" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Plan Sales Am. Purchase" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Plan Sales Avg. Inv." }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Plan Qty. Sale" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Plan Qty. Sale Diff. %" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Plan Qty. Init. Inv." }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Plan Qty. Closing Inv." }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Plan Qty. Inv. Change" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Plan Qty. Closing Inv. %" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Plan Qty. Purchase" }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Plan Qty. Avg. Inv." }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Plan Cost of Sales" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Plan Cost of Sales %" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Plan Cost Init. Inv." }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Plan Cost Closing Inv." }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Plan Cost Inv. Change" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Plan Cost Am. Purchase" }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Plan Cost Avg. Inv." }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Plan S.Price Sales" }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Plan S.Price incl. Discount" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Plan S.Price Purchase" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Plan S.Price Init. Inv." }
+
+    { 1117300065;2;Field  ;
+                SourceExpr="Plan S.Price Closing Inv." }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="Plan P.Price Sales" }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Plan P.Price Purchase" }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="Plan P.Price Init. Inv." }
+
+    { 1117300073;2;Field  ;
+                SourceExpr="Plan P.Price Closing Inv." }
+
+    { 1117300075;2;Field  ;
+                SourceExpr="Plan Inv. Turnover" }
+
+    { 1117300077;2;Field  ;
+                SourceExpr="Plan Calc. Sales %" }
+
+    { 1117300079;2;Field  ;
+                SourceExpr="Plan Calc. Sales incl. Disc. %" }
+
+    { 1117300081;2;Field  ;
+                SourceExpr="Plan Calc. Purchase %" }
+
+    { 1117300083;2;Field  ;
+                SourceExpr="Plan Calc. Init. Inv. %" }
+
+    { 1117300085;2;Field  ;
+                SourceExpr="Plan Calc. Closing Inv. %" }
+
+    { 1117300087;2;Field  ;
+                SourceExpr="Ref. Sales Amount" }
+
+    { 1117300091;2;Field  ;
+                SourceExpr="Ref. Sal. Am. incl. Discount" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Ref. Sales Percentage" }
+
+    { 1117300093;2;Field  ;
+                SourceExpr="Ref. Sales Discount" }
+
+    { 1117300095;2;Field  ;
+                SourceExpr="Ref. Sales Discount %" }
+
+    { 1117300097;2;Field  ;
+                SourceExpr="Ref. Sales Init. Inv." }
+
+    { 1117300099;2;Field  ;
+                SourceExpr="Ref. Sales Closing Inv." }
+
+    { 1117300101;2;Field  ;
+                SourceExpr="Ref. Sales Inv. Change" }
+
+    { 1117300103;2;Field  ;
+                SourceExpr="Ref. Gross Sales Pr. Reduction" }
+
+    { 1117300105;2;Field  ;
+                SourceExpr="Ref. Sales Am. Purchase" }
+
+    { 1117300107;2;Field  ;
+                SourceExpr="Ref. Sales Avg. Inv." }
+
+    { 1117300109;2;Field  ;
+                SourceExpr="Ref. Qty. Sale" }
+
+    { 1117300113;2;Field  ;
+                SourceExpr="Ref. Qty. Init. Inv." }
+
+    { 1117300115;2;Field  ;
+                SourceExpr="Ref. Qty. Closing Inv." }
+
+    { 1117300117;2;Field  ;
+                SourceExpr="Ref. Qty. Inv. Change" }
+
+    { 1117300119;2;Field  ;
+                SourceExpr="Ref. Qty. Closing Inv. %" }
+
+    { 1117300121;2;Field  ;
+                SourceExpr="Ref. Qty. Purchase" }
+
+    { 1117300123;2;Field  ;
+                SourceExpr="Ref. Qty. Avg. Inv." }
+
+    { 1117300125;2;Field  ;
+                SourceExpr="Ref. Cost of Sales" }
+
+    { 1117300129;2;Field  ;
+                SourceExpr="Ref. Cost Init. Inv." }
+
+    { 1117300131;2;Field  ;
+                SourceExpr="Ref. Cost Closing Inv." }
+
+    { 1117300133;2;Field  ;
+                SourceExpr="Ref. Cost Inv. Change" }
+
+    { 1117300135;2;Field  ;
+                SourceExpr="Ref. Cost Val. Purchase" }
+
+    { 1117300137;2;Field  ;
+                SourceExpr="Ref. Cost Avg. Inv." }
+
+    { 1117300139;2;Field  ;
+                SourceExpr="Ref. S.Price Sales" }
+
+    { 1117300141;2;Field  ;
+                SourceExpr="Ref. S.Price incl. Discount" }
+
+    { 1117300143;2;Field  ;
+                SourceExpr="Ref. S.Price Purchase" }
+
+    { 1117300145;2;Field  ;
+                SourceExpr="Ref. S.Price Init. Inv." }
+
+    { 1117300147;2;Field  ;
+                SourceExpr="Ref. S.Price Closing Inv." }
+
+    { 1117300149;2;Field  ;
+                SourceExpr="Ref. P.Price Sales" }
+
+    { 1117300151;2;Field  ;
+                SourceExpr="Ref. P.Price Purchase" }
+
+    { 1117300153;2;Field  ;
+                SourceExpr="Ref. P.Price Init. Inv." }
+
+    { 1117300155;2;Field  ;
+                SourceExpr="Ref. P.Price Closing Inv." }
+
+    { 1117300157;2;Field  ;
+                SourceExpr="Ref. Inv. Turnover" }
+
+    { 1117300159;2;Field  ;
+                SourceExpr="Ref. Calc. Sales %" }
+
+    { 1117300161;2;Field  ;
+                SourceExpr="Ref. Calc. Sales incl. Disc. %" }
+
+    { 1117300163;2;Field  ;
+                SourceExpr="Ref. Calc. Purchase %" }
+
+    { 1117300165;2;Field  ;
+                SourceExpr="Ref. Calc. Init. Inv. %" }
+
+    { 1117300167;2;Field  ;
+                SourceExpr="Ref. Calc. Closing Inv. %" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

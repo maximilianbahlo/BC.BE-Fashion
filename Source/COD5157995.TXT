@@ -71,7 +71,7 @@
       PmtExpSetup@5157803 : Record 5157892;
       SetupExportTxt@5157804 : TextConst 'DEU=OPplus einrichten;ENU=Setup OPplus';
     BEGIN
-      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::Page5157939,
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::"OPP Data Wizard",
                                                             FORMAT(SetupExportTxt),
                                                             TRUE,
                                                             PmtExpSetup.RECORDID,
@@ -85,7 +85,7 @@
       SetupExportTxt@5157804 : TextConst 'DEU=OPplus einrichten;ENU=Setup OPplus';
       PmtExpSetup@5157807 : Record 5157892;
     BEGIN
-      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::Page5157939,
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::"OPP Data Wizard",
                                                             FORMAT(SetupExportTxt),
                                                             TRUE,
                                                             PmtExpSetup.RECORDID,
@@ -104,9 +104,9 @@
       OPPPmtExportDescriptionTxt@5157806 : TextConst 'DEU=Nehmen Sie allgemeine OPplus Zahlungsexport Einstellungen vor.;ENU=Make general OPP Payment Export settings.';
     BEGIN
       TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,OPPPmtImportTxt,OPPPmtImportDescriptionTxt,
-        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::Page5157802,DefaultIconFileNameTxt);
+        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"OPP Pmt. Import Setup",DefaultIconFileNameTxt);
       TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,OPPPmtExportTxt,OPPPmtExportDescriptionTxt,
-        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::Page5157892,DefaultIconFileNameTxt);
+        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"OPP Payment Export Setup",DefaultIconFileNameTxt);
     END;
 
     BEGIN

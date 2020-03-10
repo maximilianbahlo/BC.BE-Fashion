@@ -94,8 +94,8 @@
                                  ENU=Specifies whether depreciation entries posted to this depreciation book are posted both to the general ledger and the FA ledger.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(1);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Depreciation);
                       Image=Allocate }
       { 5483235 ;2   ;Action    ;
                       Name=WriteDown;
@@ -105,8 +105,8 @@
                                  ENU=Specifies whether write-down entries posted to this depreciation book should be posted to the general ledger and the FA ledger.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(2);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Write-Down);
                       Image=Allocate }
       { 5483234 ;2   ;Action    ;
                       Name=Appreciation;
@@ -116,8 +116,8 @@
                                  ENU=View or edit the FA allocations that apply to appreciations.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(3);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Appreciation);
                       Image=Allocate }
       { 5483233 ;2   ;Action    ;
                       Name=Custom1;
@@ -127,8 +127,8 @@
                                  ENU=Specifies whether custom 1 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(4);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Custom 1);
                       Image=Allocate }
       { 5483232 ;2   ;Action    ;
                       Name=Custom2;
@@ -138,8 +138,8 @@
                                  ENU=View or edit the FA allocation that apply to custom values.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(5);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Custom 2);
                       Image=Allocate }
       { 5483231 ;2   ;Action    ;
                       Name=Disposal;
@@ -149,8 +149,8 @@
                                  ENU=View or edit the FA allocation that apply to disposals.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(6);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(6);
                       Image=Allocate }
       { 5483230 ;2   ;Action    ;
                       Name=Gain;
@@ -160,8 +160,8 @@
                                  ENU=View or edit the FA allocations that apply to gains.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(8);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Gain);
                       Image=Allocate }
       { 5483229 ;2   ;Action    ;
                       Name=Loss;
@@ -171,8 +171,8 @@
                                  ENU=View or edit the FA allocations that apply to losses.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(9);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST(Loss);
                       Image=Allocate }
       { 5483228 ;2   ;Action    ;
                       Name=BookValueGain;
@@ -182,8 +182,8 @@
                                  ENU=View or edit the FA allocations that apply to book value gains.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(10);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST("Book Value (Gain)");
                       Image=Allocate }
       { 5483227 ;2   ;Action    ;
                       Name=BookValueLoss;
@@ -193,8 +193,8 @@
                                  ENU=View or edit the FA allocations that apply to book value losses.];
                       ApplicationArea=#All;
                       RunObject=Page 5483229;
-                      RunPageLink=Field1=FIELD(No.),
-                                  Field2=CONST(11);
+                      RunPageLink=FA No.=FIELD(No.),
+                                  Allocation Type=CONST("Book Value (Loss)");
                       Image=Allocate }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
@@ -317,8 +317,8 @@
 
     { 5483239;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2);
-                SubPageLink=Field1=FIELD(No.);
+                SubPageView=SORTING(FA No.,Depreciation Book Code);
+                SubPageLink=FA No.=FIELD(No.);
                 PagePartID=Page5483227;
                 PartType=Page }
 

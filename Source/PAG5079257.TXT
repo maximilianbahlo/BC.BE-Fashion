@@ -1,0 +1,334 @@
+﻿OBJECT Page 5079257 Retail Action
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelaktionen;
+               ENU=Retail Action];
+    SourceTable=Table5071;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300014;1 ;ActionGroup;
+                      CaptionML=[DEU=A&ktion;
+                                 ENU=C&ampaign] }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Kampagnenkarte;
+                                 ENU=Card];
+                      RunObject=Page 5086;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Card;
+                      PromotedCategory=Process }
+      { 1117300017;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      RunObject=Page 5089;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1117300018;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(Campaign), No.=FIELD(No.), Sub No.=CONST(0);
+                      Image=ViewComments }
+      { 1117300019;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 5088;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Filialaktionsterminierung;
+                                 ENU=Branch Retail Action Scheduling];
+                      Promoted=Yes;
+                      Image=CalculateCalendar;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CampLocationSchedule_LT@61701 : Record 5407732;
+                                 CampLocations_LF@61700 : Page 5407859;
+                               BEGIN
+                                 // beterna FD 05.09.18
+                                 CLEAR(CampLocations_LF);
+                                 CampLocationSchedule_LT.RESET;
+                                 CampLocationSchedule_LT.SETRANGE("Campaign No.","No.");
+                                 CampLocations_LF.SetCampaignNo("No.");
+                                 CampLocations_LF.SETTABLEVIEW(CampLocationSchedule_LT);
+                                 CampLocations_LF.RUNMODAL;
+                               END;
+                                }
+      { 5079201 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 5079202 ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5071), No.=FIELD(No.);
+                      Image=Dimensions }
+      { 5079204 ;3   ;Action    ;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 Campaign@1001 : Record 5071;
+                                 DefaultDimMultiple@1002 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Campaign);
+                                 DefaultDimMultiple.SetMultiCampaign(Campaign);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 1117300021;2 ;Action    ;
+                      CaptionML=[DEU=Aufga&ben;
+                                 ENU=T&o-dos];
+                      RunObject=Page 5096;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.), System To-do Type=FILTER(Organizer);
+                      Image=TaskList }
+      { 1117300022;2 ;Action    ;
+                      CaptionML=[DEU=Se&gmente;
+                                 ENU=S&egments];
+                      RunObject=Page 5091;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Image=Segment }
+      { 1117300023;2 ;ActionGroup;
+                      CaptionML=[DEU=Verkaufs&chancen;
+                                 ENU=Oppo&rtunities];
+                      Image=OpportunityList }
+      { 1117300024;3 ;Action    ;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      RunObject=Page 5123;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Image=OpportunitiesList }
+      { 1117300026;2 ;Action    ;
+                      CaptionML=[DEU=&VK-Preise;
+                                 ENU=Sales &Prices];
+                      RunObject=Page 7002;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Campaign), Sales Code=FIELD(No.);
+                      Image=SalesPrices }
+      { 1117300027;2 ;Action    ;
+                      CaptionML=[DEU=VK-&Zeilenrabatte;
+                                 ENU=Sales L&ine Discounts];
+                      RunObject=Page 7004;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Campaign), Sales Code=FIELD(No.);
+                      Image=SalesLineDisc }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300012;1 ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=P&rint];
+                      Visible=FALSE }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Erfolgskontrolle;
+                                 ENU=Success Check];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 Campaign_GT.SETRANGE(Campaign_GT."No.","No.");
+                                 REPORT.RUNMODAL(REPORT::Report69124,TRUE,FALSE,Campaign_GT);
+                               END;
+                                }
+      { 1119402000;1 ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1119402004;2 ;Action    ;
+                      CaptionML=[DEU=VK-Preise &aktivieren;
+                                 ENU=&Activate Sales Prices];
+                      Promoted=Yes;
+                      Image=ActivateDiscounts;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RetailAction_LT@1140000 : Record 5079257;
+                               BEGIN
+                                 RetailAction_LT.FashionCreateSalesPriceLines(Rec);
+                               END;
+                                }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=&Hole Artikel;
+                                 ENU=&Get Items];
+                      Promoted=Yes;
+                      Image=Item;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GetRetailActionItems_LR@5079200 : Report 5407835;
+                               BEGIN
+                                 // beterna FD 05.09.18
+                                 Campaign_GT.RESET;
+                                 IF Campaign_GT.GET("No.") THEN BEGIN
+                                   Campaign_GT.SETRECFILTER;
+                                   CLEAR(GetRetailActionItems_LR);
+                                   GetRetailActionItems_LR.SETTABLEVIEW(Campaign_GT);
+                                   GetRetailActionItems_LR.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=DEU=&Freigeben;
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // beterna FD 05.09.18
+                                 CLEAR(RetailActionMgt_GC);
+                                 RetailActionMgt_GC.SetCampaignStatus(Rec,Rec.Status::Released);
+                               END;
+                                }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=DEU=Status &zurücksetzen;
+                      Promoted=Yes;
+                      Image=ResetStatus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // beterna FD 05.09.18
+                                 CLEAR(RetailActionMgt_GC);
+                                 RetailActionMgt_GC.SetCampaignStatus(Rec,Rec.Status::Open);
+                               END;
+                                }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=DEU=Abschließen;
+                      Promoted=Yes;
+                      Image=Close;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // beterna FD 05.09.18
+                                 CLEAR(RetailActionMgt_GC);
+                                 RetailActionMgt_GC.SetCampaignStatus(Rec,Rec.Status::Finished);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079207;2;Group     ;
+                GroupType=Group }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="No." }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="Starting Date" }
+
+    { 1117300006;3;Field  ;
+                SourceExpr="Ending Date" }
+
+    { 1117300008;3;Field  ;
+                CaptionML=[DEU=Einkäufercode;
+                           ENU=Purchaser Code];
+                SourceExpr="Salesperson Code" }
+
+    { 5079208;2;Group     ;
+                GroupType=Group }
+
+    { 1119402028;3;Field  ;
+                SourceExpr=Matchcode }
+
+    { 1119402016;3;Field  ;
+                SourceExpr="Items included" }
+
+    { 5079203;3;Field     ;
+                SourceExpr="Action Price Type" }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Action Reduction %" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Rounded Prices" }
+
+    { 5079214;3;Field     ;
+                SourceExpr=Status }
+
+    { 15  ;1   ;Part      ;
+                Name=VerteilZei;
+                SubPageLink=Action=FIELD(No.);
+                PagePartID=Page5079258 }
+
+    { 1117300028;1;Group  ;
+                CaptionML=[DEU=Werbung;
+                           ENU=Advertisement];
+                GroupType=Group }
+
+    { 1119402030;2;Field  ;
+                SourceExpr="Advertising medium" }
+
+    { 1119402018;2;Field  ;
+                SourceExpr="Editorial Date" }
+
+    { 1119402020;2;Field  ;
+                SourceExpr=Circulation }
+
+    { 1119402022;2;Field  ;
+                SourceExpr="Marketing Costs" }
+
+    { 1119402024;2;Field  ;
+                SourceExpr="Action Type" }
+
+    { 1119402026;2;Field  ;
+                SourceExpr="Price relevant" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 50792015;1;Part     ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                ProviderID=15;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Campaign_GT@1117300001 : Record 5071;
+      RetailActionMgt_GC@5079200 : Codeunit 5407719;
+
+    BEGIN
+    {
+      beterna FD 05.09.18  - Erweiterungen aus ML/JF
+    }
+    END.
+  }
+}
+

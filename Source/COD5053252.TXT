@@ -1,0 +1,211 @@
+﻿OBJECT Codeunit 5053252 POS SQL Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.06.18;
+    Time=14:36:29;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=VAR
+            SqlConnection_LD@50002 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+            SqlCommand_LD@50001 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+            Object_LD@50000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object" RUNONCLIENT;
+            VariantText_L@50003 : Text;
+            Integer_L@50004 : Integer;
+            Decimal_L@50005 : Decimal;
+            Boolean_L@50006 : Boolean;
+          BEGIN
+            // TC100276
+            IF CurrentQuery_G = '' THEN
+              ERROR(Text001_G);
+
+            SqlConnection_LD := SqlConnection_LD.SqlConnection(ConnectionString());
+            SqlConnection_LD.Open;
+
+            SqlCommand_LD := SqlConnection_LD.CreateCommand;
+            IF CurrentTimeoutInSeconds_G >= 0 THEN
+              SqlCommand_LD.CommandTimeout := CurrentTimeoutInSeconds_G
+            ELSE
+              SqlCommand_LD.CommandTimeout := SqlConnection_LD.ConnectionTimeout;
+            SqlCommand_LD.CommandText := CurrentQuery_G;
+
+            Object_LD := Object_LD.Object;
+            Object_LD := SqlCommand_LD.ExecuteScalar();
+            CurrentResult_G := Object_LD;
+
+            SqlConnection_LD.Close;
+            // TC100276 +++
+            // Manuelle Serialisierung notwendig, da "RunOnClient=Yes" dafür sorgt, dass die Variant-Variable im NAV Code nicht mehr zugewiesen werden kann
+            VariantText_L := FORMAT(CurrentResult_G, 0, 9); // 9 = XML-Format
+            CASE TRUE OF
+              CurrentResult_G.ISINTEGER:
+              BEGIN
+                IF EVALUATE(Integer_L, VariantText_L, 9) THEN
+                  CurrentResult_G := Integer_L;
+              END;
+              CurrentResult_G.ISDECIMAL:
+              BEGIN
+                IF EVALUATE(Decimal_L, VariantText_L, 9) THEN
+                  CurrentResult_G := Decimal_L;
+              END;
+              CurrentResult_G.ISBOOLEAN:
+              BEGIN
+                IF EVALUATE(Boolean_L, VariantText_L, 9) THEN
+                  CurrentResult_G := Boolean_L;
+              END;
+              ELSE
+                CurrentResult_G := VariantText_L;
+            END;
+            // TC100276 ---
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      InvalidChars_G@1117300000 : Text;
+      CurrentQuery_G@50000 : Text;
+      CurrentResult_G@50001 : Variant;
+      CurrentTimeoutInSeconds_G@50002 : Integer;
+      Text001_G@50003 : TextConst 'DEU=Es wurde keine SQL Abfrage gesetzt.;ENU=SQL query was not set.;DES=Es wurde keine SQL Abfrage gesetzt.;DEA=Es wurde keine SQL Abfrage gesetzt.';
+
+    PROCEDURE PrepareExecuteScript@5079232(Query_P@5079204 : Text);
+    VAR
+      SqlConnection_LD@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      SqlCommand_LD@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Object_LD@1117300001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+    BEGIN
+
+      PrepareExecuteScript2(Query_P, -1); // Negativer Timeout bedeutet "verwende Connection Timeout"
+    END;
+
+    PROCEDURE PrepareExecuteScript2@1117300009(Query_P@5079204 : Text;TimeoutInSeconds_P@1117300002 : Integer);
+    VAR
+      SqlConnection_LD@5079210 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+      SqlCommand_LD@5079208 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      Object_LD@1117300001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object";
+    BEGIN
+
+      CurrentQuery_G := Query_P;
+      CurrentTimeoutInSeconds_G := TimeoutInSeconds_P;
+      CLEAR(CurrentResult_G);
+    END;
+
+    PROCEDURE GetResult@50000(VAR Result_P@50000 : Variant);
+    BEGIN
+      Result_P := CurrentResult_G;
+    END;
+
+    PROCEDURE ConnectionString@5079206() : Text;
+    VAR
+      Text001_L@5079205 : TextConst 'DEU=Das ist keine SQL Datenbank;ENU=This is not an SQL database';
+      Text002_L@5079201 : TextConst 'DEU=Die Datenmigration ist deaktiviert.\\Prüfen Sie den "Hauptschalter" in Tabelle %1.';
+      CashRegisterSetup_LT@50001 : Record 5053250;
+      POSManagement_LC@1117300000 : Codeunit 5053250;
+      TableInstanceManagement_LC@50000 : Codeunit 5053348;
+      Server_L@50002 : Text;
+      Credentials_L@50003 : Text;
+    BEGIN
+      // TC100276
+      //EXIT(STRSUBSTNO('Server=%1;Database=%2;Trusted_Connection=True;Connection Timeout=15', POSManagement_LC.GetDatabaseServer(), POSManagement_LC.GetDatabaseName()));
+      IF TableInstanceManagement_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        Server_L := CashRegisterSetup_LT."Server Name";
+        IF CashRegisterSetup_LT."Database User" <> '' THEN BEGIN
+          Credentials_L := STRSUBSTNO('Integrated Security=False;User=%1', CashRegisterSetup_LT."Database User");
+          IF CashRegisterSetup_LT.Password <> '' THEN
+            Credentials_L += STRSUBSTNO(';Password=%1', CashRegisterSetup_LT.Password);
+        END;
+      END;
+
+      IF Server_L = '' THEN
+        Server_L := POSManagement_LC.GetDatabaseServer();
+      IF Credentials_L = '' THEN
+        Credentials_L := 'Integrated Security=True';
+
+      EXIT(STRSUBSTNO('Data Source=%1;Initial Catalog=%2;%3;Connect Timeout=15', Server_L, POSManagement_LC.GetDatabaseName(), Credentials_L));
+    END;
+
+    PROCEDURE ConvertNavNameToSqlName@1117300001(Value_P@1117300002 : Text) : Text;
+    VAR
+      Result_L@1117300000 : Variant;
+    BEGIN
+
+      EXIT(ConvertNavNameToSqlName2(Value_P, FALSE));
+    END;
+
+    PROCEDURE ConvertNavNameToSqlName2@1117300000(Name_P@1117300002 : Text;Force_P@1117300001 : Boolean) : Text;
+    VAR
+      SqlMgt_LC@50000 : Codeunit 5053252;
+      Result_L@1117300000 : Variant;
+    BEGIN
+
+      IF (Force_P) OR (InvalidChars_G = '') THEN BEGIN
+        SqlMgt_LC.PrepareExecuteScript('SELECT [invalididentifierchars] FROM [$ndo$dbproperty]');
+        COMMIT; // TC100262
+        IF SqlMgt_LC.RUN() THEN BEGIN
+          SqlMgt_LC.GetResult(Result_L);
+          InvalidChars_G := FORMAT(Result_L);
+        // TC100276 +++
+        END ELSE BEGIN
+          ERROR(GETLASTERRORTEXT);
+        // TC100276 ---
+        END;
+      END;
+
+      EXIT(CONVERTSTR(Name_P, InvalidChars_G, PADSTR('', STRLEN(InvalidChars_G), '_')));
+    END;
+
+    PROCEDURE GetTableName@1117300002(TableId_P@1117300001 : Integer) : Text;
+    VAR
+      TableMetadata_LT@1117300000 : Record 2000000136;
+    BEGIN
+
+      IF TableMetadata_LT.GET(TableId_P) THEN BEGIN
+        IF TableMetadata_LT.DataPerCompany THEN BEGIN
+          EXIT(STRSUBSTNO('[%1$%2]', ConvertNavNameToSqlName(COMPANYNAME), ConvertNavNameToSqlName(TableMetadata_LT.Name)) );
+        END ELSE BEGIN
+          EXIT(STRSUBSTNO('[%1]', ConvertNavNameToSqlName(TableMetadata_LT.Name)) );
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSqlDefaultValue@1117300003(NavFieldType_P@1117300000 : Integer) : Text;
+    VAR
+      Field_LT@1117300001 : Record 2000000041;
+    BEGIN
+
+      CASE NavFieldType_P OF
+        Field_LT.Type::BLOB:
+          EXIT('NULL');
+        Field_LT.Type::GUID,
+        Field_LT.Type::Media,
+        Field_LT.Type::MediaSet:
+          EXIT('''00000000-0000-0000-0000-000000000000''');
+        Field_LT.Type::Boolean,
+        Field_LT.Type::BigInteger,
+        Field_LT.Type::Integer,
+        Field_LT.Type::Decimal,
+        Field_LT.Type::Option:
+          EXIT('''0''');
+        Field_LT.Type::Date,
+        Field_LT.Type::Time,
+        Field_LT.Type::DateTime:
+          EXIT('''1753-01-01 00:00:00.000''');
+        ELSE
+          EXIT('''''');
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100250
+      TC100262
+      TC100276
+    }
+    END.
+  }
+}
+

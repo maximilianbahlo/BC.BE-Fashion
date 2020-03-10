@@ -55,8 +55,8 @@
                                  ENU=Ledger Entries];
                       ApplicationArea=#All;
                       RunObject=Page 5157876;
-                      RunPageView=SORTING(Field3,Field4);
-                      RunPageLink=Field3=FIELD(No.);
+                      RunPageView=SORTING(Vendor No.,Posting Date);
+                      RunPageLink=Vendor No.=FIELD(No.);
                       Promoted=Yes;
                       Image=VendorLedger;
                       PromotedCategory=Process }
@@ -185,7 +185,7 @@
                 Importance=Promoted;
                 Editable=FALSE;
                 OnLookup=BEGIN
-                           IF PAGE.RUNMODAL(PAGE::Page5157875,Rec) = ACTION::LookupOK THEN BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"OPP Vendor List",Rec) = ACTION::LookupOK THEN BEGIN
                              GET(Rec."No.");
                              CurrPage.UPDATE(FALSE);
                            END;
@@ -313,26 +313,26 @@
     { 5157833;1;Part      ;
                 Name=Entries;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field3,Field36,Field62)
-                            WHERE(Field36=CONST(Yes));
-                SubPageLink=Field3=FIELD(No.),
-                            Field76=FIELD(Date Filter),
-                            Field23=FIELD(Global Dimension 1 Filter),
-                            Field24=FIELD(Global Dimension 2 Filter),
-                            Field11=FIELD(Currency Filter);
+                SubPageView=SORTING(Vendor No.,Open,Document Date)
+                            WHERE(Open=CONST(Yes));
+                SubPageLink=Vendor No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                            Currency Code=FIELD(Currency Filter);
                 PagePartID=Page5157867 }
 
     { 5157834;1;Part      ;
                 Name=AssocEntries;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field5157842,Field36,Field62)
-                            WHERE(Field36=CONST(Yes),
-                                  Field5157842=FILTER(<>''));
-                SubPageLink=Field5157842=FIELD(OPP Association No.),
-                            Field76=FIELD(Date Filter),
-                            Field23=FIELD(Global Dimension 1 Filter),
-                            Field24=FIELD(Global Dimension 2 Filter),
-                            Field11=FIELD(Currency Filter);
+                SubPageView=SORTING(OPP Association No.,Open,Document Date)
+                            WHERE(Open=CONST(Yes),
+                                  OPP Association No.=FILTER(<>''));
+                SubPageLink=OPP Association No.=FIELD(OPP Association No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                            Currency Code=FIELD(Currency Filter);
                 PagePartID=Page5157868;
                 Visible=OPplusExtEnabled;
                 Enabled=OPplusExtEnabled }

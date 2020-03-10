@@ -62,7 +62,7 @@
                                                    OptionCaptionML=[DEU=Transithandel,Dienstleistung,Kapitalverkehr;
                                                                     ENU=Transit Trade,Service,Capital Trade];
                                                    OptionString=Transit,Service,Capital }
-    { 6   ;   ;Service No.         ;Code10        ;TableRelation=Table5157905;
+    { 6   ;   ;Service No.         ;Code10        ;TableRelation="OPP Bundesbank Code";
                                                    OnValidate=BEGIN
                                                                 IF BundesbankCode.GET("Service No.") THEN
                                                                   "Service Description" := BundesbankCode.Description;
@@ -86,7 +86,7 @@
                                                    CaptionML=[DEU=Zahlungsbetrag;
                                                               ENU=Pmt. Amount];
                                                    Editable=No }
-    { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Table5157904;
+    { 10  ;   ;Country/Region Code ;Code10        ;TableRelation="OPP Bundesbank Country";
                                                    OnValidate=BEGIN
                                                                 ModifyField(Rec,xRec);
                                                               END;
@@ -132,7 +132,7 @@
     { 22  ;   ;Itemname Goods      ;Code27        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Bez. Transithandelsware;
                                                               ENU=Item Name Trading Goods] }
-    { 23  ;   ;Chapter No. Goods   ;Code10        ;TableRelation=Table5157905;
+    { 23  ;   ;Chapter No. Goods   ;Code10        ;TableRelation="OPP Bundesbank Code";
                                                    OnValidate=BEGIN
                                                                 IF BundesbankCode.GET("Chapter No. Goods") THEN
                                                                   "Itemname Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Goods"));
@@ -156,21 +156,21 @@
                                                    CaptionML=[DEU=Beschreibung Leistung;
                                                               ENU=Service Description] }
     { 32  ;   ;Transit Customer Country Code;Code10;
-                                                   TableRelation=Table5157904;
+                                                   TableRelation="OPP Bundesbank Country";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Käuferland;
                                                               ENU=Customer Country] }
     { 33  ;   ;Unit Price          ;Decimal       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verkaufspreis;
                                                               ENU=Unit Price] }
-    { 53  ;   ;Country of Investment;Code10       ;TableRelation=Table5157904;
+    { 53  ;   ;Country of Investment;Code10       ;TableRelation="OPP Bundesbank Country";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anlageland Kapitalverkehr;
                                                               ENU=Country Capital Investment] }
     { 54  ;   ;Itemname Sold Goods ;Code27        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Bez. verk. Transithandelsware;
                                                               ENU=Itemname Sold Goods] }
-    { 55  ;   ;Chapter No. Sold Goods;Code10      ;TableRelation=Table5157905;
+    { 55  ;   ;Chapter No. Sold Goods;Code10      ;TableRelation="OPP Bundesbank Code";
                                                    OnValidate=BEGIN
                                                                 IF BundesbankCode.GET("Chapter No. Sold Goods") THEN
                                                                   "Itemname Sold Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Sold Goods"));

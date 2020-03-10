@@ -1,0 +1,259 @@
+﻿OBJECT Page 5053418 POS Omnichannel Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.09.17;
+    Time=09:08:12;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Omnichannel Auswahl;
+               ENU=POS Omnichannel Selection];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053367;
+    PageType=Worksheet;
+    ShowFilter=No;
+    OnAfterGetCurrRecord=BEGIN
+
+                           SetStyle;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 50011   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50014   ;1   ;ActionGroup;
+                      Visible=false }
+      { 50015   ;2   ;Action    ;
+                      Name=AcceptBtn;
+                      CaptionML=[DEU=Akzeptieren;
+                                 ENU=Accept;
+                                 DES=Akzeptieren;
+                                 DEA=Akzeptieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approval;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 AcceptSelection;
+                               END;
+                                }
+      { 50016   ;2   ;Action    ;
+                      Name=ResetBtn;
+                      CaptionML=[DEU=Zurücksetzen;
+                                 ENU=Reset;
+                                 DES=Zurücksezen;
+                                 DEA=Zurücksezen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 ResetSelection;
+                               END;
+                                }
+      { 50013   ;2   ;Action    ;
+                      Name=DecreaseBtn;
+                      CaptionML=[DEU=Weniger;
+                                 ENU=Fewer;
+                                 DES=Weniger;
+                                 DEA=Weniger];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reserve;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+
+                                 Decrease;
+                               END;
+                                }
+      { 50012   ;2   ;Action    ;
+                      Name=IncreaseBtn;
+                      CaptionML=[DEU=Mehr;
+                                 ENU=More;
+                                 DES=Mehr;
+                                 DEA=Mehr];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Add;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+
+                                 Increase;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50009;1  ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 50010;2  ;Field     ;
+                Name=ScanFilter;
+                CaptionML=[DEU=Scanfeld;
+                           ENU=Scanfield;
+                           DES=Scanfeld;
+                           DEA=Scanfeld];
+                SourceExpr=Scanfield_G;
+                Importance=Standard;
+                OnValidate=BEGIN
+
+                             SearchAndIncrease;
+                             Scanfield_G := '';
+                           END;
+                            }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Line No.";
+                StyleExpr=Style_G }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Item No.";
+                StyleExpr=Style_G }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Item Description";
+                StyleExpr=Style_G }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Variant Code";
+                StyleExpr=Style_G }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Quantity;
+                StyleExpr=Style_G }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Price;
+                StyleExpr=Style_G }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Confirmed Quantity";
+                StyleExpr=Style_G }
+
+  }
+  CODE
+  {
+    VAR
+      Scanfield_G@50000 : Text;
+      Style_G@50001 : Text;
+      Result_R@50002 : Boolean;
+      Text001_G@50003 : TextConst 'DEU=Es wurden nicht alle Artikel ausgewählt.\Trotzdem fortfahren?;ENU=Ther are not all items selected.\Proceed anyway?;DES=Es wurden nicht alle Artikel ausgewählt.\Trotzdem fortfahren?;DEA=Es wurden nicht alle Artikel ausgewählt.\Trotzdem fortfahren?';
+
+    LOCAL PROCEDURE SetStyle@50002();
+    BEGIN
+
+      IF "Confirmed Quantity" = 0 THEN
+        Style_G := 'Standard';
+
+      IF ("Confirmed Quantity" > 0) AND ("Confirmed Quantity" < Quantity) THEN
+        Style_G := 'Ambiguous';
+
+      IF "Confirmed Quantity" = Quantity THEN
+        Style_G := 'Favorable';
+    END;
+
+    LOCAL PROCEDURE SearchAndIncrease@50001();
+    VAR
+      ItemCrossRef_LT@50001 : Record 5717;
+      OmnichannelLine_LT@50000 : Record 5053367;
+      TableInstanceMgt_LC@50002 : Codeunit 5053348;
+    BEGIN
+
+      IF TableInstanceMgt_LC.GetItemCrossReference(ItemCrossRef_LT, Scanfield_G) THEN BEGIN
+        OmnichannelLine_LT.SETRANGE("Document No.", "Document No.");
+        OmnichannelLine_LT.SETRANGE("Item No.", ItemCrossRef_LT."Item No.");
+        OmnichannelLine_LT.SETRANGE("Variant Code", ItemCrossRef_LT."Variant Code");
+        IF OmnichannelLine_LT.FINDFIRST THEN BEGIN
+          IF OmnichannelLine_LT."Confirmed Quantity" + 1 <= OmnichannelLine_LT.Quantity THEN BEGIN
+            OmnichannelLine_LT."Confirmed Quantity" += 1;
+            OmnichannelLine_LT.MODIFY;
+            CurrPage.UPDATE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE Decrease@1117300044();
+    BEGIN
+
+      IF ISEMPTY THEN EXIT;
+
+      IF "Confirmed Quantity" - 1 >= 0 THEN BEGIN
+        "Confirmed Quantity" -= 1;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    PROCEDURE Increase@1117300045();
+    BEGIN
+
+      IF ISEMPTY THEN EXIT;
+
+      IF "Confirmed Quantity" + 1 <= Quantity THEN BEGIN
+        "Confirmed Quantity" += 1;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE AcceptSelection@50003();
+    BEGIN
+
+      Result_R := CheckSelection;
+      IF NOT Result_R THEN BEGIN
+        Result_R := CONFIRM(Text001_G);
+      END;
+
+      IF Result_R THEN
+        CurrPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CheckSelection@50011() : Boolean;
+    VAR
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+
+      OmnichannelHeader_LT.GET("Document No.");
+      OmnichannelHeader_LT.CALCFIELDS("Quantity#", "Confirmed Quantity#");
+      EXIT(OmnichannelHeader_LT."Quantity#" = OmnichannelHeader_LT."Confirmed Quantity#");
+    END;
+
+    LOCAL PROCEDURE ResetSelection@50006();
+    BEGIN
+
+      MODIFYALL("Confirmed Quantity", 0);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE GetSelectionResult@50000() : Boolean;
+    BEGIN
+
+      EXIT(Result_R);
+    END;
+
+    BEGIN
+    {
+
+      TC100068
+    }
+    END.
+  }
+}
+

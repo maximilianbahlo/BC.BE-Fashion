@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5079426 Whse. Shpmt. Header Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=15:31:54;
+    Version List=FN10.00,IC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FindAndSetWhsShipFromCustLedgerEntry@5079200(VAR DtldCustLedgEntry_PT@5079201 : Record 379);
+    VAR
+      PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
+    BEGIN
+      // beterna CLI 05.03.19
+      PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
+    END;
+
+    BEGIN
+    {
+      beterna CLI 05.03.19 Objekt angelegt, Code-Isolierung: Code aus COD12 ausgelagert
+    }
+    END.
+  }
+}
+

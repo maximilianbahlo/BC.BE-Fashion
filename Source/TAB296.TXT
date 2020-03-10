@@ -515,8 +515,8 @@
                                                    BlankZero=Yes;
                                                    Description=EXT }
     { 5157862;;OPP Entry Comment   ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist(Table5157862 WHERE (Field1=CONST(0),
-                                                                                         Field9=FIELD(Entry No.)));
+                                                   CalcFormula=Exist("OPP Ledger Entry Comment Line" WHERE (Table Name=CONST(Customer),
+                                                                                                            Entry No.=FIELD(Entry No.)));
                                                    CaptionML=[DEU=Postenbemerkung;
                                                               ENU=Entry Comment];
                                                    Description=VAL;

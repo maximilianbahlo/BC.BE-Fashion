@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN12.00,IC;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
     VAR
       SalesSetup@1001 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
+      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
       HideDialog@1003 : Boolean;
       IsHandled@1004 : Boolean;
       DefaultOption@1005 : Integer;
@@ -87,8 +88,9 @@
             BEGIN
               IF Ship THEN
                 PrintShip(SalesHeader);
-              IF Invoice THEN
-                PrintInvoice(SalesHeader);
+              IF NOT "Transfer Customer" THEN   // beterna MTH 14.09.18
+                IF Invoice THEN
+                  PrintInvoice(SalesHeader);
             END;
           "Document Type"::Invoice:
             PrintInvoice(SalesHeader);
@@ -108,6 +110,7 @@
     VAR
       ConfirmManagement@1002 : Codeunit 27;
       Selection@1001 : Integer;
+      Text001_L@5079200 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
     BEGIN
       IF DefaultOption > 3 THEN
         DefaultOption := 3;
@@ -118,19 +121,35 @@
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              Selection := STRMENU(ShipInvoiceQst,DefaultOption);
-              IF Selection = 0 THEN
-                EXIT(FALSE);
-              Ship := Selection IN [1,3];
-              Invoice := Selection IN [2,3];
+
+              // beterna MTH 14.09.18... #1206
+              IF "Transfer Customer" THEN BEGIN
+                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
+                  EXIT;
+              END ELSE BEGIN
+              // ...beterna MTH 14.09.18
+                Selection := STRMENU(ShipInvoiceQst,DefaultOption);
+                IF Selection = 0 THEN
+                  EXIT(FALSE);
+                Ship := Selection IN [1,3];
+                Invoice := Selection IN [2,3];
+              END;    // beterna MTH 14.09.18
             END;
           "Document Type"::"Return Order":
             BEGIN
-              Selection := STRMENU(ReceiveInvoiceQst,DefaultOption);
-              IF Selection = 0 THEN
-                EXIT(FALSE);
-              Receive := Selection IN [1,3];
-              Invoice := Selection IN [2,3];
+              // beterna MTH 14.09.18... #1206
+              TESTFIELD("IC Source Company",'');  // IC
+              IF "Transfer Customer" THEN BEGIN
+                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
+                  EXIT;
+              END ELSE BEGIN
+                // ...beterna MTH 14.09.18
+                Selection := STRMENU(ReceiveInvoiceQst,DefaultOption);
+                IF Selection = 0 THEN
+                  EXIT(FALSE);
+                Receive := Selection IN [1,3];
+                Invoice := Selection IN [2,3];
+              END;    // beterna MTH 14.09.18
             END
           ELSE
             IF NOT ConfirmManagement.ConfirmProcess(
@@ -154,6 +173,8 @@
     VAR
       ReturnRcptHeader@1000 : Record 6660;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
+
       ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
       IF ReturnRcptHeader.FIND THEN;
       ReturnRcptHeader.SETRECFILTER;
@@ -168,6 +189,7 @@
     VAR
       SalesInvHeader@1003 : Record 112;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesInvHeader."No." := SalesHeader."No."
       ELSE
@@ -185,6 +207,7 @@
     VAR
       SalesShptHeader@1001 : Record 110;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       SalesShptHeader."No." := SalesHeader."Last Shipping No.";
       IF SalesShptHeader.FIND THEN;
       SalesShptHeader.SETRECFILTER;
@@ -199,6 +222,7 @@
     VAR
       SalesCrMemoHeader@1003 : Record 114;
     BEGIN
+      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesCrMemoHeader."No." := SalesHeader."No."
       ELSE
@@ -233,6 +257,11 @@
     END;
 
     BEGIN
+    {
+      Fashion IC
+      BEDAV TK 16.10.2016 Ticket 559
+      beterna MTH 14.09.18 #1206
+    }
     END.
   }
 }

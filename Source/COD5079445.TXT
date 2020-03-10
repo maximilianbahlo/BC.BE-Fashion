@@ -1,0 +1,238 @@
+﻿OBJECT Codeunit 5079445 Whse.-Post Shipment Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.19;
+    Time=11:14:40;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckBeforePosting@5079200(VAR WarehouseShipmentLine_PT@5079201 : Record 7321);
+    VAR
+      CustomerBlockReasonMgt_LC@5079202 : Codeunit 5138653;
+      CreatePrintjob_LC@5079203 : Codeunit 5079245;
+      WhseShptHeader_LT@5079200 : Record 7320;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Prüfungen vor WA-Buchung
+      WhseShptHeader_LT.GET(WarehouseShipmentLine_PT."No.");
+      WhseShptHeader_LT.TESTFIELD(Status,WhseShptHeader_LT.Status::Released);
+      WhseShptHeader_LT.TESTFIELD("Shipping Agent Code");
+
+      // WA-Sperre für Debitor prüfen
+      CustomerBlockReasonMgt_LC.OnBeforePostWhseShpt_FN(WhseShptHeader_LT);
+
+      // Restmenge vs. Paketmenge prüfen
+      CheckQty_FN(WhseShptHeader_LT);
+
+      // Prüfen, ob Etikettendruckauftrag erstellt wurde
+      CreatePrintjob_LC.CheckPrintJobWhsShipment(WhseShptHeader_LT);
+    END;
+
+    PROCEDURE CheckQty_FN@5079205(WhsShipHeader_PT@5079200 : Record 7320);
+    VAR
+      PackageLine_LT@5079201 : Record 5079416;
+      Text001_L@5079203 : TextConst 'DEU=ACHTUNG: %1 Warenausgang %2  Menge Paket %2    Wollen Sie trotzdem buchen?;ENU=Quantity Warehouse Shipment %1 Quantity Package %2';
+      Text002_L@5079202 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Cancel from User.';
+    BEGIN
+      // beterna SKe 10.05.2019 aus CU 5763
+      // Prüfen, ob Menge im Paket kleiner als Restmenge ist
+      WhsShipHeader_PT.CALCFIELDS("Total Quantity Outstanding");
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Shipment No.");
+      PackageLine_LT.SETRANGE("Shipment No.",WhsShipHeader_PT."No.");
+      IF PackageLine_LT.ISEMPTY THEN
+        EXIT;
+
+      PackageLine_LT.CALCSUMS(Quantity);
+
+      IF PackageLine_LT.Quantity < WhsShipHeader_PT."Total Quantity Outstanding" THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WhsShipHeader_PT."Total Quantity Outstanding",PackageLine_LT.Quantity)) THEN
+          ERROR(Text002_L);
+    END;
+
+    PROCEDURE PreparePosting_FN@5079206(VAR WhseShpmtLine_PT@5079204 : Record 7321);
+    VAR
+      WhseShpmtHeader_LT@5079205 : Record 7320;
+      WhsShipLine_LT@5079203 : Record 7321;
+      PackageHeader_LT@5079202 : Record 5079415;
+      PackageLine_LT@5079201 : Record 5079416;
+      WhseFreightCostMgt_LC@5079206 : Codeunit 5079204;
+      PostWhseFromPackage_L@5079200 : Boolean;
+    BEGIN
+      // beterna SKe 10.05.2019 aus CU 5763
+      // - "Zu liefern" mit 0 o. Paketmenge initialisieren
+      // - Frachtkosten berechnen
+      WhseShpmtHeader_LT.GET(WhseShpmtLine_PT."No.");
+      WhseShpmtHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      WhseShpmtHeader_LT.MODIFY;
+
+      PostWhseFromPackage_L := PackageLine_LT.PackageLinesExistingForWhseDoc(WhseShpmtHeader_LT."No.");
+
+      IF PostWhseFromPackage_L THEN BEGIN
+        // "Zu liefern" auf 0 setzen
+        WhsShipLine_LT.RESET;
+        WhsShipLine_LT.SETRANGE("No.",WhseShpmtLine_PT."No.");
+        WhsShipLine_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          WhsShipLine_LT.VALIDATE("Qty. to Ship",0);
+          WhsShipLine_LT.MODIFY;
+        UNTIL WhsShipLine_LT.NEXT = 0;
+
+        // "Zu liefern" aus Paketzeilen holen
+        // wenn im Projekt die Anforderung besteht, gewisse Pakete nicht in die zu liefern Mengen zu übernehmen, dann ist die Schleife anzupassen, so dass über die Paketköpfe gelaufen wird
+        WhsShipLine_LT.RESET;
+        WhsShipLine_LT.SETRANGE("No.",WhseShpmtLine_PT."No.");
+        WhsShipLine_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          PackageLine_LT.RESET;
+          PackageLine_LT.SETCURRENTKEY("Shipment No.","Shipment Line No.");
+          PackageLine_LT.SETRANGE("Shipment No.",WhsShipLine_LT."No.");
+          PackageLine_LT.SETRANGE("Shipment Line No.",WhsShipLine_LT."Line No.");
+          PackageLine_LT.CALCSUMS(Quantity);
+          WhsShipLine_LT.VALIDATE("Qty. to Ship",PackageLine_LT.Quantity);
+          WhsShipLine_LT.MODIFY;
+        UNTIL WhsShipLine_LT.NEXT = 0;
+      END;
+
+      // Frachkosten berechnen
+      CLEAR(WhseFreightCostMgt_LC);
+      WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(DATABASE::"Warehouse Shipment Header", WhseShpmtHeader_LT."No."); // BEDAV SF 01.03.16
+    END;
+
+    PROCEDURE FillFNFieldsInCreatePostedShptHeader@5079209(VAR PostedWhseShipmentHeader_PT@5079201 : Record 7322;WhseShptHeader_PT@5079200 : Record 7320);
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+      PostedWhseShipmentHeader_PT."Allocation Document No." := WhseShptHeader_PT."Allocation Document No.";
+      PostedWhseShipmentHeader_PT."Source Type" := WhseShptHeader_PT."Source Type";
+      PostedWhseShipmentHeader_PT."Source Subtype" := WhseShptHeader_PT."Source Subtype";
+      PostedWhseShipmentHeader_PT."Source No." := WhseShptHeader_PT."Source No.";
+      PostedWhseShipmentHeader_PT."Source Document" := WhseShptHeader_PT."Source Document";
+      PostedWhseShipmentHeader_PT."Destination Type" := WhseShptHeader_PT."Destination Type";
+      PostedWhseShipmentHeader_PT."Destination No." := WhseShptHeader_PT."Destination No.";
+      PostedWhseShipmentHeader_PT."Payment Terms Code" := WhseShptHeader_PT."Payment Terms Code";
+      PostedWhseShipmentHeader_PT."Payment Method Code" := WhseShptHeader_PT."Payment Method Code";
+      PostedWhseShipmentHeader_PT."Currency Code" := WhseShptHeader_PT."Currency Code";
+      PostedWhseShipmentHeader_PT."Pickinglist Printed" := WhseShptHeader_PT."Pickinglist Printed";
+      PostedWhseShipmentHeader_PT."First Printdate Pickinglist" := WhseShptHeader_PT."First Printdate Pickinglist";
+      PostedWhseShipmentHeader_PT."No. Printed" := WhseShptHeader_PT."No. Printed";
+      PostedWhseShipmentHeader_PT."Ship-to Code" := WhseShptHeader_PT."Ship-to Code";  // BEDAV USC 19.09.14
+
+      // BEDAV LT 30.10.14...
+      PostedWhseShipmentHeader_PT."Ship-to Name" := WhseShptHeader_PT."Ship-to Name";
+      PostedWhseShipmentHeader_PT."Ship-to Name 2" := WhseShptHeader_PT."Ship-to Name 2";
+      PostedWhseShipmentHeader_PT."Ship-to Address" := WhseShptHeader_PT."Ship-to Address";
+      PostedWhseShipmentHeader_PT."Ship-to Address 2" := WhseShptHeader_PT."Ship-to Address 2";
+      PostedWhseShipmentHeader_PT."Ship-to City" := WhseShptHeader_PT."Ship-to City";
+      PostedWhseShipmentHeader_PT."Ship-to Contact" := WhseShptHeader_PT."Ship-to Contact";
+      PostedWhseShipmentHeader_PT."Ship-to Post Code" := WhseShptHeader_PT."Ship-to Post Code";
+      PostedWhseShipmentHeader_PT."Ship-to County" := WhseShptHeader_PT."Ship-to County";
+      PostedWhseShipmentHeader_PT."Ship-to Country/Region Code" := WhseShptHeader_PT."Ship-to Country/Region Code";
+      // ...BEDAV LT 30.10.14
+
+      // BEDAV SF 15.03.16...
+      // FN Prepayment
+      PostedWhseShipmentHeader_PT."Prepayment Necessary"       := WhseShptHeader_PT."Prepayment Necessary";
+      PostedWhseShipmentHeader_PT."Prepayment Invoice Posted"  := WhseShptHeader_PT."Prepayment Invoice Posted";
+      PostedWhseShipmentHeader_PT."Prepayment Cr. Memo Posted" := WhseShptHeader_PT."Prepayment Cr. Memo Posted";
+      PostedWhseShipmentHeader_PT."Advance Prepayments"        := WhseShptHeader_PT."Advance Prepayments";
+      PostedWhseShipmentHeader_PT."Advance Prepayments from"   := WhseShptHeader_PT."Advance Prepayments from";
+      PostedWhseShipmentHeader_PT."Advance Prepayments at"     := WhseShptHeader_PT."Advance Prepayments at";
+      // ...BEDAV SF 15.03.16
+
+      // FN SAL
+      PostedWhseShipmentHeader_PT."Last Tracking ID" := WhseShptHeader_PT."Last Tracking ID";
+    END;
+
+    PROCEDURE AfterPostWhseShipment_FN@5079201(VAR WarehouseShipmentHeader_PT@5079200 : Record 7320);
+    VAR
+      ICPostingMgt_LC@5079201 : Codeunit 5232605;
+      WhseFreightCostMgt_LC@5079202 : Codeunit 5079204;
+      WebshopMgt_LC@5079203 : Codeunit 5407541;
+      PostedWhseShpmtHeader_LT@5079204 : Record 7322;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // FN-Funktionalität nach WA-Buchung
+
+      // Geb. WA Nebenkosten
+      WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader_PT."No.",WarehouseShipmentHeader_PT."Shipping No."); // BEDAV SF 26.02.16
+
+      //  IF CreateInvoice_G THEN BEGIN
+      //    PostedWhseShpmtHeader_LT.GET(WhseShptHeader."Shipping No.");
+      //    CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_LT);
+      //  END
+
+      // FN IC
+      IF WarehouseShipmentHeader_PT."Source Type" = DATABASE::"Sales Line" THEN  // BEDAV CLI 05.10.15 Ticket #544
+        ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.",FALSE);
+
+      // Webshop Historie
+      PostedWhseShpmtHeader_LT.GET(WarehouseShipmentHeader_PT."Shipping No.");
+      WebshopMgt_LC.InsertHistoricalWhseShipmentHeader(PostedWhseShpmtHeader_LT);
+
+      // Pakete archivieren
+      ArchivePackages(WarehouseShipmentHeader_PT);
+
+      // EDI Exportposten erstellen
+      CheckDESADV_FN(PostedWhseShpmtHeader_LT);
+    END;
+
+    LOCAL PROCEDURE ArchivePackages@5079212(WarehouseShipmentHeader_PT@5079200 : Record 7320);
+    VAR
+      PackageHeader_LT@5079201 : Record 5079415;
+      PackageHeaderArchiv_LT@5079202 : Record 5079423;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // Pakete archivieren
+      PackageHeader_LT.RESET;
+      PackageHeader_LT.SETCURRENTKEY("Shipment No.");
+      PackageHeader_LT.SETRANGE("Shipment No.",WarehouseShipmentHeader_PT."No.");
+      IF PackageHeader_LT.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(PackageHeaderArchiv_LT);
+          PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";  // BEDAV LT 30.10.14
+          PackageHeaderArchiv_LT.ArchivePackage(PackageHeader_LT);
+        UNTIL PackageHeader_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckDESADV_FN@5079208(PostedWhseShpmtHeader_PT@5079200 : Record 7322);
+    VAR
+      Customer_LT@5079201 : Record 18;
+      OUTDESADVHeader_LT@5079202 : Record 5079485;
+      EDIExportHandler_LT@5079206 : Record 5407710;
+      OUTDESADVMgt_LC@5079203 : Codeunit 5079460;
+      OUTPRICATMgt_LC@5079204 : Codeunit 5079456;
+      EDIMgt_LC@5079207 : Codeunit 5079459;
+      EDIExportMgt_LC@5079208 : Codeunit 5407707;
+      SalesHeader_LT@5079205 : Record 36;
+      RecRef_L@5079209 : RecordRef;
+    BEGIN
+      // Fashion BEDAV BL 11.04.2016
+      // OUT DESADV, OUT PRICAT Export
+      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Posted Whse. Shipment Header",0,PostedWhseShpmtHeader_PT."No.",
+                                                  EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
+                                                  EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,3); //3: Whse. Shipment Post
+
+      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Posted Whse. Shipment Header",0,PostedWhseShpmtHeader_PT."No.",
+                                                  EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
+                                                  EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,3); //3: Whse. Shipment Post
+    END;
+
+    BEGIN
+    {
+      beterna SKe 10.05.2019 - erstellt.
+    }
+    END.
+  }
+}
+

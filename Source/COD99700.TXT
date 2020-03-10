@@ -1,0 +1,306 @@
+﻿OBJECT Codeunit 99700 Profile Item JL Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.04.13;
+    Time=10:16:26;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    TableNo=99511;
+    OnRun=VAR
+            ProcessMgt@1000 : Codeunit 99501;
+            JobProfile_LT@1119402000 : Record 99502;
+          BEGIN
+            TransLog := Rec;
+
+            CASE TransLog."Job Profile No" OF
+              500 : CreateJournalLine(TransLog.JnlTempName,"Session Id Code",0,TransLog."Parameter I" + '_' + "Session Id Code"); //Einkauf
+              501 : CreateJournalLine(TransLog.JnlTempName,"Session Id Code",1,TransLog."Parameter I" + '_' + "Session Id Code"); //Verkauf
+              502 : CreateJournalLine(TransLog.JnlTempName,"Session Id Code",2,TransLog."Parameter I" + '_' + "Session Id Code"); //Zugang
+              503 : CreateJournalLine(TransLog.JnlTempName,"Session Id Code",3,TransLog."Parameter I" + '_' + "Session Id Code"); //Abgang
+            END;
+
+            Rec := TransLog;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TransLog@1000 : Record 99511;
+      TransactionMgt@1003 : Codeunit 99505;
+      NextLineNo@1001 : Integer;
+      SleepValue@1002 : Integer;
+      BenchmarkSetup@1117300000 : Record 99500;
+      NurBuchen@1117300001 : Boolean;
+      Commit_G@1117300002 : Boolean;
+      Waittime_G@1117300003 : Integer;
+      Semaphore_GT@1117300004 : Record 50010;
+      UseSemaphore_G@1117300005 : Boolean;
+      EKPreisImVK_0_G@1117300006 : Boolean;
+
+    PROCEDURE CreateJournalLine@1117300001(JnlTempName@1117300000 : Code[20];JNLBatchName@1117300001 : Code[20];EntryType@1117300002 : Integer;DocNo@1117300005 : Code[20]);
+    VAR
+      ItemJournalLine_LT@1117300003 : Record 83;
+      PostItemJournalLine_LCU@1117300004 : Codeunit 22;
+      I@1117300006 : Integer;
+    BEGIN
+      BenchmarkSetup.GET;
+
+      FOR I := 1 TO TransLog.NoOfLines DO BEGIN
+
+        IF UseSemaphore_G THEN BEGIN
+          Semaphore_GT.LOCKTABLE;
+          Semaphore_GT.GET;
+        END;
+
+        ItemJournalLine_LT.SETRANGE("Journal Template Name",JnlTempName);
+        ItemJournalLine_LT.SETRANGE("Journal Batch Name",JNLBatchName);
+        IF ItemJournalLine_LT.FINDLAST THEN
+          NextLineNo := ItemJournalLine_LT."Line No."
+        ELSE
+          NextLineNo := 0;
+        GetNextLineNo(NextLineNo);
+
+        ItemJournalLine_LT.INIT;
+        ItemJournalLine_LT."Journal Template Name" := JnlTempName;
+        ItemJournalLine_LT."Journal Batch Name" := JNLBatchName;
+        ItemJournalLine_LT."Line No." := NextLineNo;
+        ItemJournalLine_LT."Document No." := DocNo;
+
+        ItemJournalLine_LT."Entry Type" := EntryType;
+
+        ItemJournalLine_LT.VALIDATE("Posting Date",WORKDATE);
+        ItemJournalLine_LT.VALIDATE("Item No.",GetNextItemNo(I));
+        ItemJournalLine_LT.VALIDATE("Location Code",BenchmarkSetup."Location Code");
+        ItemJournalLine_LT.VALIDATE("Variant Code",GetNextItemVariantNo(I));
+        //NKD TK Einkauf mit anderen Preisen zu Regulierungstest
+        IF EntryType = 0 THEN BEGIN
+          ItemJournalLine_LT.VALIDATE(Quantity,5);
+          IF ItemJournalLine_LT."Unit Amount" = 0 THEN BEGIN
+            ItemJournalLine_LT.VALIDATE("Unit Amount",5);
+          END;
+          IF ItemJournalLine_LT."Unit Amount" > 35 THEN
+            ItemJournalLine_LT.VALIDATE("Unit Amount",10);
+
+          ItemJournalLine_LT.VALIDATE("Discount Amount",ROUND(ItemJournalLine_LT.Amount / 100,2));
+        END ELSE
+          ItemJournalLine_LT.VALIDATE(Quantity,1);
+
+        ItemJournalLine_LT.VALIDATE("Gross Sales Price (LCY)");
+
+        IF EKPreisImVK_0_G THEN BEGIN
+          ItemJournalLine_LT.VALIDATE("Unit Cost",0);
+        END;
+
+
+        IF NOT NurBuchen THEN
+          ItemJournalLine_LT.INSERT
+        ELSE BEGIN
+          PostItemJournalLine_LCU.RUN(ItemJournalLine_LT);
+          CLEAR(PostItemJournalLine_LCU);
+          IF Commit_G THEN
+            COMMIT;
+          IF Waittime_G <> 0 THEN
+            SLEEP(Waittime_G);
+        END;
+
+        IF UseSemaphore_G THEN BEGIN
+          COMMIT;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE CalculateDelay@23();
+    VAR
+      StartTime@1000 : Time;
+    BEGIN
+      TransactionMgt.CalculateDelay(TransLog.SleepValue);
+    END;
+
+    PROCEDURE GetNextLineNo@34(VAR NextLineNo@1000 : Integer);
+    VAR
+      LineSpacing@1001 : Integer;
+    BEGIN
+      LineSpacing := 10000;
+      NextLineNo := NextLineNo + LineSpacing;
+    END;
+
+    PROCEDURE GetNextItemNo@1(I@1000 : Integer) : Code[20];
+    BEGIN
+      CASE I OF
+        1:
+          EXIT(TransLog.Item1);
+        2:
+          EXIT(TransLog.Item2);
+        3:
+          EXIT(TransLog.Item3);
+        4:
+          EXIT(TransLog.Item4);
+        5:
+          EXIT(TransLog.Item5);
+        6:
+          EXIT(TransLog.Item6);
+        7:
+          EXIT(TransLog.Item7);
+        8:
+          EXIT(TransLog.Item8);
+        9:
+          EXIT(TransLog.Item9);
+       10:
+          EXIT(TransLog.Item10);
+       11:
+          EXIT(TransLog.Item11);
+       12:
+          EXIT(TransLog.Item12);
+       13:
+          EXIT(TransLog.Item13);
+       14:
+          EXIT(TransLog.Item14);
+       15:
+          EXIT(TransLog.Item15);
+       16:
+          EXIT(TransLog.Item16);
+       17:
+          EXIT(TransLog.Item17);
+       18:
+          EXIT(TransLog.Item18);
+       19:
+          EXIT(TransLog.Item19);
+       20:
+          EXIT(TransLog.Item20);
+      END;
+    END;
+
+    PROCEDURE GetNextItemVariantNo@1117300000(I@1000 : Integer) : Code[20];
+    BEGIN
+      CASE I OF
+        1:
+          EXIT(TransLog.Variante1);
+        2:
+          EXIT(TransLog.Variante2);
+        3:
+          EXIT(TransLog.Variante3);
+        4:
+          EXIT(TransLog.Variante4);
+        5:
+          EXIT(TransLog.Variante5);
+        6:
+          EXIT(TransLog.Variante6);
+        7:
+          EXIT(TransLog.Variante7);
+        8:
+          EXIT(TransLog.Variante8);
+        9:
+          EXIT(TransLog.Variante9);
+       10:
+          EXIT(TransLog.Variante10);
+       11:
+          EXIT(TransLog.Variante11);
+       12:
+          EXIT(TransLog.Variante12);
+       13:
+          EXIT(TransLog.Variante13);
+       14:
+          EXIT(TransLog.Variante14);
+       15:
+          EXIT(TransLog.Variante15);
+       16:
+          EXIT(TransLog.Variante16);
+       17:
+          EXIT(TransLog.Variante17);
+       18:
+          EXIT(TransLog.Variante18);
+       19:
+          EXIT(TransLog.Variante19);
+       20:
+          EXIT(TransLog.Variante20);
+      END;
+    END;
+
+    PROCEDURE CreateJournalLinePerLocation@1119402006(JnlTempName@1117300000 : Code[20];JNLBatchName@1117300001 : Code[20];EntryType@1117300002 : Integer;DocNo@1117300005 : Code[20];LocCode_P@1119402000 : Code[10]);
+    VAR
+      ItemJournalLine_LT@1117300003 : Record 83;
+      PostItemJournalLine_LCU@1117300004 : Codeunit 22;
+      I@1117300006 : Integer;
+      QtyToPost_L@1119402001 : Integer;
+    BEGIN
+      BenchmarkSetup.GET;
+
+      FOR I := 1 TO TransLog.NoOfLines DO BEGIN
+        IF UseSemaphore_G THEN BEGIN
+          Semaphore_GT.LOCKTABLE;
+          Semaphore_GT.GET;
+        END;
+
+        ItemJournalLine_LT.SETRANGE("Journal Template Name",JnlTempName);
+        ItemJournalLine_LT.SETRANGE("Journal Batch Name",JNLBatchName);
+        IF ItemJournalLine_LT.FINDLAST THEN
+          NextLineNo := ItemJournalLine_LT."Line No."
+        ELSE
+          NextLineNo := 0;
+        GetNextLineNo(NextLineNo);
+
+        ItemJournalLine_LT.INIT;
+        ItemJournalLine_LT."Journal Template Name" := JnlTempName;
+        ItemJournalLine_LT."Journal Batch Name" := JNLBatchName;
+        ItemJournalLine_LT."Line No." := NextLineNo;
+        ItemJournalLine_LT."Document No." := DocNo;
+
+        ItemJournalLine_LT."Entry Type" := EntryType;
+
+        ItemJournalLine_LT.VALIDATE("Posting Date",WORKDATE);
+        ItemJournalLine_LT.VALIDATE("Item No.",GetNextItemNo(I));
+        ItemJournalLine_LT.VALIDATE("Location Code",LocCode_P);
+        ItemJournalLine_LT.VALIDATE("Variant Code",GetNextItemVariantNo(I));
+
+        //Da sonst pro Filiale gleiche Anzahl
+        CASE EntryType OF
+          0   : QtyToPost_L := RANDOM(5);
+          1   : QtyToPost_L := RANDOM(2);
+          2,3 : QtyToPost_L := 1;
+        END;
+
+        ItemJournalLine_LT.VALIDATE(Quantity,QtyToPost_L);
+
+        //NKD TK Einkauf mit anderen Preisen zu Regulierungstest
+        IF EntryType = 0 THEN BEGIN
+          IF ItemJournalLine_LT."Unit Amount" = 0 THEN BEGIN
+            ItemJournalLine_LT.VALIDATE("Unit Amount",5);
+          END;
+          ItemJournalLine_LT.VALIDATE("Discount Amount",ROUND(ItemJournalLine_LT.Amount / 100,2));
+        END;
+
+        ItemJournalLine_LT.VALIDATE("Gross Sales Price (LCY)");
+
+        IF EKPreisImVK_0_G THEN BEGIN
+          ItemJournalLine_LT.VALIDATE("Unit Cost",0);
+        END;
+
+
+        IF NOT NurBuchen THEN
+          ItemJournalLine_LT.INSERT
+        ELSE BEGIN
+          PostItemJournalLine_LCU.RUN(ItemJournalLine_LT);
+          CLEAR(PostItemJournalLine_LCU);
+          IF Commit_G THEN
+            COMMIT;
+          IF Waittime_G <> 0 THEN
+            SLEEP(Waittime_G);
+        END;
+
+        IF UseSemaphore_G THEN BEGIN
+          COMMIT;
+        END;
+
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

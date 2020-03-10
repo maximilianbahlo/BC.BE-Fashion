@@ -1,0 +1,41 @@
+﻿OBJECT Codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=15:43:36;
+    Version List=FN13.01,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7301,OnInitWhseEntryCopyFromWhseJnlLine)]
+    LOCAL PROCEDURE OnInitWhseEntryCopyFromWhseJnlLine@5079200(VAR WarehouseEntry@5079200 : Record 7312;WarehouseJournalLine@5079201 : Record 7311;OnMovement@5079202 : Boolean);
+    VAR
+      WarehouseEntryFunctions_LC@5079203 : Codeunit 5138667;
+    BEGIN
+      WarehouseEntryFunctions_LC.OnInitWhseEntryCopyFromWhseJnlLine(WarehouseEntry,WarehouseJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,7301,OnAfterInitWhseEntryCopyFromWhseJnlLine_FN)]
+    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079201(VAR WarehouseEntry@5079200 : Record 7312);
+    VAR
+      WarehouseEntryFunctions_LC@5079201 : Codeunit 5138667;
+    BEGIN
+      WarehouseEntryFunctions_LC.CloseEntry(WarehouseEntry);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -152,11 +152,11 @@
                                  ENU=Installment];
                       ApplicationArea=#All;
                       RunObject=Page 5483211;
-                      RunPageView=SORTING(Field14,Field1,Field2,Field15,Field3)
-                                  WHERE(Field14=CONST(21));
-                      RunPageLink=Field1=FIELD(Document Type),
-                                  Field2=FIELD(Document No.),
-                                  Field15=FIELD(Entry No.);
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(21));
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Entry Entry No.=FIELD(Entry No.);
                       Visible=OPPInsEnabled;
                       Enabled=OPPInsEnabled;
                       Image=Allocate }

@@ -1,0 +1,59 @@
+﻿OBJECT Page 5138661 Planning Input Page
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingabemaske;
+               ENU=Planning Input Page];
+    OnOpenPage=BEGIN
+                 CurrPage.CAPTION := Description_G;
+               END;
+
+    OnQueryClosePage=VAR
+                       Text001_L@5079200 : TextConst 'DEU=Eingabetext darf nicht leer sein.;ENU=Input must not be empty.';
+                     BEGIN
+                       IF (CloseAction = ACTION::OK) AND (InputText_G = '') THEN BEGIN
+                         ERROR(Text001_L);
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                Name=Inputpage;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Field     ;
+                Name=InputText;
+                CaptionML=[DEU=Eingabe;
+                           ENU=Input];
+                SourceExpr=InputText_G }
+
+  }
+  CODE
+  {
+    VAR
+      InputText_G@5079200 : Text;
+      Description_G@5079201 : Text;
+
+    PROCEDURE SetPageDescription@5079201(Description_P@5079200 : Text);
+    BEGIN
+      Description_G := Description_P;
+    END;
+
+    PROCEDURE GetInputText@5079204() : Text;
+    BEGIN
+      EXIT(InputText_G);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

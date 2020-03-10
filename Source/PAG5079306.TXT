@@ -1,0 +1,89 @@
+﻿OBJECT Page 5079306 Product Planning List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Produktplanung Übersicht;
+               ENU=Product Planning List];
+    SourceTable=Table5079305;
+    PageType=List;
+    CardPageID=Product Planning;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Plan Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="End Date" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr=Division }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Item Category Code" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Delivery Type" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="1. Delivery Date" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Delivery Rhythm" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Not activ" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 auskommentiert
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,50 @@
+﻿OBJECT Table 5407592 Quality Check Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Qualitätskontrolle Einrichtung;
+               ENU=Quality Check Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Quality Check Document Nos.;Code20 ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Qualitätskontrollbelegnr.;
+                                                              ENU=Quality Document Nos.] }
+    { 3   ;   ;Quality Check Doc.PostingGroup;Code20;
+                                                   TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Qualitätskontrolle Buchungsgruppe;
+                                                              ENU=Quality Check Document Posting Group] }
+    { 4   ;   ;Disable Quality CheckDoc.Appr.;Boolean;
+                                                   CaptionML=[DEU=Deaktiviere QS Genehmigungsverfahren;
+                                                              ENU=Disable Quality Check Doc. Approvement] }
+    { 5   ;   ;Create QS Document by Whs.Rece;Boolean;
+                                                   CaptionML=[DEU=Erstelle QS Dokumente bei WE Buchung;
+                                                              ENU=Create QS Document by Whs.Receipt] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
+                           alle Posting Group-Felder auf Code20 umgestellt (Upgrade NAV2018)
+    }
+    END.
+  }
+}
+

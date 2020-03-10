@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5407904 Block Code-Isolierung EH 109
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=16:01:49;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

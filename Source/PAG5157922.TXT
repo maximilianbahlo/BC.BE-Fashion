@@ -242,17 +242,17 @@
     { 5157821;1;Part      ;
                 Name=LineDetails;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field77,Field63,Field10,Field5,Field6,Field23,Field78,Field7,Field82)
-                            WHERE(Field4=FILTER(>0));
-                SubPageLink=Field77=FIELD(Report Type),
-                            Field63=FIELD(Account Type),
-                            Field5=FIELD(Trading Type),
-                            Field6=FIELD(Service No.),
-                            Field23=FIELD(Chapter No. Goods),
-                            Field10=FIELD(Country/Region Code),
-                            Field78=FIELD(ISIN),
-                            Field7=FIELD(Status),
-                            Field82=FIELD(Reporting Date);
+                SubPageView=SORTING(Report Type,Account Type,Country/Region Code,Trading Type,Service No.,Chapter No. Goods,ISIN,Status,Reporting Date)
+                            WHERE(Line No.=FILTER(>0));
+                SubPageLink=Report Type=FIELD(Report Type),
+                            Account Type=FIELD(Account Type),
+                            Trading Type=FIELD(Trading Type),
+                            Service No.=FIELD(Service No.),
+                            Chapter No. Goods=FIELD(Chapter No. Goods),
+                            Country/Region Code=FIELD(Country/Region Code),
+                            ISIN=FIELD(ISIN),
+                            Status=FIELD(Status),
+                            Reporting Date=FIELD(Reporting Date);
                 PagePartID=Page5157923;
                 PartType=Page }
 

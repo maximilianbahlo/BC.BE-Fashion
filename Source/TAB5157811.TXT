@@ -1295,17 +1295,17 @@
                                                               ENU=Pmt. Import Interface Code] }
     { 126 ;   ;No. of Adv. Accounting Rules;Integer;
                                                    FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157825 WHERE (Field22=FIELD(No.)));
+                                                   CalcFormula=Count("OPP Advanced Accounting Rule" WHERE (No.=FIELD(No.)));
                                                    CaptionML=[DEU=Anzahl Erw. Kontierungsregeln;
                                                               ENU=No. of Advanced Accounting Rules];
                                                    Editable=No }
     { 127 ;   ;Last Date Used (in Archive);Date   ;FieldClass=FlowField;
-                                                   CalcFormula=Max(Table5157824.Field9 WHERE (Field67=FIELD(No.)));
+                                                   CalcFormula=Max("OPP Pmt. Imp. Line Archive"."Posting Date" WHERE (Accounting Rule No.=FIELD(No.)));
                                                    CaptionML=[DEU=Zuletzt benutzt am (im Archiv);
                                                               ENU=Last Date Used (in Archive)];
                                                    Editable=No }
     { 128 ;   ;Quantity Used (in Archive);Integer ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157824 WHERE (Field67=FIELD(No.)));
+                                                   CalcFormula=Count("OPP Pmt. Imp. Line Archive" WHERE (Accounting Rule No.=FIELD(No.)));
                                                    CaptionML=[DEU=Anzahl benutzt (im Archiv);
                                                               ENU=Quantity Used (in Archive)];
                                                    Editable=No }

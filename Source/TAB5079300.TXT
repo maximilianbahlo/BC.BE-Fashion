@@ -1,0 +1,109 @@
+﻿OBJECT Table 5079300 Active Directory Users
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,ADSync;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnInsert=VAR
+               TEXT001_L@50000 : TextConst 'DEU=SID %1 ungültig.;ENU=SID %1 not valid.';
+             BEGIN
+               IF "Group Security ID" = '{00000000-0000-0000-0000-000000000000}' THEN
+                 ERROR(TEXT001_L,"Group Security ID");
+
+               "License Type" := 3;
+               "Change Password" := FALSE;
+             END;
+
+    OnDelete=VAR
+               ActiveDirectoryUsersLine_LT@50000 : Record 5079301;
+             BEGIN
+               ActiveDirectoryUsersLine_LT.SETRANGE("Group Security ID","Group Security ID");
+               ActiveDirectoryUsersLine_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Active Directory Benuter;
+               ENU=Active Directory Users];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Group Security ID   ;GUID          ;CaptionML=[DEU=Gruppensicherheitskennung;
+                                                              ENU=Group Security ID] }
+    { 3   ;   ;Group Name          ;Code50        ;CaptionML=[DEU=Gruppenbenutzername;
+                                                              ENU=Group Name] }
+    { 4   ;   ;Full Name           ;Text80        ;CaptionML=[DEU=Vollständiger Name;
+                                                              ENU=Full Name] }
+    { 5   ;   ;State               ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=State];
+                                                   OptionCaptionML=[DEU=Aktiviert,Deaktiviert;
+                                                                    ENU=Enabled,Disabled];
+                                                   OptionString=Enabled,Disabled }
+    { 6   ;   ;Expiry Date         ;DateTime      ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiry Date] }
+    { 7   ;   ;Windows Security ID ;Text119       ;CaptionML=[DEU=Windows-Sicherheitskennung;
+                                                              ENU=Windows Security ID] }
+    { 8   ;   ;Change Password     ;Boolean       ;OnValidate=VAR
+                                                                ActiveDirectoryUsersLine_LT@5079200 : Record 5079301;
+                                                              BEGIN
+                                                                ActiveDirectoryUsersLine_LT.RESET;
+                                                                ActiveDirectoryUsersLine_LT.SETRANGE("Group Security ID","Group Security ID");
+                                                                IF ActiveDirectoryUsersLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                                                  REPEAT
+                                                                    ActiveDirectoryUsersLine_LT.VALIDATE("Change Password","Change Password");
+                                                                    ActiveDirectoryUsersLine_LT.MODIFY;
+                                                                  UNTIL ActiveDirectoryUsersLine_LT.NEXT = 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kennwort ändern;
+                                                              ENU=Change Password] }
+    { 9   ;   ;Transfer            ;Boolean       ;OnValidate=VAR
+                                                                ActiveDirectoryUsersLine_LT@5079200 : Record 5079301;
+                                                                ActiveDirectoryUsersMgt_LC@5079201 : Codeunit 5079299;
+                                                                UserExists_L@5079202 : Boolean;
+                                                              BEGIN
+                                                                ActiveDirectoryUsersLine_LT.RESET;
+                                                                ActiveDirectoryUsersLine_LT.SETRANGE("Group Security ID","Group Security ID");
+                                                                IF ActiveDirectoryUsersLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                                                  REPEAT
+                                                                    IF NOT Transfer THEN BEGIN
+                                                                      ActiveDirectoryUsersLine_LT.VALIDATE(Transfer,Transfer);
+                                                                      ActiveDirectoryUsersLine_LT.MODIFY;
+                                                                    END ELSE BEGIN
+                                                                      IF NOT ActiveDirectoryUsersMgt_LC.CheckUserExists(ActiveDirectoryUsersLine_LT."User Name") THEN BEGIN
+                                                                        ActiveDirectoryUsersLine_LT.VALIDATE(Transfer,Transfer);
+                                                                        ActiveDirectoryUsersLine_LT.MODIFY;
+                                                                      END;
+                                                                    END;
+                                                                  UNTIL ActiveDirectoryUsersLine_LT.NEXT = 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Übernehmen;
+                                                              ENU=Transfer] }
+    { 10  ;   ;License Type        ;Option        ;CaptionML=[DEU=Lizenztyp;
+                                                              ENU=License Type];
+                                                   OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer;
+                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User];
+                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
+  }
+  KEYS
+  {
+    {    ;Windows Security ID                     ;Clustered=Yes }
+    {    ;Group Security ID,Windows Security ID    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

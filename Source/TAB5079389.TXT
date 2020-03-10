@@ -1,0 +1,96 @@
+﻿OBJECT Table 5079389 Sales Area
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsflächen;
+               ENU=Sales Area];
+    LookupPageID=Page5079389;
+    DrillDownPageID=Page5079389;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Area Code           ;Code10        ;TableRelation="Sales Zone";
+                                                   CaptionML=[DEU=Flächencode;
+                                                              ENU=Area Code] }
+    { 2   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 3   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 4   ;   ;Type                ;Option        ;InitValue=Sales Zone;
+                                                   OnValidate=BEGIN
+                                                                IF Type = Type::"Sales Zone" THEN
+                                                                  VALIDATE(Code,"Area Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Abteilung,Hauptwarengruppe,Warengruppe,Verkaufszone;
+                                                                    ENU=Division,Main Waregroup,Item Category,Sales Zone];
+                                                   OptionString=Division,Main Waregroup,Item Category,Sales Zone }
+    { 5   ;   ;Code                ;Code10        ;TableRelation=IF (Type=CONST(Division)) Division
+                                                                 ELSE IF (Type=CONST(Main Waregroup)) "Main Waregroup"
+                                                                 ELSE IF (Type=CONST(Item Category)) "Item Category"
+                                                                 ELSE IF (Type=CONST(Sales Zone)) "Sales Zone";
+                                                   OnValidate=BEGIN
+                                                                CASE Type OF
+                                                                  Type::Division:
+                                                                    BEGIN
+                                                                      IF Division_GT.GET(Code) THEN
+                                                                        Description := Division_GT.Description;
+                                                                    END;
+                                                                  Type::"Main Waregroup":
+                                                                    BEGIN
+                                                                      IF MainWaregroup_GT.GET(Code) THEN
+                                                                        Description := MainWaregroup_GT.Description;
+                                                                    END;
+                                                                  Type::"Item Category":
+                                                                    BEGIN
+                                                                      IF ItemCategory_GT.GET(Code) THEN
+                                                                        Description := ItemCategory_GT.Description;
+                                                                    END;
+                                                                  Type::"Sales Zone":
+                                                                    BEGIN
+                                                                      IF SalesZone_GT.GET("Area Code") THEN
+                                                                        Description := SalesZone_GT.Description;
+                                                                    END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 7   ;   ;Area                ;Decimal       ;CaptionML=[DEU=Fläche;
+                                                              ENU=Area] }
+  }
+  KEYS
+  {
+    {    ;Area Code,Location Code,Start Date,Type,Code;
+                                                   SumIndexFields=Area;
+                                                   Clustered=Yes }
+    {    ;Location Code,Area Code,Start Date,Type,Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Division_GT@1000 : Record 5079224;
+      MainWaregroup_GT@1001 : Record 5079281;
+      ItemCategory_GT@1002 : Record 5722;
+      SalesZone_GT@1117300000 : Record 5079388;
+
+    BEGIN
+    END.
+  }
+}
+

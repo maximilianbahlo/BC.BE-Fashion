@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407780 T_7346_InternalMovementHead_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.19;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,7346,OnBeforeOpenInternalMovementHeader)]
+    LOCAL PROCEDURE OnBeforeOpenInternalMovementHeader_FN@5079200(VAR InternalMovementHeader@5079200 : Record 7346;VAR IsHandled@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7346 in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+    }
+    END.
+  }
+}
+

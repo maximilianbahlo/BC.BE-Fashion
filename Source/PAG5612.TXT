@@ -125,8 +125,8 @@
                                  ENU=FA Posting Setup];
                       ApplicationArea=#All;
                       RunObject=Page 5483228;
-                      RunPageView=SORTING(Field1,Field2);
-                      RunPageLink=Field1=FIELD(Code);
+                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
+                      RunPageLink=FA Posting Group=FIELD(Code);
                       Visible=OPPFAEnabled;
                       Enabled=OPPFAEnabled;
                       Image=Setup }

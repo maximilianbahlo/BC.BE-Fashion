@@ -1,0 +1,154 @@
+﻿OBJECT XMLport 5407544 Category Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kategorieexport;
+               ENU=Category Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Category Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;categories          ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;category            ;Element ;Table   ;
+                                                  ReqFilterFields=Field1,Field2;
+                                                  SourceTable=Table5407546;
+                                                  SourceTableView=SORTING(Field1,Field2);
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Kategorien;ENU=Export Kategorien';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Webshop Category".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Webshop Category".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             Country_LT@1117300000 : Record 9;
+                                                                             Blocked_L@1117300001 : Boolean;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                           END;
+                                                                            }
+
+    { [{78C3EF89-0628-49BC-9B4F-E7800867048E}];2 ;channel             ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Category::Webshop Channel Code }
+
+    { [{B72B9C60-3314-4C1B-8FAF-37FCDAD8486A}];2 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Category::Code }
+
+    { [{A84A5DFF-99F0-4AE8-9518-5824A580E1BF}];2 ;parent              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Category::Parent Category Code }
+
+    { [{724F7376-73B8-4103-990D-7C0ECAADB24F}];2 ;active              ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Webshop Category::Active }
+
+    { [{C4682481-3623-4ABF-84A3-4371F2886B2D}];2 ;hidden              ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Webshop Category::Hidden }
+
+    { [{B3BFD375-5116-48AA-A4C9-5E02359B3A43}];2 ;metaTitle           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Category::Meta Title }
+
+    { [{E361FFDF-BD41-41DD-B7BE-48A935B3ED7C}];2 ;metaDescription     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Category::Meta Description }
+
+    { [{0F0CF444-0742-409F-B152-B74FFBBD5710}];2 ;metaTags            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Category::Meta Tags }
+
+    { [{8CE01F61-F608-43CA-8648-16F3D492450E}];2 ;descriptions        ;Element ;Text    ;
+                                                  MinOccurs=Zero;
+                                                  MaxOccurs=Once }
+
+    { [{B39CBFE4-1BCD-476D-8865-3F60354671D2}];3 ;description         ;Element ;Table   ;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         "Webshop Properties Assigned".SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         "Webshop Properties Assigned".SETRANGE("Source Code 1","Webshop Category"."Webshop Channel Code");
+                                                                         "Webshop Properties Assigned".SETRANGE("Destination Type",DATABASE::Language);
+                                                                         "Webshop Properties Assigned".SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@5079200 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             CLEAR(LangText_G);
+                                                                             LangText_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Webshop Category",
+                                                                                                                                   "Webshop Category"."Webshop Channel Code",
+                                                                                                                                   "Webshop Category".Code,
+                                                                                                                                   '',
+                                                                                                                                   "Webshop Properties Assigned"."Destination Code 1",
+                                                                                                                                   "Webshop Category".FIELDNO(Description));
+                                                                           END;
+                                                                            }
+
+    { [{5D04150A-02A6-47A5-B452-C84F75EF0B33}];4 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Properties Assigned::Destination Code 1 }
+
+    { [{432C836E-B8A8-4A61-8CBF-9B549A702F1D}];4 ;text                ;Element ;Text    ;
+                                                  VariableName=LangText_G;
+                                                  MaxOccurs=Once }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

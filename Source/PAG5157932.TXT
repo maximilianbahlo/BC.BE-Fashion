@@ -14,7 +14,7 @@
     SourceTable=Table5157917;
     PageType=ListPlus;
     UsageCategory=Administration;
-    CardPageID=Page5157967;
+    CardPageID=OPP Pmt. Trans. Sch. Card;
   }
   CONTROLS
   {

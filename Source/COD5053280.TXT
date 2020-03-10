@@ -1,0 +1,1574 @@
+﻿OBJECT Codeunit 5053280 POS Receipt Roll Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.18;
+    Time=14:51:01;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Color_G@50000 : 'Black,Red,Blue,Green';
+      TextMarker_G@50016 : Option;
+      TableInstanceMgt_GC@50005 : Codeunit 5053348;
+      ConstantMgt_GC@50001 : Codeunit 5053725;
+      Utility_G@50002 : Codeunit 5053330;
+      Text001_G@50003 : TextConst 'DEU=Paket: %1;ENU=Package: %1';
+      Text002_G@50004 : TextConst 'DEU=Lieferungsnr.: %1;ENU=Shipment no.: %1';
+      FashionMgt_GC@50006 : Codeunit 5053553;
+      Text003_G@50007 : TextConst 'DEU=Größe;ENU=Size';
+      Text004_G@50008 : TextConst 'DEU=***Auswahlretoure;ENU=***Selection Return;ESP=*** Las devoluciones de selección;FRA=*** Retours de sélection;ITA=*** I ritorni di selezione;DES=***Auswahlretoure;DEA=***Auswahlretoure';
+      Functions_GC@50009 : Codeunit 5053261;
+      Text005_G@50010 : TextConst 'DEU=Setnachlass;ENU=Set discount;ESP=Setnachlass;FRA=Setnachlass;ITA=Setnachlass;DES=Setnachlass;DEA=Setnachlass';
+      Text006_G@50011 : TextConst 'DEU=Auftr.-Nr.: %1;ENU=Order no.: %1;ESP=sin trabajo.: %1;FRA=Job no.: %1;ITA=Lavoro n.: %1;DES=Auftr.-Nr.: %1;DEA=Auftr.-Nr.: %1';
+      Text007_G@50012 : TextConst 'DEU=***Retoure;ENU=***Return;DES=***Retoure;DEA=***Retoure';
+      Text008_G@50013 : TextConst 'DEU=Personalrabatt;ENU=Employee Disc.';
+      Text009_G@50014 : TextConst 'DEU=Geschenk;ENU=Gift';
+      Text010_G@50015 : TextConst 'DEU=Rabatt: %1%;ENU=Discount: %1%';
+      Text011_G@50017 : TextConst 'DEU=Grund: %1;ENU=Reason: %1';
+      Text012_G@50018 : TextConst 'DEU=Unser alter Preis: %1;ENU=Our old price: %1';
+      Text013_G@50019 : TextConst 'DEU=Personalverkauf an: %1;ENU=Empoyee sale to: %1';
+      Text014_G@50020 : TextConst 'DEU=Nachlass: %1;ENU=Reduce: %1';
+      Text015_G@50021 : TextConst 'DEU=Zwischensumme;ENU=Subtotal';
+      Text016_G@50022 : TextConst 'DEU=Personalrabattempfänger;ENU=Employee disc. recipients';
+      Text017_G@50023 : TextConst 'DEU=Bonsumme;ENU=Receipt sum';
+      Text018_G@50024 : TextConst 'DEU=Bonsumme (Netto);ENU=Receipt sum (net)';
+      Text019_G@50025 : TextConst 'DEU=enthaltene MwSt. %1%;ENU=VAT included %1%';
+      Text020_G@50026 : TextConst 'DEU=noch zu zahlen:;ENU=still to pay:';
+      Text021_G@50027 : TextConst 'DEU=Gutschrift:;ENU=Credit:';
+      Text022_G@50028 : TextConst 'DEU=Beleg:;ENU=Document:';
+      Text023_G@50029 : TextConst 'DEU=offene Rechnung:;ENU=open invoice:';
+      Text024_G@50030 : TextConst 'DEU=Lieferschein:;ENU=Delivery note:';
+      Text025_G@50031 : TextConst 'DEU=gegeben: %1;ENU=given: %1';
+      Text026_G@50032 : TextConst 'DEU=erhalten: %1;ENU=receive: %1';
+      Text027_G@50033 : TextConst 'DEU=in: %1;ENU=in: %1';
+      Text028_G@50034 : TextConst 'DEU=Geschenkgutschein;ENU=Gift voucher';
+      Text029_G@50035 : TextConst 'DEU=Warengutschein;ENU=Return voucher';
+      Text030_G@50036 : TextConst 'DEU=Webshopgutschein;ENU=Web shop voucher';
+      Text031_G@50037 : TextConst 'DEU=Bonusgutschein;ENU=Bonus voucher';
+      Text032_G@50038 : TextConst 'DEU=Restbetrag: %1 %2;ENU=Balance: %1 %2';
+      Text033_G@50039 : TextConst 'DEU=Rückgeld:;ENU=Amount left:';
+      Text034_G@50040 : TextConst 'DEU=Offener Betrag;ENU=Open amount';
+      Text035_G@50041 : TextConst 'DEU=Gutschein;ENU=Voucher';
+      Text036_G@50042 : TextConst 'DEU=Kartenbetrag: %1;ENU=Card amount: %1';
+      Text037_G@50043 : TextConst 'DEU=ges. Preis;ENU=Total';
+      Text038_G@50044 : TextConst 'DEU=Grund: %1;ENU=Reason: %1';
+      Text039_G@50053 : TextConst 'DEU=Konto-Nr.: %1;ENU=Account No.: %1;DES=Konto-Nr.: %1;DEA=Konto-Nr.: %1';
+      Text040_G@50052 : TextConst 'DEU=BLZ: %1;ENU=Bank ID: %1;DES=BLZ: %1;DEA=BLZ: %1';
+      Text041_G@50051 : TextConst 'DEU=Kartennr.: %1;ENU=Card No.: %1;DES=Kartennr.: %1;DEA=Kartennr.: %1';
+      Text042_G@50048 : TextConst 'DEU=Gültig bis: %1;ENU=Valid until: %1;DES=Gültig bis: %1;DEA=Gültig bis: %1';
+      Text043_G@50047 : TextConst 'DEU=T.-Beleg.-Nr.:;ENU=T.-Doc. No.:;DES=T.-Beleg.-Nr.:;DEA=T.-Beleg.-Nr.:';
+      Text044_G@50046 : TextConst 'DEU=T.-ID: %1;ENU=T.-ID: %1;DES=T.-ID: %1;DEA=T.-ID: %1';
+      Text045_G@50049 : TextConst 'DEU=KASSIERERANMELDUNG;ENU=CASHIER LOGIN;DES=KASSIERERANMELDUNG;DEA=KASSIERERANMELDUNG';
+      Text046_G@50050 : TextConst 'DEU=Wechselgeld: %1;ENU=Change: %1;DES=Wechselgeld: %1;DEA=Wechselgeld: %1';
+      Text047_G@50054 : TextConst 'DEU=Kassierer: %1;ENU=Cashier: %1;DES=Kassierer: %1;DEA=Kassierer: %1';
+      Text048_G@50055 : TextConst 'DEU=Anmeldungsnr.: %1;ENU=Reg.-No.: %1;DES=Anmeldungsnr.: %1;DEA=Anmeldungsnr.: %1';
+      Text049_G@50045 : TextConst 'DEU=Ser.-Nr.: %1;ENU=Ser.-No.: %1;DES=Ser.-Nr.: %1;DEA=Ser.-Nr.: %1';
+      Text050_G@50056 : TextConst 'DEU=***Zusatz;ENU=***Additional;DES=***Zusatz;DEA=***Zusatz';
+      ReceiptPrint_GC@50057 : Codeunit 5053254;
+      VoucherCardMgt_GC@50058 : Codeunit 5053270;
+
+    LOCAL PROCEDURE "#####HELP#####"@50058();
+    BEGIN
+    END;
+
+    PROCEDURE TransferText@50065(Receipt_PT@50000 : Record 5053252;DeleteTransBefore_P@50003 : Boolean;OnlyNotArchived_P@50004 : Boolean);
+    VAR
+      ReceiptRoll_LT@50001 : Record 5053257;
+      ReceiptRollTrans_LT@50002 : Record 5053373;
+    BEGIN
+
+      IF DeleteTransBefore_P THEN BEGIN
+        ReceiptRollTrans_LT.SETRANGE(Location, Receipt_PT.Location);
+        ReceiptRollTrans_LT.SETRANGE(POS, Receipt_PT.POS);
+        ReceiptRollTrans_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+        ReceiptRollTrans_LT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+        ReceiptRollTrans_LT.DELETEALL;
+      END;
+
+      IF GetLines5(Receipt_PT, ReceiptRoll_LT) THEN BEGIN
+        IF OnlyNotArchived_P THEN
+          ReceiptRoll_LT.SETRANGE(SQLarchived, FALSE);
+        IF ReceiptRoll_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+          REPEAT
+            ReceiptRollTrans_LT.TRANSFERFIELDS(ReceiptRoll_LT);
+            IF NOT ReceiptRollTrans_LT.INSERT THEN
+              ReceiptRollTrans_LT.MODIFY;
+          UNTIL ReceiptRoll_LT.NEXT = 0;
+          ReceiptRoll_LT.MODIFYALL(SQLarchived, TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE ArchiveText@50061(Receipt_PT@50000 : Record 5053252);
+    VAR
+      ReceiptRoll_LT@50001 : Record 5053257;
+      ReceiptRollArchive_LT@50002 : Record 5053257;
+    BEGIN
+
+      IF GetLines5(Receipt_PT, ReceiptRoll_LT) THEN BEGIN
+        REPEAT
+          ReceiptRollArchive_LT.INIT;
+          ReceiptRollArchive_LT.TRANSFERFIELDS(ReceiptRoll_LT);
+          ReceiptRollArchive_LT.INSERT;
+        UNTIL ReceiptRoll_LT.NEXT = 0;
+        ReceiptRoll_LT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE GetLines@50067(Receipt_PT@50000 : Record 5053252;MarkFilter_P@50002 : Variant;EntryNoFilter_P@50003 : Variant;SerNoFilter_P@50004 : Variant;VAR ReceiptRoll_PT@50001 : Record 5053257) : Boolean;
+    BEGIN
+
+      ReceiptRoll_PT.RESET;
+      ReceiptRoll_PT.SETRANGE(Location, Receipt_PT.Location);
+      ReceiptRoll_PT.SETRANGE(POS, Receipt_PT.POS);
+      ReceiptRoll_PT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      ReceiptRoll_PT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      IF FORMAT(MarkFilter_P) <> '' THEN
+        ReceiptRoll_PT.SETFILTER(Mark, FORMAT(MarkFilter_P));
+      IF FORMAT(EntryNoFilter_P) <> '' THEN
+        ReceiptRoll_PT.SETFILTER("Entry No. Receipt Line", FORMAT(EntryNoFilter_P));
+      IF FORMAT(SerNoFilter_P) <> '' THEN
+        ReceiptRoll_PT.SETFILTER("Ser. No.", FORMAT(SerNoFilter_P));
+      EXIT(ReceiptRoll_PT.FINDSET(TRUE, FALSE));
+    END;
+
+    PROCEDURE GetLines2@50069(Receipt_PT@50000 : Record 5053252;MarkFilter_P@50001 : Variant;VAR ReceiptRoll_PT@50002 : Record 5053257) : Boolean;
+    BEGIN
+
+      EXIT(GetLines(Receipt_PT, MarkFilter_P, '', '', ReceiptRoll_PT));
+    END;
+
+    PROCEDURE GetLines3@50071(Receipt_PT@50000 : Record 5053252;EntryNoFilter_P@50001 : Variant;VAR ReceiptRoll_PT@50002 : Record 5053257) : Boolean;
+    BEGIN
+
+      EXIT(GetLines(Receipt_PT, '', EntryNoFilter_P, '', ReceiptRoll_PT));
+    END;
+
+    PROCEDURE GetLines4@50072(Receipt_PT@50000 : Record 5053252;SerNoFilter_P@50001 : Variant;VAR ReceiptRoll_PT@50002 : Record 5053257) : Boolean;
+    BEGIN
+
+      EXIT(GetLines(Receipt_PT, '', '', SerNoFilter_P, ReceiptRoll_PT));
+    END;
+
+    PROCEDURE GetLines5@50076(Receipt_PT@50000 : Record 5053252;VAR ReceiptRoll_PT@50002 : Record 5053257) : Boolean;
+    BEGIN
+
+      EXIT(GetLines(Receipt_PT, '', '', '', ReceiptRoll_PT));
+    END;
+
+    PROCEDURE ExistsText@50029(Receipt_PT@50001 : Record 5053252;MarkFilter_P@50004 : Variant;EntryNoFilter_P@50003 : Variant;SerNoFilter_P@50000 : Variant) : Boolean;
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      EXIT(GetLines(Receipt_PT, MarkFilter_P, EntryNoFilter_P, SerNoFilter_P, ReceiptRoll_LT));
+    END;
+
+    PROCEDURE ExistsText2@50079(Receipt_PT@50001 : Record 5053252;MarkFilter_P@50004 : Variant) : Boolean;
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      EXIT(ExistsText(Receipt_PT, MarkFilter_P, '', ''));
+    END;
+
+    PROCEDURE ExistsText3@50078(Receipt_PT@50001 : Record 5053252;EntryNoFilter_P@50003 : Variant) : Boolean;
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      EXIT(ExistsText(Receipt_PT, '', EntryNoFilter_P, ''));
+    END;
+
+    PROCEDURE ExistsText4@50077(Receipt_PT@50001 : Record 5053252;SerNoFilter_P@50000 : Variant) : Boolean;
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      EXIT(ExistsText(Receipt_PT, '', '', SerNoFilter_P));
+    END;
+
+    PROCEDURE ExistsText5@50066(Receipt_PT@50001 : Record 5053252) : Boolean;
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      EXIT(ExistsText(Receipt_PT, '', '', ''));
+    END;
+
+    PROCEDURE DeleteText@50040(Receipt_PT@50000 : Record 5053252;MarkFilter_P@50001 : Variant;EntryNoFilter_P@50004 : Variant;SerNoFilter_P@50005 : Variant);
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      IF GetLines(Receipt_PT, MarkFilter_P, EntryNoFilter_P, SerNoFilter_P, ReceiptRoll_LT) THEN
+        ReceiptRoll_LT.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE DeleteText2@50051(Receipt_PT@50000 : Record 5053252;Mark_P@50001 : Variant);
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      DeleteText(Receipt_PT, Mark_P, '', '');
+    END;
+
+    PROCEDURE DeleteText3@50043(Receipt_PT@50000 : Record 5053252;SerNo_P@50001 : Variant);
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      DeleteText(Receipt_PT, '', '', SerNo_P);
+    END;
+
+    PROCEDURE DeleteText4@50054(Receipt_PT@50000 : Record 5053252;LineNo_P@50001 : Variant);
+    VAR
+      ReceiptRoll_LT@50002 : Record 5053257;
+    BEGIN
+
+      DeleteText(Receipt_PT, '', LineNo_P, '');
+    END;
+
+    PROCEDURE DeleteText5@50064(Receipt_PT@50000 : Record 5053252);
+    BEGIN
+
+      DeleteText(Receipt_PT, '', '', '');
+    END;
+
+    PROCEDURE GetPositionLines@50041(ReceiptLine_PT@50000 : Record 5053251;VAR ReceiptRoll_PT@50002 : Record 5053257) : Boolean;
+    BEGIN
+
+      ReceiptRoll_PT.RESET;
+      ReceiptRoll_PT.SETRANGE(Location, ReceiptLine_PT.Location);
+      ReceiptRoll_PT.SETRANGE(POS, ReceiptLine_PT.POS);
+      ReceiptRoll_PT.SETRANGE("POS Process No.", ReceiptLine_PT."POS Process No.");
+      ReceiptRoll_PT.SETRANGE("Receipt No.", ReceiptLine_PT."Receipt No.");
+      ReceiptRoll_PT.SETRANGE("Entry No. Receipt Line", ReceiptLine_PT."Ser. No.");
+      ReceiptRoll_PT.SETFILTER(Mark, '<>%1', -1);
+      EXIT(ReceiptRoll_PT.FINDSET(TRUE, FALSE));
+    END;
+
+    PROCEDURE GetPositionText@50068(ReceiptLine_PT@50000 : Record 5053251) Result_R : Text;
+    VAR
+      ReceiptLine_LT@50002 : Record 5053251;
+      ReceiptRoll_LT@50001 : Record 5053257;
+    BEGIN
+
+      ReceiptLine_LT.SETRANGE(Location, ReceiptLine_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS, ReceiptLine_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.", ReceiptLine_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.", ReceiptLine_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Entry No.", ReceiptLine_PT."Entry No.");
+      IF ReceiptLine_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+        IF GetPositionLines(ReceiptLine_LT, ReceiptRoll_LT) THEN REPEAT
+          Result_R += ReceiptRoll_LT.Column4;
+        UNTIL ReceiptRoll_LT.NEXT = 0;
+      UNTIL ReceiptLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE GetPositionText2@50053(ReceiptLine_PQ@50000 : Query 5053250) Result_R : Text;
+    VAR
+      ReceiptLine_LQ@50002 : Query 5053250;
+      ReceiptRoll_LQ@50001 : Query 5053252;
+    BEGIN
+
+      ReceiptLine_LQ.SETRANGE(Location, ReceiptLine_PQ.Location);
+      ReceiptLine_LQ.SETRANGE(POS, ReceiptLine_PQ.POS);
+      ReceiptLine_LQ.SETRANGE(POS_Process_No, ReceiptLine_PQ.POS_Process_No);
+      ReceiptLine_LQ.SETRANGE(Receipt_No, ReceiptLine_PQ.Receipt_No);
+      ReceiptLine_LQ.SETRANGE(Entry_No, ReceiptLine_PQ.Entry_No);
+      IF ReceiptLine_LQ.OPEN THEN BEGIN
+        WHILE ReceiptLine_LQ.READ DO BEGIN
+          ReceiptRoll_LQ.SETRANGE(Location, ReceiptLine_LQ.Location);
+          ReceiptRoll_LQ.SETRANGE(POS, ReceiptLine_LQ.POS);
+          ReceiptRoll_LQ.SETRANGE(POS_Process_No, ReceiptLine_LQ.POS_Process_No);
+          ReceiptRoll_LQ.SETRANGE(Receipt_No, ReceiptLine_LQ.Receipt_No);
+          ReceiptRoll_LQ.SETRANGE(Entry_No_Receipt_Line, ReceiptLine_LQ.Ser_No);
+          IF ReceiptRoll_LQ.OPEN THEN BEGIN
+            WHILE ReceiptRoll_LQ.READ DO BEGIN
+              Result_R += ReceiptRoll_LQ.Column4;
+            END;
+          END;
+          ReceiptRoll_LQ.CLOSE;
+        END;
+      END;
+      ReceiptLine_LQ.CLOSE;
+    END;
+
+    PROCEDURE UpdatePositionLines@50028(CashRegisterSetup_PT@50002 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      ReceiptRoll_LT@50001 : Record 5053257;
+      Line_L@50003 : Integer;
+    BEGIN
+
+      IF GetPositionLines(ReceiptLine_PT, ReceiptRoll_LT) THEN REPEAT
+        Line_L += 1;
+        UpdateLine('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, Line_L), '', '', ReceiptRoll_LT);
+      UNTIL ReceiptRoll_LT.NEXT = 0;
+    END;
+
+    PROCEDURE UpdatePositionLine@50080(ReceiptLine_PT@50003 : Record 5053251;Line_P@50005 : Integer;Column1_P@50002 : Variant;Column2_P@50001 : Text;Column3_P@50000 : Variant;Column4_P@50006 : Text);
+    VAR
+      ReceiptRoll_LT@50004 : Record 5053257;
+    BEGIN
+
+      IF GetPositionLines(ReceiptLine_PT, ReceiptRoll_LT) THEN BEGIN
+        IF Line_P > 1 THEN
+          ReceiptRoll_LT.NEXT(Line_P - 1);
+        UpdateLine(Column1_P, Column2_P,  Column3_P, Column4_P, ReceiptRoll_LT);
+      END;
+    END;
+
+    PROCEDURE UpdateLine@50037(Column1_P@50005 : Variant;Column2_P@50004 : Text;Column3_P@50003 : Variant;Column4_P@50002 : Text;ReceiptRoll_PT@50006 : Record 5053257);
+    BEGIN
+
+      IF (FORMAT(Column1_P) <> '') OR (ReceiptRoll_PT.Column1 = '') THEN
+        ReceiptRoll_PT.Column1 := FORMAT(Column1_P, Col1Length);
+
+      IF (Column2_P <> '') OR (ReceiptRoll_PT.Column2 = '') THEN
+        ReceiptRoll_PT.Column2 := FORMAT(Column2_P, Col2Length);
+
+      IF (FORMAT(Column3_P) <> '') OR (ReceiptRoll_PT.Column3 = '') THEN
+        IF Column3_P.ISDECIMAL OR Column3_P.ISINTEGER THEN
+          ReceiptRoll_PT.Column3 := FORMAT(Column3_P, Col3Length, ConstantMgt_GC.GetRoundingPrecision)
+        ELSE
+          ReceiptRoll_PT.Column3 := FORMAT(Column3_P, Col3Length);
+
+      IF Column4_P <> '' THEN
+        ReceiptRoll_PT.Column4 := FORMAT(Column4_P, Col4Length)
+      ELSE
+        ReceiptRoll_PT.Column4 := PADSTR(ReceiptRoll_PT.Column2, Col1Length + Col2Length) + Utility_G.PADSTR2(ReceiptRoll_PT.Column3, Col3Length, ' ', '<');
+
+      ReceiptRoll_PT.MODIFY;
+    END;
+
+    PROCEDURE WriteLine@50001(Column1_P@50002 : Variant;Column2_P@50003 : Text;Column3_P@50004 : Variant;Column4_P@50007 : Text;Color_P@50005 : Option;Mark_P@50006 : Integer;ReceiptLine_PT@50001 : Record 5053251;EmptyLineAllowed_P@50008 : Boolean;WithoutReceiptLineNo_P@50009 : Boolean);
+    VAR
+      ReceiptRoll_LT@50000 : Record 5053257;
+      ReceiptRoll2_LT@50010 : Record 5053257;
+    BEGIN
+
+      CreateTemplate(ReceiptRoll_LT, ReceiptLine_PT);
+
+      IF STRSUBSTNO('%1%2%3%4', Column1_P, Column2_P, Column3_P, Column4_P) = '' THEN BEGIN
+        CASE EmptyLineAllowed_P OF
+          TRUE: IF ReceiptRoll_LT."Ser. No." = ReceiptRoll_LT.GetFirstSerNo THEN EXIT;
+          ELSE EXIT;
+        END;
+      END;
+
+      IF WithoutReceiptLineNo_P THEN
+        CLEAR(ReceiptRoll_LT."Entry No. Receipt Line");
+
+      ReceiptRoll_LT."Line Colour" := Color_P;
+      ReceiptRoll_LT.Mark := Mark_P;
+      ReceiptRoll_LT.INSERT;
+
+      UpdateLine(Column1_P, Column2_P, Column3_P, Column4_P, ReceiptRoll_LT);
+    END;
+
+    PROCEDURE WriteLine2@50006(Column1_P@50006 : Variant;Column2_P@50005 : Text;Column3_P@50004 : Variant;Color_P@50002 : Option;Mark_P@50001 : Integer;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_P, Mark_P, ReceiptLine_PT, FALSE, FALSE);
+    END;
+
+    PROCEDURE WriteLine3@50017(Column1_P@50006 : Variant;Column2_P@50005 : Text;Column3_P@50004 : Variant;Mark_P@50001 : Integer;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_G::Black, Mark_P, ReceiptLine_PT, FALSE, FALSE);
+    END;
+
+    PROCEDURE WriteLine4@50018(Column1_P@50006 : Variant;Column2_P@50005 : Text;Column3_P@50004 : Variant;Color_P@50002 : Option;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_P, 0, ReceiptLine_PT, FALSE, FALSE);
+    END;
+
+    PROCEDURE WriteLine5@50019(Column1_P@50006 : Variant;Column2_P@50005 : Text;Column3_P@50004 : Variant;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_G::Black, 0, ReceiptLine_PT, FALSE, FALSE);
+    END;
+
+    PROCEDURE WriteLine6@50007(Column1_P@50003 : Variant;Column2_P@50002 : Text;Column3_P@50001 : Variant;ReceiptLine_PT@50000 : Record 5053251;WriteReceiptLineNo_P@50004 : Boolean);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_G::Black, 0, ReceiptLine_PT, FALSE, WriteReceiptLineNo_P);
+    END;
+
+    PROCEDURE WriteLine7@50020(Column1_P@50004 : Variant;Column2_P@50003 : Text;Column3_P@50002 : Variant;Color_P@50001 : Option;ReceiptLine_PT@50000 : Record 5053251;WriteReceiptLineNo_P@50005 : Boolean);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_P, 0, ReceiptLine_PT, FALSE, WriteReceiptLineNo_P);
+    END;
+
+    PROCEDURE WriteLine8@50021(Column1_P@50004 : Variant;Column2_P@50003 : Text;Column3_P@50002 : Variant;Mark_P@50001 : Integer;ReceiptLine_PT@50000 : Record 5053251;WriteReceiptLineNo_P@50005 : Boolean);
+    BEGIN
+
+      WriteLine(Column1_P, Column2_P, Column3_P, '', Color_G::Black, Mark_P, ReceiptLine_PT, FALSE, WriteReceiptLineNo_P);
+    END;
+
+    PROCEDURE WriteLine9@50022(Column4_P@50003 : Text;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine('', '', '', Column4_P, Color_G::Black, 0, ReceiptLine_PT, FALSE, TRUE);
+    END;
+
+    LOCAL PROCEDURE "#####CREATE#####"@50030();
+    BEGIN
+    END;
+
+    PROCEDURE CreateTextAllowed@50003(ReceiptLine_PT@50000 : Record 5053251) : Boolean;
+    BEGIN
+
+      IF ReceiptLine_PT.Reversal THEN
+        EXIT(FALSE);
+
+      IF ReceiptLine_PT."BOM Component" AND NOT ReceiptLine_PT."Parent Item" THEN
+        EXIT(FALSE);
+
+      IF ReceiptLine_PT."Addition Item" THEN
+        EXIT(FALSE);
+
+      CASE ReceiptLine_PT."Action Type" OF
+        ReceiptLine_PT."Action Type"::"Cash Account Book":
+          CASE ReceiptLine_PT."Line Type" OF
+            ReceiptLine_PT."Line Type"::Text: EXIT(FALSE);
+          END;
+        ReceiptLine_PT."Action Type"::Transfer:
+          CASE ReceiptLine_PT."Line Type" OF
+            ReceiptLine_PT."Line Type"::Idno: IF ReceiptLine_PT."Online Order" THEN EXIT(FALSE);
+          END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreateText@50005(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50000 : Record 5053252;ReceiptLine_PT@50001 : Record 5053251);
+    BEGIN
+
+      CASE Receipt_PT."Receipt Mode" OF
+        Receipt_PT."Receipt Mode"::Sale :
+          CASE ReceiptLine_PT."Action Type" OF
+            ReceiptLine_PT."Action Type"::"Warehouse-Receipt": CreateSale_WarehouseReceiptText(ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::"Selection Slip": CreateSale_SelectionSlipText(CashRegisterSetup_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Transfer : CreateSale_TransferText(CashRegisterSetup_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::"Open Item Balance": CreateSale_OpenItemBalanceText(ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::"Cash Account Book": CreateSale_CashAccountBookText(ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Start: CreateSale_StartText(ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Fin: CreateSale_FinText(Receipt_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Payment: CreateSale_PaymentText(Receipt_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Sale: CreateSale_SaleText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Discount,
+            ReceiptLine_PT."Action Type"::Reduce: CreateSale_DiscountText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+          END;
+        Receipt_PT."Receipt Mode"::Selection:
+          CASE ReceiptLine_PT."Action Type" OF
+            ReceiptLine_PT."Action Type"::Sale,
+            ReceiptLine_PT."Action Type"::Selection: CreateSelection_SelectionText(CashRegisterSetup_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Discount,
+            ReceiptLine_PT."Action Type"::Reduce: CreateSelection_DiscountText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            ReceiptLine_PT."Action Type"::Reversal: CreateSelection_ReversalText(ReceiptLine_PT);
+          END;
+        Receipt_PT."Receipt Mode"::Total:
+          CASE Receipt_PT."Line Type" OF
+            Receipt_PT."Line Type"::Total: CreateTotal_TotalText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::Subtotal: CreateTotal_SubtotalText(Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::"Discount%",
+            Receipt_PT."Line Type"::Reduce: CreateTotal_DiscountText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::Receipt: CreateTotal_ReceiptText(ReceiptLine_PT);
+            Receipt_PT."Line Type"::Salesperson: CreateTotal_SalespersonText(Receipt_PT, ReceiptLine_PT);
+          END;
+        Receipt_PT."Receipt Mode"::Payment:
+          CASE Receipt_PT."Line Type" OF
+            Receipt_PT."Line Type"::Receipt: CreatePayment_ReceiptText(ReceiptLine_PT);
+            Receipt_PT."Line Type"::Tender: CreatePayment_TenderText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::Remainder: CreatePayment_RemainderText(ReceiptLine_PT);
+            Receipt_PT."Line Type"::Invoice: CreatePayment_InvoiceText(ReceiptLine_PT);
+            Receipt_PT."Line Type"::Amount,
+            Receipt_PT."Line Type"::Cash,
+            Receipt_PT."Line Type"::"Check No.",
+            Receipt_PT."Line Type"::"Card No.": CreatePayment_PayText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::"V-No.": CreatePayment_VoucherText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::UnknownV,
+            Receipt_PT."Line Type"::"V-Amount": CreatePayment_VoucherAmountText(CashRegisterSetup_PT, ReceiptLine_PT);
+            Receipt_PT."Line Type"::"RVNo.": CreatePayment_ReturnVoucherText(ReceiptLine_PT);
+            Receipt_PT."Line Type"::"V-Card": CreatePayment_VoucherCard(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+          END;
+        Receipt_PT."Receipt Mode"::Closing: CreateClosingText(Receipt_PT, ReceiptLine_PT);
+        Receipt_PT."Receipt Mode"::Closed: CreateClosedText(Receipt_PT, ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSale_WarehouseReceiptText@50031(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      CASE ReceiptLine_PT."Line Type" OF
+        ReceiptLine_PT."Line Type"::Position:
+        BEGIN
+          CreateEmptyLine(ReceiptLine_PT);
+          WriteLine9(STRSUBSTNO(Text001_G, ReceiptLine_PT."Identification No."), ReceiptLine_PT);
+          WriteLine9(STRSUBSTNO(Text002_G, ReceiptLine_PT."Identification No."), ReceiptLine_PT);
+        END;
+        ReceiptLine_PT."Line Type"::Text :
+        BEGIN
+          WriteLine5('', ReceiptLine_PT.Name, '', ReceiptLine_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateSale_SelectionSlipText@50032(CashRegisterSetup_PT@50001 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Text_L@50002 : Text;
+    BEGIN
+
+      CreateEmptyLine(ReceiptLine_PT);
+
+      Text_L := BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1);
+      IF ReceiptLine_PT."Parent Item" AND ReceiptLine_PT."BOM Component" THEN BEGIN
+        WriteLine5(ReceiptLine_PT."Entry No.", Text_L, ReceiptLine_PT."BOM Amount (LCY)", ReceiptLine_PT);
+      END ELSE BEGIN
+        WriteLine5(ReceiptLine_PT."Entry No.", Text_L, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+      END;
+
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', ReceiptLine_PT);
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 3), '', ReceiptLine_PT);
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 4), '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSale_TransferText@50004(CashRegisterSetup_PT@50001 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      CASE ReceiptLine_PT."Receipt Type" OF
+        ReceiptLine_PT."Receipt Type"::"Standard Receipt":
+        CASE ReceiptLine_PT."Line Type" OF
+          ReceiptLine_PT."Line Type"::Idno:
+          BEGIN
+            IF NOT ReceiptLine_PT."Posting Line Correct" THEN BEGIN
+              CreateEmptyLine(ReceiptLine_PT);
+              WriteLine5(ReceiptLine_PT."Entry No.", Text004_G, '', ReceiptLine_PT);
+              WriteLine5(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), '', ReceiptLine_PT);
+              WriteLine5(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', ReceiptLine_PT);
+              WriteLine5(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 3), '', ReceiptLine_PT);
+              WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 4), '', ReceiptLine_PT);
+            END;
+          END;
+        END;
+        ReceiptLine_PT."Receipt Type"::Transfer:
+        BEGIN
+          IF ReceiptLine_PT.Quantity <> 0 THEN BEGIN
+            CreateEmptyLine(ReceiptLine_PT);
+            WriteLine5(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), '', ReceiptLine_PT);
+            WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', ReceiptLine_PT);
+          END ELSE BEGIN
+            WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), '', ReceiptLine_PT);
+          END
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateSale_OpenItemBalanceText@50012(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      CreateEmptyLine(ReceiptLine_PT);
+      WriteLine5(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Description, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSale_CashAccountBookText@50015(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      CASE ReceiptLine_PT."Debit/Credit" OF
+        ReceiptLine_PT."Debit/Credit"::Credit: WriteLine5(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Description, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSale_StartText@50034(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine4('', ReceiptLine_PT.Name, '', Color_G::Blue, ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSale_FinText@50039(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine5('', '', '-----------', ReceiptLine_PT);
+      WriteLine5('', Text037_G, Functions_GC.CalculateSetTotal(Receipt_PT), ReceiptLine_PT);
+      WriteLine5('', Text005_G, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+      WriteLine5('', '', '-----------', ReceiptLine_PT);
+      WriteLine5('', ReceiptLine_PT.Name, ReceiptLine_PT."Price (LCY)", ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSale_PaymentText@50046(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Color_L@50002 : Integer;
+    BEGIN
+
+      IF ReceiptLine_PT."Receipt Type" <> ReceiptLine_PT."Receipt Type"::"Cash Account Book" THEN BEGIN
+        IF ReceiptLine_PT."Amount (LCY)" < 0 THEN
+          Color_L := Color_G::Red;
+
+        WriteLine7(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", Color_L, ReceiptLine_PT, TRUE);
+      END ELSE IF Receipt_PT."Change Tender" THEN BEGIN
+        WriteLine6(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)" * -1, ReceiptLine_PT, TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateSale_SaleText@50010(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50003 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Color_L@50001 : Integer;
+      Decimal_L@50004 : Decimal;
+    BEGIN
+
+      CreateEmptyLine(ReceiptLine_PT);
+
+      IF ReceiptLine_PT."Amount (LCY)" < 0 THEN
+        Color_L := Color_G::Red
+      ELSE IF ReceiptLine_PT."Line Type" = ReceiptLine_PT."Line Type"::Service THEN
+        Color_L := Color_G::Blue;
+
+      IF ReceiptLine_PT."Line Type" = ReceiptLine_PT."Line Type"::"V-Card" THEN BEGIN
+        WriteLine4(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", Color_L, ReceiptLine_PT);
+        // TC100311 +++
+        //WriteLine4('', ReceiptLine_PT."Voucher Card No.", '', Color_L, ReceiptLine_PT);
+        WriteLine4('', VoucherCardMgt_GC.GetMaskedCardNumber(ReceiptLine_PT."Voucher Card No.", VoucherCardMgt_GC.VisibleCardNumberCharacters()), '', Color_L, ReceiptLine_PT);
+        // TC100311 ---
+        EXIT;
+      END;
+
+      IF ReceiptLine_PT."Parent Item" AND ReceiptLine_PT."BOM Component" THEN BEGIN
+        CASE ReceiptLine_PT."Line Type" OF
+          ReceiptLine_PT."Line Type"::Service,
+          ReceiptLine_PT."Line Type"::"V-No.",
+          ReceiptLine_PT."Line Type"::"V-Card": WriteLine4(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."BOM Amount (LCY)", Color_L, ReceiptLine_PT);
+          ELSE BEGIN
+            CASE Receipt_PT."Action Type" OF
+              Receipt_PT."Action Type"::Changing: Decimal_L := ReceiptLine_PT."Current Price" * ReceiptLine_PT.Quantity;
+              ELSE Decimal_L := ReceiptLine_PT."BOM Amount (LCY)";
+            END;
+            WriteLine4(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), Decimal_L, Color_L, ReceiptLine_PT);
+          END;
+        END;
+      END ELSE BEGIN
+        CASE ReceiptLine_PT."Line Type" OF
+          ReceiptLine_PT."Line Type"::Service,
+          ReceiptLine_PT."Line Type"::"V-No.": WriteLine4(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", Color_L, ReceiptLine_PT);
+          ELSE BEGIN
+            CASE Receipt_PT."Action Type" OF
+              Receipt_PT."Action Type"::Changing: Decimal_L := ReceiptLine_PT."Current Price" * ReceiptLine_PT.Quantity;
+              ELSE Decimal_L := ReceiptLine_PT."Amount (LCY)";
+            END;
+            WriteLine4(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), Decimal_L, Color_L, ReceiptLine_PT);
+          END;
+        END;
+      END;
+
+      CASE ReceiptLine_PT."Line Type" OF
+        ReceiptLine_PT."Line Type"::Service: CreateSale_ServiceSaleText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+        ELSE CreateSale_DefaultSaleText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSale_ServiceSaleText@50045(CashRegisterSetup_PT@50001 : Record 5053250;Receipt_PT@50003 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Text_L@50002 : Text;
+    BEGIN
+
+      IF ReceiptLine_PT."External Document No." <> '' THEN
+        WriteLine4('', STRSUBSTNO(Text006_G, ReceiptLine_PT."External Document No."), '', Color_G::Blue, ReceiptLine_PT);
+
+      WriteLine4('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', Color_G::Blue, ReceiptLine_PT);
+
+      IF ReceiptLine_PT."Order No." <> '' THEN
+        WriteLine4('', STRSUBSTNO(Text006_G, ReceiptLine_PT."Order No."), '', Color_G::Blue, ReceiptLine_PT);
+
+      IF ReceiptLine_PT.Quantity < 0 THEN BEGIN
+        Text_L := Text007_G;
+        IF ReceiptLine_PT."POS Reclamation Code" <> '' THEN
+          Text_L := STRSUBSTNO('%1 (%2)', Text007_G, ReceiptLine_PT."POS Reclamation Code");
+        WriteLine5('', Text_L, '', ReceiptLine_PT);
+
+        IF (CashRegisterSetup_PT."Print Quantity Line") AND (ABS(ReceiptLine_PT.Quantity) <> 1) AND (ReceiptLine_PT."Retoure Receipt No." <> 0) THEN;
+         WriteLine3('', STRSUBSTNO('  %1 x %2', ReceiptLine_PT.Quantity, ReceiptLine_PT."Current Price"), '', 6, ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSale_DefaultSaleText@50070(CashRegisterSetup_PT@50001 : Record 5053250;Receipt_PT@50002 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      FormTextInfo_LT@50004 : Record 5053500;
+      Text_L@50003 : Text;
+    BEGIN
+
+      IF ReceiptLine_PT."Identification No. Type" IN [ReceiptLine_PT."Identification No. Type"::"VoucherNo.", ReceiptLine_PT."Identification No. Type"::WG] THEN
+        EXIT;
+
+      IF ReceiptLine_PT."Line Type" = ReceiptLine_PT."Line Type"::"V-Card" THEN
+        EXIT;
+
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', ReceiptLine_PT);
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 3), '', ReceiptLine_PT);
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 4), '', ReceiptLine_PT);
+
+      IF ReceiptLine_PT.Quantity < 0 THEN BEGIN
+        Text_L := Text007_G;
+        IF ReceiptLine_PT."POS Reclamation Code" <> '' THEN
+          Text_L := STRSUBSTNO('%1 (%2)', Text007_G, ReceiptLine_PT."POS Reclamation Code");
+        WriteLine5('', Text_L, '', ReceiptLine_PT);
+
+        IF ReceiptLine_PT."Retoure Receipt No." <> 0 THEN BEGIN
+          IF CashRegisterSetup_PT."Print Quantity Line" AND (ABS(ReceiptLine_PT.Quantity) <> 1) THEN
+            WriteLine3('', STRSUBSTNO('  %1 x %2', ReceiptLine_PT.Quantity, ReceiptLine_PT."Current Price"), '', 6, ReceiptLine_PT);
+
+          IF ReceiptLine_PT."Employee Discount Amount (LCY)" <> 0 THEN
+            WriteLine5('', STRSUBSTNO('%1 (%2)', Text008_G, ABS(ReceiptLine_PT."Employee Discount Amount (LCY)")), '', ReceiptLine_PT);
+        END;
+      END;
+
+      TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+      IF (ReceiptLine_PT."Price (LCY)" = 0) AND (FormTextInfo_LT.Gift) THEN
+        WriteLine5('', Text009_G, '', ReceiptLine_PT)
+      ELSE BEGIN
+        IF (Receipt_PT."Action Type" = Receipt_PT."Action Type"::Changing) AND (ReceiptLine_PT."PLU-Price Archive" > ReceiptLine_PT."Current Price") THEN
+          CreateSale_OldPriceText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSale_OldPriceText@50014(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      DiscountReason_LT@50003 : Record 5053258;
+    BEGIN
+
+      IF (CashRegisterSetup_PT."Print Old Price") AND (ReceiptLine_PT.Quantity > 0) THEN BEGIN
+        DeleteText2(Receipt_PT, 5);
+        WriteLine3('', BuildDiscountReasonText(CashRegisterSetup_PT, ReceiptLine_PT), '', 5, ReceiptLine_PT);
+        WriteLine3('', STRSUBSTNO(Text012_G, ReceiptLine_PT."PLU-Price Archive"), '', 5, ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSale_DiscountText@50056(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50003 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      DiscountReason_LT@50001 : Record 5053258;
+      FormTextInfo2_LT@50004 : Record 5053513;
+      Text_L@50007 : Text;
+      Mark_L@50006 : Integer;
+    BEGIN
+
+      CASE ReceiptLine_PT."Action Type" OF
+        ReceiptLine_PT."Action Type"::Reduce:
+        BEGIN
+          IF ReceiptLine_PT."Price Change" THEN
+            EXIT;
+
+          Mark_L := 2;
+          Text_L := STRSUBSTNO(Text014_G, FORMAT(ReceiptLine_PT."Price (LCY)", 0, ConstantMgt_GC.GetRoundingPrecision));
+        END;
+        ReceiptLine_PT."Action Type"::Discount:
+        BEGIN
+          Mark_L := 1;
+          Text_L := STRSUBSTNO(Text010_G, ReceiptLine_PT."Discount %");
+        END;
+      END;
+
+      IF NOT ReceiptLine_PT."BOM Component" THEN BEGIN
+        IF CreateAdditionalDiscountText(ReceiptLine_PT, Mark_L) THEN BEGIN
+          CreatePositionSumText(ReceiptLine_PT, Mark_L);
+          EXIT;
+        END;
+      END;
+
+      WriteLine2('', Text_L, ReceiptLine_PT."Amount (LCY)", Color_G::Red, Mark_L, ReceiptLine_PT);
+      WriteLine3('', BuildDiscountReasonText(CashRegisterSetup_PT, ReceiptLine_PT), '', Mark_L, ReceiptLine_PT);
+
+      IF Receipt_PT."Employee No. Discount" <> '' THEN
+        WriteLine5('', STRSUBSTNO(Text013_G, Receipt_PT."Employee No. Discount"), '', ReceiptLine_PT);
+
+      CreatePositionSumText(ReceiptLine_PT, Mark_L);
+    END;
+
+    PROCEDURE CreateSelection_SelectionText@50083(CashRegisterSetup_PT@50002 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      CreateEmptyLine(ReceiptLine_PT);
+      WriteLine5(ReceiptLine_PT."Entry No.", BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 1), ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+      WriteLine5('', BuildText(CashRegisterSetup_PT, ReceiptLine_PT, 2), '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSelection_DiscountText@50133(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50003 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      DiscountReason_LT@50001 : Record 5053258;
+      FormTextInfo2_LT@50004 : Record 5053513;
+      Text_L@50007 : Text;
+      Mark_L@50006 : Integer;
+    BEGIN
+
+      CASE ReceiptLine_PT."Action Type" OF
+        ReceiptLine_PT."Action Type"::Reduce:
+        BEGIN
+          Mark_L := 2;
+          Text_L := STRSUBSTNO(Text014_G, ReceiptLine_PT."Price (LCY)");
+        END;
+        ReceiptLine_PT."Action Type"::Discount:
+        BEGIN
+          Mark_L := 1;
+          Text_L := STRSUBSTNO(Text010_G, ABS(ReceiptLine_PT.Quantity * 100));
+        END;
+      END;
+
+      IF CreateAdditionalDiscountText(ReceiptLine_PT, Mark_L) THEN
+        EXIT;
+
+      WriteLine2('', Text_L, ReceiptLine_PT."Amount (LCY)", Color_G::Red, Mark_L, ReceiptLine_PT);
+      WriteLine3('', BuildDiscountReasonText(CashRegisterSetup_PT, ReceiptLine_PT), '', Mark_L, ReceiptLine_PT);
+
+      IF Receipt_PT."Employee No. Discount" <> '' THEN
+        WriteLine5('', STRSUBSTNO(Text013_G, Receipt_PT."Employee No. Discount"), '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSelection_ReversalText@50091(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine5(ReceiptLine_PT."Entry No.", ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSelection_TotalText@50052(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      Receipt_PT.CALCFIELDS("Receipt Total#");
+      WriteLine6('', PADSTR('', Col2Length, '-'), '', ReceiptLine_PT, TRUE);
+      WriteLine6('', Text017_G, Receipt_PT."Receipt Total#", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreateTotal_TotalText@50096(CashRegisterSetup_PT@50001 : Record 5053250;Receipt_PT@50002 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      IF NOT ExistsText2(Receipt_PT, 7) THEN BEGIN
+        WriteLine8('', '', PADSTR('', Col3Length, '-'), 7, ReceiptLine_PT, TRUE);
+
+        IF CashRegisterSetup_PT."Print Subtotal" THEN BEGIN
+          Receipt_PT.CALCFIELDS("Receipt Total#");
+          WriteLine6('', Text015_G, Receipt_PT."Receipt Total#", ReceiptLine_PT, TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateTotal_SubtotalText@50103(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      IF NOT ExistsText2(Receipt_PT, 7) THEN BEGIN
+        WriteLine8('', '', PADSTR('', Col3Length, '-'), 15, ReceiptLine_PT, TRUE);
+        Receipt_PT.CALCFIELDS("Receipt Total#");
+        WriteLine8('', Text015_G, Receipt_PT."Receipt Total#", 15, ReceiptLine_PT, TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateTotal_DiscountText@50116(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50003 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      DiscountReason_LT@50001 : Record 5053258;
+      FormTextInfo2_LT@50004 : Record 5053513;
+      Text_L@50007 : Text;
+      Mark_L@50006 : Integer;
+    BEGIN
+
+      CASE Receipt_PT."Line Type" OF
+        Receipt_PT."Line Type"::Reduce:
+        BEGIN
+          IF NOT ReceiptLine_PT."Reduce divide" THEN EXIT;
+
+          Mark_L := 2;
+          Text_L := STRSUBSTNO(Text014_G, ReceiptLine_PT."Price (LCY)");
+        END;
+        Receipt_PT."Line Type"::"Discount%":
+        BEGIN
+          IF ReceiptLine_PT."Amount (LCY)" = 0 THEN EXIT;
+
+          Mark_L := 1;
+          Text_L := STRSUBSTNO(Text010_G, ABS(ReceiptLine_PT.Quantity * 100));
+        END;
+      END;
+
+      IF CreateAdditionalDiscountText(ReceiptLine_PT, Mark_L) THEN
+        EXIT;
+
+      WriteLine2('', Text_L, ReceiptLine_PT."Amount (LCY)", Color_G::Red, Mark_L, ReceiptLine_PT);
+      WriteLine3('', BuildDiscountReasonText(CashRegisterSetup_PT, ReceiptLine_PT), '', Mark_L, ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateTotal_ReceiptText@50136(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      IF ReceiptLine_PT."Action Type" = ReceiptLine_PT."Action Type"::Reversal THEN
+        WriteLine6('*', ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreateTotal_SalespersonText@50138(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine6('', Text016_G, Receipt_PT."Employee No. Discount", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreatePayment_ReceiptText@50011(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      IF ReceiptLine_PT."Action Type" = ReceiptLine_PT."Action Type"::Reversal THEN
+        WriteLine6('*', ReceiptLine_PT.Name, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreatePayment_TenderText@50027(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      ReceiptLine_LT@50004 : Record 5053251;
+      ReceiptRoll_LT@50007 : Record 5053257;
+      Vat_L@50005 : Integer;
+      VatDec_L@50006 : Decimal;
+      VatDiff_L@50008 : Decimal;
+    BEGIN
+
+      IF Receipt_PT."Receipt Total Printed" THEN
+        EXIT;
+
+      IF CashRegisterSetup_PT."Print VAT Matrix" THEN BEGIN
+        // TODO
+
+
+
+
+      END ELSE BEGIN
+        Receipt_PT.CALCFIELDS("Receipt Total (Net)#", "Receipt Total#", "Receipt Discount Sum#", "Receipt Reduce Sum#");
+        IF (Receipt_PT."Receipt Discount Sum#" <> 0) OR (Receipt_PT."Receipt Reduce Sum#" <> 0) THEN
+          WriteLine8('', '', PADSTR('', Col3Length, '-'), 8, ReceiptLine_PT, TRUE)
+        ELSE IF NOT (CashRegisterSetup_PT."Use Receipt Discount/Reduce") AND NOT ExistsText2(Receipt_PT, 7) THEN
+          WriteLine8('', '', PADSTR('', Col3Length, '-'), 7, ReceiptLine_PT, TRUE);
+
+        WriteLine6('', Text017_G, Receipt_PT."Receipt Total#", ReceiptLine_PT, TRUE);
+
+        Vat_L := 100;
+        ReceiptLine_LT.SETCURRENTKEY(Location, POS, "POS Process No.", "Receipt No.", "Action Type", Reversal, "VAT %");
+        ReceiptLine_LT.SETRANGE(Location, ReceiptLine_PT.Location);
+        ReceiptLine_LT.SETRANGE(POS, ReceiptLine_PT.POS);
+        ReceiptLine_LT.SETRANGE("POS Process No.", ReceiptLine_PT."POS Process No.");
+        ReceiptLine_LT.SETRANGE("Receipt No.", ReceiptLine_PT."Receipt No.");
+        ReceiptLine_LT.SETRANGE("Action Type", ReceiptLine_PT."Action Type"::Sale);
+        ReceiptLine_LT.SETRANGE(Reversal, FALSE);
+        IF ReceiptLine_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+          IF ReceiptLine_LT."VAT %" <> Vat_L THEN BEGIN
+            Receipt_PT.SETRANGE("VAT Percent Filter#", ReceiptLine_LT."VAT %");
+            Receipt_PT.CALCFIELDS("Only VAT Sum#");
+            Vat_L := ReceiptLine_LT."VAT %";
+            VatDec_L += Receipt_PT."Only VAT Sum#";
+          END;
+        UNTIL ReceiptLine_LT.NEXT = 0;
+
+        Receipt_PT.SETRANGE(Receipt_PT."VAT Percent Filter#");
+        VatDiff_L := Receipt_PT."Receipt Total#" - Receipt_PT."Receipt Total (Net)#" - VatDec_L;
+
+        IF Receipt_PT."Receipt Total (Net)#" <> 0 THEN
+          WriteLine8('', Text018_G, Receipt_PT."Receipt Total (Net)#" + VatDiff_L, 10, ReceiptLine_PT, TRUE);
+        WriteLine6('', PADSTR('', Col2Length, '-'), PADSTR('', Col3Length, '-'), ReceiptLine_PT, TRUE);
+        IF Receipt_PT."Only VAT Sum#" <> 0 THEN
+          WriteLine6('', STRSUBSTNO(Text019_G, ReceiptLine_LT."VAT %"), Receipt_PT."Only VAT Sum#", ReceiptLine_PT, TRUE);
+      END;
+    END;
+
+    PROCEDURE CreatePayment_RemainderText@50055(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine6('', Text020_G, ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreatePayment_InvoiceText@50057(ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Text1_L@50001 : Text;
+      Text2_L@50002 : Text;
+    BEGIN
+
+      Text1_L := Text023_G;
+      Text2_L := Text024_G;
+
+      IF ReceiptLine_PT."Amount (LCY)" > 0 THEN BEGIN
+        Text1_L := Text021_G;
+        Text2_L := Text022_G;
+      END;
+
+      WriteLine6('', Text1_L, ABS(ReceiptLine_PT."Amount (LCY)"), ReceiptLine_PT, TRUE);
+      WriteLine6('', Text2_L, ReceiptLine_PT."External Document No.", ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreatePayment_PayText@50062(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Tender_LT@50004 : Record 5053256;
+      FormTextInfo_LT@50005 : Record 5053500;
+      Text_L@50003 : Text;
+    BEGIN
+
+      Tender_LT.GET(ReceiptLine_PT."Identification No.", CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+
+      IF ReceiptLine_PT."Amount (LCY)" < 0 THEN
+        Text_L := STRSUBSTNO(Text025_G, Tender_LT.Description)
+      ELSE
+        Text_L := STRSUBSTNO(Text026_G, Tender_LT.Description);
+
+      IF ReceiptLine_PT."Currency Code" = CashRegisterSetup_PT.Currency THEN
+        WriteLine5('', Text_L, ABS(ReceiptLine_PT."Amount (LCY)"), ReceiptLine_PT)
+      ELSE BEGIN
+        TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+        WriteLine5('', Text_L, ABS(ReceiptLine_PT."Amount (ACY)"), ReceiptLine_PT);
+        WriteLine5('', STRSUBSTNO(Text027_G, FormTextInfo_LT."POS Curreny Code"), ABS(ReceiptLine_PT."Amount (LCY)"), ReceiptLine_PT);
+      END;
+
+      IF ReceiptLine_PT."Line Type" = ReceiptLine_PT."Line Type"::"Card No." THEN
+        CreatePayment_TerminalText(Tender_LT, ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreatePayment_VoucherText@50100(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Voucher_LT@50008 : Record 5053259;
+      CurrExRate_LT@50007 : Record 330;
+      GeneralLedgerSetup_LT@50006 : Record 98;
+      Text_L@50005 : Text;
+      Decimal_L@50004 : Decimal;
+      CurrenyCode_L@50003 : Code[10];
+    BEGIN
+
+      CreatePayment_PayText(CashRegisterSetup_PT, Receipt_PT, ReceiptLine_PT);
+
+      IF Voucher_LT.GET(ReceiptLine_PT."External Document No.") THEN BEGIN
+        CLEAR(Text_L);
+        CASE Voucher_LT."Voucher Type" OF
+          Voucher_LT."Voucher Type"::Present : Text_L := Text028_G;
+          Voucher_LT."Voucher Type"::Return,
+          Voucher_LT."Voucher Type"::Goods : Text_L := Text029_G;
+          Voucher_LT."Voucher Type"::Webshop : Text_L := Text030_G;
+          Voucher_LT."Voucher Type"::Bonus : Text_L := Text031_G;
+        END;
+        IF STRLEN(Text_L + ' ' + Voucher_LT."Voucher No.") <= Col2Length THEN
+          WriteLine5('', STRSUBSTNO('%1 %2', Text_L, Voucher_LT."Voucher No."), '', ReceiptLine_PT)
+        ELSE BEGIN
+          WriteLine5('', Text_L, '', ReceiptLine_PT);
+          WriteLine5('', Voucher_LT."Voucher No.", '', ReceiptLine_PT);
+        END;
+
+        IF CashRegisterSetup_PT."Voucher Value amortise" THEN BEGIN
+          IF Voucher_LT.Currency = ReceiptLine_PT."Currency Code" THEN BEGIN
+            CurrenyCode_L := Voucher_LT.Currency;
+            IF Receipt_PT."Receipt Type" = Receipt_PT."Receipt Type"::"Receipt Reversal" THEN
+              Decimal_L := Voucher_LT."Amount left" + ReceiptLine_PT."Price (LCY)"
+            ELSE
+              Decimal_L := Voucher_LT."Amount left" - ReceiptLine_PT."Price (LCY)";
+          END ELSE BEGIN
+            IF Voucher_LT.Currency = '' THEN BEGIN
+              GeneralLedgerSetup_LT.GET();
+              CurrenyCode_L := GeneralLedgerSetup_LT."LCY Code";
+              Decimal_L := CurrExRate_LT.ExchangeAmtFCYToLCY(Receipt_PT.Date, ReceiptLine_PT."Currency Code", ReceiptLine_PT."Price (LCY)", CurrExRate_LT.ExchangeRate(Receipt_PT.Date, ReceiptLine_PT."Currency Code"));
+            END ELSE BEGIN
+              CurrenyCode_L := Voucher_LT.Currency;
+              Decimal_L := CurrExRate_LT.ExchangeAmtLCYToFCY(Receipt_PT.Date, Voucher_LT.Currency, ReceiptLine_PT."Price (LCY)", CurrExRate_LT.ExchangeRate(Receipt_PT.Date, Voucher_LT.Currency));
+            END;
+
+            IF Receipt_PT."Receipt Type" = Receipt_PT."Receipt Type"::"Receipt Reversal" THEN
+              Decimal_L := Voucher_LT."Amount left" + Decimal_L
+            ELSE
+              Decimal_L := Voucher_LT."Amount left" - Decimal_L;
+          END;
+          WriteLine5('', STRSUBSTNO(Text032_G, Decimal_L, CurrenyCode_L), '', ReceiptLine_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreatePayment_VoucherAmountText@50002(CashRegisterSetup_PT@50002 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Tender_LT@50001 : Record 5053256;
+      FormTextInfo_LT@50004 : Record 5053500;
+      Text_L@50003 : Text;
+    BEGIN
+
+      Tender_LT.GET(ReceiptLine_PT."Identification No.", CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+      Text_L := STRSUBSTNO(Text025_G, Tender_LT.Description);
+
+      IF ReceiptLine_PT."Currency Code" = CashRegisterSetup_PT.Currency THEN
+        WriteLine5('', Text_L, ABS(ReceiptLine_PT."Amount (LCY)"), ReceiptLine_PT)
+      ELSE BEGIN
+        TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+        WriteLine5('', Text_L, ABS(ReceiptLine_PT."Amount (ACY)"), ReceiptLine_PT);
+        WriteLine5('', STRSUBSTNO(Text027_G, FormTextInfo_LT."POS Curreny Code"), ABS(ReceiptLine_PT."Amount (LCY)"), ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreatePayment_ReturnVoucherText@50008(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine5('', STRSUBSTNO(Text026_G, Text035_G), ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+      WriteLine5('', ReceiptLine_PT."Identification No.", '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreatePayment_VoucherCard@50033(CashRegisterSetup_PT@50002 : Record 5053250;Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      FormTextInfo_LT@50005 : Record 5053500;
+      VoucherCardMgt_LC@50003 : Codeunit 5053270;
+      Amount_L@50004 : Decimal;
+    BEGIN
+
+      CASE Receipt_PT."Action Type" OF
+        Receipt_PT."Action Type"::Payment:
+        BEGIN
+          CreatePayment_VoucherAmountText(CashRegisterSetup_PT, ReceiptLine_PT);
+
+          // TC100311 +++
+          //WriteLine5('', ReceiptLine_PT."Voucher Card No.", '', ReceiptLine_PT);
+          WriteLine5('', VoucherCardMgt_GC.GetMaskedCardNumber(ReceiptLine_PT."Voucher Card No.", VoucherCardMgt_GC.VisibleCardNumberCharacters()), '', ReceiptLine_PT);
+          // TC100311 ---
+          IF VoucherCardMgt_LC.GetRemainingAmount(ReceiptLine_PT, Amount_L) THEN BEGIN
+            TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+            WriteLine5('', STRSUBSTNO(Text032_G, FORMAT(Amount_L, 0, ConstantMgt_GC.GetRoundingPrecision), FormTextInfo_LT."POS Curreny Code"), '', ReceiptLine_PT);
+          END;
+        END;
+        Receipt_PT."Action Type"::Sale:
+        BEGIN
+          WriteLine5(ReceiptLine_PT."Entry No.", STRSUBSTNO(Text026_G, ReceiptLine_PT.Name), ReceiptLine_PT."Amount (LCY)", ReceiptLine_PT);
+          // TC100311 +++
+          //WriteLine5('', ReceiptLine_PT."Voucher Card No.", '', ReceiptLine_PT);
+          WriteLine5('', VoucherCardMgt_GC.GetMaskedCardNumber(ReceiptLine_PT."Voucher Card No.", VoucherCardMgt_GC.VisibleCardNumberCharacters()), '', ReceiptLine_PT);
+          // TC100311 ---
+          IF VoucherCardMgt_LC.GetRemainingAmount(ReceiptLine_PT, Amount_L) THEN
+            WriteLine5('', STRSUBSTNO(Text036_G, FORMAT(Amount_L, 0, ConstantMgt_GC.GetRoundingPrecision)), '', ReceiptLine_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreatePayment_TerminalText@50016(Tender_PT@50002 : Record 5053256;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      Text_L@50003 : Text;
+    BEGIN
+
+      IF NOT ReceiptLine_PT."EC- Cash Reversal" THEN BEGIN
+        IF (Tender_PT."Tender Group" = Tender_PT."Tender Group"::Card) AND NOT Tender_PT."Card Input with MSR" THEN BEGIN
+          IF STRLEN(ReceiptLine_PT."EC-Cash PAN EFID") > 2 THEN BEGIN
+            IF (COPYSTR(ReceiptLine_PT."EC-Cash PAN EFID", 1, 2) = '59') AND (STRLEN(ReceiptLine_PT."EC-Cash PAN EFID") > 16) THEN BEGIN
+              IF ReceiptLine_PT."EC-Cash Bank Id" <> '' THEN BEGIN
+                IF STRLEN(ReceiptLine_PT."EC-Cash Bank Id") > 4 THEN BEGIN
+                  WriteLine5('', STRSUBSTNO(Text039_G, COPYSTR(ReceiptLine_PT."EC-Cash Bank Id", STRLEN(ReceiptLine_PT."EC-Cash Bank Id") - 4)), '', ReceiptLine_PT);
+                END ELSE BEGIN
+                  WriteLine5('', STRSUBSTNO(Text039_G, ReceiptLine_PT."EC-Cash Bank Id"), '', ReceiptLine_PT);
+                END;
+              END;
+              IF ReceiptLine_PT."EC-Cash Bank Code" <> '' THEN BEGIN
+                WriteLine5('', STRSUBSTNO(Text040_G, ReceiptLine_PT."EC-Cash Bank Code"), '', ReceiptLine_PT);
+              END;
+            END ELSE BEGIN
+              IF ReceiptLine_PT."EC-Cash PAN EFID" <> '' THEN BEGIN
+                Text_L := ReceiptLine_PT."EC-Cash PAN EFID";
+                IF STRLEN(ReceiptLine_PT."EC-Cash PAN EFID") > 4 THEN
+                  Text_L := PADSTR('', 6, 'X') + COPYSTR(ReceiptLine_PT."EC-Cash PAN EFID", STRLEN(ReceiptLine_PT."EC-Cash PAN EFID") - 4);
+                WriteLine5('', STRSUBSTNO(Text041_G, Text_L), '', ReceiptLine_PT);
+
+                IF ReceiptLine_PT."EC-Cash Expiration Date" <> '' THEN
+                  WriteLine5('', STRSUBSTNO(Text042_G, ReceiptLine_PT."EC-Cash Expiration Date"), '', ReceiptLine_PT);
+              END;
+            END;
+          END;
+          IF ReceiptLine_PT."EC-Cash Document No." <> '' THEN
+            // TC100302 +++
+            //WriteLine5('', STRSUBSTNO(Text043_G, ReceiptLine_PT."EC-Cash Document No."), '', ReceiptLine_PT);
+            Text_L := Text043_G + ' ' + ReceiptLine_PT."EC-Cash Document No.";
+            IF STRLEN(Text_L) <= Col2Length THEN
+              WriteLine5('', Text_L, '', ReceiptLine_PT)
+            ELSE BEGIN
+              WriteLine5('', Text043_G, '', ReceiptLine_PT);
+              WriteLine5('', ReceiptLine_PT."EC-Cash Document No.", '', ReceiptLine_PT);
+            END;
+            // TC100302 ---
+          IF ReceiptLine_PT."EC-Cash TerminalID" <> '' THEN
+            WriteLine5('', STRSUBSTNO(Text044_G, ReceiptLine_PT."EC-Cash TerminalID"), '', ReceiptLine_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateCampaign_DiscountText@50047(CashRegisterSetup_PT@50002 : Record 5053250;ReceiptLine_PT@50000 : Record 5053251);
+    VAR
+      DiscountReason_LT@50001 : Record 5053258;
+      FormTextInfo2_LT@50004 : Record 5053513;
+      Text_L@50007 : Text;
+      Mark_L@50006 : Integer;
+      Value_L@50008 : Decimal;
+    BEGIN
+
+      CASE ReceiptLine_PT."Action Type" OF
+        ReceiptLine_PT."Action Type"::Reduce:
+        BEGIN
+          Mark_L := 2;
+          Text_L := STRSUBSTNO(Text014_G, ReceiptLine_PT."Price (LCY)");
+        END;
+        ReceiptLine_PT."Action Type"::Discount:
+        BEGIN
+          Mark_L := 1;
+          Text_L := STRSUBSTNO(Text010_G, ReceiptLine_PT."Discount %");
+        END;
+      END;
+
+      IF NOT CreateAdditionalCampaignText(ReceiptLine_PT, Mark_L) THEN BEGIN
+        WriteLine2('', Text_L, '', Color_G::Red, Mark_L, ReceiptLine_PT);
+        WriteLine3('', BuildDiscountReasonText(CashRegisterSetup_PT, ReceiptLine_PT), '', Mark_L, ReceiptLine_PT);
+      END;
+
+      CreatePositionSumText(ReceiptLine_PT, Mark_L);
+    END;
+
+    PROCEDURE CreateCampaign_ReduceText@50044(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine3('', STRSUBSTNO(Text014_G, FORMAT(ReceiptLine_PT."Repl Reserve Decimal5", 0, ConstantMgt_GC.GetRoundingPrecision)), '', 11, ReceiptLine_PT);
+      WriteLine3('', '', PADSTR('', Col3Length, '-'), 11, ReceiptLine_PT);
+      WriteLine3('', '', ReceiptLine_PT."Realised Cross Sales Amount", 11, ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateCampaign_SubtotalText@50049(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      Receipt_PT.CALCFIELDS("Receipt Total#");
+      WriteLine8('', Text015_G, Receipt_PT."Receipt Total#", 98, ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreateAdditionalDiscountText@50122(ReceiptLine_PT@50001 : Record 5053251;Mark_P@50002 : Integer) : Boolean;
+    VAR
+      FormTextInfo2_LT@50000 : Record 5053513;
+    BEGIN
+
+      TableInstanceMgt_GC.GetFormTextInfo2(FormTextInfo2_LT);
+      IF FormTextInfo2_LT."Receipt Text 1" <> '' THEN
+        WriteLine2('', FormTextInfo2_LT."Receipt Text 1", ReceiptLine_PT."Amount (LCY)", Color_G::Red, Mark_P, ReceiptLine_PT);
+      IF FormTextInfo2_LT."Receipt Text 2" <> '' THEN
+        WriteLine2('', FormTextInfo2_LT."Receipt Text 2", '', Color_G::Red, Mark_P, ReceiptLine_PT);
+
+      EXIT(STRSUBSTNO('%1%2', FormTextInfo2_LT."Receipt Text 1", FormTextInfo2_LT."Receipt Text 2") <> '');
+    END;
+
+    PROCEDURE CreateAdditionalCampaignText@50082(ReceiptLine_PT@50001 : Record 5053251;Mark_P@50002 : Integer) : Boolean;
+    VAR
+      Campaign_LT@50003 : Record 5053397;
+    BEGIN
+
+      IF Campaign_LT.GET(ReceiptLine_PT."Campaign Code") THEN;
+
+      IF Campaign_LT."Receipt Text 1" <> '' THEN
+        WriteLine2('', Campaign_LT."Receipt Text 1", ReceiptLine_PT."Amount (LCY)", Color_G::Red, Mark_P, ReceiptLine_PT);
+      IF Campaign_LT."Receipt Text 2" <> '' THEN
+        WriteLine2('', Campaign_LT."Receipt Text 2", '', Color_G::Red, Mark_P, ReceiptLine_PT);
+
+      EXIT(STRSUBSTNO('%1%2', Campaign_LT."Receipt Text 1", Campaign_LT."Receipt Text 2") <> '');
+    END;
+
+    PROCEDURE CreateAdditionalItemText@50038(ReceiptLine_PT@50001 : Record 5053251;CouponAssigned_PT@50000 : Record 5053264);
+    BEGIN
+
+      IF STRSUBSTNO('%1%2', CouponAssigned_PT."Receipt Text 1", CouponAssigned_PT."Receipt Text 2") <> '' THEN BEGIN
+        WriteLine5('', Text050_G, '', ReceiptLine_PT);
+        WriteLine5('', CouponAssigned_PT."Receipt Text 1", '', ReceiptLine_PT);
+        WriteLine5('', CouponAssigned_PT."Receipt Text 2", '', ReceiptLine_PT);
+        WriteLine5('', '', PADSTR('', Col3Length, '-'), ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateClosingText@50107(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      IF Receipt_PT.Change > 0 THEN
+        WriteLine5('', Text033_G, Receipt_PT.Change, ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateClosedText@50108(Receipt_PT@50001 : Record 5053252;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      Receipt_PT.CALCFIELDS(Receipt_PT."Balance (LCY)#");
+      IF Receipt_PT."Balance (LCY)#" > 0 THEN
+        WriteLine6('', Text034_G, '', ReceiptLine_PT, TRUE);
+    END;
+
+    PROCEDURE CreateLoginText@50009(Process_PT@50001 : Record 5053253;ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine5('', Text045_G, '', ReceiptLine_PT);
+      CreateEmptyLine(ReceiptLine_PT);
+      WriteLine5('', STRSUBSTNO(Text046_G, FORMAT(Process_PT."Cash Money at Start", 0, ConstantMgt_GC.GetRoundingPrecision)), '', ReceiptLine_PT);
+      WriteLine5('', STRSUBSTNO(Text047_G, Process_PT."Cashier Code"), '', ReceiptLine_PT);
+      WriteLine5('', Process_PT."Cashier Name", '', ReceiptLine_PT);
+      CreateEmptyLine(ReceiptLine_PT);
+      WriteLine5('', STRSUBSTNO(Text047_G, Process_PT."POS Process No."), '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateFreeText@50048(ReceiptLine_PT@50000 : Record 5053251;FreeText_P@50001 : Text);
+    BEGIN
+
+      WriteLine5('', FreeText_P, '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreateSerialNoText@50050(ReceiptLine_PT@50000 : Record 5053251;SerialNo_P@50001 : Text);
+    BEGIN
+
+      IF STRLEN(STRSUBSTNO(Text049_G, SerialNo_P)) <= Col2Length THEN
+        WriteLine5('', STRSUBSTNO(Text049_G, SerialNo_P), '', ReceiptLine_PT)
+      ELSE BEGIN
+        WriteLine5('', Text049_G, '', ReceiptLine_PT);
+        WriteLine5('', SerialNo_P, '', ReceiptLine_PT);
+      END;
+    END;
+
+    PROCEDURE CreateReturnReasonText@50063(ReceiptLine_PT@50000 : Record 5053251;ReturnReason_PT@50001 : Record 6635);
+    BEGIN
+
+      WriteLine5('', STRSUBSTNO('%1 (%2)', Text007_G, ReturnReason_PT.Code), '', ReceiptLine_PT);
+    END;
+
+    PROCEDURE CreatePositionSumText@50059(ReceiptLine_PT@50000 : Record 5053251;Mark_P@50001 : Integer);
+    BEGIN
+
+      WriteLine2('', '', PADSTR('', Col3Length, '-'), Color_G::Red, Mark_P, ReceiptLine_PT);
+      ReceiptLine_PT.SETFILTER("Position Number Filter#", '..%1', ReceiptLine_PT."Ser. No.");
+
+      IF ReceiptLine_PT."BOM Component" THEN BEGIN
+        ReceiptLine_PT.CALCFIELDS("BOM Position Sum Till Line#");
+        WriteLine2('', '', ReceiptLine_PT."BOM Position Sum Till Line#", Color_G::Red, Mark_P, ReceiptLine_PT);
+      END ELSE BEGIN
+        ReceiptLine_PT.CALCFIELDS("Position Sum Till Line#");
+        WriteLine2('', '', ReceiptLine_PT."Position Sum Till Line#", Color_G::Red, Mark_P, ReceiptLine_PT);
+      END;
+
+      ReceiptLine_PT.SETRANGE("Position Number Filter#");
+    END;
+
+    PROCEDURE CreateEmptyLine@50024(ReceiptLine_PT@50000 : Record 5053251);
+    BEGIN
+
+      WriteLine('', '', '', '', Color_G::Black, -1, ReceiptLine_PT, TRUE, FALSE);
+    END;
+
+    LOCAL PROCEDURE "#####TEMP#####"@50035();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreateTemplate@50000(VAR ReceiptRoll_PT@50000 : Record 5053257;ReceiptLine_PT@50001 : Record 5053251);
+    BEGIN
+
+      ReceiptRoll_PT.INIT;
+      ReceiptRoll_PT.Location := ReceiptLine_PT.Location;
+      ReceiptRoll_PT.POS := ReceiptLine_PT.POS;
+      ReceiptRoll_PT."POS Process No." := ReceiptLine_PT."POS Process No.";
+      ReceiptRoll_PT."Receipt No." := ReceiptLine_PT."Receipt No.";
+      ReceiptRoll_PT."Ser. No." := ReceiptRoll_PT.GetNextSerNo(ReceiptLine_PT);
+      ReceiptRoll_PT."Entry No. Receipt Line" := ReceiptLine_PT."Ser. No.";
+    END;
+
+    LOCAL PROCEDURE BuildText@50013(CashRegisterSetup_PT@50000 : Record 5053250;ReceiptLine_PT@50002 : Record 5053251;Line_P@50001 : Integer) : Text;
+    BEGIN
+
+      CASE ReceiptLine_PT."Line Type" OF
+        ReceiptLine_PT."Line Type"::Service: EXIT(BuildServiceText(CashRegisterSetup_PT, ReceiptLine_PT, Line_P));
+        ReceiptLine_PT."Line Type"::Idno: EXIT(BuildItemText(CashRegisterSetup_PT, ReceiptLine_PT, Line_P));
+        ELSE EXIT(BuildDefaultText(ReceiptLine_PT, Line_P));
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildServiceText@50042(CashRegisterSetup_PT@50002 : Record 5053250;ReceiptLine_PT@50001 : Record 5053251;Line_P@50000 : Integer) : Text;
+    VAR
+      FormTextInfo_LT@50003 : Record 5053500;
+    BEGIN
+
+      CASE Line_P OF
+        1: EXIT(ReceiptLine_PT.Name);
+        2:
+        BEGIN
+          IF CashRegisterSetup_PT."Sale with Quantity" THEN BEGIN
+            TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+            EXIT(STRSUBSTNO('%1 x %2 %3', ReceiptLine_PT.Quantity, FORMAT(ReceiptLine_PT."Price (LCY)", 0, ConstantMgt_GC.GetRoundingPrecision), FormTextInfo_LT."POS Curreny Code"));
+          END ELSE
+            EXIT(ReceiptLine_PT."Salesperson Code");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildItemText@50025(CashRegisterSetup_PT@50004 : Record 5053250;ReceiptLine_PT@50003 : Record 5053251;Line_P@50002 : Integer) : Text;
+    VAR
+      Item_LT@50000 : Record 27;
+      ItemCategory_LT@50001 : Record 5722;
+      FormTextInfo_LT@50006 : Record 5053500;
+      Setup_LT@50007 : Record 5053260;
+      Text_L@50008 : Text;
+    BEGIN
+
+      IF NOT Item_LT.GET(ReceiptLine_PT."Item No.") THEN EXIT;
+
+      CASE Line_P OF
+        1:
+        CASE CashRegisterSetup_PT."Print Line 1" OF
+          CashRegisterSetup_PT."Print Line 1"::ItemDescription: EXIT(Item_LT.Description);
+          CashRegisterSetup_PT."Print Line 1"::ItemNo: EXIT(Item_LT."No.");
+          CashRegisterSetup_PT."Print Line 1"::Barcode: EXIT(ReceiptLine_PT."Identification No.");
+          CashRegisterSetup_PT."Print Line 1"::ItemCategoryDescription:
+          BEGIN
+            IF ItemCategory_LT.GET(Item_LT."Item Category Code") THEN;
+            EXIT(ItemCategory_LT.Description);
+          END;
+        END;
+        2:
+        CASE CashRegisterSetup_PT."Print Line 2" OF
+          CashRegisterSetup_PT."Print Line 2"::ItemDescription: EXIT(Item_LT.Description);
+          CashRegisterSetup_PT."Print Line 2"::ItemNo_Quantity_Salesperson: EXIT(STRSUBSTNO('%1 x %2 - %3', ReceiptLine_PT.Quantity, ReceiptLine_PT."Item No.", ReceiptLine_PT."Salesperson Code"));
+          CashRegisterSetup_PT."Print Line 2"::ItemNo_Variant_Quantity: EXIT(STRSUBSTNO('%1 x %2 - %3', ReceiptLine_PT.Quantity, ReceiptLine_PT."Item No.", ReceiptLine_PT."Variant Code"));
+          CashRegisterSetup_PT."Print Line 2"::ItemNo_Quantity_Price:
+          BEGIN
+            TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+            IF CashRegisterSetup_PT."Use Reduce by New Price" THEN
+              EXIT(STRSUBSTNO('%1 (%2 x %3 %4)', Item_LT."No.", ReceiptLine_PT.Quantity, FORMAT(ReceiptLine_PT."Current Price", 0, ConstantMgt_GC.GetRoundingPrecision), FormTextInfo_LT."POS Curreny Code"))
+            ELSE
+              EXIT(STRSUBSTNO('%1 (%2 x %3 %4)', Item_LT."No.", ReceiptLine_PT.Quantity, FORMAT(ReceiptLine_PT."Price (LCY)", 0, ConstantMgt_GC.GetRoundingPrecision), FormTextInfo_LT."POS Curreny Code"))
+          END;
+          CashRegisterSetup_PT."Print Line 2"::ItemCategory: EXIT(Item_LT."Item Category Code");
+          CashRegisterSetup_PT."Print Line 2"::Barcode: EXIT(ReceiptLine_PT."Identification No.");
+          CashRegisterSetup_PT."Print Line 2"::Label_Salesperson:
+          BEGIN
+            Setup_LT.GET;
+            Text_L := Item_LT."Description 2";
+            IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN BEGIN
+              IF FashionMgt_GC.Get_Item_Brand(Item_LT) <> '' THEN
+                Text_L := FashionMgt_GC.Get_Item_Brand(Item_LT);
+              IF FashionMgt_GC.Get_Brand_Description(Item_LT) <> '' THEN
+                Text_L := FashionMgt_GC.Get_Brand_Description(Item_LT);
+            END;
+            IF ReceiptLine_PT."Salesperson Code" <> '' THEN
+              Text_L := STRSUBSTNO('%1 - %2', Text_L, ReceiptLine_PT."Salesperson Code");
+            EXIT(Text_L);
+          END;
+        END;
+        3:
+        CASE CashRegisterSetup_PT."Print Line 3" OF
+          CashRegisterSetup_PT."Print Line 3"::ItemDescription: EXIT(Item_LT.Description);
+          CashRegisterSetup_PT."Print Line 3"::Quantity_ItemNo: EXIT(STRSUBSTNO('%1 x %2', ReceiptLine_PT.Quantity, Item_LT."No."));
+          CashRegisterSetup_PT."Print Line 3"::Quantity_ItemNo_Price:
+          BEGIN
+            TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+            EXIT(STRSUBSTNO('%1 (%2 x %3 %4)', Item_LT."No.", ReceiptLine_PT.Quantity, FORMAT(ReceiptLine_PT."Price (LCY)", 0, ConstantMgt_GC.GetRoundingPrecision), FormTextInfo_LT."POS Curreny Code"));
+          END;
+          CashRegisterSetup_PT."Print Line 3"::ItemCategory: EXIT(Item_LT."Item Category Code");
+          CashRegisterSetup_PT."Print Line 3"::Barcode: EXIT(ReceiptLine_PT."Identification No.");
+          CashRegisterSetup_PT."Print Line 3"::Color_Size_VendorItemNo:
+          BEGIN
+            Setup_LT.GET;
+            IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN BEGIN
+              IF ReceiptLine_PT.Colour <> '' THEN
+                Text_L := FashionMgt_GC.GetHouseColour(ReceiptLine_PT);
+            END;
+            IF ReceiptLine_PT.Size <> '' THEN
+              Text_L := STRSUBSTNO('%1 | %2', Text_L, ReceiptLine_PT.Size);
+            IF Item_LT."Vendor Item No." <> '' THEN
+              Text_L := STRSUBSTNO('%1 | %2', Text_L, Item_LT."Vendor Item No.");
+            EXIT(Text_L);
+          END;
+          CashRegisterSetup_PT."Print Line 3"::Quantity_ItemNo_Variant: EXIT(STRSUBSTNO('%1 x %2 - %3', ReceiptLine_PT.Quantity, ReceiptLine_PT."Item No.", ReceiptLine_PT."Variant Code"));
+        END;
+        4:
+        CASE CashRegisterSetup_PT."Print Line 4" OF
+          CashRegisterSetup_PT."Print Line 4"::Size_Colour: EXIT(STRSUBSTNO('%1: %2 - %3', Text003_G, ReceiptLine_PT.Size, ReceiptLine_PT.Colour));
+          // TC100284 +++
+          CashRegisterSetup_PT."Print Line 4"::Quantity_Unit_Price: EXIT(STRSUBSTNO('%1 %2 - %3', ReceiptLine_PT.Quantity, ReceiptLine_PT."Sales Unit of Measure Code",
+                                                                                                  FORMAT(ReceiptLine_PT."Price (LCY)", 0, ConstantMgt_GC.GetRoundingPrecision)));
+          // TC100284 ---
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildDefaultText@50026(ReceiptLine_PT@50001 : Record 5053251;Line_P@50000 : Integer) : Text;
+    BEGIN
+
+      CASE Line_P OF
+        1: EXIT(ReceiptLine_PT.Name);
+        2: EXIT(ReceiptLine_PT."Identification No.");
+        3: IF (ReceiptLine_PT.EAN <> '') AND (ReceiptLine_PT."Identification No." = ReceiptLine_PT."Item Category") THEN EXIT(ReceiptLine_PT.EAN);
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildDiscountReasonText@50036(CashRegisterSetup_PT@50003 : Record 5053250;ReceiptLine_PT@50001 : Record 5053251) : Text;
+    VAR
+      DiscountReason_LT@50000 : Record 5053258;
+      TranslationMgt_LC@50002 : Codeunit 5053266;
+    BEGIN
+
+      IF DiscountReason_LT.GET(ReceiptLine_PT."Discount Reason") THEN BEGIN
+        CASE DiscountReason_LT."Print Discount Reason" OF
+          DiscountReason_LT."Print Discount Reason"::Code: EXIT(DiscountReason_LT."Discount Code");
+          DiscountReason_LT."Print Discount Reason"::Reason: EXIT(STRSUBSTNO(Text038_G, TranslationMgt_LC.GetDescription(CashRegisterSetup_PT."Language Code", DiscountReason_LT.RECORDID.TABLENO,
+                                                                                                                         DiscountReason_LT."Discount Code", DiscountReason_LT."Discount Reason")));
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "#####CONSTANTS#####"@50060();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE Col1Length@50073() : Integer;
+    VAR
+      ReceiptRoll_LT@50000 : Record 5053257;
+    BEGIN
+
+      EXIT(MAXSTRLEN(ReceiptRoll_LT.Column1));
+    END;
+
+    LOCAL PROCEDURE Col2Length@50074() : Integer;
+    VAR
+      ReceiptRoll_LT@50000 : Record 5053257;
+    BEGIN
+
+      EXIT(MAXSTRLEN(ReceiptRoll_LT.Column2));
+    END;
+
+    LOCAL PROCEDURE Col3Length@50075() : Integer;
+    VAR
+      ReceiptRoll_LT@50000 : Record 5053257;
+    BEGIN
+
+      EXIT(MAXSTRLEN(ReceiptRoll_LT.Column3));
+    END;
+
+    LOCAL PROCEDURE Col4Length@50023() : Integer;
+    VAR
+      ReceiptRoll_LT@50000 : Record 5053257;
+    BEGIN
+
+      EXIT(MAXSTRLEN(ReceiptRoll_LT.Column4));
+    END;
+
+    BEGIN
+    {
+
+      TC100284
+      TC100288
+      TC100302
+      TC100311
+
+      -1 -> Leerzeile
+      1 -> Discount
+      2 -> Reduce
+      --3 -> New Price Reduce ??
+      --4 -> ???
+      5 -> Old Price
+      6 -> Quantity Line
+      7 -> Total
+      --8 -> Total
+      --9 -> Aktionentext -- nur Spalte 4
+      10 -> Nettobetrag Bon
+      11 -> Preiszeile bei M für N
+      --12 -> ???
+      --13 -> ???
+      14 -> Summenzeile bei Matrix
+      15 -> Zwischensumme
+      98 -> Zwischensumme Kampagne
+    }
+    END.
+  }
+}
+

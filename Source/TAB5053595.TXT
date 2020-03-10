@@ -1,0 +1,110 @@
+﻿OBJECT Table 5053595 POS Status
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.18;
+    Time=18:34:46;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zustand;
+               ENU=Status];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS] }
+    { 3   ;   ;Mode                ;Option        ;CaptionML=[DEU=Modus;
+                                                              ENU=Mode];
+                                                   OptionCaptionML=[DEU=Aktuell,Zuletzt;
+                                                                    ENU=Current,Last];
+                                                   OptionString=Last,Current,Next }
+    { 10  ;   ;Process Mode        ;Option        ;CaptionML=[DEU=Vorgangsmodus;
+                                                              ENU=Process mode];
+                                                   OptionCaptionML=[DEU=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss,Pause;
+                                                                    ENU=Finished,Start Mode,Sales Mode,Closing Mode,Break;
+                                                                    ESP=Acabado, Modo inicio, Modo ventas, Modo cierre, Interrupción;
+                                                                    FRA=terminé,mode ouverture,mode vente,mode clôture,pause;
+                                                                    ITA=Terminato,modalità avvio,modalità vendite,modalità chiusura,pausa;
+                                                                    DES=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss,Pause;
+                                                                    DEA=beendet,Kassenstart,Kassenbetrieb,Kassenabschluss,Pause];
+                                                   OptionString=Finished,Start Mode,Sales Mode,Closing Mode,Break }
+    { 11  ;   ;Receipt Mode        ;Option        ;CaptionML=[DEU=Bonmodus;
+                                                              ENU=Receipt Mode;
+                                                              ESP=Modo recibo;
+                                                              FRA=Mode bon;
+                                                              ITA=Modalità scontrino;
+                                                              DES=Bonmodus;
+                                                              DEA=Bonmodus];
+                                                   OptionCaptionML=[DEU=Verkauf,Summe,Zahlung,Abschluß,Auswahl,Geschlossen;
+                                                                    ENU=Sale,Total,Payment,Closing,Selection,Closed;
+                                                                    ESP=Venta, Total, Pago, Cierre, Selección, Cerrado;
+                                                                    FRA=vente,total,paiement,clôture,sélection,fermé;
+                                                                    ITA=Vendita,totale,pagamento,chiusura,selezione,chiuso;
+                                                                    DES=Verkauf,Summe,Zahlung,Abschluß,Auswahl,Geschlossen;
+                                                                    DEA=Verkauf,Summe,Zahlung,Abschluß,Auswahl,Geschlossen];
+                                                   OptionString=Sale,Total,Payment,Closing,Selection,Closed }
+    { 12  ;   ;Receipt Type        ;Option        ;CaptionML=[DEU=Bonart;
+                                                              ENU=Receipt Type;
+                                                              ESP=Tipo de recibo;
+                                                              FRA=Type bon;
+                                                              ITA=Tipo scontrino;
+                                                              DES=Bonart;
+                                                              DEA=Bonart];
+                                                   OptionCaptionML=[DEU=Normalbon,AW-Schein,Umlagerung,Gutschein,Bonstorno,Wareneingang,Kassenbuch,OP-Ausgleich;
+                                                                    ENU=Standard Receipt,Selection Slip,Transfer,Voucher,Receipt Reversal,Ware Receipt,Cash Account Book,Open Item Balance;
+                                                                    ESP=Recibo estándar, Comprobante selección, Transferencia, Vale,Anulación recibo, Recibo almacén, Libro cuentas efectivo, Balance elemento abierto;
+                                                                    FRA=Bon standard,bordereau sélection,transfert,bon,annulation bon,entrée marchandises,livre caisse,rapproch. postes non soldés;
+                                                                    ITA=Scontrino standard,modulo selezione,trasferimento,voucher,storno scontrino,scontrino merce,libro di cassa,saldo voce aperta;
+                                                                    DES=Normalbon,AW-Schein,Umlagerung,Gutschein,Bonstorno,Wareneingang,Kassenbuch,OP-Ausgleich;
+                                                                    DEA=Normalbon,AW-Schein,Umlagerung,Gutschein,Bonstorno,Wareneingang,Kassenbuch,OP-Ausgleich];
+                                                   OptionString=Standard Receipt,Selection Slip,Transfer,Voucher,Receipt Reversal,Ware Receipt,Cash Account Book,Open Item Balance }
+    { 13  ;   ;Action Type         ;Option        ;CaptionML=[DEU=Vorgangsstufe;
+                                                              ENU=Action Type;
+                                                              ESP=Tipo acción;
+                                                              FRA=Type action;
+                                                              ITA=Tipo azione;
+                                                              DES=Vorgangsstufe;
+                                                              DEA=Vorgangsstufe];
+                                                   OptionCaptionML=[DEU=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe,Geparkt,Wareneingang;
+                                                                    ENU=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input,Parked,Warehouse-Receipt;
+                                                                    ESP=Muestra de la venta, descuento, descuento2, de crédito, de terminación, pago, cancelación, modificación, la fuente de dinero, transferencia de acciones, AW Bill, AW-venta, AW-retorno, selección, tamaño, transición tamaño, color, artículos, estampados, GS-venta;
+                                                                    FRA=Inscrivez-vente, escompte, rabais, crédit, achèvement, paiement, annulation, modification, approvisionnement en argent, transfert d'actions, AW Bill, AW-vente, AW-retour, la sélection, la taille, la transition de taille, la couleur, des articles, des estampes, GS-vente;
+                                                                    ITA=Iscriviti vendita, sconto, sconto2, di credito, di completamento, di pagamento, cancellazione, modifica, offerta di moneta, archivi di trasferimento, AW Bill, AW-vendita, AW-ritorno, di selezione, dimensione, formato di transizione, colori, articoli, stampe, GS-vendita;
+                                                                    DES=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe,Geparkt,Wareneingang;
+                                                                    DEA=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe,Geparkt,Wareneingang];
+                                                   OptionString=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input,Parked,Warehouse-Receipt }
+    { 14  ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type;
+                                                              ESP=Tipo línea;
+                                                              FRA=Type ligne;
+                                                              ITA=Tipo riga;
+                                                              DES=Zeilenart;
+                                                              DEA=Zeilenart];
+                                                   OptionCaptionML=[DEU=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort,Stückelung,Aktion,Gutscheinkarte,Zwischensumme,Bestellung;
+                                                                    ENU=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password,Denomination,Campaign,V-Card,Subtotal,Order;
+                                                                    ESP=Cajero, cajero, vendedor, cliente, ref IdNr., Cantidad, precio, descuento%, cantidad2, suma, el servicio, pos., Bar, Schecknr, Número de tarjeta, GSNr, EAN code, WG, descuento de línea, Zahl. mediano,order;
+                                                                    FRA=Caissier, caissier, vendeur, client, ref IDNr., Quantité, prix,% d'escompte, le montant, la somme, le service, pos., Bar, Schecknr, N ° de carte, GSNr, EANCode, GT, discount ligne, Zahl.-moyen,order;
+                                                                    ITA=Cassiere, cassiere, commesso, cliente, ref IdNr., Quantità, prezzo, sconto%, importo, somma, di servizio, pos., Bar, Schecknr, Card No, GSNr, Codice EAN, WG, line convenienti, Zahl.-media,order;
+                                                                    DES=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort,Stückelung,Aktion,Gutscheinkarte,Zwischensumme,Bestellung;
+                                                                    DEA=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort,Stückelung,Aktion,Gutscheinkarte,Zwischensumme,Bestellung];
+                                                   OptionString=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password,Denomination,Campaign,V-Card,Subtotal,Order }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Mode                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

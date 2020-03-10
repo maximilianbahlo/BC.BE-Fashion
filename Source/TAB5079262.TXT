@@ -1,0 +1,524 @@
+﻿OBJECT Table 5079262 Order Correction Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KB;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               CorrectionDoc_GT.GET("Document No.");
+               CorrectionDoc_GT.TESTFIELD(Status,CorrectionDoc_GT.Status::Open);
+               Type := CorrectionDoc_GT.Type;
+               "New Shipment Date" := CorrectionDoc_GT."New Shipment Date";
+             END;
+
+    OnModify=VAR
+               OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+             BEGIN
+               CorrectionDoc_GT.GET("Document No.");
+               CorrectionDoc_GT.TESTFIELD("Posting Date",0D);
+
+               OrderCorrectionMgt_LC.CorrLineTextDelete(Rec);
+             END;
+
+    OnDelete=BEGIN
+               CorrectionDoc_GT.GET("Document No.");
+               CorrectionDoc_GT.TESTFIELD("Posting Date",0D);
+             END;
+
+    CaptionML=[DEU=Korrekturbelegzeile;
+               ENU=Order Correction Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Order Correction Header";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 10  ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                IF Type<>xRec.Type THEN BEGIN
+                                                                  CorrectionDocLine_GT.SETRANGE("Document No.","Document No.");
+                                                                  CorrectionDocLine_GT.SETRANGE(Type,xRec.Type);
+                                                                  IF CorrectionDocLine_GT.FIND('-') THEN
+                                                                    ERROR(Text5079200_G,xRec.Type);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Austauschen,Stornieren,Lieferterminverschiebung,,,,,Auftragstext einfügen;
+                                                                    ENU=Substitute,Cancel,New Shipment Date,,,,,Order Text];
+                                                   OptionString=Substitute,Cancel,New Shipment Date,,,,,Order Text }
+    { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                              BEGIN
+                                                                IF "Item No." <> xRec."Item No." THEN BEGIN
+                                                                  Colour := '';
+                                                                  "Size Run" := '';
+                                                                  Size := '';
+                                                                  "Variant Code" := '';
+                                                                END;
+
+                                                                IF "Item No." = '' THEN
+                                                                  VALIDATE("Substitute Item No.",'');
+
+                                                                IF CurrFieldNo = FIELDNO("Item No.") THEN
+                                                                  GetSingleFashionAttributes(Rec);
+
+                                                                IF Item_LT.GET("Item No.") THEN BEGIN
+                                                                  Description := Item_LT.Description;
+                                                                  "Description 2" := Item_LT."Description 2";
+                                                                  "Item No. 2" := Item_LT."No. 2";
+                                                                END ELSE BEGIN
+                                                                  Description := '';
+                                                                  "Description 2" := '';
+                                                                  "Item No. 2" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 12  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(FIELDNO(Colour));
+                                                                VALIDATE("Substitute Colour",'');   //beterna MTH 06.08.18
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 13  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(FIELDNO("Size Run"));
+                                                                VALIDATE("Substitute Size Run",'');   //beterna MTH 06.08.18
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 14  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(FIELDNO(Size));
+                                                                VALIDATE("Substitute Size",'');   //beterna MTH 06.08.18
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 15  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF ItemVariant_GT.GET("Item No.","Variant Code") THEN BEGIN
+                                                                  Colour := ItemVariant_GT.Colour;
+                                                                  "Size Run" := ItemVariant_GT."Size Run";
+                                                                  Size := ItemVariant_GT.Size;
+                                                                  VerifyFashionAttributes(FIELDNO("Variant Code"));
+                                                                END ELSE BEGIN
+                                                                  "Variant Code" := '';
+                                                                  Colour := '';
+                                                                  "Size Run" := '';
+                                                                  Size:= '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 16  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 20  ;   ;Substitute Item No. ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@1117300000 : Record 27;
+                                                              BEGIN
+                                                                GetSubSingleFashionAttributes(Rec);
+
+                                                                IF "Substitute Item No." = '' THEN BEGIN
+                                                                  "Substitute Colour" := '';
+                                                                  "Substitute Size Run" := '';
+                                                                  "Substitute Size" := '';
+                                                                  "Substitute Variant Code" := '';
+                                                                END;
+
+
+                                                                IF Item_LT.GET("Substitute Item No.") THEN BEGIN
+                                                                  "Substitute Item Description" := Item_LT.Description;
+                                                                  "Substitute Item No. 2" := Item_LT."No. 2";
+                                                                END ELSE BEGIN
+                                                                  "Substitute Item Description" := '';
+                                                                  "Substitute Item No. 2" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersatz Artikelnr.;
+                                                              ENU=Substitute Item No.] }
+    { 21  ;   ;Substitute Colour   ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   OnValidate=BEGIN
+                                                                GetAlternativeVariant(FIELDNO("Substitute Colour"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersatz Farbcode;
+                                                              ENU=Substitute Colour];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 22  ;   ;Substitute Size Run ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   OnValidate=BEGIN
+                                                                GetAlternativeVariant(FIELDNO("Substitute Size Run"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersatz Größengang;
+                                                              ENU=Substitute Size Run] }
+    { 23  ;   ;Substitute Size     ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Substitute Size Run));
+                                                   OnValidate=BEGIN
+                                                                GetAlternativeVariant(FIELDNO("Substitute Size"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersatz Größe;
+                                                              ENU=Substitute Size] }
+    { 25  ;   ;Substitute Variant Code;Code10     ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF ItemVariant_GT.GET("Substitute Item No.","Substitute Variant Code") THEN BEGIN
+                                                                  "Substitute Colour" := ItemVariant_GT.Colour;
+                                                                  "Substitute Size Run" := ItemVariant_GT."Size Run";
+                                                                  "Substitute Size" := ItemVariant_GT.Size;
+                                                                  GetAlternativeVariant(FIELDNO("Substitute Variant Code"));
+                                                                END ELSE BEGIN
+                                                                  "Variant Code" := '';
+                                                                  "Substitute Colour" := '';
+                                                                  "Substitute Size Run" := '';
+                                                                  "Substitute Size" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ersatz Variantencode;
+                                                              ENU=Substitute Variant Code] }
+    { 26  ;   ;Substitute Colour Description;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Substitute Item No.),
+                                                                                                                     Colour Code=FIELD(Substitute Colour)));
+                                                   CaptionML=[DEU=Ersatz Farbbeschreibung;
+                                                              ENU=Substitute Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 27  ;   ;New Shipment Date   ;Date          ;OnValidate=VAR
+                                                                CorrectionDocument_LT@5079200 : Record 5079261;
+                                                              BEGIN
+                                                                CorrectionDocument_LT.GET("Document No.");
+                                                                CorrectionDocument_LT.TESTFIELD(Type,CorrectionDocument_LT.Type::"New Shipment Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Neues Lieferdatum;
+                                                              ENU=New Shipment Date] }
+    { 30  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 31  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 40  ;   ;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                              BEGIN
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                    IF CurrFieldNo = FIELDNO("Item No. 2") THEN
+                                                                      GetSingleFashionAttributes(Rec);
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END ELSE
+                                                                  VALIDATE("Item No.",'');
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              Item_LT.RESET;
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 41  ;   ;Substitute Item No. 2;Code20       ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                              BEGIN
+                                                                IF "Substitute Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Substitute Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Substitute Item No.",Item_LT."No.");
+                                                                    IF CurrFieldNo = FIELDNO("Substitute Item No. 2") THEN
+                                                                      GetSingleFashionAttributes(Rec);
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END ELSE
+                                                                  VALIDATE("Substitute Item No.",'');
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              Item_LT.RESET;
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Substitute Item No. 2",Item_LT."No. 2");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Ersatz Artikelnr. 2;
+                                                              ENU=Substitute Item No. 2] }
+    { 42  ;   ;Substitute Item Description;Text50 ;CaptionML=[DEU=Ersatz Artikelbeschreibung;
+                                                              ENU=Substitute Item Description] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Document No.,Item No.                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CorrectionDoc_GT@5079202 : Record 5079261;
+      CorrectionDocLine_GT@5079201 : Record 5079262;
+      ItemVariant_GT@5079200 : Record 5401;
+      Text5079200_G@5079203 : TextConst 'DEU=Änderung der Art ist nicht möglich, es existieren bereits Zeilen der Art "%1".;ENU=To change type is not possible,because exists lines with type "%1".';
+
+    LOCAL PROCEDURE VerifyFashionAttributes@5079217(CalledByFieldNo_P@5079200 : Integer);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+      ColoursAssigned_LT@5079202 : Record 5079216;
+    BEGIN
+      IF "Item No." = '' THEN
+        EXIT;
+
+      CASE TRUE OF
+        CalledByFieldNo_P IN [FIELDNO("Variant Code")] : BEGIN
+          IF "Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET("Item No.","Variant Code");
+            "Size Run" := ItemVariant_LT."Size Run";
+            Size := ItemVariant_LT.Size;
+            Colour := ItemVariant_LT.Colour;
+            VALIDATE("Size Run");
+            VALIDATE(Size);
+            VALIDATE(Colour);
+          END ELSE BEGIN
+            VALIDATE("Size Run",'');
+            VALIDATE(Size,'');
+            VALIDATE(Colour,'');
+          END;
+        END;
+        (CalledByFieldNo_P = FIELDNO("Size Run")) OR
+        (CalledByFieldNo_P = FIELDNO(Size)) OR
+        (CalledByFieldNo_P = FIELDNO(Colour)) : BEGIN
+          IF ("Size Run" <> '') AND (Size <> '') AND (Colour <> '') THEN BEGIN
+            GetItemVariant(ItemVariant_LT,"Item No.","Size Run",Size,Colour,TRUE);
+            IF ItemVariant_LT.Code <> "Variant Code" THEN
+              VALIDATE("Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF "Variant Code" <> '' THEN
+              VALIDATE("Variant Code",'');
+
+        END;
+      END;
+
+      GetAlternativeVariant(CalledByFieldNo_P);
+    END;
+
+    LOCAL PROCEDURE GetItemVariant@5079216(VAR ItemVariant_PT@5079205 : Record 5401;ItemNo_P@5079204 : Code[20];SizeRunCode_P@5079203 : Code[10];SizeCode_P@5079202 : Code[10];ColourCode_P@5079201 : Code[35];ThrowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAlternativeVariant@5079201(CalledByFieldNo_P@60602 : Integer);
+    VAR
+      ColoursAssigned_LT@60600 : Record 5079216;
+      SizeRunsAssigned_LT@60601 : Record 5079206;
+      ItemVariant_LT@5079202 : Record 5401;
+      CalledBySubstitute_P@60603 : Boolean;
+    BEGIN
+      IF "Substitute Item No." = '' THEN
+        EXIT;
+
+      //beterna MTH 24.09.18...
+      CalledBySubstitute_P := (CalledByFieldNo_P = FIELDNO("Substitute Size Run")) OR
+                              (CalledByFieldNo_P = FIELDNO("Substitute Size")) OR
+                              (CalledByFieldNo_P = FIELDNO("Substitute Colour"));
+      //...beterna CB MTH 24.09.18
+
+      CASE TRUE OF
+        CalledByFieldNo_P IN [FIELDNO("Substitute Variant Code")] : BEGIN
+          IF "Substitute Variant Code" <> '' THEN BEGIN
+            ItemVariant_LT.GET("Substitute Item No.","Substitute Variant Code");
+            "Substitute Size Run" := ItemVariant_LT."Size Run";
+            "Substitute Size" := ItemVariant_LT.Size;
+            "Substitute Colour" := ItemVariant_LT.Colour;
+            VALIDATE("Substitute Size Run");
+            VALIDATE("Substitute Size");
+            VALIDATE("Substitute Colour");
+          END ELSE BEGIN
+            VALIDATE("Substitute Size Run",'');
+            VALIDATE("Substitute Size",'');
+            VALIDATE("Substitute Colour",'');
+          END;
+        END;
+        CalledBySubstitute_P OR
+        (CalledByFieldNo_P = FIELDNO("Size Run")) OR
+        (CalledByFieldNo_P = FIELDNO(Size)) OR
+        (CalledByFieldNo_P = FIELDNO(Colour)) : BEGIN
+
+          IF ("Substitute Colour" = '') OR ("Substitute Size Run" = '') OR ("Substitute Size" = '') THEN BEGIN
+            IF "Substitute Variant Code" <> '' THEN
+              "Substitute Variant Code" := '';
+
+            //beterna MTH 06.08.18...
+            IF NOT CalledBySubstitute_P THEN BEGIN
+              IF Colour <> '' THEN BEGIN
+                IF ColoursAssigned_LT.GET("Substitute Item No.",Colour) THEN
+                  "Substitute Colour" := Colour;
+              END;
+            END;
+
+            IF NOT CalledBySubstitute_P THEN BEGIN
+              IF "Size Run" <> '' THEN BEGIN
+                IF SizeRunsAssigned_LT.GET("Size Run","Substitute Item No.") THEN
+                  "Substitute Size Run" := "Size Run";
+              END;
+            END;
+
+            IF NOT CalledBySubstitute_P THEN BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+              ItemVariant_LT.SETRANGE("Item No.","Substitute Item No.");
+              ItemVariant_LT.SETRANGE("Size Run","Substitute Size Run");
+              ItemVariant_LT.SETRANGE(Colour,"Substitute Colour");
+              ItemVariant_LT.SETRANGE(Size,Size);
+              IF ItemVariant_LT.FINDFIRST THEN
+                VALIDATE("Substitute Size",ItemVariant_LT.Size);
+            END;
+            //...beterna MTH 06.08.18
+          END;
+          IF ("Substitute Size Run" <> '') AND ("Substitute Size" <> '') AND ("Substitute Colour" <> '') THEN BEGIN
+            GetItemVariant(ItemVariant_LT,"Substitute Item No.","Substitute Size Run","Substitute Size","Substitute Colour",TRUE);
+            IF ItemVariant_LT.Code <> "Substitute Variant Code" THEN
+              VALIDATE("Substitute Variant Code",ItemVariant_LT.Code);
+          END ELSE
+            IF "Substitute Variant Code" <> '' THEN
+              VALIDATE("Substitute Variant Code",'');
+
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSingleFashionAttributes@5079203(VAR CorrectionDocumentLine_PT@5079200 : Record 5079262);
+    VAR
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      SizeRunsAssigned_LT@5079203 : Record 5079206;
+      ItemVariant_LT@5079202 : Record 5401;
+      SizesAss_LT@5079201 : Record 5079208;
+    BEGIN
+      IF CorrectionDocumentLine_PT."Item No." = '' THEN
+        EXIT;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Item No.");
+      IF ItemVariant_LT.FIND('-') AND (ItemVariant_LT.NEXT = 0) THEN
+        CorrectionDocumentLine_PT.VALIDATE("Variant Code",ItemVariant_LT.Code)
+      ELSE BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Item No.");
+        IF ColoursAssigned_LT.FIND('-') AND (ColoursAssigned_LT.NEXT = 0) THEN
+          CorrectionDocumentLine_PT.VALIDATE(Colour,ColoursAssigned_LT."Colour Code");
+
+        SizeRunsAssigned_LT.RESET;
+        SizeRunsAssigned_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Item No.");
+        IF SizeRunsAssigned_LT.FIND('-') AND (SizeRunsAssigned_LT.NEXT = 0) THEN BEGIN
+          CorrectionDocumentLine_PT.VALIDATE("Size Run",SizeRunsAssigned_LT."Size Run");
+
+          SizesAss_LT.RESET;
+          SizesAss_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+          IF SizesAss_LT.FIND('-') AND (SizesAss_LT.NEXT = 0) THEN
+            CorrectionDocumentLine_PT.VALIDATE(Size,SizesAss_LT.Size);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSubSingleFashionAttributes@5079202(VAR CorrectionDocumentLine_PT@5079200 : Record 5079262);
+    VAR
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      SizeRunsAssigned_LT@5079203 : Record 5079206;
+      ItemVariant_LT@5079202 : Record 5401;
+      SizesAss_LT@5079201 : Record 5079208;
+    BEGIN
+      IF CorrectionDocumentLine_PT."Item No." = '' THEN
+        EXIT;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Substitute Item No.");
+      IF ItemVariant_LT.FIND('-') AND (ItemVariant_LT.NEXT = 0) THEN
+        CorrectionDocumentLine_PT.VALIDATE("Substitute Variant Code",ItemVariant_LT.Code)
+      ELSE BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Substitute Item No.");
+        IF ColoursAssigned_LT.FIND('-') AND (ColoursAssigned_LT.NEXT = 0) THEN
+          CorrectionDocumentLine_PT.VALIDATE("Substitute Colour",ColoursAssigned_LT."Colour Code");
+
+        SizeRunsAssigned_LT.RESET;
+        SizeRunsAssigned_LT.SETRANGE("Item No.",CorrectionDocumentLine_PT."Substitute Item No.");
+        IF SizeRunsAssigned_LT.FIND('-') AND (SizeRunsAssigned_LT.NEXT = 0) THEN BEGIN
+          CorrectionDocumentLine_PT.VALIDATE("Substitute Size Run",SizeRunsAssigned_LT."Size Run");
+
+          SizesAss_LT.RESET;
+          SizesAss_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+          IF SizesAss_LT.FIND('-') AND (SizesAss_LT.NEXT = 0) THEN
+            CorrectionDocumentLine_PT.VALIDATE("Substitute Size",SizesAss_LT.Size);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+                         Substitute Colour Text => Substitute Colour Description
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
+      beterna MTH 24.09.18 - Umstellung der Varianten-Findefunktionen analog T37
+                           - Anp. Finden der Ersatzvariante
+    }
+    END.
+  }
+}
+

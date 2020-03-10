@@ -1,0 +1,534 @@
+﻿OBJECT Table 5079391 Calculation Regulation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               PriceListLine_GT.RESET;
+               PriceListLine_GT.SETRANGE(PriceListLine_GT."Calculation Model","Calculation Code");
+               IF PriceListLine_GT.FIND('-') THEN
+                 ERROR(Text5079201_G,"Calculation Code",PriceListLine_GT."Price List Code");
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Kalkul.-vorschrift;
+               ENU=Calculation Regulation];
+    LookupPageID=Page5079396;
+    DrillDownPageID=Page5079396;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Calculation Code    ;Code10        ;CaptionML=[DEU=Kalkulationscode;
+                                                              ENU=Calculation Code] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 4   ;   ;Creating Date       ;Date          ;CaptionML=[DEU=Erstellungdatum;
+                                                              ENU=Creating Date] }
+    { 5   ;   ;Currency Exchange Rate;Decimal     ;CaptionML=[DEU=Kurs;
+                                                              ENU=Currency Exchange Rate] }
+    { 6   ;   ;Calculation Type    ;Option        ;CaptionML=[DEU=Kalkulationsart;
+                                                              ENU=Calculation Type];
+                                                   OptionCaptionML=[DEU=Vollzukauf,Eigenfertigung,Lohnveredelung;
+                                                                    ENU=Compl. Purchase,Purchase Work and Material,Purchase Work];
+                                                   OptionString=Compl. Purchase,Purchase Work and Material,Purchase Work }
+    { 100 ;   ;Cost of Material    ;Decimal       ;CaptionML=[DEU=Materialkosten;
+                                                              ENU=Cost of Material] }
+    { 101 ;   ;Cost of Work per Minute;Decimal    ;CaptionML=[DEU=Arbeitskosten pro Minute;
+                                                              ENU=Cost of Work per minute] }
+    { 102 ;   ;Run Time (min)      ;Decimal       ;CaptionML=[DEU=Arbeitszeit (min);
+                                                              ENU=Run Time (min)] }
+    { 110 ;   ;Cost of Work        ;Decimal       ;CaptionML=[DEU=Arbeitskosten;
+                                                              ENU=Cost of Work] }
+    { 610 ;   ;Trader %            ;Decimal       ;CaptionML=[DEU=Händler %;
+                                                              ENU=Trader %] }
+    { 620 ;   ;Insurance %         ;Decimal       ;CaptionML=[DEU=Versicherung %;
+                                                              ENU=Insurance %] }
+    { 630 ;   ;Foreign Transport % ;Decimal       ;CaptionML=[DEU=Transport Ausland %;
+                                                              ENU=Foreign Transport %] }
+    { 640 ;   ;Duty %              ;Decimal       ;CaptionML=[DEU=Zoll %;
+                                                              ENU=Duty %] }
+    { 650 ;   ;Quota (LCY)         ;Decimal       ;CaptionML=[DEU=Quota (MW);
+                                                              ENU=Quota (LCY)] }
+    { 660 ;   ;National Transport %;Decimal       ;CaptionML=[DEU=Transport Inland %;
+                                                              ENU=National Transport %] }
+    { 670 ;   ;Finishing (LCY)     ;Decimal       ;CaptionML=[DEU=Aufbreitung (MW);
+                                                              ENU=Finishing (LCY)] }
+    { 680 ;   ;Other Costs %       ;Decimal       ;CaptionML=[DEU=Sonstige Kosten %;
+                                                              ENU=Other Costs %] }
+    { 681 ;   ;Other Costs Description;Text50     ;CaptionML=[DEU=Sonstige Kosten Text;
+                                                              ENU=Other Costs Description] }
+    { 690 ;   ;Plan Profit Wholesalel %;Decimal   ;CaptionML=[DEU=Gepl. Spanne Großhandel %;
+                                                              ENU=Plan Profit Wholesalel %] }
+    { 700 ;   ;Plan Surcharge Retail %;Decimal    ;CaptionML=[DEU=Gepl. Aufschlag Einzelhandel %;
+                                                              ENU=Plan Surcharge Retail %] }
+    { 710 ;   ;Plan Profit Tetail DIS %>;Decimal  ;CaptionML=[DEU=Gepl. Spanne Großhandel DIS %;
+                                                              ENU=Plan Profit Tetail DIS %>];
+                                                   Description=entfällt }
+    { 720 ;   ;Plan Surcharge Retail DIS %;Decimal;CaptionML=[DEU=Gepl. Aufschlag Einzelh. DIS %;
+                                                              ENU=Plan Surcharge Retail DIS %];
+                                                   Description=entfällt }
+    { 721 ;   ;Control Profit DIS %;Decimal       ;CaptionML=[DEU=Kontroll-Spanne DIS %;
+                                                              ENU=Control Profit DIS %];
+                                                   Description=entfällt }
+    { 730 ;   ;Plan Profit DIS FOB %;Decimal      ;CaptionML=[DEU=Gepl. Spanne DIS FOB %;
+                                                              ENU=Plan Profit DIS FOB %] }
+    { 731 ;   ;Plan Profit DIS Non EU %;Decimal   ;CaptionML=[DEU=Gepl. Spanne DIS Non EU %;
+                                                              ENU=Plan Profit DIS Non EU %] }
+    { 732 ;   ;Plan Profit DIS EU %;Decimal       ;CaptionML=[DEU=Gepl. Spanne DIS EU %;
+                                                              ENU=Plan Profit DIS EU %] }
+    { 740 ;   ;Price Group DIS FOB ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppe DIS FOB;
+                                                              ENU=Price Group DIS FOB] }
+    { 741 ;   ;Price Group DIS Non EU;Code10      ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppe DIS Non EU;
+                                                              ENU=Price Group DIS Non EU] }
+    { 742 ;   ;Price Group DIS EU  ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppe DIS EU;
+                                                              ENU=Price Group DIS EU] }
+  }
+  KEYS
+  {
+    {    ;Calculation Code                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PriceListLine_GT@1117300000 : Record 5079393;
+      Text5079200_G@1117300001 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename is not allowed.';
+      Text5079201_G@1117300002 : TextConst 'DEU=Das Kalkulationsmodell "%1" ist in Preisliste "%2" verwendet, Änderung deshalb unzulässig.;ENU=Calculation model "%1" is used in price list "%2", therefor changing is not allowed.';
+
+    PROCEDURE CalcStep1@1117300001(VAR PriceListLine_PT@1000 : Record 5079393);
+    VAR
+      ItemCat_LT@1117300001 : Record 5722;
+      CalcModel_LT@1002 : Record 5079391;
+      Item_LT@1003 : Record 27;
+      CurrencyExchangeRate_LT@1007 : Record 330;
+      InvPostGroup_LT@1008 : Record 94;
+      TempAmount_L@1117300004 : Decimal;
+    BEGIN
+      WITH PriceListLine_PT DO BEGIN
+        Item_LT.GET(PriceListLine_PT."Item No.");
+        Item_LT.TESTFIELD("Inventory Posting Group");
+        Item_LT.TESTFIELD("Item Category Code");
+        ItemCat_LT.GET(Item_LT."Item Category Code");
+        InvPostGroup_LT.GET(Item_LT."Inventory Posting Group");
+        PriceListLine_PT."Exchange Rate (Planned)" :=0;
+        PriceListLine_PT."Trader %":=0;
+        PriceListLine_PT."Insurance %":=0;
+        PriceListLine_PT."Foreign Transport %":=0;
+        PriceListLine_PT."Duty %":=0;
+        PriceListLine_PT."Quota (LCY)":=0;
+        PriceListLine_PT."National Transport %":=0;
+        PriceListLine_PT."Finishing (LCY)":=0;
+        PriceListLine_PT."Other Costs %":=0;
+        PriceListLine_PT."Other Costs Description":='';
+        PriceListLine_PT."Plan Profit Wholesalel %":=0;
+        PriceListLine_PT."Plan Surcharge Retail %":=0;
+        PriceListLine_PT."Plan Profit Tetail DIS %>":=0;
+        PriceListLine_PT."Plan Surcharge Retail DIS %":=0;
+        PriceListLine_PT."Control Profit DIS %" :=0;
+        PriceListLine_PT."Plan Profit DIS FOB %":=0;
+        PriceListLine_PT."Plan Profit DIS Non EU %" :=0;
+        PriceListLine_PT."Plan Profit DIS EU %":=0;
+
+        PriceListLine_PT."Calculation Type" := 0;
+        IF Item_LT."Routing No." <> '' THEN BEGIN
+          PriceListLine_PT."Cost of Work per Minute" := 0;
+          PriceListLine_PT."Run Time (min)" := 0;
+          PriceListLine_PT."Cost of Work" := 0;
+        END;
+        IF Item_LT."Production BOM No." <> '' THEN
+          PriceListLine_PT."Cost of Material" := 0;
+
+        PriceListLine_PT."Pr. incl. Trader" :=0;
+        PriceListLine_PT."Pr. incl. Trader,Insuranc" :=0;
+        PriceListLine_PT."Pr. incl. Trader,Insur. (LCY)" :=0;
+        PriceListLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)" :=0;
+        PriceListLine_PT."Pr.inc.Trd,Ins,ForTr,Duty(LCY)" :=0;
+        PriceListLine_PT."Pr. in State (LCY)" :=0;
+        PriceListLine_PT."Pr.inState(LCY)inclNat.Trs." :=0;
+        PriceListLine_PT."Pr.inState(LCY)inclNat.Trs.,Fs" :=0;
+        PriceListLine_PT."Landed Cost (LCY)" :=0;
+        PriceListLine_PT."Calc. Reseller Unit Price" :=0;
+        PriceListLine_PT."RdCalc.ResellerUnitPrice" :=0;
+        PriceListLine_PT."Reseller Unit Price" :=0;
+        PriceListLine_PT."Calc. Gross Sales Price" :=0;
+        PriceListLine_PT."Retail rounded Price (smaller)" :=0;
+        PriceListLine_PT."Retail rounded Price" :=0;
+        PriceListLine_PT."Retail rounded Price (bigger)" :=0;
+        PriceListLine_PT."DIS Retail Price" :=0;
+        PriceListLine_PT."DIS Retail/Whole Sale" :=0;
+        PriceListLine_PT."DIS Duty paid" :=0;
+        PriceListLine_PT."DIS Duty paiDIS Duty paid" :=0;
+        PriceListLine_PT."Price 21" :=0;
+        PriceListLine_PT."Calc. DIS FOB" :=0;
+        PriceListLine_PT."Calc. DIS Non EU" :=0;
+        PriceListLine_PT."Calc. DIS EU" :=0;
+        IF PriceListLine_PT."Man. DIS FOB" =0 THEN
+          PriceListLine_PT."DIS FOB" :=0;
+
+        IF PriceListLine_PT."Man. DIS Non EU" =0 THEN
+          PriceListLine_PT."DIS Non EU" :=0;
+
+        IF PriceListLine_PT."Man. DIS EU" =0 THEN
+          PriceListLine_PT."DIS EU" :=0;
+
+        PriceListLine_PT."DIS Non EU" :=0;
+        PriceListLine_PT."DIS EU" :=0;
+
+        PriceListLine_PT."Unit Price incl. Duty" :=0;
+        PriceListLine_PT."Unit Price excl. Duty" :=0;
+
+        PriceListLine_PT."Recalc. Unit Cost (ACY)" :=0;
+        PriceListLine_PT."Recalc. Unit Cost incl. Trader" :=0;
+        PriceListLine_PT."Recalc.UC incl.Trader,Insur." :=0;
+        PriceListLine_PT."Recalc.UC incl.Trdr,Insur(LCY)" :=0;
+        PriceListLine_PT."Rc.UC incl.Trdr,Insur(LCY)F.Tr" :=0;
+        PriceListLine_PT."Rc.UCinclTrdrInsurLCYF.Tr,Duty" :=0;
+        PriceListLine_PT."Recalc. Unit Cost in State" :=0;
+        PriceListLine_PT."Rc.UCinState(LCY),inclNat.Tr." :=0;
+        PriceListLine_PT."Rc.UCinStateLCY,inclNat.Tr.,Fs" :=0;
+        PriceListLine_PT."Recalc. Unit Cost in House" :=0;
+        PriceListLine_PT."Recalc. Price 11" :=0;
+        PriceListLine_PT."Recalc. Resellers Unit Cost" :=0;
+        PriceListLine_PT."Recalc. Whole Sale Profit %" :=0;
+        PriceListLine_PT."Recalc. Price 14" :=0;
+        PriceListLine_PT."Recalc. Price 16" :=0;
+        PriceListLine_PT."Recalc. Price 17" :=0;
+        PriceListLine_PT."Recalc. Price 18" :=0;
+        PriceListLine_PT."Recalc. DIS Duty paid" :=0;
+        PriceListLine_PT."Recalc. DIS Duty unpaid" :=0;
+        PriceListLine_PT."Recalc. Price 21" :=0;
+        PriceListLine_PT."Recalc. Price 22" :=0;
+        PriceListLine_PT."Recalc. Surcharge 1":=0;
+        PriceListLine_PT."Recalc. Surcharge 2":=0;
+        PriceListLine_PT."Recalc. Surcharge 3":=0;
+        PriceListLine_PT."Recalc. Surcharge 4":=0;
+        PriceListLine_PT."Recalc. Surcharge 5":=0;
+        PriceListLine_PT."Recalc. Surcharge 6":=0;
+
+        IF "Calculation Model" = '' THEN BEGIN
+
+        END ELSE BEGIN
+          IF CalcModel_LT.GET("Calculation Model") THEN BEGIN
+            PriceListLine_PT."Currency Code":=CalcModel_LT."Currency Code";
+            PriceListLine_PT."Calculation Type" := CalcModel_LT."Calculation Type";
+            CASE CalcModel_LT."Calculation Type" OF
+              CalcModel_LT."Calculation Type"::"Compl. Purchase":
+                BEGIN
+                  // Berechnung beginnt erst ab "Unit Cost"
+                  PriceListLine_PT."Cost of Material" := 0;
+                  PriceListLine_PT."Cost of Work per Minute" := 0;
+                  PriceListLine_PT."Run Time (min)" := 0;
+                  PriceListLine_PT."Cost of Work" := 0;
+                END;
+              CalcModel_LT."Calculation Type"::"Purchase Work and Material":
+                BEGIN
+                  // Material kommt aus Kalkulationsstückliste
+                  // Leistung kommt aus Arbeitsplan
+                  IF Item_LT."Production BOM No." <> '' THEN BEGIN
+                    PriceListLine_PT."Cost of Material" := CalcCostOfMaterials(PriceListLine_PT."Item No.");
+                    IF "Currency Code" <> '' THEN
+                      PriceListLine_PT."Cost of Material" := CurrencyExchangeRate_LT.ExchangeAmtLCYToFCY(WORKDATE,"Currency Code",
+                                                                                                  PriceListLine_PT."Cost of Material",
+                                                                                                  CalcModel_LT."Currency Exchange Rate");
+                  END;
+                  IF Item_LT."Routing No." <> '' THEN BEGIN
+                    PriceListLine_PT."Cost of Work per Minute" := CalcModel_LT."Cost of Work per Minute";
+                    PriceListLine_PT."Run Time (min)" := CalcCostOfWork(PriceListLine_PT."Item No.");
+                  END;
+                  PriceListLine_PT."Cost of Work" := PriceListLine_PT."Cost of Work per Minute" * PriceListLine_PT."Run Time (min)";
+                  PriceListLine_PT."Direct Unit Cost" := PriceListLine_PT."Cost of Material" + PriceListLine_PT."Cost of Work";
+                END;
+              CalcModel_LT."Calculation Type"::"Purchase Work":
+                BEGIN
+                  // Material kommt aus Kalkulationsstückliste
+                  // Leistung wird eingegeben
+                  IF Item_LT."Production BOM No." <> '' THEN BEGIN
+                    PriceListLine_PT."Cost of Material" := CalcCostOfMaterials(PriceListLine_PT."Item No.");
+                    IF "Currency Code" <> '' THEN
+                      PriceListLine_PT."Cost of Material" := CurrencyExchangeRate_LT.ExchangeAmtLCYToFCY(WORKDATE,"Currency Code",
+                                                                                                   PriceListLine_PT."Cost of Material",
+                                                                                                   CalcModel_LT."Currency Exchange Rate");
+                  END;
+                  IF Item_LT."Routing No." <> '' THEN BEGIN
+                    PriceListLine_PT."Cost of Work per Minute" := CalcModel_LT."Cost of Work per Minute";
+                    PriceListLine_PT."Run Time (min)" := 0;
+                  END;
+                  PriceListLine_PT."Cost of Work" := PriceListLine_PT."Cost of Material" + (PriceListLine_PT."Cost of Work per Minute" *
+                  PriceListLine_PT."Run Time (min)") ;
+                  PriceListLine_PT."Direct Unit Cost" := PriceListLine_PT."Cost of Material" + PriceListLine_PT."Cost of Work";
+                END;
+            END;
+
+            PriceListLine_PT."Exchange Rate (Planned)" := CalcModel_LT."Currency Exchange Rate";
+            PriceListLine_PT."Trader %" := CalcModel_LT."Trader %";
+            PriceListLine_PT."Insurance %" := CalcModel_LT."Insurance %";
+            PriceListLine_PT."Foreign Transport %" := CalcModel_LT."Foreign Transport %";
+            PriceListLine_PT."Duty %" := CalcModel_LT."Duty %";
+            PriceListLine_PT."Quota (LCY)" := CalcModel_LT."Quota (LCY)";
+            PriceListLine_PT."National Transport %" := CalcModel_LT."National Transport %";
+            PriceListLine_PT."Finishing (LCY)" := CalcModel_LT."Finishing (LCY)";
+            PriceListLine_PT."Other Costs %" := CalcModel_LT."Other Costs %";
+            PriceListLine_PT."Other Costs Description" := CalcModel_LT."Other Costs Description";
+            PriceListLine_PT."Plan Profit Wholesalel %" := CalcModel_LT."Plan Profit Wholesalel %";
+            PriceListLine_PT."Plan Surcharge Retail %" := CalcModel_LT."Plan Surcharge Retail %";
+            PriceListLine_PT."Plan Profit Tetail DIS %>" := CalcModel_LT."Plan Profit Tetail DIS %>";
+            PriceListLine_PT."Plan Surcharge Retail DIS %" := CalcModel_LT."Plan Surcharge Retail DIS %";
+            PriceListLine_PT."Control Profit DIS %" := CalcModel_LT."Control Profit DIS %";
+            PriceListLine_PT."Plan Profit DIS FOB %" := CalcModel_LT."Plan Profit DIS FOB %";
+            PriceListLine_PT."Plan Profit DIS Non EU %" := CalcModel_LT."Plan Profit DIS Non EU %";
+            PriceListLine_PT."Plan Profit DIS EU %" := CalcModel_LT."Plan Profit DIS EU %";
+
+            IF PriceListLine_PT."Currency Code" <> CalcModel_LT."Currency Code" THEN
+              PriceListLine_PT."Exchange Rate (Planned)" := 1;
+
+            IF PriceListLine_PT."Direct Unit Cost" <> 0 THEN BEGIN
+              // Ausland
+              PriceListLine_PT."Pr. incl. Trader" := PriceListLine_PT."Direct Unit Cost" * (1 + PriceListLine_PT."Trader %"/100);
+              TempAmount_L := PriceListLine_PT."Direct Unit Cost" * (PriceListLine_PT."Insurance %"/100);
+              PriceListLine_PT."Pr. incl. Trader,Insuranc" := PriceListLine_PT."Pr. incl. Trader" + TempAmount_L;
+              PriceListLine_PT."Pr. incl. Trader,Insur. (LCY)" := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                                                            "Currency Code",
+                                                                                            PriceListLine_PT."Pr. incl. Trader,Insuranc",
+                                                                                            1/PriceListLine_PT."Exchange Rate (Planned)");
+              PriceListLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)" := PriceListLine_PT."Pr. incl. Trader,Insur. (LCY)"
+                                                                  * (1 + PriceListLine_PT."Foreign Transport %"/100);
+              PriceListLine_PT."Pr.inc.Trd,Ins,ForTr,Duty(LCY)" := PriceListLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)"
+                                                                   * (1 + PriceListLine_PT."Duty %"/100);
+              PriceListLine_PT."Pr. in State (LCY)" := PriceListLine_PT."Pr.inc.Trd,Ins,ForTr,Duty(LCY)" + PriceListLine_PT."Quota (LCY)";
+
+              // Inland
+              PriceListLine_PT."Pr.inState(LCY)inclNat.Trs." := PriceListLine_PT."Pr. in State (LCY)" * (1 + PriceListLine_PT."National Transport %"/100);
+              PriceListLine_PT."Pr.inState(LCY)inclNat.Trs.,Fs" := PriceListLine_PT."Pr.inState(LCY)inclNat.Trs." + PriceListLine_PT."Finishing (LCY)";
+
+              TempAmount_L := PriceListLine_PT."Pr. in State (LCY)" * (PriceListLine_PT."Other Costs %"/100);
+              PriceListLine_PT."Landed Cost (LCY)"  := PriceListLine_PT."Pr.inState(LCY)inclNat.Trs.,Fs" + TempAmount_L;
+              PriceListLine_PT."Calc. Reseller Unit Price" := PriceListLine_PT."Landed Cost (LCY)" * 100
+                                                              /(100 - PriceListLine_PT."Plan Profit Wholesalel %");
+              PriceListLine_PT."RdCalc.ResellerUnitPrice" := ROUND(PriceListLine_PT."Landed Cost (LCY)" * 1
+                                                             /(100 - PriceListLine_PT."Plan Profit Wholesalel %")*100,0.1);
+              IF PriceListLine_PT."Man. Calc. Reseller Unit Price" <>0 THEN
+                PriceListLine_PT."Reseller Unit Price" := PriceListLine_PT."Man. Calc. Reseller Unit Price"
+              ELSE
+                PriceListLine_PT."Reseller Unit Price" := PriceListLine_PT."RdCalc.ResellerUnitPrice";
+
+              PriceListLine_PT."Price 21":= CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                                                     "Currency Code",
+                                                                                     PriceListLine_PT."Pr. incl. Trader",
+                                                                                     1/PriceListLine_PT."Exchange Rate (Planned)");
+              PriceListLine_PT."Calc. DIS FOB" := ROUND(PriceListLine_PT."Price 21" * 100
+                                                  /(100 - PriceListLine_PT."Plan Profit DIS FOB %"),0.1);
+              PriceListLine_PT."Calc. DIS Non EU" := ROUND(PriceListLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)" * 100
+                                                     /(100 - PriceListLine_PT."Plan Profit DIS Non EU %"),0.1);
+              PriceListLine_PT."Calc. DIS EU" := ROUND(PriceListLine_PT."Pr. in State (LCY)" * 100
+                                                 /(100 - PriceListLine_PT."Plan Profit DIS EU %"),0.1);
+              PriceListLine_PT."DIS FOB" := PriceListLine_PT."Calc. DIS FOB";
+              PriceListLine_PT."DIS Non EU" := PriceListLine_PT."Calc. DIS Non EU";
+              PriceListLine_PT."DIS EU" := PriceListLine_PT."Calc. DIS EU";
+
+              PriceListLine_PT."Unit Price incl. Duty" := PriceListLine_PT."Landed Cost (LCY)";
+              PriceListLine_PT."Unit Price excl. Duty" := PriceListLine_PT."Landed Cost (LCY)"
+                                                          - (PriceListLine_PT."Pr.inc.Trd,Ins,ForTr,Duty(LCY)"
+                                                             - PriceListLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)");
+
+              // Weiterechnen nach manueller "Händler EK-Preis" -Eingabe
+              CalcStep2(PriceListLine_PT);
+
+              // Rückwärts:
+              CalcRetour(PriceListLine_PT);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcStep2@1117300002(VAR PriceListLine2_PT@1117300000 : Record 5079393);
+    VAR
+      ItemCat_LT@1117300003 : Record 5722;
+      RoundPriceHead_LT@1117300002 : Record 5079235;
+      RoundPriceLine_LT@1117300001 : Record 5079236;
+    BEGIN
+      ItemCat_LT.GET(PriceListLine2_PT."Item Category Code");
+
+      PriceListLine2_PT."Calc. Gross Sales Price" := PriceListLine2_PT."Reseller Unit Price"
+                                                     * (1+PriceListLine2_PT."Plan Surcharge Retail %"/100);
+      PriceListLine2_PT."Retail rounded Price" := RoundPriceHead_LT.GetRoundedPrice(ItemCat_LT."Rounded Prices Code",
+                                                                                    PriceListLine2_PT."Calc. Gross Sales Price");
+      IF PriceListLine2_PT."Retail rounded Price" <>0 THEN BEGIN
+        // kleiner
+        RoundPriceLine_LT.RESET;
+        RoundPriceLine_LT.SETCURRENTKEY(RoundPriceLine_LT."Rounded Price Code",RoundPriceLine_LT."Price On Label");
+        RoundPriceLine_LT.SETFILTER(RoundPriceLine_LT."Price On Label",'<%1',PriceListLine2_PT."Retail rounded Price");
+        IF RoundPriceLine_LT.FIND('+') THEN
+          PriceListLine2_PT."Retail rounded Price (smaller)" := RoundPriceLine_LT."Price On Label"
+        ELSE
+          PriceListLine2_PT."Retail rounded Price (smaller)" := 0;
+
+        // größer
+        RoundPriceLine_LT.SETFILTER(RoundPriceLine_LT."Price On Label",'>%1',PriceListLine2_PT."Retail rounded Price");
+        IF RoundPriceLine_LT.FIND('-') THEN
+          PriceListLine2_PT."Retail rounded Price (bigger)" := RoundPriceLine_LT."Price On Label"
+        ELSE
+          PriceListLine2_PT."Retail rounded Price (bigger)" := 0;
+      END;
+      PriceListLine2_PT."DIS Retail Price" := PriceListLine2_PT."Retail rounded Price"
+                                              /(100 + PriceListLine2_PT."Plan Surcharge Retail DIS %") * 100;
+      PriceListLine2_PT."DIS Retail/Whole Sale" := PriceListLine2_PT."DIS Retail Price"
+                                                   * (100 - PriceListLine2_PT."Plan Profit Tetail DIS %>") / 100;
+      PriceListLine2_PT."DIS Duty paid" := ROUND(PriceListLine2_PT."DIS Retail/Whole Sale",0.1);
+      PriceListLine2_PT."DIS Duty paiDIS Duty paid" := PriceListLine2_PT."DIS Duty paid"
+                                                       /(100+PriceListLine2_PT."Duty %") * 100;
+
+      IF PriceListLine2_PT."Recalc. Gross Sales Price" = 0 THEN
+        PriceListLine2_PT."Recalc. Gross Sales Price" := PriceListLine2_PT."Retail rounded Price";
+
+      IF PriceListLine2_PT."Man. DIS FOB" <> 0 THEN
+        PriceListLine2_PT."DIS FOB" := PriceListLine2_PT."Man. DIS FOB"
+      ELSE
+        PriceListLine2_PT."DIS FOB" := PriceListLine2_PT."Calc. DIS FOB";
+
+      IF PriceListLine2_PT."Man. DIS Non EU" <> 0 THEN
+        PriceListLine2_PT."DIS Non EU":=PriceListLine2_PT."Man. DIS Non EU"
+      ELSE
+        PriceListLine2_PT."DIS Non EU" := PriceListLine2_PT."Calc. DIS Non EU";
+
+      IF PriceListLine2_PT."Man. DIS EU" <> 0 THEN
+        PriceListLine2_PT."DIS EU":=PriceListLine2_PT."Man. DIS EU"
+      ELSE
+        PriceListLine2_PT."DIS EU" := PriceListLine2_PT."Calc. DIS EU";
+
+      // zusätzliche Aufschläge
+      PriceListLine2_PT."Recalc. Surcharge 1" := ROUND(PriceListLine2_PT."Retail rounded Price (smaller)" / PriceListLine2_PT.
+      "Reseller Unit Price" *100 -100,1);
+      PriceListLine2_PT."Recalc. Surcharge 3" := ROUND(PriceListLine2_PT."Retail rounded Price (bigger)" / PriceListLine2_PT.
+      "Reseller Unit Price" *100 -100,1);
+
+
+      PriceListLine2_PT."Recalc. Surcharge 4":= -ROUND(PriceListLine2_PT."Price 21" / PriceListLine2_PT."DIS FOB" *100 -100,1);
+      PriceListLine2_PT."Recalc. Surcharge 5":= -ROUND(PriceListLine2_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)"
+                                                       / PriceListLine2_PT."DIS Non EU" *100 -100,1);
+      PriceListLine2_PT."Recalc. Surcharge 6":= -ROUND(PriceListLine2_PT."Pr. in State (LCY)"
+                                                       / PriceListLine2_PT."DIS EU" *100 -100,1);
+    END;
+
+    PROCEDURE CalcRetour@1117300000(VAR CalcBackLine_PT@1117300000 : Record 5079393);
+    VAR
+      CurrencyExchRate_LT@1117300001 : Record 330;
+    BEGIN
+      WITH CalcBackLine_PT DO BEGIN
+        CalcBackLine_PT."Recalc. Unit Cost (ACY)" :=0;
+        CalcBackLine_PT."Recalc. Unit Cost incl. Trader" :=0;
+        CalcBackLine_PT."Recalc.UC incl.Trader,Insur." :=0;
+        CalcBackLine_PT."Recalc.UC incl.Trdr,Insur(LCY)" :=0;
+        CalcBackLine_PT."Rc.UC incl.Trdr,Insur(LCY)F.Tr" :=0;
+        CalcBackLine_PT."Rc.UCinclTrdrInsurLCYF.Tr,Duty" :=0;
+        CalcBackLine_PT."Recalc. Unit Cost in State" :=0;
+        CalcBackLine_PT."Rc.UCinState(LCY),inclNat.Tr." :=0;
+        CalcBackLine_PT."Rc.UCinStateLCY,inclNat.Tr.,Fs" :=0;
+        CalcBackLine_PT."Recalc. Unit Cost in House" :=0;
+        CalcBackLine_PT."Recalc. Price 11" :=0;
+        CalcBackLine_PT."Recalc. Resellers Unit Cost" :=0;
+        CalcBackLine_PT."Recalc. Whole Sale Profit %" :=0;
+        CalcBackLine_PT."Recalc. Price 14" :=0;
+        CalcBackLine_PT."Recalc. Price 16" :=0;
+        CalcBackLine_PT."Recalc. Price 17" :=0;
+        CalcBackLine_PT."Recalc. Price 18" :=0;
+        CalcBackLine_PT."Recalc. DIS Duty paid" :=0;
+        CalcBackLine_PT."Recalc. DIS Duty unpaid" :=0;
+        CalcBackLine_PT."Recalc. Price 21" :=0;
+        CalcBackLine_PT."Recalc. Price 22" :=0;
+
+        CalcBackLine_PT."Recalc. Resellers Unit Cost" := CalcBackLine_PT."Recalc. Gross Sales Price"
+                                                         /(100+CalcBackLine_PT."Plan Surcharge Retail %") * 100;
+        CalcBackLine_PT."Recalc. Unit Cost in House" := CalcBackLine_PT."Recalc. Resellers Unit Cost"
+                                                        * (100-CalcBackLine_PT."Plan Profit Wholesalel %") / 100;
+        CalcBackLine_PT."Rc.UCinStateLCY,inclNat.Tr.,Fs" := CalcBackLine_PT."Recalc. Unit Cost in House"
+                                                            /(100+CalcBackLine_PT."Other Costs %") * 100;
+        CalcBackLine_PT."Rc.UCinState(LCY),inclNat.Tr." := CalcBackLine_PT."Rc.UCinStateLCY,inclNat.Tr.,Fs"
+                                                        - CalcBackLine_PT."Finishing (LCY)";
+        CalcBackLine_PT."Recalc. Unit Cost in State" := CalcBackLine_PT."Rc.UCinState(LCY),inclNat.Tr."
+                                                        /(100+CalcBackLine_PT."National Transport %") * 100;
+        CalcBackLine_PT."Rc.UCinclTrdrInsurLCYF.Tr,Duty" := CalcBackLine_PT."Recalc. Unit Cost in State"
+                                                         - CalcBackLine_PT."Quota (LCY)";
+        CalcBackLine_PT."Rc.UC incl.Trdr,Insur(LCY)F.Tr" := CalcBackLine_PT."Rc.UCinclTrdrInsurLCYF.Tr,Duty"
+                                                         /(100+CalcBackLine_PT."Duty %") * 100;
+        CalcBackLine_PT."Recalc.UC incl.Trdr,Insur(LCY)" := CalcBackLine_PT."Rc.UC incl.Trdr,Insur(LCY)F.Tr"
+                                                         /(100+CalcBackLine_PT."Foreign Transport %") * 100;
+        CalcBackLine_PT."Recalc.UC incl.Trader,Insur." := CurrencyExchRate_LT.ExchangeAmtLCYToFCY(WORKDATE,
+                                                                                    CalcBackLine_PT."Currency Code",
+                                                                                    CalcBackLine_PT."Recalc.UC incl.Trdr,Insur(LCY)",
+                                                                                    1/CalcBackLine_PT."Exchange Rate (Planned)");
+        CalcBackLine_PT."Recalc. Unit Cost incl. Trader" := CalcBackLine_PT."Recalc.UC incl.Trader,Insur."
+                                                          /(100+CalcBackLine_PT."Insurance %") * 100;
+        CalcBackLine_PT."Recalc. Unit Cost (ACY)" := CalcBackLine_PT."Recalc. Unit Cost incl. Trader"
+                                                  /(100+CalcBackLine_PT."Trader %") * 100;
+
+        CalcBackLine_PT."Recalc. DIS Duty paid" := CalcBackLine_PT."Pr. in State (LCY)" * 100
+                                                /(100-CalcBackLine_PT."Control Profit DIS %");
+        CalcBackLine_PT."Recalc. DIS Duty unpaid" := CalcBackLine_PT."Pr.inc.Trad,Ins.,For.Tr.(LCY)" * 100
+                                                  /(100-CalcBackLine_PT."Control Profit DIS %");
+
+        CalcBackLine_PT."Recalc. Surcharge 2" := ROUND(CalcBackLine_PT."Recalc. Gross Sales Price"
+                                                    / CalcBackLine_PT."Reseller Unit Price" *100 -100,1);
+        // Großhandlesmarge kontrollgerechnet
+        IF "Recalc. Resellers Unit Cost" = 0 THEN
+          CalcBackLine_PT."Recalc. Whole Sale Profit %" := 0
+        ELSE
+          CalcBackLine_PT."Recalc. Whole Sale Profit %" := ROUND(100 - ("Landed Cost (LCY)" / "Recalc. Resellers Unit Cost") * 100);
+      END;
+    END;
+
+    PROCEDURE CalcCostOfWork@1117300003(ItemNo_P@1117300000 : Code[20]) MinutesToWork : Decimal;
+    VAR
+      RoutingHead_LT@1117300001 : Record 99000763;
+      RoutingLine_LT@1117300002 : Record 99000764;
+      ItemTab_LT@1117300003 : Record 27;
+    BEGIN
+      MinutesToWork := 0;
+      IF ItemTab_LT.GET(ItemNo_P) THEN BEGIN
+        IF ItemTab_LT."Routing No." <> '' THEN BEGIN
+          IF RoutingHead_LT.GET(ItemTab_LT."Routing No.") THEN BEGIN
+            RoutingLine_LT.SETRANGE(RoutingLine_LT."Routing No.",RoutingHead_LT."No.");
+            IF RoutingLine_LT.FIND('-') THEN REPEAT
+              MinutesToWork := MinutesToWork  + RoutingLine_LT."Run Time";
+            UNTIL RoutingLine_LT.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcCostOfMaterials@1117300004(ItemNo_P@1117300000 : Code[20]) CostOfMatMW : Decimal;
+    VAR
+      ItemTab_LT@1117300002 : Record 27;
+    BEGIN
+      {
+      CostOfMatMW := 0;
+      IF ItemTab_LT.GET(ItemNo_P) THEN BEGIN
+        IF ModelCalculationHead.GET(ItemTab_LT."No.") THEN BEGIN
+          ModelCalculationHead.CALCFIELDS(ModelCalculationHead."Total BOM Amount (LCY) 1");
+          CostOfMatMW := ModelCalculationHead."Total BOM Amount (LCY) 1";
+        END;
+      END;
+      }
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

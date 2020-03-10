@@ -86,7 +86,7 @@
                            ENU=Specifies the number of not processed Follow Ups.];
                 ApplicationArea=#All;
                 SourceExpr="Open Follow UP";
-                DrillDownPageID=Page5157991;
+                DrillDownPageID=OPP Direct Debit Follow Ups;
                 Image=Message }
 
     { 5157825;1;Group     ;

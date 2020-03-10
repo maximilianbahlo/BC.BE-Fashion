@@ -1,0 +1,153 @@
+﻿OBJECT Codeunit 5053733 POS Tax Free Premier Pass
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.03.18;
+    Time=11:37:00;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+
+            Validate('123456789101213|JOHN|DOE|19790216|250|06BA99999 |140|RUE MALESHERBES|PARIS|305017||');
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PremierPassID_G@50000 : Text;
+      FirstName_G@50001 : Text;
+      LastName_G@50002 : Text;
+      DateOfBirth_G@50003 : Date;
+      CountryOfResidence_G@50004 : Text;
+      PassportNo_G@50005 : Text;
+      Address1_G@50006 : Text;
+      Address2_G@50007 : Text;
+      City_G@50008 : Text;
+      PostCode_G@50009 : Text;
+      RefundMethodID_G@50010 : Text;
+      RefundCode_G@50011 : Text;
+
+    PROCEDURE Validate@50012(Code_G@50000 : Text) : Boolean;
+    VAR
+      Temp_L@50001 : Text;
+      Count_L@50002 : Integer;
+    BEGIN
+
+      WHILE STRPOS(Code_G, GetSeparator) > 0 DO BEGIN
+        Temp_L := COPYSTR(Code_G, 1, STRPOS(Code_G, GetSeparator) - 1);
+        Code_G := COPYSTR(Code_G, STRPOS(Code_G, GetSeparator) + 1);
+        Count_L += 1;
+
+        CASE Count_L OF
+          1: PremierPassID_G := Temp_L;
+          2: FirstName_G := Temp_L;
+          3: LastName_G := Temp_L;
+          4: IF EVALUATE(DateOfBirth_G, COPYSTR(Temp_L, 7, 2) + COPYSTR(Temp_L, 5, 2) + COPYSTR(Temp_L, 1, 4)) THEN;
+          5: CountryOfResidence_G := Temp_L;
+          6: PassportNo_G := Temp_L;
+          7: Address1_G := Temp_L;
+          8: Address2_G := Temp_L;
+          9: City_G := Temp_L;
+          10: PostCode_G := Temp_L;
+          11: RefundMethodID_G := Temp_L;
+          12: RefundCode_G := Temp_L;
+        END;
+      END;
+
+      EXIT(Count_L >= 6);
+    END;
+
+    LOCAL PROCEDURE GetSeparator@50014() : Text;
+    BEGIN
+
+      EXIT('|');
+    END;
+
+    LOCAL PROCEDURE "##################"@50015();
+    BEGIN
+    END;
+
+    PROCEDURE GetPremierPassID@50000() : Text;
+    BEGIN
+
+      EXIT(PremierPassID_G);
+    END;
+
+    PROCEDURE GetFirstName@50001() : Text;
+    BEGIN
+
+      EXIT(FirstName_G);
+    END;
+
+    PROCEDURE GetLastName@50002() : Text;
+    BEGIN
+
+      EXIT(LastName_G);
+    END;
+
+    PROCEDURE GetDateOfBirth@50003() : Date;
+    BEGIN
+
+      EXIT(DateOfBirth_G);
+    END;
+
+    PROCEDURE GetCountryOfResidence@50004() : Text;
+    BEGIN
+
+      EXIT(CountryOfResidence_G);
+    END;
+
+    PROCEDURE GetPassportNo@50005() : Text;
+    BEGIN
+
+      EXIT(PassportNo_G);
+    END;
+
+    PROCEDURE GetAddress1@50006() : Text;
+    BEGIN
+
+      EXIT(Address1_G);
+    END;
+
+    PROCEDURE GetAddress2@50007() : Text;
+    BEGIN
+
+      EXIT(Address2_G);
+    END;
+
+    PROCEDURE GetCity@50008() : Text;
+    BEGIN
+
+      EXIT(City_G);
+    END;
+
+    PROCEDURE GetPostCode@50009() : Text;
+    BEGIN
+
+      EXIT(PostCode_G);
+    END;
+
+    PROCEDURE GetRefundMethodID@50010() : Text;
+    BEGIN
+
+      EXIT(RefundMethodID_G);
+    END;
+
+    PROCEDURE GetRefundCode@50011() : Text;
+    BEGIN
+
+      EXIT(RefundCode_G);
+    END;
+
+    BEGIN
+    {
+
+      TC100184
+    }
+    END.
+  }
+}
+

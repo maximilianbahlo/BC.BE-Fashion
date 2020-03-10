@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
-    Time=12:00:00;
-    Version List=NAVW111.00;
+    Date=17.05.19;
+    Time=11:34:57;
+    Version List=NAVW111.00,FN7.04;
   }
   PROPERTIES
   {
@@ -100,11 +100,21 @@
 
     [External]
     PROCEDURE LookupItem@7(AsmLine@1000 : Record 901);
+    VAR
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 17.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeLookupItem_FN(AsmLine,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 17.05.19
+
       AsmLine.TESTFIELD(Type,AsmLine.Type::Item);
       AsmLine.TESTFIELD("No.");
       GetItem(AsmLine);
-      PAGE.RUNMODAL(PAGE::"Item Card",Item);
+      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
+      Item.OpenItemDetailsPage_FN(Item);  // Fashion
     END;
 
     LOCAL PROCEDURE GetItem@24(AsmLine@1000 : Record 901) : Boolean;
@@ -128,7 +138,16 @@
       Item.SETRANGE("Drop Shipment Filter",FALSE);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupItem_FN@5079200(AsmLine@5079200 : Record 901;VAR IsHandled@5079201 : Boolean);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna CLI 17.05.19 Code-Isolierung: - FN-Event OnBeforeLookupItem_FN angelegt
+                                            - FN-Code in COD
+    }
     END.
   }
 }

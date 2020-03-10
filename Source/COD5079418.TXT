@@ -1,0 +1,161 @@
+﻿OBJECT Codeunit 5079418 Assembly Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=10:11:26;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckUnitCost_FN@5079201(VAR AssemblyHeader_PT@5079200 : Record 900);
+    BEGIN
+      // beterna CLI 26.02.19
+      // Fashion...
+      IF AssemblyHeader_PT."Unit Cost" = 0 THEN
+        AssemblyHeader_PT.UpdateUnitCost;
+
+      AssemblyHeader_PT.TESTFIELD("Unit Cost");
+
+      CheckAssemblyLinesUnitCost_FN(AssemblyHeader_PT);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckAssemblyLinesUnitCost_FN@5079202(AssemblyHeader@5079200 : Record 900);
+    VAR
+      AssemblyLine_LT@5079201 : Record 901;
+      Text001_L@5079202 : TextConst 'DEU=Im Montageauftragszeilen %1 existieren keine Einstandspreise (Artikel %2, Variante %3)!;ENU=In the assembly order lines %1 does not exist Unit Cost (Item %2, %3 Variant)!';
+    BEGIN
+      // beterna CLI 26.02.19
+      // Fashion...
+      AssemblyLine_LT.RESET;
+      AssemblyLine_LT.SETRANGE("Document Type",AssemblyHeader."Document Type");
+      AssemblyLine_LT.SETRANGE("Document No.",AssemblyHeader."No.");
+      AssemblyLine_LT.SETRANGE("Unit Cost",0);
+      IF NOT AssemblyLine_LT.ISEMPTY THEN BEGIN
+        AssemblyLine_LT.FINDFIRST;
+        ERROR(Text001_L,AssemblyLine_LT."Document No.",AssemblyLine_LT."No.",AssemblyLine_LT."Variant Code");
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE OnReplaceAsmLinesFromBOM_FN@5079200(VAR AsmHeader_PT@5079202 : Record 900;VAR TempAssemblyLine_PTT@5079201 : TEMPORARY Record 901;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      FashionSetup_LT@5079203 : Record 5079200;
+      ProductionBOMLine_LT@5079204 : Record 99000772;
+      AssemblyLineManagement_LC@5079205 : Codeunit 905;
+    BEGIN
+      // beterna CLI 09.05.19
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Assembly Order with Produc.Bom" THEN BEGIN
+        IF SetLinkToProductionBOM(AsmHeader_PT,ProductionBOMLine_LT) THEN BEGIN
+          IF ProductionBOMLine_LT.FINDSET THEN BEGIN
+            REPEAT
+              InsertAsmLine(AsmHeader_PT,TempAssemblyLine_PTT,TRUE);
+              AddProductionBOMLine2(AsmHeader_PT,TempAssemblyLine_PTT,TRUE,ProductionBOMLine_LT,FALSE);
+            UNTIL ProductionBOMLine_LT.NEXT <= 0;
+            IsHandled_P := TRUE
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetLinkToProductionBOM@5079203(AssemblyHeader_PT@1001 : Record 900;VAR ProductionBOMLine_PT@1000 : Record 99000772) : Boolean;
+    VAR
+      Item_LT@5079200 : Record 27;
+      ProductionBOMHeader_LT@5079201 : Record 99000771;
+    BEGIN
+      // beterna CLI 09.05.19
+      Item_LT.GET(AssemblyHeader_PT."Item No.");
+
+      ProductionBOMHeader_LT.RESET;
+      ProductionBOMHeader_LT.SETRANGE("Model No.",AssemblyHeader_PT."Item No.");
+      IF ProductionBOMHeader_LT.FINDLAST THEN BEGIN
+        ProductionBOMLine_PT.RESET;
+        ProductionBOMLine_PT.SETRANGE("Production BOM No.",ProductionBOMHeader_LT."No.");
+        ProductionBOMLine_PT.SETRANGE("Base BOM",FALSE);
+        ProductionBOMLine_PT.SETFILTER("Model Variant",AssemblyHeader_PT."Variant Code");
+        EXIT(TRUE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddProductionBOMLine2@5079204(AsmHeader@1004 : Record 900;VAR AssemblyLine@1000 : Record 901;AsmLineRecordIsTemporary@1002 : Boolean;ProductionBOMLine_PT@1001 : Record 99000772;ShowDueDateBeforeWorkDateMessage@1003 : Boolean);
+    VAR
+      DueDateBeforeWorkDateMsgShown@1005 : Boolean;
+      SkipVerificationsThatChangeDatabase@1006 : Boolean;
+      NextLineNo_L@5079204 : Integer;
+    BEGIN
+      // beterna CLI 09.05.19
+      WITH AsmHeader DO BEGIN
+        SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
+        AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
+        AssemblyLine.VALIDATE(Type,ProductionBOMLine_PT.Type);
+        AssemblyLine.VALIDATE("No.",ProductionBOMLine_PT."No.");
+
+        AssemblyLine.VALIDATE("Unit of Measure Code",ProductionBOMLine_PT."Unit of Measure Code");
+        IF AssemblyLine.Type <> AssemblyLine.Type::" " THEN
+          AssemblyLine.VALIDATE(
+            "Quantity per",
+            AssemblyLine.CalcQuantityFromBOM(
+              ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per",1,"Qty. per Unit of Measure",AssemblyLine."Resource Usage Type"));
+        AssemblyLine.VALIDATE(
+          Quantity,
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per",Quantity,"Qty. per Unit of Measure",AssemblyLine."Resource Usage Type"));
+        AssemblyLine.VALIDATE(
+          "Quantity to Consume",
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type,ProductionBOMLine_PT."Quantity per","Quantity to Assemble","Qty. per Unit of Measure",
+            AssemblyLine."Resource Usage Type"));
+        AssemblyLine.ValidateDueDate(AsmHeader,"Starting Date",ShowDueDateBeforeWorkDateMessage);
+        DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WORKDATE) AND ShowDueDateBeforeWorkDateMessage;
+        AssemblyLine.ValidateLeadTimeOffset(
+          AsmHeader,ProductionBOMLine_PT."Lead-Time Offset",NOT DueDateBeforeWorkDateMsgShown AND ShowDueDateBeforeWorkDateMessage);
+        AssemblyLine.Description := ProductionBOMLine_PT.Description;
+        AssemblyLine."Description 2" := "Description 2";
+        IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
+          AssemblyLine.VALIDATE("Variant Code",ProductionBOMLine_PT."Variant Code");
+        AssemblyLine.Position := ProductionBOMLine_PT.Position;
+        AssemblyLine."Position 2" := ProductionBOMLine_PT."Position 2";
+        AssemblyLine."Position 3" := ProductionBOMLine_PT."Position 3";
+        IF "Location Code" <> '' THEN
+          IF AssemblyLine.Type = AssemblyLine.Type::Item THEN
+            AssemblyLine.VALIDATE("Location Code","Location Code");
+
+        AssemblyLine.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAsmLine@11(AsmHeader_PT@1002 : Record 900;VAR AssemblyLine_PT@1001 : Record 901;AsmLineRecordIsTemporary_P@1000 : Boolean);
+    VAR
+      AssemblyLineManagement_LC@5079200 : Codeunit 905;
+    BEGIN
+      // beterna CLI 09.05.19
+      // kopiert aus COD905
+      WITH AsmHeader_PT DO BEGIN
+        AssemblyLine_PT.INIT;
+        AssemblyLine_PT."Document Type" := "Document Type";
+        AssemblyLine_PT."Document No." := "No.";
+        AssemblyLine_PT."Line No." := AssemblyLineManagement_LC.GetNextAsmLineNo(AssemblyLine_PT,AsmLineRecordIsTemporary_P);
+        AssemblyLine_PT.INSERT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 26.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD903 ausgelagert
+      beterna CLI 09.05.19 Code-Isolierung: Fkt. aus COD905 ausgelagert
+    }
+    END.
+  }
+}
+
