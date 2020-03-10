@@ -4,13 +4,14 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN12.00,KBS;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Fertigungsstückliste;
                ENU=Production BOM];
     SourceTable=Table99000771;
+    PopulateAllFields=Yes;
     PageType=ListPlus;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Stückliste;
                                 ENU=New,Process,Report,Prod. BOM];
@@ -47,6 +48,7 @@
                       RunObject=Page 99000800;
                       RunPageLink=Production BOM No.=FIELD(No.);
                       Promoted=Yes;
+                      Visible=FALSE;
                       Image=BOMVersions;
                       PromotedCategory=Process }
       { 10      ;2   ;Action    ;
@@ -56,6 +58,7 @@
                                  ENU=View a list of all versions and items and the used quantity per item of a production BOM. You can use the matrix to compare different production BOM versions concerning the used items per version.];
                       ApplicationArea=#Manufacturing;
                       Promoted=Yes;
+                      Visible=FALSE;
                       Image=ProdBOMMatrixPerVersion;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -82,6 +85,26 @@
                                  CLEAR(ProdBOMWhereUsed);
                                END;
                                 }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Detailstückliste;
+                                 ENU=Detail BOM];
+                      Description=FN;
+                      RunObject=Page 5079428;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BOM;
+                      PromotedCategory=Process }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Farbvarianten;
+                                 ENU=Colour Variants];
+                      Description=FN;
+                      RunObject=Page 5079284;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CopyDimensions;
+                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 23      ;1   ;ActionGroup;
@@ -127,6 +150,12 @@
                              END;
                               }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Model No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Model No. 2" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Fertigungsstückliste an.;
                            ENU=Specifies a description for the production BOM.];
@@ -138,6 +167,12 @@
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Season }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Fertigungsstückliste an.;
@@ -155,7 +190,8 @@
                 ToolTipML=[DEU=Gibt die Versionsnummernserie an, auf die sich die Fertigungsstücklistenversionen beziehen.;
                            ENU=Specifies the version number series that the production BOM versions refer to.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr="Version Nos." }
+                SourceExpr="Version Nos.";
+                Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Aktive Version;
@@ -193,6 +229,23 @@
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
+    { 5079205;1;Part      ;
+                SubPageLink=No.=FIELD(Model No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079206;1;Part      ;
+                SubPageLink=Item No.=FIELD(Model No.);
+                PagePartID=Page5232579;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079207;1;Part      ;
+                SubPageLink=No.=FIELD(Model No.);
+                PagePartID=Page5232577;
+                Visible=TRUE;
+                PartType=Page }
+
     { 1900383207;1;Part   ;
                 ApplicationArea=#RecordLinks;
                 Visible=FALSE;
@@ -221,6 +274,9 @@
     END;
 
     BEGIN
+    {
+      beterna CB MTH 07.08.18 KBS "PopulateAllFields" = Yes -> damit bei Anlage über Artikel die entsprechende Felder vorbelegt sind
+    }
     END.
   }
 }

@@ -1,0 +1,52 @@
+﻿OBJECT Report 5079461 FASHION FREIER REPORT 1
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FASHION FREIER REPORT 1;
+               ENU=FASHION FREIER REPORT 1];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 3182;    ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnPreDataItem=VAR
+                               Text001_L@1117300003 : TextConst 'DEU="Posten    ";ENU=Entries';
+                               Text002_L@1117300002 : TextConst 'DEU="Lagerorte ";ENU="Locations "';
+                               Text003_L@1117300001 : TextConst 'DEU=Kreditoren;ENU="Vendors   "';
+                               Text004_L@1117300000 : TextConst 'DEU="Errichte OUT SLSRPT ";ENU=Create OUT SLSRPT';
+                             BEGIN
+                             END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

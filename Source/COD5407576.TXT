@@ -1,0 +1,65 @@
+﻿OBJECT Codeunit 5407576 DotNet_XmlNode_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=11:07:11;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXmlNode@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+
+    PROCEDURE GetXmlNode@5079202(VAR DotNetXmlNode2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    BEGIN
+      DotNetXmlNode2 := DotNetXmlNode;
+    END;
+
+    PROCEDURE SetXmlNode@5079203(DotNetXmlNode2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    BEGIN
+      DotNetXmlNode := DotNetXmlNode2;
+    END;
+
+    PROCEDURE InnerText@5079205() : Text;
+    BEGIN
+      EXIT(DotNetXmlNode.InnerText);
+    END;
+
+    PROCEDURE IsDotNetNull@5079208() : Boolean;
+    BEGIN
+      EXIT(ISNULL(DotNetXmlNode));
+    END;
+
+    PROCEDURE SelectSingleNode@5079201(VAR DotNet_XmlNode@5079201 : Codeunit 5407576;VAR DotNet_XmlNamespaceManager@5079204 : Codeunit 5407578;XPath@5079200 : Text);
+    VAR
+      DotNetXmlNode@5079202 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      DotNetXmlNamespaceManager@5079203 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
+    BEGIN
+      DotNet_XmlNamespaceManager.GetXmlNamespaceManager(DotNetXmlNamespaceManager);
+      DotNetXmlNode := DotNetXmlNode.SelectSingleNode(XPath,DotNetXmlNamespaceManager);
+      DotNet_XmlNode.SetXmlNode(DotNetXmlNode);
+    END;
+
+    PROCEDURE GetNamedItem@5079200(Attribute@5079200 : Text;VAR DotNet_XmlAttribute@5079202 : Codeunit 5407581);
+    VAR
+      DotNetXmlAttribute@5079201 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttribute";
+    BEGIN
+      DotNetXmlAttribute := DotNetXmlNode.Attributes.GetNamedItem(Attribute);
+      DotNet_XmlAttribute.SetXmlAttribute(DotNetXmlAttribute);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 07.05.19 - angelegt
+    }
+    END.
+  }
+}
+

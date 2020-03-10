@@ -1,0 +1,61 @@
+﻿OBJECT Codeunit 5138699 Phys. Invt. Order-Post Funct.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.07.19;
+    Time=14:15:36;
+    Version List=FN14.00,INV,KONSI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE UpdatePhysInventoryManagement@5079204(PhysInvtOrderHeader_PT@5079200 : Record 5875;PstdPhysInvtOrderHdr_PT@5079202 : Record 5879);
+    VAR
+      PhysInventoryMgt_LC@5079203 : Codeunit 5407530;
+      PhysInventoryManagement_LT@5079201 : Record 5407531;
+    BEGIN
+      // beterna SKe 19.07.2019
+      // Inventurterminverwaltung aktualisieren
+      IF PhysInvtOrderHeader_PT."Created by Phys. Inv. Mgt." THEN BEGIN
+        PhysInventoryManagement_LT.RESET;
+        PhysInventoryManagement_LT.SETRANGE("Document No.",PstdPhysInvtOrderHdr_PT."Pre-Assigned No.");
+        IF PhysInventoryManagement_LT.FINDSET THEN BEGIN
+          PhysInventoryManagement_LT."Phys. Inventory Posted" := TRUE;
+          PhysInventoryManagement_LT."Posted Document No." := PstdPhysInvtOrderHdr_PT."No.";  // BEDAV SF 22.04.15
+          PhysInventoryManagement_LT.MODIFY;
+          PhysInventoryMgt_LC.ArchivePhysInventoryDate(PhysInventoryManagement_LT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcDifferenceValue@5079202(PhysInvtOrderHeader_PT@5079201 : Record 5875;PstdPhysInvtOrderHdr_PT@5079200 : Record 5879);
+    VAR
+      PstPhysInvOrderLine_LT@5079203 : Record 5880;
+      PhysInventoryManagement_LT@5079202 : Record 5407531;
+    BEGIN
+      // beterna SKe 19.07.2019
+      // Differenzbetrag berechnen
+      PstPhysInvOrderLine_LT.RESET;
+      PstPhysInvOrderLine_LT.SETRANGE("Document No.",PstdPhysInvtOrderHdr_PT."No.");
+      PstPhysInvOrderLine_LT.CALCSUMS("Cost Amount");
+      IF PstPhysInvOrderLine_LT."Cost Amount" < 0 THEN
+        PstdPhysInvtOrderHdr_PT."Difference Value" := ABS(PstPhysInvOrderLine_LT."Cost Amount")
+      ELSE
+        PstdPhysInvtOrderHdr_PT."Difference Value" := 0;
+      PstdPhysInvtOrderHdr_PT.MODIFY;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 19.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

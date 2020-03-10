@@ -1,0 +1,40 @@
+﻿OBJECT Page 5232614 Brand Picture Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Markenbild;
+               ENU=Brand Picture];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5079226;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                Name=Picture;
+                SourceExpr=Picture;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 05.07.17 Control Picture: ShowCation = No (#948)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,30 @@
+﻿OBJECT Codeunit 5232560 Service Item Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=10:24:43;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeValidateVendorItemNo_FN@5079200(VAR ServiceItemLine_PT@5079202 : Record 5901);
+    BEGIN
+      ServiceItemLine_PT."Vendor Item No." := UPPERCASE(ServiceItemLine_PT."Vendor Item No.");   // Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.08.19 Objekt angelegt, Code-Isolierung: FN-Code aus TAB5901 "Service Item Line" in COD5232560 ausgelagert
+    }
+    END.
+  }
+}
+

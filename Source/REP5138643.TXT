@@ -1,0 +1,146 @@
+﻿OBJECT Report 5138643 BOM Selector
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stücklisten Sortierer;
+               ENU=BOM Selector];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   Canceled_G := TRUE;
+                 END;
+
+  }
+  DATASET
+  {
+    { 4952;    ;DataItem;                    ;
+               DataItemTable=Table99000771;
+               DataItemTableView=SORTING(No.);
+               OnAfterGetRecord=BEGIN
+                                  IF ProductionBOMHeaderNo_G <> '' THEN
+                                    Canceled_G := FALSE;
+                                  CurrReport.BREAK;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1119402009;2;Field  ;
+                  CaptionML=[DEU=Stückliste;
+                             ENU=BOM];
+                  SourceExpr=ProductionBOMHeaderNo_G;
+                  TableRelation="Production BOM Header";
+                  OnValidate=BEGIN
+                               IF NOT ProductionBOMHeader_GT.GET(ProductionBOMHeaderNo_G)  THEN BEGIN
+                                 ProductionBOMHeaderNo_G := '';
+                                 CLEAR(ProductionBOMHeader_GT);
+                               END ELSE
+                                 ProductionBOMHeader_GT.SETRANGE("No.",ProductionBOMHeaderNo_G);
+                             END;
+                              }
+
+      { 1119402006;2;Field  ;
+                  CaptionML=[DEU=Modell;
+                             ENU=Style];
+                  SourceExpr=ProductionBOMHeader_GT."Model No.";
+                  Editable=FALSE }
+
+      { 1119402004;2;Field  ;
+                  CaptionML=[DEU=Größengangfilter;
+                             ENU=Size Run Filter];
+                  SourceExpr=SizeRunFilterText_G;
+                  TableRelation="Size Runs Total";
+                  OnValidate=BEGIN
+                               IF SizeRunFilterText_G <> '' THEN
+                                 ProductionBOMHeader_GT.SETFILTER("Model Size Run Filter",SizeRunFilterText_G);
+                             END;
+                              }
+
+      { 1119402002;2;Field  ;
+                  CaptionML=[DEU=Größenfilter;
+                             ENU=Size Filter];
+                  SourceExpr=SizeFilterText_G;
+                  TableRelation="Sizes Total";
+                  OnValidate=BEGIN
+                               IF SizeFilterText_G <> '' THEN
+                                 ProductionBOMHeader_GT.SETFILTER("Model Size Filter",SizeFilterText_G);
+                             END;
+                              }
+
+      { 1119402000;2;Field  ;
+                  CaptionML=[DEU=Farbfilter;
+                             ENU=Colour Filter];
+                  SourceExpr=ColourFilterText_G;
+                  TableRelation=Colour;
+                  OnValidate=BEGIN
+                               IF ColourFilterText_G <> '' THEN
+                                 ProductionBOMHeader_GT.SETFILTER("Model Colour Filter",ColourFilterText_G);
+                             END;
+                              }
+
+      { 1119402008;2;Field  ;
+                  CaptionML=[DEU=Bechreibung;
+                             ENU=Description];
+                  SourceExpr=ProductionBOMHeader_GT.Description;
+                  Editable=FALSE }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ProductionBOMHeader_GT@1119402001 : Record 99000771;
+      ProductionBOMHeaderNo_G@1119402000 : Code[20];
+      Canceled_G@1119402002 : Boolean;
+      SizeRunFilterText_G@1119402003 : Text[30];
+      SizeFilterText_G@1119402004 : Text[30];
+      ColourFilterText_G@1119402005 : Text[30];
+
+    PROCEDURE IfCanceled@1119402000(VAR Canceled_P@1119402000 : Boolean);
+    BEGIN
+      Canceled_P := Canceled_G;
+    END;
+
+    PROCEDURE SetRecord@1140001(VAR ProductionBOMHeader_P@1140000 : Record 99000771);
+    BEGIN
+      // BEDAV USC 24.06.16...
+      ProductionBOMHeader_P.GET(ProductionBOMHeader_GT."No.");
+      ProductionBOMHeader_P."Model Size Run Filter" := ProductionBOMHeader_GT."Model Size Run Filter";
+      ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
+      ProductionBOMHeader_P."Model Colour Filter" := ProductionBOMHeader_GT."Model Colour Filter";
+      // statt: ProductionBOMHeader_P.COPYFILTERS(ProductionBOMHeader_GT);
+      // ...BEDAV USC 24.06.16
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 24.06.16 Ticket 712 ▄bergabe der Filterwerte korrigiert
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

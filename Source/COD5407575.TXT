@@ -1,0 +1,42 @@
+﻿OBJECT Codeunit 5407575 DotNet_Color_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.04.19;
+    Time=08:42:46;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetColor@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Color";
+
+    PROCEDURE GetColor@5079203(VAR DotNetColor2@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Color");
+    BEGIN
+      DotNetColor2 := DotNetColor;
+    END;
+
+    PROCEDURE SetColor@5079204(DotNetColor2@5079200 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Color");
+    BEGIN
+      DotNetColor := DotNetColor2;
+    END;
+
+    PROCEDURE FromArgb@5079202(A@5079200 : Integer;R@5079201 : Integer;G@5079202 : Integer;B@5079203 : Integer);
+    BEGIN
+      DotNetColor := DotNetColor.FromArgb(A,R,G,B);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 25.04.19 - angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,737 @@
+﻿OBJECT Codeunit 5079437 Sales-Post Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.19;
+    Time=15:48:35;
+    Version List=FN14.00,BC,EDI,FK,IC,KONSI,WHS;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 110=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CallSalesPostWithSupressedCommit@5079208(VAR SalesHeader_PT@5079200 : Record 36);
+    VAR
+      SalesPost_LC@5079207 : Codeunit 80;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // Buchung CU 80 ohne COMMIT.
+      SalesPost_LC.SetSuppressCommit(TRUE);
+      SalesPost_LC.RUN(SalesHeader_PT);
+    END;
+
+    PROCEDURE FilterEmptySalesLines@5079200(VAR SalesLine_PT@5079200 : Record 37;SalesHeader_PT@5079201 : Record 36);
+    VAR
+      FashionSetup_LT@5079202 : Record 5079200;
+    BEGIN
+      // beterna SKe 15.04.2019 aus CU 80
+      // Leere Zeilen abfiltern im Verkauf
+      // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
+      //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
+      FashionSetup_LT.GET;
+      IF (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order)
+        AND (NOT SalesHeader_PT.Receive) AND (SalesHeader_PT.Ship) AND (NOT SalesHeader_PT.Invoice) AND
+        FashionSetup_LT."Filter empty lines (Sales)" AND (NOT TextLinesExisting_FN(SalesHeader_PT))
+      THEN
+        SalesLine_PT.SETFILTER("Qty. to Ship",'<>%1',0);
+    END;
+
+    PROCEDURE TextLinesExisting_FN@5079204(SalesHeader_LP@5079200 : Record 36) : Boolean;
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+    BEGIN
+      // beterna SKe 15.04.2019 aus CU 80
+      // Prüft, ob Textzeile im Beleg enthalten ist
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_LP."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_LP."No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::" ");
+      EXIT(NOT SalesLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE BeforeInsertShptHeaderFromSalesHeader_FN@5079203(VAR SalesShptHeader_PT@5079200 : Record 110;SalesHeader_PT@5079201 : Record 36);
+    BEGIN
+      // beterna USC 01.02.2018
+      SalesShptHeader_PT."Invoice Discount Calculation" := SalesHeader_PT."Invoice Discount Calculation";
+      SalesShptHeader_PT."Invoice Discount Value" := SalesHeader_PT."Invoice Discount Value";
+
+      SalesShptHeader_PT."Shipped Not Invoiced" := TRUE;
+    END;
+
+    PROCEDURE FillFNFieldsInPostItemJnlLine_FN@5079202(VAR ItemJournalLine_PT@5079200 : Record 83;SalesLine_PT@5079201 : Record 37);
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in PostItemJnlLine(). Ausgelagert aus CU80: statt "QtyToBeInvoiced" mit -"Invoiced Quantity".
+      WITH ItemJournalLine_PT DO BEGIN
+        IF "Invoiced Quantity" <> 0 THEN BEGIN
+          "Realized Gross Sales Price (L." := SalesLine_PT."Realized Gross Sales Price (L.";
+
+          IF "Invoiced Quantity" > 0 THEN
+            "Discount Amount Gross (LCY)" := SalesLine_PT."Discount Amount Gross (LCY)" / SalesLine_PT.Quantity * "Invoiced Quantity"  // BEDAV FD 03.08.15
+          ELSE
+            "Discount Amount Gross (LCY)" := - (SalesLine_PT."Discount Amount Gross (LCY)" / SalesLine_PT.Quantity * "Invoiced Quantity");  // BEDAV FD 03.08.15;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertPurchRcptLine_FN@5079205(PurchRcptHeader_PT@5079202 : Record 120;PurchOrderLine_PT@5079201 : Record 39;VAR PurchRcptLine_PT@5079200 : Record 121);
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in InsertPurchRcptLine().
+      WITH PurchRcptLine_PT DO BEGIN
+        IF Quantity <> 0 THEN BEGIN
+          "Item Charge Base Amount" := ROUND(PurchOrderLine_PT."Line Amount" / PurchOrderLine_PT.Quantity * Quantity);
+        END;
+        "Currency Code Normal" := PurchRcptHeader_PT."Currency Code";
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertPurchRcptHeader_FN@5079206(PurchaseHeader_PT@5079202 : Record 38;SalesHeader_PT@5079201 : Record 36;VAR PurchRcptHeader_PT@5079200 : Record 120);
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in InsertPurchRcptHeader().
+      WITH PurchRcptHeader_PT DO BEGIN
+        "Received Not Invoiced" := TRUE;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertReturnReceiptLine_FN@5079207(VAR ReturnRcptLine_PT@5079202 : Record 6661;ReturnRcptHeader_PT@5079201 : Record 6660;SalesLine_PT@5079200 : Record 37);
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in InsertReturnReceiptLine().
+      ReturnRcptLine_PT."Currency Code Normal" := ReturnRcptHeader_PT."Currency Code";
+    END;
+
+    PROCEDURE FillFNFieldsInInsertShipmentLine_FN@5079209(VAR SalesShipmentLine_PT@5079200 : Record 111;SalesShipmentHeader_PT@5079201 : Record 110;SalesLine_PT@5079202 : Record 37;PostedWhseShipmentLine_PT@5079204 : Record 7323);
+    VAR
+      SalesLine_LT@5079203 : Record 37;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in InsertShipmentLine().
+      SalesShipmentLine_PT."Currency Code Normal" := SalesShipmentHeader_PT."Currency Code";
+      SalesShipmentLine_PT."Amount (LCY)" := CalcAmountLCYSalesShptLine_FN(SalesLine_PT,SalesShipmentLine_PT);
+
+      // Da in CU 80 der Amount angepasst wird, wird die ursprüngliche Sales Line verwendet. Ersetzt ehemalige SaveSalesLine_GTT-Programmierung.
+      SalesLine_LT.GET(SalesLine_PT."Document Type", SalesLine_PT."Document No.", SalesLine_PT."Line No.");
+      SalesShipmentLine_PT.Amount := CalcAmountSalesShptLine_FN(SalesLine_LT,SalesShipmentLine_PT);  // BEDAV SF 22.02.16
+
+      SalesShipmentLine_PT."Posted Whs. Shipm. No." := PostedWhseShipmentLine_PT."No.";
+      SalesShipmentLine_PT."Posted Whs. Shipm. Line No." := PostedWhseShipmentLine_PT."Line No.";
+    END;
+
+    PROCEDURE CalcAmountLCYSalesShptLine_FN@5079210(SalesLine_PT@5079201 : Record 37;SalesShipmentLine_PT@5079200 : Record 111) : Decimal;
+    VAR
+      UnitPriceLCY_L@5079202 : Decimal;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // aus CU 80
+      UnitPriceLCY_L := 0;
+      IF SalesLine_PT.Quantity <> 0 THEN
+        UnitPriceLCY_L := SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity;
+
+      EXIT(ROUND(UnitPriceLCY_L * SalesShipmentLine_PT.Quantity));
+    END;
+
+    PROCEDURE CalcAmountSalesShptLine_FN@5079212(SalesLine_PT@5079201 : Record 37;SalesShipmentLine_PT@5079200 : Record 111) : Decimal;
+    VAR
+      UnitPriceLCY_L@5079202 : Decimal;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // aus CU 80 - Fashion BEDAV SF 22.02.16
+      UnitPriceLCY_L := 0;
+      IF SalesLine_PT.Quantity <> 0 THEN
+        UnitPriceLCY_L := SalesLine_PT.Amount / SalesLine_PT.Quantity;
+
+      EXIT(ROUND(UnitPriceLCY_L * SalesShipmentLine_PT.Quantity));
+    END;
+
+    PROCEDURE FillFNFieldsInCreatePrepaymentLines_FN@5079211(VAR TempPrepmtSalesLine_PT@5079202 : TEMPORARY Record 37;VAR TempSalesLine_PT@5079201 : TEMPORARY Record 37;SalesHeader_PT@5079200 : Record 36);
+    BEGIN
+      // beterna SKe 25.04.2019
+      // FN-Felder füllen in CreatePrepaymentLines().
+      WITH TempSalesLine_PT DO BEGIN
+        IF NOT SalesHeader_PT."Compress Prepayment" THEN BEGIN
+          TempPrepmtSalesLine_PT.Description := Description;
+          TempPrepmtSalesLine_PT."Description 2" := "Description 2";
+          TempPrepmtSalesLine_PT."No. 2" := "No. 2";
+          TempPrepmtSalesLine_PT."Variant Code" := "Variant Code";
+          TempPrepmtSalesLine_PT."Size Run" := "Size Run";
+          TempPrepmtSalesLine_PT.Size := Size;
+          TempPrepmtSalesLine_PT.Colour := Colour;
+          TempPrepmtSalesLine_PT."Colour Description" := "Colour Description";
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertPrepaymentInfoSalesLine@5079213(VAR TempPrepmtSalesLine_PT@5079207 : TEMPORARY Record 37;VAR TempSalesLine_PT@5079206 : TEMPORARY Record 37;SalesHeader_PT@5079205 : Record 36);
+    VAR
+      SalesShipmentHeader_LT@5079204 : Record 110;
+      SalesInvoiceHeader_LT@5079203 : Record 112;
+      Language_LT@5079202 : Record 8;
+      InsertedFreeTextLine_L@5079200 : Boolean;
+      WindowsLanguage_L@5079201 : Integer;
+      NextLineNo_L@5079208 : Integer;
+      Text001_1031_L@5079212 : TextConst 'DEU=abzü▒glich Vorauszahlungsrechnung;ENU=Order No. %1 (%2):';
+      Text001_1033_L@5079211 : TextConst 'DEU=less prepayment invoice';
+      Text002_1031_L@5079210 : TextConst 'DEU=Vorauszahlungsrechnungsnr. %1;ENU="ENU=Order No. %1 (%2):"';
+      Text002_1033_L@5079209 : TextConst 'DEU=prepayment invoice no. %1';
+    BEGIN
+      // beterna SKe 25.04.2019
+      // Fügt eine extra Zeile mit Vorauszahlungsrechnungsnr. vor der ersten Prepayment Sales Line ein.
+      // Ausgelagert aus COD80. Original BEDAV SF 16.03.16.
+      WITH TempSalesLine_PT DO BEGIN
+        IF NOT InsertedFreeTextLine_L THEN BEGIN
+          WindowsLanguage_L := Language_LT.GetLanguageID(SalesHeader_PT."Language Code");
+          TempPrepmtSalesLine_PT.INIT;
+          TempPrepmtSalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
+          TempPrepmtSalesLine_PT."Document No." := SalesHeader_PT."No.";
+          TempPrepmtSalesLine_PT."Line No." := NextLineNo_L;
+          NextLineNo_L := NextLineNo_L + 10000;
+          TempPrepmtSalesLine_PT."System-Created Entry" := TRUE;
+          CASE WindowsLanguage_L OF
+            1031: //DEU
+              TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text001_1031_L);
+            1033: //ENU
+              TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text001_1033_L);
+            ELSE
+              TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text001_1033_L);
+          END;
+          TempPrepmtSalesLine_PT.INSERT;
+
+          // wenn eindeutig, dann auch die Vorauszahlungsrechnung!
+          IF "Shipment No." <> '' THEN BEGIN
+            IF SalesShipmentHeader_LT.GET("Shipment No.") AND (SalesShipmentHeader_LT."Order No." <> '') THEN BEGIN
+              SalesInvoiceHeader_LT.RESET;
+              SalesInvoiceHeader_LT.SETCURRENTKEY("Prepayment Order No.","Prepayment Invoice");
+              SalesInvoiceHeader_LT.SETRANGE("Prepayment Invoice",TRUE);
+              SalesInvoiceHeader_LT.SETRANGE("Prepayment Order No.",SalesShipmentHeader_LT."Order No.");
+              IF SalesInvoiceHeader_LT.FINDFIRST AND (SalesInvoiceHeader_LT.NEXT = 0) THEN BEGIN
+                TempPrepmtSalesLine_PT.INIT;
+                TempPrepmtSalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
+                TempPrepmtSalesLine_PT."Document No." := SalesHeader_PT."No.";
+                TempPrepmtSalesLine_PT."Line No." := NextLineNo_L;
+                NextLineNo_L := NextLineNo_L + 10000;
+                TempPrepmtSalesLine_PT."System-Created Entry" := TRUE;
+                CASE WindowsLanguage_L OF
+                  1031: //DEU
+                    TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text002_1031_L,SalesInvoiceHeader_LT."No.");
+                  1033: //ENU
+                    TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text002_1033_L,SalesInvoiceHeader_LT."No.");
+                  ELSE
+                    TempPrepmtSalesLine_PT.Description := STRSUBSTNO(Text002_1033_L,SalesInvoiceHeader_LT."No.");
+                END;
+                TempPrepmtSalesLine_PT.INSERT;
+              END;
+            END;
+          END;
+          InsertedFreeTextLine_L := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInitAssocItemJnlLine_FN@5079219(VAR ItemJournalLine_PT@5079203 : Record 83;PurchaseHeader_PT@5079202 : Record 38;PurchaseLine_PT@5079201 : Record 39);
+    BEGIN
+      // beterna SKe 25.04.2019
+      // FN-Felder füllen in InitAssocItemJnlLine().
+      WITH ItemJournalLine_PT DO BEGIN
+          //"Product Group Code" := PurchaseLine_PT."Product Group Code";  // beterna CLI 09.12.2018
+        Colour := PurchaseLine_PT.Colour;
+        "Statistic Colour Code" := PurchaseLine_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+        "Size Run" := PurchaseLine_PT."Size Run";
+        Size := PurchaseLine_PT.Size;
+        "Ident Numbers Type" := PurchaseLine_PT."Ident Numbers Type";
+        "Gross Sales Price (LCY)" := PurchaseLine_PT."Gross Sales Price (LCY)";
+        "Valuation Price" := ItemJournalLine_PT."Gross Sales Price (LCY)";
+        "Label Price (LCY)" := PurchaseLine_PT."Label Price (LCY)";
+        "EAN-Code" := PurchaseLine_PT."EAN-Code";
+        Season := PurchaseLine_PT.Season;
+        "Order Season" := PurchaseLine_PT."Order Season";
+        Brand := PurchaseLine_PT.Brand;
+        Division := PurchaseLine_PT.Division;
+        "Main Waregroup" := PurchaseLine_PT."Main Waregroup";
+        "Campaign No." := PurchaseLine_PT."Campaign No.";
+        "Label Type" := PurchaseLine_PT."Label Type";
+        "Vendor Item No." := PurchaseLine_PT."Vendor Item No.";
+        "Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
+        "Source Document No." := PurchaseLine_PT."Document No.";
+        "Source Purchaser Code" := PurchaseHeader_PT."Purchaser Code";
+        "Order Type (fix)" := PurchaseLine_PT."Order Type (fix)";
+        "Order Type (variable)" := PurchaseLine_PT."Order Type (variable)";
+        "Purchase Type" := PurchaseLine_PT."Purchase Type";
+        "Sales Zone" := PurchaseLine_PT."Sales Zone";
+        FDim1 := PurchaseLine_PT.FDim1;
+        FDim2 := PurchaseLine_PT.FDim2;
+        FDim3 := PurchaseLine_PT.FDim3;
+        FDim4 := PurchaseLine_PT.FDim4;
+        FDim5 := PurchaseLine_PT.FDim5;
+        FDim6 := PurchaseLine_PT.FDim6;
+        FDim7 := PurchaseLine_PT.FDim7;
+        FDim8 := PurchaseLine_PT.FDim8;
+        FDim9 := PurchaseLine_PT.FDim9;
+        FDim10 := PurchaseLine_PT.FDim10;
+        "VAT Bus. Posting Gr. (Price)" := PurchaseLine_PT."VAT Bus. Posting Group";
+      END;
+    END;
+
+    PROCEDURE CheckSalesCrMemoCreation@5079215(VAR SalesHeader_PT@5079201 : Record 36;VAR ReturnReceiptHeader_PT@5079200 : Record 6660);
+    BEGIN
+      // beterna SKe 25.04.2019
+      // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
+      WITH SalesHeader_PT DO BEGIN
+        IF ("Document Type" = "Document Type"::"Return Order") AND
+            Receive AND
+            NOT Invoice
+        THEN
+          CreateSalesCrMemo_FN(ReturnReceiptHeader_PT);
+      END;
+    END;
+
+    PROCEDURE CreateSalesCrMemo_FN@5079223(ReturnRecHeader_PT@5079206 : Record 6660);
+    VAR
+      SalesHeader_LT@5079205 : Record 36;
+      ReturnRecLine_LT@5079203 : Record 6661;
+      SalesGetReceipts_LC@5079204 : Codeunit 6638;
+      Text001_L@5079207 : TextConst 'DEU=Verkaufsgutschrift %1 erstellt.;ENU=Sales Credit Memo %1 created.';
+      SalesPost_LC@5079201 : Codeunit 80;
+      Notification_L@5079200 : Notification;
+    BEGIN
+      // beterna SKe 25.04.2019
+      // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
+      IF ReturnRecHeader_PT."IC Source No." <> '' THEN
+        EXIT;
+
+      SalesHeader_LT.RESET;
+      SalesHeader_LT.INIT;
+      SalesHeader_LT."Document Type" := SalesHeader_LT."Document Type"::"Credit Memo";
+      SalesHeader_LT."No." := '';
+      SalesHeader_LT.INSERT(TRUE);
+
+      SalesHeader_LT.VALIDATE("Posting Date",ReturnRecHeader_PT."Posting Date");
+      SalesHeader_LT.VALIDATE("Sell-to Customer No.",ReturnRecHeader_PT."Sell-to Customer No.");
+      SalesHeader_LT.VALIDATE("Currency Code",ReturnRecHeader_PT."Currency Code");
+      SalesHeader_LT.VALIDATE("Currency Factor",ReturnRecHeader_PT."Currency Factor");
+
+      SalesHeader_LT."Sell-to Customer Name" := ReturnRecHeader_PT."Sell-to Customer Name";
+      SalesHeader_LT."Sell-to Customer Name 2" := ReturnRecHeader_PT."Sell-to Customer Name 2";
+      SalesHeader_LT."Sell-to Address" := ReturnRecHeader_PT."Sell-to Address";
+      SalesHeader_LT."Sell-to Address 2" := ReturnRecHeader_PT."Sell-to Address 2";
+      SalesHeader_LT."Sell-to City" := ReturnRecHeader_PT."Sell-to City";
+      SalesHeader_LT."Sell-to Contact" := ReturnRecHeader_PT."Sell-to Contact";
+      SalesHeader_LT."Sell-to Post Code" := ReturnRecHeader_PT."Sell-to Post Code";
+      SalesHeader_LT."Sell-to County" := ReturnRecHeader_PT."Sell-to County";
+      SalesHeader_LT."Sell-to Country/Region Code" := ReturnRecHeader_PT."Sell-to Country/Region Code";
+      SalesHeader_LT."External Document No." := ReturnRecHeader_PT."External Document No.";
+      SalesHeader_LT.MODIFY;
+
+      ReturnRecLine_LT.RESET;
+      ReturnRecLine_LT.SETRANGE("Document No.",ReturnRecHeader_PT."No.");
+      ReturnRecLine_LT.SETFILTER("Return Qty. Rcd. Not Invd.",'<>%1',0);
+      IF ReturnRecLine_LT.FIND('-') THEN BEGIN
+        CLEAR(SalesGetReceipts_LC);
+        SalesGetReceipts_LC.SetSalesHeader(SalesHeader_LT);
+        SalesGetReceipts_LC.CreateInvLines(ReturnRecLine_LT);
+
+        Notification_L.MESSAGE := STRSUBSTNO(Text001_L, SalesHeader_LT."No.");
+        Notification_L.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+        Notification_L.SEND;
+      END;
+    END;
+
+    PROCEDURE ArchiveSalesDocumentOnDelete@5079214(VAR SalesHeader_PT@5079204 : Record 36;VAR SkipDelete_P@5079201 : Boolean);
+    VAR
+      ArchiveManagement_LC@5079202 : Codeunit 5063;
+      SalesSetup_LT@5079200 : Record 311;
+    BEGIN
+      // beterna SKe 29.04.2019
+      // Archivieren von Verkaufsauftrag/Verkaufsreklamation beim Löschen der Belege
+      IF SkipDelete_P THEN
+        EXIT;
+
+      SalesSetup_LT.GET;
+
+      WITH SalesHeader_PT DO BEGIN
+        IF (SalesSetup_LT."Archive Orders" OR SalesSetup_LT."Archive Return Orders") AND
+            ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])  // BEDAV THK 26.03.14
+        THEN
+          ArchiveManagement_LC.StoreSalesDocument(SalesHeader_PT,FALSE);
+      END;
+    END;
+
+    PROCEDURE SetEverythingInvoicedBeforeFinalizePosting@5079216(VAR EverythingInvoiced_P@5079200 : Boolean);
+    BEGIN
+      // beterna SKe 29.04.2019
+      // ausgelagert aus CU80
+      EverythingInvoiced_P := FALSE;
+    END;
+
+    PROCEDURE FillFNFieldsInCopyFromSalesLine@5079217(VAR ItemJnlLine_PT@5079202 : Record 83;SalesLine_PT@5079201 : Record 37);
+    VAR
+      BEWarehouseSetup_LT@5079200 : Record 5232650;
+    BEGIN
+      // beterna SKe 06.05.2019
+      // FN-Felder füllen in InitAssocItemJnlLine().
+      BEWarehouseSetup_LT.GET;
+      IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
+        WITH ItemJnlLine_PT DO BEGIN
+          "Whse. Source Type" := DATABASE::"Sales Line";
+          "Whse. Source Subtype" := SalesLine_PT."Document Type";
+          "Whse. Source No." := SalesLine_PT."Document No.";
+          "Whse. Source Line No." := SalesLine_PT."Line No.";
+          "Whse. Source Subline No." := 0;
+          CASE SalesLine_PT."Document Type" OF
+            SalesLine_PT."Document Type"::Order :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Order";
+            SalesLine_PT."Document Type"::Invoice :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Invoice";
+            SalesLine_PT."Document Type"::"Credit Memo" :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Credit Memo";
+            SalesLine_PT."Document Type"::"Return Order" :
+              "Whse. Source Document" := "Whse. Source Document"::"S. Return Order";
+          END;
+          "Whse. Source Code" := SalesLine_PT."Sell-to Customer No.";
+        END;
+      END;
+    END;
+
+    PROCEDURE EDIExportAfterSalesPost_FN@5079218(VAR SalesHeader_PT@5079201 : Record 36;SalesShptHdrNo_P@5079200 : Code[20];SalesInvHdrNo_P@5079205 : Code[20];SalesCrMemoHdrNo_P@5079204 : Code[20]);
+    VAR
+      EDIExportHandler_LT@5079203 : Record 5407710;
+      EDIExportMgt_LT@5079202 : Codeunit 5407707;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
+      // BEDAV CZ 20.04.16 ...
+      IF (SalesShptHdrNo_P <> '') AND NOT SalesHeader_PT.Invoice THEN    // Nicht bei Buchung VK-Rechnung/VK-Gutschrift
+        EDIExportMgt_LT.CreateEdiExportHandlerEntry(DATABASE::"Sales Shipment Header",0,SalesShptHdrNo_P,EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
+      // ... BEDAV CZ 20.04.16
+
+      // BEDAV BL 20.05.2016 ...
+      IF NOT SalesHeader_PT."Transfer Customer" THEN BEGIN
+        IF SalesHeader_PT.Invoice AND (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::Order,SalesHeader_PT."Document Type"::Invoice]) THEN
+          EDIExportMgt_LT.CreateEdiExportHandlerEntry(DATABASE::"Sales Invoice Header",0,SalesInvHdrNo_P,EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
+        IF SalesHeader_PT.Invoice AND (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::"Return Order",SalesHeader_PT."Document Type"::"Credit Memo"]) THEN
+          EDIExportMgt_LT.CreateEdiExportHandlerEntry(DATABASE::"Sales Cr.Memo Header",0,SalesCrMemoHdrNo_P,EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
+      END;
+      // ...BEDAV BL 20.05.2016
+    END;
+
+    PROCEDURE WebshopOnAfterSalesPost_FN@5079220(SalesHeader_PT@5079207 : Record 36;SalesInvHdrNo_P@5079206 : Code[20];RetRcpHdrNo_P@5079205 : Code[20];SalesCrMemoHdrNo_P@5079204 : Code[20]);
+    VAR
+      SalesInvoiceHeader_LT@5079203 : Record 112;
+      SalesCrMemoHeader_LT@5079202 : Record 114;
+      ReturnReceiptHeader_LT@5079201 : Record 6660;
+      WebshopMgt_LC@5079200 : Codeunit 5407541;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // Webshopbelege (Historie) nach Sales Post erstellen.
+      // BEDAV BC SF 11.09.15...
+      CLEAR(WebshopMgt_LC);
+      IF SalesInvHdrNo_P <> '' THEN BEGIN
+        SalesInvoiceHeader_LT.GET(SalesInvHdrNo_P);
+        WebshopMgt_LC.InsertHistoricalSalesInvoiceHeader(SalesInvoiceHeader_LT);
+      END;
+      // ...BEDAV BC SF 11.09.15
+
+      // BEDAV BC SF 17.04.15...
+      CLEAR(WebshopMgt_LC);
+      IF RetRcpHdrNo_P <> '' THEN BEGIN
+        ReturnReceiptHeader_LT.GET(RetRcpHdrNo_P);
+        WebshopMgt_LC.InsertHistoricalReturnReceiptHeader(ReturnReceiptHeader_LT);
+      END;
+
+      CLEAR(WebshopMgt_LC);
+      IF SalesCrMemoHdrNo_P <> '' THEN BEGIN
+        SalesCrMemoHeader_LT.GET(SalesCrMemoHdrNo_P);
+        WebshopMgt_LC.InsertHistoricalCreditMemoHeader(SalesCrMemoHeader_LT);
+      END;
+      // ...BEDAV BC SF 17.04.15
+    END;
+
+    PROCEDURE CheckBeforeSalesPost_FN@5079222(SalesHeader_PT@5079200 : Record 36);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Umlagerungsdebitor nur für Auftrag und Reklamation.;ENU=Transfercustomer only for Order and Return Order.';
+      SalesHeaderFunctions_LC@5079202 : Codeunit 5079400;
+    BEGIN
+      WITH SalesHeader_PT DO BEGIN
+        CheckAgent_FN(SalesHeader_PT);
+        CheckReturnReason_FN(SalesHeader_PT);
+
+        // BEDAV SF 26.02.16...
+        IF ("Document Type" = "Document Type"::Invoice) AND "Need Freight Cost Check" THEN BEGIN
+          TESTFIELD("Freight Cost Checked",TRUE);
+        END;
+        // ...BEDAV SF 26.02.16
+
+        // TransferCustomer
+        IF "Transfer Customer" THEN BEGIN
+          IF NOT ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"]) THEN
+            ERROR(Text001_L);
+        END;
+        SalesHeaderFunctions_LC.CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader_PT);  // BEDAV FL 23.02.16
+      END;
+    END;
+
+    PROCEDURE CheckAgent_FN@5079225(SalesHeader_PT@5079200 : Record 36);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+      Text001_L@5079202 : TextConst 'DEU=Im Beleg %1 existiert Artikelzeile (%2) ohne Vertreterzuweisung.;ENU=In Document %1 exists line %2 without agent.';
+    BEGIN
+      // Prüfen, ob in allen Zeilen ein Vertreter angegeben ist.
+      EXIT;
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETFILTER("No.",'<>%1','');
+      SalesLine_LT.SETRANGE("Agent No.",'');
+      IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
+        SalesLine_LT.FINDFIRST;
+        ERROR(Text001_L,SalesHeader_PT."No.",SalesLine_LT."Line No.");
+      END;
+    END;
+
+    PROCEDURE CheckReturnReason_FN@5079224(SalesHeader_PT@5079200 : Record 36);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+      Text001_L@5079202 : TextConst 'DEU=Es existieren noch Artikelzeilen ohne Reklamationsgrund.;ENU=Lines are existing without return reason code.';
+      FashionSetup_LT@5079203 : Record 5079200;
+    BEGIN
+      // Prüfen, ob in allen Zeilen ein Reklacode angegeben ist.
+      IF NOT (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::"Return Order",
+                                                 SalesHeader_PT."Document Type"::"Credit Memo"])
+      THEN
+        EXIT;
+
+      FashionSetup_LT.GET;
+      IF NOT FashionSetup_LT."Check Sales Doc. Ret. Reason" THEN
+        EXIT;
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETFILTER("No.",'<>%1','');
+      SalesLine_LT.SETFILTER("Return Reason Code",'=%1','');
+      IF NOT SalesLine_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE BeforeInsertInvLineFromSalesLine_FN@5079230(VAR SalesInvLine_PT@5079200 : Record 113;SalesInvHeader_PT@5079201 : Record 112;SalesLine_PT@5079203 : Record 37);
+    VAR
+      SalesShptLine_LT@5079202 : Record 111;
+    BEGIN
+      // beterna CLI 14.05.19...
+      // statt:
+      // // beterna USC 01.02.2018
+      // // FN Felder füllen in Sales Inv Line
+      // WITH SalesInvLine_PT DO BEGIN
+      //  "Currency Code" := SalesInvHeader_PT."Currency Code";
+      //
+      //  // BEDAV USC 29.12.16 (#801)...
+      //  // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
+      //  IF ("Shipment No." = '') AND
+      //      ("Shipment Line No." = 0) AND
+      //      (SalesLine_PT."Return Receipt No." = '') AND
+      //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND  // Fashion IC (wg. Sachkontenrechnung)
+      //      (SalesLine_PT."Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
+      //  THEN BEGIN
+      //    IF SalesShptLine_LT.GET("Shipment No.","Shipment Line No.") THEN BEGIN
+      //      "Shipment No." := SalesShptLine_LT."Document No.";
+      //      "Shipment Line No." := SalesShptLine_LT."Line No.";
+      //    END;
+      //  END;
+      //  // ...BEDAV USC 29.12.16 (#801)
+      // END;
+
+      WITH SalesLine_PT DO BEGIN
+        SalesInvLine_PT."Currency Code" := SalesInvHeader_PT."Currency Code";
+
+        // BEDAV USC 29.12.16 (#801)...
+        // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
+        IF (SalesInvLine_PT."Shipment No." = '') AND
+            (SalesInvLine_PT."Shipment Line No." = 0) AND
+            ("Return Receipt No." = '') AND
+            (Type = Type::Item) AND  // Fashion IC (wg. Sachkontenrechnung)
+            ("Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
+        THEN BEGIN
+          IF SalesShptLine_LT.GET("Shipment No.","Shipment Line No.") THEN BEGIN
+            SalesInvLine_PT."Shipment No." := SalesShptLine_LT."Document No.";
+            SalesInvLine_PT."Shipment Line No." := SalesShptLine_LT."Line No.";
+          END;
+        END;
+        // ...BEDAV USC 29.12.16 (#801)
+      END;
+      // ...beterna CLI 14.05.19
+    END;
+
+    PROCEDURE BeforeInsertCrMemoLineFromSalesLine_FN@5079229(VAR SalesCrMemoLine_PT@5079202 : Record 115;SalesCrMemoHeader_PT@5079201 : Record 114;SalesLine_PT@5079200 : Record 37);
+    VAR
+      ReturnRcptLine_LT@5079203 : Record 6661;
+    BEGIN
+      // beterna USC 01.02.2018
+      // FN Felder füllen in Sales Cr. Memo Line
+      WITH SalesCrMemoLine_PT DO BEGIN
+        // BEDAV USC 29.12.16 (#797)...
+        IF ("Return Receipt No." = '') AND
+          ("Return Receipt Line No." = 0) AND
+          (SalesLine_PT."Shipment No." = '') AND
+          (SalesLine_PT.Type = SalesLine_PT.Type::Item)  // Fashion IC (wg. Sachkontenrechnung)
+        THEN BEGIN
+          IF ReturnRcptLine_LT.GET(SalesLine_PT."Return Receipt No.",SalesLine_PT."Return Receipt Line No.") THEN BEGIN
+            "Return Receipt No." := ReturnRcptLine_LT."Document No.";
+            "Return Receipt Line No." := ReturnRcptLine_LT."Line No.";
+          END;
+        END;
+        // ...BEDAV USC 29.12.16 (#797)
+      END;
+    END;
+
+    PROCEDURE SetShippedNotInvoicedOnSalesShptHeader@5079221(SalesInvHdrNo_P@5079200 : Code[20]);
+    VAR
+      SalesInvoiceHeader_LT@5079201 : Record 112;
+      SalesInvoiceLine_LT@5079202 : Record 113;
+      SalesShipmentHeader_LTT@5079203 : TEMPORARY Record 110;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // "Shipped Not Invoiced" auf Verkaufslieferung setzen
+      IF SalesInvHdrNo_P <> '' THEN
+        SalesInvoiceHeader_LT.GET(SalesInvHdrNo_P)
+      ELSE
+        EXIT;
+
+      SalesInvoiceLine_LT.RESET;
+      SalesInvoiceLine_LT.SETRANGE("Document No.",SalesInvoiceHeader_LT."No.");
+      SalesInvoiceLine_LT.SETFILTER("Shipment No.",'<>%1','');
+      IF SalesInvoiceLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT SalesShipmentHeader_LTT.GET(SalesInvoiceLine_LT."Shipment No.") THEN BEGIN
+            SalesShipmentHeader_LTT.INIT;
+            SalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
+            SalesShipmentHeader_LTT.INSERT;
+          END;
+        UNTIL SalesInvoiceLine_LT.NEXT = 0;
+        ModifySalesShpmtHeaders_FN(SalesShipmentHeader_LTT);
+      END;
+    END;
+
+    LOCAL PROCEDURE ModifySalesShpmtHeaders_FN@5079228(VAR SalesShipmentHeader_PTT@5079200 : TEMPORARY Record 110);
+    VAR
+      SalesShptLine_LT@5079201 : Record 111;
+      SalesShptHeader_LT@5079202 : Record 110;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // "Shipped Not Invoiced" auf Verkaufslieferung setzen
+      SalesShipmentHeader_PTT.RESET;
+      IF SalesShipmentHeader_PTT.FINDSET THEN BEGIN
+        REPEAT
+          SalesShptLine_LT.RESET;
+          SalesShptLine_LT.SETRANGE("Document No.",SalesShipmentHeader_PTT."No.");
+          SalesShptLine_LT.SETFILTER("Qty. Shipped Not Invoiced",'<>%1',0);
+          IF SalesShptLine_LT.ISEMPTY THEN BEGIN
+            SalesShptHeader_LT.GET(SalesShipmentHeader_PTT."No.");
+            IF SalesShptHeader_LT."Shipped Not Invoiced" THEN BEGIN
+              SalesShptHeader_LT.LOCKTABLE;
+              SalesShptHeader_LT."Shipped Not Invoiced" := FALSE;
+              SalesShptHeader_LT.MODIFY;
+            END;
+          END;
+        UNTIL SalesShipmentHeader_PTT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateICOutboxTransaction@5079201(VAR SalesHeader@5079211 : Record 36;VAR SalesShipmentHeader@5079210 : Record 110;VAR SalesInvoiceHeader@5079209 : Record 112;VAR SalesCrMemoHeader@5079208 : Record 114;WhseShip@5079201 : Boolean);
+    VAR
+      ICPostingMgt_LC@5079200 : Codeunit 5232605;
+      Text001_L@5079202 : TextConst 'DEU=IC wird für direkte Verkaufsauftragsbuchung (lief./fakt.) nicht unterstützt. Die Buchung muss über einen Warenausgang erfolgen.;ENU=Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
+    BEGIN
+      // beterna SKe 26.06.2019
+      // IC Outbox Transactions erstellen
+      WITH SalesHeader DO BEGIN
+        IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
+          // IC für direkte Verkaufsauftragsbuchung (lief./fakt.) wird nicht unterstützt.
+          IF "Sell-to IC Partner Code" <> '' THEN BEGIN
+            IF Ship AND Invoice AND (NOT WhseShip) AND ("Document Type" = "Document Type"::Order) THEN BEGIN
+              ERROR(Text001_L);
+            END;
+          END;
+          IF Ship AND NOT WhseShip THEN // VK-Lieferung ohne WA
+            ICPostingMgt_LC.CreateSalesShpmtTrans(SalesShipmentHeader);
+          IF Invoice THEN
+            ICPostingMgt_LC.CreateSalesInvoiceTrans(SalesInvoiceHeader);
+        END;
+        IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
+          IF Invoice THEN
+            ICPostingMgt_LC.CreateSalesCrMemoTrans(SalesCrMemoHeader);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckICSourceNo@5079226(VAR SalesHeader_PT@5079201 : Record 36);
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=''%1'' muss einen Wert enthalten in ''%2'' ''%3''. Prüfen Sie, ob die Intercompany-Eingangstransaktion für Belegnr. ''%4'' im IC-Mandant ''%5'' verarbeitet wurde.;ENU=''%1'' cannot be empty in ''%2'' ''%3''. Please check if the IC inbox transaction for document no. ''%4'' has been processed in the attached IC company ''%5''.';
+      ICPartner_LT@5079202 : Record 413;
+    BEGIN
+      // beterna SKe 26.06.2019
+      // IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox
+      WITH SalesHeader_PT DO BEGIN
+        IF ("Sell-to IC Partner Code" <> '') AND ("Document Type" = "Document Type"::Order) THEN BEGIN
+          IF "IC Source No." = '' THEN BEGIN
+            ICPartner_LT.GET("Sell-to IC Partner Code");
+            ERROR(Text001_L,SalesHeader_PT.FIELDCAPTION("IC Source No."),
+                            SalesHeader_PT.TABLECAPTION,
+                            SalesHeader_PT."No.",
+                            SalesHeader_PT."No.",
+                            ICPartner_LT."Inbox Details");
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeactivateSendICDocument@5079227(VAR SalesHeader@5079202 : Record 36;VAR ModifyHeader@5079201 : Boolean;VAR IsHandled@5079200 : Boolean);
+    VAR
+      ICSetup_LT@5079203 : Record 5232605;
+    BEGIN
+      // beterna SKe 26.06.2019
+      // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
+      IF ICSetup_LT.GET THEN BEGIN
+        IsHandled := ICSetup_LT."Use Fashion IC";
+      END ELSE BEGIN
+        IsHandled := FALSE;
+      END;
+    END;
+
+    PROCEDURE DeactivateUpdateHandledICInboxTransaction@5079231(VAR SalesHeader@5079202 : Record 36;VAR IsHandled@5079200 : Boolean);
+    VAR
+      ICSetup_LT@5079201 : Record 5232605;
+    BEGIN
+      // beterna SKe 26.06.2019
+      // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
+      IF ICSetup_LT.GET THEN BEGIN
+        IsHandled := ICSetup_LT."Use Fashion IC";
+      END ELSE BEGIN
+        IsHandled := FALSE;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 15.04.2019 - erstellt (#11605).
+      beterna SKe 15.04.2019 - UpdateShippedNotInvoicedOnSalesShptHeader().
+      beterna SKe 24.04.2019 - FillFNFieldsInPostItemJnlLine_FN(), FillFNFieldsInInsertPurchRcptLine_FN(), InsertPurchRcptHeader().
+                             - FillFNFieldsInInsertReturnReceiptLine_FN(), SetSuppressCommit_FN(), FillFNFieldsInInsertShipmentLine_FN()
+      beterna SKe 29.04.2019 - iveSalesDocumentOnDelete().
+      beterna CLI 14.05.2019 - FN-Ticket #1312 in Fkt. "BeforeInsertInvLineFromSalesLine_FN" eingearbeitet
+      beterna KWE 26.07.2019 - CheckBeforeSalesPost_FN() SalesHeaderFunctions_LC verwendet
+    }
+    END.
+  }
+}
+

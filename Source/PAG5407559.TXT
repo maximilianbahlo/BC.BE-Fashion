@@ -1,0 +1,225 @@
+﻿OBJECT Page 5407559 Webshop Channel
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,BC,FK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopkanal;
+               ENU=Webshop Channel];
+    SourceTable=Table5407543;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079232 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079231 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Details;
+                                 ENU=&Locationgroup] }
+      { 5079230 ;2   ;Action    ;
+                      CaptionML=[DEU=Zugeordnete Dateianhangstypen;
+                                 ENU=Attachment Types Assigned];
+                      RunObject=Page 5407577;
+                      RunPageLink=Source Type=CONST(5407543),
+                                  Source Code 1=FIELD(Code),
+                                  Destination Type=CONST(5138719);
+                      Image=Track }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=DEU=Zugeordnete Sprachen;
+                      RunObject=Page 5407577;
+                      RunPageLink=Source Type=CONST(5407543),
+                                  Source Code 1=FIELD(Code),
+                                  Destination Type=CONST(8);
+                      Image=Track }
+      { 5079228 ;2   ;Action    ;
+                      CaptionML=[DEU=Zugeordnete Länder Einrichtungen;
+                                 ENU=Assigned Webshop Country Setup];
+                      RunObject=Page 5407596;
+                      RunPageLink=Source Type=CONST(5407543),
+                                  Source Code 1=FIELD(Code),
+                                  Destination Type=CONST(9);
+                      Image=Track }
+      { 5079227 ;2   ;Action    ;
+                      CaptionML=[DEU=Zugeordnete Webshop Zeilenarten;
+                                 ENU=Ass. Webshop Line Types];
+                      RunObject=Page 5407577;
+                      RunPageLink=Source Type=CONST(5407543),
+                                  Source Code 1=FIELD(Code),
+                                  Destination Type=CONST(5407559);
+                      Image=Track }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlarten;
+                                 ENU=Payment Types];
+                      RunObject=Page 5407591;
+                      RunPageLink=Webshop Channel Code=FIELD(Code);
+                      Image=Payment }
+      { 5079225 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verfügbarkeit;
+                                 ENU=Availability];
+                      Image=Sales }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=Verfügbarkeiten;
+                                 ENU=Availability];
+                      RunObject=Page 5407605;
+                      RunPageLink=Webshop Channel Code=FIELD(Code);
+                      Image=ItemAvailability }
+      { 5079223 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079222 ;1   ;Action    ;
+                      CaptionML=[DEU=Eigenschaften auf Kanalauswahl kopieren;
+                                 ENU=Copy Properties to Channel Selection];
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WebshopMgt_LC@50000 : Codeunit 5407541;
+                               BEGIN
+                                 CLEAR(WebshopMgt_LC);
+                                 WebshopMgt_LC.StartCopyFromChannel(Rec);
+                               END;
+                                }
+      { 5079239 ;1   ;Action    ;
+                      CaptionML=[DEU=Benachrichtigung hinzufügen;
+                                 ENU=Add Notification];
+                      Image=Notes;
+                      OnAction=VAR
+                                 WebshopMgt_LC@63000 : Codeunit 5407541;
+                               BEGIN
+                                 //BEDAV SF 16.02.16
+                                 CLEAR(WebshopMgt_LC);
+                                 WebshopMgt_LC.CreateNotificationPerChannel(Rec,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079220;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079221;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079219;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Location Group Webshop" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Order Type Webshop" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Sales Location Code Webshop" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Allow Create/Update Contact" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Release Document" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Allocate Orders" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Release Warehouse Shipment" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Check Availability by Import" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Use Origin Document No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="No. of ass. Attachment Types" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="No. of ass. Languages" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="No. of ass. Country PostGroups" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No. of ass. Webshop Line Types" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Loc. Group Branch Inventory" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Use Internal Editor" }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Check Start With Document No." }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Doc.Date Retroactive to read" }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Import deactivate" }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Export deactivate" }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Successful Response" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Error Notification Order/Cont." }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Start Small Check Lines" }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Per Order one Whs.Shipment" }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Freight Cost From Shop" }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079201;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@3() : Text;
+    VAR
+      Item@1001 : Record 27;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Item);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForItem(Item));
+    END;
+
+    PROCEDURE SetSelection@1(VAR WebshopChannel_PT@1000 : Record 5407543);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(WebshopChannel_PT);
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 16.02.16 Notification
+      beterna USC 03.07.17 Page Caption DEU korrigiert (#948)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,72 @@
+﻿OBJECT Table 5079445 EDI Colour Conversion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Farbkonvertierung;
+               ENU=EDI Colour Conversion];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No. internal ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr. intern;
+                                                              ENU=Vendor No. internal] }
+    { 10  ;   ;Vendor Colour       ;Code35        ;CaptionML=[DEU=Kred.-Farbcode;
+                                                              ENU=Vendor Colour];
+                                                   Description=10 -> 35 USC 02.10.13 }
+    { 11  ;   ;Vendor Colour Text  ;Text50        ;CaptionML=[DEU=Kred.-Farbtext;
+                                                              ENU=Vendor Colour Text];
+                                                   Description=BEDAV USC 21.10.15 Text30 => Text50 }
+    { 12  ;   ;Colour (internal)   ;Code35        ;TableRelation=Colour.Code;
+                                                   CaptionML=[DEU=Farbcode (intern);
+                                                              ENU=Colour (internal)];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 13  ;   ;Colour Text (internal);Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Colour.Description WHERE (Code=FIELD("Colour (internal)")));
+                                                   CaptionML=[DEU=Farbtext (intern);
+                                                              ENU=Colour Text (internal)];
+                                                   Description=BEDAV USC 21.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 320 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No. internal)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 321 ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 5407700;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   Description=BEDAV CZ 11.02.16 }
+    { 5407701;;Vendor Colour (internal);Code35    ;CaptionML=[DEU=Kreditoren Farbcode (intern);
+                                                              ENU=Vendor Colour Code (internal)];
+                                                   Description=BEDAV CZ 11.02.16 }
+    { 5407702;;Vendor Colour Descr. (int.);Text30 ;CaptionML=[DEU=Kreditoren Farbbeschreibung (intern);
+                                                              ENU=Vendor Colour Descr. (int.)];
+                                                   Description=BEDAV CZ 11.02.16 }
+  }
+  KEYS
+  {
+    {    ;Vendor No. internal,Vendor Colour,Vendor Colour Text;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

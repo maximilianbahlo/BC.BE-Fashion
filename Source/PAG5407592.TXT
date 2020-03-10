@@ -1,0 +1,85 @@
+﻿OBJECT Page 5407592 Webshop Order Histories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Webshop Auftragshistorien;
+               ENU=Webshop Order Histories];
+    SourceTable=Table5407566;
+    PageType=List;
+    CardPageID=Webshop Order History;
+    ActionList=ACTIONS
+    {
+      { 62010   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 62011   ;1   ;Action    ;
+                      CaptionML=DEU=Zeilen }
+      { 50002   ;1   ;Action    ;
+                      CaptionML=[DEU=Export XML;
+                                 ENU=Export XML];
+                      Image=XMLFile;
+                      OnAction=VAR
+                                 OrderHistoryExport_LX@50002 : XMLport 5407552;
+                               BEGIN
+                                 CLEAR(OrderHistoryExport_LX);
+                                 OrderHistoryExport_LX.SETTABLEVIEW(Rec);
+                                 OrderHistoryExport_LX.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079211;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Webshop Channel Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Webshop Order No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Sales Order No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Created at" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Tracking No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Package No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

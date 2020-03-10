@@ -1,0 +1,196 @@
+﻿OBJECT Page 5079397 Price List Whole Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preisliste Großhandel;
+               ENU=Price List Whole Sale];
+    SourceTable=Table5079392;
+    PageType=Document;
+    OnInit=BEGIN
+             "Price List TypeEditable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       PriceListLine_GT.SETRANGE(PriceListLine_GT."Price List Code","Price List Code");
+                       IF PriceListLine_GT.FIND('-') THEN
+                         "Price List TypeEditable" := FALSE
+                       ELSE
+                         "Price List TypeEditable" := TRUE;
+
+                       IF "Price List Type" = "Price List Type"::Item THEN
+                         CurrPage.Subform.PAGE.ShowSizeCulumn(FALSE)
+                       ELSE
+                         CurrPage.Subform.PAGE.ShowSizeCulumn(TRUE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300004;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 1117300005;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=&Kalkulation;
+                                 ENU=&Calculation];
+                      OnAction=BEGIN
+                                 COMMIT;
+                                 CurrPage.Subform.PAGE.ShowCard;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Preisliste errichten;
+                                 ENU=Create Price List];
+                      OnAction=BEGIN
+                                 PriceListCreation_GR.DefListe(Rec);
+                                 PriceListCreation_GR.RUNMODAL;
+                                 CLEAR(PriceListCreation_GR);
+                                 Renumbering(FALSE);
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=&Neu nummerieren;
+                                 ENU=&Renumbering];
+                      OnAction=BEGIN
+                                 Renumbering(TRUE);
+                               END;
+                                }
+      { 1117300019;2 ;Separator  }
+      { 1117300017;2 ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=P&reise etc. übernehmen;
+                                 ENU=Update Prices a.s.o.];
+                      OnAction=BEGIN
+                                 TESTFIELD(Status,Status::Open);
+                                 IF NOT CONFIRM(Text5079201_G,FALSE) THEN
+                                   EXIT;
+                                 PriceListHeader_GT.SETRANGE("Price List Code","Price List Code");
+                                 IF PriceListHeader_GT.FIND('-') THEN BEGIN
+                                   IF PriceListHeader_GT."Price Group"<>'' THEN
+                                     MESSAGE(Text5079202_G,PriceListHeader_GT."Price Group");
+                                   REPORT.RUNMODAL(REPORT::"Price List creates Sales Price",TRUE,FALSE,PriceListHeader_GT);
+                                 END;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETRECFILTER;
+                                 REPORT.RUN(REPORT::"Price List Whole Sale",TRUE,TRUE,Rec);
+                                 RESET;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Price List Code";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Price List Type";
+                Editable="Price List TypeEditable" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Start Date" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Description }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Price Group" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Calculation Model" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Verifying Date" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Verified by User ID" }
+
+    { 9   ;1   ;Part      ;
+                Name=Subform;
+                SubPageLink=Price List Code=FIELD(Price List Code);
+                PagePartID=Page5079398 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PriceListHeader_GT@1000 : Record 5079392;
+      Text5079200_G@1001 : TextConst 'DEU=Preisliste neu nummerieren?;ENU=Renumber Price List?';
+      PriceListLine_GT@1002 : Record 5079393;
+      Counter_G@1003 : Integer;
+      PriceListCreation_GR@1004 : Report 5079391;
+      Text5079201_G@1117300000 : TextConst 'DEU=Mit Bestätigung werden die Preise in die Preistabellen übertragen.\Preisliste jetzt bestätigen?;ENU=Now the prices will be transfered in to Sales Price Table?';
+      Text5079202_G@1117300001 : TextConst 'DEU=Achtung: Sonderpreisliste für Preisgruppe "%1", DIS-Preise werden nicht übertragen.;ENU=Attention: Special Prices for Customer Price Group "%1", DIS-Prices will not be transfered.';
+      "Price List TypeEditable"@19049972 : Boolean INDATASET;
+
+    PROCEDURE Renumbering@1(WithConfirm_P@1000 : Boolean);
+    BEGIN
+      IF WithConfirm_P THEN
+        IF NOT CONFIRM(Text5079200_G,FALSE) THEN
+          EXIT;
+      PriceListLine_GT.RESET;
+      PriceListLine_GT.SETRANGE("Price List Code","Price List Code");
+      Counter_G := 0;
+      IF PriceListLine_GT.FIND('-') THEN REPEAT
+        Counter_G := Counter_G + 1;
+        PriceListLine_GT."Pos." := Counter_G;
+        PriceListLine_GT.MODIFY;
+      UNTIL PriceListLine_GT.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

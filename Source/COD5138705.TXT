@@ -1,0 +1,49 @@
+﻿OBJECT Codeunit 5138705 Calculate Prod. Order Function
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.19;
+    Time=08:36:28;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnTransferBOMOnAfterSetFiltersProdBOMLine_FN@5079200(VAR ProdBOMLine@5079201 : Record 99000772;ProdOrderLine@5079200 : Record 5406);
+    BEGIN
+      // beterna CLI 25.07.19 aus COD99000773 Fkt. TransferBOM
+      // Fashion...
+      ProdBOMLine.SETRANGE("Model No.",ProdOrderLine."Item No.");
+      ProdBOMLine.SETRANGE("Model Variant",ProdOrderLine."Variant Code");
+      ProdBOMLine.SETRANGE("Model Size Run",ProdOrderLine."Size Run");
+      ProdBOMLine.SETRANGE("Model Size",ProdOrderLine.Size);
+      ProdBOMLine.SETRANGE("Model Colour",ProdOrderLine.Colour);
+      // ...Fashion
+    END;
+
+    PROCEDURE OnInitProdOrderComp_FN@5079201(VAR ProdOrderComp_PT@5079201 : Record 5407;ProdBOMLine_PT@5079200 : Record 99000772);
+    BEGIN
+      // beterna CLI 26.07.19 aus COD99000773 Fkt. TransferBOMProcessItem
+      // Fashion...
+      ProdOrderComp_PT."Variant Code" := ProdBOMLine_PT."Variant Code";
+      ProdOrderComp_PT."Size Run" := ProdBOMLine_PT."Ingredient Size Run";
+      ProdOrderComp_PT.Size := ProdBOMLine_PT."Ingredient Size";
+      ProdOrderComp_PT.Colour := ProdBOMLine_PT."Ingredient Colour";
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 25.07.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD99000773 ausgelagert
+      beterna CLI 26.07.19 Code-Isolierung: FN-Code aus COD99000773 ausgelagert
+    }
+    END.
+  }
+}
+

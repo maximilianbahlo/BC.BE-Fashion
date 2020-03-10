@@ -1,0 +1,695 @@
+﻿OBJECT Codeunit 5232723 Ship. Ag. Label PCH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=11:12:36;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@63003 : TextConst 'DEU=Schnittstelle "Post CH": Modus %1 unbekannt.;ENU=Interface "Post CH": Mode %1 unknown.;DES=<Schnittstelle "Post CH": Modus %1 unbekannt.>';
+          BEGIN
+            CASE RunMode_G OF
+              10 : CallWebService('ReadServiceGroups');                    // !noch nicht implementiert:Gibt alle Dienstleistungsgruppen zurück.
+              20 : CallWebService('GenerateLabel');                        // Sendung - Gibt einen oder mehrere generierte Adressträger im Binär- format zurück für
+              40 : CallWebService('GenerateBarcode');                      // !noch nicht implementiert:
+              50 : CallWebService('GenerateSingleBarcodes');               // !noch nicht implementiert:
+              60 : CallWebService('ReadAdditionalServices');               // !noch nicht implementiert:Gibt alle Zusatzleistungen zu einer mitgelieferten Basisleistung zurück.
+              70 : CallWebService('ReadAllowedServicesByFrankingLicense'); // !noch nicht implementiert:Gibt alle für eine Frankierlizenz gültigen Dienstleistungsgruppen (DLGs) mit Beschreibung, PostId und dazugehörenden Basisleistungen zurück.
+              80 : CallWebService('ReadBasicServices');                    // !noch nicht implementiert:Gibt alle Basisleistungen zu einer mitgelieferten Dienstleistungsgruppe zurück
+              89 : CallWebService('ReadDeliveryInstructions');             // !noch nicht implementiert:Gibt alle Zustellanweisungen zu einer mitgelieferten Basisleistung zurück
+              90 : CallWebService('ReadLabelLayouts');                     // !noch nicht implementiert:Gibt alle Darstellungsarten zu einer mitgelieferten Basisleistung zurück
+              99 : CallWebService('ValidateCombination');                  // !noch nicht implementiert:Gibt eine Validierungsantwort zu einer bestimmten Kombination von Dienstleistungscodes.
+
+            ELSE
+              ERROR(Text001_L,RunMode_G);
+            END;
+            CLEARALL;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalHeader_GTT@63002 : TEMPORARY Record 5232728;
+      SalLine_GTT@63001 : TEMPORARY Record 5232729;
+      RunMode_G@63000 : Integer;
+
+    PROCEDURE "---RunModes---"@66016();
+    BEGIN
+    END;
+
+    PROCEDURE SetMode_ReadServiceGroups@66014(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 10;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_GenerateLabel@66003(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 20;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_ReadBasicServices@5079210(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 80;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_ReadAdditionalServices@5079209(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 60;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    LOCAL PROCEDURE "---MessageTypes---"@66005();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CallWebService@63003(MsgType_P@63000 : Text);
+    VAR
+      SalMgt_LC@63004 : Codeunit 5232715;
+      SalSetup_LT@63002 : Record 5232727;
+      EDIEventJournal_LT@63010 : Record 5079487;
+      XmlBuffer_LTT@63009 : TEMPORARY Record 5232730;
+      HeaderValue_LTT@63008 : TEMPORARY Record 823;
+      RequestText_L@63007 : BigText;
+      ResponseText_L@63006 : BigText;
+      RequestFileName_L@63012 : Text;
+      ResponseFileName_L@63011 : Text;
+      HttpMethod_L@63005 : 'GET,POST';
+      Text002_L@63014 : TextConst 'DEU=Keine Antwort für %1 erhalten.;ENU=Received no response for %1.';
+      Text003_L@63013 : TextConst 'DEU=Die Abfrage der Schnittstelle "%1" für DHL war nicht möglich.\\Status %2;ENU=The request "%1" for DHL was not possible.\\Status %2';
+      URL_L@5079200 : Text;
+    BEGIN
+      GetSetup(SalSetup_LT,URL_L);
+
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.SETRANGE("Interface Type",SalHeader_GTT."Interface Type"::"Post CH");
+      IF SalHeader_GTT.FINDSET THEN BEGIN
+        SalMgt_LC.EventJnlStart(EDIEventJournal_LT,SalSetup_LT);
+        REPEAT
+
+          IF SalSetup_LT."PCH Test Mode" AND (SalSetup_LT."Mail for Test Mode" <> '') THEN
+            SalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
+
+          BuildRequestBuffer(SalSetup_LT,MsgType_P,XmlBuffer_LTT);
+
+          RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                                                           SalSetup_LT,
+                                                           'REQUEST_' + MsgType_P,
+                                                           RequestText_L,
+                                                           GetFileExt(SalSetup_LT),
+                                                           SalHeader_GTT."Interface Type");
+
+          //SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT,'transfer-encoding','chunked');
+         // SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT,'SoapAction',MsgType_P);
+
+          IF SalMgt_LC.SendHttpRequestDotNet_PostCh(URL_L,
+                                                 RequestText_L,
+                                                 ResponseText_L,
+                                                 SalSetup_LT."PCH Webservice User",
+                                                 SalSetup_LT."PCH Webservice Password",
+                                                 TRUE,                  // Basic Auth.
+                                                 HttpMethod_L::POST,
+                                                 HeaderValue_LTT,
+                                                 'text/xml;charset=utf-8',
+                                                 FALSE,                 // Show Error
+                                                 FALSE) THEN BEGIN      // Convert CodePage
+            IF ResponseText_L.LENGTH = 0 THEN
+              ERROR(Text002_L,MsgType_P);
+            ResponseFileName_L := SaveResponseToFile(SalSetup_LT,'RESPONSE_' + MsgType_P,ResponseText_L,MsgType_P);
+          END ELSE
+            ERROR(Text003_L,MsgType_P,SalMgt_LC.GetLastHttpStatus);
+        UNTIL SalHeader_GTT.NEXT=0;
+        SalMgt_LC.EventJnlFinish(EDIEventJournal_LT,SalSetup_LT,RequestFileName_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckLabelBuffer@63005(MsgType_P@63001 : Text);
+    VAR
+      ShippingAgent_LT@63000 : Record 291;
+      Text001_L@63002 : TextConst 'DEU=Für Nachrichtenart %1 muss %2 angegeben werden.;ENU=For message type %1 %2 must be specified.';
+      ShippingAgentServices_LT@5079200 : Record 5790;
+      "^"@5079201 : Integer;
+    BEGIN
+      ShippingAgent_LT.GET(SalHeader_GTT."Shipping Agent Code");
+      ShippingAgent_LT.TESTFIELD("Interface Type",ShippingAgent_LT."Interface Type"::"Post CH");
+
+
+      CASE MsgType_P OF
+        'GenerateLabel' :
+          BEGIN
+              SalHeader_GTT.TESTFIELD("From Name");
+              SalHeader_GTT.TESTFIELD("From Address");
+              SalHeader_GTT.TESTFIELD("From Post Code");
+              SalHeader_GTT.TESTFIELD("From City");
+              SalHeader_GTT.TESTFIELD("From Country/Region Code");
+              SalHeader_GTT.TESTFIELD("To Name");
+              SalHeader_GTT.TESTFIELD("To Address");
+              SalHeader_GTT.TESTFIELD("To Post Code");
+              SalHeader_GTT.TESTFIELD("To City");
+              SalHeader_GTT.TESTFIELD("To Country/Region Code");
+              IF SalHeader_GTT."PCH GAS Retoure" THEN
+                SalHeader_GTT.TESTFIELD("Ext. Doc. No.")
+              ELSE
+                SalHeader_GTT.TESTFIELD("Ship. Reference No." );
+
+              SalLine_GTT.TESTFIELD("Package No.");
+              SalHeader_GTT.TESTFIELD("Shipping Agent Service Code");
+              SalLine_GTT.TESTFIELD("Pack. Weight");
+
+              ShippingAgentServices_LT.GET(SalHeader_GTT."Shipping Agent Code",SalHeader_GTT."Shipping Agent Service Code");
+              ShippingAgentServices_LT.TESTFIELD("PCH Retoure",SalHeader_GTT."PCH GAS Retoure");
+          END;
+        'ReadServiceGroups' :
+          BEGIN
+      //      SalLine_GTT.RESET;
+      //      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      //      SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+      //      IF SalLine_GTT.ISEMPTY THEN
+      //        ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+          END;
+        'ReadBasicServices' :
+          SalHeader_GTT.TESTFIELD("Shipping Agent Code");
+
+        'ReadAdditionalServices' :
+          SalHeader_GTT.TESTFIELD("Shipping Agent Service Code");
+
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Request---"@66048();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE BuildRequestBuffer@63019(SalSetup_PT@63002 : Record 5232727;MsgType_P@63000 : Text;VAR XmlBuffer_PTT@63003 : TEMPORARY Record 5232730);
+    VAR
+      Text001_L@63001 : TextConst 'DEU=Unbekannte Nachrichtenart %1.;ENU=Unknown Message Type %1.';
+    BEGIN
+      CheckLabelBuffer(MsgType_P);
+
+      XmlBuffer_PTT.RESET;
+      XmlBuffer_PTT.DELETEALL;
+
+      CASE MsgType_P OF
+        'ReadServiceGroups'      : CreateRequest_ReadServiceGroups(XmlBuffer_PTT,SalSetup_PT);
+        'GenerateLabel'          : CreateRequest_GenerateLabel(XmlBuffer_PTT,SalSetup_PT);
+        'ReadBasicServices'      : CreateRequest_ReadBasicServices(XmlBuffer_PTT,SalSetup_PT);
+        'ReadAdditionalServices' : CreateRequest_ReadAdditionalServices(XmlBuffer_PTT,SalSetup_PT);
+      ELSE
+        ERROR(Text001_L,MsgType_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateRequest_ReadServiceGroups@5079202(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:typ="https://wsbc.post.ch/wsbc/barcode/v2_3/types"');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'typ:ReadServiceGroups');
+      ValueNode(Buffer_PTT,'typ:Language','de'); {de,fr,it,en}
+      EndinNode(Buffer_PTT,'typ:ReadServiceGroups');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateRequest_ReadBasicServices@5079205(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:typ="https://wsbc.post.ch/wsbc/barcode/v2_3/types"');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+        StartNode(Buffer_PTT,'typ:ReadBasicServices');
+          ValueNode(Buffer_PTT,'typ:Language','de');          {de,fr,it,en}
+          ValueNode(Buffer_PTT,'typ:ServiceGroupID',SalHeader_GTT."Shipping Agent Code");     // int - Numerische Identifikation der Dienstleistungsgruppe, die von der 'ReadServiceGroups' bekommen ist.
+        EndinNode(Buffer_PTT,'typ:ReadServiceGroups');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateRequest_ReadAdditionalServices@5079208(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:typ="https://wsbc.post.ch/wsbc/barcode/v2_3/types"');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+        StartNode(Buffer_PTT,'typ:ReadAdditionalServices');
+          ValueNode(Buffer_PTT,'typ:Language','de');          {de,fr,it,en}
+          ValueNode(Buffer_PTT,'typ:PRZL',SalHeader_GTT."Shipping Agent Service Code");
+      // Kurzbezeichnung eines Dienstleistungscodes. Pro PRZL-Element wird nur ein Dienstleistungscode ausgegeben. Ist die Basisleistung mit mehreren Dienstleistungscod
+        EndinNode(Buffer_PTT,'typ:ReadAdditionalServices');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateRequest_GenerateLabel@5079200(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    VAR
+      ShipAgLabelSetup_LT@5079200 : Record 5232727;
+      ShippingAgentServices_LT@5079201 : Record 5790;
+      Number_L@5079202 : Integer;
+      PCHBasicServiceCode_L@5079203 : Text[50];
+      LenServiceCode_L@5079204 : Integer;
+      Len_L@5079205 : Integer;
+    BEGIN
+      ShippingAgentServices_LT.GET(SalHeader_GTT."Shipping Agent Code",SalHeader_GTT."Shipping Agent Service Code");
+
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:typ="https://wsbc.post.ch/wsbc/barcode/v2_3/types"');
+      EmptNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'typ:GenerateLabel');
+      ValueNode(Buffer_PTT,'typ:Language','de');                              {de,fr,it,en} //Sprache, in welcher der Service aufgerufen wird
+      StartNode(Buffer_PTT,'typ:Envelope');
+
+        StartNode(Buffer_PTT,'typ:LabelDefinition');
+          CASE SalSetup_PT."PCH Label Layout" OF
+            SalSetup_PT."PCH Label Layout"::A5 : ValueNode(Buffer_PTT,'typ:LabelLayout','A5'); // Darstellungsart des Adressträgers, könnte auch per 'ReadLabelLayouts' aufgerufen werden
+            SalSetup_PT."PCH Label Layout"::A6 : ValueNode(Buffer_PTT,'typ:LabelLayout','A6');
+            SalSetup_PT."PCH Label Layout"::A7 : ValueNode(Buffer_PTT,'typ:LabelLayout','A7');
+          END;
+          ValueNode(Buffer_PTT,'typ:PrintAddresses','RecipientAndCustomer'); {None,OnlyRecipient,OnlyCustomer,RecipientAndCustomer} // Angabe zum Aufdruck von Absender- und Empfängeradresse(Lieferschein)
+          CASE SalSetup_PT."PCH Label File Type" OF
+            SalSetup_PT."PCH Label File Type"::ZPL2 : ValueNode(Buffer_PTT,'typ:ImageFileType','ZPL');// Dateiformat des Adressträgers
+          ELSE
+            ValueNode(Buffer_PTT,'typ:ImageFileType','PDF');
+          END;
+          ValueNode(Buffer_PTT,'typ:ImageResolution','300');                                // Auflösung des Adressträgers in DPI (dots per inch)
+          ValueNode(Buffer_PTT,'typ:PrintPreview','false');                                 // PrintPreview enabled/disabled
+        EndinNode(Buffer_PTT,'typ:LabelDefinition');
+        StartNode(Buffer_PTT,'typ:FileInfos');
+          ValueNode(Buffer_PTT,'typ:FrankingLicense',SalSetup_PT."PCH Webservice License"); // Frankierlizenz Nummer
+          ValueNode(Buffer_PTT,'typ:PpFranking','false');                                   // Gibt an, ob das PP-Flag gesetzt ist oder nicht
+            StartNode(Buffer_PTT,'typ:Customer');
+              ValueNode(Buffer_PTT,'typ:Name1',SalHeader_GTT."From Name");                  // Absender Information
+              //ValueNode(Buffer_PTT,'typ:Name2','SalHeader_GTT."From Name 2"');
+              ValueNode(Buffer_PTT,'typ:Street',SalHeader_GTT."From Address");              // Absender Adresse (Strasse und Hausnummer)
+              //ValueNode(Buffer_PTT,'typ:POBox','');
+              ValueNode(Buffer_PTT,'typ:ZIP',SalHeader_GTT."From Post Code");
+              ValueNode(Buffer_PTT,'typ:City',SalHeader_GTT."From City");
+              ValueNode(Buffer_PTT,'typ:Country',SalHeader_GTT."From Country/Region Code");
+              //ValueNode(Buffer_PTT,'typ:Logo',);                                          // Binäres Logo des Kunden
+              //ValueNode(Buffer_PTT,'typ:LogoFormat','');                                  // Format des Logos {GIF,JPG,PNG}
+              //ValueNode(Buffer_PTT,'typ:LogoRotation','');          {0, 90, 180, 270}     // Drehung im Uhrzeigersinn
+              //ValueNode(Buffer_PTT,'<typ:LogoAspectRatio','');      {EXPAND, KEEP}        // Seitenverhältnis (Breite zu Höhe)
+              //ValueNode(Buffer_PTT,'typ:LogoHorizontalAlign','');   {WITH_CONTENT,LEFT}   // Horizontale Ausrichtung
+              //ValueNode(Buffer_PTT,'typ:LogoVerticalAlign','');     {TOP, MIDDLE}         // Vertikale Ausrichtung
+              //ValueNode(Buffer_PTT,'typ:DomicilePostOffice','');                          // Domizilpoststelle
+            EndinNode(Buffer_PTT,'typ:Customer');
+          //ValueNode(Buffer_PTT,'typ:CustomerSystem','');                                    // Optionaler Parameter, um Namen des Kundensystems anzugeben
+        EndinNode(Buffer_PTT,'typ:FileInfos');
+        StartNode(Buffer_PTT,'typ:Data');
+          StartNode(Buffer_PTT,'typ:Provider');
+            StartNode(Buffer_PTT,'typ:Sending');
+            IF SalHeader_GTT."PCH GAS Retoure" THEN
+                ValueNode(Buffer_PTT,'typ:SendingID',SalHeader_GTT."Ext. Doc. No.")
+              ELSE
+                ValueNode(Buffer_PTT,'typ:SendingID',SalHeader_GTT."Ship. Reference No.");
+            SalLine_GTT.RESET;
+            IF SalLine_GTT.ISEMPTY THEN BEGIN
+              // falls noch keine Pakete dann dummy-Zeile schreiben
+              SalLine_GTT.INIT;
+              SalLine_GTT."Entry No." := SalHeader_GTT."Entry No.";
+              SalLine_GTT."Line No." := 10000;
+              IF SalHeader_GTT."PCH GAS Retoure" THEN
+                SalLine_GTT."Package No." := SalHeader_GTT."Ext. Doc. No."
+              ELSE
+                SalLine_GTT."Package No." := SalHeader_GTT."Ship. Reference No.";
+              SalLine_GTT."Pack. Weight" := SalSetup_PT."PCH def. Pack. Weight";
+              SalLine_GTT.INSERT;
+            END;
+            SalLine_GTT.FINDSET;
+            REPEAT
+              StartNode(Buffer_PTT,'typ:Item');
+
+                  ValueNode(Buffer_PTT,'typ:ItemID',SalLine_GTT."Package No.");     // ID vergeben durch Kunden auf Ebene Adressträger, wird in Response unverändert zurückgegeben
+                  //ValueNode(Buffer_PTT,'typ:ItemNumber','');                                // Sendungsnummer
+                  //ValueNode(Buffer_PTT,'typ:IdentCode',);                                   // Wird nur von Post-internen Systemen verwendet
+                StartNode(Buffer_PTT,'typ:Recipient');                                        // Angaben zum Empfänger
+      //            ValueNode(Buffer_PTT,'typ:PostIdent',);
+      //            ValueNode(Buffer_PTT,'typ:Title',);
+      //            ValueNode(Buffer_PTT,'typ:PersonallyAddressed',);                         // Wenn auf False gesetzt, werden auf dem Adressträger zuerst die Firma und anschliessend der Empfänger angegeben.Bei True umgekehrt. Default True.
+                  ValueNode(Buffer_PTT,'typ:Name1',SalHeader_GTT."To Name");
+      //            ValueNode(Buffer_PTT,'typ:FirstName',);
+      //            ValueNode(Buffer_PTT,'typ:Name2',);
+      //            ValueNode(Buffer_PTT,'typ:Name3',);
+      //            ValueNode(Buffer_PTT,'typ:AddressSuffix',);
+                  ValueNode(Buffer_PTT,'typ:Street',SalHeader_GTT."To Address");
+      //            ValueNode(Buffer_PTT,'typ:HouseNo',);
+      //            ValueNode(Buffer_PTT,'typ:POBox',);                                       // Bezeichnung «Postfach» und ═ wenn vorhanden ═ Postfach-Nummer
+      //            ValueNode(Buffer_PTT,'typ:FloorNo',);                                     // Stockwerkbezeichnung (nur Datenübermittlung, wird auf Adressträger nicht angedruckt)
+      //            ValueNode(Buffer_PTT,'typ:MailboxNo',);                                   // Integer - Briefkastennummer (nur Datenübermittlung, wird auf Adressträger nicht angedruckt)
+                  ValueNode(Buffer_PTT,'typ:ZIP',SalHeader_GTT."To Post Code");
+                  ValueNode(Buffer_PTT,'typ:City',SalHeader_GTT."To City");
+                  ValueNode(Buffer_PTT,'typ:Country',SalHeader_GTT."To Country/Region Code");
+                  ValueNode(Buffer_PTT,'typ:Phone',SalHeader_GTT."To Phone");
+      //            ValueNode(Buffer_PTT,'typ:Mobile',);
+                  ValueNode(Buffer_PTT,'typ:EMail',SalHeader_GTT."To Email");
+      //            StartNode(Buffer_PTT,'typ:LabelAddress');     {kann 2 bis 5 Labels sein} // Wird verwendet, um die Adresszeilen in der eigenen Reihenfolge darzustellen oder um lange Adressen spezifisch abzukürzen.
+      //              ValueNode(Buffer_PTT,'typ:LabelLine',);                                // Inhalte der Empfänger-Adresszeilen, minimal 2, maximal 5 Adresszeilen
+      //              ValueNode(Buffer_PTT,'typ:LabelLine',);
+      //            EndinNode(Buffer_PTT,'typ:LabelAddress');
+                EndinNode(Buffer_PTT,'typ:Recipient');
+      //          StartNode(Buffer_PTT,'typ:AdditionalINFOS');
+      //            StartNode(Buffer_PTT,'typ:AdditionalData');    {kann 1 bis 50 sein}
+      //              ValueNode(Buffer_PTT,'typ:Type',);                                // Allg. Schlüssel für Beleglose Nachnahme (BLN) Nachnahmebetrag in CHF. Zusätzliche Schlüssel für BLN mit ESR -ESR-Referenznummer
+      //              ValueNode(Buffer_PTT,'typ:Value',);                               // STRING (0..50) - Wert zu Zusatzinformation, Dezimalstelle muss mit Punkt getrennt werden (Komma unzulässig)
+      //            EndinNode(Buffer_PTT,'typ:AdditionalData');
+      //          EndinNode(Buffer_PTT,'typ:AdditionalINFOS');
+                StartNode(Buffer_PTT,'typ:Attributes');
+
+                  IF  SalHeader_GTT."PCH GAS Retoure" THEN         //*****!! FÜR EINE RÜCKLIEFERUNG !!******
+                    ValueNode(Buffer_PTT,'typ:PRZL','GAS');                            {GAS - Abkürzung für Geschäftsantwortsendung, bei einer Rücklieferung notwendigt, könnte auch mit mehreren PRZL kombiniert werden.}
+
+                  IF ShippingAgentServices_LT."PCH Basic Sevice Code" <> '' THEN BEGIN   // sind als kommagetrennte String in ShippingAgentServices_LT."PCH Basic Sevice Code" gespeichert
+
+                    IF STRPOS(ShippingAgentServices_LT."PCH Basic Sevice Code",',') > 0 THEN BEGIN
+                      LenServiceCode_L := STRLEN(ShippingAgentServices_LT."PCH Basic Sevice Code");
+                      Number_L := 1;
+                      WHILE Len_L < LenServiceCode_L DO BEGIN
+                        PCHBasicServiceCode_L := SELECTSTR(Number_L, ShippingAgentServices_LT."PCH Basic Sevice Code");
+                        ValueNode(Buffer_PTT,'typ:PRZL',PCHBasicServiceCode_L);          // !!! Dienstleistungscode. Alle existierende Codes kann man mit 'ReadBasicServices' bekommen.
+                        Number_L += 1;
+                        Len_L := Len_L + STRLEN(PCHBasicServiceCode_L) + 1;
+                      END;
+                    END ELSE
+                      ValueNode(Buffer_PTT,'typ:PRZL',ShippingAgentServices_LT."PCH Basic Sevice Code");  { Die PRZL - Kombinationen aus mehreren Dienstleistungscodes,
+                                                                                                          z. B. «PRI, SP» werden jeweils einzeln in Elementen übermittelt.
+                                                                                                          Das erwähnte Beispiel wird also wie folgt angegeben
+                                                                                                          (Reihenfolge der einzelnen Elemente spielt keine Rolle):
+                                                                                                          <PRZL>PRI</PRZL>
+                                                                                                          <PRZL>SP</PRZL>}
+                  END;
+      //            ValueNode(Buffer_PTT,'typ:FreeText',);                             // STRING(0..34) - Freitext für Empfängeradresse, z.B. "Danke für Ihre Bestellung!"
+      //            ValueNode(Buffer_PTT,'typ:DeliveryDate',);                         // Zustelldatum (für Zustellanweisung 3217(Terminlieferung; zustellen am ... (F))
+      //            ValueNode(Buffer_PTT,'typ:ParcelNo',SalLine_GTT."Package No.");     // Paket-Nummer von Total (für Zustellanweisung 3218(Zustellen, wenn alle Sendungen vor Ort sind))
+      //            ValueNode(Buffer_PTT,'typ:ParcelTotal',);                          // Anzahl Pakete (für Zustellanweisung 3218(Zustellen, wenn alle Sendungen vor Ort sind))
+      //            ValueNode(Buffer_PTT,'typ:DeliveryPlace',);                        // Abladeort (für Zustellanweisung 3219(Sendung deponieren))
+      //            ValueNode(Buffer_PTT,'typ:ProClima',);                             // Aufdruck von ProClima-Logo
+                  StartNode(Buffer_PTT,'typ:Dimensions');
+                    ValueNode(Buffer_PTT,'typ:Weight',STRSUBSTNO('%1', SalLine_GTT."Pack. Weight")); // Gewicht in Gramm (limitiert auf 5 Stellen) für Dienstleistungsgruppen Paket, Express und Lösungen
+                  EndinNode(Buffer_PTT,'typ:Dimensions');
+      //            StartNode(Buffer_PTT,'typ:UNNumbers');                              //Behälter für UN-Nummern für Zusatzleistung «LQ»  (Gefahrengut)
+      //              ValueNode(Buffer_PTT,'typ:UNNumbers',);   {kann 0 bis N sein}     // Liste von UN-Nummern (limitiert auf 4 Stellen) für Zusatzleistung «LQ» (Gefahrengut)
+      //            EndinNode(Buffer_PTT,'typ:UNNumbers');
+                EndinNode(Buffer_PTT,'typ:Attributes');
+      //          StartNode(Buffer_PTT,'typ:Notification');                             // Liste von Avisierungsservices
+      //          SetAttrib(Buffer_PTT,' Type="Mail"'); {Mail, SMS} {nächste 5 Notes können IN jede Order eingefügt werden}
+      //            StartNode(Buffer_PTT,'typ:Communication');
+      //              ValueNode(Buffer_PTT,'typ:Email',);  {muss nur einer von beiden sein}
+      //              ValueNode(Buffer_PTT,'typ:Mobile',); {muss nur einer von beiden sein}
+      //            EndinNode(Buffer_PTT,'typ:Communication');
+      //            ValueNode(Buffer_PTT,'typ:Service',);                               // Service-Code
+      //            ValueNode(Buffer_PTT,'typ:FreeText1',);
+      //            ValueNode(Buffer_PTT,'typ:FreeText2',);
+      //            ValueNode(Buffer_PTT,'typ:Language','de');
+      //          EndinNode(Buffer_PTT,'typ:Notification');
+              EndinNode(Buffer_PTT,'typ:Item');
+            UNTIL SalLine_GTT.NEXT = 0;
+            EndinNode(Buffer_PTT,'typ:Sending');
+          EndinNode(Buffer_PTT,'typ:Provider');
+        EndinNode(Buffer_PTT,'typ:Data');
+      EndinNode(Buffer_PTT,'typ:Envelope');
+      EndinNode(Buffer_PTT,'typ:GenerateLabel');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE "---Response---"@66049();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SaveResponseToFile@66001(SalSetup_PT@63000 : Record 5232727;FileNamePart_P@66002 : Text;ResponseText_P@66003 : BigText;MsgType_P@63001 : Text) FileName_R : Text;
+    VAR
+      FileMgt_LC@66001 : Codeunit 419;
+      Text001_L@1117300012 : TextConst 'DEU=Datei bereits vorhanden.\\%1;ENU=File already exists.\\%1';
+      Text002_L@1117300016 : TextConst 'DEU=Drucke Etikett %1\;ENU=Print label %1\';
+      SalMgt_LC@63004 : Codeunit 5232715;
+      DotNet_XmlDocument_LC@5079200 : Codeunit 5407577;
+      TempFileName_L@66005 : Text;
+      Window_L@66007 : Dialog;
+      File_L@66008 : File;
+      OutStream_L@66010 : OutStream;
+      LabelFileName_L@66025 : Text;
+      InStream_L@66000 : InStream;
+      Text004_L@66036 : TextConst 'DEU=Konnte Standarddrucker nicht ändern.\\%1\%2;ENU=Can not change default printer.\\%1\%2';
+      Text006_L@66039 : TextConst 'DEU=Paket %1 (%2 von %3);ENU=Package %1 (%2 von %3)';
+      Text007_L@66043 : TextConst 'DEU=DHL Versandlabel für Paket %1;ENU=DHL label for package %1';
+      DoArchive_L@63002 : Boolean;
+      ErrorMsg_L@63003 : Text;
+    BEGIN
+      FileName_R := '';
+      SalSetup_PT.TESTFIELD("PCH Archive Response");
+      IF GUIALLOWED THEN
+        Window_L.OPEN(STRSUBSTNO(Text002_L,FORMAT(SalHeader_GTT."Interface Type")) + '#1###############################');
+      FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."PCH Archive Response"),FileNamePart_P,'',TRUE);
+
+      CASE MsgType_P OF
+        'ReadServiceGroups','GenerateLabel' : LabelFileName_L := FileName_R;
+      END;
+
+      FileName_R     := FileName_R + '.' + GetFileExt(SalSetup_PT);
+      TempFileName_L := TEMPORARYPATH + FileMgt_LC.GetFileName(FileName_R);
+      File_L.WRITEMODE(TRUE);
+      File_L.TEXTMODE(TRUE);
+      File_L.CREATE(TempFileName_L,TEXTENCODING::UTF8);
+      File_L.CREATEOUTSTREAM(OutStream_L);
+
+      SalMgt_LC.DelFromBigText(' xmlns="https://wsbc.post.ch/wsbc/barcode/v2_3/types"',ResponseText_P);
+      // SalMgt_LC.DelFromBigText('env:' ,ResponseText_P);
+      // SalMgt_LC.DelFromBigText('ns1:' ,ResponseText_P);
+      // SalMgt_LC.DelFromBigText('ns4:' ,ResponseText_P);
+      ResponseText_P.WRITE(OutStream_L);
+
+      CASE MsgType_P OF
+        'GenerateLabel' :
+          BEGIN
+            File_L.CREATEINSTREAM(InStream_L);                                      // im XML nach Sendungsverfolungsnr. und Label suchen
+            DotNet_XmlDocument_LC.InitXmlDocument;
+            DotNet_XmlDocument_LC.Load(InStream_L);
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.FINDSET(TRUE);
+            REPEAT
+              GetRespValues_GetLabel(DotNet_XmlDocument_LC,SalSetup_PT,LabelFileName_L);
+            UNTIL SalLine_GTT.NEXT=0;
+          END;
+      END;
+
+      File_L.CLOSE;
+
+      DoArchive_L := SalSetup_PT."Archive Reponse Files";
+      IF (ErrorMsg_L = '') AND SalSetup_PT."Archive Reponse only Errors" THEN
+        DoArchive_L := FALSE;
+      IF DoArchive_L THEN BEGIN
+        IF GUIALLOWED THEN BEGIN
+          FileMgt_LC.DownloadToFile(TempFileName_L,FileName_R);
+          ERASE(TempFileName_L);
+        END ELSE
+          RENAME(TempFileName_L,FileName_R);
+      END ELSE
+        ERASE(TempFileName_L);
+
+      IF GUIALLOWED THEN
+        Window_L.CLOSE;
+
+      IF ErrorMsg_L <> '' THEN
+        ERROR(ErrorMsg_L);
+    END;
+
+    LOCAL PROCEDURE GetRespValues_GetLabel@5079203(VAR DotNet_XmlDocument_PC@63000 : Codeunit 5407577;SalSetup_PT@63009 : Record 5232727;LabelFileName_P@63005 : Text);
+    VAR
+      SalMgt_LC@63003 : Codeunit 5232715;
+      DotNet_XmlNode_LC@5079202 : Codeunit 5407576;
+      xPath_L@63002 : Text;
+      Text003_L@63004 : TextConst 'DEU=Node %1 nicht gefunden.;ENU=Node %1 not found.';
+      Base64_L@5079200 : BigText;
+      Text004_L@5079201 : TextConst 'DEU=Kein Label erzeugt für %1. \Rückmeldung vom Versender:"%2";ENU=No label created for %1. \Return of shipment partner:"%2"';
+    BEGIN
+      xPath_L := '//ItemID[text()="' + SalLine_GTT."Package No." + '"]/following-sibling::*[name()="Label"]';
+      IF SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC,DotNet_XmlNode_LC,xPath_L) THEN BEGIN
+        //SalLine_GTT."Label Url"  := Node_L.InnerText;
+        SalLine_GTT."Label Path" := LabelFileName_P + FORMAT(SalLine_GTT."Line No.") + '.' + FORMAT(SalSetup_PT."PCH Label File Type");
+        //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
+
+        CLEAR(Base64_L);
+        Base64_L.ADDTEXT(DotNet_XmlNode_LC.InnerText);
+        SalMgt_LC.Base64ToFile(Base64_L,SalLine_GTT."Label Path",FALSE);
+
+        IF SalHeader_GTT."Print Label" THEN
+          SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                              SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                              SalSetup_PT."PCH Label File Type",
+                              SalSetup_PT."Interface Type"::"Post CH",FALSE);
+      END ELSE BEGIN
+        xPath_L := '//ItemID[text()="' + SalLine_GTT."Package No." + '"]/following-sibling::*[name()="Errors"]';
+        IF SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC,DotNet_XmlNode_LC,xPath_L) THEN BEGIN
+          xPath_L := '//Error';
+          IF SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC,DotNet_XmlNode_LC,xPath_L) THEN BEGIN
+            xPath_L := '//Message';
+            IF SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC,DotNet_XmlNode_LC,xPath_L) THEN
+              MESSAGE(STRSUBSTNO(Text004_L,SalLine_GTT."Package No.",DotNet_XmlNode_LC.InnerText));
+          END;
+        END;
+      END;
+      SalLine_GTT.MODIFY;
+    END;
+
+    PROCEDURE "--Misc---"@66050();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetSetup@63000(VAR SalSetup_PT@63000 : Record 5232727;VAR URL_P@5079200 : Text);
+    VAR
+      ShipAgLabelURL_LT@5079201 : Record 5079266;
+    BEGIN
+      CLEAR(URL_P);
+
+      SalSetup_PT.GET;
+      SalSetup_PT.TESTFIELD("PCH Archive Request");
+      SalSetup_PT.TESTFIELD("PCH Archive Response");
+      SalSetup_PT.TESTFIELD("PCH Webservice Password");
+      SalSetup_PT.TESTFIELD("PCH Url");
+      SalSetup_PT.TESTFIELD("PCH Webservice License");
+      SalSetup_PT.TESTFIELD("PCH Webservice User");
+      SalSetup_PT.TESTFIELD("PCH Webservice Password");
+      SalSetup_PT.TESTFIELD("PCH def. Pack. Weight");
+      // SalSetup_PT.TESTFIELD("PCH Label File Type");
+      // SalSetup_PT.TESTFIELD("PCH Label Size");
+      // SalSetup_PT.TESTFIELD("PCH Label Layout");
+
+      ShipAgLabelURL_LT.GET(SalSetup_PT."PCH Url");
+      URL_P := ShipAgLabelURL_LT.URL;
+    END;
+
+    LOCAL PROCEDURE GetFileExt@66008(SalSetup_PT@66000 : Record 5232727) : Text;
+    BEGIN
+      WITH SalSetup_PT DO BEGIN
+        EXIT('xml');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDate@63020(Date_P@63000 : Date) : Text;
+    BEGIN
+      EXIT(FORMAT(Date_P,0,'<Year4>-<Month,2>-<Day,2>'));
+    END;
+
+    LOCAL PROCEDURE CopyLabelBufferToGlobal@63002(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.DELETEALL;
+      SalLine_GTT.RESET;
+      SalLine_GTT.DELETEALL;
+
+      SalHeader_PTT.RESET;
+      IF SalHeader_PTT.FINDSET THEN REPEAT
+        SalHeader_GTT.INIT;
+        SalHeader_GTT := SalHeader_PTT;
+        SalHeader_GTT.INSERT;
+      UNTIL SalHeader_PTT.NEXT=0;
+
+      SalLine_PTT.RESET;
+      IF SalLine_PTT.FINDSET THEN REPEAT
+        SalLine_GTT.INIT;
+        SalLine_GTT := SalLine_PTT;
+        SalLine_GTT.INSERT;
+      UNTIL SalLine_PTT.NEXT=0;
+    END;
+
+    PROCEDURE GetResponseLabelBuffer@63016(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_PTT.RESET;
+      SalHeader_PTT.DELETEALL;
+      SalLine_PTT.RESET;
+      SalLine_PTT.DELETEALL;
+
+      SalHeader_GTT.RESET;
+      IF SalHeader_GTT.FINDSET THEN REPEAT
+        SalHeader_PTT.INIT;
+        SalHeader_PTT := SalHeader_GTT;
+        SalHeader_PTT.INSERT;
+      UNTIL SalHeader_GTT.NEXT=0;
+
+      SalLine_GTT.RESET;
+      IF SalLine_GTT.FINDSET THEN REPEAT
+        SalLine_PTT.INIT;
+        SalLine_PTT := SalLine_GTT;
+        SalLine_PTT.INSERT;
+      UNTIL SalLine_GTT.NEXT=0;
+    END;
+
+    LOCAL PROCEDURE "---XML---"@66004();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE StartNode@63006(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Start,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EndinNode@63008(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::"End",NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EmptNode@63009(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Empty,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE ValueNode@63011(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Value,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE InsNode@66026(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;LineType_P@66002 : Integer;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+    BEGIN
+      Value_P := CONVERTSTR(Value_P,'&','u');    // ... BEDAV BG 07.04.2015 ...
+
+      SalMgt_LC.InsNode(Buffer_PTT,LineType_P,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE SetAttrib@66012(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NewAttribute_P@66000 : Text[250]);
+    VAR
+      Text001_L@66002 : TextConst 'DEU=Es können max. %1 Attribute je Knoten gespeichert werden.\\Knoten %2\Attrribut %3;ENU=A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribut %3';
+    BEGIN
+      WITH Buffer_PTT DO BEGIN
+        CASE "Attribute Count" OF
+          0 : "Attribute 1" := NewAttribute_P;
+          1 : "Attribute 2" := NewAttribute_P;
+          2 : "Attribute 3" := NewAttribute_P;
+          3 : "Attribute 4" := NewAttribute_P;
+          4 : "Attribute 5" := NewAttribute_P;
+          5 : "Attribute 6" := NewAttribute_P;
+        ELSE
+          ERROR(Text001_L,"Attribute Count","Node Name",NewAttribute_P);
+        END;
+        "Attribute Count" += 1;
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      Post CH erforderliche Einstellungen:
+      - webserviceBarcode Benutzer
+      - webserviceBarcode Passwort
+      - webserviceBarcode Lizenz
+      - cid (z.B. Navyboot:992495446996)
+
+      beterna KWE 09.05.19 - Code-Isolierung: XML gekapselt
+    }
+    END.
+  }
+}
+

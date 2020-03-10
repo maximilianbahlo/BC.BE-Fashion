@@ -1,0 +1,34 @@
+﻿OBJECT Codeunit 5079452 IC Outbox Export Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=15:30:31;
+    Version List=FN13.01,IC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CallSendToInternalPartner_FN@5079200(VAR ICOutboxTransaction_PT@5079200 : Record 414);
+    VAR
+      ICOutboxExport_LC@5079201 : Codeunit 431;
+    BEGIN
+      // beterna CLI 13.05.19
+      // Fashion IC
+      ICOutboxExport_LC.SendToInternalPartner(ICOutboxTransaction_PT);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 13.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD431 ausgelagert
+    }
+    END.
+  }
+}
+

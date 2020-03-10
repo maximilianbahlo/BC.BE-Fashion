@@ -1,0 +1,96 @@
+﻿OBJECT Codeunit 5232587 Return Receipt Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.09.19;
+    Time=11:18:23;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnAfterCopyFieldsFromReturnReceiptLine_FN@5079200(VAR ReturnReceiptLine_PT@5079200 : Record 6661;VAR SalesLine_PT@5079201 : Record 37);
+    VAR
+      SalesHeader_LT@5079202 : Record 36;
+    BEGIN
+      // beterna KWE 02.09.2019
+      // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+
+      SalesHeader_LT.GET(SalesLine_PT."Document Type",SalesLine_PT."Document No.");
+      SalesLine_PT.Status := SalesHeader_LT.Status;  // Fashion BEDAV CLI 28.01.15
+    END;
+
+    PROCEDURE OnBeforeValidateSalesLine_FN@5079201(VAR ReturnReceiptLine_PT@5079200 : Record 6661;VAR SalesLine_PT@5079201 : Record 37;VAR IsHandled_P@5079202 : Boolean);
+    BEGIN
+      // beterna KWE 02.09.2019
+      // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+
+      WITH ReturnReceiptLine_PT DO BEGIN
+        // Fashion BEDAV CLI 01.04.16...
+        IF (ABS(Quantity) - ABS("Quantity in Cr. Memo")) > 0 THEN BEGIN
+          SalesLine_PT.VALIDATE(Quantity,Quantity - "Quantity in Cr. Memo");
+          IsHandled_P := TRUE;
+        END;
+        // ...Fashion BEDAV CLI 01.04.16
+      END;
+    END;
+
+    PROCEDURE OnBeforeInsertInvLineFromRetRcptLine_FN@5079202(VAR SalesLine_PT@5079203 : Record 37;SalesOrderLine_PT@5079202 : Record 37;VAR ReturnReceiptLine_PT@5079201 : Record 6661;VAR IsHandled_P@5079200 : Boolean);
+    BEGIN
+      // beterna KWE 02.09.2019
+      // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+      // skip sales line insert if quantity is alreade in sales line
+      WITH ReturnReceiptLine_PT DO BEGIN
+        IF (ABS(Quantity) - ABS("Quantity in Cr. Memo")) > 0 THEN
+          IsHandled_P := FALSE
+        ELSE
+          IsHandled_P := TRUE;
+      END;
+    END;
+
+    PROCEDURE OnAftertInsertInvLineFromRetRcptLine_FN@5079203(VAR SalesLine_PT@5079200 : Record 37;VAR SalesOrderLine_PT@5079201 : Record 37;VAR ReturnReceiptLine_PT@5079205 : Record 6661);
+    VAR
+      SalesCommentLine_LT@5079204 : Record 44;
+      SalesCommentLineFunctions_LC@5079202 : Codeunit 5138708;
+      CommissionMgt_LC@5079203 : Codeunit 5079326;
+    BEGIN
+      // beterna KWE 02.09.2019
+      // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+
+      WITH ReturnReceiptLine_PT DO BEGIN
+        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order",SalesLine_PT."Document Type",
+          "Return Order No.",SalesLine_PT."Document No.","Return Order Line No.",SalesLine_PT."Line No.");
+
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine_PT,SalesLine_PT);
+      END;
+    END;
+
+    PROCEDURE OnBeforeInitSalesLine_FN@5079204(VAR ReturnReceiptLine_PT@5079200 : Record 6661;VAR SalesLine_PT@5079201 : Record 37);
+    VAR
+      SalesCommentLine_LT@5079203 : Record 44;
+      SalesCommentLineFunctions_LC@5079202 : Codeunit 5138708;
+    BEGIN
+      // beterna KWE 02.09.2019
+      // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+
+      WITH ReturnReceiptLine_PT DO BEGIN
+        SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order",SalesLine_PT."Document Type",
+         "Return Order No.",SalesLine_PT."Document No.");
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 02.09.2019 - angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,40 @@
+﻿OBJECT Report 5079394 FREE REPORT 8
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN FREI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Errichte Ordervorschlag NOS;
+               ENU=Create Order Proposal NOS];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

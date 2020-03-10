@@ -1,0 +1,671 @@
+﻿OBJECT Codeunit 134350 Test Item Charge Extendibility
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Item Charge]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryPurchase@1011 : Codeunit 130512;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibraryRandom@1001 : Codeunit 130440;
+      Assert@1005 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1007 : Codeunit 131004;
+      NewStrMenuTxt@1003 : Text;
+      NewDefault@1010 : Integer;
+      NewSelection@1004 : Integer;
+      NewInstruction@1006 : Text;
+      EquallyTok@1008 : TextConst 'ENU=Equally';
+      ByFairyDustTok@1009 : TextConst 'ENU=By Fairy Dust';
+      IsInitialized@1012 : Boolean;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntSalesZeroOptions@3();
+    VAR
+      SalesLine@1001 : Record 37;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuZeroOptions(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesNotAssigned(SalesLine);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntSalesOneOptionEqually@2();
+    VAR
+      SalesLine@1001 : Record 37;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuOneOptionEqually(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesAssignedEqually(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntSalesOneOptionByFairyDust@26();
+    VAR
+      SalesLine@1001 : Record 37;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuOneOptionByFairyDust(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesAssignedByFairyDust(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE TestItemChargeAssgntSalesThreeOptionsEqually@44();
+    VAR
+      SalesLine@1001 : Record 37;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuThreeOptionsEqually(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesAssignedEqually(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE TestItemChargeAssgntSalesSixOptionsByFairyDust@43();
+    VAR
+      SalesLine@1001 : Record 37;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuSixOptionsByFairyDust(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesAssignedByFairyDust(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntSalesOneLine@50();
+    VAR
+      SalesLine@1000 : Record 37;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1001 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateOneLineSalesInvoiceWithItemCharge(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Exercise
+      SuggestItemChargeAssignmentSales(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesSalesAssignedEqually(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntPurchZeroOptions@16();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreatePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuZeroOptions(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchNotAssigned(PurchaseLine);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntPurchOneOptionEqually@15();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreatePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuOneOptionEqually(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchAssignedEqually(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntPurchOneOptionByFairyDust@13();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreatePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuOneOptionByFairyDust(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchAssignedByFairyDust(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE TestItemChargeAssgntPurchThreeOptionsEqually@11();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreatePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuThreeOptionsEqually(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchAssignedEqually(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE TestItemChargeAssgntPurchSixOptionsByFairyDust@10();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      TestItemChargeExtendibility@1004 : Codeunit 134350;
+      TotalQtyToAssign@1002 : Decimal;
+      TotalAmtToAssign@1003 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreatePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+      SetItemChargeAssignmentStrMenuSixOptionsByFairyDust(TestItemChargeExtendibility);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchAssignedByFairyDust(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    [Test]
+    PROCEDURE TestItemChargeAssgntPurchOneLine@51();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      TotalQtyToAssign@1001 : Decimal;
+      TotalAmtToAssign@1000 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateOneLinePurchaseInvoiceWithItemCharge(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Exercise
+      SuggestItemChargeAssignmentPurch(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+
+      // Verify
+      VerifyItemChargesPurchAssignedEqually(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE Initialize@12();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Item Charge Extendibility");
+      LibraryVariableStorage.AssertEmpty;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Item Charge Extendibility");
+
+      IsInitialized := TRUE;
+      LibraryERMCountryData.CreateVATData;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Item Charge Extendibility");
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoiceWithItemCharge@4(VAR SalesLine@1005 : Record 37;VAR TotalQtyToAssign@1006 : Decimal;VAR TotalAmtToAssign@1001 : Decimal);
+    VAR
+      SalesHeader@1000 : Record 36;
+      Item@1002 : Record 27;
+    BEGIN
+      LibrarySales.CreateSalesInvoice(SalesHeader);
+      LibraryInventory.CreateItemWithUnitPriceAndUnitCost(
+        Item,LibraryRandom.RandDecInRange(1,100,2),LibraryRandom.RandDecInRange(1,100,2));
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",LibraryRandom.RandDecInRange(1,100,2));
+      LibraryInventory.CreateItemWithUnitPriceAndUnitCost(
+        Item,LibraryRandom.RandDecInRange(1,100,2),LibraryRandom.RandDecInRange(1,100,2));
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",LibraryRandom.RandDecInRange(1,100,2));
+
+      CreateSalesLineWithItemCharge(SalesHeader,SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoiceWithItemCharge@29(VAR PurchaseLine@1005 : Record 39;VAR TotalQtyToAssign@1006 : Decimal;VAR TotalAmtToAssign@1001 : Decimal);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      Item@1002 : Record 27;
+    BEGIN
+      LibraryPurchase.CreatePurchaseInvoice(PurchaseHeader);
+      LibraryInventory.CreateItemWithUnitPriceAndUnitCost(
+        Item,LibraryRandom.RandDecInRange(1,100,2),LibraryRandom.RandDecInRange(1,100,2));
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",LibraryRandom.RandDecInRange(1,100,2));
+      LibraryInventory.CreateItemWithUnitPriceAndUnitCost(
+        Item,LibraryRandom.RandDecInRange(1,100,2),LibraryRandom.RandDecInRange(1,100,2));
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",LibraryRandom.RandDecInRange(1,100,2));
+
+      CreatePurchaseLineWithItemCharge(PurchaseHeader,PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE CreateOneLineSalesInvoiceWithItemCharge@33(VAR SalesLine@1006 : Record 37;VAR TotalQtyToAssign@1005 : Decimal;VAR TotalAmtToAssign@1004 : Decimal);
+    VAR
+      SalesHeader@1003 : Record 36;
+    BEGIN
+      LibrarySales.CreateSalesInvoice(SalesHeader);
+      CreateSalesLineWithItemCharge(SalesHeader,SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE CreateOneLinePurchaseInvoiceWithItemCharge@34(VAR PurchaseLine@1006 : Record 39;VAR TotalQtyToAssign@1005 : Decimal;VAR TotalAmtToAssign@1004 : Decimal);
+    VAR
+      PurchaseHeader@1003 : Record 38;
+    BEGIN
+      LibraryPurchase.CreatePurchaseInvoice(PurchaseHeader);
+      CreatePurchaseLineWithItemCharge(PurchaseHeader,PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineWithItemCharge@38(SalesHeader@1000 : Record 36;VAR SalesLine@1003 : Record 37;VAR TotalQtyToAssign@1002 : Decimal;VAR TotalAmtToAssign@1001 : Decimal);
+    VAR
+      ItemChargeAssignmentSales@1005 : Record 5809;
+      ItemChargeAssgntSales@1004 : Codeunit 5807;
+    BEGIN
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"Charge (Item)",'',LibraryRandom.RandDecInRange(1,100,2));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDecInRange(500,1000,2));
+
+      ItemChargeAssignmentSales."Document Type" := SalesLine."Document Type";
+      ItemChargeAssignmentSales."Document No." := SalesLine."Document No.";
+      ItemChargeAssignmentSales."Document Line No." := SalesLine."Line No.";
+      ItemChargeAssgntSales.CreateDocChargeAssgn(ItemChargeAssignmentSales,SalesHeader."Shipping No.");
+      TotalQtyToAssign := SalesLine.Quantity;
+      TotalAmtToAssign := SalesLine."Line Amount";
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLineWithItemCharge@36(PurchaseHeader@1003 : Record 38;VAR PurchaseLine@1002 : Record 39;VAR TotalQtyToAssign@1001 : Decimal;VAR TotalAmtToAssign@1000 : Decimal);
+    VAR
+      ItemChargeAssignmentPurch@1004 : Record 5805;
+      ItemChargeAssgntPurch@1005 : Codeunit 5805;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"Charge (Item)",'',LibraryRandom.RandDecInRange(1,100,2));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDecInRange(500,1000,2));
+
+      ItemChargeAssignmentPurch."Document Type" := PurchaseLine."Document Type";
+      ItemChargeAssignmentPurch."Document No." := PurchaseLine."Document No.";
+      ItemChargeAssignmentPurch."Document Line No." := PurchaseLine."Line No.";
+      ItemChargeAssgntPurch.CreateDocChargeAssgnt(ItemChargeAssignmentPurch,PurchaseHeader."Receiving No.");
+      TotalQtyToAssign := PurchaseLine.Quantity;
+      TotalAmtToAssign := PurchaseLine."Line Amount";
+    END;
+
+    LOCAL PROCEDURE AssignEquallyMenuText@23() : Text;
+    BEGIN
+      EXIT(EquallyTok)
+    END;
+
+    LOCAL PROCEDURE AssignByFairyDustMenuText@31() : Text;
+    BEGIN
+      EXIT(ByFairyDustTok);
+    END;
+
+    LOCAL PROCEDURE SetItemChargeAssignmentStrMenuZeroOptions@14(VAR TestItemChargeExtendibility@1000 : Codeunit 134350);
+    BEGIN
+      TestItemChargeExtendibility.SetStrMenuGlobalsForSubscriber('',0,0,'Select from zero options');
+      BINDSUBSCRIPTION(TestItemChargeExtendibility);
+    END;
+
+    LOCAL PROCEDURE SetItemChargeAssignmentStrMenuOneOptionEqually@7(VAR TestItemChargeExtendibility@1000 : Codeunit 134350);
+    BEGIN
+      TestItemChargeExtendibility.SetStrMenuGlobalsForSubscriber(AssignEquallyMenuText,1,1,'Select from one option');
+      BINDSUBSCRIPTION(TestItemChargeExtendibility);
+    END;
+
+    LOCAL PROCEDURE SetItemChargeAssignmentStrMenuOneOptionByFairyDust@27(VAR TestItemChargeExtendibility@1000 : Codeunit 134350);
+    BEGIN
+      TestItemChargeExtendibility.SetStrMenuGlobalsForSubscriber(AssignByFairyDustMenuText,1,1,'Select from one option');
+      BINDSUBSCRIPTION(TestItemChargeExtendibility);
+    END;
+
+    LOCAL PROCEDURE SetItemChargeAssignmentStrMenuThreeOptionsEqually@45(VAR TestItemChargeExtendibility@1000 : Codeunit 134350);
+    BEGIN
+      SetStrMenuGlobalsForSubscriber(
+        STRSUBSTNO('By Amount,%1,%2',AssignByFairyDustMenuText,AssignEquallyMenuText),1,3,'Select from one option');
+      TestItemChargeExtendibility.SetStrMenuGlobalsForSubscriber(NewStrMenuTxt,NewDefault,NewSelection,NewInstruction);
+      BINDSUBSCRIPTION(TestItemChargeExtendibility);
+    END;
+
+    LOCAL PROCEDURE SetItemChargeAssignmentStrMenuSixOptionsByFairyDust@46(VAR TestItemChargeExtendibility@1000 : Codeunit 134350);
+    BEGIN
+      SetStrMenuGlobalsForSubscriber(
+        STRSUBSTNO('By Amount,%1,By Weight,%2,By Volume,Random',AssignByFairyDustMenuText,AssignEquallyMenuText),
+        1,2,'Select from one option');
+      TestItemChargeExtendibility.SetStrMenuGlobalsForSubscriber(NewStrMenuTxt,NewDefault,NewSelection,NewInstruction);
+      BINDSUBSCRIPTION(TestItemChargeExtendibility);
+    END;
+
+    LOCAL PROCEDURE SuggestItemChargeAssignmentSales@17(SalesLine@1002 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal);
+    VAR
+      ItemChargeAssgntSales@1003 : Codeunit 5807;
+    BEGIN
+      VerifyItemChargesSalesNotAssigned(SalesLine);
+      ItemChargeAssgntSales.SuggestAssignment(SalesLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE SuggestItemChargeAssignmentPurch@18(PurchaseLine@1002 : Record 39;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal);
+    VAR
+      ItemChargeAssgntPurch@1003 : Codeunit 5805;
+    BEGIN
+      VerifyItemChargesPurchNotAssigned(PurchaseLine);
+      ItemChargeAssgntPurch.SuggestAssgnt(PurchaseLine,TotalQtyToAssign,TotalAmtToAssign);
+    END;
+
+    LOCAL PROCEDURE AssignByFairyDustSales@32(VAR ItemChargeAssignmentSales@1004 : Record 5809;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal);
+    VAR
+      i@1005 : Integer;
+    BEGIN
+      ItemChargeAssignmentSales.FINDSET;
+      FOR i := ItemChargeAssignmentSales.COUNT DOWNTO 2 DO BEGIN
+        ItemChargeAssignmentSales."Qty. to Assign" := ROUND(TotalQtyToAssign / (i + 1));
+        ItemChargeAssignmentSales."Amount to Assign" := ROUND(TotalAmtToAssign / (i + 1));
+        ItemChargeAssignmentSales.MODIFY;
+        TotalQtyToAssign -= ItemChargeAssignmentSales."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentSales."Amount to Assign";
+        ItemChargeAssignmentSales.NEXT;
+      END;
+      ItemChargeAssignmentSales."Qty. to Assign" := TotalQtyToAssign;
+      ItemChargeAssignmentSales."Amount to Assign" := TotalAmtToAssign;
+      ItemChargeAssignmentSales.MODIFY;
+    END;
+
+    LOCAL PROCEDURE AssignByFairyDustPurch@39(VAR ItemChargeAssignmentPurch@1004 : Record 5805;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1000 : Decimal);
+    VAR
+      i@1005 : Integer;
+    BEGIN
+      ItemChargeAssignmentPurch.FINDSET;
+      FOR i := ItemChargeAssignmentPurch.COUNT DOWNTO 2 DO BEGIN
+        ItemChargeAssignmentPurch."Qty. to Assign" := ROUND(TotalQtyToAssign / (i + 1));
+        ItemChargeAssignmentPurch."Amount to Assign" := ROUND(TotalAmtToAssign / (i + 1));
+        ItemChargeAssignmentPurch.MODIFY;
+        TotalQtyToAssign -= ItemChargeAssignmentPurch."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentPurch."Amount to Assign";
+        ItemChargeAssignmentPurch.NEXT;
+      END;
+      ItemChargeAssignmentPurch."Qty. to Assign" := TotalQtyToAssign;
+      ItemChargeAssignmentPurch."Amount to Assign" := TotalAmtToAssign;
+      ItemChargeAssignmentPurch.MODIFY;
+    END;
+
+    LOCAL PROCEDURE FilterItemChargeAssignmentSales@37(VAR ItemChargeAssignmentSales@1000 : Record 5809;SalesLine@1001 : Record 37;VAR SalesLine2@1002 : Record 37);
+    BEGIN
+      Assert.AreEqual(SalesLine.Type::"Charge (Item)",SalesLine.Type,'Sales Line must be of type Charge (Item)');
+      SalesLine2.SETRANGE("Document Type",SalesLine."Document Type");
+      SalesLine2.SETRANGE("Document No.",SalesLine."Document No.");
+      SalesLine2.SETRANGE(Type,SalesLine2.Type::Item);
+      Assert.AreNotEqual(0,SalesLine.Quantity,'Item Charge line must have a quantity');
+      Assert.AreNotEqual(0,SalesLine."Line Amount",'Item Charge line must have an amount');
+      ItemChargeAssignmentSales.SETRANGE("Document Type",SalesLine."Document Type");
+      ItemChargeAssignmentSales.SETRANGE("Document No.",SalesLine."Document No.");
+      Assert.AreEqual(SalesLine2.COUNT,ItemChargeAssignmentSales.COUNT,'wrong number of lines');
+    END;
+
+    LOCAL PROCEDURE FilterItemChargeAssignmentPurch@19(VAR ItemChargeAssignmentPurch@1000 : Record 5805;PurchaseLine@1001 : Record 39;VAR PurchaseLine2@1002 : Record 39);
+    BEGIN
+      Assert.AreEqual(PurchaseLine.Type::"Charge (Item)",PurchaseLine.Type,'Sales Line must be of type Charge (Item)');
+      PurchaseLine2.SETRANGE("Document Type",PurchaseLine."Document Type");
+      PurchaseLine2.SETRANGE("Document No.",PurchaseLine."Document No.");
+      PurchaseLine2.SETRANGE(Type,PurchaseLine2.Type::Item);
+      Assert.AreNotEqual(0,PurchaseLine.Quantity,'Item Charge line must have a quantity');
+      Assert.AreNotEqual(0,PurchaseLine."Line Amount",'Item Charge line must have an amount');
+      ItemChargeAssignmentPurch.SETRANGE("Document Type",PurchaseLine."Document Type");
+      ItemChargeAssignmentPurch.SETRANGE("Document No.",PurchaseLine."Document No.");
+      Assert.AreEqual(PurchaseLine2.COUNT,ItemChargeAssignmentPurch.COUNT,'wrong number of lines');
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesSalesNotAssigned@1(SalesLine@1000 : Record 37);
+    VAR
+      ItemChargeAssignmentSales@1001 : Record 5809;
+    BEGIN
+      ItemChargeAssignmentSales.SETRANGE("Document Type",SalesLine."Document Type");
+      ItemChargeAssignmentSales.SETRANGE("Document No.",SalesLine."Document No.");
+      ItemChargeAssignmentSales.SETFILTER("Qty. Assigned",'<>%1',0);
+      Assert.RecordIsEmpty(ItemChargeAssignmentSales);
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesSalesAssignedEqually@8(SalesLine@1000 : Record 37;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
+    VAR
+      ItemChargeAssignmentSales@1001 : Record 5809;
+      SalesLine2@1002 : Record 37;
+      i@1003 : Integer;
+    BEGIN
+      FilterItemChargeAssignmentSales(ItemChargeAssignmentSales,SalesLine,SalesLine2);
+      ItemChargeAssignmentSales.FINDSET;
+      FOR i := 0 TO ItemChargeAssignmentSales.COUNT - 2 DO BEGIN
+        Assert.AreEqual(ROUND(TotalQtyToAssign / (SalesLine2.COUNT - i),0.00001),
+          ItemChargeAssignmentSales."Qty. to Assign",'Wrong Qty. to Assign');
+        Assert.AreEqual(ROUND(ItemChargeAssignmentSales."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign),
+          ItemChargeAssignmentSales."Amount to Assign",'Wrong Amount to Assign');
+        TotalQtyToAssign -= ItemChargeAssignmentSales."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentSales."Amount to Assign";
+        ItemChargeAssignmentSales.NEXT;
+      END;
+      Assert.AreEqual(ROUND(TotalQtyToAssign,0.00001),ItemChargeAssignmentSales."Qty. to Assign",'Wrong Qty. to Assign');
+      Assert.AreEqual(TotalAmtToAssign,ItemChargeAssignmentSales."Amount to Assign",'Wrong Amount to Assign');
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesSalesAssignedByFairyDust@28(SalesLine@1000 : Record 37;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
+    VAR
+      ItemChargeAssignmentSales@1001 : Record 5809;
+      SalesLine2@1002 : Record 37;
+      i@1003 : Integer;
+      j@1006 : Integer;
+    BEGIN
+      FilterItemChargeAssignmentSales(ItemChargeAssignmentSales,SalesLine,SalesLine2);
+      ItemChargeAssignmentSales.FINDSET;
+      FOR i := ItemChargeAssignmentSales.COUNT DOWNTO 2 DO BEGIN
+        j := i + 1;
+        Assert.AreEqual(ROUND(TotalQtyToAssign / j),ItemChargeAssignmentSales."Qty. to Assign",'Wrong Qty. to Assign');
+        Assert.AreEqual(ROUND(TotalAmtToAssign / j),ItemChargeAssignmentSales."Amount to Assign",'Wrong Amount to Assign');
+        TotalQtyToAssign -= ItemChargeAssignmentSales."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentSales."Amount to Assign";
+        ItemChargeAssignmentSales.NEXT;
+      END;
+      Assert.AreEqual(TotalQtyToAssign,ItemChargeAssignmentSales."Qty. to Assign",'Wrong Qty. to Assign');
+      Assert.AreEqual(TotalAmtToAssign,ItemChargeAssignmentSales."Amount to Assign",'Wrong Amount to Assign');
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesPurchNotAssigned@22(PurchaseLine@1000 : Record 39);
+    VAR
+      ItemChargeAssignmentPurch@1001 : Record 5805;
+    BEGIN
+      ItemChargeAssignmentPurch.SETRANGE("Document Type",PurchaseLine."Document Type");
+      ItemChargeAssignmentPurch.SETRANGE("Document No.",PurchaseLine."Document No.");
+      ItemChargeAssignmentPurch.SETFILTER("Qty. Assigned",'<>%1',0);
+      Assert.RecordIsEmpty(ItemChargeAssignmentPurch);
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesPurchAssignedEqually@21(PurchaseLine@1000 : Record 39;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
+    VAR
+      ItemChargeAssignmentPurch@1001 : Record 5805;
+      PurchaseLine2@1002 : Record 39;
+      i@1003 : Integer;
+    BEGIN
+      FilterItemChargeAssignmentPurch(ItemChargeAssignmentPurch,PurchaseLine,PurchaseLine2);
+      ItemChargeAssignmentPurch.FINDSET;
+      FOR i := 0 TO ItemChargeAssignmentPurch.COUNT - 2 DO BEGIN
+        Assert.AreEqual(ROUND(TotalQtyToAssign / (PurchaseLine2.COUNT - i),0.00001),
+          ItemChargeAssignmentPurch."Qty. to Assign",'Wrong Qty. to Assign');
+        Assert.AreEqual(ROUND(ItemChargeAssignmentPurch."Qty. to Assign" / TotalQtyToAssign * TotalAmtToAssign),
+          ItemChargeAssignmentPurch."Amount to Assign",'Wrong Amount to Assign');
+        TotalQtyToAssign -= ItemChargeAssignmentPurch."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentPurch."Amount to Assign";
+        ItemChargeAssignmentPurch.NEXT;
+      END;
+      Assert.AreEqual(ROUND(TotalQtyToAssign,0.00001),ItemChargeAssignmentPurch."Qty. to Assign",'Wrong Qty. to Assign');
+      Assert.AreEqual(TotalAmtToAssign,ItemChargeAssignmentPurch."Amount to Assign",'Wrong Amount to Assign');
+    END;
+
+    LOCAL PROCEDURE VerifyItemChargesPurchAssignedByFairyDust@20(PurchaseLine@1000 : Record 39;TotalQtyToAssign@1005 : Decimal;TotalAmtToAssign@1004 : Decimal);
+    VAR
+      ItemChargeAssignmentPurch@1001 : Record 5805;
+      PurchaseLine2@1002 : Record 39;
+      i@1003 : Integer;
+      j@1006 : Integer;
+    BEGIN
+      FilterItemChargeAssignmentPurch(ItemChargeAssignmentPurch,PurchaseLine,PurchaseLine2);
+      ItemChargeAssignmentPurch.FINDSET;
+      FOR i := ItemChargeAssignmentPurch.COUNT DOWNTO 2 DO BEGIN
+        j := i + 1;
+        Assert.AreEqual(ROUND(TotalQtyToAssign / j),ItemChargeAssignmentPurch."Qty. to Assign",'Wrong Qty. to Assign');
+        Assert.AreEqual(ROUND(TotalAmtToAssign / j),ItemChargeAssignmentPurch."Amount to Assign",'Wrong Amount to Assign');
+        TotalQtyToAssign -= ItemChargeAssignmentPurch."Qty. to Assign";
+        TotalAmtToAssign -= ItemChargeAssignmentPurch."Amount to Assign";
+        ItemChargeAssignmentPurch.NEXT;
+      END;
+      Assert.AreEqual(TotalQtyToAssign,ItemChargeAssignmentPurch."Qty. to Assign",'Wrong Qty. to Assign');
+      Assert.AreEqual(TotalAmtToAssign,ItemChargeAssignmentPurch."Amount to Assign",'Wrong Amount to Assign');
+    END;
+
+    PROCEDURE SetStrMenuGlobalsForSubscriber@6(StrMenuTxt@1000 : Text;Default@1003 : Integer;Selection@1001 : Integer;Instruction@1002 : Text);
+    BEGIN
+      NewStrMenuTxt := StrMenuTxt;
+      NewDefault := Default;
+      NewSelection := Selection;
+      NewInstruction := Instruction;
+    END;
+
+    [EventSubscriber(Codeunit,5807,OnBeforeShowSuggestItemChargeAssignStrMenu)]
+    LOCAL PROCEDURE ManipulateStrMenuOnBeforeShowSuggestItemChargeAssignSalesStrMenu@5(SalesLine@1000 : Record 37;VAR SuggestItemChargeMenuTxt@1001 : Text;VAR SuggestItemChargeMessageTxt@1002 : Text;VAR Selection@1003 : Integer);
+    BEGIN
+      SuggestItemChargeMenuTxt := NewStrMenuTxt;
+      Selection := NewDefault;
+      SuggestItemChargeMessageTxt := NewInstruction;
+    END;
+
+    [EventSubscriber(Codeunit,5807,OnAssignItemCharges)]
+    PROCEDURE AssignByFairyDustOnAssignItemChargesSales@30(SelectionTxt@1000 : Text;VAR ItemChargeAssignmentSales@1001 : Record 5809;Currency@1002 : Record 4;SalesHeader@1003 : Record 36;TotalQtyToAssign@1004 : Decimal;TotalAmtToAssign@1005 : Decimal;VAR ItemChargesAssigned@1006 : Boolean);
+    BEGIN
+      Assert.AreEqual(SELECTSTR(NewSelection,NewStrMenuTxt),SelectionTxt,'Wrong option selected');
+      Assert.AreEqual(AssignByFairyDustMenuText,SelectionTxt,'Wrong option selected');
+      AssignByFairyDustSales(ItemChargeAssignmentSales,TotalQtyToAssign,TotalAmtToAssign);
+      ItemChargesAssigned := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,5805,OnBeforeShowSuggestItemChargeAssignStrMenu)]
+    LOCAL PROCEDURE ManipulateStrMenuOnBeforeShowSuggestItemChargeAssignPurchStrMenu@25(PurchLine@1000 : Record 39;VAR SuggestItemChargeMenuTxt@1001 : Text;VAR SuggestItemChargeMessageTxt@1002 : Text;VAR Selection@1003 : Integer);
+    BEGIN
+      SuggestItemChargeMenuTxt := NewStrMenuTxt;
+      Selection := NewDefault;
+      SuggestItemChargeMessageTxt := NewInstruction;
+    END;
+
+    [EventSubscriber(Codeunit,5805,OnAssignItemCharges)]
+    PROCEDURE AssignByFairyDustOnAssignItemChargesPurch@24(SelectionTxt@1000 : Text;VAR ItemChargeAssignmentPurch@1001 : Record 5805;Currency@1002 : Record 4;PurchaseHeader@1003 : Record 38;TotalQtyToAssign@1004 : Decimal;TotalAmtToAssign@1005 : Decimal;VAR ItemChargesAssigned@1006 : Boolean);
+    BEGIN
+      Assert.AreEqual(SELECTSTR(NewSelection,NewStrMenuTxt),SelectionTxt,'Wrong option selected');
+      Assert.AreEqual(AssignByFairyDustMenuText,SelectionTxt,'Wrong option selected');
+      AssignByFairyDustPurch(ItemChargeAssignmentPurch,TotalQtyToAssign,TotalAmtToAssign);
+      ItemChargesAssigned := TRUE;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler@9(Options@1000 : Text[1024];VAR Choice@1001 : Integer;Instruction@1002 : Text[1024]);
+    BEGIN
+      Assert.AreEqual(NewStrMenuTxt,Options,'StrMenu is incorrect');
+      Assert.AreEqual(NewDefault,Choice,'Default selection is incorrect');
+      Assert.AreEqual(NewInstruction,Instruction,'Instruction is incorrect');
+      Choice := NewSelection;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

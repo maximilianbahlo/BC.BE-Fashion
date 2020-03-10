@@ -1,0 +1,60 @@
+﻿OBJECT Page 5232535 Season Colour
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Saisonfarbe;
+               ENU=Season Colour];
+    SourceTable=Table5079405;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 1119402003;2;Field  ;
+                SourceExpr="Colour Code" }
+
+    { 1119402005;2;Field  ;
+                SourceExpr="Season Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

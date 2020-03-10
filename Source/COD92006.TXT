@@ -1,0 +1,213 @@
+﻿OBJECT Codeunit 92006 Library - Purchase FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.10.19;
+    Time=10:47:30;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    Subtype=Normal;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryRandom_GC@5079200 : Codeunit 130440;
+      LibraryUtility_GC@5079201 : Codeunit 131000;
+      LibraryInventoryFN_GC@5079202 : Codeunit 92001;
+      LibraryPurchase_GC@5079203 : Codeunit 130512;
+
+    [External]
+    PROCEDURE CreatePurchaseOrder_FN@5079201(VAR PurchaseHeader_PT@5079201 : Record 38;LocationCode_P@5079203 : Code[10];VendorNo_P@5079210 : Code[20]);
+    VAR
+      LibraryPurchase_LC@5079200 : Codeunit 130512;
+      LibraryInventoryFN_LC@5079204 : Codeunit 92001;
+      LibraryRandom_LC@5079207 : Codeunit 130440;
+      OrderType_LT@5079202 : Record 5079204;
+      Item_LT@5079206 : Record 27;
+      ItemVariant_LT@5079205 : Record 5401;
+      PurchaseLine_LT@5079209 : Record 39;
+      Counter_L@5079208 : Integer;
+    BEGIN
+      // beterna SKe 23.05.2019
+      // Fashion Purchase Order
+      IF VendorNo_P = '' THEN
+        VendorNo_P := LibraryPurchase_LC.CreateVendorNo;
+      LibraryPurchase_LC.CreatePurchHeader(PurchaseHeader_PT,PurchaseHeader_PT."Document Type"::Order,VendorNo_P);
+      OrderType_LT.RESET;
+      OrderType_LT.SETRANGE(Type,OrderType_LT.Type::Purchase);
+      OrderType_LT.SETRANGE("Check Availability",FALSE);
+      IF NOT OrderType_LT.FINDFIRST THEN BEGIN
+        CreateOrderType_FN(OrderType_LT,TRUE);
+      END;
+      PurchaseHeader_PT."Order Type (variable)" := OrderType_LT.Code;
+      PurchaseHeader_PT.VALIDATE("Location Code",LocationCode_P);
+      PurchaseHeader_PT.VALIDATE("Expected Receipt Date",WORKDATE);
+      PurchaseHeader_PT.VALIDATE("Vendor Shipment No.",LibraryUtility_GC.GenerateRandomCode(PurchaseHeader_PT.FIELDNO("Vendor Shipment No."),DATABASE::"Purchase Header"));
+      PurchaseHeader_PT.VALIDATE("Vendor Invoice No.",LibraryUtility_GC.GenerateRandomCode(PurchaseHeader_PT.FIELDNO("Vendor Invoice No."),DATABASE::"Purchase Header"));
+      PurchaseHeader_PT.MODIFY;
+
+      LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT,ItemVariant_LT);
+
+      FOR Counter_L := 1 TO 1 + LibraryRandom_LC.RandInt(8) DO BEGIN
+        CreatePurchaseLine_FN(PurchaseLine_LT,PurchaseHeader_PT,PurchaseLine_LT.Type::Item,Item_LT."No.",ItemVariant_LT.Code,LibraryRandom_LC.RandInt(100),0);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseReturnOrder_FN@5079202(VAR PurchaseHeader_PT@5079201 : Record 38;LocationCode_P@5079203 : Code[10];VendorNo_P@5079210 : Code[20]);
+    VAR
+      LibraryPurchase_LC@5079200 : Codeunit 130512;
+      LibraryInventoryFN_LC@5079204 : Codeunit 92001;
+      LibraryRandom_LC@5079207 : Codeunit 130440;
+      LibraryERM_LC@5079211 : Codeunit 131300;
+      OrderType_LT@5079202 : Record 5079204;
+      Item_LT@5079206 : Record 27;
+      ItemVariant_LT@5079205 : Record 5401;
+      PurchaseLine_LT@5079209 : Record 39;
+      ReturnReason_LT@5079212 : Record 6635;
+      Counter_L@5079208 : Integer;
+    BEGIN
+      // beterna SKe 23.05.2019
+      // Fashion purchase return order
+      IF VendorNo_P = '' THEN
+        VendorNo_P := LibraryPurchase_LC.CreateVendorNo;
+      LibraryPurchase_LC.CreatePurchHeader(PurchaseHeader_PT,PurchaseHeader_PT."Document Type"::"Return Order",VendorNo_P);
+
+      PurchaseHeader_PT.VALIDATE("Location Code",LocationCode_P);
+      PurchaseHeader_PT.VALIDATE("Expected Receipt Date",WORKDATE);
+      PurchaseHeader_PT.MODIFY;
+
+      LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT,ItemVariant_LT);
+      LibraryERM_LC.CreateReturnReasonCode(ReturnReason_LT);
+
+      FOR Counter_L := 1 TO 1 + LibraryRandom_LC.RandInt(8) DO BEGIN
+        CreatePurchaseLine_FN(PurchaseLine_LT,PurchaseHeader_PT,PurchaseLine_LT.Type::Item,Item_LT."No.",ItemVariant_LT.Code,LibraryRandom_LC.RandInt(100),0);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseLine_FN@5079212(VAR PurchaseLine@5079200 : Record 39;VAR PurchaseHeader@5079201 : Record 38;Type@5079206 : Option;No@5079205 : Code[20];VariantCode@5079204 : Code[10];Quantity@5079203 : Decimal;UnitCost_P@5079202 : Decimal);
+    VAR
+      LibraryPurchase_LC@5079207 : Codeunit 130512;
+    BEGIN
+      // beterna SKe 23.05.2019
+      // Fashion Purchase Order Line
+      LibraryPurchase_LC.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Type,No,Quantity);
+      PurchaseLine.VALIDATE("Variant Code",VariantCode);
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom_GC.RandDecInRange(1,50,2));
+      IF UnitCost_P <> 0 THEN
+        PurchaseLine.VALIDATE("Unit Cost",UnitCost_P);
+      PurchaseLine.MODIFY;
+    END;
+
+    PROCEDURE CreateOrderType_FN@5079205(VAR OrderType_PT@5079200 : Record 5079204;UpdateFashionSetup_P@5079201 : Boolean);
+    VAR
+      FashionSetup_LT@5079202 : Record 5079200;
+    BEGIN
+      // beterna SKe 05.07.2019
+      // Auftragsart erstellen
+      OrderType_PT.INIT;
+      OrderType_PT.Code := LibraryUtility_GC.GenerateRandomCode(OrderType_PT.FIELDNO(Code),DATABASE::"Order Type");
+      OrderType_PT.Type := OrderType_PT.Type::Purchase;
+      OrderType_PT.INSERT;
+
+      // FN Setup aktualisieren
+      IF UpdateFashionSetup_P THEN BEGIN
+        FashionSetup_LT.GET;
+        FashionSetup_LT."Purch. Preorder Order Type" := OrderType_PT.Code;
+        FashionSetup_LT."Purch. Reorder Order Type" := OrderType_PT.Code;
+        FashionSetup_LT.MODIFY;
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseOrderWithAdvTextItemLine_FN@5079200(VAR PurchaseHeader_PT@5079201 : Record 38;LocationCode_P@5079203 : Code[10];VendorNo_P@5079210 : Code[20]);
+    VAR
+      LibraryPurchase_LC@5079200 : Codeunit 130512;
+      LibraryInventoryFN_LC@5079204 : Codeunit 92001;
+      LibraryRandom_LC@5079207 : Codeunit 130440;
+      OrderType_LT@5079202 : Record 5079204;
+      Item_LT@5079206 : Record 27;
+      ItemVariant_LT@5079205 : Record 5401;
+      PurchaseLine_LT@5079209 : Record 39;
+      AdvancedTextMgtHeader_LT@5079213 : Record 5232600;
+      AdvancedTextMgtLine_LT@5079212 : Record 5232601;
+      Counter_L@5079208 : Integer;
+      Quantity_L@5079211 : Decimal;
+    BEGIN
+      // beterna SKe 23.09.2019
+      // Create fashion purchase order with a single item purchase order  line. Item has Adv. Text Mgt lines (textbausteine).
+      CreatePurchaseOrder_FN(PurchaseHeader_PT,LocationCode_P,VendorNo_P);
+
+      // delete existing sales line and create new ones for items with adv texts
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.DELETEALL;
+
+      FOR Counter_L := 1 TO 1 DO BEGIN
+        LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT,ItemVariant_LT);
+        LibraryInventoryFN_GC.CreateAdvTextMgtForItem(Item_LT,AdvancedTextMgtHeader_LT,AdvancedTextMgtLine_LT);
+        Quantity_L := 1;
+        CreatePurchaseLine_FN(PurchaseLine_LT,PurchaseHeader_PT,PurchaseLine_LT.Type::Item,Item_LT."No.",ItemVariant_LT.Code,Quantity_L,0);
+      END;
+    END;
+
+    PROCEDURE InvoicePostedPurchaseOrder_FN@35(VAR InvoicePurchaseHeader_PT@1000 : Record 38;PostedPurchaseHeader_PT@1001 : Record 38);
+    VAR
+      PurchRcptHeader_LT@1003 : Record 120;
+      PurchRcptLine_LT@1004 : Record 121;
+      PurchGetReceipt_LC@1002 : Codeunit 74;
+    BEGIN
+      // beterna SKe 23.09.2019
+      // Invoice received purchase order
+      LibraryPurchase_GC.CreatePurchHeader(
+        InvoicePurchaseHeader_PT,InvoicePurchaseHeader_PT."Document Type"::Invoice,PostedPurchaseHeader_PT."Buy-from Vendor No.");
+      InvoicePurchaseHeader_PT.VALIDATE("Vendor Invoice No.",PostedPurchaseHeader_PT."Buy-from Vendor No.");
+      InvoicePurchaseHeader_PT.MODIFY(TRUE);
+
+      PurchGetReceipt_LC.SetPurchHeader(InvoicePurchaseHeader_PT);
+      WITH PurchRcptHeader_LT DO BEGIN
+        SETRANGE("Order No.",PostedPurchaseHeader_PT."No.");
+        FINDSET;
+        REPEAT
+          PurchRcptLine_LT.SETRANGE("Document No.","No.");
+          PurchGetReceipt_LC.CreateInvLines(PurchRcptLine_LT);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InvoicePostedPurchaseReturnOrder_FN@5079203(VAR CrMemoPurchaseHeader_PT@1000 : Record 38;PostedPurchaseHeader_PT@1001 : Record 38);
+    VAR
+      PurchGetReturnShipments_LC@5079200 : Codeunit 6648;
+      ReturnShipmentHeader_LT@5079201 : Record 6650;
+      ReturnShipmentLine_LT@5079202 : Record 6651;
+    BEGIN
+      // beterna SKe 01.10.2019
+      // Invoice shipped purchase return order
+      LibraryPurchase_GC.CreatePurchHeader(
+        CrMemoPurchaseHeader_PT,CrMemoPurchaseHeader_PT."Document Type"::"Credit Memo",PostedPurchaseHeader_PT."Buy-from Vendor No.");
+      CrMemoPurchaseHeader_PT.VALIDATE("Vendor Cr. Memo No.",PostedPurchaseHeader_PT."Buy-from Vendor No.");
+      CrMemoPurchaseHeader_PT.MODIFY(TRUE);
+
+      PurchGetReturnShipments_LC.SetPurchHeader(CrMemoPurchaseHeader_PT);
+      WITH ReturnShipmentHeader_LT DO BEGIN
+        SETRANGE("Return Order No.", PostedPurchaseHeader_PT."No.");
+        FINDSET;
+        REPEAT
+          ReturnShipmentLine_LT.SETRANGE("Document No.","No.");
+          PurchGetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

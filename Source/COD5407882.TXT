@@ -1,0 +1,73 @@
+﻿OBJECT Codeunit 5407882 C_5063_ArchiveManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.19;
+    Time=09:42:13;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5063,OnAfterStoreSalesLineArchive)]
+    LOCAL PROCEDURE OnAfterStoreSalesLineArchive_FN@5079200(VAR SalesHeader@5079200 : Record 36;VAR SalesLine@5079201 : Record 37;VAR SalesHeaderArchive@5079202 : Record 5107;VAR SalesLineArchive@5079203 : Record 5108);
+    VAR
+      CommissionMgt_LC@5079204 : Codeunit 5079326;
+      ArchiveManagementFunctions_LC@5079205 : Codeunit 5138683;
+    BEGIN
+      // beterna SKe 16.07.2019
+      // Fashion PROV Archiviere Provision
+      CommissionMgt_LC.ArchiveSalesCommissionLines(SalesHeader,SalesLine,SalesHeaderArchive);
+
+      // "Letzte archivierte Version" setzen
+      ArchiveManagementFunctions_LC.ResetLastSalesArchiv_FN(SalesHeaderArchive);
+    END;
+
+    [EventSubscriber(Codeunit,5063,OnBeforeSalesLineArchiveInsert)]
+    LOCAL PROCEDURE OnBeforeSalesLineArchiveInsert_FN@5079201(VAR SalesLineArchive@5079200 : Record 5108;SalesLine@5079201 : Record 37);
+    VAR
+      ArchiveManagementFunctions_LC@5079202 : Codeunit 5138683;
+    BEGIN
+      // beterna SKe 16.07.2019
+      // Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. & fakt.)
+      ArchiveManagementFunctions_LC.UpdateSalesLineQuantities(SalesLineArchive, SalesLine);
+    END;
+
+    [EventSubscriber(Codeunit,5063,OnAfterStorePurchLineArchive)]
+    LOCAL PROCEDURE OnAfterStorePurchLineArchive_FN@5079204(VAR PurchHeader@5079200 : Record 38;VAR PurchLine@5079201 : Record 39;VAR PurchHeaderArchive@5079202 : Record 5109;VAR PurchLineArchive@5079203 : Record 5110);
+    VAR
+      CommissionMgt_LC@5079204 : Codeunit 5079326;
+      ArchiveManagementFunctions_LC@5079205 : Codeunit 5138683;
+    BEGIN
+      // beterna SKe 17.07.2019
+      // Fashion PROV Archiviere Provision
+      CommissionMgt_LC.ArchivePurchCommissionLines(PurchHeader,PurchLine,PurchHeaderArchive);
+
+      // "Letzte archivierte Version" setzen
+      ArchiveManagementFunctions_LC.ResetLastPurchArchiv_FN(PurchHeaderArchive);
+    END;
+
+    [EventSubscriber(Codeunit,5063,OnBeforePurchLineArchiveInsert)]
+    LOCAL PROCEDURE OnBeforePurchLineArchiveInsert_FN@5079202(VAR PurchaseLineArchive@5079200 : Record 5110;PurchaseLine@5079201 : Record 39);
+    VAR
+      ArchiveManagementFunctions_LC@5079202 : Codeunit 5138683;
+    BEGIN
+      // beterna SKe 17.07.2019
+      // Korrektur der Mengen auf Purchase Line bei direkter Buchung einer EK-Bestellung (lief. & fakt.)
+      ArchiveManagementFunctions_LC.UpdatePurchaseLineQuantities(PurchaseLineArchive, PurchaseLine);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 16.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

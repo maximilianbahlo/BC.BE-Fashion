@@ -1,0 +1,68 @@
+﻿OBJECT Table 5079281 Main Waregroup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:45:37;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashionCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Hauptwarengruppe;
+               ENU=Main Waregroup];
+    LookupPageID=Page5079282;
+    DrillDownPageID=Page5079282;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank YES }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code] }
+    { 4   ;   ;Division Description;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Division.Description WHERE (Code=FIELD(Division)));
+                                                   CaptionML=[DEU=Abteilungsname;
+                                                              ENU=Division Description];
+                                                   Editable=No }
+    { 5079312;;Def. No. Series     ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Vorg. Nummernserie;
+                                                              ENU=Def. No. Series];
+                                                   Description=PDM, beterna CLI 15.08.19 #1334 Code10 > Code20 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      RecRefToCheck_GTR@1119402000 : RecordRef;
+      FashionCheckMgt_GC@1119402001 : Codeunit 5079310;
+      Text001_G@1119402002 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5079312 Def. No. Series
+    }
+    END.
+  }
+}
+

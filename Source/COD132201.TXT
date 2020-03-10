@@ -1,0 +1,1521 @@
+﻿OBJECT Codeunit 132201 Library - Inventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      InventorySetup@1004 : Record 313;
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryManufacturing@1006 : Codeunit 132202;
+      LibraryPurchase@1000 : Codeunit 130512;
+      LibraryRandom@1012 : Codeunit 130440;
+      LibraryUtility@1001 : Codeunit 131000;
+      JOURNAL@1003 : TextConst 'ENU=" journal"';
+      ReserveConfirmMsg@1011 : TextConst 'ENU=Do you want to reserve specific serial or lot numbers?';
+
+    [External]
+    PROCEDURE CalculateInventory@61(ItemJournalLine@1004 : Record 83;VAR Item@1003 : Record 27;PostingDate@1001 : Date;ItemsNotOnInvt@1005 : Boolean;ItemsWithNoTransactions@1006 : Boolean);
+    VAR
+      CalculateInventory@1000 : Report 790;
+    BEGIN
+      CLEAR(CalculateInventory);
+      CalculateInventory.USEREQUESTPAGE(FALSE);
+      CalculateInventory.SETTABLEVIEW(Item);
+      CalculateInventory.SetItemJnlLine(ItemJournalLine);
+      CalculateInventory.InitializeRequest(PostingDate,ItemJournalLine."Document No.",ItemsNotOnInvt,ItemsWithNoTransactions);
+      CalculateInventory.RUN;
+    END;
+
+    [External]
+    PROCEDURE CalculateInventoryForSingleItem@72(ItemJournalLine@1004 : Record 83;ItemNo@1000 : Code[20];PostingDate@1001 : Date;ItemsNotOnInvt@1005 : Boolean;ItemsWithNoTransactions@1006 : Boolean);
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      Item.SETRANGE("No.",ItemNo);
+      CalculateInventory(ItemJournalLine,Item,PostingDate,ItemsNotOnInvt,ItemsWithNoTransactions);
+    END;
+
+    [External]
+    PROCEDURE CreateAnalysisColumnTemplate@39(VAR AnalysisColumnTemplate@1000 : Record 7116;AnalysisArea@1001 : Option);
+    BEGIN
+      AnalysisColumnTemplate.INIT;
+      AnalysisColumnTemplate.VALIDATE("Analysis Area",AnalysisArea);
+      AnalysisColumnTemplate.VALIDATE(
+        Name,LibraryUtility.GenerateRandomCode(AnalysisColumnTemplate.FIELDNO(Name),DATABASE::"Analysis Column Template"));
+      AnalysisColumnTemplate.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAnalysisColumn@6(VAR AnalysisColumn@1000 : Record 7118;AnalysisArea@1001 : Option;AnalysisColumnTemplateName@1002 : Code[10]);
+    VAR
+      RecRef@1003 : RecordRef;
+    BEGIN
+      AnalysisColumn.INIT;
+      AnalysisColumn.VALIDATE("Analysis Area",AnalysisArea);
+      AnalysisColumn.VALIDATE("Analysis Column Template",AnalysisColumnTemplateName);
+      RecRef.GETTABLE(AnalysisColumn);
+      AnalysisColumn.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,AnalysisColumn.FIELDNO("Line No.")));
+      AnalysisColumn.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBaseCalendarChange@7(VAR BaseCalendarChange@1006 : Record 7601;BaseCalendarCode@1003 : Code[10];RecurringSystem@1004 : Option;Date@1000 : Date;Day@1005 : Option);
+    BEGIN
+      BaseCalendarChange.INIT;
+      BaseCalendarChange.VALIDATE("Base Calendar Code",BaseCalendarCode);
+      BaseCalendarChange.VALIDATE("Recurring System",RecurringSystem);
+      BaseCalendarChange.VALIDATE(Date,Date);
+      BaseCalendarChange.VALIDATE(Day,Day);
+      BaseCalendarChange.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ClearItemJournal@134(ItemJournalTemplate@1002 : Record 82;ItemJournalBatch@1001 : Record 233);
+    VAR
+      ItemJournalLine@1000 : Record 83;
+    BEGIN
+      CLEAR(ItemJournalLine);
+      ItemJournalLine.SETRANGE("Journal Template Name",ItemJournalTemplate.Name);
+      ItemJournalLine.SETRANGE("Journal Batch Name",ItemJournalBatch.Name);
+      ItemJournalLine.DELETEALL;
+    END;
+
+    [External]
+    PROCEDURE CreateAnalysisLine@124(VAR AnalysisLine@1000 : Record 7114;AnalysisArea@1001 : Option;AnalysisLineTemplateName@1002 : Code[10]);
+    VAR
+      RecRef@1003 : RecordRef;
+    BEGIN
+      AnalysisLine.INIT;
+      AnalysisLine.VALIDATE("Analysis Area",AnalysisArea);
+      AnalysisLine.VALIDATE("Analysis Line Template Name",AnalysisLineTemplateName);
+      RecRef.GETTABLE(AnalysisLine);
+      AnalysisLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,AnalysisLine.FIELDNO("Line No.")));
+      AnalysisLine.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAnalysisLineTemplate@138(VAR AnalysisLineTemplate@1000 : Record 7112;AnalysisArea@1001 : Option);
+    BEGIN
+      AnalysisLineTemplate.INIT;
+      AnalysisLineTemplate.VALIDATE("Analysis Area",AnalysisArea);
+      AnalysisLineTemplate.VALIDATE(
+        Name,LibraryUtility.GenerateRandomCode(AnalysisLineTemplate.FIELDNO(Name),DATABASE::"Analysis Line Template"));
+      AnalysisLineTemplate.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAnalysisReportName@62(VAR AnalysisReportName@1000 : Record 7111;AnalysisArea@1001 : Option);
+    BEGIN
+      AnalysisReportName.INIT;
+      AnalysisReportName.VALIDATE("Analysis Area",AnalysisArea);
+      AnalysisReportName.VALIDATE(
+        Name,LibraryUtility.GenerateRandomCode(AnalysisReportName.FIELDNO(Name),DATABASE::"Analysis Report Name"));
+      AnalysisReportName.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAndUpdateTransferRoute@60(VAR TransferRoute@1005 : Record 5742;TransferFrom@1001 : Code[10];TransferTo@1000 : Code[10];InTransitCode@1004 : Code[10];ShippingAgentCode@1002 : Code[10];ShippingAgentServiceCode@1003 : Code[10]);
+    BEGIN
+      CreateTransferRoute(TransferRoute,TransferFrom,TransferTo);
+      TransferRoute.VALIDATE("In-Transit Code",InTransitCode);
+      TransferRoute.VALIDATE("Shipping Agent Code",ShippingAgentCode);
+      TransferRoute.VALIDATE("Shipping Agent Service Code",ShippingAgentServiceCode);
+      TransferRoute.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSerialNoInformation@33(VAR SerialNoInformation@1004 : Record 6504;ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];SerialNo@1003 : Code[20]);
+    BEGIN
+      CLEAR(SerialNoInformation);
+      SerialNoInformation.INIT;
+      SerialNoInformation.VALIDATE("Item No.",ItemNo);
+      SerialNoInformation.VALIDATE("Variant Code",VariantCode);
+      SerialNoInformation.VALIDATE("Serial No.",SerialNo);
+      SerialNoInformation.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateLotNoInformation@35(VAR LotNoInformation@1004 : Record 6505;ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LotNo@1003 : Code[20]);
+    BEGIN
+      CLEAR(LotNoInformation);
+      LotNoInformation.INIT;
+      LotNoInformation.VALIDATE("Item No.",ItemNo);
+      LotNoInformation.VALIDATE("Variant Code",VariantCode);
+      LotNoInformation.VALIDATE("Lot No.",LotNo);
+      LotNoInformation.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInventoryPostingGroup@148(VAR InventoryPostingGroup@1000 : Record 94);
+    BEGIN
+      CLEAR(InventoryPostingGroup);
+      InventoryPostingGroup.INIT;
+      InventoryPostingGroup.VALIDATE(Code,
+        LibraryUtility.GenerateRandomCode(InventoryPostingGroup.FIELDNO(Code),DATABASE::"Inventory Posting Group"));
+      InventoryPostingGroup.VALIDATE(Description,InventoryPostingGroup.Code);
+      InventoryPostingGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInventoryPeriod@149(VAR InventoryPeriod@1000 : Record 5814;EndingDate@1001 : Date);
+    BEGIN
+      CLEAR(InventoryPeriod);
+      IF InventoryPeriod.GET(EndingDate) THEN
+        EXIT;
+      InventoryPeriod.INIT;
+      InventoryPeriod.VALIDATE("Ending Date",EndingDate);
+      InventoryPeriod.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInventoryPostingSetup@32(VAR InventoryPostingSetup@1000 : Record 5813;LocationCode@1001 : Text[10];PostingGroupCode@1002 : Text[20]);
+    BEGIN
+      CLEAR(InventoryPostingSetup);
+      InventoryPostingSetup.INIT;
+      InventoryPostingSetup.VALIDATE("Location Code",LocationCode);
+      InventoryPostingSetup.VALIDATE("Invt. Posting Group Code",PostingGroupCode);
+      InventoryPostingSetup.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreatePhysInvtOrderHeader@83(VAR PhysInvtOrderHeader@1001 : Record 5875);
+    BEGIN
+      WITH PhysInvtOrderHeader DO BEGIN
+        INIT;
+        INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreatePhysInvtOrderLine@84(VAR PhysInvtOrderLine@1000 : Record 5876;CountNo@1001 : Code[20];ItemNo@1002 : Code[20]);
+    BEGIN
+      WITH PhysInvtOrderLine DO BEGIN
+        VALIDATE("Document No.",CountNo);
+        VALIDATE("Line No.",LibraryUtility.GetNewRecNo(PhysInvtOrderLine,FIELDNO("Line No.")));
+        VALIDATE("Item No.",ItemNo);
+        INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreatePhysInvtRecordHeader@85(VAR PhysInvtRecordHeader@1000 : Record 5877;CountNo@1001 : Code[20]);
+    BEGIN
+      WITH PhysInvtRecordHeader DO BEGIN
+        VALIDATE("Order No.",CountNo);
+        VALIDATE("Recording No.",LibraryUtility.GetNewRecNo(PhysInvtRecordHeader,FIELDNO("Recording No.")));
+        INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreatePhysInvtRecordLine@86(VAR PhysInvtRecordLine@1000 : Record 5878;PhysInvtOrderLine@1003 : Record 5876;RecordingNo@1002 : Integer;Qty@1001 : Decimal);
+    BEGIN
+      WITH PhysInvtRecordLine DO BEGIN
+        VALIDATE("Order No.",PhysInvtOrderLine."Document No.");
+        VALIDATE("Order Line No.",PhysInvtOrderLine."Line No.");
+        VALIDATE("Recording No.",RecordingNo);
+        VALIDATE("Line No.",LibraryUtility.GetNewRecNo(PhysInvtRecordLine,FIELDNO("Line No.")));
+        VALIDATE("Item No.",PhysInvtOrderLine."Item No.");
+        VALIDATE(Quantity,Qty);
+        VALIDATE(Recorded,TRUE);
+        INSERT(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateItemWithoutVAT@46(VAR Item@1005 : Record 27);
+    VAR
+      InventorySetup@1004 : Record 313;
+      ItemUnitOfMeasure@1003 : Record 5404;
+      GeneralPostingSetup@1002 : Record 252;
+      InventoryPostingGroup@1001 : Record 94;
+      TaxGroup@1000 : Record 321;
+    BEGIN
+      ItemNoSeriesSetup(InventorySetup);
+      CLEAR(Item);
+      Item.INSERT(TRUE);
+
+      CreateItemUnitOfMeasure(ItemUnitOfMeasure,Item."No.",'',1);
+      LibraryERM.FindGeneralPostingSetupInvtFull(GeneralPostingSetup);
+
+      IF NOT InventoryPostingGroup.FINDFIRST THEN
+        CreateInventoryPostingGroup(InventoryPostingGroup);
+
+      Item.VALIDATE(Description,Item."No.");  // Validation Description as No. because value is not important.
+      Item.VALIDATE("Base Unit of Measure",ItemUnitOfMeasure.Code);
+      Item.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      Item.VALIDATE("Inventory Posting Group",InventoryPostingGroup.Code);
+
+      IF TaxGroup.FINDFIRST THEN
+        Item.VALIDATE("Tax Group Code",TaxGroup.Code);
+
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItem@18(VAR Item@1000 : Record 27) : Code[20];
+    VAR
+      VATPostingSetup@1004 : Record 325;
+    BEGIN
+      CreateItemWithoutVAT(Item);
+
+      LibraryERM.FindVATPostingSetupInvt(VATPostingSetup);
+      Item.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+
+      Item.MODIFY(TRUE);
+      OnAfterCreateItem(Item);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemNo@71() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      CreateItem(Item);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemNoWithoutVAT@63() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      CreateItemWithoutVAT(Item);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemWithTariffNo@21(VAR Item@1000 : Record 27;TariffNo@1001 : Code[20]);
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE("Tariff No.",TariffNo);
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemWithUnitPriceAndUnitCost@69(VAR Item@1000 : Record 27;UnitPrice@1001 : Decimal;UnitCost@1003 : Decimal);
+    BEGIN
+      WITH Item DO BEGIN
+        CreateItem(Item);
+        VALIDATE("Unit Price",UnitPrice);
+        VALIDATE("Unit Cost",UnitCost);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateItemWithPostingSetup@22(VAR Item@1000 : Record 27;GenProdPostingGroup@1001 : Code[20];VATProductPostingGroup@1002 : Code[20]);
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE("Gen. Prod. Posting Group",GenProdPostingGroup);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProductPostingGroup);
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemNoWithPostingSetup@221(GenProdPostingGroup@1002 : Code[20];VATProductPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      CreateItemWithPostingSetup(Item,GenProdPostingGroup,VATProductPostingGroup);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemNoWithVATProdPostingGroup@66(VATProdPostGroupCode@1001 : Code[20]) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostGroupCode);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemAttribute@31(VAR ItemAttribute@1000 : Record 7500;AttributeType@1001 : Option;UnitOfMeasure@1002 : Text[30]);
+    BEGIN
+      CLEAR(ItemAttribute);
+      ItemAttribute.VALIDATE(Name,LibraryUtility.GenerateRandomCode(ItemAttribute.FIELDNO(Name),DATABASE::"Item Attribute"));
+      ItemAttribute.VALIDATE(Type,AttributeType);
+      ItemAttribute.VALIDATE("Unit of Measure",UnitOfMeasure);
+      ItemAttribute.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemAttributeWithValue@67(VAR ItemAttribute@1001 : Record 7500;VAR ItemAttributeValue@1000 : Record 7501;Type@1002 : 'Option,Text,Integer,Decimal';Value@1003 : Text[250]);
+    BEGIN
+      CreateItemAttribute(ItemAttribute,Type,'');
+      CreateItemAttributeValue(ItemAttributeValue,ItemAttribute.ID,Value);
+    END;
+
+    [External]
+    PROCEDURE CreateItemAttributeValue@38(VAR ItemAttributeValue@1000 : Record 7501;AttributeID@1001 : Integer;AttributeValue@1002 : Text[250]);
+    BEGIN
+      CLEAR(ItemAttributeValue);
+      ItemAttributeValue.VALIDATE("Attribute ID",AttributeID);
+      ItemAttributeValue.VALIDATE(Value,AttributeValue);
+      ItemAttributeValue.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemAttributeValueMapping@30(TableID@1001 : Integer;No@1002 : Code[20];AttributeID@1003 : Integer;AttributeValueID@1004 : Integer);
+    VAR
+      ItemAttributeValueMapping@1000 : Record 7505;
+    BEGIN
+      ItemAttributeValueMapping.VALIDATE("Table ID",TableID);
+      ItemAttributeValueMapping.VALIDATE("No.",No);
+      ItemAttributeValueMapping.VALIDATE("Item Attribute ID",AttributeID);
+      ItemAttributeValueMapping.VALIDATE("Item Attribute Value ID",AttributeValueID);
+      ItemAttributeValueMapping.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemBudgetEntry@9(VAR ItemBudgetEntry@1000 : Record 7134;AnalysisArea@1001 : Option;BudgetName@1002 : Code[10];Date@1003 : Date;ItemNo@1004 : Code[20]);
+    BEGIN
+      CLEAR(ItemBudgetEntry);
+      ItemBudgetEntry.VALIDATE("Analysis Area",AnalysisArea);
+      ItemBudgetEntry.VALIDATE("Budget Name",BudgetName);
+      ItemBudgetEntry.VALIDATE(Date,Date);
+      ItemBudgetEntry.VALIDATE("Item No.",ItemNo);
+      ItemBudgetEntry.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemCategory@117(VAR ItemCategory@1005 : Record 5722);
+    BEGIN
+      ItemCategory.INIT;
+      ItemCategory.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ItemCategory.FIELDNO(Code),DATABASE::"Item Category"));
+      ItemCategory.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemTemplate@26(VAR ItemTemplate@1005 : Record 1301);
+    VAR
+      GeneralPostingSetup@1001 : Record 252;
+      InventoryPostingGroup@1002 : Record 94;
+      VATPostingSetup@1003 : Record 325;
+    BEGIN
+      LibraryERM.FindGeneralPostingSetupInvtFull(GeneralPostingSetup);
+      LibraryERM.FindVATPostingSetupInvt(VATPostingSetup);
+      InventoryPostingGroup.FINDFIRST;
+
+      ItemTemplate.INIT;
+      ItemTemplate.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ItemTemplate.FIELDNO(Code),DATABASE::"Item Template"));
+      ItemTemplate.VALIDATE("Template Name",LibraryUtility.GenerateGUID);
+      ItemTemplate.INSERT(TRUE);
+      ItemTemplate.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      ItemTemplate.VALIDATE("Inventory Posting Group",InventoryPostingGroup.Code );
+      ItemTemplate.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      ItemTemplate.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeWithoutVAT@47(VAR ItemCharge@1000 : Record 5800);
+    VAR
+      GeneralPostingSetup@1001 : Record 252;
+    BEGIN
+      CLEAR(ItemCharge);
+      ItemCharge.INIT;
+      ItemCharge.VALIDATE("No.",LibraryUtility.GenerateRandomCode(ItemCharge.FIELDNO("No."),DATABASE::"Item Charge"));
+      ItemCharge.INSERT(TRUE);
+
+      LibraryERM.FindGeneralPostingSetupInvtBase(GeneralPostingSetup);
+
+      ItemCharge.VALIDATE(Description,ItemCharge."No.");  // Validation Description as No. because value is not important.
+      ItemCharge.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      ItemCharge.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemCharge@64(VAR ItemCharge@1000 : Record 5800);
+    VAR
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      CreateItemChargeWithoutVAT(ItemCharge);
+
+      LibraryERM.FindZeroVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      ItemCharge.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      ItemCharge.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeNo@2() : Code[20];
+    VAR
+      ItemCharge@1000 : Record 5800;
+    BEGIN
+      CreateItemCharge(ItemCharge);
+      EXIT(ItemCharge."No.")
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeNoWithoutVAT@65() : Code[20];
+    VAR
+      ItemCharge@1000 : Record 5800;
+    BEGIN
+      CreateItemChargeWithoutVAT(ItemCharge);
+      EXIT(ItemCharge."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeAssignment@5807(VAR ItemChargeAssignmentSales@1001 : Record 5809;SalesLine@1000 : Record 37;DocType@1005 : Option;DocNo@1007 : Code[20];DocLineNo@1008 : Integer;ItemNo@1009 : Code[20]);
+    VAR
+      ItemChargeAssgntSales@1002 : Codeunit 5807;
+      RecRef@1006 : RecordRef;
+      LineNo@1004 : Integer;
+    BEGIN
+      ItemChargeAssignmentSales.INIT;
+
+      WITH ItemChargeAssignmentSales DO BEGIN
+        "Document Type" := SalesLine."Document Type";
+        "Document No." := SalesLine."Document No.";
+        "Document Line No." := SalesLine."Line No.";
+        "Item Charge No." := SalesLine."No.";
+        "Unit Cost" := SalesLine."Unit Cost";
+      END;
+
+      RecRef.GETTABLE(ItemChargeAssignmentSales);
+      LineNo := LibraryUtility.GetNewLineNo(RecRef,ItemChargeAssignmentSales.FIELDNO("Line No."));
+      ItemChargeAssgntSales.InsertItemChargeAssgnt(ItemChargeAssignmentSales,DocType,
+        DocNo,DocLineNo,ItemNo,'',LineNo);
+
+      ItemChargeAssignmentSales.GET(SalesLine."Document Type",SalesLine."Document No.",
+        SalesLine."Line No.",LineNo);
+      ItemChargeAssignmentSales.VALIDATE("Qty. to Assign",SalesLine.Quantity);
+      ItemChargeAssignmentSales.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeAssignPurchase@1(VAR ItemChargeAssignmentPurch@1001 : Record 5805;PurchaseLine@1000 : Record 39;DocType@1005 : Option;DocNo@1007 : Code[20];DocLineNo@1008 : Integer;ItemNo@1009 : Code[20]);
+    VAR
+      ItemChargeAssgntPurch@1002 : Codeunit 5805;
+      RecRef@1006 : RecordRef;
+      LineNo@1004 : Integer;
+    BEGIN
+      ItemChargeAssignmentPurch.INIT;
+
+      WITH ItemChargeAssignmentPurch DO BEGIN
+        "Document Type" := PurchaseLine."Document Type";
+        "Document No." := PurchaseLine."Document No.";
+        "Document Line No." := PurchaseLine."Line No.";
+        "Item Charge No." := PurchaseLine."No.";
+        "Unit Cost" := PurchaseLine."Unit Cost";
+      END;
+
+      RecRef.GETTABLE(ItemChargeAssignmentPurch);
+      LineNo := LibraryUtility.GetNewLineNo(RecRef,ItemChargeAssignmentPurch.FIELDNO("Line No."));
+      ItemChargeAssgntPurch.InsertItemChargeAssgnt(ItemChargeAssignmentPurch,DocType,DocNo,DocLineNo,ItemNo,'',LineNo);
+
+      ItemChargeAssignmentPurch.GET(PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.",LineNo);
+      ItemChargeAssignmentPurch.VALIDATE("Qty. to Assign",PurchaseLine.Quantity);
+      ItemChargeAssignmentPurch.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemCrossReference@121(VAR ItemCrossReference@1000 : Record 5717;ItemNo@1001 : Code[20];CrossReferenceType@1002 : Option;CrossReferenceTypeNo@1003 : Code[30]);
+    BEGIN
+      CreateItemCrossReferenceWithNo(
+        ItemCrossReference,LibraryUtility.GenerateRandomCode(
+          ItemCrossReference.FIELDNO("Cross-Reference No."),DATABASE::"Item Cross Reference"),
+        ItemNo,CrossReferenceType,CrossReferenceTypeNo);
+    END;
+
+    PROCEDURE CreateItemCrossReferenceWithNo@78(VAR ItemCrossReference@1004 : Record 5717;CrossRefNo@1003 : Code[20];ItemNo@1002 : Code[20];CrossRefType@1001 : Integer;CrossRefTypeNo@1000 : Code[30]);
+    BEGIN
+      ItemCrossReference.INIT;
+      ItemCrossReference.VALIDATE("Item No.",ItemNo);
+      ItemCrossReference.VALIDATE("Cross-Reference Type",CrossRefType);
+      ItemCrossReference.VALIDATE("Cross-Reference Type No.",CrossRefTypeNo);
+      ItemCrossReference.VALIDATE("Cross-Reference No.",CrossRefNo);
+      ItemCrossReference.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournal@55(VAR ItemJournalBatch@1001 : Record 233;ItemNo@1002 : Code[20];ItemJournalTemplateType@1003 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';ProductionOrderNo@1004 : Code[20]);
+    VAR
+      ItemJournalLine@1005 : Record 83;
+      ItemJournalTemplate@1000 : Record 82;
+    BEGIN
+      // Create Journals for Consumption and Output.
+      SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplateType);
+      SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplateType,ItemJournalTemplate.Name);
+      IF ItemJournalTemplateType = ItemJournalTemplateType::Consumption THEN
+        LibraryManufacturing.CalculateConsumption(ProductionOrderNo,ItemJournalTemplate.Name,ItemJournalBatch.Name)
+      ELSE BEGIN
+        LibraryManufacturing.CreateOutputJournal(ItemJournalLine,ItemJournalTemplate,ItemJournalBatch,ItemNo,ProductionOrderNo);
+        OutputJnlExplRoute(ItemJournalLine);
+        LibraryManufacturing.UpdateOutputJournal(ProductionOrderNo);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalTemplate@68(VAR ItemJournalTemplate@1000 : Record 82);
+    BEGIN
+      ItemJournalTemplate.INIT;
+      ItemJournalTemplate.VALIDATE(
+        Name,
+        COPYSTR(
+          LibraryUtility.GenerateRandomCode(ItemJournalTemplate.FIELDNO(Name),DATABASE::"Item Journal Template"),
+          1,
+          LibraryUtility.GetFieldLength(DATABASE::"Item Journal Template",ItemJournalTemplate.FIELDNO(Name))));
+      ItemJournalTemplate.VALIDATE(Description,ItemJournalTemplate.Name);
+      // Validating Name as Description because value is not important.
+      ItemJournalTemplate.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalTemplateByType@77(VAR ItemJournalTemplate@1000 : Record 82;TemplateType@1001 : Option);
+    BEGIN
+      CreateItemJournalTemplate(ItemJournalTemplate);
+      ItemJournalTemplate.VALIDATE(Type,TemplateType);
+      ItemJournalTemplate.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalBatch@52(VAR ItemJournalBatch@1000 : Record 233;ItemJournalTemplateName@1001 : Code[10]);
+    BEGIN
+      // Create Item Journal Batch with a random Name of String length less than 10.
+      ItemJournalBatch.INIT;
+      ItemJournalBatch.VALIDATE("Journal Template Name",ItemJournalTemplateName);
+      ItemJournalBatch.VALIDATE(
+        Name,COPYSTR(LibraryUtility.GenerateRandomCode(ItemJournalBatch.FIELDNO(Name),DATABASE::"Item Journal Batch"),1,
+          MAXSTRLEN(ItemJournalBatch.Name)));
+      ItemJournalBatch.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalBatchByType@4(VAR ItemJournalBatch@1000 : Record 233;TemplateType@1002 : Option);
+    VAR
+      ItemJournalTemplate@1001 : Record 82;
+    BEGIN
+      CLEAR(ItemJournalBatch);
+      SelectItemJournalTemplateName(ItemJournalTemplate,TemplateType);
+      ItemJournalBatch."Journal Template Name" := ItemJournalTemplate.Name;
+      ItemJournalBatch.Name := LibraryUtility.GenerateRandomCode(ItemJournalBatch.FIELDNO(Name),DATABASE::"Item Journal Batch");
+      ItemJournalBatch.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalLine@34(VAR ItemJournalLine@1000 : Record 83;JournalTemplateName@1001 : Code[10];JournalBatchName@1002 : Code[10];EntryType@1007 : Option;ItemNo@1005 : Text[20];NewQuantity@1004 : Decimal);
+    VAR
+      ItemJournalBatch@1008 : Record 233;
+    BEGIN
+      IF NOT ItemJournalBatch.GET(JournalTemplateName,JournalBatchName) THEN BEGIN
+        ItemJournalBatch.INIT;
+        ItemJournalBatch.VALIDATE("Journal Template Name",JournalTemplateName);
+        ItemJournalBatch.SetupNewBatch;
+        ItemJournalBatch.VALIDATE(Name,JournalBatchName);
+        ItemJournalBatch.VALIDATE(Description,JournalBatchName + JOURNAL);
+        ItemJournalBatch.INSERT(TRUE);
+      END;
+      CreateItemJnlLineWithNoItem(ItemJournalLine,ItemJournalBatch,JournalTemplateName,JournalBatchName,EntryType);
+      ItemJournalLine.VALIDATE("Item No.",ItemNo);
+      ItemJournalLine.VALIDATE(Quantity,NewQuantity);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJournalLineInItemTemplate@27(VAR ItemJournalLine@1002 : Record 83;ItemNo@1003 : Code[20];LocationCode@1004 : Code[10];BinCode@1005 : Code[20];Qty@1006 : Decimal);
+    VAR
+      ItemJournalTemplate@1000 : Record 82;
+      ItemJournalBatch@1001 : Record 233;
+    BEGIN
+      SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type::Item,ItemJournalTemplate.Name);
+      CreateItemJournalLine(
+        ItemJournalLine,ItemJournalTemplate.Name,ItemJournalBatch.Name,ItemJournalLine."Entry Type"::"Positive Adjmt.",ItemNo,Qty);
+      ItemJournalLine.VALIDATE("Location Code",LocationCode);
+      ItemJournalLine.VALIDATE("Bin Code",BinCode);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemJnlLineWithNoItem@180(VAR ItemJournalLine@1000 : Record 83;ItemJournalBatch@1008 : Record 233;JournalTemplateName@1002 : Code[10];JournalBatchName@1001 : Code[10];EntryType@1006 : Option);
+    VAR
+      NoSeries@1007 : Record 308;
+      NoSeriesManagement@1005 : Codeunit 396;
+      RecRef@1004 : RecordRef;
+      DocumentNo@1003 : Code[20];
+    BEGIN
+      CLEAR(ItemJournalLine);
+      ItemJournalLine.INIT;
+      ItemJournalLine.VALIDATE("Journal Template Name",JournalTemplateName);
+      ItemJournalLine.VALIDATE("Journal Batch Name",JournalBatchName);
+      RecRef.GETTABLE(ItemJournalLine);
+      ItemJournalLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,ItemJournalLine.FIELDNO("Line No.")));
+      ItemJournalLine.INSERT(TRUE);
+      ItemJournalLine.VALIDATE("Posting Date",WORKDATE);
+      ItemJournalLine.VALIDATE("Entry Type",EntryType);
+      IF NoSeries.GET(ItemJournalBatch."No. Series") THEN
+        DocumentNo := NoSeriesManagement.GetNextNo(ItemJournalBatch."No. Series",ItemJournalLine."Posting Date",FALSE)
+      ELSE
+        DocumentNo := LibraryUtility.GenerateRandomCode(ItemJournalLine.FIELDNO("Document No."),DATABASE::"Item Journal Line");
+      ItemJournalLine.VALIDATE("Document No.",DocumentNo);
+      ItemJournalLine.MODIFY(TRUE);
+
+      OnAfterCreateItemJnlLineWithNoItem(ItemJournalLine,ItemJournalBatch,JournalTemplateName,JournalBatchName,EntryType);
+    END;
+
+    [External]
+    PROCEDURE CreateItemManufacturing@8(VAR Item@1000 : Record 27) : Code[20];
+    VAR
+      InventorySetup@1005 : Record 313;
+      ItemUnitOfMeasure@1001 : Record 5404;
+      GeneralPostingSetup@1002 : Record 252;
+      InventoryPostingGroup@1003 : Record 94;
+      TaxGroup@1111 : Record 321;
+      VATPostingSetup@1006 : Record 325;
+    BEGIN
+      ItemNoSeriesSetup(InventorySetup);
+      CLEAR(Item);
+      Item.INSERT(TRUE);
+
+      CreateItemUnitOfMeasure(ItemUnitOfMeasure,Item."No.",'',1);
+
+      LibraryERM.FindGeneralPostingSetupInvtToGL(GeneralPostingSetup);
+      LibraryERM.FindVATPostingSetupInvt(VATPostingSetup);
+      InventoryPostingGroup.FINDFIRST;
+
+      Item.VALIDATE(Description,Item."No.");  // Validation Description as No. because value is not important.
+      Item.VALIDATE("Base Unit of Measure",ItemUnitOfMeasure.Code);
+      Item.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      Item.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      Item.VALIDATE("Inventory Posting Group",InventoryPostingGroup.Code);
+
+      IF TaxGroup.FINDFIRST THEN
+        Item.VALIDATE("Tax Group Code",TaxGroup.Code);
+
+      Item.MODIFY(TRUE);
+      OnAfterCreateItemManufacturing(Item);
+      EXIT(Item."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateItemTrackingCode@36(VAR ItemTrackingCode@1000 : Record 6502);
+    BEGIN
+      ItemTrackingCode.INIT;
+      ItemTrackingCode.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ItemTrackingCode.FIELDNO(Code),DATABASE::"Item Tracking Code"));
+      ItemTrackingCode.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemUnitOfMeasure@20(VAR ItemUnitOfMeasure@1001 : Record 5404;ItemNo@1000 : Code[20];UnitOfMeasureCode@1002 : Code[10];QtyPerUoM@1004 : Decimal);
+    VAR
+      UnitOfMeasure@1003 : Record 204;
+    BEGIN
+      ItemUnitOfMeasure.INIT;
+      ItemUnitOfMeasure.VALIDATE("Item No.",ItemNo);
+
+      // The IF condition is important because it grants flexibility to the function.
+      IF UnitOfMeasureCode = '' THEN BEGIN
+        UnitOfMeasure.SETFILTER(Code,'<>%1',UnitOfMeasureCode);
+        UnitOfMeasure.FINDFIRST;
+        ItemUnitOfMeasure.VALIDATE(Code,UnitOfMeasure.Code);
+      END ELSE
+        ItemUnitOfMeasure.VALIDATE(Code,UnitOfMeasureCode);
+      IF QtyPerUoM = 0 THEN
+        QtyPerUoM := 1;
+      ItemUnitOfMeasure.VALIDATE("Qty. per Unit of Measure",QtyPerUoM);
+      ItemUnitOfMeasure.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemUnitOfMeasureCode@91(VAR ItemUnitOfMeasure@1000 : Record 5404;ItemNo@1001 : Code[20];QtyPerUoM@1002 : Decimal);
+    VAR
+      UnitOfMeasure@1003 : Record 204;
+    BEGIN
+      CreateUnitOfMeasureCode(UnitOfMeasure);
+      CreateItemUnitOfMeasure(ItemUnitOfMeasure,ItemNo,UnitOfMeasure.Code,QtyPerUoM);
+    END;
+
+    [External]
+    PROCEDURE CreateItemVariant@122(VAR ItemVariant@1000 : Record 5401;ItemNo@1001 : Code[20]) : Code[10];
+    VAR
+      Handled@1002 : Boolean;
+    BEGIN
+      OnBeforeCreateItemVariant(ItemVariant,ItemNo,Handled);
+      IF Handled THEN
+        EXIT(ItemVariant.Code);
+
+      ItemVariant.INIT;
+      ItemVariant.VALIDATE("Item No.",ItemNo);
+      ItemVariant.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ItemVariant.FIELDNO(Code),DATABASE::"Item Variant"));
+      ItemVariant.VALIDATE(Description,ItemVariant.Code);
+      ItemVariant.INSERT(TRUE);
+      OnAfterCreateItemVariant(ItemVariant,ItemNo);
+
+      EXIT(ItemVariant.Code)
+    END;
+
+    [External]
+    PROCEDURE CreateItemVendor@120(VAR ItemVendor@1001 : Record 99;VendorNo@1002 : Code[20];ItemNo@1000 : Code[20]);
+    BEGIN
+      ItemVendor.INIT;
+      ItemVendor.VALIDATE("Vendor No.",VendorNo);
+      ItemVendor.VALIDATE("Item No.",ItemNo);
+      ItemVendor.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateNonStock@44(VAR NonstockItem@1000 : Record 5718);
+    BEGIN
+      NonstockItem.INIT;
+      NonstockItem.VALIDATE(
+        "Entry No.",LibraryUtility.GenerateRandomCode(NonstockItem.FIELDNO("Entry No."),DATABASE::"Nonstock Item"));
+      NonstockItem.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateNonStockItem@131(VAR NonstockItem@1000 : Record 5718);
+    VAR
+      ItemCategory@1001 : Record 5722;
+      ItemTemplate@1004 : Record 1301;
+      UnitOfMeasure@1031 : Record 204;
+      CatalogItemManagement@1003 : Codeunit 5703;
+    BEGIN
+      ItemCategory.FINDFIRST;
+      CreateUnitOfMeasureCode(UnitOfMeasure);
+      ItemTemplate.FINDFIRST;
+
+      CreateNonStock(NonstockItem);
+      NonstockItem.VALIDATE("Vendor No.",LibraryPurchase.CreateVendorNo);
+      NonstockItem.VALIDATE(
+        "Vendor Item No.",LibraryUtility.GenerateRandomCode(NonstockItem.FIELDNO("Vendor Item No."),DATABASE::"Nonstock Item"));
+      NonstockItem.VALIDATE("Item Template Code",ItemTemplate.Code);
+      NonstockItem.VALIDATE("Unit of Measure",UnitOfMeasure.Code);
+      NonstockItem.VALIDATE(Description,NonstockItem."Entry No.");
+      NonstockItem.MODIFY(TRUE);
+      CatalogItemManagement.NonstockAutoItem(NonstockItem);
+    END;
+
+    [External]
+    PROCEDURE CreateServiceTypeItem@73(VAR Item@1000 : Record 27);
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE(Type,Item.Type::Service);
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateNonInventoryTypeItem@76(VAR Item@1000 : Record 27);
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE(Type,Item.Type::"Non-Inventory");
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateStockKeepingUnit@129(VAR Item@1004 : Record 27;CreatePerOption@1007 : Option;NewItemInInventoryOnly@1006 : Boolean;NewReplacePreviousSKUs@1005 : Boolean);
+    VAR
+      TmpItem@1000 : Record 27;
+      CreateStockkeepingUnit@1001 : Report 5706;
+    BEGIN
+      CreateStockkeepingUnit.InitializeRequest(CreatePerOption,NewItemInInventoryOnly,NewReplacePreviousSKUs);
+      IF Item.HASFILTER THEN
+        TmpItem.COPYFILTERS(Item)
+      ELSE BEGIN
+        Item.GET(Item."No.");
+        TmpItem.SETRANGE("No.",Item."No.");
+      END;
+
+      CreateStockkeepingUnit.SETTABLEVIEW(TmpItem);
+      CreateStockkeepingUnit.USEREQUESTPAGE(FALSE);
+      CreateStockkeepingUnit.RUN;
+    END;
+
+    [External]
+    PROCEDURE CreateStockkeepingUnitForLocationAndVariant@140(VAR StockkeepingUnit@1000 : Record 5700;LocationCode@1001 : Code[10];ItemNo@1002 : Code[20];VariantCode@1003 : Code[10]);
+    BEGIN
+      StockkeepingUnit.INIT;
+      StockkeepingUnit.VALIDATE("Location Code",LocationCode);
+      StockkeepingUnit.VALIDATE("Item No.",ItemNo);
+      StockkeepingUnit.VALIDATE("Variant Code",VariantCode);
+      StockkeepingUnit.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateShippingAgent@116(VAR ShippingAgent@1000 : Record 291);
+    BEGIN
+      ShippingAgent.INIT;
+      ShippingAgent.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ShippingAgent.FIELDNO(Code),DATABASE::"Shipping Agent"));
+      ShippingAgent.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateShippingAgentService@94(VAR ShippingAgentServices@1002 : Record 5790;ShippingAgentCode@1001 : Code[10];ShippingTime@1000 : DateFormula);
+    BEGIN
+      ShippingAgentServices.INIT;
+      ShippingAgentServices.VALIDATE("Shipping Agent Code",ShippingAgentCode);
+      ShippingAgentServices.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(ShippingAgentServices.FIELDNO(Code),DATABASE::"Shipping Agent Services"));
+      ShippingAgentServices.INSERT(TRUE);
+      ShippingAgentServices.VALIDATE("Shipping Time",ShippingTime);
+      ShippingAgentServices.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateShippingAgentServiceUsingPages@24(ShippingAgentCode@1000 : Code[10]) ShippingAgentServiceCode : Code[10];
+    VAR
+      ShippingAgentServices@1004 : Record 5790;
+      ShippingAgents@1002 : TestPage 428;
+      ShippingAgentServicesPage@1003 : TestPage 5790;
+      ShippingTime@1001 : DateFormula;
+    BEGIN
+      ShippingAgents.OPENEDIT;
+      ShippingAgents.GOTOKEY(ShippingAgentCode);
+
+      ShippingAgentServicesPage.TRAP;
+      ShippingAgents.ShippingAgentServices.INVOKE;
+
+      ShippingAgentServiceCode :=
+        LibraryUtility.GenerateRandomCode(ShippingAgentServices.FIELDNO(Code),DATABASE::"Shipping Agent Services");
+      EVALUATE(ShippingTime,'<1M>');
+
+      ShippingAgentServicesPage.NEW;
+      ShippingAgentServicesPage.Code.SETVALUE(ShippingAgentServiceCode);
+      ShippingAgentServicesPage."Shipping Time".SETVALUE(ShippingTime);
+
+      ShippingAgentServicesPage.CLOSE;
+    END;
+
+    [External]
+    PROCEDURE CreateStandardCostWorksheetName@37(VAR StandardCostWorksheetName@1001 : Record 5840);
+    BEGIN
+      StandardCostWorksheetName.INIT;
+      StandardCostWorksheetName.VALIDATE(
+        Name,LibraryUtility.GenerateRandomCode(StandardCostWorksheetName.FIELDNO(Name),DATABASE::"Standard Cost Worksheet Name"));
+      StandardCostWorksheetName.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTrackedItem@58(VAR Item@1001 : Record 27;LotNos@1003 : Code[20];SerialNos@1002 : Code[20];ItemTrackingCode@1000 : Code[10]);
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE("Item Tracking Code",ItemTrackingCode);
+      Item.VALIDATE("Serial Nos.",SerialNos);
+      Item.VALIDATE("Lot Nos.",LotNos);
+      Item.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTransferHeader@29(VAR TransferHeader@1000 : Record 5740;FromLocation@1001 : Text[10];ToLocation@1002 : Text[10];InTransitCode@1003 : Text[10]);
+    VAR
+      Handled@1004 : Boolean;
+    BEGIN
+      OnBeforeCreateTransferHeader(TransferHeader,FromLocation,ToLocation,InTransitCode,Handled);
+      IF Handled THEN
+        EXIT;
+
+      CLEAR(TransferHeader);
+      TransferHeader.INIT;
+      TransferHeader.INSERT(TRUE);
+      TransferHeader.VALIDATE("Transfer-from Code",FromLocation);
+      TransferHeader.VALIDATE("Transfer-to Code",ToLocation);
+      TransferHeader.VALIDATE("In-Transit Code",InTransitCode);
+      TransferHeader.MODIFY(TRUE);
+
+      OnAfterCreateTransferHeader(TransferHeader,FromLocation,ToLocation,InTransitCode);
+    END;
+
+    [External]
+    PROCEDURE CreateTransferLine@59(VAR TransferHeader@1000 : Record 5740;VAR TransferLine@1001 : Record 5741;ItemNo@1002 : Text[20];Quantity@1004 : Decimal);
+    VAR
+      RecRef@1003 : RecordRef;
+    BEGIN
+      CLEAR(TransferLine);
+      TransferLine.INIT;
+      TransferLine.VALIDATE("Document No.",TransferHeader."No.");
+      RecRef.GETTABLE(TransferLine);
+      TransferLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,TransferLine.FIELDNO("Line No.")));
+      TransferLine.INSERT(TRUE);
+      TransferLine.VALIDATE("Item No.",ItemNo);
+      TransferLine.VALIDATE(Quantity,Quantity);
+      TransferLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTransferRoute@25(VAR TransferRoute@1000 : Record 5742;TransferFrom@1001 : Code[10];TransferTo@1002 : Code[10]);
+    BEGIN
+      CLEAR(TransferRoute);
+      TransferRoute.INIT;
+      TransferRoute.VALIDATE("Transfer-from Code",TransferFrom);
+      TransferRoute.VALIDATE("Transfer-to Code",TransferTo);
+      TransferRoute.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateUnitOfMeasureCode@95(VAR UnitOfMeasure@1000 : Record 204);
+    BEGIN
+      UnitOfMeasure.INIT;
+      UnitOfMeasure.VALIDATE(Code,LibraryUtility.GenerateRandomCode(UnitOfMeasure.FIELDNO(Code),DATABASE::"Unit of Measure"));
+      UnitOfMeasure.VALIDATE(Description,UnitOfMeasure.Code);
+      UnitOfMeasure.VALIDATE("International Standard Code",
+        LibraryUtility.GenerateRandomCode(UnitOfMeasure.FIELDNO("International Standard Code"),DATABASE::"Unit of Measure"));
+      UnitOfMeasure.VALIDATE(Symbol,
+        LibraryUtility.GenerateRandomCode(UnitOfMeasure.FIELDNO(Symbol),DATABASE::"Unit of Measure"));
+      UnitOfMeasure.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateVariant@160(VAR ItemVariant@1001 : Record 5401;Item@1000 : Record 27);
+    VAR
+      Handled@1002 : Boolean;
+    BEGIN
+      OnBeforeCreateVariant(ItemVariant,Item,Handled);
+      IF Handled THEN
+        EXIT;
+
+      CLEAR(ItemVariant);
+      ItemVariant.INIT;
+      ItemVariant.VALIDATE("Item No.",Item."No.");
+      ItemVariant.VALIDATE(Code,LibraryUtility.GenerateRandomCode(ItemVariant.FIELDNO(Code),DATABASE::"Item Variant"));
+      ItemVariant.VALIDATE(Description,ItemVariant.Code);
+      ItemVariant.INSERT;
+
+      OnAfterCreateVariant(ItemVariant,Item);
+    END;
+
+    [External]
+    PROCEDURE CreatePhysicalInventoryCountingPeriod@40(VAR PhysInvtCountingPeriod@1000 : Record 7381);
+    BEGIN
+      CLEAR(PhysInvtCountingPeriod);
+      PhysInvtCountingPeriod.INIT;
+      PhysInvtCountingPeriod.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(PhysInvtCountingPeriod.FIELDNO(Code),DATABASE::"Phys. Invt. Counting Period"));
+      PhysInvtCountingPeriod.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePaymentTerms@96(VAR PaymentTerms@1000 : Record 3);
+    BEGIN
+      PaymentTerms.INIT;
+      PaymentTerms.VALIDATE(Code,LibraryUtility.GenerateRandomCode(PaymentTerms.FIELDNO(Code),DATABASE::"Payment Terms"));
+      PaymentTerms.VALIDATE(Description,PaymentTerms.Code);
+      PaymentTerms.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePaymentMethod@28(VAR PaymentMethod@1000 : Record 289);
+    BEGIN
+      PaymentMethod.INIT;
+      PaymentMethod.VALIDATE(Code,LibraryUtility.GenerateRandomCode(PaymentMethod.FIELDNO(Code),DATABASE::"Payment Method"));
+      PaymentMethod.VALIDATE(Description,PaymentMethod.Code);
+      PaymentMethod.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CopyItemAttributeToFilterItemAttributesBuffer@70(VAR TempFilterItemAttributesBuffer@1000 : TEMPORARY Record 7506;ItemAttributeValue@1001 : Record 7501);
+    BEGIN
+      ItemAttributeValue.CALCFIELDS("Attribute Name");
+      TempFilterItemAttributesBuffer.INIT;
+      TempFilterItemAttributesBuffer.Attribute := ItemAttributeValue."Attribute Name";
+      TempFilterItemAttributesBuffer.Value := ItemAttributeValue.Value;
+      TempFilterItemAttributesBuffer.INSERT;
+    END;
+
+    [External]
+    PROCEDURE CalculateCountingPeriod@41(VAR ItemJournalLine@1001 : Record 83);
+    VAR
+      PhysInvtCountManagement@1000 : Codeunit 7380;
+    BEGIN
+      CLEAR(PhysInvtCountManagement);
+      PhysInvtCountManagement.InitFromItemJnl(ItemJournalLine);
+      PhysInvtCountManagement.RUN;
+    END;
+
+    [External]
+    PROCEDURE DateComprItemBudgetEntries@108(VAR ItemBudgetEntry@1000 : Record 7134;AnalysisAreaSelection@1001 : Option;StartDate@1002 : Date;EndDate@1003 : Date;PeriodLength@1004 : Option;Description@1005 : Text[50]);
+    VAR
+      TmpItemBudgetEntry@1007 : Record 7134;
+      DateCompItemBudgetEntries@1008 : Report 7139;
+    BEGIN
+      DateCompItemBudgetEntries.InitializeRequest(AnalysisAreaSelection,StartDate,EndDate,PeriodLength,Description);
+      IF ItemBudgetEntry.HASFILTER THEN
+        TmpItemBudgetEntry.COPYFILTERS(ItemBudgetEntry)
+      ELSE BEGIN
+        ItemBudgetEntry.GET(ItemBudgetEntry."Entry No.");
+        TmpItemBudgetEntry.SETRANGE("Entry No.",ItemBudgetEntry."Entry No.");
+      END;
+      DateCompItemBudgetEntries.SETTABLEVIEW(TmpItemBudgetEntry);
+      DateCompItemBudgetEntries.USEREQUESTPAGE(FALSE);
+      DateCompItemBudgetEntries.RUNMODAL;
+    END;
+
+    [External]
+    PROCEDURE FindItemJournalTemplate@142(VAR ItemJournalTemplate@1000 : Record 82);
+    BEGIN
+      ItemJournalTemplate.SETRANGE(Type,ItemJournalTemplate.Type::Item);
+      ItemJournalTemplate.SETRANGE(Recurring,FALSE);
+      IF NOT ItemJournalTemplate.FINDFIRST THEN BEGIN
+        CreateItemJournalTemplate(ItemJournalTemplate);
+        ItemJournalTemplate.VALIDATE(Type,ItemJournalTemplate.Type::Item);
+        ItemJournalTemplate.MODIFY(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindItemJournalLine@80(VAR ItemJournalLine@1000 : Record 83;ItemJournalBatch@1001 : Record 233);
+    BEGIN
+      ItemJournalLine.SETRANGE("Journal Template Name",ItemJournalBatch."Journal Template Name");
+      ItemJournalLine.SETRANGE("Journal Batch Name",ItemJournalBatch.Name);
+      ItemJournalLine.FINDFIRST;
+    END;
+
+    [External]
+    PROCEDURE FindUnitOfMeasure@145(VAR UnitOfMeasure@1000 : Record 204);
+    BEGIN
+      IF NOT UnitOfMeasure.FINDFIRST THEN
+        CreateUnitOfMeasureCode(UnitOfMeasure);
+    END;
+
+    [External]
+    PROCEDURE GetQtyPerForItemUOM@3(ItemNo@1000 : Code[20];UOMCode@1001 : Code[10]) : Decimal;
+    VAR
+      ItemUnitOfMeasure@1002 : Record 5404;
+    BEGIN
+      CLEAR(ItemUnitOfMeasure);
+      ItemUnitOfMeasure.GET(ItemNo,UOMCode);
+
+      EXIT(ItemUnitOfMeasure."Qty. per Unit of Measure");
+    END;
+
+    [External]
+    PROCEDURE GetVariant@150(ItemNo@1001 : Code[20];OldVariantCode@1002 : Code[10]) : Code[10];
+    VAR
+      ItemVariant@1000 : Record 5401;
+    BEGIN
+      ItemVariant.SETRANGE("Item No.",ItemNo);
+      ItemVariant.SETFILTER(Code,'<>%1',OldVariantCode);
+      IF ItemVariant.COUNT = 0 THEN
+        EXIT('');
+      ItemVariant.NEXT(LibraryRandom.RandInt(ItemVariant.COUNT));
+      EXIT(ItemVariant.Code);
+    END;
+
+    [External]
+    PROCEDURE GetReservConfirmText@123() : Text;
+    BEGIN
+      EXIT(ReserveConfirmMsg);
+    END;
+
+    [External]
+    PROCEDURE NoSeriesSetup@444(VAR InventorySetup@1000 : Record 313);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Internal Movement Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Inventory Movement Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Inventory Pick Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Item Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Posted Invt. Pick Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Posted Transfer Rcpt. Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Posted Transfer Shpt. Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Registered Invt. Movement Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.VALIDATE("Transfer Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ItemNoSeriesSetup@448(VAR InventorySetup@1000 : Record 313);
+    VAR
+      NoSeriesCode@1001 : Code[20];
+    BEGIN
+      InventorySetup.GET;
+      NoSeriesCode := LibraryUtility.GetGlobalNoSeriesCode;
+      IF NoSeriesCode <> InventorySetup."Item Nos." THEN BEGIN
+        InventorySetup.VALIDATE("Item Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        InventorySetup.MODIFY(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE MakeItemJournalLine@23(VAR ItemJournalLine@1000 : Record 83;ItemJournalBatch@1001 : Record 233;Item@1002 : Record 27;PostingDate@1006 : Date;EntryType@1004 : Option;Quantity@1003 : Decimal);
+    VAR
+      RecRef@1007 : RecordRef;
+    BEGIN
+      CLEAR(ItemJournalLine);
+      ItemJournalLine."Journal Template Name" := ItemJournalBatch."Journal Template Name";
+      ItemJournalLine."Journal Batch Name" := ItemJournalBatch.Name;
+      ItemJournalLine."Posting Date" := PostingDate;
+      ItemJournalLine."Entry Type" := EntryType;
+      ItemJournalBatch.CALCFIELDS("Template Type");
+      IF ItemJournalBatch."Template Type" = ItemJournalBatch."Template Type"::Revaluation THEN
+        ItemJournalLine."Value Entry Type" := ItemJournalLine."Value Entry Type"::Revaluation;
+      IF Item.IsNonInventoriableType THEN
+        ItemJournalLine."Order Type" := ItemJournalLine."Order Type"::Production;
+      ItemJournalLine.VALIDATE("Item No.",Item."No.");
+      ItemJournalLine.VALIDATE(Quantity,Quantity);
+      ItemJournalLine."Document No." :=
+        LibraryUtility.GenerateRandomCode(ItemJournalLine.FIELDNO("Document No."),DATABASE::"Item Journal Line");
+      RecRef.GETTABLE(ItemJournalLine);
+      ItemJournalLine."Line No." := LibraryUtility.GetNewLineNo(RecRef,ItemJournalLine.FIELDNO("Line No."));
+    END;
+
+    [External]
+    PROCEDURE OutputJnlExplRoute@13(VAR ItemJournalLine@1000 : Record 83);
+    VAR
+      OutputJnlExplRoute@1001 : Codeunit 5406;
+    BEGIN
+      CLEAR(OutputJnlExplRoute);
+      OutputJnlExplRoute.RUN(ItemJournalLine);
+    END;
+
+    [External]
+    PROCEDURE PostDirectTransferOrder@42(VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+      PostTransferHeader(TransferHeader,TRUE,TRUE);
+    END;
+
+    [External]
+    PROCEDURE PostItemJournalBatch@5(ItemJournalBatch@1000 : Record 233);
+    BEGIN
+      PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    [External]
+    PROCEDURE PostItemJournalLine@45(JournalTemplateName@1001 : Text[10];JournalBatchName@1002 : Text[10]);
+    VAR
+      ItemJournalLine@1003 : Record 83;
+    BEGIN
+      ItemJournalLine.INIT;
+      ItemJournalLine.VALIDATE("Journal Template Name",JournalTemplateName);
+      ItemJournalLine.VALIDATE("Journal Batch Name",JournalBatchName);
+      CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch",ItemJournalLine);
+    END;
+
+    [External]
+    PROCEDURE PostTransferHeader@43(VAR TransferHeader@1000 : Record 5740;Ship@1001 : Boolean;Receive@1002 : Boolean);
+    VAR
+      TransferOrderPostShipment@1004 : Codeunit 5704;
+      TransferOrderPostReceipt@1003 : Codeunit 5705;
+    BEGIN
+      CLEAR(TransferOrderPostShipment);
+      IF Ship THEN BEGIN
+        TransferOrderPostShipment.SetHideValidationDialog(TRUE);
+        TransferOrderPostShipment.RUN(TransferHeader);
+      END;
+      IF Receive THEN BEGIN
+        TransferOrderPostReceipt.SetHideValidationDialog(TRUE);
+        TransferOrderPostReceipt.RUN(TransferHeader);
+      END;
+    END;
+
+    [External]
+    PROCEDURE ReleaseTransferOrder@100(VAR TransferHeader@1001 : Record 5740);
+    VAR
+      ReleaseTransferDocument@1000 : Codeunit 5708;
+    BEGIN
+      CLEAR(ReleaseTransferDocument);
+      ReleaseTransferDocument.RUN(TransferHeader);
+    END;
+
+    [External]
+    PROCEDURE ReopenTransferOrder@11(VAR TransferHeader@1001 : Record 5740);
+    VAR
+      ReleaseTransferDocument@1000 : Codeunit 5708;
+    BEGIN
+      ReleaseTransferDocument.Reopen(TransferHeader);
+    END;
+
+    [External]
+    PROCEDURE SaveAsStandardJournal@127(VAR GenJournalBatch@1000 : Record 232;Code@1004 : Code[10];SaveAmount@1005 : Boolean);
+    VAR
+      GenJournalLine@1001 : Record 81;
+      StandardGeneralJournal@1003 : Record 750;
+      SaveAsStandardGenJournal@1002 : Report 750;
+    BEGIN
+      GenJournalLine.SETRANGE("Journal Template Name",GenJournalBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJournalBatch.Name);
+      SaveAsStandardGenJournal.Initialise(GenJournalLine,GenJournalBatch);
+      SaveAsStandardGenJournal.InitializeRequest(Code,'',SaveAmount);
+      SaveAsStandardGenJournal.USEREQUESTPAGE(FALSE);
+      SaveAsStandardGenJournal.RUNMODAL;
+      IF NOT SaveAsStandardGenJournal.GetStdGeneralJournal(StandardGeneralJournal) THEN;
+    END;
+
+    [External]
+    PROCEDURE SelectItemJournalTemplateName@54(VAR ItemJournalTemplate@1000 : Record 82;ItemJournalTemplateType@1001 : Option);
+    BEGIN
+      // Find Item Journal Template for the given Template Type.
+      ItemJournalTemplate.SETRANGE(Type,ItemJournalTemplateType);
+      ItemJournalTemplate.SETRANGE(Recurring,FALSE);
+      IF NOT ItemJournalTemplate.FINDFIRST THEN
+        CreateItemJournalTemplateByType(ItemJournalTemplate,ItemJournalTemplateType);
+    END;
+
+    [External]
+    PROCEDURE SelectItemJournalBatchName@53(VAR ItemJournalBatch@1000 : Record 233;ItemJournalBatchTemplateType@1001 : Option;ItemJournalTemplateName@1002 : Code[10]);
+    BEGIN
+      // Find Name for Batch Name.
+      ItemJournalBatch.SETRANGE("Template Type",ItemJournalBatchTemplateType);
+      ItemJournalBatch.SETRANGE("Journal Template Name",ItemJournalTemplateName);
+
+      // If Item Journal Batch not found then create it.
+      IF NOT ItemJournalBatch.FINDFIRST THEN
+        CreateItemJournalBatch(ItemJournalBatch,ItemJournalTemplateName);
+    END;
+
+    [External]
+    PROCEDURE SetAutomaticCostAdjmtAlways@12();
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Automatic Cost Adjustment" := InventorySetup."Automatic Cost Adjustment"::Always;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetAutomaticCostAdjmtNever@19();
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Automatic Cost Adjustment" := InventorySetup."Automatic Cost Adjustment"::Never;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetAutomaticCostPosting@10(AutomaticCostPosting@1000 : Boolean);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Automatic Cost Posting" := AutomaticCostPosting;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetAverageCostSetup@16(AverageCostCalcType@1000 : Option;AverageCostPeriod@1001 : Option);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Average Cost Calc. Type" := AverageCostCalcType;
+      InventorySetup."Average Cost Period" := AverageCostPeriod;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetAverageCostSetupInAccPeriods@75(AverageCostCalcType@1000 : Option;AverageCostPeriod@1001 : Option);
+    VAR
+      AccountingPeriod@1002 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.MODIFYALL("Average Cost Calc. Type",AverageCostCalcType);
+      AccountingPeriod.MODIFYALL("Average Cost Period",AverageCostPeriod);
+    END;
+
+    [External]
+    PROCEDURE SetExpectedCostPosting@15(ExpectedCostPosting@1000 : Boolean);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Expected Cost Posting to G/L" := ExpectedCostPosting;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetLocationMandatory@14(LocationMandatory@1000 : Boolean);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Location Mandatory" := LocationMandatory;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE SetPreventNegativeInventory@17(PreventNegativeInventory@1000 : Boolean);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Prevent Negative Inventory" := PreventNegativeInventory;
+      InventorySetup.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE UpdateAverageCostSettings@74(AverageCostCalcType@1001 : Option;AverageCostPeriod@1002 : Option);
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup."Average Cost Calc. Type" := AverageCostCalcType;
+      InventorySetup."Average Cost Period" := AverageCostPeriod;
+      CODEUNIT.RUN(CODEUNIT::"Change Average Cost Setting",InventorySetup);
+    END;
+
+    [External]
+    PROCEDURE UpdateGenProdPostingSetup@56();
+    VAR
+      GeneralPostingSetup@1000 : Record 252;
+    BEGIN
+      IF GeneralPostingSetup.FINDSET THEN
+        REPEAT
+          IF GeneralPostingSetup."Sales Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Sales Account",LibraryERM.CreateGLAccountNo);
+          IF GeneralPostingSetup."Purch. Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Purch. Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."COGS Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("COGS Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Inventory Adjmt. Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Inventory Adjmt. Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."COGS Account (Interim)" = '' THEN
+            GeneralPostingSetup.VALIDATE("COGS Account (Interim)",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Direct Cost Applied Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Direct Cost Applied Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Purchase Variance Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Purchase Variance Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Purch. Credit Memo Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Purch. Credit Memo Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Sales Credit Memo Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Sales Credit Memo Account",GeneralPostingSetup."Sales Account");
+          IF GeneralPostingSetup."Sales Prepayments Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Sales Prepayments Account",LibraryERM.CreateGLAccountWithSalesSetup);
+          IF GeneralPostingSetup."Purch. Prepayments Account" = '' THEN
+            GeneralPostingSetup.VALIDATE("Purch. Prepayments Account",LibraryERM.CreateGLAccountWithPurchSetup);
+          GeneralPostingSetup.MODIFY(TRUE);
+        UNTIL GeneralPostingSetup.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE UpdateInventorySetup@49(VAR InventorySetup@1001 : Record 313;AutomaticCostPosting@1000 : Boolean;ExpectedCostPostingtoGL@1002 : Boolean;AutomaticCostAdjustment@1003 : Option;AverageCostCalcType@1004 : Option;AverageCostPeriod@1005 : Option);
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Automatic Cost Posting",AutomaticCostPosting);
+      InventorySetup.VALIDATE("Expected Cost Posting to G/L",ExpectedCostPostingtoGL);
+      InventorySetup.VALIDATE("Automatic Cost Adjustment",AutomaticCostAdjustment);
+      InventorySetup.VALIDATE("Average Cost Calc. Type",AverageCostCalcType);
+      InventorySetup.VALIDATE("Average Cost Period",AverageCostPeriod);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE UpdateInventoryPostingSetup@57(Location@1000 : Record 14);
+    VAR
+      InventoryPostingSetup@1001 : Record 5813;
+      InventoryPostingGroup@1002 : Record 94;
+    BEGIN
+      IF InventoryPostingGroup.FINDSET THEN
+        REPEAT
+          InventoryPostingSetup.SETRANGE("Location Code",Location.Code);
+          InventoryPostingSetup.SETRANGE("Invt. Posting Group Code",InventoryPostingGroup.Code);
+          IF NOT InventoryPostingSetup.FINDFIRST THEN
+            CreateInventoryPostingSetup(InventoryPostingSetup,Location.Code,InventoryPostingGroup.Code);
+          InventoryPostingSetup.VALIDATE("Inventory Account",LibraryERM.CreateGLAccountNo);
+          InventoryPostingSetup.VALIDATE("Inventory Account (Interim)",LibraryERM.CreateGLAccountNo);
+          InventoryPostingSetup.VALIDATE("WIP Account",LibraryERM.CreateGLAccountNo);
+          InventoryPostingSetup.VALIDATE("Material Variance Account",LibraryERM.CreateGLAccountNo);
+          InventoryPostingSetup.VALIDATE("Capacity Variance Account",LibraryERM.CreateGLAccountNo);
+          InventoryPostingSetup.MODIFY(TRUE);
+        UNTIL InventoryPostingGroup.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE UpdateSalesLine@147(VAR SalesLine@1000 : Record 37;FieldNo@1001 : Integer;Value@1002 : Variant);
+    VAR
+      RecRef@1003 : RecordRef;
+      FieldRef@1004 : FieldRef;
+    BEGIN
+      // Update Sales Line base on Field and its corresponding value.
+      RecRef.GETTABLE(SalesLine);
+      FieldRef := RecRef.FIELD(FieldNo);
+      FieldRef.VALIDATE(Value);
+      RecRef.SETTABLE(SalesLine);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ItemJournalSetup@50(VAR ItemJournalTemplate@1001 : Record 82;VAR ItemJournalBatch@1000 : Record 233);
+    BEGIN
+      CLEAR(ItemJournalTemplate);
+      ItemJournalTemplate.INIT;
+      SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      ItemJournalTemplate.VALIDATE("No. Series",LibraryUtility.GetGlobalNoSeriesCode);
+      ItemJournalTemplate.MODIFY(TRUE);
+
+      CLEAR(ItemJournalBatch);
+      ItemJournalBatch.INIT;
+      SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type,ItemJournalTemplate.Name);
+      ItemJournalBatch.VALIDATE("No. Series",'');  // Value required to avoid the Document No mismatch.
+      ItemJournalBatch.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE OutputJournalSetup@81(VAR ItemJournalTemplate@1003 : Record 82;VAR ItemJournalBatch@1002 : Record 233);
+    BEGIN
+      SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Output);
+      SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type,ItemJournalTemplate.Name);
+    END;
+
+    [External]
+    PROCEDURE ConsumptionJournalSetup@48(VAR ItemJournalTemplate@1001 : Record 82;VAR ItemJournalBatch@1000 : Record 233);
+    BEGIN
+      SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Consumption);
+      SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type,ItemJournalTemplate.Name);
+    END;
+
+    [External]
+    PROCEDURE VerifyReservationEntryWithLotExists@51(SourceType@1000 : Option;SourceSubtype@1001 : Option;SourceID@1007 : Code[20];SourceRefNo@1005 : Integer;ItemNo@1003 : Code[20];ExpectedQty@1006 : Decimal);
+    VAR
+      ReservationEntry@1002 : Record 337;
+    BEGIN
+      ReservationEntry.SETRANGE("Source Type",SourceType);
+      ReservationEntry.SETRANGE("Source Subtype",SourceSubtype);
+      ReservationEntry.SETRANGE("Source ID",SourceID);
+      ReservationEntry.SETRANGE("Source Ref. No.",SourceRefNo);
+      ReservationEntry.SETRANGE("Item No.",ItemNo);
+      ReservationEntry.FINDFIRST;
+      ReservationEntry.TESTFIELD("Quantity (Base)",ExpectedQty);
+      ReservationEntry.TESTFIELD("Lot No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateItem@79(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateItemJnlLineWithNoItem@82(VAR ItemJournalLine@1004 : Record 83;ItemJournalBatch@1003 : Record 233;JournalTemplateName@1002 : Code[10];JournalBatchName@1001 : Code[10];EntryType@1000 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateItemManufacturing@88(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateItemVariant@90(VAR ItemVariant@1001 : Record 5401;ItemNo@1000 : Code[20];VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateItemVariant@93(VAR ItemVariant@1001 : Record 5401;ItemNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateTransferHeader@98(VAR TransferHeader@1003 : Record 5740;FromLocation@1002 : Text[10];ToLocation@1001 : Text[10];InTransitCode@1000 : Text[10];VAR Handled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateTransferHeader@99(VAR TransferHeader@1003 : Record 5740;FromLocation@1002 : Text[10];ToLocation@1001 : Text[10];InTransitCode@1000 : Text[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateVariant@102(VAR ItemVariant@1001 : Record 5401;Item@1000 : Record 27;VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateVariant@104(VAR ItemVariant@1001 : Record 5401;Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      Unsupported version tags:
+
+      Contains all utility functions related to Inventory Management.
+    }
+    END.
+  }
+}
+

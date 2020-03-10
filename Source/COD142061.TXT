@@ -1,0 +1,161 @@
+﻿OBJECT Codeunit 142061 ERM Batch Reports DACH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryFixedAsset@1140014 : Codeunit 131330;
+      LibraryPurchase@1140017 : Codeunit 130512;
+      LibrarySales@1140016 : Codeunit 130509;
+      LibraryVariableStorage@114001 : Codeunit 131004;
+      LibraryRandom@1140001 : Codeunit 130440;
+      IsInitialized@114030 : Boolean;
+
+    [Test]
+    PROCEDURE GLEntryVATEntryLinkForFASalesAccOnDispLoss@1140009();
+    VAR
+      GLEntry@1140002 : Record 17;
+      FANo@1140006 : Code[20];
+      DocumentNo@1140003 : Code[20];
+      GLAccountNo@1140001 : Code[20];
+    BEGIN
+      // [FEATURE] [Fixed Asset] [VAT] [Sales] [G/L Entry - VAT Entry Link]
+      // [SCENARIO 202344] VATEntry."G/L Account No." = FAPostingGroup."Sales Acc. on Disp. (Loss)" when post fixed asset sales invoice with "Depr. until FA Posting Date" = TRUE
+      Initialize;
+
+      // [GIVEN] Fixed Asset "FA" with "Sales Acc. on Disp. (Loss)" = "DispLossGLAcc", "Disposal Calculation Method" = "Gross", "VAT on Net Disposal Entries" = TRUE
+      FANo := CreateFAWithBook;
+
+      // [GIVEN] Posted purchase invoice fixed asset "FA" on "Posting Date" = 01-01-2019
+      CreatePostFixedAssetPurchaseInvoice(WORKDATE,FANo,LibraryRandom.RandDecInRange(10000,20000,2));
+
+      // [WHEN] Post sales invoice "SI" fixed asset "FA" on "Posting Date" = 01-02-2019 with "Depr. until FA Posting Date" = TRUE
+      DocumentNo := CreatePostFixedAssetSalesInvoice(CALCDATE('<1M>',WORKDATE),FANo,LibraryRandom.RandDecInRange(1000,2000,2));
+
+      // [THEN] There is a GLEntry "X" with "Document Type" = "Invoice", "Document No." = "SI", "Gen. Posting Type" = "Sale", "G/L Account No." = "DispLossGLAcc"
+      GLAccountNo := GetFASalesAccOnDispLoss(FANo);
+      FindGLEntry(GLEntry,GLEntry."Document Type"::Invoice,DocumentNo,GLEntry."Gen. Posting Type"::Sale,GLAccountNo);
+    END;
+
+    LOCAL PROCEDURE Initialize@1140050();
+    VAR
+      LibraryERMCountryData@1140000 : Codeunit 131305;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      IF IsInitialized THEN
+        EXIT;
+
+      IsInitialized := TRUE;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateFAWithBook@1140038() : Code[20];
+    VAR
+      FixedAsset@1140000 : Record 5600;
+      DepreciationBook@1140001 : Record 5611;
+      FADepreciationBook@1140002 : Record 5612;
+    BEGIN
+      LibraryFixedAsset.CreateFAWithPostingGroup(FixedAsset);
+      LibraryFixedAsset.CreateDepreciationBook(DepreciationBook);
+      DepreciationBook.VALIDATE("Disposal Calculation Method",DepreciationBook."Disposal Calculation Method"::Gross);
+      DepreciationBook.VALIDATE("VAT on Net Disposal Entries",TRUE);
+      DepreciationBook.VALIDATE("G/L Integration - Acq. Cost",TRUE);
+      DepreciationBook.VALIDATE("G/L Integration - Depreciation",TRUE);
+      DepreciationBook.VALIDATE("G/L Integration - Disposal",TRUE);
+      DepreciationBook.MODIFY(TRUE);
+
+      LibraryFixedAsset.CreateFADepreciationBook(FADepreciationBook,FixedAsset."No.",DepreciationBook.Code);
+      FADepreciationBook.VALIDATE("FA Posting Group",FixedAsset."FA Posting Group");
+      FADepreciationBook.VALIDATE("Depreciation Starting Date",WORKDATE);
+      FADepreciationBook.VALIDATE("No. of Depreciation Years",LibraryRandom.RandInt(5));
+      FADepreciationBook.MODIFY(TRUE);
+      EXIT(FixedAsset."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePostFixedAssetPurchaseInvoice@1140037(PostingDate@1140004 : Date;FANo@1140003 : Code[20];DirectCost@1140002 : Decimal);
+    VAR
+      PurchaseHeader@1140000 : Record 38;
+      PurchaseLine@1140001 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo);
+      PurchaseHeader.VALIDATE("Posting Date",PostingDate);
+      PurchaseHeader.MODIFY(TRUE);
+
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"Fixed Asset",FANo,1);
+      PurchaseLine.VALIDATE("Depreciation Book Code",GetFADeprBookCode(FANo));
+      PurchaseLine.VALIDATE("Direct Unit Cost",DirectCost);
+      PurchaseLine.MODIFY(TRUE);
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePostFixedAssetSalesInvoice@1140033(PostingDate@1140003 : Date;FANo@1140002 : Code[20];UnitPrice@1140004 : Decimal) : Code[20];
+    VAR
+      SalesHeader@1140000 : Record 36;
+      SalesLine@1140001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"Fixed Asset",FANo,1);
+      SalesLine.VALIDATE("Depreciation Book Code",GetFADeprBookCode(FANo));
+      SalesLine.VALIDATE("Depr. until FA Posting Date",TRUE);
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.MODIFY(TRUE);
+
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE GetFASalesAccOnDispLoss@1140041(FANo@1140000 : Code[20]) : Code[20];
+    VAR
+      FixedAsset@1140001 : Record 5600;
+      FAPostingGroup@1140002 : Record 5606;
+    BEGIN
+      FixedAsset.GET(FANo);
+      FAPostingGroup.GET(FixedAsset."FA Posting Group");
+      EXIT(FAPostingGroup."Sales Acc. on Disp. (Loss)");
+    END;
+
+    LOCAL PROCEDURE GetFADeprBookCode@1140032(FANo@1140000 : Code[20]) : Code[10];
+    VAR
+      FADepreciationBook@1140001 : Record 5612;
+    BEGIN
+      WITH FADepreciationBook DO BEGIN
+        SETRANGE("FA No.",FANo);
+        FINDFIRST;
+        EXIT("Depreciation Book Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE FindGLEntry@1140025(VAR GLEntry@1140000 : Record 17;DocumentType@1140003 : Option;DocumentNo@1140001 : Code[20];GenPostingType@1140004 : Option;GLAccountNo@1140002 : Code[20]);
+    BEGIN
+      WITH GLEntry DO BEGIN
+        SETRANGE("Document Type",DocumentType);
+        SETRANGE("Document No.",DocumentNo);
+        SETRANGE("Gen. Posting Type",GenPostingType);
+        SETRANGE("G/L Account No.",GLAccountNo);
+        FINDFIRST;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

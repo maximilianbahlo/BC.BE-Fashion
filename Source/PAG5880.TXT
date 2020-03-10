@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=01.08.19;
+    Time=09:24:10;
+    Version List=NAVW114.00,FN14.00,INV;
   }
   PROPERTIES
   {
@@ -16,6 +16,33 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Phys. Inventory Recording;
+    OnOpenPage=VAR
+                 PhysInvtRecordHeaderFunc_LC@5079200 : Codeunit 5138722;
+               BEGIN
+                 // beterna CLI 01.08.19...
+                 // ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+                 PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN;
+                 // ...beterna CLI 01.08.19
+               END;
+
+    OnFindRecord=VAR
+                   PhysInvtRecordHeaderFunc_LC@5079201 : Codeunit 5138722;
+                 BEGIN
+                   // beterna CLI 01.08.19...
+                   // EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                   EXIT(PhysInvtRecordHeaderFunc_LC.FindFirstAllowedRec_FN(Rec,Which));
+                   // ...beterna CLI 01.08.19
+                 END;
+
+    OnNextRecord=VAR
+                   PhysInvtRecordHeaderFunc_LC@5079201 : Codeunit 5138722;
+                 BEGIN
+                   // beterna CLI 01.08.19...
+                   // EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                   EXIT(PhysInvtRecordHeaderFunc_LC.FindNextAllowedRec_FN(Rec,Steps));
+                   // ...beterna CLI 01.08.19
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000006;0 ;ActionContainer;
@@ -88,11 +115,35 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Person Recorded" }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Inventory Zone" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="MDE Recording Completed" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="User Recorded";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Total Qty. MDE" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=IsCancelRecording }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Cancelled by Recording No." }
+
   }
   CODE
   {
 
     BEGIN
+    {
+      Fashion INV
+      BEDAV RB 28.01.2016 div. Felder hinzugefügt
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005355) ⁿbernommen
+    }
     END.
   }
 }

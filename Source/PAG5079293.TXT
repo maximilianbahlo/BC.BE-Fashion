@@ -1,0 +1,201 @@
+﻿OBJECT Page 5079293 Distribution Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verteiler Auftrag;
+               ENU=Distribution Order];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079291;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300024;1 ;ActionGroup;
+                      CaptionML=[DEU=&Verteiler;
+                                 ENU=&Distribution] }
+      { 1117300025;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht alle Verteiler;
+                                 ENU=List all Distributions];
+                      RunObject=Page 5079295;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=Allocation Type=CONST(Receivable);
+                      Image=List }
+      { 1117300018;2 ;Action    ;
+                      CaptionML=[DEU=Aufträge;
+                                 ENU=Orders];
+                      Promoted=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DistributionLine_LT@1117300002 : Record 5079292;
+                                 Salesheader_LT@1117300001 : Record 36;
+                               BEGIN
+                                 DistributionLine_LT.RESET;
+                                 DistributionLine_LT.SETRANGE("Distribution No.","No.");
+                                 DistributionLine_LT.SETRANGE("Line Type",DistributionLine_LT."Line Type"::Branch);
+                                 IF DistributionLine_LT.FIND('-') THEN REPEAT
+                                   IF (DistributionLine_LT."Order No." <> '') AND
+                                      Salesheader_LT.GET("Document Type"::Order,DistributionLine_LT."Order No.")
+                                   THEN
+                                     Salesheader_LT.MARK(TRUE);
+                                 UNTIL DistributionLine_LT.NEXT = 0;
+                                 Salesheader_LT.MARKEDONLY(TRUE);
+                                 PAGE.RUN(0,Salesheader_LT);
+                               END;
+                                }
+      { 1117300012;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 1117300017;2 ;Action    ;
+                      CaptionML=[DEU=&Auftrag;
+                                 ENU=&Order];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DistributionLineBranch_LT@1117300000 : Record 5079292;
+                                 Salesheader_LT@1117300001 : Record 36;
+                                 SalesOrder_LP@1117300002 : Page 5079400;
+                                 Text5079200_L@1119402001 : TextConst 'DEU=Es gibt kein Auftrag zu dieser Verteilzeile.;ENU=No Order exists to this Distribution Line.';
+                               BEGIN
+                                 CurrPage.DistributionLineSub.PAGE.GETRECORD(DistributionLineBranch_LT);
+                                 IF DistributionLineBranch_LT."Order No." <> '' THEN BEGIN
+                                   Salesheader_LT.SETRANGE("Document Type",Salesheader_LT."Document Type"::Order);
+                                   Salesheader_LT.SETRANGE("No.",DistributionLineBranch_LT."Order No.");
+                                   CLEAR(SalesOrder_LP);
+                                   SalesOrder_LP.SETTABLEVIEW(Salesheader_LT);
+                                   SalesOrder_LP.RUN;
+                                 END ELSE
+                                   MESSAGE(Text5079200_L);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300021;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1119402002;2 ;Action    ;
+                      CaptionML=[DEU=Verteiler initialisieren;
+                                 ENU=Init Distribution];
+                      Promoted=Yes;
+                      Image=Action;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1119402002 : TextConst 'DEU=Eingaben verwerfen und neu beginnen?;ENU=Cancel input and start again?';
+                               BEGIN
+                                 IF NOT CONFIRM(Text001_L) THEN
+                                   EXIT;
+                                 CheckIfOrdersCreated(Rec);
+                                 CASE "Item Allocation Type" OF
+                                   "Item Allocation Type"::Size:
+                                     CreateDistributionTypeSize(Rec);
+                                   "Item Allocation Type"::Lot:
+                                     CreateDistributionTypeLot(Rec);
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1119402003;2 ;Action    ;
+                      CaptionML=[DEU=Aufträge errichten;
+                                 ENU=Create Orders];
+                      Promoted=Yes;
+                      Image=CreateDocuments;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text5079201_L@1119402001 : TextConst 'DEU=Sollen aus dem Verteiler Aufträge errichtet werden?;ENU=Create Orders fom Distribution?';
+                               BEGIN
+                                 IF NOT CONFIRM(Text5079201_L,FALSE) THEN
+                                   EXIT;
+                                 CreateOrders(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Allocation Type";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Item Allocation Type";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Item Description";
+                Importance=Promoted }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Distribute from Location Code";
+                Importance=Promoted }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Shipment Date";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Contract Quantity" }
+
+    { 1117300022;1;Part   ;
+                Name=DistributionLineSub;
+                SubPageView=SORTING(Distribution No.,Line No.);
+                SubPageLink=Distribution No.=FIELD(No.);
+                PagePartID=Page5079294;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN #790 13.12.2016 Optimierung Modul
+    }
+    END.
+  }
+}
+

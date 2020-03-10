@@ -1,0 +1,558 @@
+﻿OBJECT Codeunit 131007 Library - Report Dataset
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1009 : Codeunit 130000;
+      FileManagement@1008 : Codeunit 419;
+      InvalidRowErr@1007 : TextConst 'ENU=Row does not exist.';
+      InvalidFieldErr@1011 : TextConst 'ENU=Field ''%1'' does not exist.';
+      RowNotFoundErr@1010 : TextConst '@@@={Locked};ENU="No row found where Field ''%1'' = <%2>."';
+      RowFoundErr@1016 : TextConst '@@@={Locked};ENU="Row is found where Field ''%1'' = <%2>."';
+      CurrentRowErr@1012 : TextConst '@@@={Locked};ENU="Current row does not have Field ''%1'' = <%2>."';
+      ElementNotFoundInScemaErr@1005 : TextConst 'ENU=Field ''%1'' was not found in the embedded xml schema.';
+      RowIndexErr@1013 : TextConst 'ENU=Invalid row index: %1';
+      ElementNameErr@1014 : TextConst 'ENU=Element with name ''%1'' was not found';
+      RowIndexNotFoundErr@1015 : TextConst 'ENU=Could not find row with index %1 in report dataset';
+      NameTagTxt@1020 : TextConst '@@@={Locked};ENU=Name';
+      StringTagTxt@1021 : TextConst '@@@={Locked};ENU=string';
+      XmlDoc@1004 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XmlNodeList@1001 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      SchemaNodeList@1000 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLSchemaType@1017 : 'ReportPreview,XML';
+      FunctionNotSupportedForXMLErr@1018 : TextConst 'ENU=The function is not supported for XML Dataset. Functions with Tag cannot be used, use the functions named Element.';
+      DataSetFileName@1006 : Text;
+      ParametersFileName@1003 : Text;
+      CurrentRowIndex@1002 : Integer;
+
+    [External]
+    PROCEDURE AssertElementTagExists@29(ElementTag@1000 : Text);
+    BEGIN
+      VerifyTagIsSupported;
+      SetXmlNodeList(ElementTag);
+      Assert.IsTrue(
+        FindRowWithTagNoValue(ElementTag) <> -1,
+        STRSUBSTNO(RowNotFoundErr,ElementTag,''))
+    END;
+
+    [External]
+    PROCEDURE AssertElementTagWithValueExists@23(ElementTag@1000 : Text;ExpectedValue@1002 : Variant);
+    BEGIN
+      VerifyTagIsSupported;
+      SetXmlNodeList(ElementTag);
+      Assert.IsTrue(
+        SearchForElementTagByValue(ElementTag,ExpectedValue),
+        STRSUBSTNO(RowNotFoundErr,ElementTag,ExpectedValue))
+    END;
+
+    [External]
+    PROCEDURE AssertElementTagWithValueNotExist@28(ElementTag@1000 : Text;ExpectedValue@1002 : Variant);
+    BEGIN
+      VerifyTagIsSupported;
+      SetXmlNodeList(ElementTag);
+      Assert.IsFalse(
+        SearchForElementTagByValue(ElementTag,ExpectedValue),
+        STRSUBSTNO(RowNotFoundErr,ElementTag,ExpectedValue))
+    END;
+
+    [External]
+    PROCEDURE AssertElementWithValueExists@3(ElementName@1000 : Text;ExpectedValue@1002 : Variant);
+    BEGIN
+      Assert.IsTrue(
+        SearchForElementByValue(ElementName,ExpectedValue),
+        STRSUBSTNO(RowNotFoundErr,ElementName,ExpectedValue))
+    END;
+
+    [External]
+    PROCEDURE AssertElementWithValueNotExist@19(ElementName@1000 : Text;ExpectedValue@1002 : Variant);
+    BEGIN
+      Assert.IsFalse(
+        SearchForElementByValue(ElementName,ExpectedValue),
+        STRSUBSTNO(RowFoundErr,ElementName,ExpectedValue))
+    END;
+
+    [External]
+    PROCEDURE AssertCurrentRowValueEquals@10(ElementName@1001 : Text;ExpectedValue@1000 : Variant);
+    VAR
+      Value@1003 : Variant;
+    BEGIN
+      FindCurrentRowValue(ElementName,Value);
+      ConvertValue(ExpectedValue,Value);
+      Assert.AreEqual(ExpectedValue,Value,
+        STRSUBSTNO(CurrentRowErr,ElementName,ExpectedValue));
+    END;
+
+    [External]
+    PROCEDURE AssertCurrentRowValueNotEquals@32(ElementName@1001 : Text;ExpectedValue@1000 : Variant);
+    VAR
+      Value@1003 : Variant;
+    BEGIN
+      FindCurrentRowValue(ElementName,Value);
+      ConvertValue(ExpectedValue,Value);
+      Assert.AreNotEqual(ExpectedValue,Value,
+        STRSUBSTNO(CurrentRowErr,ElementName,ExpectedValue));
+    END;
+
+    [External]
+    PROCEDURE AssertParameterValueExists@33(ParameterName@1000 : Text;ExpectedValue@1001 : Text);
+    VAR
+      ParameterNameRow@1002 : Integer;
+      ValueNameRow@1003 : Integer;
+    BEGIN
+      SetXmlNodeList(NameTagTxt);
+      ParameterNameRow := FindRowWithTag(NameTagTxt,ParameterName);
+      Assert.IsTrue(
+        ParameterNameRow <> -1,
+        STRSUBSTNO(RowNotFoundErr,NameTagTxt,ParameterName));
+
+      SetXmlNodeList(StringTagTxt);
+      ValueNameRow := FindRowWithTag(StringTagTxt,ExpectedValue);
+      Assert.IsTrue(
+        ValueNameRow <> -1,
+        STRSUBSTNO(RowNotFoundErr,StringTagTxt,ExpectedValue));
+
+      WHILE (ValueNameRow <> -1) AND (ValueNameRow < ParameterNameRow) DO BEGIN
+        MoveToRow(ValueNameRow + 1);
+        ValueNameRow := FindRowWithTag(StringTagTxt,ExpectedValue);
+      END;
+
+      Assert.IsTrue(
+        ParameterNameRow = ValueNameRow,
+        STRSUBSTNO(RowNotFoundErr,ParameterName,ExpectedValue))
+    END;
+
+    [External]
+    PROCEDURE CurrentRowHasElementTag@26(ElementName@1000 : Text) : Boolean;
+    VAR
+      XmlNode@1001 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      XmlNode := XmlNodeList.Item(CurrentRowIndex);
+      EXIT(XmlNode.Name = ElementName);
+    END;
+
+    [External]
+    PROCEDURE CurrentRowHasElement@17(ElementName@1000 : Text) : Boolean;
+    VAR
+      XmlNode@1001 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      XmlNode := XmlNodeList.Item(CurrentRowIndex);
+
+      CASE XMLSchemaType OF
+        XMLSchemaType::ReportPreview:
+          EXIT(NOT ISNULL(XmlNode.Item(ElementName)));
+        XMLSchemaType::XML:
+          EXIT(NameAttributeMatchesValue(XmlNode,ElementName));
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindCurrentRowTagValue@27(ElementTag@1000 : Text;VAR Value@1002 : Variant);
+    VAR
+      XmlNode@1001 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ElementText@1004 : Text;
+    BEGIN
+      VerifyTagIsSupported;
+
+      IF CurrentRowIndex = -1 THEN
+        ERROR(InvalidRowErr);
+
+      XmlNode := XmlNodeList.Item(CurrentRowIndex);
+
+      IF NOT CurrentRowHasElementTag(ElementTag) THEN
+        ERROR(InvalidFieldErr,ElementTag);
+
+      ElementText := XmlNode.InnerText;
+      Value := ElementText;
+    END;
+
+    [External]
+    PROCEDURE FindCurrentRowValue@7(ElementName@1000 : Text;VAR Value@1002 : Variant);
+    VAR
+      XmlNode@1001 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ElementText@1004 : Text;
+      Decimal@1006 : Decimal;
+      Integer@1009 : Integer;
+      Boolean@1003 : Boolean;
+    BEGIN
+      IF CurrentRowIndex = -1 THEN
+        ERROR(InvalidRowErr);
+
+      XmlNode := XmlNodeList.Item(CurrentRowIndex);
+      IF NOT CurrentRowHasElement(ElementName) THEN
+        ERROR(InvalidFieldErr,ElementName);
+
+      IF XMLSchemaType = XMLSchemaType::XML THEN BEGIN
+        Value := XmlNode.InnerText;
+        EXIT;
+      END;
+
+      ElementText := XmlNode.Item(ElementName).InnerText;
+
+      CASE GetElementSchemaType(ElementName) OF
+        'xs:boolean':
+          BEGIN
+            EVALUATE(Boolean,ElementText,9);
+            Value := Boolean;
+          END;
+        'xs:int':
+          BEGIN
+            EVALUATE(Integer,ElementText,9);
+            Value := Integer;
+          END;
+        'xs:decimal':
+          BEGIN
+            EVALUATE(Decimal,ElementText,9);
+            Value := Decimal;
+          END;
+        ELSE
+          Value := ElementText;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetElementSchemaType@12(ElementName@1000 : Text) : Text;
+    VAR
+      i@1001 : Integer;
+    BEGIN
+      FOR i := 0 TO SchemaNodeList.Count - 1 DO BEGIN
+        IF SchemaNodeList.Item(i).Attributes.GetNamedItem('name').Value = ElementName THEN
+          EXIT(SchemaNodeList.Item(i).Attributes.GetNamedItem('type').Value);
+      END;
+      ERROR(ElementNotFoundInScemaErr,ElementName);
+    END;
+
+    [External]
+    PROCEDURE Sum@16(ElementName@1000 : Text) TotalValue : Decimal;
+    VAR
+      ValueVar@1002 : Variant;
+      Value@1003 : Decimal;
+    BEGIN
+      WHILE GetNextRow DO
+        IF CurrentRowHasElement(ElementName) THEN BEGIN
+          FindCurrentRowValue(ElementName,ValueVar);
+          Value := ValueVar;
+          TotalValue += Value;
+        END;
+
+      CurrentRowIndex := -1
+    END;
+
+    [External]
+    PROCEDURE GetNextRow@2() : Boolean;
+    BEGIN
+      IF CurrentRowIndex < RowCount - 1 THEN BEGIN
+        CurrentRowIndex += 1;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE)
+    END;
+
+    [External]
+    PROCEDURE MoveToRow@20(RowIndex@1000 : Integer);
+    BEGIN
+      // Assume incoming index is in range  1..Count (like arrays in C/AL)
+      // Dataset indices start from 0.. thus we need compare CurrentRowIndex with passed decremented (by 1) RowIndex
+      CurrentRowIndex := -1;
+      WHILE GetNextRow AND (CurrentRowIndex <> (RowIndex - 1)) DO;
+      IF NOT ((CurrentRowIndex = (RowIndex - 1)) AND (CurrentRowIndex > -1)) THEN
+        ERROR(STRSUBSTNO(RowIndexNotFoundErr,RowIndex));
+    END;
+
+    [External]
+    PROCEDURE GetFileName@11() : Text[1024];
+    BEGIN
+      DataSetFileName := FileManagement.ServerTempFileName('.xml');
+      EXIT(DataSetFileName)
+    END;
+
+    [External]
+    PROCEDURE SetFileName@34(FileName@1000 : Text);
+    BEGIN
+      DataSetFileName := FileName;
+    END;
+
+    [External]
+    PROCEDURE GetParametersFileName@4() : Text;
+    BEGIN
+      ParametersFileName := FileManagement.ServerTempFileName('.xml');
+      EXIT(ParametersFileName)
+    END;
+
+    [External]
+    PROCEDURE RunReportAndLoad@36(ReportID@1000 : Integer;RecordVariant@1001 : Variant;RequestPageParametersXML@1003 : Text);
+    VAR
+      TempBlob@1002 : TEMPORARY Record 99008535;
+      DataTypeManagement@1006 : Codeunit 701;
+      ReportOutStream@1004 : OutStream;
+      ReportInStream@1005 : InStream;
+      ReportRecordRef@1007 : RecordRef;
+    BEGIN
+      TempBlob.Blob.CREATEOUTSTREAM(ReportOutStream);
+
+      IF DataTypeManagement.GetRecordRef(RecordVariant,ReportRecordRef) THEN
+        REPORT.SAVEAS(ReportID,RequestPageParametersXML,REPORTFORMAT::Xml,ReportOutStream,ReportRecordRef)
+      ELSE
+        REPORT.SAVEAS(ReportID,RequestPageParametersXML,REPORTFORMAT::Xml,ReportOutStream);
+
+      TempBlob.Blob.CREATEINSTREAM(ReportInStream);
+
+      LoadFromInStream(ReportInStream);
+    END;
+
+    [External]
+    PROCEDURE LoadFromInStream@41(DataSetInStream@1000 : InStream);
+    VAR
+      XMLDOMManagement@1006 : Codeunit 6224;
+      DatasetXMLText@1001 : Text;
+      XMLStartIndex@1003 : Integer;
+    BEGIN
+      DataSetInStream.READ(DatasetXMLText);
+      // Remove junk characters
+      XMLStartIndex := STRPOS(DatasetXMLText,'<?xml');
+      IF XMLStartIndex > 0 THEN
+        DatasetXMLText := COPYSTR(DatasetXMLText,XMLStartIndex);
+
+      XMLSchemaType := XMLSchemaType::XML;
+      XMLDOMManagement.LoadXMLDocumentFromText(DatasetXMLText,XmlDoc);
+      InitializeGlobals(FALSE);
+    END;
+
+    [External]
+    PROCEDURE LoadDataSetFileWithNoSchema@21();
+    BEGIN
+      LoadXMLFile(DataSetFileName,FALSE);
+    END;
+
+    [External]
+    PROCEDURE LoadDataSetFile@1();
+    BEGIN
+      LoadXMLFile(DataSetFileName,TRUE);
+    END;
+
+    [External]
+    PROCEDURE LoadParametersFile@31();
+    BEGIN
+      LoadXMLFile(ParametersFileName,FALSE);
+    END;
+
+    LOCAL PROCEDURE LoadXMLFile@38(FileName@1000 : Text;Schema@1001 : Boolean);
+    VAR
+      XMLDOMManagement@1002 : Codeunit 6224;
+    BEGIN
+      XMLDOMManagement.LoadXMLDocumentFromFile(FileName,XmlDoc);
+      InitializeGlobals(Schema);
+    END;
+
+    LOCAL PROCEDURE InitializeGlobals@35(Schema@1000 : Boolean);
+    BEGIN
+      CurrentRowIndex := -1;
+
+      IF Schema THEN
+        SchemaNodeList := XmlDoc.GetElementsByTagName('xs:sequence').Item(0).ChildNodes
+      ELSE
+        CLEAR(SchemaNodeList);
+
+      CLEAR(XmlNodeList);
+
+      // Clear filename to avoid consecutive tests to validate pre-existing data
+      DataSetFileName := '';
+      ParametersFileName := '';
+    END;
+
+    [External]
+    PROCEDURE SetRange@9(ElementName@1000 : Text;Value@1001 : Variant);
+    BEGIN
+      SetRangeWithTrimmedValues(ElementName,Value,FALSE)
+    END;
+
+    [External]
+    PROCEDURE Reset@6();
+    BEGIN
+      CLEAR(XmlNodeList);
+      CurrentRowIndex := -1
+    END;
+
+    [External]
+    PROCEDURE RowCount@18() : Integer;
+    BEGIN
+      IF ISNULL(XmlNodeList) THEN
+        CASE XMLSchemaType OF
+          XMLSchemaType::ReportPreview:
+            XmlNodeList := XmlDoc.GetElementsByTagName('Result');
+          XMLSchemaType::XML:
+            XmlNodeList := XmlDoc.GetElementsByTagName('Column');
+        END;
+
+      EXIT(XmlNodeList.Count);
+    END;
+
+    LOCAL PROCEDURE SearchForElementTagByValue@24(ElementTag@1000 : Text;ElementValue@1001 : Variant) : Boolean;
+    BEGIN
+      EXIT(FindRowWithTag(ElementTag,ElementValue) <> -1);
+    END;
+
+    [External]
+    PROCEDURE SearchForElementByValue@8(ElementName@1000 : Text;ElementValue@1001 : Variant) : Boolean;
+    BEGIN
+      EXIT(FindRow(ElementName,ElementValue) <> -1);
+    END;
+
+    [External]
+    PROCEDURE FindRowWithTagNoValue@30(ElementTag@1001 : Text) Result : Integer;
+    BEGIN
+      WHILE GetNextRow DO
+        IF CurrentRowHasElementTag(ElementTag) THEN BEGIN
+          Result := CurrentRowIndex;
+          CurrentRowIndex := -1;
+          EXIT(Result);
+        END;
+
+      CurrentRowIndex := -1;
+      Result := -1;
+      EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE FindRowWithTag@25(ElementTag@1001 : Text;ElementValue@1000 : Variant) Result : Integer;
+    VAR
+      CurrentValue@1002 : Variant;
+    BEGIN
+      WHILE GetNextRow DO
+        IF CurrentRowHasElementTag(ElementTag) THEN BEGIN
+          FindCurrentRowTagValue(ElementTag,CurrentValue);
+          IF Assert.Compare(CurrentValue,ElementValue) THEN BEGIN
+            Result := CurrentRowIndex;
+            CurrentRowIndex := -1;
+            EXIT(Result);
+          END;
+        END;
+
+      CurrentRowIndex := -1;
+      Result := -1;
+      EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE FindRow@14(ElementName@1001 : Text;ElementValue@1000 : Variant) Result : Integer;
+    VAR
+      CurrentValue@1002 : Variant;
+    BEGIN
+      WHILE GetNextRow DO
+        IF CurrentRowHasElement(ElementName) THEN BEGIN
+          FindCurrentRowValue(ElementName,CurrentValue);
+          ConvertValue(ElementValue,CurrentValue);
+          IF Assert.Compare(CurrentValue,ElementValue) THEN BEGIN
+            Result := CurrentRowIndex;
+            CurrentRowIndex := -1;
+            EXIT(Result);
+          END;
+        END;
+
+      CurrentRowIndex := -1;
+      Result := -1;
+      EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE GetElementValueInCurrentRow@15(ElementName@1000 : Text;VAR Result@1001 : Variant);
+    BEGIN
+      Assert.IsTrue(CurrentRowIndex > -1,STRSUBSTNO(RowIndexErr,CurrentRowIndex));
+      Assert.IsTrue(CurrentRowHasElement(ElementName),STRSUBSTNO(ElementNameErr,ElementName));
+      FindCurrentRowValue(ElementName,Result);
+    END;
+
+    [External]
+    PROCEDURE SetRangeWithTrimmedValues@5(ElementName@1000 : Text;Value@1001 : Variant;TrimSpacesInValue@1003 : Boolean);
+    VAR
+      XmlNode@1002 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      // Validate that the element exists in the dataset
+      GetElementSchemaType(ElementName);
+      XmlNode := XmlDoc.GetElementsByTagName('DataSet').Item(0);
+      IF TrimSpacesInValue = FALSE THEN
+        XmlNodeList := XmlNode.SelectNodes(STRSUBSTNO('//*/*[%1="%2"]',ElementName,FORMAT(Value,0,9)))
+      ELSE
+        XmlNodeList := XmlNode.SelectNodes(STRSUBSTNO('//*/*[normalize-space(%1)="%2"]',ElementName,FORMAT(Value,0,9)));
+      CurrentRowIndex := -1
+    END;
+
+    [External]
+    PROCEDURE SetXmlNodeList@22(value@1000 : Text);
+    BEGIN
+      XmlNodeList := XmlDoc.GetElementsByTagName(value);
+    END;
+
+    [External]
+    PROCEDURE GetLastRow@13();
+    BEGIN
+      CurrentRowIndex := RowCount - 1;
+    END;
+
+    LOCAL PROCEDURE NameAttributeMatchesValue@52(VAR XmlNode@1000 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttributeName@1001 : Text) : Boolean;
+    VAR
+      Attribute@1002 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      FOREACH Attribute IN XmlNode.Attributes DO
+        IF Attribute.Name = 'name' THEN
+          EXIT(Attribute.Value = AttributeName);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE ConvertValue@45(VAR ExpectedValue@1000 : Variant;VAR ActualValue@1001 : Variant);
+    VAR
+      ConvertedDecimal@1002 : Decimal;
+      ConvertedInteger@1003 : Integer;
+      ConvertedBoolean@1004 : Boolean;
+    BEGIN
+      IF XMLSchemaType <> XMLSchemaType::XML THEN
+        EXIT;
+
+      IF ExpectedValue.ISDECIMAL THEN BEGIN
+        EVALUATE(ConvertedDecimal,ActualValue);
+        ActualValue := ConvertedDecimal;
+        EXIT;
+      END;
+
+      IF ExpectedValue.ISINTEGER THEN BEGIN
+        EVALUATE(ConvertedInteger,ActualValue);
+        ActualValue := ConvertedInteger;
+        EXIT;
+      END;
+
+      IF ExpectedValue.ISBOOLEAN THEN BEGIN
+        EVALUATE(ConvertedBoolean,ActualValue);
+        ActualValue := ConvertedBoolean;
+        EXIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyTagIsSupported@37();
+    BEGIN
+      IF XMLSchemaType = XMLSchemaType::XML THEN
+        ERROR(FunctionNotSupportedForXMLErr);
+    END;
+
+    BEGIN
+    {
+      This library is used to verify the data output of a report
+      There are 2 possible layouts:
+      Old layout - Created by TestRequestPage.SaveAsXML - this one is serializing the output of report previewer (will be deprecated in the future)
+      New layout - Created by REPORT.SaveAs or REPORT.SaveAsXML - this one should be used for new tests
+      For new layout the functions with Tag in the name cannot be used, since the schema does not use tags
+    }
+    END.
+  }
+}
+

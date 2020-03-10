@@ -1,0 +1,37 @@
+﻿OBJECT Codeunit 5407580 DotNet_XmlNameTable_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.05.19;
+    Time=11:55:21;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXmlNameTable@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+
+    PROCEDURE GetXmlNameTable@5079201(VAR DotNetXmlNameTable2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable");
+    BEGIN
+      DotNetXmlNameTable2 := DotNetXmlNameTable;
+    END;
+
+    PROCEDURE SetXmlNameTable@5079202(DotNetXmlNameTable2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable");
+    BEGIN
+      DotNetXmlNameTable := DotNetXmlNameTable2;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 07.05.19 - angelegt
+    }
+    END.
+  }
+}
+

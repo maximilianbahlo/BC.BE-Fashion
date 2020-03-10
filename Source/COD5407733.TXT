@@ -1,0 +1,149 @@
+﻿OBJECT Codeunit 5407733 Post Component Providing Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnAfterPurchRcptLineInsert@5079211(PurchaseHeader_PT@5079212 : Record 38;PurchRcpHdrNo_P@5079210 : Code[20];RetShptHdrNo_P@5079209 : Code[20];PurchInvHdrNo_P@5079208 : Code[20];PurchCrMemoHdrNo_P@5079207 : Code[20]);
+    VAR
+      ProvidingSetup_LT@5079201 : Record 5407830;
+      PurchRcptLine_LT@5079200 : Record 121;
+      PurchaseComponentLine_LT@5079205 : Record 5407831;
+      ConsQty_L@5079206 : Decimal;
+    BEGIN
+
+      IF PurchRcpHdrNo_P = '' THEN
+        EXIT;
+
+      IF NOT ProvidingSetup_LT.GET THEN
+        EXIT;
+
+      IF NOT ProvidingSetup_LT."Component Providing active" THEN
+        EXIT;
+
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PurchRcpHdrNo_P);
+      PurchRcptLine_LT.SETRANGE(Type,PurchRcptLine_LT.Type::Item);
+      PurchRcptLine_LT.SETFILTER(Quantity,'<>%1',0);
+      IF PurchRcptLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          PurchaseComponentLine_LT.RESET;
+          PurchaseComponentLine_LT.SETRANGE("Document Type",PurchaseComponentLine_LT."Document Type"::Order);
+          PurchaseComponentLine_LT.SETRANGE("Document No.",PurchRcptLine_LT."Order No.");
+          PurchaseComponentLine_LT.SETRANGE("Document Line No.",PurchRcptLine_LT."Order Line No.");
+          IF PurchaseComponentLine_LT.ISEMPTY THEN
+            EXIT;
+
+          PurchaseComponentLine_LT.FINDSET(TRUE,FALSE);
+          REPEAT
+            PurchaseComponentLine_LT.TESTFIELD("Qty. per Unit of Measure");
+            ConsQty_L := PurchRcptLine_LT."Quantity (Base)" * PurchaseComponentLine_LT."Component Quantity";
+
+            PostComponentAdjustment(PurchaseHeader_PT,PurchRcptLine_LT,PurchaseComponentLine_LT,ConsQty_L);
+            UpdateComponentLines(PurchRcptLine_LT,PurchaseComponentLine_LT,ConsQty_L);
+            CreatePstdComponentLine(PurchRcptLine_LT,PurchaseComponentLine_LT,ConsQty_L);
+          UNTIL PurchaseComponentLine_LT.NEXT = 0;
+        UNTIL PurchRcptLine_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateComponentLines@5079206(PurchRcptLine_PT@5079202 : Record 121;VAR PurchaseComponentLine_PT@5079200 : Record 5407831;ConsQty_P@5079201 : Decimal);
+    BEGIN
+
+      PurchaseComponentLine_PT."Purchase Outstanding Qty." := PurchaseComponentLine_PT."Purchase Outstanding Qty." - PurchRcptLine_PT.Quantity;
+      PurchaseComponentLine_PT."Purch. Outstanding Qty. (Base)" := PurchaseComponentLine_PT."Purch. Outstanding Qty. (Base)" - PurchRcptLine_PT."Quantity (Base)";
+      PurchaseComponentLine_PT.VALIDATE("Consumed Quantity",PurchaseComponentLine_PT."Consumed Quantity" + ConsQty_P);
+      PurchaseComponentLine_PT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE PostComponentAdjustment@5079203(PurchaseHeader_PT@5079204 : Record 38;PurchRcptLine_PT@5079200 : Record 121;PurchaseComponentLine_PT@5079203 : Record 5407831;ConsQty_P@5079201 : Decimal);
+    VAR
+      ProvidingSetup_LT@5079205 : Record 5407830;
+      ItemJournalLine_LT@5079202 : Record 83;
+      ItemJnlPostLine_LC@5079206 : Codeunit 22;
+    BEGIN
+
+      ProvidingSetup_LT.GET;
+      ProvidingSetup_LT.TESTFIELD("Comp. neg.Adj. GenB.Post. Grp.");
+      ProvidingSetup_LT.TESTFIELD("Comp. neg.Adj. Reason Code");
+
+      WITH ItemJournalLine_LT DO BEGIN
+        INIT;
+        "Entry Type" := "Entry Type"::"Negative Adjmt.";
+        VALIDATE("Item No.",PurchaseComponentLine_PT."Item No.");
+        VALIDATE("Variant Code",PurchaseComponentLine_PT."Variant Code");
+        VALIDATE("Unit of Measure Code",PurchaseComponentLine_PT."Unit of Measure Code");
+
+        "Posting Date" := PurchRcptLine_PT."Posting Date";
+        "Reason Code" := ProvidingSetup_LT."Comp. neg.Adj. Reason Code";
+
+        VALIDATE("Location Code",PurchaseComponentLine_PT."Vendor Component Location Code");
+        VALIDATE("Gen. Bus. Posting Group",ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp.");
+        VALIDATE(Quantity,ConsQty_P);
+        VALIDATE("Unit Amount",PurchaseComponentLine_PT."Unit Cost (LCY)");
+        "Source Type" := "Source Type"::Vendor;
+        "Source No." :=  PurchRcptLine_PT."Buy-from Vendor No.";
+        "Document Type" := "Document Type"::"Purchase Receipt";
+        "Document No." := PurchRcptLine_PT."Document No.";
+        "Document Line No." := PurchRcptLine_PT."Line No.";
+        "Order No." := PurchRcptLine_PT."Order No.";
+        "Order Line No." := PurchRcptLine_PT."Order Line No.";
+        "Whse. Source Type" := DATABASE::"Purchase Line";
+        "Whse. Source Subtype" := PurchaseHeader_PT."Document Type";
+        "Whse. Source No." := PurchaseHeader_PT."No.";
+        "Whse. Source Line No." := PurchRcptLine_PT."Order Line No.";
+        "Whse. Source Subline No." := 0;
+        CASE PurchaseHeader_PT."Document Type" OF
+          PurchaseHeader_PT."Document Type"::Order :
+            "Whse. Source Document" := "Whse. Source Document"::"P. Order";
+          PurchaseHeader_PT."Document Type"::Invoice :
+            "Whse. Source Document" := "Whse. Source Document"::"P. Invoice";
+          PurchaseHeader_PT."Document Type"::"Credit Memo" :
+            "Whse. Source Document" := "Whse. Source Document"::"P. Credit Memo";
+          PurchaseHeader_PT."Document Type"::"Return Order" :
+            "Whse. Source Document" := "Whse. Source Document"::"P. Return Order";
+        END;
+        "Whse. Source Code" := PurchRcptLine_PT."Buy-from Vendor No.";
+      END;
+
+      CLEAR(ItemJnlPostLine_LC);
+      ItemJnlPostLine_LC.RUN(ItemJournalLine_LT);
+    END;
+
+    LOCAL PROCEDURE CreatePstdComponentLine@5079200(PurchRcptLine_PT@5079202 : Record 121;PurchaseComponentLine_PT@5079201 : Record 5407831;ConsQty_P@5079200 : Decimal);
+    VAR
+      PstdPurchaseComponentLine_LT@5079203 : Record 5407835;
+    BEGIN
+
+      PstdPurchaseComponentLine_LT.INIT;
+      PstdPurchaseComponentLine_LT.TRANSFERFIELDS(PurchaseComponentLine_PT);
+      PstdPurchaseComponentLine_LT."Document No." := PurchRcptLine_PT."Document No.";
+      PstdPurchaseComponentLine_LT."Document Line No." := PurchRcptLine_PT."Line No.";
+      PstdPurchaseComponentLine_LT.VALIDATE(Quantity,ConsQty_P);
+      PstdPurchaseComponentLine_LT."Unit Amount (LCY)" := PstdPurchaseComponentLine_LT."Unit Cost (LCY)" * PstdPurchaseComponentLine_LT.Quantity;
+      PstdPurchaseComponentLine_LT."Source Type" := DATABASE::"Purchase Line";
+      PstdPurchaseComponentLine_LT."Source Subtype" := 1;
+      PstdPurchaseComponentLine_LT."Source No." := PurchRcptLine_PT."Order No.";
+      PstdPurchaseComponentLine_LT."Source Line No." := PurchRcptLine_PT."Order Line No.";
+      PstdPurchaseComponentLine_LT.INSERT;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
+    }
+    END.
+  }
+}
+

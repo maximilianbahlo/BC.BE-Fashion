@@ -1,0 +1,534 @@
+﻿OBJECT Codeunit 136501 UT Time Sheets Approval
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Time Sheet] [Approval]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TimeSheetApprovalMgt@1004 : Codeunit 951;
+      LibraryHumanResource@1005 : Codeunit 131901;
+      LibraryTimeSheet@1000 : Codeunit 131904;
+      Text001@1001 : TextConst 'ENU=Rolling back changes...';
+      LibraryRandom@1002 : Codeunit 130440;
+      Assert@1006 : Codeunit 130000;
+      IsInitialized@1003 : Boolean;
+
+    [Test]
+    PROCEDURE SubmitApprove@8();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open -> submitted -> approved
+      Initialize;
+
+      DoSubmitApprove(TimeSheetLine);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitApproveReopen@16();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open -> submitted -> approved -> submitted
+      Initialize;
+
+      DoSubmitApprove(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Approved);
+
+      // reopen line
+      TimeSheetApprovalMgt.ReopenApproved(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Submitted);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitReject@9();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open -> submitted -> rejected
+      Initialize;
+
+      DoSubmitReject(TimeSheetLine);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitReopen@11();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open -> submitted -> opened
+      Initialize;
+
+      // create time sheet with one line
+      CreateTimeSheetWithOneLine(TimeSheetLine);
+
+      // submit line
+      TimeSheetApprovalMgt.Submit(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Submitted);
+
+      // reopen line
+      TimeSheetApprovalMgt.ReopenSubmitted(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Open);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitRejectSubmit@13();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open -> submitted -> rejected -> submitted
+      Initialize;
+
+      DoSubmitReject(TimeSheetLine);
+
+      // submit line again
+      TimeSheetApprovalMgt.Submit(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Submitted);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitRejectReopen@12();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // rejected line cannot be reopen
+      Initialize;
+
+      DoSubmitReject(TimeSheetLine);
+
+      // try to reopen
+      ASSERTERROR TimeSheetApprovalMgt.ReopenSubmitted(TimeSheetLine);
+    END;
+
+    [Test]
+    PROCEDURE SubmitRejectApprove@15();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // rejected line cannot be approved
+      Initialize;
+
+      DoSubmitReject(TimeSheetLine);
+
+      // try to approve
+      ASSERTERROR TimeSheetApprovalMgt.Approve(TimeSheetLine);
+    END;
+
+    [Test]
+    PROCEDURE Approve@10();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open line cannot be approved
+      Initialize;
+
+      // create time sheet with one line
+      CreateTimeSheetWithOneLine(TimeSheetLine);
+
+      // try to approve
+      ASSERTERROR TimeSheetApprovalMgt.Approve(TimeSheetLine);
+    END;
+
+    [Test]
+    PROCEDURE Reject@14();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // open line cannot be rejected
+      Initialize;
+
+      // create time sheet with one line
+      CreateTimeSheetWithOneLine(TimeSheetLine);
+
+      // try to reject
+      ASSERTERROR TimeSheetApprovalMgt.Reject(TimeSheetLine);
+    END;
+
+    [Test]
+    PROCEDURE SubmitApproveOpen@5();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // approved line cannot be reopened
+      Initialize;
+
+      DoSubmitApprove(TimeSheetLine);
+
+      // try to reopen
+      ASSERTERROR TimeSheetApprovalMgt.ReopenSubmitted(TimeSheetLine);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitApproveSubmit@1();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // approved line cannot be submitted
+      Initialize;
+
+      DoSubmitApprove(TimeSheetLine);
+
+      // try to submit
+      ASSERTERROR TimeSheetApprovalMgt.Submit(TimeSheetLine);
+
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SubmitApproveReject@4();
+    VAR
+      TimeSheetLine@1000 : Record 951;
+    BEGIN
+      // approved line cannot be rejected
+      Initialize;
+
+      DoSubmitApprove(TimeSheetLine);
+
+      // try to reject
+      ASSERTERROR TimeSheetApprovalMgt.Reject(TimeSheetLine);
+    END;
+
+    [Test]
+    PROCEDURE ApproveAbsence@21();
+    VAR
+      TimeSheetHeader@1001 : Record 950;
+      TimeSheetLine@1000 : Record 951;
+      Employee@1005 : Record 5200;
+      EmployeeAbsence@1002 : Record 5207;
+    BEGIN
+      // absence approval causes "absence posting"
+      Initialize;
+
+      // create time sheet
+      LibraryTimeSheet.CreateTimeSheet(TimeSheetHeader,FALSE);
+
+      // create employee
+      LibraryHumanResource.CreateEmployee(Employee);
+      Employee."Resource No." := TimeSheetHeader."Resource No.";
+      Employee.MODIFY;
+
+      // create time sheet line with type absence
+      LibraryTimeSheet.CreateTimeSheetLine(
+        TimeSheetHeader,
+        TimeSheetLine,
+        TimeSheetLine.Type::Absence,
+        '',
+        '',
+        '',
+        GetCauseOfAbsenceCode);
+
+      LibraryTimeSheet.CreateTimeSheetDetail(TimeSheetLine,TimeSheetHeader."Starting Date",1);
+
+      // submit line
+      TimeSheetApprovalMgt.Submit(TimeSheetLine);
+
+      // approve line
+      TimeSheetApprovalMgt.Approve(TimeSheetLine);
+
+      // verify that employee absence is registered
+      EmployeeAbsence.SETRANGE("Employee No.",Employee."No.");
+      EmployeeAbsence.SETRANGE("From Date",TimeSheetHeader."Starting Date");
+      EmployeeAbsence.FINDFIRST;
+
+      TearDown;
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE TimeSheetOnAfterProcessSubmit@20();
+    VAR
+      TimeSheetHeader@1000 : Record 950;
+      TempTimeSheetLine@1005 : TEMPORARY Record 951;
+      LibraryTimeSheetLocal@1004 : Codeunit 131904;
+      TimeSheet@1002 : TestPage 950;
+      i@1003 : Integer;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Submit]
+      // [SCENARIO 271237] Extension has possibility to catch approve of timesheet lines on TimeSheet page for further processing
+      Initialize;
+
+      // [GIVEN] Time sheet with several lines
+      LibraryTimeSheet.CreateTimeSheet(TimeSheetHeader,FALSE);
+      FOR i := 1 TO LibraryRandom.RandIntInRange(3,5) DO
+        CreateTimeSheetResourceLineWithUniqDescription(TimeSheetHeader);
+
+      // [GIVEN] Subscribe to TimeSheet.OnAfterProcess event
+      BINDSUBSCRIPTION(LibraryTimeSheetLocal);
+
+      // [GIVEN] Open TimeSheet page
+      TimeSheet.OPENEDIT;
+      TimeSheet.CurrTimeSheetNo.VALUE := TimeSheetHeader."No.";
+
+      // [WHEN] Submit all lines action is being invoked
+      TimeSheet.Submit.INVOKE;
+
+      // [THEN] TimeSheet.OnAfterProcess event provided all processed lines
+      LibraryTimeSheetLocal.GetTimeSheetLineBuffer(TempTimeSheetLine);
+      VerifyTimeSheetLineBuffer(TempTimeSheetLine,TimeSheetHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE ManagerTimeSheetOnAfterProcessReject@88();
+    VAR
+      TimeSheetHeader@1000 : Record 950;
+      TempTimeSheetLine@1005 : TEMPORARY Record 951;
+      LibraryTimeSheetLocal@1004 : Codeunit 131904;
+      ManagerTimeSheet@1002 : TestPage 952;
+      i@1003 : Integer;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Reject]
+      // [SCENARIO 271237] Extension has possibility to catch reject of timesheet lines on ManagerTimeSheet page for further processing
+      Initialize;
+
+      // [GIVEN] Time sheet with several lines
+      LibraryTimeSheet.CreateTimeSheet(TimeSheetHeader,FALSE);
+      FOR i := 1 TO LibraryRandom.RandIntInRange(3,5) DO
+        CreateTimeSheetResourceLineWithUniqDescription(TimeSheetHeader);
+
+      // [GIVEN] Submit lines
+      SubmitTimeSheet(TimeSheetHeader."No.");
+
+      // [GIVEN] Subscribe to ManagerTimeSheet.OnAfterProcess event
+      BINDSUBSCRIPTION(LibraryTimeSheetLocal);
+
+      // [GIVEN] Open Manager TimeSheet page
+      ManagerTimeSheet.OPENEDIT;
+      ManagerTimeSheet.CurrTimeSheetNo.VALUE := TimeSheetHeader."No.";
+
+      // [WHEN] Reject all lines action is being invoked
+      ManagerTimeSheet.Reject.INVOKE;
+
+      // [THEN] ManagerTimeSheet.OnAfterProcess event provided all processed lines
+      LibraryTimeSheetLocal.GetTimeSheetLineBuffer(TempTimeSheetLine);
+      VerifyTimeSheetLineBuffer(TempTimeSheetLine,TimeSheetHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler)]
+    PROCEDURE ManagerTimeSheetByJobOnAfterProcessReject@24();
+    VAR
+      Job@1001 : Record 167;
+      JobTask@1006 : Record 1001;
+      TimeSheetHeader@1000 : Record 950;
+      TempTimeSheetLine@1005 : TEMPORARY Record 951;
+      LibraryTimeSheetLocal@1004 : Codeunit 131904;
+      ManagerTimeSheetByJob@1002 : TestPage 954;
+      i@1003 : Integer;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Reject]
+      // [SCENARIO 271237] Extension has possibility to catch reject of timesheet lines on ManagerTimeSheetByJob page for further processing
+      Initialize;
+
+      LibraryTimeSheet.FindJob(Job);
+      LibraryTimeSheet.FindJobTask(Job."No.",JobTask);
+
+      // [GIVEN] Time sheet with several lines
+      LibraryTimeSheet.CreateTimeSheet(TimeSheetHeader,FALSE);
+      FOR i := 1 TO LibraryRandom.RandIntInRange(3,5) DO
+        CreateTimeSheetJobLineWithUniqDescription(TimeSheetHeader,JobTask);
+
+      // [GIVEN] Submit lines
+      SubmitTimeSheet(TimeSheetHeader."No.");
+
+      // [GIVEN] Subscribe to ManagerTimeSheetByJob.OnAfterProcess event
+      BINDSUBSCRIPTION(LibraryTimeSheetLocal);
+
+      // [GIVEN] Open Manager TimeSheet page
+      ManagerTimeSheetByJob.OPENEDIT;
+
+      // [WHEN] Reject all lines action is being invoked
+      ManagerTimeSheetByJob.Reject.INVOKE;
+
+      // [THEN] ManagerTimeSheetbyJob.OnAfterProcess event provided all processed lines
+      LibraryTimeSheetLocal.GetTimeSheetLineBuffer(TempTimeSheetLine);
+      VerifyTimeSheetLineBuffer(TempTimeSheetLine,TimeSheetHeader."No.");
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      UserSetup@1000 : Record 91;
+    BEGIN
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTimeSheet.Initialize;
+
+      // create current user id setup for approver
+      LibraryTimeSheet.CreateUserSetup(UserSetup,TRUE);
+      IsInitialized := TRUE;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SubmitTimeSheet@100(TimeSheetNo@1000 : Code[20]);
+    VAR
+      TimeSheetLine@1001 : Record 951;
+      TimeSheetApprovalMgt@1002 : Codeunit 951;
+    BEGIN
+      TimeSheetLine.SETRANGE("Time Sheet No.",TimeSheetNo);
+      TimeSheetLine.FINDSET;
+      REPEAT
+        TimeSheetApprovalMgt.Submit(TimeSheetLine);
+      UNTIL TimeSheetLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateTimeSheetWithOneLine@6(VAR TimeSheetLine@1000 : Record 951);
+    VAR
+      TimeSheetHeader@1001 : Record 950;
+    BEGIN
+      // create time sheet
+      LibraryTimeSheet.CreateTimeSheet(TimeSheetHeader,FALSE);
+
+      // create simple time sheet line
+      LibraryTimeSheet.CreateTimeSheetLine(TimeSheetHeader,TimeSheetLine,TimeSheetLine.Type::Resource,'','','','');
+
+      // create time sheet detail
+      LibraryTimeSheet.CreateTimeSheetDetail(TimeSheetLine,TimeSheetHeader."Starting Date",1);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Open);
+    END;
+
+    LOCAL PROCEDURE CreateTimeSheetResourceLineWithUniqDescription@19(TimeSheetHeader@1000 : Record 950);
+    VAR
+      TimeSheetLine@1002 : Record 951;
+      LineNo@1001 : Integer;
+    BEGIN
+      LineNo := TimeSheetHeader.GetLastLineNo + 10000;
+
+      TimeSheetLine.INIT;
+      TimeSheetLine."Time Sheet No." := TimeSheetHeader."No.";
+      TimeSheetLine."Line No." := LineNo;
+      TimeSheetLine.Type := TimeSheetLine.Type::Resource;
+      TimeSheetLine.Description := COPYSTR(FORMAT(CREATEGUID),1,MAXSTRLEN(TimeSheetLine.Description));
+      TimeSheetLine."Time Sheet Starting Date" := TimeSheetHeader."Starting Date";
+      TimeSheetLine."Approver ID" := USERID;
+      TimeSheetLine.INSERT;
+
+      LibraryTimeSheet.CreateTimeSheetDetail(TimeSheetLine,TimeSheetHeader."Starting Date",1);
+    END;
+
+    LOCAL PROCEDURE CreateTimeSheetJobLineWithUniqDescription@34(TimeSheetHeader@1000 : Record 950;JobTask@1003 : Record 1001);
+    VAR
+      TimeSheetLine@1002 : Record 951;
+      LineNo@1001 : Integer;
+    BEGIN
+      LineNo := TimeSheetHeader.GetLastLineNo + 10000;
+
+      TimeSheetLine.INIT;
+      TimeSheetLine."Time Sheet No." := TimeSheetHeader."No.";
+      TimeSheetLine."Line No." := LineNo;
+      TimeSheetLine.Type := TimeSheetLine.Type::Job;
+      TimeSheetLine."Job No." := JobTask."Job No.";
+      TimeSheetLine."Job Task No." := JobTask."Job Task No.";
+      TimeSheetLine.Description := COPYSTR(FORMAT(CREATEGUID),1,MAXSTRLEN(TimeSheetLine.Description));
+      TimeSheetLine."Time Sheet Starting Date" := TimeSheetHeader."Starting Date";
+      TimeSheetLine."Approver ID" := USERID;
+      TimeSheetLine.INSERT;
+
+      LibraryTimeSheet.CreateTimeSheetDetail(TimeSheetLine,TimeSheetHeader."Starting Date",1);
+    END;
+
+    LOCAL PROCEDURE GetCauseOfAbsenceCode@18() : Code[10];
+    VAR
+      CauseOfAbsence@1000 : Record 5206;
+      HumanResourceUnitOfMeasure@1001 : Record 5220;
+    BEGIN
+      LibraryTimeSheet.FindCauseOfAbsence(CauseOfAbsence);
+      WITH CauseOfAbsence DO BEGIN
+        IF "Unit of Measure Code" = '' THEN BEGIN
+          HumanResourceUnitOfMeasure.FINDFIRST;
+          VALIDATE("Unit of Measure Code",HumanResourceUnitOfMeasure.Code);
+          MODIFY(TRUE);
+        END;
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE DoSubmitApprove@7(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+      // create time sheet with one line
+      CreateTimeSheetWithOneLine(TimeSheetLine);
+
+      // initially status = Open
+      // reopen does not affect on open status
+      TimeSheetApprovalMgt.ReopenSubmitted(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Open);
+
+      // submit line
+      TimeSheetApprovalMgt.Submit(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Submitted);
+
+      // approve line
+      TimeSheetApprovalMgt.Approve(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Approved);
+    END;
+
+    LOCAL PROCEDURE DoSubmitReject@17(VAR TimeSheetLine@1000 : Record 951);
+    BEGIN
+      // create time sheet with one line
+      CreateTimeSheetWithOneLine(TimeSheetLine);
+
+      // submit line
+      TimeSheetApprovalMgt.Submit(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Submitted);
+
+      // reject line
+      TimeSheetApprovalMgt.Reject(TimeSheetLine);
+      TimeSheetLine.TESTFIELD(Status,TimeSheetLine.Status::Rejected);
+    END;
+
+    LOCAL PROCEDURE TearDown@3();
+    BEGIN
+      ASSERTERROR ERROR(Text001);
+    END;
+
+    LOCAL PROCEDURE VerifyTimeSheetLineBuffer@22(VAR TimeSheetLineBuffer@1000 : Record 951;TimeSheetNo@1002 : Code[20]);
+    VAR
+      TimeSheetLine@1001 : Record 951;
+    BEGIN
+      TimeSheetLine.SETRANGE("Time Sheet No.",TimeSheetNo);
+      Assert.AreEqual(TimeSheetLine.COUNT,TimeSheetLineBuffer.COUNT,'Invalid number of time sheet lines buffer records');
+      TimeSheetLineBuffer.FINDSET;
+      TimeSheetLine.FINDSET;
+      REPEAT
+        TimeSheetLineBuffer.TESTFIELD(Description,TimeSheetLine.Description);
+        TimeSheetLineBuffer.NEXT;
+      UNTIL TimeSheetLine.NEXT = 0;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler@29(Options@1002 : Text[1024];VAR Choice@1001 : Integer;Instructions@1000 : Text[1024]);
+    BEGIN
+      Choice := 1; // All lines
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

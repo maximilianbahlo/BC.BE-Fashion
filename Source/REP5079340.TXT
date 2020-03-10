@@ -1,0 +1,1039 @@
+﻿OBJECT Report 5079340 Print Labels
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beispieletiketten;
+               ENU=Item Labels];
+  }
+  DATASET
+  {
+    { 9241;    ;DataItem;                    ;
+               DataItemTable=Table5079322;
+               DataItemTableView=SORTING(Document No.,Item No.,Printed);
+               OnPreDataItem=BEGIN
+                               NoOfRecords := COUNT;
+                               NoOfColumns := 1;
+
+                               CompanyInformation_GT.GET;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  RecordNo := RecordNo + 1;
+                                  ColumnNo := ColumnNo + 1;
+                                  CLEAR(Code);
+                                  CLEAR(Barcode);
+
+                                  IF NOT ModArt.GET("Printjob Entry"."Item No.")THEN
+                                    CurrReport.SKIP;
+
+
+                                  CASE "Printjob Entry"."Ident Numbers Type" OF
+                                    "Printjob Entry"."Ident Numbers Type" :: EAN :            Code := "Printjob Entry"."EAN-Code";
+                                    "Printjob Entry"."Ident Numbers Type" :: "Single Ident" : Code := "Printjob Entry"."Serial No.";
+                                    "Printjob Entry"."Ident Numbers Type" :: "Group Ident" :  Code := "Printjob Entry"."Lot No.";
+                                  END;
+
+                                  //Barcode
+                                  IF Code <> '' THEN BEGIN
+                                    CLEAR(A);
+                                    ZahlTXT := FORMAT(Code);
+                                    IF STRLEN(ZahlTXT) < 13 THEN BEGIN
+                                      WHILE STRLEN(ZahlTXT) < 12 DO
+                                        ZahlTXT := '0' + ZahlTXT;
+                                      IF EVALUATE(tempInt,ZahlTXT) THEN
+                                        ZahlTXT := ZahlTXT + FORMAT(STRCHECKSUM(ZahlTXT,'131313131313'))
+                                      ELSE
+                                        ZahlTXT := '0' + ZahlTXT;
+                                    END;
+
+                                    CLEAR(Barcode);
+                                    Barcode := COPYSTR(ZahlTXT,1,1) + '*';
+                                    FashionBarCodeKey.GET(COPYSTR(ZahlTXT,1,1));
+                                    A[2] := FashionBarCodeKey."Field 2";
+                                    A[3] := FashionBarCodeKey."Field 3";
+                                    A[4] := FashionBarCodeKey."Field 4";
+                                    A[5] := FashionBarCodeKey."Field 5";
+                                    A[6] := FashionBarCodeKey."Field 6";
+                                    A[7] := FashionBarCodeKey."Field 7";
+
+                                    FOR j := 2 TO 13 DO
+                                    BEGIN
+                                      IF j = 8 THEN                             //Trennzeichen
+                                        Barcode := Barcode + '#';
+                                      IF EVALUATE(Zahl,COPYSTR(ZahlTXT,j,1)) THEN
+                                        Barcode := Barcode + CalculateCode(Zahl)
+                                      ELSE
+                                        Barcode := Barcode + '0';
+                                    END;
+
+                                    Barcode := Barcode + '*';
+                                  END;
+
+                                  ColoursAssigned.RESET;
+                                  CLEAR(ColourText);
+                                  IF ColoursAssigned.GET("Item No.",Colour) THEN
+                                    ColourText := ColoursAssigned."Colour Description";
+                                  IF ColourText = '' THEN
+                                    ColourText := Colour;
+
+                                  Addr[ColumnNo][1] := CompanyInformation_GT.Name;
+                                  Addr[ColumnNo][2] := '';
+                                  Addr[ColumnNo][3] := COPYSTR(DELCHR(ModArt.Description +' '+ ColourText,'>',' '),1,35);
+                                  Addr[ColumnNo][4] := FORMAT("Item No.");
+                                  Addr[ColumnNo][5] := Text5079202;         //"Größe"
+                                  Addr[ColumnNo][6] := Barcode;
+                                  Addr[ColumnNo][7] := Text5079203;         //EUR
+                                  IF G_PreisAndrucken THEN
+                                    Addr[ColumnNo][8] := FORMAT("Label Price",0,'<precision,2:2><integer><sign><decimals>')
+                                  ELSE
+                                    Addr[ColumnNo][8] := '';
+                                  Addr[ColumnNo][9] := "Printjob Entry".Size;
+                                  Addr[ColumnNo][10] := FORMAT(Colour);
+                                  //COMPRESSARRAY(Addr[ColumnNo]);
+
+                                  IF RecordNo = NoOfRecords THEN BEGIN
+                                    FOR i := ColumnNo + 1 TO NoOfColumns DO
+                                      CLEAR(Addr[i]);
+                                    ColumnNo := 0;
+                                  END ELSE BEGIN
+                                    IF ColumnNo = NoOfColumns THEN
+                                      ColumnNo := 0;
+                                  END;
+                                END;
+
+               ReqFilterFields=Document No.,Item No.,Printed;
+               CalcFields=Barcode Picture }
+
+    { 7480;1   ;Column  ;Printjob_Entry_Document_No_;
+               SourceExpr="Document No." }
+
+    { 3691;1   ;Column  ;Printjob_Entry_Entry_No_;
+               SourceExpr="Entry No." }
+
+    { 5444;1   ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               IF "Printjob Entry".Quantity = 0 THEN
+                                 CurrReport.BREAK
+                               ELSE
+                                 Integer.SETRANGE(Integer.Number,1,"Printjob Entry".Quantity);
+                             END;
+                              }
+
+    { 1117300004;2;Column;Addr_1__1_         ;
+               SourceExpr=Addr[1][1] }
+
+    { 1117300001;2;Column;Addr_1__2_         ;
+               SourceExpr=Addr[1][2] }
+
+    { 1117300002;2;Column;Addr_1__3_         ;
+               SourceExpr=Addr[1][3] }
+
+    { 1117300010;2;Column;Addr_1__4_         ;
+               SourceExpr=Addr[1][4] }
+
+    { 1117300005;2;Column;Addr_1__5_         ;
+               SourceExpr=Addr[1][5] }
+
+    { 1117300007;2;Column;Addr_1__6_         ;
+               SourceExpr=Addr[1][6] }
+
+    { 1117300006;2;Column;Addr_1__7_         ;
+               SourceExpr=Addr[1][7] }
+
+    { 1117300009;2;Column;Addr_1__8_         ;
+               SourceExpr=Addr[1][8] }
+
+    { 1117300003;2;Column;Addr_1__9_         ;
+               SourceExpr=Addr[1][9] }
+
+    { 1117300012;2;Column;Addr_1__10_        ;
+               SourceExpr=Addr[1][10] }
+
+    { 1117300011;2;Column;ColourText         ;
+               SourceExpr=ColourText }
+
+    { 7272;2   ;Column  ;Integer_Number      ;
+               SourceExpr=Number }
+
+    { 5079200;2;Column  ;Barcode_Picture     ;
+               SourceExpr="Printjob Entry"."Barcode Picture" }
+
+    { 5079201;2;Column  ;EAN_Code            ;
+               SourceExpr="Printjob Entry"."EAN-Code" }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   G_PreisAndrucken := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 67400;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 67401;1  ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 67402;2  ;Field     ;
+                  CaptionML=[DEU=Preis andrucken;
+                             ENU=Print price];
+                  SourceExpr=G_PreisAndrucken }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ModArt@1117300002 : Record 27;
+      ColoursAssigned@1117300000 : Record 5079216;
+      FashionBarCodeKey@1011 : Record 5079345;
+      Code@1117300001 : Code[20];
+      A@1008 : ARRAY [20] OF Text[1];
+      Addr@1000 : ARRAY [1,10] OF Text[250];
+      Barcode@1010 : Text[30];
+      ColourText@1020 : Text[50];
+      ZahlTXT@1007 : Text[30];
+      ColumnNo@1004 : Integer;
+      i@1005 : Integer;
+      j@1009 : Integer;
+      NoOfColumns@1003 : Integer;
+      NoOfRecords@1001 : Integer;
+      RecordNo@1002 : Integer;
+      tempInt@1022 : Integer;
+      Zahl@1012 : Integer;
+      Text5079202@1015 : TextConst 'DEU=Größe:;ENU=Size:';
+      Text5079203@1016 : TextConst 'DEU=EUR;ENU=EUR';
+      G_PreisAndrucken@1117300003 : Boolean;
+      CompanyInformation_GT@50000 : Record 79;
+
+    PROCEDURE CalculateCode@5079200(Wert@1000 : Integer) : Text[1];
+    VAR
+      FashionBarCodeKeyLoc@1001 : Record 5079345;
+    BEGIN
+      //@BerechneCode(Wert : Integer) : Text[1]
+
+      FashionBarCodeKeyLoc.RESET;
+      FashionBarCodeKeyLoc.GET(FORMAT(Wert));
+      CASE A[j] OF
+        'A' : EXIT(FashionBarCodeKeyLoc."Field A");
+        'B' : EXIT(FashionBarCodeKeyLoc."Field B")
+        ELSE
+          EXIT(FashionBarCodeKeyLoc."Field C");
+      END;
+    END;
+
+    PROCEDURE PreisAndrucken@1117300000(LP_PreisAndrucken@1117300000 : Boolean);
+    BEGIN
+      //NL TBL 30.09.13
+      //Funktion unnütz
+      //Entscheidung ob mit oder ohne Preis über Request Page gelöst
+      //G_PreisAndrucken := LP_PreisAndrucken;
+    END;
+
+    BEGIN
+    {
+      GW TBL 07.11.13 aus Northland übernommen
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Printjob_Entry_Document_No_">
+          <DataField>Printjob_Entry_Document_No_</DataField>
+        </Field>
+        <Field Name="Printjob_Entry_Entry_No_">
+          <DataField>Printjob_Entry_Entry_No_</DataField>
+        </Field>
+        <Field Name="Addr_1__1_">
+          <DataField>Addr_1__1_</DataField>
+        </Field>
+        <Field Name="Addr_1__2_">
+          <DataField>Addr_1__2_</DataField>
+        </Field>
+        <Field Name="Addr_1__3_">
+          <DataField>Addr_1__3_</DataField>
+        </Field>
+        <Field Name="Addr_1__4_">
+          <DataField>Addr_1__4_</DataField>
+        </Field>
+        <Field Name="Addr_1__5_">
+          <DataField>Addr_1__5_</DataField>
+        </Field>
+        <Field Name="Addr_1__6_">
+          <DataField>Addr_1__6_</DataField>
+        </Field>
+        <Field Name="Addr_1__7_">
+          <DataField>Addr_1__7_</DataField>
+        </Field>
+        <Field Name="Addr_1__8_">
+          <DataField>Addr_1__8_</DataField>
+        </Field>
+        <Field Name="Addr_1__9_">
+          <DataField>Addr_1__9_</DataField>
+        </Field>
+        <Field Name="Addr_1__10_">
+          <DataField>Addr_1__10_</DataField>
+        </Field>
+        <Field Name="ColourText">
+          <DataField>ColourText</DataField>
+        </Field>
+        <Field Name="Integer_Number">
+          <DataField>Integer_Number</DataField>
+        </Field>
+        <Field Name="Barcode_Picture">
+          <DataField>Barcode_Picture</DataField>
+        </Field>
+        <Field Name="EAN_Code">
+          <DataField>EAN_Code</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="LabelField">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>4.28826cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>3.54784cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Rectangle Name="Rectangle">
+                          <ReportItems>
+                            <Tablix Name="MainTable">
+                              <TablixBody>
+                                <TablixColumns>
+                                  <TablixColumn>
+                                    <Width>1.87673cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>0.28748cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>0.85644cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>1.26761cm</Width>
+                                  </TablixColumn>
+                                </TablixColumns>
+                                <TablixRows>
+                                  <TablixRow>
+                                    <Height>0.41999cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Companyname">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!Addr_1__1_.Value</Value>
+                                                    <Style>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border />
+                                              <VerticalAlign>Middle</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>4</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.41999cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Productname">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!Addr_1__3_.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Arial Narrow</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>Solid</Style>
+                                              </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>4</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.70556cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Tablix Name="Subtable1">
+                                            <TablixBody>
+                                              <TablixColumns>
+                                                <TablixColumn>
+                                                  <Width>1.74945cm</Width>
+                                                </TablixColumn>
+                                                <TablixColumn>
+                                                  <Width>0.35176cm</Width>
+                                                </TablixColumn>
+                                                <TablixColumn>
+                                                  <Width>0.91943cm</Width>
+                                                </TablixColumn>
+                                              </TablixColumns>
+                                              <TablixRows>
+                                                <TablixRow>
+                                                  <Height>0.35278cm</Height>
+                                                  <TablixCells>
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="Itemnumber">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!Addr_1__4_.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontSize>7pt</FontSize>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Left</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <Style>
+                                                            <Border>
+                                                              <Color>LightGrey</Color>
+                                                              <Style>None</Style>
+                                                            </Border>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                          </Style>
+                                                        </Textbox>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="Colourcode">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!Addr_1__10_.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontSize>7pt</FontSize>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Left</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <Style>
+                                                            <Border>
+                                                              <Color>LightGrey</Color>
+                                                              <Style>None</Style>
+                                                            </Border>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                          </Style>
+                                                        </Textbox>
+                                                        <ColSpan>2</ColSpan>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                    <TablixCell />
+                                                  </TablixCells>
+                                                </TablixRow>
+                                                <TablixRow>
+                                                  <Height>0.35278cm</Height>
+                                                  <TablixCells>
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="ColourText">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!ColourText.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontSize>7pt</FontSize>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Left</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <rd:DefaultName>ColourText</rd:DefaultName>
+                                                          <Style>
+                                                            <Border>
+                                                              <Color>LightGrey</Color>
+                                                              <Style>None</Style>
+                                                            </Border>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                          </Style>
+                                                        </Textbox>
+                                                        <ColSpan>2</ColSpan>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                    <TablixCell />
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="SizeCaption">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!Addr_1__5_.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontSize>7pt</FontSize>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Left</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <Style>
+                                                            <Border>
+                                                              <Color>LightGrey</Color>
+                                                              <Style>None</Style>
+                                                            </Border>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                          </Style>
+                                                        </Textbox>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                  </TablixCells>
+                                                </TablixRow>
+                                              </TablixRows>
+                                            </TablixBody>
+                                            <TablixColumnHierarchy>
+                                              <TablixMembers>
+                                                <TablixMember />
+                                                <TablixMember />
+                                                <TablixMember />
+                                              </TablixMembers>
+                                            </TablixColumnHierarchy>
+                                            <TablixRowHierarchy>
+                                              <TablixMembers>
+                                                <TablixMember />
+                                                <TablixMember />
+                                              </TablixMembers>
+                                            </TablixRowHierarchy>
+                                            <KeepTogether>true</KeepTogether>
+                                            <DataSetName>DataSet_Result</DataSetName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                            </Style>
+                                          </Tablix>
+                                          <ColSpan>3</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Size">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!Addr_1__9_.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Arial Narrow</FontFamily>
+                                                      <FontSize>16pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border />
+                                              <VerticalAlign>Middle</VerticalAlign>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>1.69334cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Image Name="Image1">
+                                            <Source>Database</Source>
+                                            <Value>=Fields!Barcode_Picture.Value</Value>
+                                            <MIMEType>image/jpeg</MIMEType>
+                                            <Sizing>Fit</Sizing>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                            </Style>
+                                          </Image>
+                                          <ColSpan>3</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Tablix Name="PriceSubtable">
+                                            <TablixBody>
+                                              <TablixColumns>
+                                                <TablixColumn>
+                                                  <Width>1.26761cm</Width>
+                                                </TablixColumn>
+                                              </TablixColumns>
+                                              <TablixRows>
+                                                <TablixRow>
+                                                  <Height>0.42334cm</Height>
+                                                  <TablixCells>
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="Currency">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!Addr_1__7_.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontSize>8pt</FontSize>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Center</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <Style>
+                                                            <Border>
+                                                              <Color>LightGrey</Color>
+                                                              <Style>None</Style>
+                                                            </Border>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                            <PaddingTop>2pt</PaddingTop>
+                                                            <PaddingBottom>2pt</PaddingBottom>
+                                                          </Style>
+                                                        </Textbox>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                  </TablixCells>
+                                                </TablixRow>
+                                                <TablixRow>
+                                                  <Height>1.27cm</Height>
+                                                  <TablixCells>
+                                                    <TablixCell>
+                                                      <CellContents>
+                                                        <Textbox Name="Price">
+                                                          <CanGrow>true</CanGrow>
+                                                          <KeepTogether>true</KeepTogether>
+                                                          <Paragraphs>
+                                                            <Paragraph>
+                                                              <TextRuns>
+                                                                <TextRun>
+                                                                  <Value>=Fields!Addr_1__8_.Value</Value>
+                                                                  <Style>
+                                                                    <FontFamily>Arial Narrow</FontFamily>
+                                                                    <FontWeight>Bold</FontWeight>
+                                                                  </Style>
+                                                                </TextRun>
+                                                              </TextRuns>
+                                                              <Style>
+                                                                <TextAlign>Center</TextAlign>
+                                                              </Style>
+                                                            </Paragraph>
+                                                          </Paragraphs>
+                                                          <Style>
+                                                            <Border>
+                                                              <Style>Solid</Style>
+                                                            </Border>
+                                                            <TopBorder>
+                                                              <Color>Black</Color>
+                                                              <Style>Solid</Style>
+                                                              <Width>1pt</Width>
+                                                            </TopBorder>
+                                                            <BottomBorder>
+                                                              <Color>Black</Color>
+                                                              <Style>Solid</Style>
+                                                              <Width>1pt</Width>
+                                                            </BottomBorder>
+                                                            <LeftBorder>
+                                                              <Color>Black</Color>
+                                                              <Style>Solid</Style>
+                                                              <Width>1pt</Width>
+                                                            </LeftBorder>
+                                                            <RightBorder>
+                                                              <Color>Black</Color>
+                                                              <Style>Solid</Style>
+                                                              <Width>1pt</Width>
+                                                            </RightBorder>
+                                                            <VerticalAlign>Middle</VerticalAlign>
+                                                            <PaddingLeft>2pt</PaddingLeft>
+                                                            <PaddingRight>2pt</PaddingRight>
+                                                            <PaddingTop>2pt</PaddingTop>
+                                                            <PaddingBottom>2pt</PaddingBottom>
+                                                          </Style>
+                                                        </Textbox>
+                                                      </CellContents>
+                                                    </TablixCell>
+                                                  </TablixCells>
+                                                </TablixRow>
+                                              </TablixRows>
+                                            </TablixBody>
+                                            <TablixColumnHierarchy>
+                                              <TablixMembers>
+                                                <TablixMember />
+                                              </TablixMembers>
+                                            </TablixColumnHierarchy>
+                                            <TablixRowHierarchy>
+                                              <TablixMembers>
+                                                <TablixMember />
+                                                <TablixMember />
+                                              </TablixMembers>
+                                            </TablixRowHierarchy>
+                                            <KeepTogether>true</KeepTogether>
+                                            <DataSetName>DataSet_Result</DataSetName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                            </Style>
+                                          </Tablix>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.30896cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="EAN_Code">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!EAN_Code.Value</Value>
+                                                    <Style>
+                                                      <FontSize>8pt</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>EAN_Code</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <VerticalAlign>Top</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>3</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox7">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style />
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox7</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                </TablixRows>
+                              </TablixBody>
+                              <TablixColumnHierarchy>
+                                <TablixMembers>
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                </TablixMembers>
+                              </TablixColumnHierarchy>
+                              <TablixRowHierarchy>
+                                <TablixMembers>
+                                  <TablixMember>
+                                    <Group Name="Table1_Details_Group">
+                                      <DataElementName>Detail</DataElementName>
+                                    </Group>
+                                    <TablixMembers>
+                                      <TablixMember />
+                                      <TablixMember />
+                                      <TablixMember />
+                                      <TablixMember />
+                                      <TablixMember />
+                                    </TablixMembers>
+                                    <DataElementName>Detail_Collection</DataElementName>
+                                    <DataElementOutput>Output</DataElementOutput>
+                                    <KeepTogether>true</KeepTogether>
+                                  </TablixMember>
+                                </TablixMembers>
+                              </TablixRowHierarchy>
+                              <KeepTogether>true</KeepTogether>
+                              <DataSetName>DataSet_Result</DataSetName>
+                              <Height>3.54784cm</Height>
+                              <Width>4.28826cm</Width>
+                              <Style />
+                            </Tablix>
+                          </ReportItems>
+                          <KeepTogether>true</KeepTogether>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                          </Style>
+                        </Rectangle>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Group1">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Printjob_Entry_Entry_No_.Value</GroupExpression>
+                      <GroupExpression>=Fields!Printjob_Entry_Document_No_.Value</GroupExpression>
+                      <GroupExpression>=Fields!Integer_Number.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!Printjob_Entry_Entry_No_.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
+                  <TablixMembers>
+                    <TablixMember />
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <KeepTogether>true</KeepTogether>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Height>3.54784cm</Height>
+            <Width>4.28826cm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+        </ReportItems>
+        <Height>3.54784cm</Height>
+        <Style />
+      </Body>
+      <Width>4.28826cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>9.75cm</PageWidth>
+        <LeftMargin>5cm</LeftMargin>
+        <TopMargin>0.1cm</TopMargin>
+        <BottomMargin>0.1cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

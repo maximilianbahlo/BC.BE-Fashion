@@ -1,0 +1,742 @@
+﻿OBJECT Page 5232727 Ship. Ag. Label Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Label Einrichtung;
+               ENU=Shipping Agent Label Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5232727;
+    PageType=Card;
+    OnOpenPage=VAR
+                 SalMgt_LC@63000 : Codeunit 5232715;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   SalMgt_LC.InitSetup(Rec);
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079242 ;1   ;Action    ;
+                      CaptionML=[DEU=URL∩s;
+                                 ENU=URL∩s];
+                      RunObject=Page 5079434;
+                      Promoted=Yes;
+                      Image=LinkWeb;
+                      PromotedCategory=Process }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Standardwerte initialisieren;
+                                 ENU=Init Default Values];
+                      Promoted=Yes;
+                      Image=FaultDefault;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalMgt_LC@5079200 : Codeunit 5232715;
+                                 Text001_L@5079201 : TextConst 'DEU=Wollen Sie die Standardwerte wiederherstellen?;ENU=Do you want to restore the default values?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE) THEN
+                                   SalMgt_LC.InitSetup(Rec);
+                               END;
+                                }
+      { 5079305 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079306 ;1   ;Action    ;
+                      CaptionML=[DEU=Incoterms;
+                                 ENU=Incoterms];
+                      RunObject=Page 5232695;
+                      Image=Relationship }
+      { 5079307 ;1   ;Action    ;
+                      CaptionML=[DEU=Zusteller;
+                                 ENU=Shipping Agent];
+                      RunObject=Page 428;
+                      Image=ShipAddress }
+      { 5079308 ;1   ;Action    ;
+                      CaptionML=[DEU=Transportart Optionen;
+                                 ENU=Shipping Service Options];
+                      RunObject=Page 5232696;
+                      Image=NonStockItemSetup }
+    }
+  }
+  CONTROLS
+  {
+    { 63000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 63001;1  ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 63022;2  ;Field     ;
+                SourceExpr="Print Type PDF" }
+
+    { 63023;2  ;Field     ;
+                SourceExpr="Ghost Script Path";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("Ghost Script Path",'GHOST');
+                             END;
+                              }
+
+    { 5079263;2;Field     ;
+                SourceExpr="Sumatra PDF Path" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Goods Description" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Mail for Test Mode" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Mail for undeliverable E-Mail" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Mail Notif. from Name" }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Default Phone No." }
+
+    { 5079204;1;Group     ;
+                CaptionML=[DEU=Interne Verarbeitung;
+                           ENU=Internal Process];
+                GroupType=Group }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Create FN Document" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Attachment Type for Label" }
+
+    { 5079309;2;Field     ;
+                SourceExpr="Attachment Type Return Label" }
+
+    { 5079262;2;Field     ;
+                SourceExpr="Attachment Type for Exp. Doc." }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Create Link" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Create Event Jnl. Entries" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Archive Request Files" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Archive Reponse Files" }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Archive Reponse only Errors" }
+
+    { 5079247;1;Group     ;
+                CaptionML=[DEU=DHL - Versenden;
+                           ENU=DHL - Send];
+                GroupType=Group }
+
+    { 5079248;2;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 5079252;3;Field     ;
+                SourceExpr="DHL Application ID Vers." }
+
+    { 5079253;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Application Token Vers." }
+
+    { 5079254;3;Field     ;
+                SourceExpr="DHL Url Vers. SOAP" }
+
+    { 5079303;3;Field     ;
+                SourceExpr="DHL Url Vers. REST" }
+
+    { 5079269;3;Field     ;
+                SourceExpr="DHL Label File Type Vers." }
+
+    { 5079250;3;Field     ;
+                SourceExpr="DHL Archive Request Vers.";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Vers.",'DHLV_ARCH_REQ');
+                             END;
+                              }
+
+    { 5079251;3;Field     ;
+                SourceExpr="DHL Archive Response Vers.";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Vers.",'DHLV_ARCH_RSP');
+                             END;
+                              }
+
+    { 5079259;3;Field     ;
+                SourceExpr="DHL Cis User Vers." }
+
+    { 5079260;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Cis Signature Vers." }
+
+    { 5079261;3;Field     ;
+                SourceExpr="DHL Cis EKP Vers." }
+
+    { 5079267;3;Field     ;
+                SourceExpr="DHL Label Report No. Vers." }
+
+    { 5079268;3;Field     ;
+                SourceExpr="DHL def. Pack. Weight Vers." }
+
+    { 5079249;2;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 5079257;3;Field     ;
+                SourceExpr="DHL Test Mode Vers." }
+
+    { 5079256;3;Field     ;
+                SourceExpr="DHL Developer ID Vers." }
+
+    { 5079255;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Dev. Password Vers." }
+
+    { 5079266;3;Field     ;
+                SourceExpr="DHL Test Cis User Vers." }
+
+    { 5079265;3;Field     ;
+                SourceExpr="DHL Test Cis Signature Vers." }
+
+    { 5079264;3;Field     ;
+                SourceExpr="DHL Test Cis EKP Vers." }
+
+    { 5079258;3;Field     ;
+                SourceExpr="DHL Test Url Vers. SOAP" }
+
+    { 5079304;3;Field     ;
+                SourceExpr="DHL Test Url Vers. REST" }
+
+    { 5079301;1;Group     ;
+                CaptionML=[DEU=DHL - Express Global Webservices;
+                           ENU=DHL - Express Global Webservices];
+                GroupType=Group }
+
+    { 5079300;2;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 5079299;3;Field     ;
+                SourceExpr="DHL Username Express" }
+
+    { 5079298;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Password Express" }
+
+    { 5079297;3;Field     ;
+                SourceExpr="DHL Account Express" }
+
+    { 5079296;3;Field     ;
+                SourceExpr="DHL Url Express" }
+
+    { 5079295;3;Field     ;
+                SourceExpr="DHL Label File Type Express" }
+
+    { 5079294;3;Field     ;
+                SourceExpr="DHL Archive Request Express";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Express",'DHLE_ARCH_REQ');
+                             END;
+                              }
+
+    { 5079293;3;Field     ;
+                SourceExpr="DHL Archive Response Express";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Express",'DHLE_ARCH_RSP');
+                             END;
+                              }
+
+    { 5079292;3;Field     ;
+                SourceExpr="DHL Label Report No. Express" }
+
+    { 5079291;3;Field     ;
+                SourceExpr="DHL def. Pack. Weight Express" }
+
+    { 5079310;3;Field     ;
+                SourceExpr="DHL Def. Pack. Length" }
+
+    { 5079311;3;Field     ;
+                SourceExpr="DHL Def. Pack. Width" }
+
+    { 5079312;3;Field     ;
+                SourceExpr="DHL Def. Pack. Height" }
+
+    { 5079302;3;Field     ;
+                SourceExpr="DHL Def. Pickup Time Express" }
+
+    { 5079290;2;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 5079279;3;Field     ;
+                SourceExpr="DHL Test Mode Express" }
+
+    { 5079274;3;Field     ;
+                SourceExpr="DHL Test Username Express" }
+
+    { 5079273;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Test Password Express" }
+
+    { 5079272;3;Field     ;
+                SourceExpr="DHL Test Account Express" }
+
+    { 5079271;3;Field     ;
+                SourceExpr="DHL Test Url Express" }
+
+    { 63002;1  ;Group     ;
+                CaptionML=[DEU=DHL - Intraship;
+                           ENU=DHL - Intraship];
+                GroupType=Group }
+
+    { 63042;2  ;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 63005;3  ;Field     ;
+                SourceExpr="DHL Application ID Intras." }
+
+    { 63006;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Application Token Intras." }
+
+    { 63007;3  ;Field     ;
+                SourceExpr="DHL Url Intras." }
+
+    { 63037;3  ;Field     ;
+                SourceExpr="DHL Label File Type Intras." }
+
+    { 63003;3  ;Field     ;
+                SourceExpr="DHL Archive Request Intras.";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Intras.",'DHL_ARCH_REQ');
+                             END;
+                              }
+
+    { 63004;3  ;Field     ;
+                SourceExpr="DHL Archive Response Intras.";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Intras.",'DHL_ARCH_RSP');
+                             END;
+                              }
+
+    { 63009;3  ;Field     ;
+                SourceExpr="DHL Cis User Intras." }
+
+    { 63010;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Cis Signature Intras." }
+
+    { 63011;3  ;Field     ;
+                SourceExpr="DHL Cis EKP Intras." }
+
+    { 63012;3  ;Field     ;
+                SourceExpr="DHL Cis Partner ID Intras." }
+
+    { 63021;3  ;Field     ;
+                SourceExpr="DHL Label Report No. Intras." }
+
+    { 63034;3  ;Field     ;
+                SourceExpr="DHL def. Pack. Weight Intras." }
+
+    { 63013;2  ;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 63014;3  ;Field     ;
+                SourceExpr="DHL Test Mode Intras." }
+
+    { 63015;3  ;Field     ;
+                SourceExpr="DHL Developer ID Intras." }
+
+    { 63016;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DHL Dev. Password Intras." }
+
+    { 63017;3  ;Field     ;
+                SourceExpr="DHL Test Cis User Intras." }
+
+    { 63018;3  ;Field     ;
+                SourceExpr="DHL Test Cis Signature Intras." }
+
+    { 63019;3  ;Field     ;
+                SourceExpr="DHL Test Cis EKP Intras." }
+
+    { 63020;3  ;Field     ;
+                SourceExpr="DHL Test Cis Partner ID Intras" }
+
+    { 63008;3  ;Field     ;
+                SourceExpr="DHL Test Url Intras." }
+
+    { 63024;1  ;Group     ;
+                CaptionML=[DEU=UPS - United Parcel Service of America;
+                           ENU=UPS - United Parcel Service of America];
+                GroupType=Group }
+
+    { 63046;2  ;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 63032;3  ;Field     ;
+                SourceExpr="UPS User ID" }
+
+    { 63033;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="UPS Password" }
+
+    { 63064;3  ;Field     ;
+                SourceExpr="UPS Shipper No." }
+
+    { 63027;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="UPS Access License No." }
+
+    { 63028;3  ;Field     ;
+                SourceExpr="UPS Url" }
+
+    { 63038;3  ;Field     ;
+                SourceExpr="UPS Label File Type" }
+
+    { 63025;3  ;Field     ;
+                SourceExpr="UPS Archive Request";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("UPS Archive Request",'UPS_ARCH_REQ');
+                             END;
+                              }
+
+    { 63026;3  ;Field     ;
+                SourceExpr="UPS Archive Response";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("UPS Archive Response",'UPS_ARCH_RSP');
+                             END;
+                              }
+
+    { 63031;3  ;Field     ;
+                SourceExpr="UPS Label Report No." }
+
+    { 63036;3  ;Field     ;
+                SourceExpr="UPS def. Pack. Weight" }
+
+    { 5079235;3;Field     ;
+                SourceExpr="UPS negotiated Rates" }
+
+    { 5079234;3;Field     ;
+                SourceExpr="UPS own Auth. Count" }
+
+    { 63047;2  ;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 63030;3  ;Field     ;
+                SourceExpr="UPS Test Mode" }
+
+    { 63062;3  ;Field     ;
+                SourceExpr="UPS Test User ID" }
+
+    { 63063;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="UPS Test Password" }
+
+    { 63065;3  ;Field     ;
+                SourceExpr="UPS Test Shipper No." }
+
+    { 63061;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="UPS Test Access License No." }
+
+    { 63029;3  ;Field     ;
+                SourceExpr="UPS Test Url" }
+
+    { 63039;1  ;Group     ;
+                CaptionML=[DEU=DPD - Cloud Webservice;
+                           ENU=DPD - Cloud Webservice];
+                GroupType=Group }
+
+    { 63051;2  ;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 63053;3  ;Field     ;
+                SourceExpr="DPD Cloud Partner Name" }
+
+    { 63054;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Cloud Partner Token" }
+
+    { 63055;3  ;Field     ;
+                SourceExpr="DPD Cloud Cloud User ID" }
+
+    { 63056;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Cloud Token" }
+
+    { 63043;3  ;Field     ;
+                SourceExpr="DPD Cloud Url" }
+
+    { 63040;3  ;Field     ;
+                SourceExpr="DPD Cloud Archive Request";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DPD Cloud Archive Request",'DPD_CLOUD_ARCH_REQ');
+                             END;
+                              }
+
+    { 63041;3  ;Field     ;
+                SourceExpr="DPD Cloud Archive Response";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DPD Cloud Archive Response",'DPD_CLOUD_ARCH_RSP');
+                             END;
+                              }
+
+    { 63048;3  ;Field     ;
+                SourceExpr="DPD Cloud Label Report No." }
+
+    { 63049;3  ;Field     ;
+                SourceExpr="DPD Cloud def. Pack. Weight" }
+
+    { 63050;3  ;Field     ;
+                SourceExpr="DPD Cloud Label File Type" }
+
+    { 63052;2  ;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 63045;3  ;Field     ;
+                SourceExpr="DPD Cloud Test Mode" }
+
+    { 63057;3  ;Field     ;
+                SourceExpr="DPD Cloud Test Partner Name" }
+
+    { 63058;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Cloud Test Partner Token" }
+
+    { 63059;3  ;Field     ;
+                SourceExpr="DPD Cloud Test Cloud User ID" }
+
+    { 63060;3  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Cloud Test Cloud Token" }
+
+    { 63044;3  ;Field     ;
+                SourceExpr="DPD Cloud Test Url" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=DPD - Core Webservice;
+                           ENU=DPD - Core Webservice];
+                GroupType=Group }
+
+    { 5079207;2;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 5079240;3;Field     ;
+                SourceExpr="DPD Core Cust. No." }
+
+    { 5079211;3;Field     ;
+                SourceExpr="DPD Core Delis. ID" }
+
+    { 5079212;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Core Password" }
+
+    { 5079214;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Core Token";
+                Editable=FALSE }
+
+    { 5079213;3;Field     ;
+                SourceExpr="DPD Core Token Date";
+                Editable=FALSE }
+
+    { 5079238;3;Field     ;
+                SourceExpr="DPD Core Sending Depot";
+                Editable=FALSE }
+
+    { 5079215;3;Field     ;
+                SourceExpr="DPD Core Url" }
+
+    { 5079246;3;Field     ;
+                SourceExpr="DPD Core own Lbl. Nos." }
+
+    { 5079243;3;Field     ;
+                SourceExpr="DPD Core Parcel Label Nos." }
+
+    { 5079209;3;Field     ;
+                SourceExpr="DPD Core Archive Request";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DPD Core Archive Request",'DPD_CORE_ARCH_REQ');
+                             END;
+                              }
+
+    { 5079210;3;Field     ;
+                SourceExpr="DPD Core Archive Response";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DPD Core Archive Response",'DPD_CORE_ARCH_RSP');
+                             END;
+                              }
+
+    { 5079222;3;Field     ;
+                SourceExpr="DPD Core Label Report No." }
+
+    { 5079223;3;Field     ;
+                SourceExpr="DPD Core def. Pack. Weight" }
+
+    { 5079224;3;Field     ;
+                SourceExpr="DPD Core Label File Type" }
+
+    { 5079236;3;Field     ;
+                SourceExpr="DPD Core Label Size" }
+
+    { 5079237;3;Field     ;
+                SourceExpr="DPD Core 2D Barcode" }
+
+    { 5079208;2;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 5079217;3;Field     ;
+                SourceExpr="DPD Core Test Mode" }
+
+    { 5079241;3;Field     ;
+                SourceExpr="DPD Core Test Cust. No." }
+
+    { 5079218;3;Field     ;
+                SourceExpr="DPD Core Test Delis. ID" }
+
+    { 5079219;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Core Test Password" }
+
+    { 5079221;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="DPD Core Test Token";
+                Editable=FALSE }
+
+    { 5079220;3;Field     ;
+                SourceExpr="DPD Core Test Token Date";
+                Editable=FALSE }
+
+    { 5079239;3;Field     ;
+                SourceExpr="DPD Core Test Sending Depot";
+                Editable=FALSE }
+
+    { 5079216;3;Field     ;
+                SourceExpr="DPD Core Test Url" }
+
+    { 5079245;3;Field     ;
+                SourceExpr="DPD Core Test own Lbl. Nos." }
+
+    { 5079244;3;Field     ;
+                SourceExpr="DPD Core Test Parcel Lbl. Nos." }
+
+    { 5079289;1;Group     ;
+                CaptionML=[DEU=Die Post (Schweiz) Webservice "Barcode";
+                           ENU=PCH - Webservice;
+                           DES=PCH - Webservice];
+                GroupType=Group }
+
+    { 5079288;2;Group     ;
+                CaptionML=[DEU=Produktiv;
+                           ENU=Productive];
+                GroupType=Group }
+
+    { 5079287;3;Field     ;
+                SourceExpr="PCH Webservice User" }
+
+    { 5079286;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="PCH Webservice Password" }
+
+    { 5079285;3;Field     ;
+                SourceExpr="PCH Webservice License" }
+
+    { 5079284;3;Field     ;
+                SourceExpr="PCH Url" }
+
+    { 5079283;3;Field     ;
+                CaptionML=[DEU=PCH Archiv Request;
+                           ENU=PCH Archive Request;
+                           DES=<PCH Archiv Request>];
+                SourceExpr="PCH Archive Request";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Vers.",'DHLV_ARCH_REQ');
+                             END;
+                              }
+
+    { 5079282;3;Field     ;
+                CaptionML=[DEU=PCH Archiv Response;
+                           ENU=PCH Archive Response;
+                           DES=<PCH Archiv Response>];
+                SourceExpr="PCH Archive Response";
+                OnAssistEdit=BEGIN
+                               SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Vers.",'DHLV_ARCH_RSP');
+                             END;
+                              }
+
+    { 5079281;3;Field     ;
+                SourceExpr="PCH Label File Type" }
+
+    { 5079270;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="PCH Label Size" }
+
+    { 5079280;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="PCH Label Layout" }
+
+    { 5079278;3;Field     ;
+                SourceExpr="PCH Label Report No." }
+
+    { 5079277;3;Field     ;
+                SourceExpr="PCH def. Pack. Weight" }
+
+    { 5079276;2;Group     ;
+                CaptionML=[DEU=Test;
+                           ENU=Test];
+                GroupType=Group }
+
+    { 5079275;3;Field     ;
+                SourceExpr="PCH Test Mode" }
+
+  }
+  CODE
+  {
+    VAR
+      SalMgt_GC@63000 : Codeunit 5232715;
+
+    BEGIN
+    {
+      beterna YB 28.08.17 neue Felder ID 600-691 für Post CH angelegt
+    }
+    END.
+  }
+}
+

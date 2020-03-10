@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407898 C_5880_PhysInvtOrderFinish_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=14:15:56;
+    Version List=FN14.00,INV;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5880,OnAfterOnRun)]
+    LOCAL PROCEDURE OnAfterOnRun_FN@5079201(VAR PhysInvtOrderHeader@5079200 : Record 5875);
+    VAR
+      PhysInvtOrderFinishFcts_LC@5079201 : Codeunit 5138697;
+    BEGIN
+      // beterna SKe 19.07.2019
+      // Inventurterminverwaltung aktualisieren
+      PhysInvtOrderFinishFcts_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 19.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

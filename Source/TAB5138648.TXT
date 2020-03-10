@@ -1,0 +1,231 @@
+﻿OBJECT Table 5138648 Planning Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungstyp;
+               ENU=Planning Type];
+    LookupPageID=Page5138649;
+    DrillDownPageID=Page5138649;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=DEU=Beschreibung }
+    { 5   ;   ;Write Planning Entries;Boolean     ;CaptionML=DEU=Schreibe Planungsposten }
+    { 6   ;   ;Layout Template     ;Code20        ;TableRelation="Planning Layout Template";
+                                                   CaptionML=DEU=Layoutvorlage }
+    { 7   ;   ;Company Plan        ;Boolean       ;CaptionML=[DEU=Unternehmensplanung;
+                                                              ENU=Company Plan];
+                                                   Description=Kennzeichen für Umsatzplanung }
+    { 8   ;   ;Purchase Plan       ;Boolean       ;CaptionML=[DEU=Einkaufsplanung;
+                                                              ENU=Purchase Plan];
+                                                   Description=Kennzeichen für Einkaufsplanung }
+    { 10  ;   ;Level1              ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                IF Level1 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level1) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level1);
+                                                                  CheckLevel1();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 1 }
+    { 11  ;   ;Level2              ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                IF Level2 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level2) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level2);
+                                                                  CheckLevel2();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 2 }
+    { 12  ;   ;Level3              ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                IF Level3 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level3) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level3);
+                                                                  CheckLevel3();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 3 }
+    { 13  ;   ;Level4              ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                IF Level4 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level4) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level4);
+                                                                  CheckLevel4();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 4 }
+    { 14  ;   ;Level5              ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                IF Level5 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level5) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level5);
+                                                                  CheckLevel5();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 5 }
+    { 15  ;   ;Level6              ;Code20        ;OnValidate=BEGIN
+                                                                IF Level6 <> '' THEN BEGIN
+                                                                  IF NOT PlanLevel_GT.GET(Level6) OR
+                                                                    (NOT PlanLevel_GT.Activated) THEN
+                                                                    ERROR(Text001_G, Level6);
+                                                                  CheckLevel6();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=DEU=Ebene 6 }
+    { 18  ;   ;Use Date Level      ;Boolean       ;CaptionML=[DEU=Datum verwenden;
+                                                              ENU=Use Date Level];
+                                                   Description=Datumsebene optional }
+    { 20  ;   ;Starting Level      ;Option        ;OnValidate=BEGIN
+                                                                CheckStartingLevel();
+                                                              END;
+
+                                                   CaptionML=[DEU=Startebene;
+                                                              ENU=Starting Level];
+                                                   OptionCaptionML=DEU=" ,Ebene 1,Ebene 2,Ebene 3,Ebene 4,Ebene 5";
+                                                   OptionString=Level0,Level1,Level2,Level3,Level4,Level5;
+                                                   Description=Einstieg bei Öffnen des Belegs }
+    { 120 ;   ;Auto Filter On Level Changing;Boolean;
+                                                   CaptionML=[DEU=Autom. Filter bei Ebenenwechsel;
+                                                              ENU=Auto Filter On Level Changing];
+                                                   Description=automatisches Filtern beim Wechsel in untere Ebene/Datumsebene }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PlanLevel_GT@1117300000 : Record 5138641;
+      Text001_G@1117300004 : TextConst 'DEU=Ebene %1 steht nicht zur Verfügung!';
+      Text002_G@1117300003 : TextConst 'DEU=Ebene %1 wird bereits verwendet!';
+      Text003_G@1117300002 : TextConst 'DEU="Bitte Ebenen beginnend bei 1 angeben!  "';
+
+    PROCEDURE CheckLevel1@1140003();
+    BEGIN
+      IF (Level1 = Level2) OR
+         (Level1 = Level3) OR
+         (Level1 = Level4) OR
+         (Level1 = Level5) OR
+         (Level1 = Level6) THEN
+        ERROR(Text002_G, Level1);
+    END;
+
+    PROCEDURE CheckLevel2@1140004();
+    BEGIN
+      IF (Level2 = Level1) OR
+         (Level2 = Level3) OR
+         (Level2 = Level4) OR
+         (Level2 = Level5) OR
+         (Level2 = Level6) THEN
+        ERROR(Text002_G, Level2);
+
+      IF Level1 = '' THEN
+        ERROR(Text003_G);
+    END;
+
+    PROCEDURE CheckLevel3@1140005();
+    BEGIN
+      IF (Level3 = Level1) OR
+         (Level3 = Level2) OR
+         (Level3 = Level4) OR
+         (Level3 = Level5) OR
+         (Level3 = Level6) THEN
+        ERROR(Text002_G, Level3);
+
+      IF (Level1 = '') OR
+         (Level2 = '') THEN
+        ERROR(Text003_G);
+    END;
+
+    PROCEDURE CheckLevel4@1140006();
+    BEGIN
+      IF (Level4 = Level1) OR
+         (Level4 = Level2) OR
+         (Level4 = Level3) OR
+         (Level4 = Level5) OR
+         (Level4 = Level6) THEN
+        ERROR(Text002_G, Level4);
+
+      IF (Level1 = '') OR
+         (Level2 = '') OR
+         (Level3 = '') THEN
+        ERROR(Text003_G);
+    END;
+
+    PROCEDURE CheckLevel5@1140007();
+    BEGIN
+      IF (Level5 = Level1) OR
+         (Level5 = Level2) OR
+         (Level5 = Level3) OR
+         (Level5 = Level4) OR
+         (Level5 = Level6) THEN
+        ERROR(Text002_G, Level5);
+
+      IF (Level1 = '') OR
+         (Level2 = '') OR
+         (Level3 = '') OR
+         (Level4 = '') THEN
+        ERROR(Text003_G);
+    END;
+
+    PROCEDURE CheckLevel6@5079200();
+    BEGIN
+      IF (Level6 = Level1) OR
+         (Level6 = Level2) OR
+         (Level6 = Level3) OR
+         (Level6 = Level4) OR
+         (Level6 = Level5) THEN
+        ERROR(Text002_G, Level6);
+
+      IF (Level1 = '') OR
+         (Level2 = '') OR
+         (Level3 = '') OR
+         (Level4 = '') OR
+         (Level5 = '') THEN
+        ERROR(Text003_G);
+    END;
+
+    PROCEDURE CheckStartingLevel@1140000();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Ebene %1 wurde noch nicht definiert!;ENU=Level %1 has not been defined.';
+    BEGIN
+      CASE "Starting Level" OF
+        0 : ;
+        1 : IF Level1 = '' THEN ERROR(Text001_L, "Starting Level");
+        2 : IF Level2 = '' THEN ERROR(Text001_L, "Starting Level");
+        3 : IF Level3 = '' THEN ERROR(Text001_L, "Starting Level");
+        4 : IF Level4 = '' THEN ERROR(Text001_L, "Starting Level");
+        5 : IF Level5 = '' THEN ERROR(Text001_L, "Starting Level");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

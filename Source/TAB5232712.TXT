@@ -1,0 +1,107 @@
+﻿OBJECT Table 5232712 Shipping Agent Tacking No.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Trackingnummer;
+               ENU=Shipping Agent Tacking No.];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Timestamp Created   ;DateTime      ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zeitstempel errichtet;
+                                                              ENU=Timestamp Created] }
+    { 20  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Lieferdatum;
+                                                              ENU=Shipment Date] }
+    { 30  ;   ;Estimated Delivery Date;Date       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Voraussichtliches Lieferdatum;
+                                                              ENU=Estimated Delivery Date] }
+    { 40  ;   ;Tracking-ID         ;Text30        ;CaptionML=[DEU=Tracking-ID;
+                                                              ENU=Tracking-ID] }
+    { 50  ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code];
+                                                   NotBlank=Yes }
+    { 60  ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 100 ;   ;Delivered           ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zugestellt;
+                                                              ENU=Delivered] }
+    { 1000;   ;Source Document     ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=" ,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,FA-Istmeldung,Serviceauftrag,,,,,,,Verbrauch für Montage,Montageauftrag,,,,,Avis,Paket,Paketarchiv,Warenausgang,Wareneingang,Geb. Warenausgang,Geb. Wareneingang";
+                                                                    ENU=" ,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice,Package,Pack. Archive,Whse. Shipment,Whse. Receipt,Pst. Whse. Shipment,Pst. Whse. Receipt"];
+                                                   OptionString=[ ,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice,Package,Pack. Archive,Whse. Shipment,Whse. Receipt,Pst. Whse. Shipment,Pst. Whse. Receipt] }
+    { 1010;   ;Source No.          ;Code20        ;TableRelation=IF (Source Document=CONST(Sales Order)) "Sales Header".No. WHERE (Document Type=CONST(Order),
+                                                                                                                                   No.=FIELD(Source No.))
+                                                                                                                                   ELSE IF (Source Document=CONST(Sales Return Order)) "Sales Header".No. WHERE (Document Type=CONST(Return Order),
+                                                                                                                                                                                                                 No.=FIELD(Source No.))
+                                                                                                                                                                                                                 ELSE IF (Source Document=CONST(Purchase Order)) "Purchase Header".No. WHERE (Document Type=CONST(Order),
+                                                                                                                                                                                                                                                                                              No.=FIELD(Source No.))
+                                                                                                                                                                                                                                                                                              ELSE IF (Source Document=CONST(Purchase Return Order)) "Purchase Header".No. WHERE (Document Type=CONST(Return Order),
+                                                                                                                                                                                                                                                                                                                                                                                  No.=FIELD(Source No.))
+                                                                                                                                                                                                                                                                                                                                                                                  ELSE IF (Source Document=CONST(Inbound Transfer)) "Transfer Header".No. WHERE (No.=FIELD(Source No.))
+                                                                                                                                                                                                                                                                                                                                                                                  ELSE IF (Source Document=CONST(Outbound Transfer)) "Transfer Header".No. WHERE (No.=FIELD(Source No.))
+                                                                                                                                                                                                                                                                                                                                                                                  ELSE IF (Source Document=CONST(Package)) "Package Header".No. WHERE (No.=FIELD(Source No.))
+                                                                                                                                                                                                                                                                                                                                                                                  ELSE IF (Source Document=CONST(Pack. Archive)) "Package Header Archive".No. WHERE (No.=FIELD(Source No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 9010;   ;Event Code          ;Text20        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Ereignis Code;
+                                                              ENU=Event Code] }
+    { 9020;   ;Shipment Number     ;Text30        ;CaptionML=[DEU=Lieferungsnummer;
+                                                              ENU=Shipment Number] }
+    { 9040;   ;Tracking Status     ;Text250       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Status;
+                                                              ENU=Tracking Status] }
+    { 9041;   ;Tracking Date       ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Datum;
+                                                              ENU=Tracking Date] }
+    { 9042;   ;Tracking Time       ;Time          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Zeit;
+                                                              ENU=Tracking Time] }
+    { 9043;   ;Tracking City       ;Text100       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Stadt;
+                                                              ENU=Tracking City] }
+    { 9044;   ;Tracking Country    ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Land;
+                                                              ENU=Tracking Country] }
+    { 9045;   ;Tracking Recipient  ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Empfänger;
+                                                              ENU=Tracking Recipient] }
+    { 9046;   ;Tracking Recipient Descr.;Text100  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tracking Empfänger Beschreibung;
+                                                              ENU=Tracking Recipient Description] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Tracking-ID,Source No.,Shipping Agent Code,Source Document }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna bsf 07.11.18 Objekt erstellt
+    }
+    END.
+  }
+}
+

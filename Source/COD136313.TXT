@@ -1,0 +1,197 @@
+﻿OBJECT Codeunit 136313 Job Creation Wizard Tests
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Job] [Job Creation Wizard] [UI]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Job@1004 : Record 167;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1001 : Boolean;
+      RollingBackChangesErr@1005 : TextConst 'ENU=Rolling back changes...';
+
+    LOCAL PROCEDURE Initialize@11();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Job Creation Wizard Tests");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Job Creation Wizard Tests");
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Job Creation Wizard Tests");
+    END;
+
+    LOCAL PROCEDURE TearDown@3();
+    BEGIN
+      CLEAR(Job);
+      ASSERTERROR ERROR(RollingBackChangesErr);
+      IsInitialized := FALSE;
+    END;
+
+    [Test]
+    PROCEDURE SelectNoOnFirstPage@1();
+    VAR
+      LibraryJob@1003 : Codeunit 131920;
+      JobCreationWizard@1000 : TestPage 1816;
+      JobCard@1002 : TestPage 88;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      LibraryJob.CreateJob(Job);
+
+      // [WHEN] The user runs the job creation wizard.
+      JobCreationWizard.TRAP;
+      PAGE.RUN(PAGE::"Job Creation Wizard",Job);
+      WITH JobCreationWizard DO BEGIN
+        // [THEN] Make sure default of Yes is checked on the first page.
+        Assert.IsTrue(FromExistingJob.ASBOOLEAN,'Checkbox should be marked by default.');
+
+        // [WHEN] User marks to note create job from existing job.
+        FromExistingJob.SETVALUE(FALSE);
+
+        JobCard.TRAP;
+        ActionNext.INVOKE;
+        // Choosing next here should open up the Job card, with a new Job Number defaulted in.
+        Assert.AreEqual(FORMAT(JobCard."No."),FORMAT(Job."No."),'Job number should have a value when the Job page is opened.');
+      END;
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SelectYesOnFirstPage@2();
+    VAR
+      LibraryJob@1000 : Codeunit 131920;
+      JobCreationWizard@1002 : TestPage 1816;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job created
+      Initialize;
+      LibraryJob.CreateJob(Job);
+
+      // [WHEN] The user runs the job creation wizard.
+      JobCreationWizard.TRAP;
+      PAGE.RUN(PAGE::"Job Creation Wizard",Job);
+      WITH JobCreationWizard DO BEGIN
+        FromExistingJob.SETVALUE(TRUE);
+        // [THEN] The checkbox is checked.
+        ActionNext.INVOKE;
+
+        // [THEN] The new job number was defaulted into the wizard page.
+        Assert.AreEqual(FORMAT("No."),FORMAT(Job."No."),'Default job number does not match created job.');
+
+        // [WHEN] The customer number for the new job is empty.
+        "Bill-to Customer No.".SETVALUE('');
+
+        // [THEN] An error occurs when you click the next button.
+        ASSERTERROR ActionNext.INVOKE;
+      END;
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SelectYesOnFirstPageThenNextToCopyJob@5();
+    VAR
+      LibraryJob@1000 : Codeunit 131920;
+      JobCreationWizard@1002 : TestPage 1816;
+      JobCard@1001 : TestPage 88;
+      CopyJobTasks@1004 : TestPage 1041;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job and new customer created (via the CreateJob() method)
+      Initialize;
+      LibraryJob.CreateJob(Job);
+
+      // [WHEN] The user runs the job creation wizard.
+      JobCreationWizard.TRAP;
+      PAGE.RUN(PAGE::"Job Creation Wizard",Job);
+      WITH JobCreationWizard DO BEGIN
+        ActionNext.INVOKE;
+
+        // [WHEN] The user has entered a descripton and a customer number for the new job, then clicks next.
+        Description.SETVALUE('Job description.');
+        "Bill-to Customer No.".SETVALUE(Job."Bill-to Customer No.");
+
+        CopyJobTasks.TRAP;
+        ActionNext.INVOKE;
+        Assert.AreEqual(FORMAT(CopyJobTasks.TargetJobNo),FORMAT(Job."No."),'Default job number does not match created job.');
+        CopyJobTasks.CLOSE;
+
+        // [WHEN] The user closes the wizard
+        JobCard.TRAP;
+        ActionFinish.INVOKE;
+        // [THEN] Job card page displays with the new job number.
+        Assert.AreEqual(FORMAT(JobCard."No."),FORMAT(Job."No."),'Job number should have a value when the Job page is opened.');
+      END;
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE SelectYesOnFirstPageThenBack@4();
+    VAR
+      LibraryJob@1000 : Codeunit 131920;
+      JobCreationWizard@1002 : TestPage 1816;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job and new customer created (via the CreateJob() method)
+      Initialize;
+      LibraryJob.CreateJob(Job);
+
+      // [WHEN] The user runs the job creation wizard.
+      JobCreationWizard.TRAP;
+      PAGE.RUN(PAGE::"Job Creation Wizard",Job);
+      WITH JobCreationWizard DO BEGIN
+        ActionNext.INVOKE;
+
+        // [WHEN] The user clicks back, Yes checkbox should still be checked, and no should be unchecked.
+        ActionBack.INVOKE;
+        // [THEN] The Yes checkbox is checked.
+        Assert.IsTrue(FromExistingJob.ASBOOLEAN,'Checkbox should be marked true by default.');
+      END;
+      TearDown;
+    END;
+
+    [Test]
+    PROCEDURE VerifyJobCreationSetsNewDefaults@6();
+    VAR
+      JobsSetup@1000 : Record 315;
+      LibraryJob@1002 : Codeunit 131920;
+    BEGIN
+      // [GIVEN] A newly setup company, with a new job and new customer created (via the CreateJob() method)
+      Initialize;
+      LibraryJob.CreateJob(Job);
+
+      // [WHEN] Jobs Setup table is accessed
+      IF JobsSetup.FINDFIRST THEN BEGIN
+        // [THEN] Defaults for "Apply Usage Link by Default" and "Allow Sched/Contract Lines Def" are true
+        Assert.IsTrue(JobsSetup."Apply Usage Link by Default",'"Apply Usage Link by Default" should be true.');
+        Assert.IsTrue(JobsSetup."Allow Sched/Contract Lines Def",'"Allow Sched/Contract Lines Def" should be true.');
+      END;
+
+      // [WHEN] Job record is accessed for newly-created job
+      // [THEN] Values for "Apply Usage Link by Default" and "Allow Sched/Contract Lines Def" are true
+      Assert.IsTrue(Job."Apply Usage Link",'"Apply Usage Link" should be true.');
+      Assert.IsTrue(Job."Allow Schedule/Contract Lines",'"Allow Schedule/Contract Lines" should be true.');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

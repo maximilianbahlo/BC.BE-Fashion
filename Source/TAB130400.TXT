@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
@@ -17,49 +17,33 @@
              END;
 
     ReplicateData=No;
-    CaptionML=[DEU=CAL Test Suite;
-               ENU=CAL Test Suite];
     LookupPageID=Page130400;
   }
   FIELDS
   {
-    { 1   ;   ;Name                ;Code10        ;CaptionML=[DEU=Name;
-                                                              ENU=Name];
-                                                   NotBlank=Yes }
-    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Description;
-                                                              ENU=Description] }
+    { 1   ;   ;Name                ;Code10        ;NotBlank=Yes }
+    { 2   ;   ;Description         ;Text30         }
     { 3   ;   ;Tests to Execute    ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("CAL Test Line" WHERE (Test Suite=FIELD(Name),
                                                                                             Line Type=CONST(Function),
                                                                                             Run=CONST(Yes)));
-                                                   CaptionML=[DEU=Tests to Execute;
-                                                              ENU=Tests to Execute];
                                                    Editable=No }
     { 4   ;   ;Tests not Executed  ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("CAL Test Line" WHERE (Test Suite=FIELD(Name),
                                                                                             Line Type=CONST(Function),
                                                                                             Run=CONST(Yes),
                                                                                             Result=CONST(" ")));
-                                                   CaptionML=[DEU=Tests not Executed;
-                                                              ENU=Tests not Executed];
                                                    Editable=No }
     { 5   ;   ;Failures            ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("CAL Test Line" WHERE (Test Suite=FIELD(Name),
                                                                                             Line Type=CONST(Function),
                                                                                             Run=CONST(Yes),
                                                                                             Result=CONST(Failure)));
-                                                   CaptionML=[DEU=Failures;
-                                                              ENU=Failures];
                                                    Editable=No }
-    { 6   ;   ;Last Run            ;DateTime      ;CaptionML=[DEU=Last Run;
-                                                              ENU=Last Run];
-                                                   Editable=No }
-    { 8   ;   ;Export              ;Boolean       ;CaptionML=[DEU=Export;
-                                                              ENU=Export] }
-    { 21  ;   ;Attachment          ;BLOB          ;CaptionML=[DEU=Attachment;
-                                                              ENU=Attachment] }
-    { 23  ;   ;Update Test Coverage Map;Boolean   ;CaptionML=[DEU=Update Test Coverage Map;
-                                                              ENU=Update Test Coverage Map] }
+    { 6   ;   ;Last Run            ;DateTime      ;Editable=No }
+    { 8   ;   ;Export              ;Boolean        }
+    { 21  ;   ;Attachment          ;BLOB           }
+    { 23  ;   ;Update Test Coverage Map;Boolean    }
   }
   KEYS
   {
@@ -71,8 +55,8 @@
   CODE
   {
     VAR
-      CouldNotExportErr@1005 : TextConst '@@@={Locked};DEU=Could not export Unit Test XML definition.;ENU=Could not export Unit Test XML definition.';
-      UTTxt@1003 : TextConst '@@@={Locked};DEU=UT;ENU=UT';
+      CouldNotExportErr@1005 : TextConst '@@@={Locked};ENU=Could not export Unit Test XML definition.';
+      UTTxt@1003 : TextConst '@@@={Locked};ENU=UT';
       CALTestSuiteXML@1001 : XMLport 130400;
       CALTestResultsXML@1000 : XMLport 130401;
 

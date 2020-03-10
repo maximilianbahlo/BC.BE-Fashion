@@ -4,14 +4,13 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN14.00,QS;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zeilen;
                ENU=Lines];
     MultipleNewLines=Yes;
-    InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table7317;
     DelayedInsert=Yes;
@@ -21,6 +20,50 @@
     {
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 5079207 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions];
+                      Description=FN;
+                      Image=Action }
+      { 5079206 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Enter Matrix];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=VAR
+                                 WarehouseReceiptFunctions_LC@5079200 : Codeunit 5138690;
+                               BEGIN
+                                 WarehouseReceiptFunctions_LC.CallEnterMatrix_FN(Rec);  // Fashion
+                               END;
+                                }
+      { 5079208 ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=&Artikel aus Bestellung holen;
+                                 ENU=Get items from order];
+                      Description=FN;
+                      OnAction=VAR
+                                 WarehouseReceiptFunctions_LC@5079200 : Codeunit 5138690;
+                               BEGIN
+                                 WarehouseReceiptFunctions_LC.GetOrderLinesFromReceiptLine_FN(Rec);  // Fashion
+
+                                 // Fashion...
+                                 CurrPage.SAVERECORD;
+                                 IF FINDLAST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                                 // ...Fashion
+                               END;
+                                }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Nicht bestellte Größe einfügen;
+                                 ENU=Insert not ordered line];
+                      Description=FN;
+                      OnAction=VAR
+                                 WarehouseReceiptFunctions_LC@5079200 : Codeunit 5138690;
+                               BEGIN
+                                 WarehouseReceiptFunctions_LC.CallEnterNewSize_FN(Rec);  // Fashion
+                               END;
+                                }
       { 1907935204;1 ;ActionGroup;
                       CaptionML=[DEU=&Zeile;
                                  ENU=&Line];
@@ -43,6 +86,7 @@
                       ToolTipML=[DEU=Zeigt den Inhalt der einzelnen Lagerplätze sowie die Parameter an, die definieren, wie Artikel im Lagerplatz weitergeleitet werden.;
                                  ENU=View the contents of each bin and the parameters that define how items are routed through the bin.];
                       ApplicationArea=#Warehouse;
+                      Visible=FALSE;
                       Image=BinContent;
                       OnAction=BEGIN
                                  ShowBinContents;
@@ -132,11 +176,25 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Source No." }
 
+    { 5079211;2;Field     ;
+                SourceExpr="Order No.";
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Order Line No.";
+                Editable=false }
+
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, dessen Wareneingang erwartet wird.;
                            ENU=Specifies the number of the item that is expected to be received.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Vendor Item No." }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -150,6 +208,24 @@
                            ENU=Specifies the description of the item in the line.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Vendor Colour Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Vendor Colour Description" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Artikel eintreffen sollen.;
@@ -219,6 +295,9 @@
                              QtytoReceiveOnAfterValidate;
                            END;
                             }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Change Outstanding Qty" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die vorgeschlagene Menge an, die im Einlagerungsbeleg an den Zuordnungslagerplatz gebracht werden soll, wenn der Wareneingang gebucht wird.;
@@ -297,6 +376,10 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure" }
 
+    { 5079215;2;Field     ;
+                SourceExpr="Qty. to Receive Part QM";
+                Visible=false }
+
   }
   CODE
   {
@@ -304,6 +387,7 @@
       CrossDockOpp2@1000 : Record 5768;
       ItemAvailFormsMgt@1002 : Codeunit 353;
       Text001@1001 : TextConst 'DEU=Das Crossdocking wurde für den Artikel "%1" oder den Lagerort "%2" deaktiviert.;ENU=Cross-docking has been disabled for item %1 or location %2.';
+      Text5079000_G@5079200 : TextConst 'DEU=Matrixerfassung ist für diesen Herkunftstyp nicht möglich.;ENU=Matrix entering not possible for this Source Type.';
 
     LOCAL PROCEDURE ShowSourceLine@1();
     VAR
@@ -407,6 +491,11 @@
     END;
 
     BEGIN
+    {
+      BEDAV USC 05.11.15 Anpassung an neues Farbdatenmodell
+      BEDAV CLI 27.01.16 Fkt. CallEnterMatrix_FN Prüfung auf Herkunftsbeleg auskommentiert
+      beterna KWE 25.07.2019 - Fkt. "CallEnterMatrix_FN", "GetOrderLinesFromReceiptLine_FN", "CallEnterNewSize_FN" in COD5138690 ausgelagert
+    }
     END.
   }
 }

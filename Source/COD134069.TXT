@@ -1,0 +1,1367 @@
+﻿OBJECT Codeunit 134069 ERM Edit Posting Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Posting Group]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1001 : Codeunit 131300;
+      LibrarySales@1002 : Codeunit 130509;
+      LibraryPurchase@1003 : Codeunit 130512;
+      LibrarySetupStorage@1005 : Codeunit 131009;
+      LibraryRandom@1008 : Codeunit 130440;
+      LibraryUtility@1009 : Codeunit 131000;
+      LibraryVariableStorage@1010 : Codeunit 131004;
+      Assert@1000 : Codeunit 130000;
+      isInitialized@1004 : Boolean;
+      BlockedTestFieldErr@1006 : TextConst 'ENU=Blocked must be equal to ''No''';
+      TestFieldCodeErr@1007 : TextConst 'ENU=TestField';
+      AccountCategory@1011 : ',Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense';
+      GenProdPostingGroupTestFieldErr@1012 : TextConst 'ENU="Gen. Prod. Posting Group must have a value in G/L Account: No.=%1. It cannot be zero or empty."';
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupListInvRounding@2();
+    VAR
+      CustomerPostingGroups@1000 : TestPage 110;
+    BEGIN
+      Initialize;
+
+      // Invoice rounding account
+      LibrarySales.SetInvoiceRounding(FALSE);
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroups."Invoice Rounding Account".VISIBLE,FALSE,'Invoice rounding off');
+      CustomerPostingGroups.CLOSE;
+
+      LibrarySales.SetInvoiceRounding(TRUE);
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroups."Invoice Rounding Account".VISIBLE,TRUE,'Invoice rounding on');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupListPmtDiscount@12();
+    VAR
+      PaymentTerms@1001 : Record 3;
+      CustomerPostingGroups@1000 : TestPage 110;
+    BEGIN
+      Initialize;
+
+      // Payment discount accounts
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroups."Payment Disc. Debit Acc.".VISIBLE,FALSE,'Payment discount off');
+      Assert.AreEqual(CustomerPostingGroups."Payment Disc. Credit Acc.".VISIBLE,FALSE,'Payment discount off');
+      CustomerPostingGroups.CLOSE;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroups."Payment Disc. Debit Acc.".VISIBLE,TRUE,'Payment discount on');
+      Assert.AreEqual(CustomerPostingGroups."Payment Disc. Credit Acc.".VISIBLE,TRUE,'Payment discount on');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupListPmtTolerance@13();
+    VAR
+      GLSetup@1002 : Record 98;
+      CustomerPostingGroups@1000 : TestPage 110;
+    BEGIN
+      Initialize;
+
+      // Payment tolerance accounts
+      GLSetup.GET;
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(
+        CustomerPostingGroups."Payment Tolerance Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      Assert.AreEqual(
+        CustomerPostingGroups."Payment Tolerance Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupListCurrAppln@15();
+    VAR
+      SalesSetup@1002 : Record 311;
+      CustomerPostingGroups@1000 : TestPage 110;
+    BEGIN
+      Initialize;
+
+      // Currency application accounts
+      SalesSetup.GET;
+      CustomerPostingGroups.OPENVIEW;
+      Assert.AreEqual(
+        CustomerPostingGroups."Debit Curr. Appln. Rndg. Acc.".VISIBLE,SalesSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      Assert.AreEqual(
+        CustomerPostingGroups."Credit Curr. Appln. Rndg. Acc.".VISIBLE,SalesSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupCardInvRounding@23();
+    VAR
+      CustomerPostingGroupCard@1000 : TestPage 148;
+    BEGIN
+      Initialize;
+
+      // Invoice rounding account
+      LibrarySales.SetInvoiceRounding(FALSE);
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroupCard."Invoice Rounding Account".VISIBLE,FALSE,'Invoice rounding off');
+      CustomerPostingGroupCard.CLOSE;
+
+      LibrarySales.SetInvoiceRounding(TRUE);
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroupCard."Invoice Rounding Account".VISIBLE,TRUE,'Invoice rounding on');
+      CustomerPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupCardPmtDiscount@22();
+    VAR
+      PaymentTerms@1001 : Record 3;
+      CustomerPostingGroupCard@1000 : TestPage 148;
+    BEGIN
+      Initialize;
+
+      // Payment discount accounts
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroupCard."Payment Disc. Debit Acc.".VISIBLE,FALSE,'Payment discount off');
+      Assert.AreEqual(CustomerPostingGroupCard."Payment Disc. Credit Acc.".VISIBLE,FALSE,'Payment discount off');
+      CustomerPostingGroupCard.CLOSE;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(CustomerPostingGroupCard."Payment Disc. Debit Acc.".VISIBLE,TRUE,'Payment discount on');
+      Assert.AreEqual(CustomerPostingGroupCard."Payment Disc. Credit Acc.".VISIBLE,TRUE,'Payment discount on');
+      CustomerPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupCardPmtTolerance@21();
+    VAR
+      GLSetup@1002 : Record 98;
+      CustomerPostingGroupCard@1000 : TestPage 148;
+    BEGIN
+      Initialize;
+
+      // Payment tolerance accounts
+      GLSetup.GET;
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(
+        CustomerPostingGroupCard."Payment Tolerance Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      Assert.AreEqual(
+        CustomerPostingGroupCard."Payment Tolerance Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      CustomerPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckCustomerPostingGroupCardCurrAppln@20();
+    VAR
+      SalesSetup@1002 : Record 311;
+      CustomerPostingGroupCard@1000 : TestPage 148;
+    BEGIN
+      Initialize;
+
+      // Currency application accounts
+      SalesSetup.GET;
+      CustomerPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(
+        CustomerPostingGroupCard."Debit Curr. Appln. Rndg. Acc.".VISIBLE,SalesSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      Assert.AreEqual(
+        CustomerPostingGroupCard."Credit Curr. Appln. Rndg. Acc.".VISIBLE,SalesSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      CustomerPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupListInvRounding@18();
+    VAR
+      VendorPostingGroups@1000 : TestPage 111;
+    BEGIN
+      Initialize;
+
+      // Invoice rounding account
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroups."Invoice Rounding Account".VISIBLE,FALSE,'Invoice rounding off');
+      VendorPostingGroups.CLOSE;
+
+      LibraryPurchase.SetInvoiceRounding(TRUE);
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroups."Invoice Rounding Account".VISIBLE,TRUE,'Invoice rounding on');
+      VendorPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupListPmtDiscount@17();
+    VAR
+      PaymentTerms@1001 : Record 3;
+      VendorPostingGroups@1000 : TestPage 111;
+    BEGIN
+      Initialize;
+
+      // Payment discount accounts
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroups."Payment Disc. Debit Acc.".VISIBLE,FALSE,'Payment discount off');
+      Assert.AreEqual(VendorPostingGroups."Payment Disc. Credit Acc.".VISIBLE,FALSE,'Payment discount off');
+      VendorPostingGroups.CLOSE;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroups."Payment Disc. Debit Acc.".VISIBLE,TRUE,'Payment discount on');
+      Assert.AreEqual(VendorPostingGroups."Payment Disc. Credit Acc.".VISIBLE,TRUE,'Payment discount on');
+      VendorPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupListPmtTolerance@16();
+    VAR
+      GLSetup@1002 : Record 98;
+      VendorPostingGroups@1000 : TestPage 111;
+    BEGIN
+      Initialize;
+
+      // Payment tolerance accounts
+      GLSetup.GET;
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(
+        VendorPostingGroups."Payment Tolerance Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      Assert.AreEqual(
+        VendorPostingGroups."Payment Tolerance Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      VendorPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupListCurrAppln@14();
+    VAR
+      PurchSetup@1002 : Record 312;
+      VendorPostingGroups@1000 : TestPage 111;
+    BEGIN
+      Initialize;
+
+      // Currency application accounts
+      PurchSetup.GET;
+      VendorPostingGroups.OPENVIEW;
+      Assert.AreEqual(
+        VendorPostingGroups."Debit Curr. Appln. Rndg. Acc.".VISIBLE,PurchSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      Assert.AreEqual(
+        VendorPostingGroups."Credit Curr. Appln. Rndg. Acc.".VISIBLE,PurchSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      VendorPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupCardInvRounding@10();
+    VAR
+      VendorPostingGroupCard@1000 : TestPage 149;
+    BEGIN
+      Initialize;
+
+      // Invoice rounding account
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroupCard."Invoice Rounding Account".VISIBLE,FALSE,'Invoice rounding off');
+      VendorPostingGroupCard.CLOSE;
+
+      LibraryPurchase.SetInvoiceRounding(TRUE);
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroupCard."Invoice Rounding Account".VISIBLE,TRUE,'Invoice rounding on');
+      VendorPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupCardPmtDiscount@7();
+    VAR
+      PaymentTerms@1001 : Record 3;
+      VendorPostingGroupCard@1000 : TestPage 149;
+    BEGIN
+      Initialize;
+
+      // Payment discount accounts
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroupCard."Payment Disc. Debit Acc.".VISIBLE,FALSE,'Payment discount off');
+      Assert.AreEqual(VendorPostingGroupCard."Payment Disc. Credit Acc.".VISIBLE,FALSE,'Payment discount off');
+      VendorPostingGroupCard.CLOSE;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(VendorPostingGroupCard."Payment Disc. Debit Acc.".VISIBLE,TRUE,'Payment discount on');
+      Assert.AreEqual(VendorPostingGroupCard."Payment Disc. Credit Acc.".VISIBLE,TRUE,'Payment discount on');
+      VendorPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupCardPmtTolerance@5();
+    VAR
+      GLSetup@1002 : Record 98;
+      VendorPostingGroupCard@1000 : TestPage 149;
+    BEGIN
+      Initialize;
+
+      // Payment tolerance accounts
+      GLSetup.GET;
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(
+        VendorPostingGroupCard."Payment Tolerance Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      Assert.AreEqual(
+        VendorPostingGroupCard."Payment Tolerance Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,
+        'Payment tolerance');
+      VendorPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVendorPostingGroupCardCurrAppln@4();
+    VAR
+      PurchSetup@1002 : Record 312;
+      VendorPostingGroupCard@1000 : TestPage 149;
+    BEGIN
+      Initialize;
+
+      // Currency application accounts
+      PurchSetup.GET;
+      VendorPostingGroupCard.OPENVIEW;
+      Assert.AreEqual(
+        VendorPostingGroupCard."Debit Curr. Appln. Rndg. Acc.".VISIBLE,PurchSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      Assert.AreEqual(
+        VendorPostingGroupCard."Credit Curr. Appln. Rndg. Acc.".VISIBLE,PurchSetup."Appln. between Currencies" > 0,
+        'Curr. application');
+      VendorPostingGroupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesLineDiscAccountVisible@6();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"Line Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Line Disc. Account".VISIBLE,TRUE,'Sales line discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesLineDiscAccountHidden@27();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Line Disc. Account".VISIBLE,FALSE,'Sales line discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesInvDiscAccountVisible@8();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"Invoice Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Inv. Disc. Account".VISIBLE,TRUE,'Sales invoice discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesInvDiscAccountHidden@41();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Inv. Disc. Account".VISIBLE,FALSE,'Sales invoice discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesPmtDiscAccountVisible@9();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.".VISIBLE,TRUE,'Sales payment discount');
+      Assert.AreEqual(GeneralPostingSetup."Sales Pmt. Disc. Credit Acc.".VISIBLE,TRUE,'Sales payment discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesPmtDiscAccountHidden@51();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.".VISIBLE,FALSE,'Sales payment discount');
+      Assert.AreEqual(GeneralPostingSetup."Sales Pmt. Disc. Credit Acc.".VISIBLE,FALSE,'Sales payment discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListSalesPmtTolAccount@11();
+    VAR
+      GLSetup@1001 : Record 98;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(
+        GeneralPostingSetup."Sales Pmt. Tol. Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      Assert.AreEqual(
+        GeneralPostingSetup."Sales Pmt. Tol. Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchLineDiscAccountVisible@31();
+    VAR
+      PurchSetup@1002 : Record 312;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"Line Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Line Disc. Account".VISIBLE,TRUE,'Purch. line discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchLineDiscAccountHidden@42();
+    VAR
+      PurchSetup@1002 : Record 312;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Line Disc. Account".VISIBLE,FALSE,'Purch. line discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchInvDiscAccountVisible@30();
+    VAR
+      PurchSetup@1002 : Record 312;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"Invoice Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Inv. Disc. Account".VISIBLE,TRUE,'Purch. invoice discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchInvDiscAccountHidden@43();
+    VAR
+      PurchSetup@1002 : Record 312;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Inv. Disc. Account".VISIBLE,FALSE,'Purch. invoice discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchPmtDiscAccountVisible@29();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc.".VISIBLE,TRUE,'Purch. payment discount');
+      Assert.AreEqual(GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc.".VISIBLE,TRUE,'Purch. payment discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchPmtDiscAccountHidden@50();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc.".VISIBLE,FALSE,'Purch. payment discount');
+      Assert.AreEqual(GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc.".VISIBLE,FALSE,'Purch. payment discount');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupListPurchPmtTolAccount@28();
+    VAR
+      GLSetup@1001 : Record 98;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      GeneralPostingSetup.OPENVIEW;
+      Assert.AreEqual(
+        GeneralPostingSetup."Purch. Pmt. Tol. Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      Assert.AreEqual(
+        GeneralPostingSetup."Purch. Pmt. Tol. Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      GeneralPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesLineDiscAccountVisible@39();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"Line Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Line Disc. Account".VISIBLE,TRUE,'Sales line discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesLineDiscAccountHidden@44();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Line Disc. Account".VISIBLE,FALSE,'Sales line discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesInvDiscAccountVisible@38();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"Invoice Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Inv. Disc. Account".VISIBLE,TRUE,'Sales invoice discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesInvDiscAccountHidden@45();
+    VAR
+      SalesSetup@1001 : Record 311;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetSalesDiscountPosting(SalesSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Inv. Disc. Account".VISIBLE,FALSE,'Sales invoice discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesPmtDiscAccountVisible@37();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Pmt. Disc. Debit Acc.".VISIBLE,TRUE,'Sales payment discount');
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Pmt. Disc. Credit Acc.".VISIBLE,TRUE,'Sales payment discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesPmtDiscAccountHidden@49();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Pmt. Disc. Debit Acc.".VISIBLE,FALSE,'Sales payment discount');
+      Assert.AreEqual(GeneralPostingSetupCard."Sales Pmt. Disc. Credit Acc.".VISIBLE,FALSE,'Sales payment discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardSalesPmtTolAccount@36();
+    VAR
+      GLSetup@1001 : Record 98;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(
+        GeneralPostingSetupCard."Sales Pmt. Tol. Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      Assert.AreEqual(
+        GeneralPostingSetupCard."Sales Pmt. Tol. Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchLineDiscAccountVisible@35();
+    VAR
+      PurchSetup@1001 : Record 312;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"Line Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Line Disc. Account".VISIBLE,TRUE,'Purch. line discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchLineDiscAccountHidden@46();
+    VAR
+      PurchSetup@1001 : Record 312;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Line Disc. Account".VISIBLE,FALSE,'Purch. line discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchInvDiscAccountVisible@34();
+    VAR
+      PurchSetup@1001 : Record 312;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"Invoice Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Inv. Disc. Account".VISIBLE,TRUE,'Purch. invoice discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchInvDiscAccountHidden@47();
+    VAR
+      PurchSetup@1001 : Record 312;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      SetPurchDiscountPosting(PurchSetup."Discount Posting"::"No Discounts");
+
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Inv. Disc. Account".VISIBLE,FALSE,'Purch. invoice discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchPmtDiscAccountVisible@33();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Pmt. Disc. Debit Acc.".VISIBLE,TRUE,'Purch. payment discount');
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Pmt. Disc. Credit Acc.".VISIBLE,TRUE,'Purch. payment discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchPmtDiscAccountHidden@48();
+    VAR
+      PaymentTerms@1002 : Record 3;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      PaymentTerms.SETFILTER("Discount %",'<>%1',0);
+      PaymentTerms.DELETEALL;
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Pmt. Disc. Debit Acc.".VISIBLE,FALSE,'Purch. payment discount');
+      Assert.AreEqual(GeneralPostingSetupCard."Purch. Pmt. Disc. Credit Acc.".VISIBLE,FALSE,'Purch. payment discount');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckGenPostingSetupCardPurchPmtTolAccount@32();
+    VAR
+      GLSetup@1001 : Record 98;
+      GeneralPostingSetupCard@1000 : TestPage 395;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      GeneralPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(
+        GeneralPostingSetupCard."Purch. Pmt. Tol. Debit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      Assert.AreEqual(
+        GeneralPostingSetupCard."Purch. Pmt. Tol. Credit Acc.".VISIBLE,GLSetup."Payment Tolerance %" <> 0,'Payment tolerance');
+      GeneralPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVATPostingSetupListAdjustForPmtDisc@19();
+    VAR
+      GLSetup@1000 : Record 98;
+      VATPostingSetup@1001 : TestPage 472;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      VATPostingSetup.OPENVIEW;
+      Assert.AreEqual(
+        VATPostingSetup."Adjust for Payment Discount".VISIBLE,GLSetup."Adjust for Payment Disc.",'Adjust for Payment Disc.');
+      VATPostingSetup.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CheckVATPostingSetupCardAdjustForPmtDisc@25();
+    VAR
+      GLSetup@1000 : Record 98;
+      VATPostingSetupCard@1001 : TestPage 473;
+    BEGIN
+      Initialize;
+
+      GLSetup.GET;
+      VATPostingSetupCard.OPENVIEW;
+      Assert.AreEqual(
+        VATPostingSetupCard."Adjust for Payment Discount".VISIBLE,GLSetup."Adjust for Payment Disc.",'Adjust for Payment Disc.');
+      VATPostingSetupCard.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupInterestAccountVisibleFinChargeTerms@52();
+    VAR
+      CustomerPostingGroups@1000 : TestPage 110;
+      PostInterest@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Interest Account" is visible on page Customer Posting Groups when "Post Interest" = TRUE in Finance Charge Terms
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostInterest := TRUE;
+
+      // [GIVEN] Create Finance Charge Terms with "Post Interest" = TRUE
+      CreateFinanceChargeTermsWithPostInterest(PostInterest);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Interest Account" is visible
+      Assert.AreEqual(PostInterest,CustomerPostingGroups."Interest Account".VISIBLE,'Column invisible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupInterestAccountInvisibleFinChargeTerms@53();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostInterest@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Interest Account" is invisible on page Customer Posting Groups when "Post Interest" = FALSE in Finance Charge Terms and there are no Reminder Terms with "Post Interest" = TRUE
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostInterest := FALSE;
+
+      // [GIVEN] Create Finance Charge Terms with "Post Interest" = FALSE
+      CreateFinanceChargeTermsWithPostInterest(PostInterest);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Interest Account" is invisible
+      Assert.AreEqual(PostInterest,CustomerPostingGroups."Interest Account".VISIBLE,'Column visible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupAdditionalFeeAccountVisibleFinChargeTerms@54();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostAdditionalFee@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Additional Fee Account" is visible on page Customer Posting Groups when "Post Additional Fee" = TRUE in Finance Charge Terms
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostAdditionalFee := TRUE;
+
+      // [GIVEN] Create Finance Charge Terms with "Post Additional Fee" = TRUE
+      CreateFinanceChargeTermsWithPostAdditionalFee(PostAdditionalFee);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Additional Fee Account" is visible
+      Assert.AreEqual(PostAdditionalFee,CustomerPostingGroups."Additional Fee Account".VISIBLE,'Column invisible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupAdditionalFeeAccountInvisibleFinChargeTerms@55();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostAdditionalFee@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Additional Fee Account" is invisible on page Customer Posting Groups when "Post Additional Fee" = FALSE in Finance Charge Terms and there are no Reminder Terms with "Post Additional Fee" = TRUE
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostAdditionalFee := FALSE;
+
+      // [GIVEN] Create Finance Charge Terms with "Post Additional Fee" = FALSE
+      CreateFinanceChargeTermsWithPostAdditionalFee(PostAdditionalFee);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Additional Fee Account" is invisible
+      Assert.AreEqual(PostAdditionalFee,CustomerPostingGroups."Additional Fee Account".VISIBLE,'Column visible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupInterestAccountVisibleReminderTerms@62();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostInterest@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Interest Account" is visible on page Customer Posting Groups when "Post Interest" = TRUE in Reminder Terms
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostInterest := TRUE;
+
+      // [GIVEN] Create Reminder Terms with "Post Interest" = TRUE
+      CreateReminderTermsWithPostInterest(PostInterest);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Interest Account" is visible
+      Assert.AreEqual(PostInterest,CustomerPostingGroups."Interest Account".VISIBLE,'Column invisible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupInterestAccountInvisibleReminderTerms@63();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostInterest@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Interest Account" is invisible on page Customer Posting Groups when "Post Interest" = FALSE in Reminder Terms and there are no Finance Charge Terms with "Post Interest" = TRUE
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostInterest := FALSE;
+
+      // [GIVEN] Create Reminder Terms with "Post Interest" = FALSE, and not exists Finance Charge Terms with "Post Interest" = TRUE
+      CreateReminderTermsWithPostInterest(PostInterest);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Interest Account" is invisible
+      Assert.AreEqual(PostInterest,CustomerPostingGroups."Interest Account".VISIBLE,'Column visible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupAdditionalFeeAccountVisibleReminderTerms@64();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostAdditionalFee@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Additional Fee Account" is visible on page Customer Posting Groups when "Post Additional Fee" = TRUE in Reminder Terms
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostAdditionalFee := TRUE;
+
+      // [GIVEN] Create Reminder Terms with "Post Additional Fee" = TRUE
+      CreateReminderTermsWithPostAdditionalFee(PostAdditionalFee);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Additional Fee Account" is visible
+      Assert.AreEqual(PostAdditionalFee,CustomerPostingGroups."Additional Fee Account".VISIBLE,'Column invisible');
+    END;
+
+    [Test]
+    PROCEDURE CustomerPostingGroupAdditionalFeeAccountInvisibleReminderTerms@65();
+    VAR
+      CustomerPostingGroups@1001 : TestPage 110;
+      PostAdditionalFee@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [UI] [Late Payment Fee] [Customer Posting Groups] [Visibility]
+      // [SCENARIO 254979] Column "Additional Fee Account" is invisible on page Customer Posting Groups when "Post Additional Fee" = FALSE in Reminder Terms and there are no Finance Charge Terms with "Post Additional Fee" = TRUE
+      Initialize;
+      DeleteAllReminderTermsAndFinanceChargeTerms;
+      PostAdditionalFee := FALSE;
+
+      // [GIVEN] Create Reminder Terms with "Post Additional Fee" = FALSE, and not exists Finance Charge Terms with "Post Additional Fee" = TRUE
+      CreateReminderTermsWithPostAdditionalFee(PostAdditionalFee);
+
+      // [WHEN] Open page Customer Posting Groups
+      CustomerPostingGroups.OPENVIEW;
+
+      // [THEN] Column "Additional Fee Account" is invisible
+      Assert.AreEqual(PostAdditionalFee,CustomerPostingGroups."Additional Fee Account".VISIBLE,'Column visible');
+      CustomerPostingGroups.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE PmtTolFieldsVisibleOnGenPostingSetupPageWhenMaxPmtTolAmtSpecified@3();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GeneralPostingSetup@1001 : TestPage 314;
+    BEGIN
+      // [SCENARIO 267197] Payment Tolerance fields are visible on General Posting Setup page when "Max. Payment Tolerance Amount" is specified in General Ledger Setup
+
+      Initialize;
+
+      // [GIVEN] "Max. Payment Tolerance Amount" = 1 in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Payment Tolerance %" := 0;
+      GeneralLedgerSetup."Max. Payment Tolerance Amount" := 1;
+      GeneralLedgerSetup.MODIFY;
+
+      // [WHEN] Open page "General Posting Setup"
+      GeneralPostingSetup.OPENNEW;
+
+      // [THEN] Sales and Purchase payment tolerance fields are visible
+      VerifyPmtTolFieldsVisibilityOnGeneralPostingSetup(GeneralPostingSetup,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE PmtTolFieldsNotVisibleOnGenPostingSetupPageWhenMaxPmtTolAmtZero@26();
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+      GeneralPostingSetup@1000 : TestPage 314;
+    BEGIN
+      // [SCENARIO 267197] Payment Tolerance fields are not visible on General Posting Setup page when "Max. Payment Tolerance Amount" is not specified in General Ledger Setup
+
+      Initialize;
+
+      // [GIVEN] "Max. Payment Tolerance Amount" = 0 in General Ledger Setup
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Payment Tolerance %" := 0;
+      GeneralLedgerSetup."Max. Payment Tolerance Amount" := 0;
+      GeneralLedgerSetup.MODIFY;
+
+      // [WHEN] Open page "General Posting Setup"
+      GeneralPostingSetup.OPENNEW;
+
+      // [THEN] Sales and Purchase payment tolerance fields are not visible
+      VerifyPmtTolFieldsVisibilityOnGeneralPostingSetup(GeneralPostingSetup,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE ValidateBlockedPmtTolCreditAccCustPostingGrp@61();
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+      GLAccount@1002 : Record 15;
+    BEGIN
+      // [FEATURE] [Customer] [Payment Tolerance]
+      // [SCENARIO 281606] Stan cannot validate "Payment Tolerance Credit Acc." = blocked G/L Account in Customer Posting Group
+      Initialize;
+
+      // [GIVEN] Blocked GL Account
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE(Blocked,TRUE);
+      GLAccount.MODIFY(TRUE);
+
+      // [WHEN] Validate "Payment Tolerance Credit Acc." = Blocked GL Account in Customer Posting Group
+      CustomerPostingGroup.INIT;
+      ASSERTERROR CustomerPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",GLAccount."No.");
+
+      // [THEN] Error "Blocked must be equal to 'No'"
+      Assert.ExpectedError(BlockedTestFieldErr);
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    PROCEDURE ValidateBlockedPmtTolCreditAccVendPostingGrp@76();
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+      GLAccount@1002 : Record 15;
+    BEGIN
+      // [FEATURE] [Vendor] [Payment Tolerance]
+      // [SCENARIO 281606] Stan cannot validate "Payment Tolerance Credit Acc." = blocked G/L Account in Vendor Posting Group
+      Initialize;
+
+      // [GIVEN] Blocked GL Account
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE(Blocked,TRUE);
+      GLAccount.MODIFY(TRUE);
+
+      // [WHEN] Validate "Payment Tolerance Credit Acc." = Blocked GL Account in Vendor Posting Group
+      VendorPostingGroup.INIT;
+      ASSERTERROR VendorPostingGroup.VALIDATE("Payment Tolerance Credit Acc.",GLAccount."No.");
+
+      // [THEN] Error "Blocked must be equal to 'No'"
+      Assert.ExpectedError(BlockedTestFieldErr);
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(GlAccountListModalPageHandler)]
+    PROCEDURE LookupPmtTolCreditAccCustPostingGrp@78();
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+      GLAccountCategoryMgt@1002 : Codeunit 570;
+      CustomerPostingGroups@1003 : TestPage 110;
+      GLAccountNo1@1001 : Code[20];
+      GLAccountNo2@1004 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Customer] [Payment Tolerance]
+      // [SCENARIO 281606] When Stan Looks up "Payment Tolerance Credit Acc." in Customer Posting Group then "Payment Tolerance Debit Acc." is not changed
+      Initialize;
+
+      // [GIVEN] Set <non-zero> Payment Tolerance % in General Ledger Setup
+      ModifyPaymentTolerancePercentInGLSetup;
+
+      // [GIVEN] G/L Account "GL1"
+      GLAccountNo1 := LibraryERM.CreateGLAccountNo;
+
+      // [GIVEN] G/L Account "GL2" in Interest Expense Subcategory
+      GLAccountNo2 := CreateGLAccountNoWithAccountSubcategory(
+          CreateGLAccountCategoryWithDescription(AccountCategory::Expense,GLAccountCategoryMgt.GetInterestExpense));
+
+      // [GIVEN] Customer Posting Group with "Payment Tolerance Debit Acc." = "GL1"
+      CreateCustomerPostingGroupWithPmtTolDebitAcc(CustomerPostingGroup,GLAccountNo1);
+
+      // [GIVEN] Stan opened page Customer Posting Groups and looked up "Payment Tolerance Credit Acc."
+      // [GIVEN] Stan selected G/L Account "GL2" on page G/L Account List
+      CustomerPostingGroups.OPENEDIT;
+      CustomerPostingGroups.GOTORECORD(CustomerPostingGroup);
+      LibraryVariableStorage.Enqueue(GLAccountNo2);
+      CustomerPostingGroups."Payment Tolerance Credit Acc.".LOOKUP;
+
+      // [WHEN] Stan pushes OK on page G/L Account List
+      // done in GlAccountListModalPageHandler
+
+      // [THEN] "Payment Tolerance Debit Acc." = "GL1" on Customer Posting Groups page
+      CustomerPostingGroups."Payment Tolerance Debit Acc.".ASSERTEQUALS(GLAccountNo1);
+
+      // [THEN] "Payment Tolerance Credit Acc." = "GL2" on Customer Posting Groups page
+      CustomerPostingGroups."Payment Tolerance Credit Acc.".ASSERTEQUALS(GLAccountNo2);
+
+      CustomerPostingGroups.CLOSE;
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(GlAccountListModalPageHandler)]
+    PROCEDURE LookupPmtTolCreditAccVendPostingGrp@108();
+    VAR
+      VendorPostingGroup@1000 : Record 93;
+      GLAccountCategoryMgt@1002 : Codeunit 570;
+      VendorPostingGroups@1003 : TestPage 111;
+      GLAccountNo1@1001 : Code[20];
+      GLAccountNo2@1004 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Vendor] [Payment Tolerance]
+      // [SCENARIO 281606] When Stan Looks up "Payment Tolerance Credit Acc." in Vendor Posting Group then "Payment Tolerance Debit Acc." is not changed
+      Initialize;
+
+      // [GIVEN] Set <non-zero> Payment Tolerance % in General Ledger Setup
+      ModifyPaymentTolerancePercentInGLSetup;
+
+      // [GIVEN] G/L Account "GL1"
+      GLAccountNo1 := LibraryERM.CreateGLAccountNo;
+
+      // [GIVEN] G/L Account "GL2" in Income Interest Subcategory
+      GLAccountNo2 := CreateGLAccountNoWithAccountSubcategory(
+          CreateGLAccountCategoryWithDescription(AccountCategory::Income,GLAccountCategoryMgt.GetIncomeInterest));
+
+      // [GIVEN] Vendor Posting Group with "Payment Tolerance Debit Acc." = "GL1"
+      CreateVendorPostingGroupWithPmtTolDebitAcc(VendorPostingGroup,GLAccountNo1);
+
+      // [GIVEN] Stan opened page Vendor Posting Groups and looked up "Payment Tolerance Credit Acc."
+      // [GIVEN] Stan selected G/L Account "GL2" on page G/L Account List
+      VendorPostingGroups.OPENEDIT;
+      VendorPostingGroups.GOTORECORD(VendorPostingGroup);
+      LibraryVariableStorage.Enqueue(GLAccountNo2);
+      VendorPostingGroups."Payment Tolerance Credit Acc.".LOOKUP;
+
+      // [WHEN] Stan pushes OK on page G/L Account List
+      // done in GlAccountListModalPageHandler
+
+      // [THEN] "Payment Tolerance Debit Acc." = "GL1" on Vendor Posting Groups page
+      VendorPostingGroups."Payment Tolerance Debit Acc.".ASSERTEQUALS(GLAccountNo1);
+
+      // [THEN] "Payment Tolerance Credit Acc." = "GL2" on Vendor Posting Groups page
+      VendorPostingGroups."Payment Tolerance Credit Acc.".ASSERTEQUALS(GLAccountNo2);
+
+      VendorPostingGroups.CLOSE;
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(GlAccountListModalPageHandler)]
+    PROCEDURE CustomerPostingGroupInterestAccoutLookupValidates@66();
+    VAR
+      CustomerPostingGroupPage@1002 : TestPage 110;
+      GLAccountNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Customer] [UI]
+      // [SCENARIO 287860] User gets validation error after looking up an account with empty general posting group
+      Initialize;
+
+      // [GIVEN] G/L Account "1" with Category = Income and empty "Gen. Prod. Posting Group"
+      GLAccountNo := CreateGLAccountNoWithAccountSubcategory(
+          CreateGLAccountCategoryWithDescription(AccountCategory::Income,LibraryUtility.GenerateGUID));
+
+      // [GIVEN] Customer Posting Group Page was open
+      CustomerPostingGroupPage.OPENEDIT;
+
+      // [WHEN] Lookup Interest Account and choose G/L Account "1"
+      LibraryVariableStorage.Enqueue(GLAccountNo);
+      ASSERTERROR CustomerPostingGroupPage."Interest Account".LOOKUP;
+      // Lookup handled by GlAccountListModalPageHandler
+      LibraryVariableStorage.AssertEmpty;
+
+      // [THEN] Error "Gen. Prod. Posting Group must have a value in G/L Account: No.=X.  It cannot be zero or empty." appears
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+      Assert.ExpectedError(STRSUBSTNO(GenProdPostingGroupTestFieldErr,GLAccountNo));
+    END;
+
+    LOCAL PROCEDURE Initialize@1();
+    BEGIN
+      // Lazy Setup.
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      isInitialized := TRUE;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SetSalesDiscountPosting@24(DiscountPosting@1001 : Option);
+    VAR
+      SalesSetup@1000 : Record 311;
+    BEGIN
+      SalesSetup.GET;
+      SalesSetup."Discount Posting" := DiscountPosting;
+      SalesSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetPurchDiscountPosting@40(DiscountPosting@1001 : Option);
+    VAR
+      PurchSetup@1000 : Record 312;
+    BEGIN
+      PurchSetup.GET;
+      PurchSetup."Discount Posting" := DiscountPosting;
+      PurchSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE ModifyPaymentTolerancePercentInGLSetup@101();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Payment Tolerance %",LibraryRandom.RandDecInRange(10,20,2));
+      GeneralLedgerSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerPostingGroupWithPmtTolDebitAcc@103(VAR CustomerPostingGroup@1001 : Record 92;GLAccountNo@1000 : Code[20]);
+    BEGIN
+      CustomerPostingGroup.INIT;
+      CustomerPostingGroup.Code := LibraryUtility.GenerateGUID;
+      CustomerPostingGroup."Payment Tolerance Debit Acc." := GLAccountNo;
+      CustomerPostingGroup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateVendorPostingGroupWithPmtTolDebitAcc@109(VAR VendorPostingGroup@1000 : Record 93;GLAccountNo@1001 : Code[20]);
+    BEGIN
+      VendorPostingGroup.INIT;
+      VendorPostingGroup.Code := LibraryUtility.GenerateGUID;
+      VendorPostingGroup."Payment Tolerance Debit Acc." := GLAccountNo;
+      VendorPostingGroup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountCategoryWithDescription@94(AccountCategory@1002 : Integer;Description@1003 : Text) : Integer;
+    VAR
+      GLAccountCategory@1000 : Record 570;
+    BEGIN
+      GLAccountCategory.INIT;
+      GLAccountCategory."Entry No." := LibraryUtility.GetNewRecNo(GLAccountCategory,GLAccountCategory.FIELDNO("Entry No."));
+      GLAccountCategory."Account Category" := AccountCategory;
+      GLAccountCategory.Description := COPYSTR(Description,1,MAXSTRLEN(GLAccountCategory.Description));
+      GLAccountCategory.INSERT;
+      EXIT(GLAccountCategory."Entry No.");
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountNoWithAccountSubcategory@93(AccountSubcategoryEntryNo@1001 : Integer) : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE("Income/Balance",GLAccount."Income/Balance"::"Income Statement");
+      GLAccount.VALIDATE("Account Subcategory Entry No.",AccountSubcategoryEntryNo);
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateFinanceChargeTermsWithPostInterest@56(PostInterest@1001 : Boolean);
+    VAR
+      FinanceChargeTerms@1000 : Record 5;
+    BEGIN
+      LibraryERM.CreateFinanceChargeTerms(FinanceChargeTerms);
+      FinanceChargeTerms.VALIDATE("Post Interest",PostInterest);
+      FinanceChargeTerms.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateFinanceChargeTermsWithPostAdditionalFee@57(PostAdditionalFee@1001 : Boolean);
+    VAR
+      FinanceChargeTerms@1000 : Record 5;
+    BEGIN
+      LibraryERM.CreateFinanceChargeTerms(FinanceChargeTerms);
+      FinanceChargeTerms.VALIDATE("Post Additional Fee",PostAdditionalFee);
+      FinanceChargeTerms.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderTermsWithPostInterest@59(PostInterest@1001 : Boolean);
+    VAR
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      ReminderTerms.VALIDATE("Post Interest",PostInterest);
+      ReminderTerms.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderTermsWithPostAdditionalFee@60(PostAdditionalFee@1001 : Boolean);
+    VAR
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      ReminderTerms.VALIDATE("Post Additional Fee",PostAdditionalFee);
+      ReminderTerms.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteAllReminderTermsAndFinanceChargeTerms@58();
+    VAR
+      FinanceChargeTerms@1001 : Record 5;
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      FinanceChargeTerms.DELETEALL;
+      ReminderTerms.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE VerifyPmtTolFieldsVisibilityOnGeneralPostingSetup@67(VAR GeneralPostingSetup@1000 : TestPage 314;ExpectedVisibility@1001 : Boolean);
+    BEGIN
+      Assert.AreEqual(ExpectedVisibility,GeneralPostingSetup."Sales Pmt. Tol. Debit Acc.".VISIBLE,'');
+      Assert.AreEqual(ExpectedVisibility,GeneralPostingSetup."Sales Pmt. Tol. Credit Acc.".VISIBLE,'');
+      Assert.AreEqual(ExpectedVisibility,GeneralPostingSetup."Purch. Pmt. Tol. Debit Acc.".VISIBLE,'');
+      Assert.AreEqual(ExpectedVisibility,GeneralPostingSetup."Purch. Pmt. Tol. Debit Acc.".VISIBLE,'');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE GlAccountListModalPageHandler@81(VAR GLAccountList@1000 : TestPage 18);
+    BEGIN
+      GLAccountList.GOTOKEY(LibraryVariableStorage.DequeueText);
+      GLAccountList.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

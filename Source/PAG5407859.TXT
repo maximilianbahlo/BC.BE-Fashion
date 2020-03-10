@@ -1,0 +1,257 @@
+﻿OBJECT Page 5407859 Campaign Location Schedule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=12:34:39;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Filialaktionsterminierung;
+               ENU=Campaign Location Schedule];
+    SourceTable=Table5407732;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402016;1 ;Action    ;
+                      CaptionML=[DEU=&Hinzufügen;
+                                 ENU=Add Locations];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCampLocations(CampaignNo_G,FilterOption_G,FilterString_G);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402020;1;Group  ;
+                CaptionML=ENU=General }
+
+    { 1119402021;2;Field  ;
+                CaptionML=[DEU=Filteroption;
+                           ENU=Filter Option];
+                OptionCaptionML=[DEU=" ,Bundesland,,Lagerortgruppe";
+                                 ENU=" ,Area,,Location Group"];
+                SourceExpr=FilterOption_G;
+                OnValidate=BEGIN
+                             FilterOptionGOnAfterValidate;
+                           END;
+                            }
+
+    { 1119402023;2;Field  ;
+                CaptionML=[DEU=Filterausdruck;
+                           ENU=Filter Expression];
+                SourceExpr=FilterString_G;
+                OnLookup=VAR
+                           Area_LT@1119402004 : Record 284;
+                           BranchDistribDistrict_LT@1119402006 : Record 5079408;
+                           Areas_LF@61701 : Page 405;
+                           BranchDistribDistrictList_LF@61703 : Page 5232546;
+                           SelectionFilterManagement_LC@5079201 : Codeunit 5079425;
+                         BEGIN
+                           CASE FilterOption_G OF
+                             FilterOption_G::" ":
+                               BEGIN
+                                 MESSAGE(Text002_G);
+                                 EXIT;
+                               END;
+                             FilterOption_G::Area:
+                               BEGIN
+                                 Area_LT.RESET;
+                                 CLEAR(Areas_LF);
+                                 Areas_LF.LOOKUPMODE := TRUE;
+                                 Areas_LF.SETTABLEVIEW(Area_LT);
+                                 IF Areas_LF.RUNMODAL = ACTION::LookupOK THEN
+                                   FilterString_G := SelectionFilterManagement_LC.GetSelectionFilterForArea_FN(Area_LT);
+                               END;
+                             FilterOption_G::Region:
+                               BEGIN
+                               END;
+                             FilterOption_G::"Distribution District":
+                               BEGIN
+                                 BranchDistribDistrict_LT.RESET;
+                                 CLEAR(BranchDistribDistrictList_LF);
+                                 BranchDistribDistrictList_LF.LOOKUPMODE := TRUE;
+                                 BranchDistribDistrictList_LF.SETTABLEVIEW(BranchDistribDistrict_LT);
+                                 IF BranchDistribDistrictList_LF.RUNMODAL = ACTION::LookupOK THEN
+                                   FilterString_G := SelectionFilterManagement_LC.GetSelectionFilterForLocationGroup_FN(BranchDistribDistrict_LT);
+                               END;
+                           END;
+                         END;
+                          }
+
+    { 1119402000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 1119402003;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 1119402011;2;Field  ;
+                SourceExpr="Location Name" }
+
+    { 1119402009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1119402005;2;Field  ;
+                SourceExpr="Starting Date" }
+
+    { 1119402007;2;Field  ;
+                SourceExpr="Ending Date" }
+
+    { 1119402017;2;Field  ;
+                SourceExpr=Canceled }
+
+  }
+  CODE
+  {
+    VAR
+      CampaignNo_G@1119402002 : Code[20];
+      FilterOption_G@1119402000 : ' ,Area,Region,Distribution District';
+      FilterString_G@1119402001 : Text[1000];
+      Text001_G@1119402003 : TextConst 'DEU=Es wurde keine Aktionsnr. übergeben.;ENU=No campaign no. was consigned.';
+      Text002_G@1119402004 : TextConst 'DEU=Lagerorte können direkt über den Hinzufügen-Button hinzugefügt werden.;ENU=Locations can be added directly via the Add button.';
+
+    PROCEDURE SetCampaignNo@1119402001(CampaignNo_P@1119402000 : Code[20]);
+    BEGIN
+      CampaignNo_G := CampaignNo_P
+    END;
+
+    LOCAL PROCEDURE CreateCampLocations@1119402000(CampaignNo_P@1119402007 : Code[20];FilterOption_P@1119402006 : ' ,Area,Region,Distribution District';FilterString_P@1119402000 : Text[1000]);
+    VAR
+      Campaign_LT@1119402008 : Record 5071;
+      Location_LT@1119402001 : Record 14;
+      Location2_LT@1119402003 : Record 14;
+      CampLocationSchedule_LT@1119402004 : Record 5407732;
+      Locationassigned_LT@1119402009 : Record 5079409;
+      Text001_L@1119402005 : TextConst 'DEU=Es wurden bereits Filialen hinzugefügt.\\Wollen Sie trotzdem fortfahren und weitere Filialen hinzufügen?;ENU=Stores have already been added.\\Do you still want to continue and add more stores?';
+      LocationList_LF@61700 : Page 15;
+      Counter_L@1119402010 : Integer;
+      Text002_L@1119402011 : TextConst 'DEU=Es wurden %1 Filialen hinzugefügt.;ENU=%1 stores have been added.';
+    BEGIN
+      IF CampaignNo_P = '' THEN
+        ERROR(Text001_G);
+
+      Campaign_LT.GET(CampaignNo_P);
+      CLEAR(Counter_L);
+
+      CampLocationSchedule_LT.RESET;
+      CampLocationSchedule_LT.SETRANGE("Campaign No.",Campaign_LT."No.");
+      IF NOT CampLocationSchedule_LT.ISEMPTY THEN BEGIN
+        IF NOT CONFIRM(Text001_L,FALSE) THEN
+          EXIT;
+      END;
+
+      Location_LT.RESET;
+      Location_LT.FILTERGROUP(2);
+      Location_LT.SETRANGE(Active,TRUE);
+      Location_LT.SETRANGE("Use As In-Transit",FALSE);
+      Location_LT.SETRANGE(Shop,TRUE);
+      Location_LT.FILTERGROUP(0);
+
+      CASE FilterOption_P OF
+        FilterOption_P::" ":
+          BEGIN
+            CLEAR(LocationList_LF);
+            LocationList_LF.LOOKUPMODE := TRUE;
+            LocationList_LF.SETTABLEVIEW(Location_LT);
+            IF LocationList_LF.RUNMODAL = ACTION::LookupOK THEN BEGIN
+              Location2_LT.SETFILTER(Code,LocationList_LF.GetSelectionFilter);
+              Location2_LT.SETRANGE(Active,TRUE);
+              Location2_LT.SETRANGE("Use As In-Transit",FALSE);
+              Location2_LT.SETRANGE(Shop);
+              IF Location2_LT.FIND('-') THEN BEGIN
+                REPEAT
+                  IF NOT CampLocationSchedule_LT.GET(Campaign_LT."No.",Location2_LT.Code) THEN BEGIN
+                    CampLocationSchedule_LT.RESET;
+                    CampLocationSchedule_LT.INIT;
+                    CampLocationSchedule_LT."Campaign No." := Campaign_LT."No.";
+                    CampLocationSchedule_LT."Location Code" := Location2_LT.Code;
+                    CampLocationSchedule_LT."Starting Date" := Campaign_LT."Starting Date";
+                    CampLocationSchedule_LT."Ending Date" := Campaign_LT."Ending Date";
+                    CampLocationSchedule_LT.INSERT;
+                    Counter_L += 1;
+                  END;
+                UNTIL Location2_LT.NEXT = 0;
+              END;
+            END;
+          END;
+        FilterOption_P::Area:
+          BEGIN
+            Location_LT.SETFILTER(Area,FilterString_P);
+            IF Location_LT.FINDSET THEN BEGIN
+              REPEAT
+                IF NOT CampLocationSchedule_LT.GET(Campaign_LT."No.",Location_LT.Code) THEN BEGIN
+                  CampLocationSchedule_LT.RESET;
+                  CampLocationSchedule_LT.INIT;
+                  CampLocationSchedule_LT."Campaign No." := Campaign_LT."No.";
+                  CampLocationSchedule_LT."Location Code" := Location_LT.Code;
+                  CampLocationSchedule_LT."Starting Date" := Campaign_LT."Starting Date";
+                  CampLocationSchedule_LT."Ending Date" := Campaign_LT."Ending Date";
+                  CampLocationSchedule_LT.INSERT;
+                  Counter_L += 1;
+                END;
+              UNTIL Location_LT.NEXT = 0;
+            END;
+          END;
+        FilterOption_P::Region: ;
+        FilterOption_P::"Distribution District":
+          BEGIN
+            Locationassigned_LT.RESET;
+            Locationassigned_LT.SETFILTER("Location Group Code",FilterString_P);
+            IF Locationassigned_LT.FINDSET THEN BEGIN
+              REPEAT
+                IF (NOT CampLocationSchedule_LT.GET(Campaign_LT."No.",
+                                                    Locationassigned_LT."Location Code")) AND
+                   (Locationassigned_LT."Location Code" <> '')
+                THEN BEGIN
+                  IF Location_LT.GET(Locationassigned_LT."Location Code") THEN BEGIN
+                    CampLocationSchedule_LT.RESET;
+                    CampLocationSchedule_LT.INIT;
+                    CampLocationSchedule_LT."Campaign No." := Campaign_LT."No.";
+                    CampLocationSchedule_LT."Location Code" := Locationassigned_LT."Location Code";
+                    CampLocationSchedule_LT."Starting Date" := Campaign_LT."Starting Date";
+                    CampLocationSchedule_LT."Ending Date" := Campaign_LT."Ending Date";
+                    CampLocationSchedule_LT.INSERT;
+                    Counter_L += 1;
+                  END;
+                END;
+              UNTIL Locationassigned_LT.NEXT = 0;
+            END;
+          END;
+      END;
+
+      MESSAGE(Text002_L,Counter_L);
+    END;
+
+    LOCAL PROCEDURE FilterOptionGOnAfterValidate@19044809();
+    BEGIN
+      CLEAR(FilterString_G);
+    END;
+
+    BEGIN
+    {
+      beterna FD 05.09.18  - Übernommen aus JF/ML
+      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "FilterString_G" geändert (COD46 -> COD5079425)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,48 @@
+﻿OBJECT Codeunit 5232573 Zone Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.08.19;
+    Time=13:36:30;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE BinIsMultiPicking_FN@5079200(LocationCode_P@5079200 : Code[10];Bin_P@5079201 : Code[20];ShowError_P@5079202 : Boolean) : Boolean;
+    VAR
+      Bin_LT@5079204 : Record 7354;
+      Zone_LT@5079203 : Record 7300;
+    BEGIN
+      // beterna KWE 26.08.2019
+      // Übernommen aus TAB7300 "Zone" BinIsMultiPicking_FN().
+
+      // Fashion WHS BEDAV FL 14.04.16...
+      IF NOT Bin_LT.GET(LocationCode_P,Bin_P) THEN
+        EXIT(FALSE);
+
+      IF NOT Zone_LT.GET(Bin_LT."Location Code",Bin_LT."Zone Code") THEN
+        EXIT(FALSE);
+
+      IF ShowError_P THEN
+        Zone_LT.TESTFIELD("2 Step Multip. Taget Zone",TRUE);
+
+      EXIT(Zone_LT."2 Step Multip. Taget Zone");
+
+      // ...Fashion WHS BEDAV FL 14.04.16
+    END;
+
+    BEGIN
+    {
+      beterna KWE 26.08.2019 - angelegt
+    }
+    END.
+  }
+}
+

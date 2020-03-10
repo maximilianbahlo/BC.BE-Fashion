@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00,FN6.02;
   }
   PROPERTIES
   {
@@ -591,6 +591,9 @@
                                                               ENU=VAT Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
+    { 5079200;;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
+                                                              ENU=Create Cr. Memo];
+                                                   Description=FN }
     { 5157802;;OPP Dim. for System Entries;Option ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimension für Systembuchung;
                                                               ENU=Dim. for System Entries];

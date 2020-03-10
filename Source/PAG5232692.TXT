@@ -1,0 +1,29 @@
+﻿OBJECT Page 5232692 Page 1 LOS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.12.16;
+    Time=17:02:02;
+    Version List=FN Frei;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FREE Page;
+               ENU=FREE Page];
+    PageType=Card;
+    TimerUpdate=1;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

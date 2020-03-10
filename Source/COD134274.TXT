@@ -1,0 +1,895 @@
+﻿OBJECT Codeunit 134274 Transformation Rules Tests
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Transformation Rule]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      REMOVE_CURR_SYMBOLSTxt@1012 : TextConst '@@@=TransformationRule.Code for removing currency symbol in string;ENU=REMOVE_CURR_SYMBOLS';
+      LowerAlphaNumericCharsTxt@1002 : TextConst 'ENU="abcdefghijklmnopqrstuvwxyz1234567890!""#%&/()=?`^*::_;"';
+      TitleCaseJohnRobertsTxt@1004 : TextConst 'ENU=john roberts';
+      EUR_DKKTxt@1006 : TextConst '@@@=A sample example representing a concatenation of two currency codes;ENU=EURDKK';
+      FindReplaceTxt@1008 : TextConst 'ENU=abaabbaaabbbaaaabbbb';
+      REPLACEATxt@1010 : TextConst '@@@=TransformationRule.Code for replacing all a characters to b;ENU=REPLACEA';
+      LibraryUtility@1001 : Codeunit 131000;
+      FindValueErr@1003 : TextConst 'ENU=Find Value must have a value in Transformation Rule';
+
+    [Test]
+    PROCEDURE TestUpperCase@1();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetUppercaseCode);
+      InputText := LowerAlphaNumericCharsTxt;
+      Assert.AreEqual(UPPERCASE(InputText),TransformationRule.TransformText(InputText),'');
+    END;
+
+    [Test]
+    PROCEDURE TestLowerCase@2();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetLowercaseCode);
+      InputText := UPPERCASE(LowerAlphaNumericCharsTxt);
+      Assert.AreEqual(LOWERCASE(InputText),TransformationRule.TransformText(InputText),'');
+    END;
+
+    [Test]
+    PROCEDURE TestTitleCase@3();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1003 : Text;
+      Index@1002 : Integer;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetTitlecaseCode);
+
+      InputText := TitleCaseJohnRobertsTxt;
+      ResultText := TransformationRule.TransformText(InputText);
+
+      FOR Index := 1 TO STRLEN(InputText) DO BEGIN
+        IF TRUE IN [Index = 1,InputText[Index - 1] = ' '] THEN
+          Assert.IsFalse(ResultText[Index] IN ['a'..'z'],FORMAT(ResultText[Index]))
+        ELSE
+          Assert.IsFalse(ResultText[Index] IN ['A'..'Z'],FORMAT(ResultText[Index]))
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TestTrim@4();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetTrimCode);
+      InputText := STRSUBSTNO(' %1 ',LowerAlphaNumericCharsTxt);
+
+      Assert.AreEqual(FORMAT(LowerAlphaNumericCharsTxt),TransformationRule.TransformText(InputText),'');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstring@5();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+      i@1003 : Integer;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetFourthToSixthSubstringCode);
+
+      InputText := EUR_DKKTxt;
+      ResultText := TransformationRule.TransformText(InputText);
+
+      FOR i := TransformationRule."Start Position" TO TransformationRule.Length DO
+        Assert.AreEqual(InputText[i],ResultText[i - TransformationRule."Start Position"],'');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartingTextWithEndingTextWithoutQuotes@19();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'(');
+      TransformationRule.VALIDATE("Ending Text",')');
+
+      InputText := 'British Pound(GBP)/Algerian Dinar(DZD)';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('GBP',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartingTextWithEndingText@16();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'1 British Pound = ');
+      TransformationRule.VALIDATE("Ending Text",''' ''');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('701.37865',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartingTextWithLength@13();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'1 British Pound = ');
+      TransformationRule.VALIDATE(Length,6);
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('701.37',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartPositionWithEndingText@14();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Start Position",19);
+      TransformationRule.VALIDATE("Ending Text",''' ''');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('701.37865',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringEndingTextNotFound@34();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'1 British Pound = ');
+      TransformationRule.VALIDATE("Ending Text",'Non Existing VALUE');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartPositionMissingIsDefaultedToOne@18();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Ending Text",''' = ''');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('1 British Pound',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartPositionWithoutEndingSelectsRemainingLength@17();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Start Position",19);
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('701.37865 Comoros Franc ',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringValidateIsBlankingTheOtherValue@21();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Start Position",19);
+
+      TransformationRule.VALIDATE("Starting Text",'Test');
+      Assert.AreEqual(TransformationRule."Start Position",0,'Start position should be set to 0');
+
+      TransformationRule.VALIDATE("Start Position",19);
+      Assert.AreEqual(TransformationRule."Starting Text",'','Starting Text should be set to blank');
+
+      TransformationRule.VALIDATE(Length,10);
+      TransformationRule.VALIDATE("Ending Text",'Test');
+      Assert.AreEqual(TransformationRule.Length,0,'Lenght should be set to 0');
+
+      TransformationRule.VALIDATE(Length,10);
+      Assert.AreEqual(TransformationRule."Ending Text",'','Ending text should be set to blank');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartTextIsNotMatched@24();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'dfadsfad');
+      TransformationRule.VALIDATE("Ending Text",''' ''');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringEndTextIsNotMatched@25();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'1 British Pound = ');
+      TransformationRule.VALIDATE("Ending Text",'''dfadfa''');
+
+      InputText := '1 British Pound = 701.37865 Comoros Franc ';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringStartingTextFirstCharacterOfString@20();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'(');
+      TransformationRule.VALIDATE("Ending Text",')');
+
+      InputText := '(GBP)/(DZD)';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('GBP',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestSubstringEndingTextLastCharacterOfString@22();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Substring);
+      TransformationRule.VALIDATE("Starting Text",'(');
+      TransformationRule.VALIDATE("Ending Text",')');
+
+      InputText := 'Algerian Dinar(DZD)';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('DZD',ResultText,'Substring is not correct');
+    END;
+
+    [Test]
+    PROCEDURE TestReplace@6();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+      i@1001 : Integer;
+      j@1004 : Integer;
+      k@1005 : Integer;
+      m@1006 : Integer;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE(Code,REPLACEATxt);
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Replace);
+      TransformationRule.VALIDATE("Find Value",'a');
+      TransformationRule.VALIDATE("Replace Value",'b');
+      TransformationRule.INSERT;
+
+      InputText := FindReplaceTxt;
+      ResultText := TransformationRule.TransformText(InputText);
+
+      j := 1;
+      FOR i := 1 TO STRLEN(ResultText) DO BEGIN
+        IF ResultText[i] <> InputText[j] THEN BEGIN
+          FOR k := 1 TO STRLEN(TransformationRule."Find Value") DO BEGIN
+            Assert.AreEqual(FORMAT(TransformationRule."Find Value"[k]),FORMAT(InputText[j]),'');
+            j += 1;
+          END;
+
+          FOR m := 1 TO STRLEN(TransformationRule."Replace Value") DO BEGIN
+            Assert.AreEqual(FORMAT(TransformationRule."Replace Value"[m]),FORMAT(ResultText[i]),'');
+            i += 1;
+          END
+        END ELSE
+          j += 1;
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TestRegularExpressionReplace@7();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1002 : Text;
+      ResultText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE(Code,REMOVE_CURR_SYMBOLSTxt);
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Regular Expression - Replace");
+      TransformationRule.VALIDATE("Find Value",'(\p{Sc}\s?)?(\d+\.?((?<=\.)\d+)?)(?(1)|\s?\p{Sc})?');
+      TransformationRule.VALIDATE("Replace Value",'$2');
+      TransformationRule.INSERT;
+
+      InputText := '$17.43  $2 16.33  0.98  0.43   43   12$  12$';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('17.43  2 16.33  0.98  0.43   43   12  12',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestChainedRules@15();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      TransformationRule2@1003 : Record 1237;
+      InputText@1002 : Text;
+      ResultText@1001 : Text;
+      Rule2Name@1004 : Code[20];
+    BEGIN
+      Iniatialize;
+
+      Rule2Name := 'Rule 2';
+      TransformationRule2.INIT;
+      TransformationRule2.VALIDATE(Code,Rule2Name);
+      TransformationRule2.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Replace);
+      TransformationRule2.VALIDATE("Find Value",'abc');
+      TransformationRule2.INSERT(TRUE);
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE(Code,'Rule 1');
+      TransformationRule.VALIDATE(
+        "Transformation Type",TransformationRule."Transformation Type"::"Remove Non-Alphanumeric Characters");
+      TransformationRule.VALIDATE("Next Transformation Rule",Rule2Name);
+      TransformationRule.INSERT(TRUE);
+
+      InputText := 'abc - 123 - def';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('123def',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestChainedRulesAssistEdit@23();
+    VAR
+      TransformationRule@1001 : Record 1237;
+      TransformationRule2@1000 : Record 1237;
+      TransformationRuleCardSecondRule@1006 : TestPage 1238;
+      TransformationRuleCard@1005 : TestPage 1238;
+      Rule2Name@1004 : Code[20];
+    BEGIN
+      Iniatialize;
+
+      Rule2Name := 'Second Rule';
+      TransformationRule2.INIT;
+      TransformationRule2.VALIDATE(Code,Rule2Name);
+      TransformationRule2.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::Uppercase);
+      TransformationRule2.INSERT(TRUE);
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE(Code,'First Rule');
+      TransformationRule.VALIDATE(
+        "Transformation Type",TransformationRule."Transformation Type"::"Remove Non-Alphanumeric Characters");
+      TransformationRule.VALIDATE("Next Transformation Rule",Rule2Name);
+      TransformationRule.INSERT(TRUE);
+
+      TransformationRuleCard.OPENEDIT;
+      TransformationRuleCard.GOTORECORD(TransformationRule);
+
+      TransformationRuleCardSecondRule.TRAP;
+      TransformationRuleCard."Next Transformation Rule".ASSISTEDIT;
+
+      Assert.AreEqual(Rule2Name,TransformationRuleCardSecondRule.Code.VALUE,'Wrong record was opened');
+    END;
+
+    [Test]
+    PROCEDURE TestRegularExpressionMatchSingleCapture@27();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1002 : Text;
+      ResultText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Regular Expression - Match");
+      TransformationRule.VALIDATE("Find Value",'abc(\d+)d');
+
+      InputText := 'abc123def';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('123',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestRegularExpressionMatchMultipleCaptures@12();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1002 : Text;
+      ResultText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Regular Expression - Match");
+      TransformationRule.VALIDATE("Find Value",'\D+(?<digit>\d+)\D+(?<digit>\d+)?');
+
+      InputText := 'abc123def456';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('123456',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestRegularExpressionMatchNoMatches@28();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1002 : Text;
+      ResultText@1001 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Regular Expression - Match");
+      TransformationRule.VALIDATE("Find Value",'\D+(?<digit>\d+)\D+(?<digit>\d+)?');
+
+      InputText := 'abcdef';
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestRemoveNonAlphaNumbericCharacters@8();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputText@1001 : Text;
+      ResultText@1003 : Text;
+      Index@1002 : Integer;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetAlphanumericCode);
+      InputText := LowerAlphaNumericCharsTxt;
+      ResultText := TransformationRule.TransformText(InputText);
+
+      FOR Index := 1 TO STRLEN(ResultText) DO
+        Assert.IsTrue(InputText[Index] IN ['a'..'z','0'..'9'],'');
+    END;
+
+    [Test]
+    PROCEDURE TestUSDateFormating@9();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      TestDate@1001 : Date;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetUSDateFormatCode);
+
+      TestDate := TODAY;
+
+      InputText := FORMAT(TestDate,0,'<Year4>/<Month,2>/<Day,2>');
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual(FORMAT(TestDate,0,XmlFormat),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestUSDateTimeFormating@31();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      TestDate@1005 : Date;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetUSDateTimeFormatCode);
+
+      TestDate := TODAY;
+
+      InputText := STRSUBSTNO('%1 1:14:15 PM',FORMAT(TestDate,0,'<Month,2>/<Day,2>/<Year4>'));
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual(STRSUBSTNO('%1T13:14:15Z',FORMAT(TestDate,0,XmlFormat)),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestYYYYMMDDDateFormating@10();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      TestDate@1001 : Date;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetYYYYMMDDCode);
+
+      TestDate := DMY2DATE(13,12,2015);
+
+      InputText := FORMAT(TestDate,0,'<Year4><Month,2><Day,2>');
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual(FORMAT(TestDate,0,XmlFormat),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestYYYYMMDDHHMMSSDateTimeFormating@30();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      TestDateTime@1004 : DateTime;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(TransformationRule.GetYYYYMMDDHHMMSSCode);
+
+      TestDateTime := CREATEDATETIME(DMY2DATE(13,12,2015),030405T);
+
+      InputText := FORMAT(TestDateTime,0,'<Year4><Month,2><Day,2><Hours24,2><Minutes,2><Seconds,2>');
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual('2015-12-13T03:04:05Z',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE DateFormattingStaysWithTheDateInputEast@35();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputDateTime@1001 : DateTime;
+      InputDate@1004 : Date;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      // [SCENARIO 290388] Date Formatting does not change input date. This test addresses time zones to the east of UTC.
+      Iniatialize;
+
+      // [GIVEN] Transformation rule of "Date Formatting" type.
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Date Formatting");
+      TransformationRule.VALIDATE("Data Format",'yyyyMMddHHmm');
+
+      // [GIVEN] Date-time to be tested = 20/01/2020 23:59:59.
+      InputDate := DMY2DATE(20,1,2020);
+      InputDateTime := CREATEDATETIME(InputDate,235959T);
+      InputText := FORMAT(InputDateTime,0,'<Year4><Month,2><Day,2><Hours24,2><Minutes,2>');
+
+      // [WHEN] Transform the date-time to a date string.
+      ResultText := TransformationRule.TransformText(InputText);
+
+      // [THEN] The resulting string is 2020-01-20, which is equal to the input date in XML format.
+      Assert.AreEqual(FORMAT(InputDate,0,XmlFormat),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE DateFormattingStaysWithTheDateInputWest@39();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      InputDateTime@1001 : DateTime;
+      InputDate@1004 : Date;
+      InputText@1003 : Text;
+      ResultText@1002 : Text;
+    BEGIN
+      // [SCENARIO 290388] Date Formatting does not change input date. This test addresses time zones to the west of UTC.
+      Iniatialize;
+
+      // [GIVEN] Transformation rule of "Date Formatting" type.
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Date Formatting");
+      TransformationRule.VALIDATE("Data Format",'yyyyMMddHHmm');
+
+      // [GIVEN] Date-time to be tested = 20/01/2020 00:00:01.
+      InputDate := DMY2DATE(20,1,2020);
+      InputDateTime := CREATEDATETIME(InputDate,000001T);
+      InputText := FORMAT(InputDateTime,0,'<Year4><Month,2><Day,2><Hours24,2><Minutes,2>');
+
+      // [WHEN] Transform the date-time to a date string.
+      ResultText := TransformationRule.TransformText(InputText);
+
+      // [THEN] The resulting string is 2020-01-20, which is equal to the input date in XML format.
+      Assert.AreEqual(FORMAT(InputDate,0,XmlFormat),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE DateTimeFormattingStaysWithTheDateInput@36();
+    VAR
+      TransformationRule@1004 : Record 1237;
+      InputDateTime@1003 : DateTime;
+      InputDate@1002 : Date;
+      InputText@1001 : Text;
+      ResultText@1000 : Text;
+    BEGIN
+      // [SCENARIO 290388] Date and Time Formatting does not change input date.
+      Iniatialize;
+
+      // [GIVEN] Transformation rule of "Date and Time Formatting" type.
+      TransformationRule.INIT;
+      TransformationRule.VALIDATE("Transformation Type",TransformationRule."Transformation Type"::"Date and Time Formatting");
+      TransformationRule.VALIDATE("Data Format",'yyyyMMddHHmmss');
+
+      // [GIVEN] Date-time to be tested = 20/01/2020 23:59:59.
+      InputDate := DMY2DATE(20,1,2020);
+      InputDateTime := CREATEDATETIME(InputDate,235959T);
+      InputText := FORMAT(InputDateTime,0,'<Year4><Month,2><Day,2><Hours24,2><Minutes,2><Seconds,2>');
+
+      // [WHEN] Transform the date-time to a date-time string.
+      ResultText := TransformationRule.TransformText(InputText);
+
+      // [THEN] The resulting string is 2020-01-20T23:59:59Z, which is equal to the input date in XML format.
+      Assert.AreEqual('2020-01-20T23:59:59Z',ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE TestUnixtimestamp@26();
+    VAR
+      TransformationRule@1000 : Record 1237;
+      UnixtimestampTransformation@1006 : Codeunit 1225;
+      TypeHelper@1003 : Codeunit 10;
+      Timestamp@1001 : BigInteger;
+      Testdate@1002 : DateTime;
+      InputText@1004 : Text;
+      ResultText@1005 : Text;
+    BEGIN
+      Iniatialize;
+
+      TransformationRule.GET(UnixtimestampTransformation.GetUnixTimestampCode);
+
+      Timestamp := 1481544732;
+      Testdate := TypeHelper.EvaluateUnixTimestamp(Timestamp);
+
+      InputText := FORMAT(Timestamp);
+      ResultText := TransformationRule.TransformText(InputText);
+
+      Assert.AreEqual(FORMAT(Testdate,0,XmlFormat),ResultText,'');
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeReplaceInsert@29();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Replace" due inserting
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Replace"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::Replace);
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.INSERT(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeReplaceModify@37();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Replace" due modifying
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Replace"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::Replace);
+      TransformationRule.INSERT;
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.MODIFY(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeRegularExpressionReplaceInsert@41();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Regular Expression - Replace" due inserting
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Regular Expression - Replace"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::"Regular Expression - Replace");
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.INSERT(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeRegularExpressionReplaceModify@40();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Regular Expression - Replace" due modifying
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Regular Expression - Replace"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::"Regular Expression - Replace");
+      TransformationRule.INSERT;
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.MODIFY(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeRegularExpressionMatchInsert@44();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Regular Expression - Match" due inserting
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Regular Expression - Match"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::"Regular Expression - Match");
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.INSERT(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    [Test]
+    PROCEDURE CheckMandatoryTypeRegularExpressionMatchModify@43();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 228885] System requires to fill "Find Value" of "Transformation Rule" when type = "Regular Expression - Match" due modifying
+      Iniatialize;
+
+      // [GIVEN] New record of "Transformation Rule" with Type = "Regular Expression - Match"
+      InitTransformationRule(TransformationRule,TransformationRule."Transformation Type"::"Regular Expression - Match");
+      TransformationRule.INSERT;
+
+      // [WHEN] Inserting record
+      ASSERTERROR TransformationRule.MODIFY(TRUE);
+
+      // [THEN] Error appears
+      Assert.ExpectedErrorCode('TestField');
+      Assert.ExpectedError(FindValueErr);
+    END;
+
+    LOCAL PROCEDURE Iniatialize@11();
+    VAR
+      TransformationRule@1000 : Record 1237;
+    BEGIN
+      TransformationRule.DELETEALL;
+      TransformationRule.CreateDefaultTransformations;
+    END;
+
+    LOCAL PROCEDURE XmlFormat@33() : Integer;
+    BEGIN
+      EXIT(9);
+    END;
+
+    LOCAL PROCEDURE InitTransformationRule@32(VAR TransformationRule@1000 : Record 1237;TransformationType@1001 : Option);
+    BEGIN
+      TransformationRule.INIT;
+      TransformationRule.Code := LibraryUtility.GenerateRandomCode(TransformationRule.FIELDNO(Code),DATABASE::"Transformation Rule");
+      TransformationRule."Transformation Type" := TransformationType;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

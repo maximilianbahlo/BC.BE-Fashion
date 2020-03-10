@@ -1,0 +1,81 @@
+﻿OBJECT Codeunit 5138704 Get Source Doc. Outbound Func.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.19;
+    Time=13:45:44;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE GetSingleOutboundDoc_FN@2(VAR WhseShptHeader_PT@1000 : Record 7320;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      WhseRqst_LT@1001 : Record 5765;
+      SourceDocSelection_LP@1003 : Page 5793;
+      GetSourceDocuments_LR@5079201 : Report 5753;
+    BEGIN
+      CLEAR(GetSourceDocuments_LR);
+      WhseShptHeader_PT.FIND;
+
+      WhseRqst_LT.FILTERGROUP(2);
+      WhseRqst_LT.SETRANGE(Type,WhseRqst_LT.Type::Outbound);
+      WhseRqst_LT.SETRANGE("Location Code",WhseShptHeader_PT."Location Code");
+      WhseRqst_LT.FILTERGROUP(0);
+      WhseRqst_LT.SETRANGE("Document Status",WhseRqst_LT."Document Status"::Released);
+      WhseRqst_LT.SETRANGE("Completely Handled",FALSE);
+
+      // Fashion...
+      IF (WhseShptHeader_PT."Destination Type" = WhseShptHeader_PT."Destination Type"::Customer) AND
+        (WhseShptHeader_PT."Destination No." <> '')
+      THEN BEGIN
+        WhseRqst_LT.FILTERGROUP(2);
+        WhseRqst_LT.SETRANGE("Destination Type",WhseRqst_LT."Destination Type"::Customer);
+        WhseRqst_LT.SETRANGE("Destination No.",WhseShptHeader_PT."Destination No.");
+        WhseRqst_LT.FILTERGROUP(0);
+      END;
+      // ...Fashion
+
+      SourceDocSelection_LP.LOOKUPMODE(TRUE);
+      SourceDocSelection_LP.SETTABLEVIEW(WhseRqst_LT);
+      IF SourceDocSelection_LP.RUNMODAL <> ACTION::LookupOK THEN
+        EXIT;
+      SourceDocSelection_LP.GetResult(WhseRqst_LT);
+
+      GetSourceDocuments_LR.SetOneCreatedShptHeader(WhseShptHeader_PT);
+      GetSourceDocuments_LR.SetSkipBlocked(TRUE);
+      GetSourceDocuments_LR.USEREQUESTPAGE(FALSE);
+      WhseRqst_LT.SETRANGE("Location Code",WhseShptHeader_PT."Location Code");
+      GetSourceDocuments_LR.SETTABLEVIEW(WhseRqst_LT);
+      GetSourceDocuments_LR.RUNMODAL;
+
+      WhseShptHeader_PT.GET(WhseShptHeader_PT."No.");   // Fashion
+
+      WhseShptHeader_PT."Document Status" :=
+        WhseShptHeader_PT.GetDocumentStatus(0);
+      WhseShptHeader_PT.MODIFY;
+
+      OnAfterGetSingleOutboundDoc_FN(WhseShptHeader_PT);
+      IsHandled_P := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSingleOutboundDoc_FN@28(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna CLI 25.07.19 Objekt angelegt, Fkt. CreateFromSalesOrderForLogist_FN gelöscht
+    }
+    END.
+  }
+}
+

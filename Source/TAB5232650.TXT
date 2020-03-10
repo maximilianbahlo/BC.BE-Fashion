@@ -1,0 +1,165 @@
+﻿OBJECT Table 5232650 BE.Warehouse Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00,MDE,WHS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE.Logistik Einrichtung;
+               ENU=BE.Warehouse Setup];
+    LookupPageID=Page5232650;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Fashion Whse. Entry Posting;Boolean;CaptionML=[DEU=Fashion Lagerplatzposten Buchung im Stapel am Ende der Buchungsfunktionen im Stapel;
+                                                              ENU=Fashion Whse. Entry Posting] }
+    { 11  ;   ;Unique Bin Code     ;Boolean       ;CaptionML=[DEU=Eindeutiger Lagerplatzcode;
+                                                              ENU=Unique Bin Code] }
+    { 12  ;   ;Registering Date Type in Bin C;Option;
+                                                   CaptionML=[DEU="""Registriert am"" Typ in Lagerplatzinhalt";
+                                                              ENU=Registering Date Type in Bin Content];
+                                                   OptionCaptionML=[DEU=Erste Buchung,Letzte Buchung;
+                                                                    ENU=First Entry,Last Entry];
+                                                   OptionString=First Entry,Last Entry;
+                                                   Description=SCL }
+    { 20  ;   ;Field Length Bin Level 1;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 1 (Bezirk);
+                                                              ENU=Field Length Level 1 (District)] }
+    { 21  ;   ;Field Length Bin Level 2;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 2 (Gasse);
+                                                              ENU=Field Length Level 2 (Street)] }
+    { 22  ;   ;Field Length Bin Level 3;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 3 (Zeile);
+                                                              ENU=Field Length Level 3 (House)] }
+    { 23  ;   ;Field Length Bin Level 4;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 4 (Ebene);
+                                                              ENU=Field Length Level 4 (Floor)] }
+    { 24  ;   ;Field Length Bin Level 5;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 5 (Wohnung);
+                                                              ENU=Field Length Level 5 (Flat)] }
+    { 25  ;   ;Field Length Bin Level 6;Integer   ;OnValidate=BEGIN
+                                                                FieldLengthBinLevel(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldlänge Stellplatz Gruppierung 6;
+                                                              ENU=Field Length Level 6] }
+    { 30  ;   ;MDE Whse. J. Template;Code10       ;TableRelation="Warehouse Journal Template";
+                                                   CaptionML=[DEU=MDE Logistik Buch.-Blatt Vorlage;
+                                                              ENU=MDE Whse. J. Template] }
+    { 31  ;   ;MDE Whse. J. Batch Name;Code10     ;TableRelation="Warehouse Journal Batch".Name WHERE (Journal Template Name=FIELD(MDE Whse. J. Template));
+                                                   CaptionML=[DEU=MDE Logistik Buch.-Blatt Name;
+                                                              ENU=MDE Whse. J. Batch Name] }
+    { 120 ;   ;Show Message or Error in Page;Boolean;
+                                                   CaptionML=[DEU="Meldungen oder Fehlermeldungen in eigener Page anzeigen und nicht in Standardwindows ";
+                                                              ENU=Show Message or Error in Page] }
+    { 121 ;   ;Style Expression Empty Text;Text30 ;CaptionML=[DEU=Style Expression leerer Text in MDE Form;
+                                                              ENU=Style Expression Empty Text];
+                                                   ValuesAllowed=[Standard;StandardAccent;Strong;StrongAccent;Attention;AttentionAccent;Favorable;Unfavorable;Ambiguous;Subordinate] }
+    { 122 ;   ;Style Expression Entered Text;Text30;
+                                                   CaptionML=[DEU=Style Expression ausgefüllter Text in MDE Form;
+                                                              ENU=Style Expression Entered Text];
+                                                   ValuesAllowed=[Standard;StandardAccent;Strong;StrongAccent;Attention;AttentionAccent;Favorable;Unfavorable;Ambiguous;Subordinate] }
+    { 123 ;   ;Phone Client Control Size;Decimal  ;CaptionML=[DEU=Phone Client Control Größe;
+                                                              ENU=Phone Client Control Size];
+                                                   DecimalPlaces=0:2;
+                                                   MinValue=0 }
+    { 500 ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter Datum;
+                                                              ENU=Date Filter] }
+    { 501 ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 502 ;   ;MDE Picking max. No. of Whse.;Integer;
+                                                   InitValue=10;
+                                                   CaptionML=[DEU=MDE Kommissionierung - max. Anzahl WAs  in der MDE Übersicht;
+                                                              ENU=MDE Picking max. No. of Whse.] }
+    { 503 ;   ;MDE Picking scan diff. Values;Boolean;
+                                                   CaptionML=[DEU="MDE Kommissionierung - Erlaube das Scannen anderer Werte als der vorgeschlagen ";
+                                                              ENU=MDE Picking scan diff. Values] }
+    { 504 ;   ;Whse. Repl. max. Lines per D.;Integer;
+                                                   CaptionML=[DEU=Max. Anzahl Zeilen pro Nachschubbeleg;
+                                                              ENU=Whse. Repl. max. Lines per D.];
+                                                   BlankZero=Yes }
+    { 505 ;   ;Whse. Repl. max. Qty. per D.;Decimal;
+                                                   CaptionML=[DEU=Max. Menge pro Nachschubbeleg;
+                                                              ENU=Whse. Repl. max. Qty. per D.];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 506 ;   ;Whse. Repl. Nos.    ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nachschub Nr. Serie;
+                                                              ENU=Whse. Repl. Nos.] }
+    { 507 ;   ;MDE Whs. Re. max. No. of Whse.;Integer;
+                                                   InitValue=10;
+                                                   CaptionML=[DEU=MDE Nachschub - max. Anzahl WAs im Nachsortierbeleg;
+                                                              ENU=MDE Whse. Activity Replenishment max. No. of Whse.] }
+    { 508 ;   ;Max.Permitted Weight Deviation;Decimal;
+                                                   InitValue=100;
+                                                   CaptionML=[DEU="Max. zulässige Gewichtsabw. % ";
+                                                              ENU=Max.Permitted Weight Deviation %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 509 ;   ;Weight Shipment No Weight Che.;Boolean;
+                                                   CaptionML=[DEU=Waage Versand Prozess - Keine Gewichtsprüfung;
+                                                              ENU=Weight Shipment non Weight Check] }
+    { 510 ;   ;Inventory Posting - MDE Nos.;Code20;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Inventurbuchung - MDE Nr. Serie;
+                                                              ENU=Inventory Posting - MDE Nos.] }
+    { 511 ;   ;MDE 2 Ste Pick - max. Docs s.;Integer;
+                                                   InitValue=10;
+                                                   CaptionML=[DEU=MDE 2. Stufige Komm. - max. Anzahl Belege in der MDE Übersicht;
+                                                              ENU=MDE 2 Ste Pick - max. Docs shown] }
+    { 800 ;   ;Scan Code Weight    ;Code20        ;CaptionML=[DEU=Scan Code Gewicht;
+                                                              ENU=Scan Code Weight];
+                                                   Description=SCAN }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE FieldLengthBinLevel@5232650(BEWarehouseSetup_PT@5232650 : Record 5232650);
+    VAR
+      Text5232650@5232651 : TextConst 'DEU=Die maximale Länge aller Stellplatzlevel darf 20 nicht überschreiten.;ENU=Max. numer for bin levels are 20 signs.';
+      Bin_LT@5232652 : Record 7354;
+      MaxFieldLen_L@5232653 : Integer;
+    BEGIN
+      MaxFieldLen_L := "Field Length Bin Level 1" + "Field Length Bin Level 2" + "Field Length Bin Level 3" + "Field Length Bin Level 4" + "Field Length Bin Level 5" + "Field Length Bin Level 6";
+
+      IF MAXSTRLEN(Bin_LT.Code) < MaxFieldLen_L THEN
+        ERROR(Text5232650);
+    END;
+
+    BEGIN
+    {
+      beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,670 @@
+﻿OBJECT Codeunit 134907 ERM Invoice and Reminder
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 297=rimd,
+                TableData 298=rimd;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Reminder] [Sales]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryERM@1001 : Codeunit 131300;
+      LibraryInventory@1007 : Codeunit 132201;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryUtility@1008 : Codeunit 131000;
+      LibraryReportDataset@1009 : Codeunit 131007;
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1002 : Boolean;
+      ReminderLineError@1004 : TextConst 'ENU=The %1 on the %2 and the %3 must be the same.';
+      AmountError@1006 : TextConst 'ENU=Amount must be %1 in %2.';
+      AmtDueLbl@1010 : TextConst '@@@=%1 - Due Date;ENU=You are receiving this email to formally notify you that payment owed by you is past due. The payment was due on %1. Enclosed is a copy of invoice with the details of remaining amount.';
+
+    [Test]
+    PROCEDURE CreateInvoiceAndModifyReminder@8();
+    VAR
+      ReminderHeader@1005 : Record 295;
+      SalesLine@1000 : Record 37;
+      CustLedgerEntry@1007 : Record 21;
+      DocumentNo@1001 : Code[20];
+    BEGIN
+      // Check Reminder Line Error after Post Sales Invoice and Modify Reminder Header.
+
+      // Setup: Create Sales Invoice, Reminder Header and Modify it with New Currency.
+      Initialize;
+      DocumentNo := CreateAndPostSalesInvoice(SalesLine);
+      CreateReminderHeader(ReminderHeader,SalesLine."Sell-to Customer No.");
+      ModifyReminderHeader(ReminderHeader);
+
+      // Exercise: Create Reminder Line After Modify Reminder Header.
+      ASSERTERROR CreateReminderLine(ReminderHeader."No.",DocumentNo);
+
+      // Verify: Check Reminder Line Currency Error.
+      Assert.AreEqual(
+        STRSUBSTNO(ReminderLineError,ReminderHeader.FIELDCAPTION("Currency Code"),
+          ReminderHeader.TABLECAPTION,CustLedgerEntry.TABLECAPTION),GETLASTERRORTEXT,'Error must be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateInvoiceAndReminder@17();
+    VAR
+      Currency@1009 : Record 4;
+      ReminderHeader@1005 : Record 295;
+      ReminderLine@1001 : Record 296;
+      SalesLine@1000 : Record 37;
+      SalesInvoiceHeader@1010 : Record 112;
+      RemainingAmount@1008 : Decimal;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Check Reminder Line Remaining Amount after Post Sales Invoice.
+
+      // Setup: Create Sales Invoice, Reminder Header and Line.
+      Initialize;
+      DocumentNo := CreateAndPostSalesInvoice(SalesLine);
+
+      // Exercise: Create Reminder Header and Line.
+      CreateReminderHeader(ReminderHeader,SalesLine."Sell-to Customer No.");
+      RemainingAmount := CreateReminderLine(ReminderHeader."No.",DocumentNo);
+
+      // Verify: Check Remaining Amount on Reminder Line after Posting Sales Invoice.
+      Currency.GET(ReminderHeader."Currency Code");
+      SalesInvoiceHeader.GET(DocumentNo);
+      SalesInvoiceHeader.CALCFIELDS("Amount Including VAT");
+      Assert.AreNearlyEqual(
+        SalesInvoiceHeader."Amount Including VAT",RemainingAmount,Currency."Appln. Rounding Precision",
+        STRSUBSTNO(AmountError,SalesInvoiceHeader."Amount Including VAT",
+          ReminderLine.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE SuggestReminderLinesOutOfGracePeriodOverduesOnlyTrue@1();
+    VAR
+      Customer@1006 : Record 18;
+      DummyCustLedgerEntry@1003 : Record 21;
+      ReminderLine@1000 : Record 296;
+      ReminderHeader@1001 : Record 295;
+      WeekDateFormula@1002 : DateFormula;
+      InvoiceDocNo@1009 : ARRAY [2] OF Code[20];
+      ReminderPostingDate@1014 : ARRAY [2] OF Date;
+    BEGIN
+      // [FEATURE] [Payment Terms]
+      Initialize;
+
+      // [GIVEN] Reminder Terms "RT" with 3 levels where summary of "Due Date Calculation" = 3W
+      // [GIVEN] Level[1] with "Grace Period" = 1W,"Due Date Calculation" = 1W
+      // [GIVEN] Level[2] with "Grace Period" = <blank>,"Due Date Calculation" = 1W
+      // [GIVEN] Level[3] with "Grace Period" = <blank>,"Due Date Calculation" = 1W
+      // [GIVEN] Payment Terms "PT" where "Due Date Calculation" = 1W
+      // [GIVEN] Customer "C" where "Payment Terms Code" = "PT" and "Reminder Terms Code" = "RT"
+      EVALUATE(WeekDateFormula,'<1W>');
+      ReminderPostingDate[1] := CALCDATE('<3W+1D>',WORKDATE);
+      ReminderPostingDate[2] := CALCDATE('<1W+1D>',ReminderPostingDate[1]);
+      CreateCustomerWithPaymentAndReminderTerms(Customer,WeekDateFormula);
+
+      // [GIVEN] Posted invoice "I[1]" for customer "C" where "Posting Date" = 01/01/17
+      InvoiceDocNo[1] := PostSalesInvoice(Customer."No.",WORKDATE);
+
+      // [GIVEN] Issued reminder for invoice "I[1]" where "Posting Date" = 22/01/17 (>3W from "I[1]"."Posting Date")
+      RunCreateReminders(Customer,DummyCustLedgerEntry,FALSE,ReminderPostingDate[1]);
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[1],ReminderLine."Line Type"::"Reminder Line");
+
+      ReminderHeader.SETRANGE("No.",ReminderLine."Reminder No.");
+      REPORT.RUNMODAL(REPORT::"Issue Reminders",FALSE,TRUE,ReminderHeader);
+
+      // [GIVEN] Posted invoice "I[2]" for customer "C" where "Posting Date" = 06/01/17 (>"I[1]"."Posting Date" and <"I[1]"."Postsing Date" + 1W)
+      InvoiceDocNo[2] := PostSalesInvoice(Customer."No.",CALCDATE(WeekDateFormula,WORKDATE) - 1);
+
+      // [GIVEN] Reminder for customer "C" with "Posting Date" = 01/02/2017 (>3W from "I[2]"."Posting Date")
+      // [WHEN] Run report "Create Reminders" where "Overdues Only" = TRUE
+      RunCreateReminders(Customer,DummyCustLedgerEntry,TRUE,ReminderPostingDate[2]);
+
+      // [THEN] Reminder lines for both invoices created with "Line Type" = "Reminder Line"
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[1],ReminderLine."Line Type"::"Reminder Line");
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[2],ReminderLine."Line Type"::"Reminder Line");
+    END;
+
+    [Test]
+    PROCEDURE SuggestReminderLinesOutOfGracePeriodOverduesOnlyFalse@46();
+    VAR
+      Customer@1006 : Record 18;
+      DummyCustLedgerEntry@1003 : Record 21;
+      ReminderLine@1000 : Record 296;
+      ReminderHeader@1001 : Record 295;
+      WeekDateFormula@1002 : DateFormula;
+      InvoiceDocNo@1009 : ARRAY [2] OF Code[20];
+      ReminderPostingDate@1014 : ARRAY [2] OF Date;
+    BEGIN
+      // [FEATURE] [Payment Terms]
+      Initialize;
+
+      // [GIVEN] Reminder Terms "RT" with 3 levels where summary of "Due Date Calculation" = 3W
+      // [GIVEN] Level[1] with "Grace Period" = 1W,"Due Date Calculation" = 1W
+      // [GIVEN] Level[2] with "Grace Period" = <blank>,"Due Date Calculation" = 1W
+      // [GIVEN] Level[3] with "Grace Period" = <blank>,"Due Date Calculation" = 1W
+      // [GIVEN] Payment Terms "PT" where "Due Date Calculation" = 1W
+      // [GIVEN] Customer "C" where "Payment Terms Code" = "PT" and "Reminder Terms Code" = "RT"
+      EVALUATE(WeekDateFormula,'<1W>');
+      ReminderPostingDate[1] := CALCDATE('<3W+1D>',WORKDATE);
+      ReminderPostingDate[2] := CALCDATE('<1W+1D>',ReminderPostingDate[1]);
+      CreateCustomerWithPaymentAndReminderTerms(Customer,WeekDateFormula);
+
+      // [GIVEN] Posted invoice "I[1]" for customer "C" where "Posting Date" = 01/01/17
+      InvoiceDocNo[1] := PostSalesInvoice(Customer."No.",WORKDATE);
+
+      // [GIVEN] Issued reminder for invoice "I[1]" where "Posting Date" = 22/01/17 (>3W from "I[1]"."Posting Date")
+      RunCreateReminders(Customer,DummyCustLedgerEntry,FALSE,ReminderPostingDate[1]);
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[1],ReminderLine."Line Type"::"Reminder Line");
+
+      ReminderHeader.SETRANGE("No.",ReminderLine."Reminder No.");
+      REPORT.RUNMODAL(REPORT::"Issue Reminders",FALSE,TRUE,ReminderHeader);
+
+      // [GIVEN] Posted invoice "I[2]" for customer "C" where "Posting Date" = 06/01/17 (>"I[1]"."Posting Date" and <"I[1]"."Postsing Date" + 1W)
+      InvoiceDocNo[2] := PostSalesInvoice(Customer."No.",CALCDATE(WeekDateFormula,WORKDATE) - 1);
+
+      // [GIVEN] Reminder for customer "C" with "Posting Date" = 01/02/2017 (>3W from "I[2]"."Posting Date")
+      // [WHEN] Run report "Create Reminders" where "Overdues Only" = FALSE
+      RunCreateReminders(Customer,DummyCustLedgerEntry,FALSE,ReminderPostingDate[2]);
+
+      // [THEN] Reminder lines for both invoices created with "Line Type" = "Reminder Line"
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[1],ReminderLine."Line Type"::"Reminder Line");
+      VerifyReminderLineTypeForDocument(ReminderLine,InvoiceDocNo[2],ReminderLine."Line Type"::"Reminder Line");
+    END;
+
+    [Test]
+    [HandlerFunctions(ReminderRequestPageHandler)]
+    PROCEDURE AmtDueTextReminderReport@5();
+    VAR
+      IssuedReminderHeader@1000 : Record 297;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 254526] "AmtDueText" of report "Reminder" (117) contains text
+      Initialize;
+
+      // [GIVEN] Issued reminder with line
+      MockIssuedReminder(IssuedReminderHeader);
+      IssuedReminderHeader.SETRECFILTER;
+      COMMIT;
+
+      // [WHEN] Run report "Reminder"
+      REPORT.RUN(REPORT::Reminder,TRUE,FALSE,IssuedReminderHeader);
+
+      // [THEN] "AmtDueText" has value
+      VerifyAmtDueTextAndRemaininAmt(IssuedReminderHeader);
+    END;
+
+    [Test]
+    PROCEDURE CreateRemindersWhenLastIssuedReminderLevelIsSpecifiedStartingFromZero@11();
+    VAR
+      Customer@1005 : Record 18;
+      CustLedgerEntry@1003 : Record 21;
+      WeekDateFormula@1002 : DateFormula;
+      InvoiceDocNo@1001 : ARRAY [3] OF Code[20];
+      ReminderPostingDate@1000 : ARRAY [3] OF Date;
+      InvoicePostingDate@1006 : ARRAY [3] OF Date;
+      Index@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Last Issued Reminder Level]
+      // [SCENARIO 273651] Report "Create Reminders" respects "Last Issued Reminder Level" filter specified on request page for Cust. Ledger Entry when filter starts from '0'
+
+      // [GIVEN] Customer with Reminder Terms having 3 levels
+      PrepareInvoiceAndReminderPostingDates(InvoicePostingDate,ReminderPostingDate);
+      EVALUATE(WeekDateFormula,'<1W>');
+      CreateCustomerWithPaymentAndReminderTerms(Customer,WeekDateFormula);
+
+      // [GIVEN] Posted invoice "Inv1" and issued reminder with level 2
+      // [GIVEN] Posted invoice "Inv2" and issued reminder with level 1
+      FOR Index := 1 TO ARRAYLEN(InvoiceDocNo) - 1 DO
+        PrepareInvoiceAndReminder(Customer,InvoiceDocNo[Index],InvoicePostingDate[Index],ReminderPostingDate[Index]);
+
+      // [GIVEN] Posted invoice "Inv3"
+      InvoiceDocNo[3] := PostSalesInvoice(Customer."No.",InvoicePostingDate[3]);
+
+      // [GIVEN] Specified filter "0|2" for "Last Issued Reminder Level" in Cust. Ledger Entry
+      CustLedgerEntry.SETFILTER("Last Issued Reminder Level",'0|2');
+
+      // [WHEN] Run report "Create Reminders"
+      RunCreateReminders(Customer,CustLedgerEntry,TRUE,ReminderPostingDate[3]);
+
+      // [THEN] Reminder lines for Invoices "Inv1" and "Inv3" are created but Reminder Line for "Inv2" is not created
+      VerifyReminderLinePresentsForSalesInvoice(InvoiceDocNo[1]);
+      VerifyReminderLinePresentsForSalesInvoice(InvoiceDocNo[3]);
+      VerifyReminderLineNotPresentForSalesInvoice(InvoiceDocNo[2]);
+    END;
+
+    [Test]
+    PROCEDURE CreateRemindersWhenLastIssuedReminderLevelIsSpecifiedNotStartingFromZero@83();
+    VAR
+      Customer@1005 : Record 18;
+      CustLedgerEntry@1003 : Record 21;
+      WeekDateFormula@1002 : DateFormula;
+      InvoiceDocNo@1001 : ARRAY [3] OF Code[20];
+      ReminderPostingDate@1000 : ARRAY [3] OF Date;
+      InvoicePostingDate@1006 : ARRAY [3] OF Date;
+      Index@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Last Issued Reminder Level]
+      // [SCENARIO 273651] Report "Create Reminders" respects "Last Issued Reminder Level" filter specified on request page for Cust. Ledger Entry when filter doesn't start from '0'
+
+      // [GIVEN] Customer with Reminder Terms having 3 levels
+      PrepareInvoiceAndReminderPostingDates(InvoicePostingDate,ReminderPostingDate);
+      EVALUATE(WeekDateFormula,'<1W>');
+      CreateCustomerWithPaymentAndReminderTerms(Customer,WeekDateFormula);
+
+      // [GIVEN] Posted invoice "Inv1" and issued reminder with level 2
+      // [GIVEN] Posted invoice "Inv2" and issued reminder with level 1
+      FOR Index := 1 TO ARRAYLEN(InvoiceDocNo) - 1 DO
+        PrepareInvoiceAndReminder(Customer,InvoiceDocNo[Index],InvoicePostingDate[Index],ReminderPostingDate[Index]);
+
+      // [GIVEN] Posted invoice "Inv3"
+      InvoiceDocNo[3] := PostSalesInvoice(Customer."No.",InvoicePostingDate[3]);
+
+      // [GIVEN] Specified filter "1.." for "Last Issued Reminder Level" in Cust. Ledger Entry
+      CustLedgerEntry.SETFILTER("Last Issued Reminder Level",'1..');
+
+      // [WHEN] Run report "Create Reminders"
+      RunCreateReminders(Customer,CustLedgerEntry,TRUE,ReminderPostingDate[3]);
+
+      // [THEN] Reminder lines for Invoices "Inv1" and "Inv2" are created but Reminder Line for Invoice "Inv3" is not created
+      VerifyReminderLinePresentsForSalesInvoice(InvoiceDocNo[1]);
+      VerifyReminderLinePresentsForSalesInvoice(InvoiceDocNo[2]);
+      VerifyReminderLineNotPresentForSalesInvoice(InvoiceDocNo[3]);
+    END;
+
+    [Test]
+    PROCEDURE IssueReminderForMultipleInvoicesWithDifferentReminderLevels@6();
+    VAR
+      ReminderFinChargeEntry@1004 : Record 300;
+      ReminderHeader@1005 : Record 295;
+      InvoicePostingDate@1001 : ARRAY [2] OF Date;
+      ReminderPostingDate@1000 : ARRAY [2] OF Date;
+      WeekDateFormula@1008 : DateFormula;
+      InvoiceDocumentNo@1014 : Code[20];
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales Invoice]
+      // [SCENARIO 284335] When Invoice "Inv1" posted, Reminder "Rem1" for "Inv1" issued, Invoice "Inv2" posted, Reminder "Rem2" for "Inv1" and "Inv2" issued
+      // [SCENARIO 284335] Reminder/Fin. Charge entry for invoice "Inv2" has Interest Posted set to 'FALSE'
+      Initialize;
+      EVALUATE(WeekDateFormula,'<1W>');
+
+      // [GIVEN] Customer with Reminder Terms having 2 levels and "Post Interest" enabled for second level
+      CustomerNo := CreateCustomerWithPaymentReminderFinChargeTerms(WeekDateFormula);
+
+      InvoicePostingDate[1] := WORKDATE;
+      InvoicePostingDate[2] := CALCDATE(WeekDateFormula,InvoicePostingDate[1]);
+      ReminderPostingDate[1] := CALCDATE(WeekDateFormula,InvoicePostingDate[2]);
+      ReminderPostingDate[2] := CALCDATE(WeekDateFormula,ReminderPostingDate[1]) + 1;
+
+      // [GIVEN] Posted invoice "Inv1" and issued Reminder "Rem1" with level 1
+      PostSalesInvoice(CustomerNo,InvoicePostingDate[1]);
+      CreateReminderForDate(ReminderHeader,CustomerNo,ReminderPostingDate[1]);
+      REPORT.RUNMODAL(REPORT::"Issue Reminders",FALSE,TRUE,ReminderHeader);
+
+      // [GIVEN]  Posted invoice "Inv2" and created Reminder "Rem2" with level 2 for "Inv1" and level 1 for "Inv2"
+      InvoiceDocumentNo := PostSalesInvoice(CustomerNo,InvoicePostingDate[2]);
+      CreateReminderForDate(ReminderHeader,CustomerNo,ReminderPostingDate[2]);
+
+      // [WHEN] Reminder issued
+      REPORT.RUNMODAL(REPORT::"Issue Reminders",FALSE,TRUE,ReminderHeader);
+
+      // [THEN] Reminder/Fin. Charge entry for invoice "Inv2" has Intereset Posted set to 'FALSE'
+      ReminderFinChargeEntry.SETFILTER("Document No.",InvoiceDocumentNo);
+      ReminderFinChargeEntry.FINDFIRST;
+      ReminderFinChargeEntry.TESTFIELD("Interest Posted",FALSE);
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Invoice and Reminder");
+      // Lazy Setup.
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Invoice and Reminder");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Invoice and Reminder");
+    END;
+
+    LOCAL PROCEDURE PrepareInvoiceAndReminderPostingDates@69(VAR InvoicePostingDate@1000 : ARRAY [3] OF Date;VAR ReminderPostingDate@1001 : ARRAY [3] OF Date);
+    BEGIN
+      InvoicePostingDate[1] := WORKDATE;
+      InvoicePostingDate[2] := CALCDATE('<1W>',InvoicePostingDate[1]) - 1;
+      InvoicePostingDate[3] := CALCDATE('<1W>',InvoicePostingDate[2]) - 1;
+      ReminderPostingDate[1] := CALCDATE('<3W+1D>',WORKDATE);
+      ReminderPostingDate[2] := CALCDATE('<1W+1D>',ReminderPostingDate[1]);
+      ReminderPostingDate[3] := CALCDATE('<1W+1D>',ReminderPostingDate[2]);
+    END;
+
+    LOCAL PROCEDURE PrepareInvoiceAndReminder@71(VAR Customer@1000 : Record 18;VAR PostedInvNo@1001 : Code[20];InvoicePostingDate@1002 : Date;ReminderPostingDate@1003 : Date);
+    VAR
+      ReminderLine@1005 : Record 296;
+      ReminderHeader@1004 : Record 295;
+      DummyCustLedgerEntry@1006 : Record 21;
+    BEGIN
+      PostedInvNo := PostSalesInvoice(Customer."No.",InvoicePostingDate);
+      RunCreateReminders(Customer,DummyCustLedgerEntry,TRUE,ReminderPostingDate);
+      VerifyReminderLineTypeForDocument(ReminderLine,PostedInvNo,ReminderLine."Line Type"::"Reminder Line");
+      ReminderHeader.SETRANGE("No.",ReminderLine."Reminder No.");
+      REPORT.RUNMODAL(REPORT::"Issue Reminders",FALSE,TRUE,ReminderHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvoice@10(VAR SalesLine@1001 : Record 37) DocumentNo : Code[20];
+    VAR
+      SalesHeader@1000 : Record 36;
+      Item@1002 : Record 27;
+    BEGIN
+      // Take Random Quantity for Sales Line.
+      LibraryInventory.CreateItemWithUnitPriceAndUnitCost(Item,
+        LibraryRandom.RandDec(1000,2),LibraryRandom.RandDec(1000,2));
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CreateCustomer);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",LibraryRandom.RandInt(10));
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCurrency@25() : Code[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.CreateRandomExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateCustomer@2() : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Currency Code",CreateCurrency);
+      Customer.VALIDATE("Reminder Terms Code",CreateReminderTerms);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithPaymentAndReminderTerms@31(VAR Customer@1000 : Record 18;WeekDateFormula@1004 : DateFormula);
+    VAR
+      ReminderTerms@1002 : Record 292;
+      PaymentTerms@1003 : Record 3;
+      BlankDateFormula@1005 : DateFormula;
+      FeeAmount@1001 : Decimal;
+    BEGIN
+      FeeAmount := LibraryRandom.RandDecInRange(5,10,2);
+
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      CreateReminderLevelDueDateCalculation(ReminderTerms.Code,WeekDateFormula,WeekDateFormula,FeeAmount);
+      CreateReminderLevelDueDateCalculation(ReminderTerms.Code,BlankDateFormula,WeekDateFormula,FeeAmount * 2);
+      CreateReminderLevelDueDateCalculation(ReminderTerms.Code,BlankDateFormula,WeekDateFormula,FeeAmount * 3);
+
+      LibraryERM.CreatePaymentTerms(PaymentTerms);
+      PaymentTerms.VALIDATE("Due Date Calculation",WeekDateFormula);
+      PaymentTerms.MODIFY(TRUE);
+
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Customer.VALIDATE("Reminder Terms Code",ReminderTerms.Code);
+      Customer.MODIFY(TRUE);
+
+      Customer.SETRECFILTER;
+    END;
+
+    PROCEDURE CreateCustomerWithPaymentReminderFinChargeTerms@75(DueDateFormula@1000 : DateFormula) : Code[20];
+    VAR
+      Customer@1003 : Record 18;
+      ReminderTermsCode@1004 : Code[10];
+      FinanceChargeTermsCode@1002 : Code[10];
+      PaymentTermsCode@1001 : Code[10];
+    BEGIN
+      FinanceChargeTermsCode := CreateFinanceChargeTerms(DueDateFormula);
+      ReminderTermsCode := CreateReminderTermsAndLevels(DueDateFormula);
+      PaymentTermsCode := CreatePaymentTerms(DueDateFormula);
+
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Payment Terms Code",PaymentTermsCode);
+      Customer.VALIDATE("Reminder Terms Code",ReminderTermsCode);
+      Customer.VALIDATE("Fin. Charge Terms Code",FinanceChargeTermsCode);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    PROCEDURE CreateFinanceChargeTerms@47(DueDateFormula@1001 : DateFormula) : Code[10];
+    VAR
+      FinanceChargeTerms@1000 : Record 5;
+    BEGIN
+      LibraryERM.CreateFinanceChargeTerms(FinanceChargeTerms);
+      FinanceChargeTerms.VALIDATE("Interest Rate",LibraryRandom.RandInt(10));
+      FinanceChargeTerms.VALIDATE("Interest Period (Days)",365);
+      FinanceChargeTerms.VALIDATE("Due Date Calculation",DueDateFormula);
+      FinanceChargeTerms.VALIDATE("Post Interest",TRUE);
+      FinanceChargeTerms.MODIFY(TRUE);
+      EXIT(FinanceChargeTerms.Code);
+    END;
+
+    PROCEDURE CreatePaymentTerms@66(DueDateFormula@1001 : DateFormula) : Code[10];
+    VAR
+      PaymentTerms@1000 : Record 3;
+    BEGIN
+      LibraryERM.CreatePaymentTerms(PaymentTerms);
+      PaymentTerms.VALIDATE("Due Date Calculation",DueDateFormula);
+      PaymentTerms.MODIFY(TRUE);
+      EXIT(PaymentTerms.Code);
+    END;
+
+    PROCEDURE CreateReminderForDate@82(VAR ReminderHeader@1001 : Record 295;CustomerNo@1002 : Code[20];PostingAndDocumentDate@1000 : Date);
+    VAR
+      SuggestReminderLines@1003 : Report 189;
+    BEGIN
+      LibraryERM.CreateReminderHeader(ReminderHeader);
+      ReminderHeader.VALIDATE("Customer No.",CustomerNo);
+      ReminderHeader.VALIDATE("Posting Date",PostingAndDocumentDate);
+      ReminderHeader.VALIDATE("Document Date",PostingAndDocumentDate);
+      ReminderHeader.MODIFY(TRUE);
+
+      ReminderHeader.SETRANGE("No.",ReminderHeader."No.");
+      SuggestReminderLines.SETTABLEVIEW(ReminderHeader);
+      SuggestReminderLines.USEREQUESTPAGE(FALSE);
+      SuggestReminderLines.RUN;
+
+      ReminderHeader.SETRECFILTER;
+    END;
+
+    LOCAL PROCEDURE CreateReminderTerms@3() : Code[10];
+    VAR
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      CreateReminderLevel(ReminderTerms.Code);
+      EXIT(ReminderTerms.Code);
+    END;
+
+    PROCEDURE CreateReminderTermsAndLevels@63(DueDateFormula@1001 : DateFormula) : Code[10];
+    VAR
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      ReminderTerms.VALIDATE("Post Interest",TRUE);
+      ReminderTerms.MODIFY(TRUE);
+
+      CreateReminderLevelWithCalculateInterest(ReminderTerms.Code,DueDateFormula,FALSE);
+      CreateReminderLevelWithCalculateInterest(ReminderTerms.Code,DueDateFormula,TRUE);
+      EXIT(ReminderTerms.Code);
+    END;
+
+    LOCAL PROCEDURE CreateReminderLevel@4(ReminderTermsCode@1003 : Code[10]);
+    VAR
+      ReminderLevel@1000 : Record 293;
+    BEGIN
+      LibraryERM.CreateReminderLevel(ReminderLevel,ReminderTermsCode);
+      EVALUATE(ReminderLevel."Grace Period",'<' + FORMAT(LibraryRandom.RandInt(5)) + 'M>');
+      ReminderLevel.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderLevelDueDateCalculation@20(ReminderTermsCode@1001 : Code[10];GraceFormula@1002 : DateFormula;DueFormula@1003 : DateFormula;FeeAmount@1004 : Decimal);
+    VAR
+      ReminderLevel@1000 : Record 293;
+    BEGIN
+      LibraryERM.CreateReminderLevel(ReminderLevel,ReminderTermsCode);
+      ReminderLevel.VALIDATE("Grace Period",GraceFormula);
+      ReminderLevel.VALIDATE("Due Date Calculation",DueFormula);
+      ReminderLevel.VALIDATE("Additional Fee (LCY)",FeeAmount);
+      ReminderLevel.MODIFY(TRUE);
+    END;
+
+    PROCEDURE CreateReminderLevelWithCalculateInterest@50(ReminderTermsCode@1000 : Code[10];DueDateFormula@1003 : DateFormula;CalculateInterest@1001 : Boolean);
+    VAR
+      ReminderLevel@1002 : Record 293;
+    BEGIN
+      LibraryERM.CreateReminderLevel(ReminderLevel,ReminderTermsCode);
+      ReminderLevel.VALIDATE("Due Date Calculation",DueDateFormula);
+      ReminderLevel.VALIDATE("Calculate Interest",CalculateInterest);
+      ReminderLevel.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderHeader@14(VAR ReminderHeader@1000 : Record 295;CustomerNo@1001 : Code[20]);
+    VAR
+      SalesReceivablesSetup@1002 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      IF SalesReceivablesSetup."Reminder Nos." = '' THEN
+        SalesReceivablesSetup.VALIDATE("Reminder Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      SalesReceivablesSetup."Issued Reminder Nos." := SalesReceivablesSetup."Reminder Nos.";
+      SalesReceivablesSetup.MODIFY;
+
+      LibraryERM.CreateReminderHeader(ReminderHeader);
+      ReminderHeader.VALIDATE("Customer No.",CustomerNo);
+      ReminderHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderLine@19(ReminderHeaderNo@1001 : Code[20];DocumentNo@1003 : Code[20]) : Decimal;
+    VAR
+      ReminderLine@1004 : Record 296;
+    BEGIN
+      LibraryERM.CreateReminderLine(ReminderLine,ReminderHeaderNo,ReminderLine.Type::"Customer Ledger Entry");
+      ReminderLine.VALIDATE("Document No.",DocumentNo);
+      ReminderLine.MODIFY(TRUE);
+      EXIT(ReminderLine."Remaining Amount");
+    END;
+
+    LOCAL PROCEDURE MockIssuedReminder@54(VAR IssuedReminderHeader@1000 : Record 297);
+    VAR
+      IssuedReminderLine@1001 : Record 298;
+      CustomerPostingGroup@1002 : Record 92;
+    BEGIN
+      IssuedReminderHeader.INIT;
+      IssuedReminderHeader."No." :=
+        LibraryUtility.GenerateRandomCode(IssuedReminderHeader.FIELDNO("No."),DATABASE::"Issued Reminder Header");
+      LibrarySales.CreateCustomerPostingGroup(CustomerPostingGroup);
+      CustomerPostingGroup."Additional Fee Account" := '';
+      CustomerPostingGroup.MODIFY;
+      IssuedReminderHeader."Customer Posting Group" := CustomerPostingGroup.Code;
+      IssuedReminderHeader."Due Date" := LibraryRandom.RandDate(LibraryRandom.RandIntInRange(10,100));
+      IssuedReminderHeader.INSERT;
+      IssuedReminderLine.INIT;
+      IssuedReminderLine."Line No." := LibraryUtility.GetNewRecNo(IssuedReminderLine,IssuedReminderLine.FIELDNO("Line No."));
+      IssuedReminderLine."Line Type" := IssuedReminderLine."Line Type"::"Reminder Line";
+      IssuedReminderLine."Reminder No." := IssuedReminderHeader."No.";
+      IssuedReminderLine."Due Date" := IssuedReminderHeader."Due Date";
+      IssuedReminderLine."Remaining Amount" := LibraryRandom.RandIntInRange(10,100);
+      IssuedReminderLine.Amount := IssuedReminderLine."Remaining Amount";
+      IssuedReminderLine.Type := IssuedReminderLine.Type::"G/L Account";
+      IssuedReminderLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE ModifyReminderHeader@15(VAR ReminderHeader@1000 : Record 295);
+    BEGIN
+      ReminderHeader.VALIDATE("Currency Code",CreateCurrency);
+      ReminderHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoice@27(CustomerNo@1000 : Code[20];PostingDate@1001 : Date) : Code[20];
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,1);
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandIntInRange(100,200));
+      SalesLine.MODIFY(TRUE);
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE));
+    END;
+
+    LOCAL PROCEDURE RunCreateReminders@12(VAR Customer@1000 : Record 18;VAR CustLedgerEntry@1002 : Record 21;OverdueEntriesOnly@1001 : Boolean;ReminderPostingDate@1003 : Date);
+    VAR
+      CreateReminders@1004 : Report 188;
+    BEGIN
+      CreateReminders.SETTABLEVIEW(CustLedgerEntry);
+      CreateReminders.SETTABLEVIEW(Customer);
+      CreateReminders.InitializeRequest(ReminderPostingDate,ReminderPostingDate,OverdueEntriesOnly,FALSE,FALSE);
+      CreateReminders.USEREQUESTPAGE(FALSE);
+      CreateReminders.RUN;
+    END;
+
+    LOCAL PROCEDURE VerifyReminderLineTypeForDocument@29(VAR ReminderLine@1002 : Record 296;DocumentNo@1000 : Code[20];ExpectedReminderLineType@1001 : Option);
+    BEGIN
+      ReminderLine.SETRANGE("Document No.",DocumentNo);
+      ReminderLine.FINDFIRST;
+      ReminderLine.TESTFIELD("Line Type",ExpectedReminderLineType);
+    END;
+
+    LOCAL PROCEDURE VerifyReminderLinePresentsForSalesInvoice@78(DocumentNo@1000 : Code[20]);
+    VAR
+      ReminderLine@1001 : Record 296;
+    BEGIN
+      ReminderLine.SETRANGE("Document Type",ReminderLine."Document Type"::Invoice);
+      ReminderLine.SETRANGE("Document No.",DocumentNo);
+      ReminderLine.SETRANGE(Type,ReminderLine.Type::"Customer Ledger Entry");
+      ReminderLine.SETRANGE("Line Type",ReminderLine."Line Type"::"Reminder Line");
+      Assert.RecordCount(ReminderLine,1);
+    END;
+
+    LOCAL PROCEDURE VerifyReminderLineNotPresentForSalesInvoice@80(DocumentNo@1000 : Code[20]);
+    VAR
+      ReminderLine@1001 : Record 296;
+    BEGIN
+      ReminderLine.SETRANGE("Document Type",ReminderLine."Document Type"::Invoice);
+      ReminderLine.SETRANGE("Document No.",DocumentNo);
+      ReminderLine.SETRANGE(Type,ReminderLine.Type::"Customer Ledger Entry");
+      ReminderLine.SETRANGE("Line Type",ReminderLine."Line Type"::"Reminder Line");
+      Assert.RecordIsEmpty(ReminderLine);
+    END;
+
+    LOCAL PROCEDURE VerifyAmtDueTextAndRemaininAmt@51(IssuedReminderHeader@1000 : Record 297);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      IssuedReminderHeader.CALCFIELDS("Remaining Amount");
+      LibraryReportDataset.AssertElementWithValueExists('RemainingAmountText',FORMAT(IssuedReminderHeader."Remaining Amount"));
+      LibraryReportDataset.AssertElementWithValueExists('AmtDueText',STRSUBSTNO(AmtDueLbl,IssuedReminderHeader."Due Date"));
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ReminderRequestPageHandler@22(VAR Reminder@1000 : TestRequestPage 117);
+    BEGIN
+      Reminder.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

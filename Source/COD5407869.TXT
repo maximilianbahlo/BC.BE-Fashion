@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407869 C_5760_WhsePostReceipt_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.19;
+    Time=15:01:46;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5760,OnBeforePostWhseJnlLine)]
+    LOCAL PROCEDURE OnBeforePostWhseJnlLine_FN@5079202(VAR PostedWhseReceiptHeader@5079200 : Record 7318;VAR PostedWhseReceiptLine@5079201 : Record 7319;VAR WhseReceiptLine@5079202 : Record 7317;VAR TempTrackingSpecification@5079203 : TEMPORARY Record 336;VAR IsHandled@5079204 : Boolean);
+    VAR
+      WarehouseJournalLineBuffer_LC@5079205 : Codeunit 5079417;
+    BEGIN
+      // beterna SKe 14.06.2019
+      // Nachgelagerte Lagerplatzpostenbuchung
+      WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseReceive_FN(PostedWhseReceiptHeader, PostedWhseReceiptLine, WhseReceiptLine, TempTrackingSpecification, IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 14.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

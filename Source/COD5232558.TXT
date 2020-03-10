@@ -1,0 +1,84 @@
+﻿OBJECT Codeunit 5232558 Ship-to Address Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.08.19;
+    Time=09:25:49;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeDelete_FN@5079200(VAR ShiptoAddress_PT@5079201 : Record 222;RunTrigger_P@5079200 : Boolean);
+    VAR
+      RecRefToCheck_LTR@5079203 : RecordRef;
+      FashionCheckMgt_LC@5079202 : Codeunit 5079310;
+      CustomerStructureMgt_LC@5079204 : Codeunit 5407529;
+    BEGIN
+      // beterna KWE 22.08.2019
+      // Übernommen aus TAB222 "Ship-to Address" - OnDelete().
+
+      // Fashion...
+      // BEDAV SF 16.02.16...
+      RecRefToCheck_LTR.GETTABLE(ShiptoAddress_PT);
+      FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+      // ...BEDAV SF 16.02.16
+
+      CustomerStructureMgt_LC.DeleteDCAdress(ShiptoAddress_PT);  // BEDAV SF 14.03.16
+      // ...Fashion
+    END;
+
+    PROCEDURE OnBeforeRename_FN@5079201(VAR ShiptoAddress_PT@5079203 : Record 222;VAR xShiptoAddress_PT@5079202 : Record 222;RunTrigger_P@5079201 : Boolean);
+    VAR
+      Text5079200_L@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Renaming is not allowed.';
+    BEGIN
+      // beterna KWE 22.08.2019
+      // Übernommen aus TAB222 "Ship-to Address" - OnRename().
+
+      ERROR(Text5079200_L);  // Fashion
+    END;
+
+    PROCEDURE OnBeforeModify_FN@5079202(VAR ShiptoAddress_PT@5079202 : Record 222;VAR xShiptoAddress_PT@5079201 : Record 222;RunTrigger_P@5079200 : Boolean);
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Sie können die Adresse nicht an dieser Stelle ändern.\ Änderungen  der Adresse sind nur am Debitor %1 möglich.;ENU=You can∩t modify the Address at this Customer. \ For modifying the Address you have to use Customer %1.';
+      CustomerStructureMgt_LC@5079204 : Codeunit 5407529;
+    BEGIN
+      // beterna KWE 22.08.2019
+      // Übernommen aus TAB222 "Ship-to Address" - OnModify().
+
+      WITH ShiptoAddress_PT DO BEGIN
+        // Fashion BEDAV SF 14.03.16...
+        IF "Source Ship-to-Addr. Cust. No." <> '' THEN
+          ERROR(Text001_L, "Source Ship-to-Addr. Cust. No." );
+
+        IF "Distribution Center" THEN BEGIN
+          CustomerStructureMgt_LC.UpdateDCAddress(ShiptoAddress_PT);
+        END;
+        // ...Fashion BEDAV SF 14.03.16
+      END;
+    END;
+
+    PROCEDURE OnBeforeInsert_FN@5079203(VAR ShiptoAddress_PT@5079203 : Record 222;RunTrigger_P@5079201 : Boolean);
+    VAR
+      CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+    BEGIN
+      // beterna KWE 22.08.2019
+      // Übernommen aus TAB 222 "Ship-to Address" - OnInsert().
+
+      CustomerStructureMgt_LC.InsertNewShipToAddress(ShiptoAddress_PT);  // Fashion BEDAV SF 14.03.16
+    END;
+
+    BEGIN
+    {
+      beterna KWE 22.08.2019 - angelegt
+    }
+    END.
+  }
+}
+

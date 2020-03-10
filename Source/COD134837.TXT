@@ -1,0 +1,558 @@
+﻿OBJECT Codeunit 134837 Test Contact Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Contact] [UI]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryMarketing@1001 : Codeunit 131900;
+      LibraryVariableStorage@1025 : Codeunit 131004;
+      LibrarySmallBusiness@1009 : Codeunit 132213;
+      LibrarySales@1002 : Codeunit 130509;
+      LibraryPurchase@1003 : Codeunit 130512;
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      ConfirmStubQst@1004 : TextConst 'ENU=Confirm Stub';
+      IsInitialized@1010 : Boolean;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      ObjectOptions@1001 : Record 2000000196;
+      PurchaseHeader@1002 : Record 38;
+      LibraryApplicationArea@1000 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Contact Lookup");
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyVendorAddressNotificationId);
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId);
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+      ObjectOptions.DELETEALL;
+
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Contact Lookup");
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Contact Lookup");
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactListModalPageHandler)]
+    PROCEDURE SellToContactLookupOnSalesDocTest@97();
+    VAR
+      Customer@1000 : Record 18;
+      SalesHeader@1004 : Record 36;
+      SalesOrder@1005 : TestPage 42;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+
+      // Setup - Create a Customer with a Contact
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      Customer.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Create a Sales Order for the created customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(Customer."Primary Contact No.");
+      SalesOrder."Sell-to Contact".LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,ContactListModalPageHandler)]
+    PROCEDURE BillToContactLookupOnSalesDocTest@165();
+    VAR
+      SellToCustomer@1000 : Record 18;
+      BillToCustomer@1006 : Record 18;
+      SalesHeader@1004 : Record 36;
+      SalesOrder@1005 : TestPage 42;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId);
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId);
+
+      // Setup - Create a Sell-to Customer amd a Bill-to Customer with a Contact each
+      LibrarySmallBusiness.CreateCustomer(SellToCustomer);
+      SellToCustomer.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+      LibrarySmallBusiness.CreateCustomer(BillToCustomer);
+      BillToCustomer.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Create a Sales Order for the created customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SellToCustomer."No.");
+      SalesHeader.VALIDATE("Bill-to Customer No.",BillToCustomer."No.");
+      SalesHeader.MODIFY(TRUE);
+
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(BillToCustomer."Primary Contact No.");
+      SalesOrder."Bill-to Contact".LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactListModalPageHandler)]
+    PROCEDURE BuyFromContactLookupOnPurchaseDocTest@10();
+    VAR
+      Vendor@1000 : Record 23;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseInvoice@1005 : TestPage 51;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+
+      // Setup - Create a Vendor with a Contact
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      Vendor.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Create a Purchase Invoice for the created vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,Vendor."No.");
+      PurchaseInvoice.OPENEDIT;
+      PurchaseInvoice.GOTORECORD(PurchaseHeader);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(Vendor."Primary Contact No.");
+      PurchaseInvoice."Buy-from Contact".LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,ContactListModalPageHandler)]
+    PROCEDURE PayToContactLookupOnPurchaseDocTest@8();
+    VAR
+      BuyFromVendor@1000 : Record 23;
+      PayToVendor@1006 : Record 23;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseInvoice@1005 : TestPage 51;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+
+      // Setup - Create a Buy-From Vendor amd a Pay-to Vendor with a Contact each
+      LibrarySmallBusiness.CreateVendor(BuyFromVendor);
+      BuyFromVendor.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+      LibrarySmallBusiness.CreateVendor(PayToVendor);
+      PayToVendor.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Create a Purchase Invoice for the created vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,BuyFromVendor."No.");
+      PurchaseHeader.VALIDATE("Pay-to Vendor No.",PayToVendor."No.");
+      PurchaseHeader.MODIFY(TRUE);
+
+      PurchaseInvoice.OPENEDIT;
+      PurchaseInvoice.GOTORECORD(PurchaseHeader);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(PayToVendor."Primary Contact No.");
+      PurchaseInvoice."Pay-to Contact".LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactListModalPageHandler)]
+    PROCEDURE ContactLookupOnCustomerCardTest@9();
+    VAR
+      Customer@1000 : Record 18;
+      CustomerCard@1005 : TestPage 21;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+
+      // Setup - Create a Customer with a Contact
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      Customer.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Open a Customer Card
+      CustomerCard.OPENEDIT;
+      CustomerCard.GOTORECORD(Customer);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(Customer."Primary Contact No.");
+      CustomerCard.ContactName.LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactListModalPageHandler)]
+    PROCEDURE ContactLookupOnVendorCardTest@6();
+    VAR
+      Vendor@1000 : Record 23;
+      VendorCard@1005 : TestPage 26;
+    BEGIN
+      // Setup - Initialize
+      Initialize;
+
+      // Setup - Create Vendor with a Contact
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      Vendor.VALIDATE(Contact,STRSUBSTNO('%1 %2',LibraryUtility.GenerateRandomText(10),LibraryUtility.GenerateRandomText(10)));
+
+      // Setup - Open a Vendor Card
+      VendorCard.OPENEDIT;
+      VendorCard.GOTORECORD(Vendor);
+
+      // Execute - Lookup the Contact field
+      LibraryVariableStorage.Enqueue(Vendor."Primary Contact No.");
+      VendorCard.Contact.LOOKUP;
+
+      // Verify - Modal page handler does the verification
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactListCheckFilterModalPageHandler,ConfirmHandlerNo)]
+    PROCEDURE BlankCustomerSellToContactLookupOnSalesQuoteTest@1();
+    VAR
+      Contact@1000 : Record 5050;
+      SalesQuote@1005 : TestPage 41;
+    BEGIN
+      // [FEATURE] [Sales Quote]
+      // [SCENARIO 234080] When Customer No. is blank in Sales Quote then on contact look up the contact list is filtered by Company No. of the contact no. populated in the quote
+      Initialize;
+
+      IF CONFIRM(ConfirmStubQst) THEN;
+
+      // [GIVEN] Contact "C" with "Company No."
+      LibraryMarketing.CreateCompanyContact(Contact);
+
+      // [GIVEN] "Sales Quote" with blank "Sell-to Customer No." and "Bill-to Customer No." but "Sell-to Contact No." is equal to "C"
+      SalesQuote.OPENNEW;
+      SalesQuote."Sell-to Contact No.".SETVALUE(Contact."No.");
+
+      // [WHEN] Look up contact list from "Sell-to Contact"
+      LibraryVariableStorage.Enqueue(Contact."No.");
+      SalesQuote."Sell-to Contact".LOOKUP;
+
+      // [THEN] Filter of the field "Company No." of the contact list is equal to the "Company No." of "C"
+      // Verification in ContactListCheckFilterModalPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckBillToContactWhenUpdateBillToContactToAnotherContact@12();
+    VAR
+      Customer@1004 : Record 18;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585] In table Sales Header field Bill-to Contact is updated when it changed to another Contact.Name. (Cont.Type = Cont.Type::Person)
+      Initialize;
+
+      // [GIVEN] Customer with two  person contacts "C1" and "C2"
+      CreateCustomerWithTwoPersonContacts(Customer,Contact,ContactNew);
+      // [GIVEN] Sales Header with Customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote,Customer."No.");
+
+      // [WHEN] Sales Header's Bill-to contact updated to C2.Name
+      SalesHeader."Bill-to Contact" := ContactNew.Name;
+      SalesHeader.VALIDATE("Bill-to Contact No.",ContactNew."No.");
+
+      // [THEN] Sales Header has "Bill-to Contact" = C2.Name
+      SalesHeader.TESTFIELD("Bill-to Contact",ContactNew.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckBillToContactWhenUpdateBillToContactToCompanyContact@14();
+    VAR
+      Customer@1004 : Record 18;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      SalesHeader@1001 : Record 36;
+      ContactBusinessRelation@1005 : Record 5054;
+      ContactCompany@1006 : Record 5050;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585]  In table Sales Header field Bill-to Contact is updated to Customer Primary Contact when it changed to Customer Contact Name
+      Initialize;
+
+      // [GIVEN] Customer with two contacts "C1" and "C2"
+      CreateCustomerWithTwoPersonContacts(Customer,Contact,ContactNew);
+      // [GIVEN] Sales Header with Customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote,Customer."No.");
+
+      // [WHEN] Sales Header's Bill-to contact updated to company contact name
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      ContactBusinessRelation.SETRANGE("No.",Customer."No.");
+      ContactBusinessRelation.FINDFIRST;
+      ContactCompany.GET(ContactBusinessRelation."Contact No.");
+      SalesHeader."Bill-to Contact" := ContactCompany.Name;
+      SalesHeader.VALIDATE("Bill-to Contact No.",ContactCompany."No.");
+
+      // [THEN] Sales Header has "Bill-to Contact" = C1.Name
+      SalesHeader.TESTFIELD("Bill-to Contact",Contact.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckSelllToContactWhenUpdateSellToContactToAnotherContact@70();
+    VAR
+      Customer@1004 : Record 18;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585] In table Sales Header field Sell-to Contact is updated when it changed to another Contact.Name. (Cont.Type = Cont.Type::Person)
+      Initialize;
+
+      // [GIVEN] Customer with two contacts "C1" and "C2"
+      CreateCustomerWithTwoPersonContacts(Customer,Contact,ContactNew);
+      // [GIVEN] Sales Header with Customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote,Customer."No.");
+
+      // [WHEN] Sales Header's Sell-to contact updated to C2.Name
+      SalesHeader."Sell-to Contact" := ContactNew.Name;
+      SalesHeader.VALIDATE("Sell-to Contact No.",ContactNew."No.");
+
+      // [THEN] Sales Header has "Sell-to Contact" = C2.Name
+      SalesHeader.TESTFIELD("Sell-to Contact",ContactNew.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckSelllToContactWhenUpdateSellToContactToCompanyContact@3();
+    VAR
+      Customer@1004 : Record 18;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      SalesHeader@1001 : Record 36;
+      ContactBusinessRelation@1005 : Record 5054;
+      ContactCompany@1006 : Record 5050;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585]  In table Sales Header field Sell-to Contact is updated to Customer Primary Contact when it changed to Customer Contact Name
+      Initialize;
+
+      // [GIVEN] Customer with two contacts "C1" and "C2"
+      CreateCustomerWithTwoPersonContacts(Customer,Contact,ContactNew);
+      // [GIVEN] Sales Header with Customer
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote,Customer."No.");
+
+      // [WHEN] Sales Header's Sell-to contact updated to company contact name
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      ContactBusinessRelation.SETRANGE("No.",Customer."No.");
+      ContactBusinessRelation.FINDFIRST;
+      ContactCompany.GET(ContactBusinessRelation."Contact No.");
+      SalesHeader."Sell-to Contact" := ContactCompany.Name;
+      SalesHeader.VALIDATE("Sell-to Contact No.",ContactCompany."No.");
+
+      // [THEN] Sales Header has "Sell-to Contact" = C1.Name
+      SalesHeader.TESTFIELD("Sell-to Contact",Contact.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckPayToContactWhenUpdatePayToContactToAnotherContact@17();
+    VAR
+      Vendor@1004 : Record 23;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585] In table Purchase Header field Pay-to Contact is updated when it changed to another Contact.Name. (Cont.Type = Cont.Type::Person)
+      Initialize;
+
+      // [GIVEN] Vendor with two person contacts "C1" and "C2"
+      CreateVendorWithTwoPersonContacts(Vendor,Contact,ContactNew);
+      // [GIVEN] Purchase Header with Vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Quote,Vendor."No.");
+
+      // [WHEN] Purchase Header's Pay-to contact updated to C2.Name
+      PurchaseHeader."Pay-to Contact" := ContactNew.Name;
+      PurchaseHeader.VALIDATE("Pay-to Contact No.",ContactNew."No.");
+
+      // [THEN] Purchase Header has "Pay-to Contact" = C2.Name
+      PurchaseHeader.TESTFIELD("Pay-to Contact",ContactNew.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckPayToContactWhenUpdatePayToContactToCompanyContact@19();
+    VAR
+      Vendor@1004 : Record 23;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      PurchaseHeader@1001 : Record 38;
+      ContactBusinessRelation@1005 : Record 5054;
+      ContactCompany@1006 : Record 5050;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585]  In table Purchase Header field Pay-to Contact is updated to Vendor Primary Contact when it changed to Vendor Contact Name
+      Initialize;
+
+      // [GIVEN] Vendor with two  person contacts "C1" and "C2"
+      CreateVendorWithTwoPersonContacts(Vendor,Contact,ContactNew);
+      // [GIVEN] Purchase Header with Vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Quote,Vendor."No.");
+
+      // [WHEN] Purchase Header's Pay-to contact updated to company contact name
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Vendor);
+      ContactBusinessRelation.SETRANGE("No.",Vendor."No.");
+      ContactBusinessRelation.FINDFIRST;
+      ContactCompany.GET(ContactBusinessRelation."Contact No.");
+      PurchaseHeader."Pay-to Contact" := ContactCompany.Name;
+      PurchaseHeader.VALIDATE("Pay-to Contact No.",ContactCompany."No.");
+
+      // [THEN] Purchase Header has "Pay-to Contact" = C1.Name
+      PurchaseHeader.TESTFIELD("Pay-to Contact",Contact.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckBuyFromContactWhenUpdateBuyFromContactToAnotherContact@20();
+    VAR
+      Vendor@1004 : Record 23;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585] In table Purchase Header field Buy-from Contact is updated when it changed to another Contact.Name. (Cont.Type = Cont.Type::Person)
+      Initialize;
+
+      // [GIVEN] Vendor with two person contacts "C1" and "C2"
+      CreateVendorWithTwoPersonContacts(Vendor,Contact,ContactNew);
+      // [GIVEN] Purchase Header with Vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Quote,Vendor."No.");
+
+      // [WHEN] Purchase Header's Buy-from contact updated to C2.Name
+      PurchaseHeader."Buy-from Contact" := ContactNew.Name;
+      PurchaseHeader.VALIDATE("Buy-from Contact No.",ContactNew."No.");
+
+      // [THEN] Purchase Header has "Buy-from Contact" = C2.Name
+      PurchaseHeader.TESTFIELD("Buy-from Contact",ContactNew.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE CheckBuyFromContactWhenUpdateBuyFromContactToCompanyContact@24();
+    VAR
+      Vendor@1004 : Record 23;
+      Contact@1003 : Record 5050;
+      ContactNew@1002 : Record 5050;
+      PurchaseHeader@1001 : Record 38;
+      ContactBusinessRelation@1005 : Record 5054;
+      ContactCompany@1006 : Record 5050;
+    BEGIN
+      // [FEATURE] [Contact]
+      // [SCENARIO 272585]  In table Purchase Header field Buy-from Contact is updated to Vendor Primary Contact when it changed to Vendor Contact Name
+      Initialize;
+
+      // [GIVEN] Vendor with two  person contacts "C1" and "C2"
+      CreateVendorWithTwoPersonContacts(Vendor,Contact,ContactNew);
+      // [GIVEN] Purchase Header with Vendor
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Quote,Vendor."No.");
+
+      // [WHEN] Purchase Header's Buy-from contact updated to company contact name
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Vendor);
+      ContactBusinessRelation.SETRANGE("No.",Vendor."No.");
+      ContactBusinessRelation.FINDFIRST;
+      ContactCompany.GET(ContactBusinessRelation."Contact No.");
+      PurchaseHeader."Buy-from Contact" := ContactCompany.Name;
+      PurchaseHeader.VALIDATE("Buy-from Contact No.",ContactCompany."No.");
+
+      // [THEN] Purchase Header has "Buy-from Contact" = C1.Name
+      PurchaseHeader.TESTFIELD("Buy-from Contact",Contact.Name);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithTwoPersonContacts@13(VAR Customer@1002 : Record 18;VAR ContactPersonOne@1001 : Record 5050;VAR ContactPersonTwo@1000 : Record 5050);
+    VAR
+      ContactBusinessRelation@1003 : Record 5054;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      ContactBusinessRelation.SETRANGE("No.",Customer."No.");
+      ContactBusinessRelation.FINDFIRST;
+      LibraryMarketing.CreatePersonContact(ContactPersonOne);
+      ContactPersonOne.VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+      ContactPersonOne.MODIFY(TRUE);
+      LibraryMarketing.CreatePersonContact(ContactPersonTwo);
+      ContactPersonTwo.VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+      ContactPersonTwo.MODIFY(TRUE);
+
+      Customer.VALIDATE("Primary Contact No.",ContactPersonOne."No.");
+      Customer.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithTwoPersonContacts@55(VAR Vendor@1000 : Record 23;VAR ContactPersonOne@1001 : Record 5050;VAR ContactPersonTwo@1004 : Record 5050);
+    VAR
+      ContactBusinessRelation@1002 : Record 5054;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Vendor);
+      ContactBusinessRelation.SETRANGE("No.",Vendor."No.");
+      ContactBusinessRelation.FINDFIRST;
+      LibraryMarketing.CreatePersonContact(ContactPersonOne);
+      ContactPersonOne.VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+      ContactPersonOne.MODIFY(TRUE);
+      LibraryMarketing.CreatePersonContact(ContactPersonTwo);
+      ContactPersonTwo.VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+      ContactPersonTwo.MODIFY(TRUE);
+
+      Vendor.VALIDATE("Primary Contact No.",ContactPersonOne."No.");
+      Vendor.MODIFY(TRUE);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@44(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerNo@11(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := FALSE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ContactListModalPageHandler@139(VAR ContactList@1000 : TestPage 5052);
+    VAR
+      Contact@1001 : Record 5050;
+    BEGIN
+      Contact.GET(LibraryVariableStorage.DequeueText);
+      ContactList."No.".ASSERTEQUALS(Contact."No.");
+      Contact.TESTFIELD("Company No.",ContactList.FILTER.GETFILTER("Company No."));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ContactListCheckFilterModalPageHandler@7(VAR ContactList@1000 : TestPage 5052);
+    VAR
+      Contact@1001 : Record 5050;
+    BEGIN
+      Contact.GET(LibraryVariableStorage.DequeueText);
+      Contact.TESTFIELD("Company No.",ContactList.FILTER.GETFILTER("Company No."));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

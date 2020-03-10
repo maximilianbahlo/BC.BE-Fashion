@@ -1,0 +1,25 @@
+﻿OBJECT Codeunit 5138729 Contact Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=09:14:25;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 05.08.19 Objekt angelegt
+    }
+    END.
+  }
+}
+

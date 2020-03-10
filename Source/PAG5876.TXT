@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=01.08.19;
+    Time=11:55:48;
+    Version List=NAVW114.00,FN9.02,INV;
   }
   PROPERTIES
   {
@@ -16,8 +16,45 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Physical Inventory Order;
+    OnOpenPage=VAR
+                 PhysInvtOrderHeaderFunc_LC@5079200 : Codeunit 5138724;
+               BEGIN
+                 // beterna CLI 01.08.19...
+                 // ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+                 PhysInvtOrderHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN;
+                 // ...beterna CLI 01.08.19
+               END;
+
+    OnFindRecord=VAR
+                   PhysInvtOrderHeaderFunc_LC@5079201 : Codeunit 5138724;
+                 BEGIN
+                   // beterna CLI 01.08.19...
+                   // EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                   EXIT(PhysInvtOrderHeaderFunc_LC.FindFirstAllowedRec_FN(Rec,Which));
+                   // ...beterna CLI 01.08.19
+                 END;
+
+    OnNextRecord=VAR
+                   PhysInvtOrderHeaderFunc_LC@5079201 : Codeunit 5138724;
+                 BEGIN
+                   // beterna CLI 01.08.19...
+                   // EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                   EXIT(PhysInvtOrderHeaderFunc_LC.FindNextAllowedRec_FN(Rec,Steps));
+                   // ...beterna CLI 01.08.19
+                 END;
+
     ActionList=ACTIONS
     {
+      { 5079200 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventurterminverwaltung;
+                                 ENU=Phys. Inventory Management];
+                      RunObject=Page 5407531;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DataEntry;
+                      PromotedCategory=Process }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903115606;1 ;Action    ;
@@ -111,6 +148,11 @@
   {
 
     BEGIN
+    {
+      Fashion INV
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005351) ⁿbernommen
+      beterna CLI 01.08.19 Code-Isolierung: Funktionsaufrufe angepasst
+    }
     END.
   }
 }

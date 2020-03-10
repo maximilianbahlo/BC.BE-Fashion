@@ -1,0 +1,717 @@
+﻿OBJECT Codeunit 142072 UT PAG SWS46
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1140003 : Codeunit 130000;
+      LibraryERM@1140005 : Codeunit 131300;
+      LibraryJournals@1140002 : Codeunit 131306;
+      LibraryPurchase@1140001 : Codeunit 130512;
+      LibrarySales@1140000 : Codeunit 130509;
+      LibraryUTUtility@114000 : Codeunit 131008;
+      LibraryRandom@1140004 : Codeunit 130440;
+      LibraryVariableStorage@1150000 : Codeunit 131004;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnNewRecordCashReceiptJournal@114000();
+    VAR
+      GenJournalLine@114006 : Record 81;
+      GenJournalBatch@114007 : Record 232;
+      GenJournalTemplate@114000 : Record 80;
+      CashReceiptJournal@114001 : TestPage 255;
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Validate OnNewRecord Trigger of Page ID - 255 Cash Receipt Journal.
+      // [GIVEN] Gen. Journal Batch "X" with in "Cash Receipts" template
+      CreateGeneralJournalBatch(GenJournalBatch,GenJournalTemplate.Type::"Cash Receipts");
+      CashReceiptJournal.OPENEDIT;
+
+      // [WHEN] "X" is set in Cash Receipt Journal
+      CashReceiptJournal.CurrentJnlBatchName.SETVALUE(GenJournalBatch.Name);
+
+      // [THEN] Default value of Document Type and Account Type on Page Cash Receipt Journal is Payment and Customer respectively.
+      CashReceiptJournal."Document Type".ASSERTEQUALS(GenJournalLine."Document Type"::Payment);
+      CashReceiptJournal."Document Type".ASSERTEQUALS(GenJournalLine."Account Type"::Customer);
+      CashReceiptJournal.CLOSE;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxAgeDaysCashReceiptJournal@114002();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PMTDiscount';
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Age Days on Cash Receipt Journal FactBox is updated according to Posting Date on Customer Ledger Entry.
+      UpdateInfoBoxPaymentJournal(CALCDATE('<-CM>',WORKDATE),0D,0D,0,FactBoxFieldValue::AgeDays);  // Posting Date of Customer Ledger Entry Less than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxPaymDiscDaysCashReceiptJournal@114039();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PMTDiscount';
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Payment Discount Days on Cash Receipt Journal FactBox is updated according to Payment Discount Date on Customer Ledger Entry.
+      UpdateInfoBoxPaymentJournal(WORKDATE,CALCDATE('<+CM>',WORKDATE),0D,0,FactBoxFieldValue::PaymDiscDays);  // Posting Date - WORKDATE and Payment Discount Date of Customer Ledger Entry greater than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxDueDaysCashReceiptJournal@114040();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PMTDiscount';
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Due Days on Cash Receipt Journal FactBox is updated according to Due Date on Customer Ledger Entry.
+      UpdateInfoBoxCashReceiptJournal(WORKDATE,0D,CALCDATE('<+CM>',WORKDATE),0,FactBoxFieldValue::DueDays);  // Posting Date - WORKDATE and Due Date of Customer Ledger Entry greater than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxPMTDiscountCashReceiptJournal@114032();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PMTDiscount';
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Payment Discount on Cash Receipt Journal FactBox is updated according to Remaining Payment Discount Possible on Customer Ledger Entry.
+      UpdateInfoBoxCashReceiptJournal(WORKDATE,0D,0D,1,FactBoxFieldValue::PMTDiscount);  // Posting Date - WORKDATE and Remaining Payment Discount Possible is not zero on Customer Ledger Entry.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnNewRecordPaymentJournal@114072();
+    VAR
+      GenJournalLine@114003 : Record 81;
+      GenJournalBatch@114006 : Record 232;
+      GenJournalTemplate@114000 : Record 80;
+      PaymentJournal@114001 : TestPage 256;
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO] Validate OnNewRecord Trigger of Page ID - 256 Payment Journal.
+      // [GIVEN] Gen. Journal Batch "X" with in "Payments" template
+      CreateGeneralJournalBatch(GenJournalBatch,GenJournalTemplate.Type::Payments);
+      PaymentJournal.OPENEDIT;
+
+      // [WHEN] "X" is set in Payment Journal
+      PaymentJournal.CurrentJnlBatchName.SETVALUE(GenJournalBatch.Name);
+
+      // [THEN] Default value of Document Type and Account Type on Page Payment Journal is Payment and Vendor respectively.
+      PaymentJournal."Document Type".ASSERTEQUALS(GenJournalLine."Document Type"::Payment);
+      PaymentJournal."Account Type".ASSERTEQUALS(GenJournalLine."Account Type"::Vendor);
+      PaymentJournal.CLOSE;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxAgeDaysPaymentJournal@114031();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PmtDiscount';
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO] Age Days on Payment Journal FactBox is updated according to Posting Date on Vendor Ledger Entry.
+      UpdateInfoBoxPaymentJournal(CALCDATE('<-CM>',WORKDATE),0D,0D,0,FactBoxFieldValue::AgeDays);  // Posting Date of Vendor Ledger Entry Less than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxPaymDiscDaysPaymentJournal@114030();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PmtDiscount';
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO] Payment Discount Days on Payment Journal FactBox is updated according to Payment Discount Date on Vendor Ledger Entry.
+      UpdateInfoBoxPaymentJournal(WORKDATE,CALCDATE('<+CM>',WORKDATE),0D,0,FactBoxFieldValue::PaymDiscDays);  // Posting Date - WORKDATE and Payment Discount Date of Vendor Ledger Entry greater than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxDueDaysPaymentJournal@114029();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PmtDiscount';
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO] Due Days on Payment Journal FactBox is updated according to Payment Discount Date on Vendor Ledger Entry.
+      UpdateInfoBoxPaymentJournal(WORKDATE,0D,CALCDATE('<+CM>',WORKDATE),0,FactBoxFieldValue::DueDays);  // Posting Date - WORKDATE and Due Date of Vendor Ledger Entry greater than Payment Journal Posting Date.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE UpdateInfoBoxPmtDiscountPaymentJournal@114060();
+    VAR
+      FactBoxFieldValue@114000 : 'AgeDays,PaymDiscDays,DueDays,PmtDiscount';
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO] Payment Discount on Payment Journal FactBox is updated according to Remaining Payment Discount Possible on Vendor Ledger Entry.
+      UpdateInfoBoxPaymentJournal(WORKDATE,0D,0D,1,FactBoxFieldValue::PmtDiscount);  // Posting Date - WORKDATE and Remaining Payment Discount Possible is 1 on Vendor Ledger Entry.
+    END;
+
+    [Test]
+    PROCEDURE UpdateInfoBoxAmountsCashReceiptJournalCustomer@1140008();
+    VAR
+      GenJournalLine@1140000 : Record 81;
+      GenJournalTemplate@1140002 : Record 80;
+      CustLedgerEntry@1140004 : Record 21;
+      InvoiceNo@1140001 : Code[20];
+      CustomerNo@1140003 : Code[20];
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO 364296] Calclulate Payment and Remaining After Payment amounts in "Cash Receipt Journal FactBox" when Customer as Account
+      // [GIVEN] Posted Invoice "I" with Amount "X" for Customer "C"
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      InvoiceNo := PostGenJournalInvoice(GenJournalLine."Account Type"::Customer,CustomerNo,LibraryRandom.RandDec(100,2));
+      FindCustomerLedgerEntry(InvoiceNo,CustomerNo,CustLedgerEntry);
+
+      // [GIVEN] Cash Receipt Journal "J" with "C" in "Account No."
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::"Cash Receipts");
+      CustLedgerEntry.CALCFIELDS(Amount);
+      UpdateGenJournalLineAmountAndAccount(
+        GenJournalLine,-CustLedgerEntry.Amount,GenJournalLine."Account Type"::Customer,CustomerNo);
+
+      // [WHEN] "I" is applied to "J"
+      UpdateAppliesToDocCashReceiptJournal(CustLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // [THEN] "Payment" = -"X" and "Remaining After Payment" = 0 in "Cash Receipt Journal Fact Box"
+      VerifyPaymentAmountsCashReceiptJournal(GenJournalLine,-GenJournalLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE UpdateInfoBoxAmountsPaymentJournalVendor@1140009();
+    VAR
+      GenJournalLine@1140001 : Record 81;
+      GenJournalTemplate@1140002 : Record 80;
+      VendorLedgerEntry@1140004 : Record 25;
+      InvoiceNo@1140000 : Code[20];
+      VendorNo@1140003 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO 364296] Calclulate Payment and Remaining After Payment amounts in "Payment Journal FactBox" when Vendor as Account
+      // [GIVEN] Posted Invoice "I" with Amount "X" for Vendor "V"
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      InvoiceNo := PostGenJournalInvoice(GenJournalLine."Account Type"::Vendor,VendorNo,-LibraryRandom.RandDec(100,2));
+      FindVendorLedgerEntry(InvoiceNo,VendorNo,VendorLedgerEntry);
+
+      // [GIVEN] Payment Journal "J" with "V" in "Account No."
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::Payments);
+      VendorLedgerEntry.CALCFIELDS(Amount);
+      UpdateGenJournalLineAmountAndAccount(
+        GenJournalLine,-VendorLedgerEntry.Amount,GenJournalLine."Account Type"::Vendor,VendorNo);
+
+      // [WHEN] "I" is applied to "J"
+      UpdateAppliesToDocPaymentJournal(VendorLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // [THEN] "Payment" = -"X" and "Remaining After Payment" = 0 in Payment Journal Fact Box"
+      VerifyPaymentAmountsPaymentJournal(GenJournalLine,-GenJournalLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE UpdateInfoBoxAmountsCashReceiptJournalCustomerAsBalance@1140004();
+    VAR
+      GenJournalLine@1140000 : Record 81;
+      GenJournalTemplate@1140002 : Record 80;
+      CustLedgerEntry@1140004 : Record 21;
+      InvoiceNo@1140001 : Code[20];
+      CustomerNo@1140003 : Code[20];
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO 364296] Calclulate Payment and Remaining After Payment amounts in "Cash Receipt Journal FactBox" when Customer as Balance Account
+      // [GIVEN] Posted Invoice "I" with Amount "X" for Customer "C"
+      CustomerNo := LibrarySales.CreateCustomerNo;
+      InvoiceNo := PostGenJournalInvoice(GenJournalLine."Account Type"::Customer,CustomerNo,LibraryRandom.RandDec(100,2));
+      FindCustomerLedgerEntry(InvoiceNo,CustomerNo,CustLedgerEntry);
+
+      // [GIVEN] Cash Receipt Journal "J" with "C" in "Bal. Account No."
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::"Cash Receipts");
+      CustLedgerEntry.CALCFIELDS(Amount);
+      UpdateGenJournalLineAmountAndBalAccount(
+        GenJournalLine,CustLedgerEntry.Amount,GenJournalLine."Bal. Account Type"::Customer,CustomerNo);
+
+      // [WHEN] "I" is applied to "J"
+      UpdateAppliesToDocCashReceiptJournal(CustLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // [THEN] "Payment" = "X" and "Remaining After Payment" = 0 in "Cash Receipt Journal Fact Box"
+      VerifyPaymentAmountsCashReceiptJournal(GenJournalLine,GenJournalLine.Amount);
+    END;
+
+    [Test]
+    PROCEDURE UpdateInfoBoxAmountsPaymentJournalVendorAsBalance@1140001();
+    VAR
+      GenJournalLine@1140001 : Record 81;
+      GenJournalTemplate@1140002 : Record 80;
+      VendorLedgerEntry@1140004 : Record 25;
+      InvoiceNo@1140000 : Code[20];
+      VendorNo@1140003 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO 364296] Calclulate Payment and Remaining After Payment amounts in "Payment Journal FactBox" when Vendor as Balance Account
+      // [GIVEN] Posted Invoice "I" with Amount "X" for Vendor "V"
+      VendorNo := LibraryPurchase.CreateVendorNo;
+      InvoiceNo := PostGenJournalInvoice(GenJournalLine."Account Type"::Vendor,VendorNo,-LibraryRandom.RandDec(100,2));
+      FindVendorLedgerEntry(InvoiceNo,VendorNo,VendorLedgerEntry);
+      // [GIVEN] Payment Journal "J" with "V" in "Bal. Account No."
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::Payments);
+      VendorLedgerEntry.CALCFIELDS(Amount);
+      UpdateGenJournalLineAmountAndBalAccount(
+        GenJournalLine,VendorLedgerEntry.Amount,GenJournalLine."Bal. Account Type"::Vendor,VendorNo);
+
+      // [WHEN] "I" is applied to "J"
+      UpdateAppliesToDocPaymentJournal(VendorLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // [THEN] "Payment" = "X" and "Remaining After Payment" = 0 in "Payment Journal Fact Box"
+      VerifyPaymentAmountsPaymentJournal(GenJournalLine,GenJournalLine.Amount);
+    END;
+
+    [Test]
+    [HandlerFunctions(TemplateSelectHandler)]
+    PROCEDURE PaymentJournalInfoBoxForPaymentAndRefund@1150000();
+    VAR
+      GenJournalTemplate@1150001 : Record 80;
+      GenJournalLine@1150000 : Record 81;
+      PaymentJournal@1150002 : TestPage 256;
+      PaymentAmount@1150003 : Decimal;
+      RefundAmount@1150004 : Decimal;
+      BalanceLCYPmt@1150006 : Decimal;
+      BalanceLCYRefund@1150005 : Decimal;
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO 381522] Show correct "Totals" values when both payment and refund records in Payment Journal
+
+      // [GIVEN] Gen. Journal Line of "Document Type" = Payment, Amount = 300 and "Balance (LCY)" = 30
+      // [GIVEN] Gen. Journal Line of "Document Type" = Refund, Amount = -100 and "Balance (LCY)" = 10
+      PaymentAmount := LibraryRandom.RandDec(10,2);
+      RefundAmount := -LibraryRandom.RandDec(10,2);
+      BalanceLCYPmt := LibraryRandom.RandDec(10,2);
+      BalanceLCYRefund := LibraryRandom.RandDec(10,2);
+
+      GenJournalLine."Account Type" := GenJournalLine."Account Type"::Vendor;
+      GenJournalLine."Account No." := LibraryPurchase.CreateVendorNo;
+      CreatePaymentAndRefund(
+        GenJournalLine,PaymentAmount,RefundAmount,BalanceLCYPmt,BalanceLCYRefund,GenJournalTemplate.Type::Payments);
+
+      // [WHEN] Open Payment Journal page
+      LibraryVariableStorage.Enqueue(GenJournalLine."Journal Template Name");
+      OpenPaymentJournal(PaymentJournal,GenJournalLine."Journal Batch Name");
+
+      // [THEN] Payment Journal FactBox Payments = -200, Payment = -300, Total Balance = 40
+      PaymentJournal."Payment Journal FactBox".TotalPayment.ASSERTEQUALS(-PaymentAmount - RefundAmount);
+      PaymentJournal."Payment Journal FactBox".TotalBalance.ASSERTEQUALS(BalanceLCYPmt + BalanceLCYRefund);
+      PaymentJournal."Payment Journal FactBox".PaymentAmt.ASSERTEQUALS(-PaymentAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(TemplateSelectHandler)]
+    PROCEDURE CashReceipJournalInfoBoxForPaymentAndRefund@1150001();
+    VAR
+      GenJournalTemplate@1150004 : Record 80;
+      GenJournalLine@1150003 : Record 81;
+      CashReceiptJournal@1150002 : TestPage 255;
+      PaymentAmount@1150001 : Decimal;
+      RefundAmount@1150000 : Decimal;
+      BalanceLCYPmt@1150005 : Decimal;
+      BalanceLCYRefund@1150006 : Decimal;
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO 381522] Show correct "Totals" values when both payment and refund records in Cash receipt Journal
+
+      // [GIVEN] Gen. Journal Line of "Document Type" = Payment, Amount = -300 and "Balance (LCY)" = 30
+      // [GIVEN] Gen. Journal Line of "Document Type" = Refund, Amount = 100 and "Balance (LCY)" = 10
+      PaymentAmount := -LibraryRandom.RandDec(10,2);
+      RefundAmount := LibraryRandom.RandDec(10,2);
+      BalanceLCYPmt := LibraryRandom.RandDec(10,2);
+      BalanceLCYRefund := LibraryRandom.RandDec(10,2);
+
+      GenJournalLine."Account Type" := GenJournalLine."Account Type"::Customer;
+      GenJournalLine."Account No." := LibrarySales.CreateCustomerNo;
+      CreatePaymentAndRefund(
+        GenJournalLine,PaymentAmount,RefundAmount,BalanceLCYPmt,BalanceLCYRefund,GenJournalTemplate.Type::"Cash Receipts");
+
+      // [WHEN] Open Cash Receipt Journal page
+      LibraryVariableStorage.Enqueue(GenJournalLine."Journal Template Name");
+      OpenCashReceiptJournal(CashReceiptJournal,GenJournalLine."Journal Batch Name");
+
+      // [THEN] Cash Receipt Journal FactBox Payments = 200, Payment = 300, Total Balance = 40
+      CashReceiptJournal."Cash Receipt Journal FactBox".TotalPayment.ASSERTEQUALS(-PaymentAmount - RefundAmount);
+      CashReceiptJournal."Cash Receipt Journal FactBox".TotalBalance.ASSERTEQUALS(BalanceLCYPmt + BalanceLCYRefund);
+      CashReceiptJournal."Cash Receipt Journal FactBox".PaymentAmt.ASSERTEQUALS(-PaymentAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(TemplateSelectHandler)]
+    PROCEDURE BalancePaymentJournalInfoBoxForPaymentAndRefund@1150003();
+    VAR
+      GenJournalTemplate@1150001 : Record 80;
+      GenJournalLine@1150000 : Record 81;
+      PaymentJournal@1150002 : TestPage 256;
+      PaymentAmount@1150003 : Decimal;
+      RefundAmount@1150004 : Decimal;
+      BalanceLCYPmt@1150006 : Decimal;
+      BalanceLCYRefund@1150005 : Decimal;
+    BEGIN
+      // [FEATURE] [Payment Journal]
+      // [SCENARIO 381522] Show correct "Totals" values when both payment and refund records as Balance in Payment Journal
+
+      // [GIVEN] Gen. Journal Line of "Document Type" = Payment, Amount = 300 and "Balance (LCY)" = 30
+      // [GIVEN] Gen. Journal Line of "Document Type" = Refund, Amount = -100 and "Balance (LCY)" = 10
+      PaymentAmount := LibraryRandom.RandDec(10,2);
+      RefundAmount := -LibraryRandom.RandDec(10,2);
+      BalanceLCYPmt := LibraryRandom.RandDec(10,2);
+      BalanceLCYRefund := LibraryRandom.RandDec(10,2);
+
+      // [GIVEN] Vendor as Balance Account in Payment Journal
+      GenJournalLine."Bal. Account Type" := GenJournalLine."Bal. Account Type"::Vendor;
+      GenJournalLine."Bal. Account No." := LibraryPurchase.CreateVendorNo;
+      CreatePaymentAndRefundOnBalAccount(
+        GenJournalLine,PaymentAmount,RefundAmount,BalanceLCYPmt,BalanceLCYRefund,GenJournalTemplate.Type::Payments);
+
+      // [WHEN] Open Payment Journal page
+      LibraryVariableStorage.Enqueue(GenJournalLine."Journal Template Name");
+      OpenPaymentJournal(PaymentJournal,GenJournalLine."Journal Batch Name");
+
+      // [THEN] Payment Journal FactBox Payments = -200, Payment = -300, Total Balance = 40
+      PaymentJournal."Payment Journal FactBox".TotalPayment.ASSERTEQUALS(PaymentAmount + RefundAmount);
+      PaymentJournal."Payment Journal FactBox".TotalBalance.ASSERTEQUALS(BalanceLCYPmt + BalanceLCYRefund);
+      PaymentJournal."Payment Journal FactBox".PaymentAmt.ASSERTEQUALS(PaymentAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(TemplateSelectHandler)]
+    PROCEDURE BalanceCashReceipJournalInfoBoxForPaymentAndRefund@1150005();
+    VAR
+      GenJournalTemplate@1150004 : Record 80;
+      GenJournalLine@1150003 : Record 81;
+      CashReceiptJournal@1150002 : TestPage 255;
+      PaymentAmount@1150001 : Decimal;
+      RefundAmount@1150000 : Decimal;
+      BalanceLCYPmt@1150005 : Decimal;
+      BalanceLCYRefund@1150006 : Decimal;
+    BEGIN
+      // [FEATURE] [Cash Receipt Journal]
+      // [SCENARIO 381522] Show correct "Totals" values when both payment and refund records as Balance in Cash receipt Journal
+
+      // [GIVEN] Gen. Journal Line of "Document Type" = Payment, Amount = -300 and "Balance (LCY)" = 30
+      // [GIVEN] Gen. Journal Line of "Document Type" = Refund, Amount = 100 and "Balance (LCY)" = 10
+      PaymentAmount := -LibraryRandom.RandDec(10,2);
+      RefundAmount := LibraryRandom.RandDec(10,2);
+      BalanceLCYPmt := LibraryRandom.RandDec(10,2);
+      BalanceLCYRefund := LibraryRandom.RandDec(10,2);
+
+      // [GIVEN] Customer as Balance Account in Cash Receipt Journal
+      GenJournalLine."Bal. Account Type" := GenJournalLine."Account Type"::Customer;
+      GenJournalLine."Bal. Account No." := LibrarySales.CreateCustomerNo;
+      CreatePaymentAndRefundOnBalAccount(
+        GenJournalLine,PaymentAmount,RefundAmount,BalanceLCYPmt,BalanceLCYRefund,GenJournalTemplate.Type::"Cash Receipts");
+
+      // [WHEN] Open Cash Receipt Journal page
+      LibraryVariableStorage.Enqueue(GenJournalLine."Journal Template Name");
+      OpenCashReceiptJournal(CashReceiptJournal,GenJournalLine."Journal Batch Name");
+
+      // [THEN] Cash Receipt Journal FactBox Payments = 200, Payment = 300, Total Balance = 40
+      CashReceiptJournal."Cash Receipt Journal FactBox".TotalPayment.ASSERTEQUALS(PaymentAmount + RefundAmount);
+      CashReceiptJournal."Cash Receipt Journal FactBox".TotalBalance.ASSERTEQUALS(BalanceLCYPmt + BalanceLCYRefund);
+      CashReceiptJournal."Cash Receipt Journal FactBox".PaymentAmt.ASSERTEQUALS(PaymentAmount);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalBatch@114016(VAR GenJournalBatch@114002 : Record 232;Type@114000 : Option);
+    VAR
+      GenJournalTemplate@114001 : Record 80;
+    BEGIN
+      GenJournalTemplate.SETRANGE(Type,Type);
+      GenJournalTemplate.FINDFIRST;
+
+      GenJournalBatch."Journal Template Name" := GenJournalTemplate.Name;
+      GenJournalBatch.Name := LibraryUTUtility.GetNewCode10;
+      GenJournalBatch.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalLine@114027(VAR GenJournalLine@114000 : Record 81;Type@114002 : Option);
+    VAR
+      GenJournalBatch@114001 : Record 232;
+    BEGIN
+      CreateGeneralJournalBatch(GenJournalBatch,Type);
+      GenJournalLine."Journal Template Name" := GenJournalBatch."Journal Template Name";
+      GenJournalLine."Journal Batch Name" := GenJournalBatch.Name;
+      GenJournalLine."Line No." := 1;
+      GenJournalLine."Document Type" := GenJournalLine."Document Type"::Payment;
+      GenJournalLine."Document No." := LibraryUTUtility.GetNewCode;
+      GenJournalLine."Posting Date" := WORKDATE;
+      GenJournalLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerLedgerEntry@114008(VAR CustLedgerEntry@114002 : Record 21;AppliesToDocNo@114000 : Code[20];PostingDate@114008 : Date;PmtDiscountDate@114007 : Date;DueDate@114006 : Date;RemainingPmtDiscPossible@114005 : Decimal);
+    VAR
+      CustLedgerEntry2@114001 : Record 21;
+    BEGIN
+      CustLedgerEntry2.FINDLAST;
+      CustLedgerEntry."Entry No." := CustLedgerEntry2."Entry No." + 1;
+      CustLedgerEntry."Document No." := LibraryUTUtility.GetNewCode;
+      CustLedgerEntry."Document Type" := CustLedgerEntry."Document Type"::Payment;
+      CustLedgerEntry."Customer No." := LibraryUTUtility.GetNewCode;
+      CustLedgerEntry."Applies-to Doc. No." := AppliesToDocNo;
+      CustLedgerEntry."Applies-to Doc. Type" := CustLedgerEntry."Applies-to Doc. Type"::Payment;
+      CustLedgerEntry."Posting Date" := PostingDate;
+      CustLedgerEntry."Pmt. Discount Date" := PmtDiscountDate;
+      CustLedgerEntry."Due Date" := DueDate;
+      CustLedgerEntry."Remaining Pmt. Disc. Possible" := RemainingPmtDiscPossible;
+      CustLedgerEntry.INSERT;
+    END;
+
+    PROCEDURE CreateVendorLedgerEntry@114009(VAR VendorLedgerEntry@114003 : Record 25;AppliesToDocNo@114002 : Code[20];PostingDate@114001 : Date;PmtDiscountDate@114005 : Date;DueDate@114006 : Date;RemainingPmtDiscPossible@114007 : Decimal);
+    VAR
+      VendorLedgerEntry2@114000 : Record 25;
+    BEGIN
+      VendorLedgerEntry2.FINDLAST;
+      VendorLedgerEntry."Entry No." := VendorLedgerEntry2."Entry No." + 1;
+      VendorLedgerEntry."Document No." := LibraryUTUtility.GetNewCode;
+      VendorLedgerEntry."Document Type" := VendorLedgerEntry."Document Type"::Payment;
+      VendorLedgerEntry."Applies-to Doc. No." := AppliesToDocNo;
+      VendorLedgerEntry."Vendor No." := LibraryUTUtility.GetNewCode;
+      VendorLedgerEntry."Applies-to Doc. Type" := VendorLedgerEntry."Applies-to Doc. Type"::Payment;
+      VendorLedgerEntry."Posting Date" := PostingDate;
+      VendorLedgerEntry."Pmt. Discount Date" := PmtDiscountDate;
+      VendorLedgerEntry."Due Date" := DueDate;
+      VendorLedgerEntry."Remaining Pmt. Disc. Possible" := RemainingPmtDiscPossible;
+      VendorLedgerEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreatePaymentAndRefund@1150002(VAR GenJournalLine@1150007 : Record 81;PaymentAmount@1150001 : Decimal;RefundAmount@1150000 : Decimal;BalanceLCYPmt@1150003 : Decimal;BalanceLCYRefund@1150004 : Decimal;DocumentType@1150002 : Option);
+    VAR
+      GenJournalBatch@1150005 : Record 232;
+    BEGIN
+      LibraryJournals.CreateGenJournalBatchWithType(GenJournalBatch,DocumentType);
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+        GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type",GenJournalLine."Account No.",
+        GenJournalLine."Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,PaymentAmount);
+      GenJournalLine.VALIDATE("Balance (LCY)",BalanceLCYPmt);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+        GenJournalLine."Document Type"::Refund,GenJournalLine."Account Type",GenJournalLine."Account No.",
+        GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",RefundAmount);
+      GenJournalLine.VALIDATE("Balance (LCY)",BalanceLCYRefund);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePaymentAndRefundOnBalAccount@1150004(VAR GenJournalLine@1150007 : Record 81;PaymentAmount@1150001 : Decimal;RefundAmount@1150000 : Decimal;BalanceLCYPmt@1150003 : Decimal;BalanceLCYRefund@1150004 : Decimal;DocumentType@1150002 : Option);
+    VAR
+      GenJournalBatch@1150005 : Record 232;
+    BEGIN
+      LibraryJournals.CreateGenJournalBatchWithType(GenJournalBatch,DocumentType);
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+        GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,
+        GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",PaymentAmount);
+      GenJournalLine.VALIDATE("Balance (LCY)",BalanceLCYPmt);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+        GenJournalLine."Document Type"::Refund,GenJournalLine."Account Type",GenJournalLine."Account No.",
+        GenJournalLine."Bal. Account Type",GenJournalLine."Bal. Account No.",RefundAmount);
+      GenJournalLine.VALIDATE("Balance (LCY)",BalanceLCYRefund);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE FindCustomerLedgerEntry@1140015(DocumentNo@1140001 : Code[20];CustomerNo@1140002 : Code[20];VAR CustLedgerEntry@1140000 : Record 21);
+    BEGIN
+      CustLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      CustLedgerEntry.SETRANGE("Customer No.",CustomerNo);
+      CustLedgerEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindVendorLedgerEntry@1140016(DocumentNo@1140002 : Code[20];VendorNo@1140001 : Code[20];VAR VendorLedgerEntry@1140000 : Record 25);
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      VendorLedgerEntry.SETRANGE("Vendor No.",VendorNo);
+      VendorLedgerEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE OpenCashReceiptJournal@114019(VAR CashReceiptJournal@114000 : TestPage 255;JournalBatchName@114001 : Code[10]);
+    BEGIN
+      CashReceiptJournal.OPENEDIT;
+      CashReceiptJournal.CurrentJnlBatchName.SETVALUE(JournalBatchName);
+    END;
+
+    LOCAL PROCEDURE OpenPaymentJournal@114001(VAR PaymentJournal@114001 : TestPage 256;JournalBatchName@114000 : Code[10]);
+    BEGIN
+      PaymentJournal.OPENEDIT;
+      PaymentJournal.CurrentJnlBatchName.SETVALUE(JournalBatchName);
+    END;
+
+    LOCAL PROCEDURE PostGenJournalInvoice@1140000(AccountType@1140000 : Option;AccountNo@1140001 : Code[20];Amount@1140003 : Decimal) : Code[20];
+    VAR
+      GenJournalLine@1140002 : Record 81;
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,AccountType,AccountNo,Amount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      EXIT(GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE UpdateAppliesToDocCashReceiptJournal@114059(CustLedgerEntry@114002 : Record 21;JournalBatchName@114000 : Code[10]);
+    VAR
+      CashReceiptJournal@114001 : TestPage 255;
+    BEGIN
+      OpenCashReceiptJournal(CashReceiptJournal,JournalBatchName);
+      CashReceiptJournal."Applies-to Doc. Type".SETVALUE(CustLedgerEntry."Document Type");
+      CashReceiptJournal."Applies-to Doc. No.".SETVALUE(CustLedgerEntry."Document No.");
+      CashReceiptJournal.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE UpdateAppliesToDocPaymentJournal@114006(VendorLedgerEntry@114002 : Record 25;JournalBatchName@114000 : Code[10]);
+    VAR
+      PaymentJournal@114001 : TestPage 256;
+    BEGIN
+      OpenPaymentJournal(PaymentJournal,JournalBatchName);
+      PaymentJournal."Posting Date".SETVALUE(WORKDATE);
+      PaymentJournal."Applies-to Doc. Type".SETVALUE(VendorLedgerEntry."Document Type");
+      PaymentJournal.AppliesToDocNo.SETVALUE(VendorLedgerEntry."Document No.");
+      PaymentJournal.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE UpdateGenJournalLineAmountAndAccount@1140005(VAR GenJournalLine@1140000 : Record 81;NewAmount@1140001 : Decimal;AccountType@1140002 : Option;AccountNo@1140003 : Code[20]);
+    BEGIN
+      GenJournalLine.VALIDATE(Amount,NewAmount);
+      GenJournalLine.VALIDATE("Account Type",AccountType);
+      GenJournalLine.VALIDATE("Account No.",AccountNo);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGenJournalLineAmountAndBalAccount@1140007(VAR GenJournalLine@1140000 : Record 81;NewAmount@1140001 : Decimal;BalAccountType@1140002 : Option;BalAccountNo@1140003 : Code[20]);
+    BEGIN
+      GenJournalLine.VALIDATE(Amount,NewAmount);
+      GenJournalLine.VALIDATE("Bal. Account Type",BalAccountType);
+      GenJournalLine.VALIDATE("Bal. Account No.",BalAccountNo);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateInfoBoxCashReceiptJournal@114056(PostingDate@114009 : Date;PmtDiscountDate@114008 : Date;DueDate@114007 : Date;RemainingPMTDiscPossible@114005 : Decimal;FactBoxFieldValue@114002 : Option);
+    VAR
+      CustLedgerEntry@114001 : Record 21;
+      GenJournalLine@114003 : Record 81;
+      GenJournalTemplate@114000 : Record 80;
+    BEGIN
+      // Create Cash Receipt Journal.
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::"Cash Receipts");
+      CreateCustomerLedgerEntry(CustLedgerEntry,GenJournalLine."Document No.",PostingDate,PmtDiscountDate,DueDate,RemainingPMTDiscPossible);
+
+      // Exercise: Open and Update Applies To Document Type and Applies to Document No on Cash Receipt Journal.
+      UpdateAppliesToDocCashReceiptJournal(CustLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // Verify: Verify various fields on Cash Receipt Journal FactBox Page.
+      VerifyCashReceiptJournal(GenJournalLine,CustLedgerEntry,FactBoxFieldValue);
+    END;
+
+    LOCAL PROCEDURE UpdateInfoBoxPaymentJournal@114047(PostingDate@114008 : Date;PmtDiscountDate@114007 : Date;DueDate@114005 : Date;RemainingPmtDiscPossible@114002 : Decimal;FactBoxFieldValue@114000 : Option);
+    VAR
+      VendorLedgerEntry@114001 : Record 25;
+      GenJournalLine@114003 : Record 81;
+      GenJournalTemplate@114004 : Record 80;
+    BEGIN
+      // Create Payment Journal.
+      CreateGeneralJournalLine(GenJournalLine,GenJournalTemplate.Type::Payments);
+      CreateVendorLedgerEntry(VendorLedgerEntry,GenJournalLine."Document No.",PostingDate,PmtDiscountDate,DueDate,RemainingPmtDiscPossible);
+
+      // Exercise: Open and Update Applies To Document Type and Applies to Document No on Payment Journal.
+      UpdateAppliesToDocPaymentJournal(VendorLedgerEntry,GenJournalLine."Journal Batch Name");
+
+      // Verify: Verify various fields on Payment Journal FactBox.
+      VerifyPaymentJournal(GenJournalLine,VendorLedgerEntry,FactBoxFieldValue);
+    END;
+
+    LOCAL PROCEDURE VerifyCashReceiptJournal@114007(GenJournalLine@114003 : Record 81;CustLedgerEntry@114004 : Record 21;FactBox@114000 : Option);
+    VAR
+      CashReceiptJournal@114002 : TestPage 255;
+      FactBoxField@114001 : 'AgeDays,PaymDiscDays,DueDays,PMTDiscount';
+    BEGIN
+      OpenCashReceiptJournal(CashReceiptJournal,GenJournalLine."Journal Batch Name");
+      CASE FactBox OF
+        FactBoxField::AgeDays:
+          CashReceiptJournal."Cash Receipt Journal FactBox".AgeDays.ASSERTEQUALS(GenJournalLine."Posting Date" - CustLedgerEntry."Posting Date");
+        FactBoxField::PaymDiscDays:
+          CashReceiptJournal."Cash Receipt Journal FactBox".PaymDiscDays.ASSERTEQUALS(CustLedgerEntry."Pmt. Discount Date" - GenJournalLine."Posting Date");
+        FactBoxField::DueDays:
+          CashReceiptJournal."Cash Receipt Journal FactBox".DueDays.ASSERTEQUALS(CustLedgerEntry."Due Date" - GenJournalLine."Posting Date");
+        FactBoxField::PMTDiscount:
+          CashReceiptJournal."Cash Receipt Journal FactBox".PMTDiscount.ASSERTEQUALS(CustLedgerEntry."Remaining Pmt. Disc. Possible");
+      END;
+      CashReceiptJournal.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyPaymentJournal@114035(GenJournalLine@114003 : Record 81;VendorLedgerEntry@114004 : Record 25;FactBox@114000 : Option);
+    VAR
+      PaymentJournal@114002 : TestPage 256;
+      FactBoxField@114001 : 'AgeDays,PaymDiscDays,DueDays,PmtDiscount';
+    BEGIN
+      OpenPaymentJournal(PaymentJournal,GenJournalLine."Journal Batch Name");
+      CASE FactBox OF
+        FactBoxField::AgeDays:
+          PaymentJournal."Payment Journal FactBox".AgeDays.ASSERTEQUALS(GenJournalLine."Posting Date" - VendorLedgerEntry."Posting Date");
+        FactBoxField::PaymDiscDays:
+          PaymentJournal."Payment Journal FactBox".PaymDiscDays.ASSERTEQUALS(VendorLedgerEntry."Pmt. Discount Date" - GenJournalLine."Posting Date");
+        FactBoxField::DueDays:
+          PaymentJournal."Payment Journal FactBox".DueDays.ASSERTEQUALS(VendorLedgerEntry."Due Date" - GenJournalLine."Posting Date");
+        FactBoxField::PmtDiscount:
+          PaymentJournal."Payment Journal FactBox".PmtDiscount.ASSERTEQUALS(-VendorLedgerEntry."Remaining Pmt. Disc. Possible");
+      END;
+      PaymentJournal.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyPaymentAmountsCashReceiptJournal@1140003(GenJournalLine@114003 : Record 81;PaymentAmount@1140000 : Decimal);
+    VAR
+      CashReceiptJournal@114002 : TestPage 255;
+    BEGIN
+      OpenCashReceiptJournal(CashReceiptJournal,GenJournalLine."Journal Batch Name");
+      Assert.AreNotEqual(0,GenJournalLine.Amount,GenJournalLine.FIELDCAPTION(Amount));
+      CashReceiptJournal."Cash Receipt Journal FactBox".PaymentAmt.ASSERTEQUALS(PaymentAmount);
+      Assert.AreEqual(
+        0,
+        CashReceiptJournal."Cash Receipt Journal FactBox".RemainAfterPaymentText.ASDECIMAL,
+        CashReceiptJournal."Cash Receipt Journal FactBox".RemainAfterPaymentText.CAPTION);
+      CashReceiptJournal.CLOSE;
+    END;
+
+    LOCAL PROCEDURE VerifyPaymentAmountsPaymentJournal@1140002(GenJournalLine@114003 : Record 81;PaymentAmount@1140000 : Decimal);
+    VAR
+      PaymentJournal@114002 : TestPage 256;
+    BEGIN
+      OpenPaymentJournal(PaymentJournal,GenJournalLine."Journal Batch Name");
+      Assert.AreNotEqual(0,GenJournalLine.Amount,GenJournalLine.FIELDCAPTION(Amount));
+      PaymentJournal."Payment Journal FactBox".PaymentAmt.ASSERTEQUALS(PaymentAmount);
+      Assert.AreEqual(
+        0,
+        PaymentJournal."Payment Journal FactBox".RemainAfterPayment.ASDECIMAL,
+        PaymentJournal."Payment Journal FactBox".RemainAfterPayment.CAPTION);
+      PaymentJournal.CLOSE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE TemplateSelectHandler@39(VAR GeneralJournalTemplateList@1000 : TestPage 250);
+    BEGIN
+      GeneralJournalTemplateList.FILTER.SETFILTER(Name,LibraryVariableStorage.DequeueText);
+      GeneralJournalTemplateList.OK.INVOKE;
+    END;
+
+    BEGIN
+    {
+      // [FEATURE] [UI]
+    }
+    END.
+  }
+}
+

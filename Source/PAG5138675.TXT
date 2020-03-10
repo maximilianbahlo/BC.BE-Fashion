@@ -1,0 +1,87 @@
+﻿OBJECT Page 5138675 Calculation List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kalkulation Übersicht;
+               ENU=Calculation List];
+    SourceTable=Table5138666;
+    PageType=List;
+    CardPageID=Calculation;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Calculation from Template" }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Calculation Templ. Descr." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Purchase Price" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Sales Price" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Gross Sales Price" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Margin }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

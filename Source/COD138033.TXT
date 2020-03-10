@@ -1,0 +1,402 @@
+﻿OBJECT Codeunit 138033 O365 Navigate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Navigate] [SMB]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1009 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibrarySmallBusiness@1000 : Codeunit 132213;
+      LibraryUtility@1010 : Codeunit 131000;
+      LibraryRandom@1006 : Codeunit 130440;
+      LibraryFiscalYear@1003 : Codeunit 131302;
+      LibrarySales@1004 : Codeunit 130509;
+      LibraryLowerPermissions@1012 : Codeunit 132217;
+      isInitialized@1001 : Boolean;
+      PostInvoice@1007 : Boolean;
+      DoNotShowPostedDocument@1008 : Boolean;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      SalesSetup@1001 : Record 311;
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      LibraryERMCountryData@1002 : Codeunit 131305;
+      InstructionMgt@1000 : Codeunit 1330;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Navigate");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      PostInvoice := TRUE;
+      DoNotShowPostedDocument := FALSE;
+
+      InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.QueryPostOnCloseCode);
+      InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.ShowPostedConfirmationMessageCode);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Navigate");
+
+      ClearTable(DATABASE::Resource);
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryERMCountryData.CreateVATData;
+
+      SalesSetup.GET;
+      SalesSetup."Stockout Warning" := FALSE;
+      SalesSetup.MODIFY;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Navigate");
+    END;
+
+    LOCAL PROCEDURE ClearTable@206(TableID@1000 : Integer);
+    VAR
+      Resource@1006 : Record 156;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      CASE TableID OF
+        DATABASE::Resource:
+          Resource.DELETEALL;
+      END;
+      LibraryLowerPermissions.SetO365Full;
+    END;
+
+    [Test]
+    [HandlerFunctions(HandleConfirmationDialog)]
+    PROCEDURE TestNavigatePageOpensPage@10();
+    VAR
+      SalesInvoiceHeader@1002 : Record 112;
+      PostedSalesInvoice@1001 : TestPage 132;
+      PostedSalesInvoices@1005 : TestPage 143;
+      Navigate@1003 : TestPage 344;
+      PreAssignedNo@1000 : Code[20];
+    BEGIN
+      Initialize;
+      PostSalesInvoice(PreAssignedNo);
+      PostedSalesInvoices.OPENVIEW;
+      SalesInvoiceHeader.SETFILTER("Pre-Assigned No.",PreAssignedNo);
+      SalesInvoiceHeader.FINDFIRST;
+      PostedSalesInvoices.GOTORECORD(SalesInvoiceHeader);
+
+      Navigate.TRAP;
+      PostedSalesInvoices.Navigate.INVOKE;
+
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+
+      PostedSalesInvoice.TRAP;
+      Navigate."No. of Records".DRILLDOWN;
+      Assert.AreEqual(PostedSalesInvoice."Pre-Assigned No.".VALUE,PreAssignedNo,'Wrong document was opened');
+      PostedSalesInvoice.CLOSE;
+
+      PostedSalesInvoice.TRAP;
+      Navigate.Show.INVOKE;
+      PostedSalesInvoice.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(HandleConfirmationDialog)]
+    PROCEDURE TestFindByDocument@8();
+    VAR
+      SalesInvoiceHeader@1002 : Record 112;
+      Navigate@1003 : TestPage 344;
+      PreAssignedNo@1000 : Code[20];
+    BEGIN
+      Initialize;
+
+      PostSalesInvoice(PreAssignedNo);
+
+      SalesInvoiceHeader.SETFILTER("Pre-Assigned No.",PreAssignedNo);
+      SalesInvoiceHeader.FINDFIRST;
+
+      Navigate.OPENVIEW;
+      Navigate.FindByItemReference.INVOKE;
+      Navigate.FindByDocument.INVOKE;
+
+      Navigate.DocNoFilter.VALUE(SalesInvoiceHeader."No.");
+      Navigate.Find.INVOKE;
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+
+      Navigate.DocNoFilter.VALUE('');
+      Navigate.PostingDateFilter.VALUE(FORMAT(SalesInvoiceHeader."Posting Date"));
+      Navigate.Find.INVOKE;
+
+      Assert.IsTrue(Navigate."No. of Records".ASINTEGER > 1,'At least two records should be shown');
+      Navigate.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(HandleConfirmationDialog)]
+    PROCEDURE TestFindByContact@5();
+    VAR
+      SalesInvoiceHeader@1005 : Record 112;
+      Navigate@1001 : TestPage 344;
+      PreAssignedNo@1000 : Code[20];
+      ContactType@1006 : ' ,Vendor,Customer';
+    BEGIN
+      Initialize;
+
+      LibraryVariableStorage.Enqueue(TRUE);
+
+      PostSalesInvoice(PreAssignedNo);
+
+      SalesInvoiceHeader.SETFILTER("Pre-Assigned No.",PreAssignedNo);
+      SalesInvoiceHeader.FINDFIRST;
+
+      Navigate.OPENVIEW;
+      Navigate.FindByBusinessContact.INVOKE;
+
+      Navigate.ContactType.SETVALUE(ContactType::Customer);
+      Navigate.ContactNo.SETVALUE(SalesInvoiceHeader."Sell-to Customer No.");
+      Navigate.Find.INVOKE;
+
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+      Navigate.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(HandleConfirmationDialog)]
+    PROCEDURE TestFindByVendor@21();
+    VAR
+      PurchInvHeader@1005 : Record 122;
+      Navigate@1001 : TestPage 344;
+      PostedPurchaseInvoice@1007 : TestPage 138;
+      PreAssignedNo@1000 : Code[20];
+      ContactType@1006 : ' ,Vendor,Customer';
+    BEGIN
+      Initialize;
+
+      PostPurchaseInvoice(PreAssignedNo);
+
+      PurchInvHeader.SETFILTER("Pre-Assigned No.",PreAssignedNo);
+      PurchInvHeader.FINDFIRST;
+
+      Navigate.OPENVIEW;
+      Navigate.FindByBusinessContact.INVOKE;
+
+      Navigate.ContactType.SETVALUE(ContactType::Vendor);
+      Navigate.ContactNo.SETVALUE(PurchInvHeader."Buy-from Vendor No.");
+      Navigate.ExtDocNo.SETVALUE(PurchInvHeader."Vendor Invoice No.");
+      Navigate.Find.INVOKE;
+
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+
+      PostedPurchaseInvoice.TRAP;
+      Navigate.Show.INVOKE;
+      PostedPurchaseInvoice.CLOSE;
+
+      Navigate.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE TestShowUnpostedDocuments@27();
+    VAR
+      OneSalesInvoiceCustomer@1007 : Record 18;
+      MultipleSalesInvoicesCustomer@1008 : Record 18;
+      OneCreditMemoCustomer@1009 : Record 18;
+      MultipleCreditMemoCustomer@1010 : Record 18;
+      SalesInvoice@1003 : TestPage 43;
+      SalesList@1002 : TestPage 45;
+      SalesCreditMemo@1001 : TestPage 44;
+      Navigate@1012 : TestPage 344;
+      ContactType@1006 : ' ,Vendor,Customer';
+    BEGIN
+      Initialize;
+      LibrarySmallBusiness.CreateCustomer(OneSalesInvoiceCustomer);
+
+      CreateSalesInvoice(OneSalesInvoiceCustomer);
+
+      LibrarySmallBusiness.CreateCustomer(MultipleSalesInvoicesCustomer);
+      CreateSalesInvoice(MultipleSalesInvoicesCustomer);
+      CreateSalesInvoice(MultipleSalesInvoicesCustomer);
+
+      LibrarySmallBusiness.CreateCustomer(OneCreditMemoCustomer);
+
+      CreateCreditMemo(OneCreditMemoCustomer);
+
+      LibrarySmallBusiness.CreateCustomer(MultipleCreditMemoCustomer);
+      CreateCreditMemo(MultipleCreditMemoCustomer);
+      CreateCreditMemo(MultipleCreditMemoCustomer);
+
+      Navigate.OPENVIEW;
+      Navigate.FindByBusinessContact.INVOKE;
+      Navigate.ContactType.SETVALUE(ContactType::Customer);
+
+      // Test opening one sales invoice
+      Navigate.ContactNo.SETVALUE(OneSalesInvoiceCustomer."No.");
+      Navigate.Find.INVOKE;
+
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+
+      SalesInvoice.TRAP;
+      Navigate.Show.INVOKE;
+      SalesInvoice.CLOSE;
+
+      // Test opening multiple sales invoices
+      Navigate.ContactNo.SETVALUE(MultipleSalesInvoicesCustomer."No.");
+      Navigate.Find.INVOKE;
+      Assert.AreEqual(2,Navigate."No. of Records".ASINTEGER,'There should be only two record on the first row');
+
+      SalesList.TRAP;
+      Navigate.Show.INVOKE;
+      SalesList.CLOSE;
+
+      // Test opening one credit memo
+      Navigate.ContactNo.SETVALUE(OneCreditMemoCustomer."No.");
+      Navigate.Find.INVOKE;
+
+      Assert.AreEqual(1,Navigate."No. of Records".ASINTEGER,'There should be only one record on the first row');
+
+      SalesCreditMemo.TRAP;
+      Navigate.Show.INVOKE;
+      SalesCreditMemo.CLOSE;
+
+      // Test opening multiple sales credit memos
+      Navigate.ContactNo.SETVALUE(MultipleCreditMemoCustomer."No.");
+      Navigate.Find.INVOKE;
+      Assert.AreEqual(2,Navigate."No. of Records".ASINTEGER,'There should be only two record on the first row');
+
+      SalesList.TRAP;
+      Navigate.Show.INVOKE;
+      SalesList.CLOSE;
+
+      Navigate.CLOSE;
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoice@20(VAR SalesInvoiceNo@1004 : Code[20]);
+    VAR
+      Customer@1003 : Record 18;
+      Item@1002 : Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesInvoice@1000 : TestPage 43;
+      PostedSalesInvoice@1005 : TestPage 132;
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      LibrarySmallBusiness.CreateItem(Item);
+
+      SalesInvoice.OPENNEW;
+      SalesInvoice."Sell-to Customer Name".SETVALUE(Customer.Name);
+      SalesInvoice.SalesLines."No.".SETVALUE(Item."No.");
+      SalesInvoice.SalesLines.Quantity.SETVALUE(LibraryRandom.RandIntInRange(1,20));
+      SalesInvoice.SalesLines.NEW;
+      FindSalesHeader(Customer,SalesHeader);
+      SalesInvoiceNo := SalesHeader."No.";
+
+      LibraryVariableStorage.Enqueue(PostInvoice);
+      IF PostInvoice THEN
+        LibraryVariableStorage.Enqueue(TRUE);
+
+      PostedSalesInvoice.TRAP;
+      LibrarySales.EnableConfirmOnPostingDoc;
+      SalesInvoice.Post.INVOKE;
+      PostedSalesInvoice.CLOSE;
+    END;
+
+    LOCAL PROCEDURE PostPurchaseInvoice@65(VAR PurchaseInvoiceNo@1000 : Code[20]);
+    VAR
+      Vendor@1003 : Record 23;
+      Item@1002 : Record 27;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseInvoice@1001 : TestPage 51;
+    BEGIN
+      LibrarySmallBusiness.CreateVendor(Vendor);
+      LibrarySmallBusiness.CreateItem(Item);
+
+      PurchaseInvoice.OPENNEW;
+      PurchaseInvoice."Buy-from Vendor Name".SETVALUE(Vendor.Name);
+      PurchaseInvoice."Vendor Invoice No.".SETVALUE(
+        LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."),DATABASE::"Purchase Header"));
+
+      PurchaseInvoice.PurchLines."No.".SETVALUE(Item."No.");
+      PurchaseInvoice.PurchLines.Quantity.SETVALUE(LibraryRandom.RandIntInRange(1,20));
+      PurchaseInvoice.PurchLines.NEW;
+
+      FindPurchaseHeader(Vendor,PurchaseHeader);
+      PurchaseInvoiceNo := PurchaseHeader."No.";
+
+      LibraryVariableStorage.Enqueue(PostInvoice);
+      LibraryVariableStorage.Enqueue(DoNotShowPostedDocument);
+      PurchaseInvoice.Post.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoice@28(Customer@1003 : Record 18);
+    VAR
+      Item@1002 : Record 27;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+
+      SalesInvoice.OPENNEW;
+      SalesInvoice."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      SalesInvoice.SalesLines."No.".SETVALUE(Item."No.");
+      SalesInvoice.SalesLines.Quantity.SETVALUE(LibraryRandom.RandIntInRange(1,20));
+      SalesInvoice.SalesLines.NEW;
+
+      SalesInvoice.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CreateCreditMemo@30(Customer@1003 : Record 18);
+    VAR
+      Item@1002 : Record 27;
+      SalesCreditMemo@1000 : TestPage 44;
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+
+      SalesCreditMemo.OPENNEW;
+      SalesCreditMemo."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      SalesCreditMemo.SalesLines."No.".SETVALUE(Item."No.");
+      SalesCreditMemo.SalesLines.Quantity.SETVALUE(LibraryRandom.RandIntInRange(1,20));
+      SalesCreditMemo.SalesLines.NEW;
+
+      SalesCreditMemo.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FindSalesHeader@1(Customer@1000 : Record 18;VAR SalesHeader@1001 : Record 36);
+    BEGIN
+      SalesHeader.SETRANGE("Sell-to Customer No.",Customer."No.");
+      Assert.AreEqual(SalesHeader.COUNT,1,'Could not find the document or more documents were found');
+      SalesHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindPurchaseHeader@7(Vendor@1000 : Record 23;VAR PurchaseHeader@1001 : Record 38);
+    BEGIN
+      PurchaseHeader.SETRANGE("Buy-from Vendor No.",Vendor."No.");
+      Assert.AreEqual(PurchaseHeader.COUNT,1,'Could not find the document or more documents were found');
+      PurchaseHeader.FINDFIRST;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE HandleConfirmationDialog@2(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    VAR
+      SelectedReply@1003 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(SelectedReply);
+      Reply := SelectedReply;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

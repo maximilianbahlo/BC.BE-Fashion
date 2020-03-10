@@ -1,0 +1,241 @@
+﻿OBJECT Codeunit 92016 FN Archive Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.07.19;
+    Time=15:32:52;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Sales] [Purchase] [Archive]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempDocumentEntry2@5079217 : TEMPORARY Record 265;
+      Assert_GC@5079216 : Codeunit 130000;
+      LibraryTestInitialize@5079215 : Codeunit 132250;
+      LibraryERM@5079214 : Codeunit 131300;
+      LibraryMarketing@5079213 : Codeunit 131900;
+      LibrarySales_GC@5079212 : Codeunit 130509;
+      LibrarySalesFN_GC@5079218 : Codeunit 92000;
+      LibraryDimension@5079211 : Codeunit 131001;
+      LibraryRandom@5079210 : Codeunit 130440;
+      LibraryInventory_GC@5079209 : Codeunit 132201;
+      LibraryVariableStorage@5079208 : Codeunit 131004;
+      LibraryUtility@5079207 : Codeunit 131000;
+      LibrarySetupStorage@5079206 : Codeunit 131009;
+      LibraryWarehouse_GC@5079205 : Codeunit 132204;
+      LibraryResource@5079204 : Codeunit 130511;
+      LibraryPurchase_GC@5079246 : Codeunit 130512;
+      LibraryEDIFN_GC@5079247 : Codeunit 92012;
+      LibraryPurchaseFN_GC@5079248 : Codeunit 92006;
+      isInitialized@5079203 : Boolean;
+      DocumentNo2@5079202 : Code[20];
+      PostingDate2@5079201 : Date;
+      DocType@5079200 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+      VATAmountErr@5079245 : TextConst '@@@="%1 = value, %2 = field";ENU=VAT Amount must be %1 in %2.';
+      FieldErr@5079244 : TextConst '@@@="%1,%2 = table name";ENU=Number of Lines for %1 and %2  must be Equal.';
+      AmountErr@5079243 : TextConst '@@@="%1 = field, %2 = value, %3  = table";ENU=%1 must be %2 in %3.';
+      CurrencyErr@5079242 : TextConst '@@@="%1 = field, %2 = table";ENU=%1 must be equal in %2.';
+      IncorrectDimSetIDErr@5079241 : TextConst 'ENU=Incorrect Dimension Set ID in %1.';
+      ValueErr@5079240 : TextConst '@@@="%1 = value";ENU=Discount Amount must be equal to %1.';
+      PostingErr@5079239 : TextConst '@@@="%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.";ENU="%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty."';
+      StatusErr@5079238 : TextConst '@@@="%1 = table,%2 = document type,%3 = document no.";ENU="Status must be equal to ''Open''  in %1: Document Type=%2, No.=%3. Current value is ''Released''."';
+      WrongDimValueErr@5079237 : TextConst '@@@="%1 = value";ENU=Wrong dimension value in Sales Header %1.';
+      WrongValueSalesHeaderInvoiceErr@5079236 : TextConst 'ENU=The value of field Invoice in copied Sales Order must be ''No''.';
+      WrongValueSalesHeaderShipErr@5079235 : TextConst 'ENU=The value of field Ship in copied Sales Order must be ''No''.';
+      ShippedNotInvoicedErr@5079234 : TextConst 'ENU=Wrong sales orders shipped not invoiced count';
+      WrongInvDiscAmountErr@5079233 : TextConst 'ENU=Wrong Invoice Discount Amount in Sales Line.';
+      QtyToShipBaseErr@5079232 : TextConst 'ENU=Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line';
+      ReturnQtyToReceiveBaseErr@5079231 : TextConst 'ENU=Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line';
+      QuantitytyToShipBaseErr@5079230 : TextConst 'ENU=Qty. to Ship (Base) must be equal to Quantity in Sales Line';
+      ReturnQuantityToReceiveBaseErr@5079229 : TextConst 'ENU=Return Qty. to Receive (Base) must be equal to Quantity in Sales Line';
+      YouMustDeleteExistingLinesErr@5079228 : TextConst '@@@=%1 - Field Caption;ENU=You must delete the existing sales lines before you can change %1.';
+      PostedDocsToPrintCreatedMsg@5079227 : TextConst 'ENU=One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.';
+      AmountToAssignErr@5079226 : TextConst 'ENU=Wrong Amount to Assign on reassigned lines';
+      ContactShouldNotBeEditableErr@5079225 : TextConst 'ENU=Contact should not be editable when customer is not selected.';
+      ContactShouldBeEditableErr@5079224 : TextConst 'ENU=Contact should be editable when customer is selected.';
+      BillToAddressFieldsNotEditableErr@5079223 : TextConst 'ENU=Bill-to address fields should not be editable.';
+      BillToAddressFieldsEditableErr@5079222 : TextConst 'ENU=Bill-to address fields should be editable.';
+      SalesLineGetLineAmountToHandleErr@5079221 : TextConst 'ENU=Incorrect amount returned by SalesLine.GetLineAmountToHandle().';
+      QuoteNoMustBeVisibleErr@5079220 : TextConst 'ENU=Quote No. must be visible.';
+      QuoteNoMustNotBeVisibleErr@5079219 : TextConst 'ENU=Quote No. must not be visible.';
+
+    [Test]
+    PROCEDURE ArchivePurchaseOrder@5079204();
+    VAR
+      ArchiveManagement_LC@5079203 : Codeunit 5063;
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchaseHeaderArchive_LT@5079204 : Record 5109;
+      PurchaseLineArchive_LT@5079205 : Record 5110;
+    BEGIN
+      // beterna SKe 04.06.2019
+      // [FEATURE] [Purchase] [Archive]
+      // [SCENARIO] Einkaufsbestellung anlegen und archivieren
+
+      // [GIVEN] FN Test Setup
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [WHEN] Einkaufsbestellung 2x archivieren
+      ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_LT,FALSE);
+      ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_LT,FALSE);
+
+      // [THEN] Verkaufsauftrag muss 2x archiviert sein
+      // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
+      PurchaseHeaderArchive_LT.RESET;
+      PurchaseHeaderArchive_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseHeaderArchive_LT.SETRANGE("No.",PurchaseHeader_LT."No.");
+      PurchaseHeaderArchive_LT.SETRANGE("Doc. No. Occurrence",PurchaseHeader_LT."Doc. No. Occurrence");
+      PurchaseHeaderArchive_LT.SETRANGE("Version No.",1);
+      PurchaseHeaderArchive_LT.FINDFIRST;
+      PurchaseHeaderArchive_LT.TESTFIELD("Last archieved version", FALSE);
+
+      PurchaseLineArchive_LT.SETRANGE("Document Type",PurchaseHeaderArchive_LT."Document Type");
+      PurchaseLineArchive_LT.SETRANGE("Document No.",PurchaseHeaderArchive_LT."No.");
+      PurchaseLineArchive_LT.SETRANGE("Doc. No. Occurrence",PurchaseHeaderArchive_LT."Doc. No. Occurrence");
+      PurchaseLineArchive_LT.SETRANGE("Version No.",PurchaseHeaderArchive_LT."Version No.");
+      PurchaseLineArchive_LT.FINDSET;
+      REPEAT
+        PurchaseLineArchive_LT.TESTFIELD("Last archieved version", FALSE);
+      UNTIL PurchaseLineArchive_LT.NEXT = 0;
+
+      // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
+      PurchaseHeaderArchive_LT.RESET;
+      PurchaseHeaderArchive_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseHeaderArchive_LT.SETRANGE("No.",PurchaseHeader_LT."No.");
+      PurchaseHeaderArchive_LT.SETRANGE("Doc. No. Occurrence",PurchaseHeader_LT."Doc. No. Occurrence");
+      PurchaseHeaderArchive_LT.SETRANGE("Version No.",2);
+      PurchaseHeaderArchive_LT.FINDFIRST;
+      PurchaseHeaderArchive_LT.TESTFIELD("Last archieved version", TRUE);
+
+      PurchaseLineArchive_LT.SETRANGE("Document Type",PurchaseHeaderArchive_LT."Document Type");
+      PurchaseLineArchive_LT.SETRANGE("Document No.",PurchaseHeaderArchive_LT."No.");
+      PurchaseLineArchive_LT.SETRANGE("Doc. No. Occurrence",PurchaseHeaderArchive_LT."Doc. No. Occurrence");
+      PurchaseLineArchive_LT.SETRANGE("Version No.",PurchaseHeaderArchive_LT."Version No.");
+      PurchaseLineArchive_LT.FINDSET;
+      REPEAT
+        PurchaseLineArchive_LT.TESTFIELD("Last archieved version", TRUE);
+      UNTIL PurchaseLineArchive_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE ArchiveSalesOrder@5079224();
+    VAR
+      ArchiveManagement_LC@5079200 : Codeunit 5063;
+      SalesHeader_LT@1000 : Record 36;
+      SalesLine_LT@1001 : Record 37;
+      Location_LT@5079202 : Record 14;
+      SalesHeaderArchive_LT@5079201 : Record 5107;
+      SalesLineArchive_LT@5079203 : Record 5108;
+    BEGIN
+      // beterna SKe 17.07.2019
+      // [FEATURE] [Sales] [Archive]
+      // [SCENARIO] Verkaufsauftrag anlegen und archivieren
+
+      // [GIVEN] FN Test Setup
+      Initialize;
+
+      // [GIVEN] Verkaufsauftrag anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT,Location_LT.Code,FALSE,'');
+
+      // [WHEN] Verkaufsauftrag 2x archivieren
+      ArchiveManagement_LC.StoreSalesDocument(SalesHeader_LT,FALSE);
+      ArchiveManagement_LC.StoreSalesDocument(SalesHeader_LT,FALSE);
+
+      // [THEN] Verkaufsauftrag muss 2x archiviert sein
+      // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
+      SalesHeaderArchive_LT.RESET;
+      SalesHeaderArchive_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+      SalesHeaderArchive_LT.SETRANGE("No.",SalesHeader_LT."No.");
+      SalesHeaderArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeader_LT."Doc. No. Occurrence");
+      SalesHeaderArchive_LT.SETRANGE("Version No.",1);
+      SalesHeaderArchive_LT.FINDFIRST;
+      SalesHeaderArchive_LT.TESTFIELD("Last archieved version", FALSE);
+
+      SalesLineArchive_LT.SETRANGE("Document Type",SalesHeaderArchive_LT."Document Type");
+      SalesLineArchive_LT.SETRANGE("Document No.",SalesHeaderArchive_LT."No.");
+      SalesLineArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive_LT."Doc. No. Occurrence");
+      SalesLineArchive_LT.SETRANGE("Version No.",SalesHeaderArchive_LT."Version No.");
+      SalesLineArchive_LT.FINDSET;
+      REPEAT
+        SalesLineArchive_LT.TESTFIELD("Last archieved version", FALSE);
+      UNTIL SalesLineArchive_LT.NEXT = 0;
+
+      // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
+      SalesHeaderArchive_LT.RESET;
+      SalesHeaderArchive_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+      SalesHeaderArchive_LT.SETRANGE("No.",SalesHeader_LT."No.");
+      SalesHeaderArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeader_LT."Doc. No. Occurrence");
+      SalesHeaderArchive_LT.SETRANGE("Version No.",2);
+      SalesHeaderArchive_LT.FINDFIRST;
+      SalesHeaderArchive_LT.TESTFIELD("Last archieved version", TRUE);
+
+      SalesLineArchive_LT.SETRANGE("Document Type",SalesHeaderArchive_LT."Document Type");
+      SalesLineArchive_LT.SETRANGE("Document No.",SalesHeaderArchive_LT."No.");
+      SalesLineArchive_LT.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive_LT."Doc. No. Occurrence");
+      SalesLineArchive_LT.SETRANGE("Version No.",SalesHeaderArchive_LT."Version No.");
+      SalesLineArchive_LT.FINDSET;
+      REPEAT
+        SalesLineArchive_LT.TESTFIELD("Last archieved version", TRUE);
+      UNTIL SalesLineArchive_LT.NEXT = 0;
+
+      // Tear Down: Cleanup of Setup Done.
+      LibrarySales_GC.SetStockoutWarning(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE "## Init"@5079215();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      SalesHeader@1002 : Record 36;
+      LibraryERMCountryData@1001 : Codeunit 131305;
+      LibraryApplicationArea@1000 : Codeunit 131102;
+      FashionSetupMgt_LC@5079200 : Codeunit 5138672;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId);
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId);
+
+      IF isInitialized THEN
+        EXIT;
+
+      // FN Standardeinrichtung aktivieren
+      FashionSetupMgt_LC.EnableDefaultFNChecks;
+
+      // Artikel-Buchbl├ñtter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+      FashionSetupMgt_LC.DeleteItemJournalLines;
+
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      isInitialized := TRUE;
+      COMMIT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

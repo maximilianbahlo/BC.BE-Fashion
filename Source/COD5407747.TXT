@@ -1,0 +1,87 @@
+﻿OBJECT Codeunit 5407747 C_42_CaptionManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.19;
+    Time=08:11:28;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass)]
+    LOCAL PROCEDURE OnResolveCaptionClassGetSizeAndTranslate_FN@5079201(CaptionArea@5079200 : Text;CaptionExpr@5079201 : Text;Language@5079202 : Integer;VAR Caption@5079203 : Text;VAR Resolved@5079204 : Boolean);
+    VAR
+      CaptionManagementFunctions_LC@5079205 : Codeunit 5079429;
+    BEGIN
+      // beterna CLI 16.05.19
+      IF CaptionArea = '10' THEN BEGIN
+        Caption := CaptionManagementFunctions_LC.GetSizeAndTranslate_FN(CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass)]
+    LOCAL PROCEDURE OnResolveCaptionClassSizeTranslate_FN@5079202(CaptionArea@5079200 : Text;CaptionExpr@5079201 : Text;Language@5079202 : Integer;VAR Caption@5079203 : Text;VAR Resolved@5079204 : Boolean);
+    VAR
+      CaptionManagementFunctions_LC@5079205 : Codeunit 5079429;
+    BEGIN
+      // beterna CLI 16.05.19
+      IF CaptionArea = '11' THEN BEGIN
+        Caption := CaptionManagementFunctions_LC.SizeTranslate_FN(CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass)]
+    LOCAL PROCEDURE OnResolveCaptionClassDimTranslate_FN@5079203(CaptionArea@5079200 : Text;CaptionExpr@5079201 : Text;Language@5079202 : Integer;VAR Caption@5079203 : Text;VAR Resolved@5079204 : Boolean);
+    VAR
+      CaptionManagementFunctions_LC@5079205 : Codeunit 5079429;
+    BEGIN
+      // beterna CLI 16.05.19
+      IF CaptionArea = '12' THEN BEGIN
+        Caption := CaptionManagementFunctions_LC.DimTranslate_FN(CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass)]
+    LOCAL PROCEDURE OnResolveCaptionClassGetPlanningIndexAndTran_FN@5079204(CaptionArea@5079200 : Text;CaptionExpr@5079201 : Text;Language@5079202 : Integer;VAR Caption@5079203 : Text;VAR Resolved@5079204 : Boolean);
+    VAR
+      CaptionManagementFunctions_LC@5079205 : Codeunit 5079429;
+    BEGIN
+      // beterna CLI 16.05.19
+      IF CaptionArea = '13' THEN BEGIN
+        Caption := CaptionManagementFunctions_LC.GetPlanningIndexAndTran_FN(CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass)]
+    LOCAL PROCEDURE OnResolveCaptionClassDefaultDimTranslate_FN@5079200(CaptionArea@5079200 : Text;CaptionExpr@5079201 : Text;Language@5079202 : Integer;VAR Caption@5079203 : Text;VAR Resolved@5079204 : Boolean);
+    VAR
+      CaptionManagementFunctions_LC@5079205 : Codeunit 5079429;
+      Text007_L@5079206 : TextConst 'DEU="Neu ";ENU="New "';
+    BEGIN
+      // beterna KWE 20.08.2019
+      IF CaptionArea = '5079200' THEN BEGIN
+        Caption := CaptionManagementFunctions_LC.DimCaptionClassTranslate_FN(Language,CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.05.19 - Objekt erstellt, Code-Isolierung: FN-Code aus alter COD42 in COD5079429 ausgelagert, je Caption Area ein Subscriber angelegt
+      beterna KWE 20.08.2019 - "OnResolveCaptionClassDefaultDimTranslate_FN" angelegt
+    }
+    END.
+  }
+}
+

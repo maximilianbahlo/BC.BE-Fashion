@@ -1,0 +1,523 @@
+﻿OBJECT Codeunit 134067 Test VAT Clause
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [VAT Clause]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryERM@1006 : Codeunit 131300;
+      LibraryInventory@1003 : Codeunit 132201;
+      LibraryReportDataset@1008 : Codeunit 131007;
+      LibrarySales@1007 : Codeunit 130509;
+      LibraryUtility@1005 : Codeunit 131000;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibraryTestInitialize@1004 : Codeunit 132250;
+      IsInitialized@1002 : Boolean;
+      VATClauseDoesNotExistErr@1009 : TextConst 'ENU=Unexpected XML Element VAT Clause. Expected result:XML Element VAT Clause doesn''t exist.';
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestVatClauseTranslation@1();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATClause@1000 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+      VATClauseTranslation@1004 : Record 561;
+    BEGIN
+      // acc. criteria 4 -When a VAT Clause is translated, then these translations will be used when a report in a particular language is printed
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+      CreateVATClauseTranslation(VATClauseTranslation,VATClause);
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,VATClauseTranslation."Language Code",SalesHeader."Document Type"::Invoice);
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify
+      VerifySalesInvoiceVATClause(VATClauseTranslation."VAT Clause Code",
+        VATClauseTranslation.Description,VATClauseTranslation."Description 2");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesCrMemoRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestVatClauseSalesCreditMemo@13();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesCrMemoHeader@1003 : Record 114;
+      VATClause@1000 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 9 - When a Sales Cr. Memo report is generated, then the VAT Clauses are printed on the reports
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::"Credit Memo"); // LanguageCode = ''
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Credit Memo",TRUE,FALSE,SalesCrMemoHeader);
+
+      // verify
+      VerifySalesInvoiceVATClause(VATClause.Code,VATClause.Description,VATClause."Description 2");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestVatClauseTranslationBlankValues@68();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATClause@1000 : Record 560;
+      VATClauseTranslation@1002 : Record 561;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 4 - When a VAT Clause is translated, then these translations will be used when a report in a particular language is printed
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      CreateVATClauseTranslation(VATClauseTranslation,VATClause);
+      UpdateVATClauseTranslation(VATClauseTranslation,'','');
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,VATClauseTranslation."Language Code",SalesHeader."Document Type"::Invoice);
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify
+      VerifySalesInvoiceVATClause(VATClauseTranslation."VAT Clause Code",VATClause.Description,VATClause."Description 2");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestUpdateVatClause@74();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATClause@1000 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 5 - When a VAT Clause is modified, then these modifications will be reflected in the report, when it's generated
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      UpdateVATClause(VATClause,'','');
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::Invoice); // LanguageCode = ''
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      UpdateVATClause(VATClause,GenerateVATClauseDescription,GenerateVATClauseDescription);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify
+      VerifySalesInvoiceVATClause(VATClause.Code,VATClause.Description,VATClause."Description 2");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestDeletedVatClause@16();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATClause@1000 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 5 - When a VAT Clause is deleted, then report won't contain VAT Clause section
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::Invoice); // LanguageCode = ''
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      VATClause.DELETE(TRUE);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify
+      VerifySalesInvoiceVATClauseDoesNotExist(SalesInvHeader."No.");
+    END;
+
+    [Test]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestSalesLineVATClauseDefaultValue@9();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+      VATClause@1000 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 6 - When a Sales Document is created, then the VAT Clause is defaulted to the correct value on the Sales Line.
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      // exercise
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::Invoice); // LanguageCode = ''
+
+      // verify
+      FindSalesLine(SalesLine,SalesHeader."No.");
+      SalesLine.TESTFIELD("VAT Clause Code",VATClause.Code);
+    END;
+
+    [Test]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestSalesLineVATClauseVATProdPosGrChanged@26();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+      VATClause1@1000 : Record 560;
+      VATClause2@1002 : Record 560;
+      VATPostingSetup1@1001 : Record 325;
+      VATPostingSetup2@1003 : Record 325;
+      VATProdPostingGroup@1007 : Record 324;
+    BEGIN
+      // acc. criteria 7 - When the VAT Prod. Posting Group is changed on a Sales Line, then the VAT Clause is updated correctly.
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup1,VATClause1);
+
+      LibraryERM.CreateVATProductPostingGroup(VATProdPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup2,VATPostingSetup1."VAT Bus. Posting Group",VATProdPostingGroup.Code);
+      VATPostingSetup2.VALIDATE("VAT Identifier",
+        COPYSTR(LibraryERM.CreateRandomVATIdentifierAndGetCode,1,MAXSTRLEN(VATPostingSetup2."VAT Identifier")));
+      VATPostingSetup2.MODIFY(TRUE);
+
+      AssignVATClauseToVATPostingSetup(VATPostingSetup2,VATClause2);
+
+      // exercise
+      CreateSalesDoc(SalesHeader,VATPostingSetup1,'',SalesHeader."Document Type"::Invoice);
+      FindSalesLine(SalesLine,SalesHeader."No.");
+      SalesLine.VALIDATE("VAT Prod. Posting Group",VATPostingSetup2."VAT Prod. Posting Group");
+      SalesLine.MODIFY(TRUE);
+
+      // verify
+      SalesLine.TESTFIELD("VAT Clause Code",VATClause2.Code);
+    END;
+
+    [Test]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestSalesLineVATClauseVATBusPosGrChanged@73();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+      VATClause1@1000 : Record 560;
+      VATClause2@1002 : Record 560;
+      VATPostingSetup1@1001 : Record 325;
+      VATPostingSetup2@1003 : Record 325;
+      VATBusinessPostingGroup@1007 : Record 323;
+    BEGIN
+      // acc. criteria 7 - When the VAT Bus. Posting group is changed on a Sales Line, then the VAT Clause is updated correctly.
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup1,VATClause1);
+
+      LibraryERM.CreateVATBusinessPostingGroup(VATBusinessPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup2,VATBusinessPostingGroup.Code,VATPostingSetup1."VAT Prod. Posting Group");
+      VATPostingSetup2.VALIDATE("VAT Identifier",
+        COPYSTR(LibraryERM.CreateRandomVATIdentifierAndGetCode,1,MAXSTRLEN(VATPostingSetup2."VAT Identifier")));
+      VATPostingSetup2.MODIFY(TRUE);
+      AssignVATClauseToVATPostingSetup(VATPostingSetup2,VATClause2);
+
+      // exercise
+      CreateSalesDoc(SalesHeader,VATPostingSetup1,'',SalesHeader."Document Type"::Invoice);  // LanguageCode = ''
+      FindSalesLine(SalesLine,SalesHeader."No.");
+      SalesLine.VALIDATE("VAT Bus. Posting Group",VATPostingSetup2."VAT Bus. Posting Group");
+      SalesLine.MODIFY(TRUE);
+
+      // verify
+      SalesLine.TESTFIELD("VAT Clause Code",VATClause2.Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestNoVATNoSectionInReport@6();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 10 - When no VAT Clause is defined for any line on the sales document, then the entire section is omitted when the report is printed.
+      Initialize;
+
+      // set up
+      CreateVATPostingSetup(VATPostingSetup);
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::Invoice); // LanguageCode = ''
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify
+      VerifySalesInvoiceVATClauseDoesNotExist(SalesHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesInvoiceRequestPageHandler)]
+    [TransactionModel(AutoCommit)]
+    PROCEDURE TestHistoryOfVATClause@25();
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      VATClause@1000 : Record 560;
+      VATClause2@1008 : Record 560;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      // acc. criteria 8 - When a Sales Document is posted, then the VAT Clause is carried through the posting routine to the respective Sales Invoice Line.
+      // This means that if the VAT Clause is changed in the VAT Posting Setup, it is not changed
+
+      Initialize;
+
+      // set up
+      CreateVATPostingSetupAndAssignVATClause(VATPostingSetup,VATClause);
+
+      CreateSalesDoc(SalesHeader,VATPostingSetup,'',SalesHeader."Document Type"::Invoice); // LanguageCode = ''
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      CreateVATClause(VATClause2);
+      AssignVATClauseToVATPostingSetup(VATPostingSetup,VATClause2);
+
+      // exercise: Save-Invoice Report as XML
+      COMMIT;
+      REPORT.RUN(REPORT::"Sales - Invoice",TRUE,FALSE,SalesInvHeader);
+
+      // verify - the invoice is printed with the original VATClause.
+      VerifySalesInvoiceVATClause(VATClause.Code,VATClause.Description,VATClause."Description 2");
+    END;
+
+    [Test]
+    PROCEDURE VATClauseCodeField@3();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesLineArchive@1001 : Record 5108;
+      ServiceLine@1002 : Record 5902;
+      VATClause@1003 : Record 560;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 259058] "VAT Clause Code" field has same FIELDNO in "Sales Line", "Service Line" and "Sales Line Archive", and all "VAT Clause Code" fields have length = length of field Code in "VAT Clause"
+      Initialize;
+
+      Assert.AreEqual(SalesLine.FIELDNO("VAT Clause Code"),SalesLineArchive.FIELDNO("VAT Clause Code"),'');
+      Assert.AreEqual(SalesLine.FIELDNO("VAT Clause Code"),ServiceLine.FIELDNO("VAT Clause Code"),'');
+      Assert.AreEqual(MAXSTRLEN(VATClause.Code),MAXSTRLEN(SalesLine."VAT Clause Code"),'');
+      Assert.AreEqual(MAXSTRLEN(VATClause.Code),MAXSTRLEN(SalesLineArchive."VAT Clause Code"),'');
+      Assert.AreEqual(MAXSTRLEN(VATClause.Code),MAXSTRLEN(ServiceLine."VAT Clause Code"),'');
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test VAT Clause");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test VAT Clause");
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibrarySales.SetInvoiceRounding(FALSE);
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test VAT Clause");
+    END;
+
+    LOCAL PROCEDURE AssignVATClauseToVATPostingSetup@12(VAR VATPostingSetup@1001 : Record 325;VAR VATClause@1000 : Record 560);
+    BEGIN
+      CreateVATClause(VATClause);
+      VATPostingSetup.VALIDATE("VAT Clause Code",VATClause.Code);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDoc@37(VAR SalesHeader@1004 : Record 36;VATPostingSetup@1002 : Record 325;LanguageCode@1000 : Code[10];DocumentType@1005 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order');
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,
+        CreateCustomerWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group",LanguageCode));
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,
+        CreateItemWithVATProdPostingGroup(VATPostingSetup."VAT Prod. Posting Group"),LibraryRandom.RandInt(10));
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithVATBusPostingGroup@38(VATBusPostingGroupCode@1000 : Code[20];LanguageCode@1002 : Code[10]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+      Customer.VALIDATE("Language Code",LanguageCode);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVATClause@5(VAR VATClause@1002 : Record 560);
+    BEGIN
+      VATClause.INIT;
+      VATClause.VALIDATE(Code,COPYSTR(LibraryUtility.GenerateRandomCode(VATClause.FIELDNO(Code),DATABASE::"VAT Clause"),
+          1,LibraryUtility.GetFieldLength(DATABASE::"VAT Clause",VATClause.FIELDNO(Code))));
+      VATClause.VALIDATE(Description,GenerateVATClauseDescription);
+      VATClause.VALIDATE("Description 2",GenerateVATClauseDescription);
+      VATClause.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVATClauseTranslation@22(VAR VATClauseTranslation@1000 : Record 561;VATClause@1001 : Record 560);
+    BEGIN
+      VATClauseTranslation.INIT;
+      VATClauseTranslation.VALIDATE("VAT Clause Code",VATClause.Code);
+      VATClauseTranslation.VALIDATE("Language Code",GetRandomLanguageCode);
+      VATClauseTranslation.VALIDATE(Description,GenerateVATClauseDescription);
+      VATClauseTranslation.VALIDATE("Description 2",GenerateVATClauseDescription);
+      VATClauseTranslation.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetup@11(VAR VATPostingSetup@1002 : Record 325);
+    VAR
+      VATBusPostingGroup@1000 : Record 323;
+      VATProdPostingGroup@1001 : Record 324;
+    BEGIN
+      LibraryERM.CreateVATBusinessPostingGroup(VATBusPostingGroup);
+      LibraryERM.CreateVATProductPostingGroup(VATProdPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup,VATBusPostingGroup.Code,VATProdPostingGroup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetupAndAssignVATClause@176(VAR VATPostingSetup@1000 : Record 325;VAR VATClause@1002 : Record 560);
+    BEGIN
+      CreateVATPostingSetup(VATPostingSetup);
+      AssignVATClauseToVATPostingSetup(VATPostingSetup,VATClause);
+    END;
+
+    LOCAL PROCEDURE FindSalesLine@28(VAR SalesLine@1000 : Record 37;SalesHeaderNo@1001 : Code[20]);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Invoice);
+      SalesLine.SETRANGE("Document No.",SalesHeaderNo);
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GenerateVATClauseDescription@4() : Text[250];
+    VAR
+      VATClause@1000 : Record 560;
+    BEGIN
+      EXIT(COPYSTR(LibraryUtility.GenerateRandomCode(VATClause.FIELDNO(Description),DATABASE::"VAT Clause"),
+          1,LibraryUtility.GetFieldLength(DATABASE::"VAT Clause",VATClause.FIELDNO(Description))));
+    END;
+
+    LOCAL PROCEDURE CreateItemWithVATProdPostingGroup@39(VATProdPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Unit Price",LibraryRandom.RandDec(100,2));
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.")
+    END;
+
+    LOCAL PROCEDURE GetRandomLanguageCode@29() : Code[10];
+    VAR
+      Language@1002 : Record 8;
+      count@1000 : Integer;
+      randomNum@1001 : Integer;
+    BEGIN
+      Language.INIT;
+      randomNum := LibraryRandom.RandIntInRange(1,Language.COUNT);
+      REPEAT
+        count += 1;
+        Language.NEXT;
+      UNTIL count < randomNum;
+      EXIT(Language.Code);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE SalesInvoiceRequestPageHandler@32(VAR SalesInvoiceRequestPage@1000 : TestRequestPage 206);
+    BEGIN
+      SalesInvoiceRequestPage.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE SalesCrMemoRequestPageHandler@27(VAR SalesCrMemoRequestPage@1000 : TestRequestPage 207);
+    BEGIN
+      SalesCrMemoRequestPage.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    LOCAL PROCEDURE UpdateVATClause@76(VAR VATClause@1000 : Record 560;Description@1001 : Text;Description2@1002 : Text);
+    BEGIN
+      VATClause.VALIDATE(Description,COPYSTR(Description,1,MAXSTRLEN(VATClause.Description)));
+      VATClause.VALIDATE("Description 2",COPYSTR(Description2,1,MAXSTRLEN(VATClause."Description 2")));
+      VATClause.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVATClauseTranslation@70(VATClauseTranslation@1000 : Record 561;Description@1001 : Text;Description2@1002 : Text);
+    BEGIN
+      VATClauseTranslation.VALIDATE(Description,COPYSTR(Description,1,MAXSTRLEN(VATClauseTranslation.Description)));
+      VATClauseTranslation.VALIDATE("Description 2",COPYSTR(Description2,1,MAXSTRLEN(VATClauseTranslation."Description 2")));
+      VATClauseTranslation.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifySalesInvoiceVATClause@41(VATClauseCode@1001 : Code[20];VATDescription@1002 : Code[250];VATDescription2@1003 : Code[250]);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+
+      IF LibraryReportDataset.GetNextRow THEN BEGIN
+        LibraryReportDataset.AssertElementWithValueExists('VATClauseCode',VATClauseCode);
+        LibraryReportDataset.AssertElementWithValueExists('VATClauseDescription',VATDescription);
+        LibraryReportDataset.AssertElementWithValueExists('VATClauseDescription2',VATDescription2);
+      END
+    END;
+
+    LOCAL PROCEDURE VerifySalesInvoiceVATClauseDoesNotExist@20(SalesInvHdrNo@1000 : Code[20]);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.SetRange('No_SalesInvHdr',SalesInvHdrNo);
+
+      WHILE LibraryReportDataset.GetNextRow DO
+        Assert.IsFalse(LibraryReportDataset.CurrentRowHasElement('VATClauseCode') OR
+          LibraryReportDataset.CurrentRowHasElement('VATClauseDescription') OR
+          LibraryReportDataset.CurrentRowHasElement('VATClauseDescription2'),VATClauseDoesNotExistErr);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

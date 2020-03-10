@@ -1,0 +1,1020 @@
+﻿OBJECT Codeunit 134346 ERM Document Line Tracking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.40.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Document Line Tracking]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryPurchase@1000 : Codeunit 130512;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryRandom@1003 : Codeunit 130440;
+      LibraryVariableStorage@1005 : Codeunit 131004;
+      Assert@1018 : Codeunit 130000;
+      SalesOrderLinesTxt@1028 : TextConst 'ENU=Sales Order Lines';
+      ArchivedSalesOrderLinesTxt@1027 : TextConst 'ENU=Archived Sales Order Lines';
+      PostedSalesShipmentLinesTxt@1026 : TextConst 'ENU=Posted Sales Shipment Lines';
+      PostedSalesInvoiceLinesTxt@1025 : TextConst 'ENU=Posted Sales Invoice Lines';
+      PurchaseOrderLinesTxt@1024 : TextConst 'ENU=Purchase Order Lines';
+      ArchivedPurchaseOrderLinesTxt@1023 : TextConst 'ENU=Archived Purchase Order Lines';
+      PostedPurchaseReceiptLinesTxt@1022 : TextConst 'ENU=Posted Purchase Receipt Lines';
+      PostedPurchaseInvoiceLinesTxt@1021 : TextConst 'ENU=Posted Purchase Invoice Lines';
+      BlanketSalesOrderLinesTxt@1017 : TextConst 'ENU=Blanket Sales Order Lines';
+      ArchivedBlanketSalesOrderLinesTxt@1016 : TextConst 'ENU=Archived Blanket Sales Order Lines';
+      BlanketPurchaseOrderLinesTxt@1015 : TextConst 'ENU=Blanket Purchase Order Lines';
+      ArchivedBlanketPurchaseOrderLinesTxt@1014 : TextConst 'ENU=Archived Blanket Purchase Order Lines';
+      SalesReturnOrderLinesTxt@1013 : TextConst 'ENU=Sales Return Order Lines';
+      ArchivedSalesReturnOrderLinesTxt@1012 : TextConst 'ENU=Archived Sales Return Order Lines';
+      PostedReturnReceiptLinesTxt@1011 : TextConst 'ENU=Posted Return Receipt Lines';
+      PostedSalesCreditMemoLinesTxt@1010 : TextConst 'ENU=Posted Sales Credit Memo Lines';
+      PurchaseReturnOrderLinesTxt@1009 : TextConst 'ENU=Purchase Return Order Lines';
+      ArchivedPurchaseReturnOrderLinesTxt@1008 : TextConst 'ENU=Archived Purchase Return Order Lines';
+      PostedReturnShipmentLinesTxt@1007 : TextConst 'ENU=Posted Return Shipment Lines';
+      PostedPurchaseCreditMemoLinesTxt@1006 : TextConst 'ENU=Posted Purchase Credit Memo Lines';
+      VerifyDocumentRef@1002 : 'SalesOrder,PurchaseOrder,BlanketSalesOrder,BlanketPurchaseOrder,SalesShipment,PurchaseReceipt,SalesInvoice,PurchaseInvoice,SalesReturnOrder,PurchaseReturnOrder,SalesCreditMemo,PurchaseCreditMemo,ReturnReceipt,ReturnShipment';
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPurchaseOrder@3();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : ARRAY [2] OF Record 39;
+      BlanketOrderNo@1005 : Code[20];
+      OrderNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Purchase Order] [Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Purchase Order
+
+      // [GIVEN] Create Blanket Purchase Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Purchase Order from Blanket Purchase Order, archive and post Purchase Order partially
+      CreateArchivePostPurchaseOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" opened for "Item1" and "Item2" of Purchase Order
+      FindFirstLastPurchaseLines(OrderNo,PurchaseHeader."Document Type"::Order,PurchaseLine);
+      OpenDocumentLineTrackingForPurchaseLines(PurchaseLine,VerifyDocumentRef::PurchaseOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromBlanketPurchaseOrder@20();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : ARRAY [2] OF Record 39;
+      BlanketOrderNo@1005 : Code[20];
+      OrderNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Blanket Purchase Order] [Blanket Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Blanked Purchase Order
+
+      // [GIVEN] Create Blanket Purchase Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Purchase Order from Blanket Purchase Order, archive and post Purchase Order partially
+      CreateArchivePostPurchaseOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Blanket Purchase Order
+      FindFirstLastPurchaseLines(BlanketOrderNo,PurchaseHeader."Document Type"::"Blanket Order",PurchaseLine);
+      OpenDocumentLineTrackingForPurchaseLines(PurchaseLine,VerifyDocumentRef::BlanketPurchaseOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedPurchaseReceipt@23();
+    VAR
+      PurchRcptLine@1004 : ARRAY [2] OF Record 121;
+      BlanketOrderNo@1005 : Code[20];
+      OrderNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Posted Purchase Receipt] [Posted Receipt]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Purchase Release
+
+      // [GIVEN] Create Blanket Purchase Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Purchase Order from Blanket Purchase Order, archive and post Purchase Order partially
+      CreateArchivePostPurchaseOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Posted Purchase Receipt
+      FindFirstLastPurchaseReceiptLines(OrderNo,PurchRcptLine);
+      OpenDocumentLineTrackingForPurchaseReceiptLines(PurchRcptLine,VerifyDocumentRef::PurchaseReceipt);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedPurchaseInvoice@25();
+    VAR
+      PurchInvLine@1006 : ARRAY [2] OF Record 123;
+      BlanketOrderNo@1005 : Code[20];
+      OrderNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Posted Purchase Invoice] [Posted Invoice]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Purchase Invoice
+
+      // [GIVEN] Create Blanket Purchase Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Purchase Order "PO" from Blanket Purchase Order, archive and post Purchase Order partially
+      CreateArchivePostPurchaseOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Posted Purchase Invoice
+      FindFirstLastPurchaseInvoiceLinesFromOrderNo(OrderNo,PurchInvLine);
+      OpenDocumentLineTrackingForPurchaseInvoiceLines(PurchInvLine,VerifyDocumentRef::PurchaseInvoice);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPurchaseReturnOrder@92();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : ARRAY [2] OF Record 39;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Purchase Retun Order] [Return Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Purchase Return Order
+
+      // [GIVEN] Create Purchase Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Purchase Return partially
+      CreateArchivePostPurchaseReturnOrder(ReturnOrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Purchase Return Order
+      FindFirstLastPurchaseLines(ReturnOrderNo,PurchaseHeader."Document Type"::"Return Order",PurchaseLine);
+      OpenDocumentLineTrackingForPurchaseLines(PurchaseLine,VerifyDocumentRef::PurchaseReturnOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPurchaseReturnShipmentOrder@64();
+    VAR
+      ReturnShipmentLine@1003 : ARRAY [2] OF Record 6651;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Posted Return Shipment] [Return Shipment]
+      // [SCENARIO 315523] Document Line Tracking opened from Purchase Return Shipment
+
+      // [GIVEN] Create Purchase Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Purchase Return partially
+      CreateArchivePostPurchaseReturnOrder(ReturnOrderNo);
+
+      // [WHEN] "Page" is opened for "Item1" and "Item2" from Posted Purchase Return Shipment
+      FindFirstLastPurchaseReturnShipmentLines(ReturnOrderNo,ReturnShipmentLine);
+      OpenDocumentLineTrackingForPurchaseReturnShipmentLines(ReturnShipmentLine,VerifyDocumentRef::ReturnShipment);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPurchaseCreditMemoOrder@65();
+    VAR
+      PurchCrMemoLine@1004 : ARRAY [2] OF Record 125;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Posted Purchase Credit Memo] [Posted Credit Memo]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Purchase Credit Memo
+
+      // [GIVEN] Create Purchase Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Purchase Return partially
+      CreateArchivePostPurchaseReturnOrder(ReturnOrderNo);
+
+      // [WHEN] "Page" is opened for "Item1" and "Item2" from Posted Purchase Credit Memo
+      FindFirstLastPurchaseCreditMemoLines(ReturnOrderNo,PurchCrMemoLine);
+      OpenDocumentLineTrackingForPurchaseCreditMemoLines(PurchCrMemoLine,VerifyDocumentRef::PurchaseCreditMemo);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Purchase Order Lines", "Archived Blanket Purchase Order Lines",
+      // [THEN] "Purchase Order Lines", "Archived Purchase Order Lines",
+      // [THEN] "Posted Purchase Receipt Lines", "Posted Purchase Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(EmptyDocumentLineTrackingPageHandler)]
+    PROCEDURE OpenFromPurchaseInvoicePostedStandalone@56();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchInvLine@1004 : ARRAY [2] OF Record 123;
+      PostedInvoiceNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Purchase Invoice] [Posted Purchase Invoice] [Invoice] [Posted Invoice]
+      // [SCENARIO 315523] Open Document Line Tracking from standalone Posted Purchase Invoice showing blank page
+
+      // [GIVEN] Purchase Invoice "PI" with two lines for "Item1" and "Item2" with different quantity of 10 and 20
+      CreatePurchaseHeaderWithTwoLines(PurchaseHeader,PurchaseHeader."Document Type"::Invoice);
+
+      // [GIVEN] "PI" posted
+      PostedInvoiceNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [WHEN] "Page" is opened for "Item1" and "Item2" of Posted Purchase Invoice
+      FindFirstLastPurchaseInvoiceLines(PostedInvoiceNo,PurchInvLine);
+      OpenDocumentLineTrackingForPurchaseInvoiceLinesWithNoEnqueue(PurchInvLine,VerifyDocumentRef::PurchaseInvoice);
+
+      // [THEN] Verify "Page" is blank with no header and no lines
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromSalesOrder@66();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1003 : ARRAY [2] OF Record 37;
+      NotificationLifecycleMgt@1004 : Codeunit 1511;
+      BlanketOrderNo@1007 : Code[20];
+      OrderNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Sales Order] [Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Sales Order
+
+      // [GIVEN] Create Blanket Sales Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Sales Order from Blanket Sales Order, archive and post Sales Order partially
+      CreateArchivePostSalesOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Sales Order
+      FindFirstLastSalesLines(OrderNo,SalesHeader."Document Type"::Order,SalesLine);
+      OpenDocumentLineTrackingForSalesLines(SalesLine,VerifyDocumentRef::SalesOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromBlanketSalesOrder@102();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1003 : ARRAY [2] OF Record 37;
+      NotificationLifecycleMgt@1004 : Codeunit 1511;
+      BlanketOrderNo@1007 : Code[20];
+      OrderNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Blanket Sales Order] [Blanket Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Blanket Sales Order
+
+      // [GIVEN] Create Blanket Sales Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Sales Order from Blanket Sales Order, archive and post Sales Order partially
+      CreateArchivePostSalesOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Blanket Sales Order
+      FindFirstLastSalesLines(BlanketOrderNo,SalesHeader."Document Type"::"Blanket Order",SalesLine);
+      OpenDocumentLineTrackingForSalesLines(SalesLine,VerifyDocumentRef::BlanketSalesOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedSalesInvoice@103();
+    VAR
+      SalesInvoiceLine@1005 : ARRAY [2] OF Record 113;
+      NotificationLifecycleMgt@1004 : Codeunit 1511;
+      BlanketOrderNo@1007 : Code[20];
+      OrderNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Posted Sales Invoice] [Invoice] [Posted Invoice]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Sales Invoice
+
+      // [GIVEN] Create Blanket Sales Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Sales Order from Blanket Sales Order, archive and post Sales Order partially
+      CreateArchivePostSalesOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] "Page" is opened for "Item1" and "Item2" from Posted Sales Invoice
+      FindFirstLastSalesInvoiceLinesFromOrderNo(OrderNo,SalesInvoiceLine);
+      OpenDocumentLineTrackingForSalesInvoiceLines(SalesInvoiceLine,VerifyDocumentRef::SalesInvoice);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedSalesShipment@104();
+    VAR
+      SalesShipmentLine@1006 : ARRAY [2] OF Record 111;
+      NotificationLifecycleMgt@1004 : Codeunit 1511;
+      BlanketOrderNo@1007 : Code[20];
+      OrderNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Posted Sales Shipment] [Posted Shipment]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Sales Shipment
+
+      // [GIVEN] Create Blanket Sales Order with two lines with two items "Itme1" and "Item2" and archive
+      // [GIVEN] Create Sales Order from Blanket Sales Order, archive and post Sales Order partially
+      CreateArchivePostSalesOrder(BlanketOrderNo,OrderNo);
+
+      // [WHEN] "Page" is opened for "Item1" and "Item2" for Posted Sales Shipment
+      FindFirstLastSalesShipmentLines(OrderNo,SalesShipmentLine);
+      OpenDocumentLineTrackingForSalesShipmentLines(SalesShipmentLine,VerifyDocumentRef::SalesShipment);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromSalesReturnOrder@15();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : ARRAY [2] OF Record 37;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Sales Retun Order] [Return Order]
+      // [SCENARIO 315523] Document Line Tracking opened from Sales Return Order
+
+      // [GIVEN] Create Sales Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Sales Return partially
+      CreateArchivePostSalesReturnOrder(ReturnOrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Sales Return Order
+      FindFirstLastSalesLines(ReturnOrderNo,SalesHeader."Document Type"::"Return Order",SalesLine);
+      OpenDocumentLineTrackingForSalesLines(SalesLine,VerifyDocumentRef::SalesReturnOrder);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedReturnReceipt@128();
+    VAR
+      ReturnReceiptLine@1002 : ARRAY [2] OF Record 6661;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Posted Return Receipt] [Return Receipt]
+      // [SCENARIO 315523] Document Line Tracking opened from Posted Return Receipt
+
+      // [GIVEN] Create Sales Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Sales Return partially
+      CreateArchivePostSalesReturnOrder(ReturnOrderNo);
+
+      // [WHEN] Document Line Tracking page "Page" is opened for "Item1" and "Item2" of Posted Return Receipt
+      FindFirstLastSalesReturnReceiptLines(ReturnOrderNo,ReturnReceiptLine);
+      OpenDocumentLineTrackingForSalesReturnReceiptLines(ReturnReceiptLine,VerifyDocumentRef::ReturnReceipt);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(DocumentLineTrackingPageHandler,ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE OpenFromPostedSalesCreditMemo@129();
+    VAR
+      SalesCrMemoLine@1003 : ARRAY [2] OF Record 115;
+      ReturnOrderNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Posted Sales Credit Memo] [Posted Credit Memo]
+      // [SCENARIO 315523] Show Document Line Tracking from partially posted Sales Return Order showing all line related information
+
+      // [GIVEN] Create Sales Return Order with two lines with two items "Item1" and "Item2" and archive
+      // [GIVEN] Post Sales Return partially
+      CreateArchivePostSalesReturnOrder(ReturnOrderNo);
+
+      // [WHEN] Document Line Tracking "Page" is opened for "Item1" and "Item2" of Posted Sales Credit Memo
+      FindFirstLastSalesCreditMemoLines(ReturnOrderNo,SalesCrMemoLine);
+      OpenDocumentLineTrackingForSalesCreditMemoLines(SalesCrMemoLine,VerifyDocumentRef::SalesCreditMemo);
+
+      // [THEN] "Page" verified with DocumentLineTrackingPageHandler to contain both items information and all related tables:
+      // [THEN] "Blanket Sales Order Lines", "Archived Blanket Sales Order Lines", "Sales Order Lines",
+      // [THEN] "Archived Sales Order Lines", "Posted Sales Shipment Lines", "Posted Sales Invoice Lines"
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(EmptyDocumentLineTrackingPageHandler)]
+    PROCEDURE OpenFromSalesInvoicePostedStandalone@5();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesInvoiceLine@1003 : ARRAY [2] OF Record 113;
+      PostedInvoiceNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Sales Invoice] [Posted Sales Invoice] [Invoice] [Posted Invoice]
+      // [SCENARIO 315523] Open Document Line Tracking from standalone Posted Sales Invoice showing blank page
+
+      // [GIVEN] Sales Invoice "SI" with two lines for "Item1" and "Item2"
+      CreateSalesHeaderWithTwoLines(SalesHeader,SalesHeader."Document Type"::Invoice);
+
+      // [GIVEN] "SI" posted
+      PostedInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Document Line Tracking "Page" is opened for "Item1" and "Item2" of Posted Purchase Invoice
+      FindFirstLastSalesInvoiceLines(PostedInvoiceNo,SalesInvoiceLine);
+      OpenDocumentLineTrackingForSalesInvoiceLinesWithNoEnqueue(SalesInvoiceLine,VerifyDocumentRef::SalesInvoice);
+
+      // [THEN] Verify "Page" is blank with no header and no lines
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE CreateArchivePostPurchaseOrder@19(VAR BlanketOrderNo@1000 : Code[20];VAR OrderNo@1001 : Code[20]);
+    VAR
+      PurchaseHeaderBlanketOrder@1003 : Record 38;
+      PurchaseHeaderOrder@1002 : Record 38;
+      PurchaseLine@1005 : ARRAY [2] OF Record 39;
+      ArchiveManagement@1004 : Codeunit 5063;
+    BEGIN
+      CreatePurchaseHeaderWithTwoLines(PurchaseHeaderBlanketOrder,PurchaseHeaderBlanketOrder."Document Type"::"Blanket Order");
+      ArchiveManagement.ArchivePurchDocument(PurchaseHeaderBlanketOrder);
+
+      PurchaseHeaderOrder.GET(
+        PurchaseHeaderOrder."Document Type"::Order,
+        LibraryPurchase.BlanketPurchaseOrderMakeOrder(PurchaseHeaderBlanketOrder));
+      ArchiveManagement.ArchivePurchDocument(PurchaseHeaderOrder);
+
+      FindFirstLastPurchaseLines(PurchaseHeaderOrder."No.",PurchaseHeaderOrder."Document Type",PurchaseLine);
+      ReducePurchaseOrderLinesForPartialPosting(PurchaseLine,VerifyDocumentRef::PurchaseOrder);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeaderOrder,TRUE,TRUE);
+
+      OrderNo := PurchaseHeaderOrder."No.";
+      BlanketOrderNo := PurchaseHeaderBlanketOrder."No.";
+    END;
+
+    LOCAL PROCEDURE CreateArchivePostPurchaseReturnOrder@63(VAR ReturnOrderNo@1000 : Code[20]);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1002 : ARRAY [2] OF Record 39;
+      ArchiveManagement@1003 : Codeunit 5063;
+    BEGIN
+      CreatePurchaseHeaderWithTwoLines(PurchaseHeader,PurchaseHeader."Document Type"::"Return Order");
+      ArchiveManagement.ArchivePurchDocument(PurchaseHeader);
+
+      FindFirstLastPurchaseLines(PurchaseHeader."No.",PurchaseHeader."Document Type",PurchaseLine);
+      ReducePurchaseOrderLinesForPartialPosting(PurchaseLine,VerifyDocumentRef::PurchaseReturnOrder);
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      ReturnOrderNo := PurchaseHeader."No.";
+    END;
+
+    LOCAL PROCEDURE CreateArchivePostSalesOrder@89(VAR BlanketOrderNo@1001 : Code[20];VAR OrderNo@1000 : Code[20]);
+    VAR
+      SalesHeaderBlanketOrder@1003 : Record 36;
+      SalesHeaderOrder@1004 : Record 36;
+      SalesLine@1005 : ARRAY [2] OF Record 37;
+      ArchiveManagement@1002 : Codeunit 5063;
+    BEGIN
+      CreateSalesHeaderWithTwoLines(SalesHeaderBlanketOrder,SalesHeaderBlanketOrder."Document Type"::"Blanket Order");
+      ArchiveManagement.ArchiveSalesDocument(SalesHeaderBlanketOrder);
+
+      SalesHeaderOrder.GET(
+        SalesHeaderOrder."Document Type"::Order,LibrarySales.BlanketSalesOrderMakeOrder(SalesHeaderBlanketOrder));
+      ArchiveManagement.ArchiveSalesDocument(SalesHeaderOrder);
+
+      FindFirstLastSalesLines(SalesHeaderOrder."No.",SalesHeaderOrder."Document Type",SalesLine);
+      ReduceSalesOrderLinesForPartialPosting(SalesLine,VerifyDocumentRef::SalesOrder);
+
+      LibrarySales.PostSalesDocument(SalesHeaderOrder,TRUE,TRUE);
+
+      OrderNo := SalesHeaderOrder."No.";
+      BlanketOrderNo := SalesHeaderBlanketOrder."No.";
+    END;
+
+    LOCAL PROCEDURE CreateArchivePostSalesReturnOrder@90(VAR ReturnOrderNo@1000 : Code[20]);
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : ARRAY [2] OF Record 37;
+      ArchiveManagement@1001 : Codeunit 5063;
+    BEGIN
+      CreateSalesHeaderWithTwoLines(SalesHeader,SalesHeader."Document Type"::"Return Order");
+      ArchiveManagement.ArchiveSalesDocument(SalesHeader);
+
+      FindFirstLastSalesLines(SalesHeader."No.",SalesHeader."Document Type",SalesLine);
+      ReduceSalesOrderLinesForPartialPosting(SalesLine,VerifyDocumentRef::SalesReturnOrder);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      ReturnOrderNo := SalesHeader."No.";
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeaderWithTwoLines@10(VAR PurchaseHeader@1000 : Record 38;DocumentType@1001 : Option);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,'',LibraryRandom.RandIntInRange(20,50));
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,'',LibraryRandom.RandIntInRange(20,50));
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeaderWithTwoLines@7(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : Option);
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,'',LibraryRandom.RandIntInRange(20,50));
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,'',LibraryRandom.RandIntInRange(20,50));
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseLines@21(DocumentNo@1001 : Code[20];DocumentType@1002 : Option;VAR PurchaseLine@1000 : ARRAY [2] OF Record 39);
+    BEGIN
+      PurchaseLine[1].SETRANGE("Document No.",DocumentNo);
+      PurchaseLine[1].SETRANGE("Document Type",DocumentType);
+      PurchaseLine[1].FINDFIRST;
+
+      PurchaseLine[2].SETRANGE("Document No.",DocumentNo);
+      PurchaseLine[2].SETRANGE("Document Type",DocumentType);
+      PurchaseLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseReceiptLines@52(DocumentNo@1002 : Code[20];VAR PurchRcptLine@1000 : ARRAY [2] OF Record 121);
+    BEGIN
+      PurchRcptLine[1].SETRANGE("Order No.",DocumentNo);
+      PurchRcptLine[1].FINDFIRST;
+
+      PurchRcptLine[2].SETRANGE("Order No.",DocumentNo);
+      PurchRcptLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseInvoiceLines@61(DocumentNo@1002 : Code[20];VAR PurchInvLine@1000 : ARRAY [2] OF Record 123);
+    BEGIN
+      PurchInvLine[1].SETRANGE("Document No.",DocumentNo);
+      PurchInvLine[1].FINDFIRST;
+
+      PurchInvLine[2].SETRANGE("Document No.",DocumentNo);
+      PurchInvLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseInvoiceLinesFromOrderNo@60(DocumentNo@1002 : Code[20];VAR PurchInvLine@1000 : ARRAY [2] OF Record 123);
+    BEGIN
+      PurchInvLine[1].SETRANGE("Order No.",DocumentNo);
+      PurchInvLine[1].FINDFIRST;
+
+      PurchInvLine[2].SETRANGE("Order No.",DocumentNo);
+      PurchInvLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseReturnShipmentLines@6(DocumentNo@1002 : Code[20];VAR ReturnShipmentLine@1000 : ARRAY [2] OF Record 6651);
+    BEGIN
+      ReturnShipmentLine[1].SETRANGE("Return Order No.",DocumentNo);
+      ReturnShipmentLine[1].FINDFIRST;
+
+      ReturnShipmentLine[2].SETRANGE("Return Order No.",DocumentNo);
+      ReturnShipmentLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastPurchaseCreditMemoLines@24(DocumentNo@1000 : Code[20];VAR PurchCrMemoLine@1001 : ARRAY [2] OF Record 125);
+    BEGIN
+      PurchCrMemoLine[1].SETRANGE("Order No.",DocumentNo);
+      PurchCrMemoLine[1].FINDFIRST;
+
+      PurchCrMemoLine[2].SETRANGE("Order No.",DocumentNo);
+      PurchCrMemoLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesLines@8(DocumentNo@1001 : Code[20];DocumentType@1002 : Option;VAR SalesLine@1000 : ARRAY [2] OF Record 37);
+    BEGIN
+      SalesLine[1].SETRANGE("Document No.",DocumentNo);
+      SalesLine[1].SETRANGE("Document Type",DocumentType);
+      SalesLine[1].FINDFIRST;
+
+      SalesLine[2].SETRANGE("Document No.",DocumentNo);
+      SalesLine[2].SETRANGE("Document Type",DocumentType);
+      SalesLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesInvoiceLines@11(DocumentNo@1002 : Code[20];VAR SalesInvoiceLine@1000 : ARRAY [2] OF Record 113);
+    BEGIN
+      SalesInvoiceLine[1].SETRANGE("Document No.",DocumentNo);
+      SalesInvoiceLine[1].FINDFIRST;
+
+      SalesInvoiceLine[2].SETRANGE("Document No.",DocumentNo);
+      SalesInvoiceLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesInvoiceLinesFromOrderNo@34(DocumentNo@1002 : Code[20];VAR SalesInvoiceLine@1000 : ARRAY [2] OF Record 113);
+    BEGIN
+      SalesInvoiceLine[1].SETRANGE("Order No.",DocumentNo);
+      SalesInvoiceLine[1].FINDFIRST;
+
+      SalesInvoiceLine[2].SETRANGE("Order No.",DocumentNo);
+      SalesInvoiceLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesShipmentLines@30(DocumentNo@1002 : Code[20];VAR SalesShipmentLine@1000 : ARRAY [2] OF Record 111);
+    BEGIN
+      SalesShipmentLine[1].SETRANGE("Order No.",DocumentNo);
+      SalesShipmentLine[1].FINDFIRST;
+
+      SalesShipmentLine[2].SETRANGE("Order No.",DocumentNo);
+      SalesShipmentLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesReturnReceiptLines@36(DocumentNo@1002 : Code[20];VAR ReturnReceiptLine@1000 : ARRAY [2] OF Record 6661);
+    BEGIN
+      ReturnReceiptLine[1].SETRANGE("Return Order No.",DocumentNo);
+      ReturnReceiptLine[1].FINDFIRST;
+
+      ReturnReceiptLine[2].SETRANGE("Return Order No.",DocumentNo);
+      ReturnReceiptLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindFirstLastSalesCreditMemoLines@40(DocumentNo@1000 : Code[20];VAR SalesCrMemoLine@1001 : ARRAY [2] OF Record 115);
+    BEGIN
+      SalesCrMemoLine[1].SETRANGE("Order No.",DocumentNo);
+      SalesCrMemoLine[1].FINDFIRST;
+
+      SalesCrMemoLine[2].SETRANGE("Order No.",DocumentNo);
+      SalesCrMemoLine[2].FINDLAST;
+    END;
+
+    LOCAL PROCEDURE ReducePurchaseOrderLinesForPartialPosting@12(VAR PurchaseLine@1000 : ARRAY [2] OF Record 39;VerifyDocument@1001 : Option);
+    BEGIN
+      CASE VerifyDocument OF
+        VerifyDocumentRef::PurchaseOrder:
+          BEGIN
+            UpdatePurchaseLineQuantityToReceipt(PurchaseLine[1]);
+            UpdatePurchaseLineQuantityToReceipt(PurchaseLine[2]);
+          END;
+        VerifyDocumentRef::PurchaseReturnOrder:
+          BEGIN
+            UpdatePurchaseLineReturnQtyToShip(PurchaseLine[1]);
+            UpdatePurchaseLineReturnQtyToShip(PurchaseLine[2]);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ReduceSalesOrderLinesForPartialPosting@17(VAR SalesLine@1000 : ARRAY [2] OF Record 37;VerifyDocument@1001 : Option);
+    BEGIN
+      CASE VerifyDocument OF
+        VerifyDocumentRef::SalesOrder:
+          BEGIN
+            UpdateSalesLineQuantityToShip(SalesLine[1]);
+            UpdateSalesLineQuantityToShip(SalesLine[2]);
+          END;
+        VerifyDocumentRef::SalesReturnOrder:
+          BEGIN
+            UpdateSalesLineReturnQtyToReceipt(SalesLine[1]);
+            UpdateSalesLineReturnQtyToReceipt(SalesLine[2]);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseLineQuantityToReceipt@4(VAR PurchaseLine@1001 : Record 39);
+    BEGIN
+      PurchaseLine.VALIDATE("Qty. to Receive",PurchaseLine.Quantity - LibraryRandom.RandIntInRange(2,5));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseLineReturnQtyToShip@105(VAR PurchaseLine@1001 : Record 39);
+    BEGIN
+      PurchaseLine.VALIDATE("Return Qty. to Ship",PurchaseLine.Quantity - LibraryRandom.RandIntInRange(2,5));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesLineQuantityToShip@42(VAR SalesLine@1001 : Record 37);
+    BEGIN
+      SalesLine.VALIDATE("Qty. to Ship",SalesLine.Quantity - LibraryRandom.RandIntInRange(2,5));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesLineReturnQtyToReceipt@44(VAR SalesLine@1001 : Record 37);
+    BEGIN
+      SalesLine.VALIDATE("Return Qty. to Receive",SalesLine.Quantity - LibraryRandom.RandIntInRange(2,5));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseLines@37(PurchaseLine@1000 : ARRAY [2] OF Record 39;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchaseLine) DO
+        WITH PurchaseLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseReceiptLines@50(PurchRcptLine@1000 : ARRAY [2] OF Record 121;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchRcptLine) DO
+        WITH PurchRcptLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseInvoiceLines@67(PurchInvLine@1000 : ARRAY [2] OF Record 123;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchInvLine) DO
+        WITH PurchInvLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseInvoiceLinesWithNoEnqueue@79(PurchInvLine@1000 : ARRAY [2] OF Record 123;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchInvLine) DO
+        WITH PurchInvLine[Index] DO BEGIN
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseReturnShipmentLines@2(ReturnShipmentLine@1000 : ARRAY [2] OF Record 6651;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(ReturnShipmentLine) DO
+        WITH ReturnShipmentLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(VerifyDocument,"Document No.","Line No.","Return Order No.","Return Order Line No.",'',0);
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForPurchaseCreditMemoLines@27(PurchCrMemoLine@1000 : ARRAY [2] OF Record 125;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchCrMemoLine) DO
+        WITH PurchCrMemoLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesLines@48(SalesLine@1000 : ARRAY [2] OF Record 37;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(SalesLine) DO
+        WITH SalesLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",'',0);
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesShipmentLines@53(SalesShipmentLine@1000 : ARRAY [2] OF Record 111;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(SalesShipmentLine) DO
+        WITH SalesShipmentLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesInvoiceLines@14(SalesInvoiceLine@1000 : ARRAY [2] OF Record 113;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(SalesInvoiceLine) DO
+        WITH SalesInvoiceLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesInvoiceLinesWithNoEnqueue@78(SalesInvoiceLine@1000 : ARRAY [2] OF Record 113;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(SalesInvoiceLine) DO
+        WITH SalesInvoiceLine[Index] DO BEGIN
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesReturnReceiptLines@57(ReturnReceiptLine@1000 : ARRAY [2] OF Record 6661;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(ReturnReceiptLine) DO
+        WITH ReturnReceiptLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Return Order No.","Return Order Line No.",'',0);
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE OpenDocumentLineTrackingForSalesCreditMemoLines@58(SalesCrMemoLine@1000 : ARRAY [2] OF Record 115;VerifyDocument@1001 : Option);
+    VAR
+      DocumentLineTracking@1003 : Page 6560;
+      Index@1002 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(SalesCrMemoLine) DO
+        WITH SalesCrMemoLine[Index] DO BEGIN
+          EnqueueLineValues(VerifyDocument,"Line No.","No.",Quantity,Description,"Unit of Measure Code");
+          DocumentLineTracking.SetDoc(
+            VerifyDocument,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",
+            "Order No.","Order Line No.");
+          DocumentLineTracking.RUN;
+        END;
+    END;
+
+    LOCAL PROCEDURE EnqueueLineValues@1(VerifyDocument@1005 : Option;LineNo@1000 : Integer;No@1001 : Code[20];Quantity@1002 : Decimal;Description@1003 : Text;UoMCode@1004 : Code[10]);
+    BEGIN
+      LibraryVariableStorage.Enqueue(VerifyDocument);
+      LibraryVariableStorage.Enqueue(LineNo);
+      LibraryVariableStorage.Enqueue(No);
+      LibraryVariableStorage.Enqueue(Quantity);
+      LibraryVariableStorage.Enqueue(Description);
+      LibraryVariableStorage.Enqueue(UoMCode);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingForPurchaseOrder@18(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,BlanketPurchaseOrderLinesTxt,1,1);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedBlanketPurchaseOrderLinesTxt,1,2);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PurchaseOrderLinesTxt,1,3);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedPurchaseOrderLinesTxt,1,4);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedPurchaseReceiptLinesTxt,1,5);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedPurchaseInvoiceLinesTxt,1,6);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingForPurchaseReturnOrder@113(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PurchaseReturnOrderLinesTxt,1,1);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedPurchaseReturnOrderLinesTxt,1,2);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedReturnShipmentLinesTxt,1,3);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedPurchaseCreditMemoLinesTxt,1,4);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingForSalesOrder@22(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,BlanketSalesOrderLinesTxt,1,1);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedBlanketSalesOrderLinesTxt,1,2);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,SalesOrderLinesTxt,1,3);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedSalesOrderLinesTxt,1,4);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedSalesShipmentLinesTxt,1,5);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedSalesInvoiceLinesTxt,1,6);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingForSalesReturnOrder@26(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,SalesReturnOrderLinesTxt,1,1);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,ArchivedSalesReturnOrderLinesTxt,1,2);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedReturnReceiptLinesTxt,1,3);
+      VerifyDocumentLineTrackingLine(DocumentLineTracking,PostedSalesCreditMemoLinesTxt,1,4);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingHeader@16(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      DocumentLineTracking.SourceDocLineNo.ASSERTEQUALS(LibraryVariableStorage.DequeueText);
+      DocumentLineTracking.DocLineNo.ASSERTEQUALS(LibraryVariableStorage.DequeueText);
+      DocumentLineTracking.DocLineQuantity.ASSERTEQUALS(LibraryVariableStorage.DequeueInteger);
+      DocumentLineTracking.DocLineDescription.ASSERTEQUALS(LibraryVariableStorage.DequeueText);
+      DocumentLineTracking.DocLineUnit.ASSERTEQUALS(LibraryVariableStorage.DequeueText);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentLineTrackingLine@9(VAR DocumentLineTracking@1000 : TestPage 6560;TableNameValue@1001 : Text;ExpectedCount@1002 : Integer;EntryNo@1003 : Integer);
+    BEGIN
+      DocumentLineTracking.GOTOKEY(EntryNo);
+      DocumentLineTracking."Table Name".ASSERTEQUALS(TableNameValue);
+      DocumentLineTracking."No. of Records".ASSERTEQUALS(ExpectedCount);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@32(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@29(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [PageHandler]
+    PROCEDURE DocumentLineTrackingPageHandler@13(VAR DocumentLineTracking@1000 : TestPage 6560);
+    VAR
+      VerifyDocument@1001 : Option;
+    BEGIN
+      VerifyDocument := LibraryVariableStorage.DequeueInteger;
+      VerifyDocumentLineTrackingHeader(DocumentLineTracking);
+      CASE VerifyDocument OF
+        VerifyDocumentRef::PurchaseOrder,VerifyDocumentRef::BlanketPurchaseOrder,
+        VerifyDocumentRef::PurchaseInvoice,VerifyDocumentRef::PurchaseReceipt:
+          VerifyDocumentLineTrackingForPurchaseOrder(DocumentLineTracking);
+        VerifyDocumentRef::PurchaseReturnOrder,VerifyDocumentRef::ReturnShipment,
+        VerifyDocumentRef::PurchaseCreditMemo:
+          VerifyDocumentLineTrackingForPurchaseReturnOrder(DocumentLineTracking);
+        VerifyDocumentRef::SalesOrder,VerifyDocumentRef::BlanketSalesOrder,
+        VerifyDocumentRef::SalesInvoice,VerifyDocumentRef::SalesShipment:
+          VerifyDocumentLineTrackingForSalesOrder(DocumentLineTracking);
+        VerifyDocumentRef::SalesReturnOrder,VerifyDocumentRef::ReturnReceipt,
+        VerifyDocumentRef::SalesCreditMemo:
+          VerifyDocumentLineTrackingForSalesReturnOrder(DocumentLineTracking);
+      END;
+      DocumentLineTracking.CLOSE;
+    END;
+
+    [PageHandler]
+    PROCEDURE EmptyDocumentLineTrackingPageHandler@69(VAR DocumentLineTracking@1000 : TestPage 6560);
+    BEGIN
+      DocumentLineTracking.SourceDocLineNo.ASSERTEQUALS('');
+      DocumentLineTracking.DocLineNo.ASSERTEQUALS('');
+      DocumentLineTracking.DocLineQuantity.ASSERTEQUALS('');
+      DocumentLineTracking.DocLineDescription.ASSERTEQUALS('');
+      DocumentLineTracking.DocLineUnit.ASSERTEQUALS('');
+      Assert.IsFalse(DocumentLineTracking.FIRST,'Expecting blank Document Line Tracking page');
+      DocumentLineTracking.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

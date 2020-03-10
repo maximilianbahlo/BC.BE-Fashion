@@ -1,0 +1,52 @@
+﻿OBJECT Page 5232666 RECADV Diff. in Qty. Cause
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,EDI;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5232661;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Reason Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Reason Description" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Type Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 20.03.15 aus Pohland übernommen
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.06;
+    Version List=NAVW114.06,FN10.00;
   }
   PROPERTIES
   {
@@ -186,6 +186,7 @@
       IF (QtyExp <> 0) OR ZeroQty THEN BEGIN
         PhysInvtOrderLine.INSERT(TRUE);
         PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
+
         IF CalcQtyExpected THEN
           PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
         OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine,CalcQtyExpected);
@@ -206,6 +207,10 @@
     END;
 
     BEGIN
+    {
+      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (REP5005365) ⁿbernommen
+      beterna KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst
+    }
     END.
   }
   RDLDATA

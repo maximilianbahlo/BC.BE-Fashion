@@ -1,0 +1,296 @@
+﻿OBJECT Codeunit 142037 UT REP INTRASTAT AT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      IntrastatJnlTemplate@114007 : Record 261;
+      IntrastatJnlBatch@114002 : Record 262;
+      LibraryUTUtility@114000 : Codeunit 131008;
+      LibraryReportDataset@114004 : Codeunit 131007;
+      Assert@114003 : Codeunit 130000;
+      HeaderText@114001 : TextConst 'ENU=All amounts are in %1';
+
+    [Test]
+    [HandlerFunctions(IntrastatChecklistATRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatChecklistATOnPreReportAdditionalReportingCurrency@114003();
+    VAR
+      GeneralLedgerSetup@114003 : Record 98;
+      Item@114007 : Record 27;
+      IntrastatJnlLine@114002 : Record 263;
+    BEGIN
+      // Purpose of the test is to validate function - OnPreReport of  Report Intrastat - Checklist AT.
+
+      // Setup: Update Additional Reporting Currency on General Ledger Setup.
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Additional Reporting Currency" := GeneralLedgerSetup."LCY Code";
+      GeneralLedgerSetup.MODIFY;
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line with Transaction specification.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,LibraryUTUtility.GetNewCode10,IntrastatJnlLine.Type::Receipt);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'10000');  // Transaction specification should be of 5 digits.
+
+      // Exercise: Run Report Intrastat - Checklist AT.
+      REPORT.RUN(REPORT::"Intrastat - Checklist AT");
+
+      // Verify : Verify Additional Reporting Currency of General Ledger Setup is updated on Intrastat Checklist AT report.
+      VerifyIntrastatChecklistATReport(STRSUBSTNO(HeaderText,GeneralLedgerSetup."Additional Reporting Currency"));
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatChecklistATRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatChecklistATOnPreReportLCYCode@114034();
+    VAR
+      GeneralLedgerSetup@114003 : Record 98;
+      Item@114007 : Record 27;
+      IntrastatJnlLine@114000 : Record 263;
+    BEGIN
+      // Purpose of the test is to validate function - OnPreReport of  Report Intrastat - Checklist AT.
+
+      // Setup: Update Additional Reporting Currency on General Ledger Setup to blank.
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup."Additional Reporting Currency" := '';
+      GeneralLedgerSetup.MODIFY;
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line with Transaction specification.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,LibraryUTUtility.GetNewCode10,IntrastatJnlLine.Type::Receipt);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'10000');  // Transaction specification should be of 5 digits.
+
+      // Exercise: Run Report Intrastat - Checklist AT.
+      REPORT.RUN(REPORT::"Intrastat - Checklist AT");
+
+      // Verify : Verify LCY Code of General Ledger Setup is updated on Intrastat Checklist AT report.
+      VerifyIntrastatChecklistATReport(STRSUBSTNO(HeaderText,GeneralLedgerSetup."LCY Code"));
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatFormATRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatFormATOnAfterGetRecordTransactionSpecificationError@114001();
+    VAR
+      IntrastatJnlLine@114000 : Record 263;
+      Item@114007 : Record 27;
+      CompanyInformation@114004 : Record 79;
+    BEGIN
+      // Purpose of the test is to validate function - OnAfterGetRecord of Report - Intrastat - Form AT.
+
+      // Setup: Update Check Transaction specific - TRUE on Company Information.
+      CompanyInformation.GET;
+      CompanyInformation."Check Transaction Specific." := TRUE;
+      CompanyInformation.MODIFY;
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line with Transaction specification.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,LibraryUTUtility.GetNewCode10,IntrastatJnlLine.Type::Receipt);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'100000');  // Transaction specification more than 5 digits.
+
+      // Exercise: Run Report Intrastat - Form AT.
+      ASSERTERROR REPORT.RUN(REPORT::"Intrastat - Form AT");
+
+      // Verify: Verify Error that, transaction specification should be equal to five digits.
+      Assert.ExpectedError('Transaction Specification 100000 must have 5 digits');
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatFormATRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatFormATOnAfterGetRecordSupplementaryUnitsError@114045();
+    VAR
+      IntrastatJnlLine@114000 : Record 263;
+      Item@114007 : Record 27;
+    BEGIN
+      // Purpose of the test is to validate function - OnAfterGetRecord of Report - Intrastat - Form AT.
+
+      // Setup: Create Item with Tariff Number.
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line with Transaction specification and Supplementary Units - TRUE.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,LibraryUTUtility.GetNewCode10,IntrastatJnlLine.Type::Receipt);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'10000');  // Transaction specification should be of 5 digits.
+      IntrastatJnlLine."Supplementary Units" := TRUE;
+      IntrastatJnlLine."Total Weight" := 10;
+      IntrastatJnlLine.MODIFY;
+
+      // Exercise: Run Report Intrastat - Checklist AT.
+      ASSERTERROR REPORT.RUN(REPORT::"Intrastat - Form AT");
+
+      // Verify: Verify Error, Intrastat Journal Line must have Quantity, when Supplementory Units is True on it.
+      Assert.ExpectedError('Quantity must have a value in Intrastat Jnl. Line');
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatFormATRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatFormATOnAfterGetRecordTransportMethodError@114008();
+    VAR
+      IntrastatJnlLine@114000 : Record 263;
+      Item@114007 : Record 27;
+      CompanyInformation@114004 : Record 79;
+    BEGIN
+      // Purpose of the test is to validate function - OnAfterGetRecord of Report - Intrastat - Form AT.
+
+      // Setup: Update Check Transport Method - TRUE on Company Information.
+      CompanyInformation.GET;
+      CompanyInformation."Check Transport Method" := TRUE;
+      CompanyInformation.MODIFY;
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line without Transport Method.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,'',IntrastatJnlLine.Type::Receipt);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'10000');  // Transaction specification should be of 5 digits.
+
+      // Exercise: Run Report Intrastat - Form AT.
+      ASSERTERROR REPORT.RUN(REPORT::"Intrastat - Form AT");
+
+      // Verify: Verify Error that Transport Method must have value on Intrastat Journal Line.
+      Assert.ExpectedError('Transport Method must have a value in Intrastat Jnl. Line');
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatChecklistATShipmentRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IntrastatChecklistATWithShipmentFilter@114087();
+    VAR
+      Item@114007 : Record 27;
+      IntrastatJnlLine@114002 : Record 263;
+    BEGIN
+      // Purpose of the test is to verify report Intrastat - Checklist AT with Shipment filter.
+
+      // Setup.
+      CreateItemWithTariffNumber(Item);
+
+      // Create Intrastat Journal Line with Transaction specification and Transport Method.
+      CreateIntrastatJournalLine(IntrastatJnlLine,Item,LibraryUTUtility.GetNewCode10,IntrastatJnlLine.Type::Shipment);
+      UpdateIntrastatJnlLineTransactionSpecification(IntrastatJnlLine,'10000');  // Transaction specification should be of 5 digits.
+
+      // Exercise: Run Report Intrastat - Form AT.
+      REPORT.RUN(REPORT::"Intrastat - Checklist AT");
+
+      // Verify: Verify Intrastat Checklist AT report is running successfully with Shipment Type.
+      VerifyIntrastatChecklistATReportForShipment('Intrastat_Jnl__Line_Type',FORMAT(IntrastatJnlLine.Type::Shipment));
+    END;
+
+    LOCAL PROCEDURE CreateItemWithTariffNumber@114057(VAR Item@114000 : Record 27);
+    BEGIN
+      Item."No." := LibraryUTUtility.GetNewCode;
+      Item.INSERT;
+      Item."Tariff No." := LibraryUTUtility.GetNewCode10;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateIntrastatJnlTemplateAndBatch@114004();
+    BEGIN
+      IntrastatJnlTemplate.Name := LibraryUTUtility.GetNewCode10;
+      IntrastatJnlTemplate.INSERT;
+
+      IntrastatJnlBatch."Journal Template Name" := IntrastatJnlTemplate.Name;
+      IntrastatJnlBatch.Name := LibraryUTUtility.GetNewCode10;
+      IntrastatJnlBatch.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateCountryRegion@114002() : Code[10];
+    VAR
+      CountryRegion@114000 : Record 9;
+    BEGIN
+      CountryRegion.Code := LibraryUTUtility.GetNewCode10;
+      CountryRegion.INSERT;
+      CountryRegion."Intrastat Code" := CountryRegion.Code;
+      CountryRegion.MODIFY;
+      EXIT(CountryRegion.Code);
+    END;
+
+    LOCAL PROCEDURE CreateIntrastatJournalLine@114044(VAR IntrastatJnlLine@114005 : Record 263;VAR Item@114002 : Record 27;TransportMethod@114001 : Code[10];Type@114000 : Option);
+    VAR
+      CountryRegionCode@114004 : Code[10];
+    BEGIN
+      CreateIntrastatJnlTemplateAndBatch;
+      CountryRegionCode := CreateCountryRegion;
+
+      IntrastatJnlLine."Journal Template Name" := IntrastatJnlTemplate.Name;
+      IntrastatJnlLine."Journal Batch Name" := IntrastatJnlBatch.Name;
+      IntrastatJnlLine."Line No." := 1;
+      IntrastatJnlLine.INSERT;
+
+      IntrastatJnlLine.Type := Type;
+      IntrastatJnlLine."Tariff No." := Item."Tariff No.";
+      IntrastatJnlLine."Country/Region Code" := CountryRegionCode;
+      IntrastatJnlLine."Transaction Type" := LibraryUTUtility.GetNewCode10;
+      IntrastatJnlLine."Transport Method" := TransportMethod;
+      IntrastatJnlLine."Country/Region of Origin Code" := CountryRegionCode;
+      IntrastatJnlLine."Item No." := Item."No.";
+      IntrastatJnlLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateIntrastatJnlLineTransactionSpecification@114021(VAR IntrastatJnlLine@114000 : Record 263;TransactionSpecification@114001 : Code[10]);
+    BEGIN
+      IntrastatJnlLine."Transaction Specification" := TransactionSpecification;
+      IntrastatJnlLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE VerifyIntrastatChecklistATReport@114616(HeaderText@114000 : Text[30]);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('HeaderText',HeaderText);
+    END;
+
+    LOCAL PROCEDURE VerifyIntrastatChecklistATReportForShipment@114106(ElementName@114000 : Text;ExpectedValue@114001 : Text);
+    BEGIN
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(ElementName,ExpectedValue);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatChecklistATRequestPageHandler@114000(VAR IntrastatChecklistAT@114000 : TestRequestPage 11105);
+    VAR
+      Type@114001 : 'Receipt,Shipment';
+    BEGIN
+      IntrastatChecklistAT."Intrastat Jnl. Batch".SETFILTER("Journal Template Name",IntrastatJnlTemplate.Name);
+      IntrastatChecklistAT."Intrastat Jnl. Batch".SETFILTER(Name,IntrastatJnlBatch.Name);
+      IntrastatChecklistAT."Intrastat Jnl. Line".SETFILTER(Type,FORMAT(Type::Receipt));
+      IntrastatChecklistAT.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatFormATRequestPageHandler@114006(VAR IntrastatFormAT@114000 : TestRequestPage 11104);
+    VAR
+      Type@114001 : 'Receipt,Shipment';
+    BEGIN
+      IntrastatFormAT."Intrastat Jnl. Batch".SETFILTER("Journal Template Name",IntrastatJnlTemplate.Name);
+      IntrastatFormAT."Intrastat Jnl. Batch".SETFILTER(Name,IntrastatJnlBatch.Name);
+      IntrastatFormAT."Intrastat Jnl. Line".SETFILTER(Type,FORMAT(Type::Receipt));
+      IntrastatFormAT.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatChecklistATShipmentRequestPageHandler@114024(VAR IntrastatChecklistAT@114000 : TestRequestPage 11105);
+    VAR
+      Type@114001 : 'Receipt,Shipment';
+    BEGIN
+      IntrastatChecklistAT."Intrastat Jnl. Batch".SETFILTER("Journal Template Name",IntrastatJnlTemplate.Name);
+      IntrastatChecklistAT."Intrastat Jnl. Batch".SETFILTER(Name,IntrastatJnlBatch.Name);
+      IntrastatChecklistAT."Intrastat Jnl. Line".SETFILTER(Type,FORMAT(Type::Shipment));
+      IntrastatChecklistAT.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

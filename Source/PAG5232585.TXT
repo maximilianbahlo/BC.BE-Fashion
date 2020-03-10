@@ -1,0 +1,870 @@
+﻿OBJECT Page 5232585 Ingredient List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.19;
+    Time=13:57:24;
+    Version List=FN14.00,EWB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zutatenübersicht;
+               ENU=Ingredient List];
+    SourceTable=Table27;
+    SourceTableView=SORTING(Ingredient,Item Category Code)
+                    WHERE(Ingredient=CONST(Yes));
+    PageType=List;
+    CardPageID=Ingredient Card;
+    OnAfterGetRecord=BEGIN
+                       ShowDim_FN();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079259 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079258 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arti&kel;
+                                 ENU=&Item] }
+      { 5079257 ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerhalt&ungsdaten;
+                                 ENU=Stockkeepin&g Units];
+                      RunObject=Page 5701;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=SKU }
+      { 5079256 ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerplatz&inhalt;
+                                 ENU=&Bin Contents];
+                      RunObject=Page 7379;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.),
+                                  Unit of Measure Code=FIELD(Base Unit of Measure);
+                      Image=BinContent }
+      { 5079255 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 5079254 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Posten;
+                                 ENU=E&ntries];
+                      Image=Entries }
+      { 5079253 ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      RunObject=Page 38;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ItemLedger }
+      { 5079252 ;3   ;Action    ;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=&Reservation Entries];
+                      RunObject=Page 497;
+                      RunPageView=SORTING(Reservation Status,Item No.,Variant Code,Location Code);
+                      RunPageLink=Reservation Status=CONST(Reservation),
+                                  Item No.=FIELD(No.);
+                      Image=ReservationLedger }
+      { 5079251 ;3   ;Action    ;
+                      CaptionML=[DEU=Inventurposten;
+                                 ENU=&Phys. Inventory Ledger Entries];
+                      RunObject=Page 390;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=PhysicalInventoryLedger }
+      { 5079250 ;3   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=&Value Entries];
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 5079249 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel&verfolgungsposten;
+                                 ENU=Item &Tracking Entries];
+                      Image=ItemTrackingLedger;
+                      OnAction=VAR
+                                 ItemTrackingDocMgt@5079200 : Codeunit 6503;
+                               BEGIN
+                                 ItemTrackingDocMgt.ShowItemTrackingForMasterData(0,'',"No.",'','','','');
+                               END;
+                                }
+      { 5079248 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Image=Statistics }
+      { 5079247 ;3   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ItemStatistics@1001 : Page 5827;
+                               BEGIN
+                                 ItemStatistics.SetItem(Rec);
+                                 ItemStatistics.RUNMODAL;
+                               END;
+                                }
+      { 5079246 ;3   ;Action    ;
+                      CaptionML=[DEU=Buchungsstatistik;
+                                 ENU=Entry Statistics];
+                      RunObject=Page 304;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=EntryStatistics }
+      { 5079245 ;3   ;Action    ;
+                      CaptionML=[DEU=Umsatz;
+                                 ENU=T&urnover];
+                      RunObject=Page 158;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=Turnover }
+      { 5079244 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Bestand;
+                                 ENU=Inventory];
+                      Image=Inventory }
+      { 5079243 ;3   ;Action    ;
+                      CaptionML=[DEU=&Artikel nach Lagerort;
+                                 ENU=Items b&y Location];
+                      Image=ItemAvailbyLoc;
+                      OnAction=VAR
+                                 ItemsByLocation_LP@1001 : Page 491;
+                               BEGIN
+                                 ItemsByLocation_LP.SETRECORD(Rec);
+                                 ItemsByLocation_LP.RUN;
+                               END;
+                                }
+      { 5079242 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel nach Farben und Größen;
+                                 ENU=Items b&y colours and sizes];
+                      Image=ItemTrackingLines;
+                      OnAction=VAR
+                                 InventoryMatrix_LP@1119402000 : Page 5079316;
+                               BEGIN
+                                 CLEAR(InventoryMatrix_LP);
+                                 InventoryMatrix_LP.SetItemNoFilter("No.");
+                                 InventoryMatrix_LP.RUNMODAL;
+                               END;
+                                }
+      { 5079264 ;3   ;Action    ;
+                      CaptionML=[DEU=Erweiterte Bestandsauskunft;
+                                 ENU=Advanced Inventory Information];
+                      Promoted=Yes;
+                      Image=ItemTracing;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AdvancedInventoryInformation_LP@5079200 : Page 5232691;
+                               BEGIN
+                                 CLEAR(AdvancedInventoryInformation_LP);
+                                 AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                                 AdvancedInventoryInformation_LP.RUN;
+                               END;
+                                }
+      { 5079240 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfü&gbarkeit nach;
+                                 ENU=&Item Availability by];
+                      Image=AvailableToPromise }
+      { 5079241 ;3   ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      RunObject=Page 157;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=ItemAvailabilitybyPeriod }
+      { 5079238 ;3   ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      RunObject=Page 5414;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=ItemAvailability }
+      { 5079239 ;3   ;Action    ;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      RunObject=Page 492;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=ItemAvailbyLoc }
+      { 5079237 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikelverfügbarkeitsmatrix;
+                                 ENU=Item Availibilitymatrix];
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ItemAvailabilityMatrix_LP@1119402000 : Page 5232545;
+                               BEGIN
+                                 CLEAR(ItemAvailabilityMatrix_LP);
+                                 ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                                 ItemAvailabilityMatrix_LP.RUNMODAL;
+                               END;
+                                }
+      { 5079236 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Artikeldetails;
+                                 ENU=Fashion Details];
+                      Image=ViewDetails }
+      { 5079235 ;3   ;Action    ;
+                      CaptionML=[DEU=Farben;
+                                 ENU=Colours];
+                      RunObject=Page 5079216;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=Category }
+      { 5079234 ;3   ;Action    ;
+                      CaptionML=[DEU=Größengänge;
+                                 ENU=Size Runs];
+                      RunObject=Page 5079206;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ShowMatrix }
+      { 5079233 ;3   ;Action    ;
+                      CaptionML=[DEU=EAN;
+                                 ENU=EAN];
+                      RunObject=Page 5079221;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=BarCode }
+      { 5079232 ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(27),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 5079231 ;3   ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      RunObject=Page 346;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Location Filter=FIELD(Location Filter),
+                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                                  Variant Filter=FIELD(Variant Filter);
+                      Image=Picture }
+      { 5079230 ;3   ;Action    ;
+                      CaptionML=[DEU=Sollbestände;
+                                 ENU=Keep in Stock Quantities];
+                      RunObject=Page 5079366;
+                      RunPageView=SORTING(Item No.,Variant Code,Location Code,Starting Date);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=SKU }
+      { 5079229 ;3   ;Action    ;
+                      CaptionML=[DEU=&Einheiten;
+                                 ENU=&Units of Measure];
+                      RunObject=Page 5404;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=UnitOfMeasure }
+      { 5079228 ;3   ;Action    ;
+                      CaptionML=[DEU=Varia&nten;
+                                 ENU=Va&riants];
+                      RunObject=Page 5401;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ItemVariant }
+      { 5079227 ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel&barcodes;
+                                 ENU=Identifiers];
+                      RunObject=Page 7706;
+                      RunPageView=SORTING(Item No.,Variant Code,Unit of Measure Code);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=BarCode }
+      { 5079226 ;3   ;Action    ;
+                      CaptionML=[DEU=Re&ferenzen;
+                                 ENU=Cross Re&ferences];
+                      RunObject=Page 5721;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=Change }
+      { 5079225 ;3   ;Action    ;
+                      CaptionML=[DEU=Ersat&zartikel;
+                                 ENU=Substituti&ons];
+                      RunObject=Page 5716;
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=ItemSubstitution }
+      { 5079224 ;3   ;Action    ;
+                      CaptionML=[DEU=&Katalogartikel;
+                                 ENU=Nonstoc&k Items];
+                      RunObject=Page 5726;
+                      Image=NonStockItem }
+      { 5079223 ;3   ;Action    ;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      RunObject=Page 35;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=Translations }
+      { 5079222 ;3   ;Action    ;
+                      Name=AdvancedTexts;
+                      CaptionML=[DEU=Textbausteine;
+                                 ENU=Advanced Texts];
+                      Promoted=Yes;
+                      Image=Text;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079200 : RecordRef;
+                                 AdvancedTextMgt_LC@5079201 : Codeunit 5232600;
+                               BEGIN
+                                 // Fashion TB
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR,TRUE);
+                               END;
+                                }
+      { 5079221 ;3   ;Action    ;
+                      CaptionML=[DEU=&Externe Dokumente;
+                                 ENU=&External Documents];
+                      Promoted=Yes;
+                      Image=ExternalDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079201 : RecordRef;
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+      { 5079220 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Verkaufsst&ückliste;
+                                 ENU=Assembly List];
+                      Image=AssemblyBOM }
+      { 5079219 ;3   ;Action    ;
+                      CaptionML=[DEU=St&ückliste;
+                                 ENU=Bill of Materials];
+                      RunObject=Page 36;
+                      RunPageLink=Parent Item No.=FIELD(No.);
+                      Image=BOM }
+      { 5079218 ;3   ;Action    ;
+                      CaptionML=[DEU=K&omponenten;
+                                 ENU=Where-Used List];
+                      RunObject=Page 37;
+                      RunPageView=SORTING(Type,No.);
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=Track }
+      { 5079217 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Pr&oduktion;
+                                 ENU=Manufa&cturing];
+                      Image=Production }
+      { 5079216 ;3   ;Action    ;
+                      CaptionML=[DEU=Verwendung;
+                                 ENU=Where-Used];
+                      Image=Where-Used;
+                      OnAction=VAR
+                                 CompUsage_LR@1117300001 : Report 5138646;
+                               BEGIN
+                                 CLEAR(CompUsage_LR);
+                                 CompUsage_LR.GetUsage("No.");
+                                 CompUsage_LR.RUNMODAL;
+                               END;
+                                }
+      { 5079215 ;3   ;Action    ;
+                      CaptionML=[DEU=Stü&ckl. Einst.-Preis berechnen;
+                                 ENU=Calc. Stan&dard Cost];
+                      Image=CalculateCost;
+                      OnAction=BEGIN
+                                 CalculateStdCost.CalcItem("No.",FALSE);
+                               END;
+                                }
+      { 5079214 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einkauf;
+                                 ENU=&Purchases];
+                      Image=Purchasing }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=Lieferanten;
+                                 ENU=Ven&dors];
+                      RunObject=Page 114;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=Vendor }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Preise;
+                                 ENU=Prices];
+                      RunObject=Page 7012;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=ResourcePrice }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilenrabatte;
+                                 ENU=Line Discounts];
+                      RunObject=Page 7014;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=LineDiscount }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Orders];
+                      RunObject=Page 56;
+                      RunPageView=SORTING(Document Type,Type,No.);
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=Document }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Lieferungen;
+                                 ENU=Shipments];
+                      RunObject=Page 528;
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=ShipmentLines }
+      { 5079207 ;2   ;Action    ;
+                      CaptionML=[DEU=Rechnungen;
+                                 ENU=Invoices];
+                      RunObject=Page 529;
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=PostedVendorBill }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Reklamationen;
+                                 ENU=Return Orders];
+                      RunObject=Page 6643;
+                      RunPageView=SORTING(Document Type,Type,No.);
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Visible=false;
+                      Image=ReturnOrder }
+      { 5079206 ;2   ;Action    ;
+                      CaptionML=[DEU=Gutschriften;
+                                 ENU=Credit Memos];
+                      RunObject=Page 530;
+                      RunPageLink=Type=CONST(Item),
+                                  No.=FIELD(No.);
+                      Image=PostedCreditMemo }
+      { 5079205 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079204 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerhaltungsdaten erstellen;
+                                 ENU=&Create Stockkeeping Unit];
+                      Image=CreateSKU;
+                      OnAction=VAR
+                                 Item@1001 : Record 27;
+                               BEGIN
+                                 Item.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Create Stockkeeping Unit",TRUE,FALSE,Item);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Inventurhäufigkeit berechnen;
+                                 ENU=C&alculate Counting Period];
+                      Image=CalculateCalendar;
+                      OnAction=VAR
+                                 PhysInvtCountMgt@1000 : Codeunit 7380;
+                               BEGIN
+                                 PhysInvtCountMgt.UpdateItemPhysInvtCount(Rec);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte &Varianten;
+                                 ENU=Create &Variants];
+                      Promoted=Yes;
+                      Image=ItemVariant;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ItemVar_LT@1119402001 : Record 5401;
+                                 CreateVariantsView_LP@1119402000 : Page 5079369;
+                               BEGIN
+                                 IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN BEGIN
+                                   ItemVar_LT.RESET;
+                                   ItemVar_LT.SETRANGE(ItemVar_LT."Item No.","No.");
+                                   ItemVar_LT.FILTERGROUP(2);
+                                   PAGE.RUNMODAL(PAGE::"Item Variants",ItemVar_LT);
+                                 END ELSE BEGIN
+                                   CLEAR(CreateVariantsView_LP);
+                                   CreateVariantsView_LP.DefItem("No.");
+                                   CreateVariantsView_LP.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 5079261 ;2   ;Action    ;
+                      Name=Create &EAN Numbers;
+                      CaptionML=[DEU=Errichte &EAN Nummer;
+                                 ENU=Create &EAN Numbers];
+                      Promoted=Yes;
+                      Image=BarCode;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text5079201_L@1119402001 : TextConst 'DEU=EAN-Sätze jetzt errichten?;ENU=Create EAN Card now?';
+                                 ItemFunctions_LC@5079200 : Codeunit 5079410;
+                               BEGIN
+                                 IF NOT CONFIRM(Text5079201_L,FALSE) THEN
+                                   EXIT;
+                                 ItemFunctions_LC.CreateEANCards_FN(Rec);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel k&opieren;
+                                 ENU=C&opy Item];
+                      Promoted=Yes;
+                      Image=ItemSubstitution;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CopyItem@1000002 : Report 11511;
+                                 ReturnItem@1000001 : Record 27;
+                                 Text11500_L@5079200 : TextConst 'DEU=Möchten Sie den neuen Artikel bearbeiten?;ENU=Do you want to edit the new item?';
+                               BEGIN
+                                 CopyItem.ItemDef(Rec);
+                                 CopyItem.RUNMODAL;
+                                 IF CopyItem.ItemReturn(ReturnItem) THEN
+                                   IF CONFIRM(Text11500_L,TRUE) THEN
+                                     Rec := ReturnItem;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 5079263;2;Field     ;
+                SourceExpr="No. 2" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Item Category Code" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Ident Numbers Type" }
+
+    { 95  ;2   ;Field     ;
+                SourceExpr="Created From Nonstock Item";
+                Visible=FALSE }
+
+    { 97  ;2   ;Field     ;
+                SourceExpr="Substitutes Exist" }
+
+    { 112 ;2   ;Field     ;
+                SourceExpr="Stockkeeping Unit Exists";
+                Visible=FALSE }
+
+    { 99  ;2   ;Field     ;
+                SourceExpr="Production BOM No." }
+
+    { 101 ;2   ;Field     ;
+                SourceExpr="Routing No." }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Base Unit of Measure" }
+
+    { 43  ;2   ;Field     ;
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 45  ;2   ;Field     ;
+                SourceExpr="Costing Method";
+                Visible=FALSE }
+
+    { 122 ;2   ;Field     ;
+                SourceExpr="Cost is Adjusted" }
+
+    { 51  ;2   ;Field     ;
+                SourceExpr="Standard Cost";
+                Visible=FALSE }
+
+    { 53  ;2   ;Field     ;
+                SourceExpr="Unit Cost" }
+
+    { 55  ;2   ;Field     ;
+                SourceExpr="Last Direct Cost";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                SourceExpr="Price/Profit Calculation";
+                Visible=FALSE }
+
+    { 59  ;2   ;Field     ;
+                SourceExpr="Profit %";
+                Visible=FALSE }
+
+    { 61  ;2   ;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 63  ;2   ;Field     ;
+                SourceExpr="Inventory Posting Group";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                SourceExpr="Item Disc. Group";
+                Visible=FALSE }
+
+    { 65  ;2   ;Field     ;
+                Name=VendorNo;
+                SourceExpr="Vendor No." }
+
+    { 67  ;2   ;Field     ;
+                Name=VendorItemNo;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE }
+
+    { 69  ;2   ;Field     ;
+                SourceExpr="Tariff No.";
+                Visible=FALSE }
+
+    { 71  ;2   ;Field     ;
+                SourceExpr="Search Description" }
+
+    { 91  ;2   ;Field     ;
+                SourceExpr="Overhead Rate";
+                Visible=FALSE }
+
+    { 89  ;2   ;Field     ;
+                SourceExpr="Indirect Cost %";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 50001;1  ;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079262;1;Part      ;
+                SubPageLink=Item No.=FIELD(No.);
+                PagePartID=Page5232579;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079260;1;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5232577;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      CalculateStdCost@1005 : Codeunit 5812;
+      DimCaption_G@1119402000 : ARRAY [10] OF Text[30];
+
+    PROCEDURE GetSelectionFilter@2() : Code[80];
+    VAR
+      Item@1000 : Record 27;
+      FirstItem@1001 : Code[30];
+      LastItem@1002 : Code[30];
+      SelectionFilter@1003 : Code[250];
+      ItemCount@1004 : Integer;
+      More@1005 : Boolean;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Item);
+      ItemCount := Item.COUNT;
+      IF ItemCount > 0 THEN BEGIN
+        Item.FIND('-');
+        WHILE ItemCount > 0 DO BEGIN
+          ItemCount := ItemCount - 1;
+          Item.MARKEDONLY(FALSE);
+          FirstItem := Item."No.";
+          LastItem := FirstItem;
+          More := (ItemCount > 0);
+          WHILE More DO
+            IF Item.NEXT = 0 THEN
+              More := FALSE
+            ELSE
+              IF NOT Item.MARK THEN
+                More := FALSE
+              ELSE BEGIN
+                LastItem := Item."No.";
+                ItemCount := ItemCount - 1;
+                IF ItemCount = 0 THEN
+                  More := FALSE;
+              END;
+          IF SelectionFilter <> '' THEN
+            SelectionFilter := SelectionFilter + '|';
+          IF FirstItem = LastItem THEN
+            SelectionFilter := SelectionFilter + FirstItem
+          ELSE
+            SelectionFilter := SelectionFilter + FirstItem + '..' + LastItem;
+          IF ItemCount > 0 THEN BEGIN
+            Item.MARKEDONLY(TRUE);
+            Item.NEXT;
+          END;
+        END;
+      END;
+      EXIT(SelectionFilter);
+    END;
+
+    PROCEDURE SetSelection@1(VAR Item@1000 : Record 27);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Item);
+    END;
+
+    PROCEDURE ShowDim_FN@5079201();
+    VAR
+      FashionSetup@1117300000 : Record 5079200;
+      Dim_LT@1117300001 : Record 5079367;
+    BEGIN
+      FashionSetup.RESET;
+      FashionSetup.GET;
+      IF FashionSetup.FDim1 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim1);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[1] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
+      END ELSE
+        DimCaption_G[1] := '12,' + 'Dimension 1' + ',1';
+
+      IF FashionSetup.FDim2 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim2);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[2] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
+      END ELSE
+        DimCaption_G[2] := '12,' + 'Dimension 2' + ',1';
+
+      IF FashionSetup.FDim3 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim3);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[3] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
+      END ELSE
+        DimCaption_G[3] := '12,' + 'Dimension 3' + ',1';
+
+      IF FashionSetup.FDim4 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim4);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[4] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
+      END ELSE
+        DimCaption_G[4] := '12,' + 'Dimension 4' + ',1';
+
+      IF FashionSetup.FDim5 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim5);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[5] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
+      END ELSE
+        DimCaption_G[5] := '12,' + 'Dimension 5' + ',1';
+
+      IF FashionSetup.FDim6 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim6);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[6] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
+      END ELSE
+        DimCaption_G[6] := '12,' + 'Dimension 6' + ',1';
+
+      IF FashionSetup.FDim7 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim7);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[7] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
+      END ELSE
+        DimCaption_G[7] := '12,' + 'Dimension 7' + ',1';
+
+      IF FashionSetup.FDim8 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim8);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[8] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
+      END ELSE
+        DimCaption_G[8] := '12,' + 'Dimension 8' + ',1';
+
+      IF FashionSetup.FDim9 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim9);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[9] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
+      END ELSE
+        DimCaption_G[9] := '12,' + 'Dimension 9' + ',1';
+
+      IF FashionSetup.FDim10 <> '' THEN BEGIN
+        Dim_LT.GET(FashionSetup.FDim10);
+        IF Dim_LT.Name <> '' THEN
+          DimCaption_G[10] := '12,' + Dim_LT.Name + ',1'
+        ELSE
+          DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
+      END ELSE
+        DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
+    END;
+
+    PROCEDURE FashionGetSelectionFilter@1119402000(VAR Item_PT@1119402000 : Record 27);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Item_PT);
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 27.04.15 Felder ein/aus etc.
+      BEDAV USC 26.10.15 - Fkt. "Kopiere von Artikel" entfernt (ID 567)
+      beterna CLI 09.12.2018 SourceTableView im Zuge Upgrade BC 130 CU1 angepasst
+      beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
+    }
+    END.
+  }
+}
+

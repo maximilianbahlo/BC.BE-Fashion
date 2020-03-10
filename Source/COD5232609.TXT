@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 5232609 T_5079359_FashionDimension3_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=14:01:34;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5079359,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsertEvent_FN@5079200(VAR Rec@5079200 : Record 5079359;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5079359,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079201(VAR Rec@5079200 : Record 5079359;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5079359,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyEvent_FN@5079202(VAR Rec@5079200 : Record 5079359;VAR xRec@5079201 : Record 5079359;RunTrigger@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5079359,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079203(VAR Rec@5079200 : Record 5079359;VAR xRec@5079201 : Record 5079359;RunTrigger@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5079359,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE OnBeforeDeleteEvent_FN@5079204(VAR Rec@5079200 : Record 5079359;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5079359,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079205(VAR Rec@5079200 : Record 5079359;RunTrigger@5079201 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      beterna CLI 16.08.19 Objekt angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,2733 @@
+﻿OBJECT Codeunit 134101 ERM Prepayment II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Prepayment]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1005 : Codeunit 131300;
+      LibraryInventory@1013 : Codeunit 132201;
+      LibraryPurchase@1004 : Codeunit 130512;
+      LibraryResource@1019 : Codeunit 130511;
+      LibrarySales@1003 : Codeunit 130509;
+      LibraryJournals@1022 : Codeunit 131306;
+      LibraryUtility@1011 : Codeunit 131000;
+      LibraryRandom@1002 : Codeunit 130440;
+      LibraryVariableStorage@1016 : Codeunit 131004;
+      LibrarySetupStorage@1023 : Codeunit 131009;
+      LibraryJob@1006 : Codeunit 131920;
+      LibraryApplicationArea@1024 : Codeunit 131102;
+      isInitialized@1000 : Boolean;
+      ValidationErr@1008 : TextConst '@@@=.;ENU=%1 must be %2.';
+      PurchasePrepaymentErr@1009 : TextConst '@@@=.;ENU="%1 cannot be less than %2. in %3 %4=''%5'',%6=''%7'',%8=''%9''."';
+      ErrorValidateMsg@1007 : TextConst 'ENU=Error must be same.';
+      AmountErr@1010 : TextConst '@@@=.;ENU=%1 must be %2 in %3.';
+      SalesPrepaymentErr@1012 : TextConst '@@@=.;ENU="%1 cannot be less than %2 in %3 %4=''%5'',%6=''%7'',%8=''%9''."';
+      ShipmentLinesErr@1014 : TextConst 'ENU=Wrong number of shipment lines in "Get Shipment Lines" page.';
+      ReceiptLinesErr@1015 : TextConst 'ENU=Wrong number of receipt lines in "Get Receipt Lines" page.';
+      ShipmentLinesDocNoErr@1018 : TextConst 'ENU=Wrong Document No. in shipment line in "Get Shipment Lines" page.';
+      ReceiptLinesDocNoErr@1017 : TextConst 'ENU=Wrong Document No. in receipt line in "Get Receipt Lines" page.';
+      VATCalculationType@1020 : 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
+      PrepmtLineAmtErr@1021 : TextConst 'ENU=Prepmt. Line Amount Excl. VAT cannot be more than';
+
+    [Test]
+    PROCEDURE PrepaymentInvoiceWithJob@37();
+    VAR
+      LineGLAccount@1006 : Record 15;
+      PurchaseLine@1000 : Record 39;
+      PurchaseHeader@1004 : Record 38;
+      JobTask@1002 : Record 1001;
+      ItemNo@1001 : Code[20];
+      VendorNo@1007 : Code[20];
+      PurchPrepaymentsAccount@1005 : Code[20];
+      DocumentNo@1010 : Code[20];
+      ExpectedAmount@1013 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Job]
+      // [SCENARIO 241983] Job No. is generated in G/L entries, Job No. and Job Task No. in Purch Inv. Line when prepayment Invoice with Job No. is posted.
+
+      // [GIVEN] Find Job, Create Item, Vendor and Create Purchase Order with Random Prepayment Percent.
+      Initialize;
+      FindJobTask(JobTask);
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType::"Normal VAT");
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      // [GIVEN] Set "Job No." = X, "Job Task No." = Y on Purchase Line.
+      CreatePurchaseOrderWithJob(
+        PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(20,2),JobTask."Job No.",JobTask."Job Task No.");
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      ExpectedAmount := ROUND(PurchaseLine."Line Amount" * (PurchaseHeader."Prepayment %" / 100));
+      DocumentNo := GetPostedDocumentNo(PurchaseHeader."Prepayment No. Series");
+
+      // [WHEN] Post Prepayment Invoice.
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [THEN] Verify G/L entries for Prepayment. "Job No." = X
+      // [THEN] Prepayment Purch. Inv. Line "Job No." = X, "Job Task No." = Y
+      VerifyGLEntry(DocumentNo,PurchPrepaymentsAccount,ExpectedAmount);
+      VerifyJobNoInGLEntry(DocumentNo,PurchPrepaymentsAccount,JobTask."Job No.");
+      VerifyPurchInvLineJobNoJobTaskNo(DocumentNo,JobTask."Job No.",JobTask."Job Task No.");
+    END;
+
+    [Test]
+    PROCEDURE PrepmtOnPurchaseLine@41();
+    VAR
+      PurchaseLine@1003 : Record 39;
+      PrepmtAmtInclVAT@1001 : Decimal;
+      PrepaymentAmount@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment Amount]
+      // [SCENARIO 243338] Check Prepayment Amount and VAT Amount in GL Entry and on Purchase Line after posting Prepayment Invoice for Purchase Order.
+
+      // [GIVEN] Create Purchase Order with Random Prepayment Percent and Post Prepayment Invoice.
+      Initialize;
+      CreateAndVerifyPurchPrepayment(PurchaseLine,PrepaymentAmount,LibraryRandom.RandDec(10,2));
+      PrepmtAmtInclVAT := ROUND(PrepaymentAmount + (PrepaymentAmount * PurchaseLine."VAT %" / 100));
+
+      // [THEN] Verify Prepayment Line Amount and Prepayment Amount Including VAT on Purchase Line.
+      PurchaseLine.GET(PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.");
+      PurchaseLine.TESTFIELD("Prepmt. Line Amount",PrepaymentAmount);
+      PurchaseLine.TESTFIELD("Prepmt. Amt. Incl. VAT",PrepmtAmtInclVAT);
+    END;
+
+    [Test]
+    PROCEDURE PrepmtOnSalesLine@77();
+    VAR
+      SalesLine@1009 : Record 37;
+      PrepaymentAmount@1004 : Decimal;
+      PrepmtAmtInclVAT@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment Amount]
+      // [SCENARIO 243338] Check Prepayment Amount and VAT Amount in GL Entry and on Sales Line after posting Prepayment Invoice for Sales Order.
+
+      // Create Sales Order and Post Prepayment Invoice. Take Random Prepayment Percent.
+      Initialize;
+      CreateAndVerifySalesPrepayment(SalesLine,PrepaymentAmount,LibraryRandom.RandDec(10,2));
+      PrepmtAmtInclVAT := ROUND(PrepaymentAmount + (PrepaymentAmount * SalesLine."VAT %" / 100));
+
+      // [WHEN] Verify Prepayment Line Amount and Prepayment Amount Including VAT on Sales Line.
+      SalesLine.GET(SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+      SalesLine.TESTFIELD("Prepmt. Line Amount",PrepaymentAmount);
+      SalesLine.TESTFIELD("Prepmt. Amt. Incl. VAT",PrepmtAmtInclVAT);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustEntryPageHandler)]
+    PROCEDURE PrepmtWithApplyInvoice@67();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      GLEntry@1018 : Record 17;
+      GenJournalLine@1017 : Record 81;
+      GenJournalBatch@1016 : Record 232;
+      LineGLAccount@1001 : Record 15;
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      // [FEATURE] [Sales] [Apply]
+      // [SCENARIO 257200] Check GL Entry after Posting Prepayment Invoice and Payment with Apply Posted Invoice from General Journal Line.
+
+      // [GIVEN] Update Sales and Receivable Setup with Check Prepayment boolean and Create Setup for Prepayment Value.
+      Initialize;
+      UpdateCheckPrepmtInSalesReceivableSetup(TRUE);
+      SetupPrepaymentOrder(SalesHeader,LineGLAccount);
+      ModifySalesHeader(SalesHeader);
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [GIVEN] Create Payment Journal Line.
+      SelectGenJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::Payment,
+        GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",0);
+
+      // [WHEN] Apply Posted Invoice with above Payment General Line.
+      ApplyGeneralJournal(GenJournalLine."Document Type"::Payment,SalesHeader."Sell-to Customer No.");
+      GenJournalLine.GET(GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",GenJournalLine."Line No.");
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [THEN] Verify GL Entry with Posted Payment Amount,
+      GeneralLedgerSetup.GET;
+      GLEntry.SETRANGE("Document Type",GLEntry."Document Type"::Payment);
+      GLEntry.SETRANGE("Document No.",GenJournalLine."Document No.");
+      GLEntry.FINDFIRST;
+      Assert.AreNearlyEqual(
+        -GenJournalLine.Amount,GLEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,GLEntry.FIELDCAPTION(Amount),-GenJournalLine.Amount,GLEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE PrepmtWithModifySalesHeader@43();
+    VAR
+      LineGLAccount@1002 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment %]
+      // [SCENARIO 257200] Prepayment Line amount should be modified on Sales Line after Modifying Sales Header Prepayment %.
+
+      // [GIVEN] Update Sales and Receivable Setup with Check Prepayment boolean and Create Setup for Prepayment Value.
+      Initialize;
+      UpdateCheckPrepmtInSalesReceivableSetup(TRUE);
+      SetupPrepaymentOrder(SalesHeader,LineGLAccount);
+
+      // [WHEN].
+      ModifySalesHeader(SalesHeader);
+
+      // [THEN] Verify each created Sales Line with Prepayment Line Amount.
+      FindSalesLine(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      REPEAT
+        SalesLine.TESTFIELD("Prepmt. Line Amount",ROUND(SalesHeader."Prepayment %" * SalesLine."Line Amount" / 100));
+      UNTIL SalesLine.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PrepmtWithPostedInvoice@54();
+    VAR
+      LineGLAccount@1002 : Record 15;
+      SalesInvoiceLine@1012 : Record 113;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      DocumentNo@1007 : Code[20];
+      PrePaymentLineAmount@1015 : Decimal;
+      SalesPrepaymentsAccount@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment %]
+      // [SCENARIO 257200] Check each Prepayment Line amount on Sales Line after Modifying Sales Header Prepayment % and Post Prepayment Invoice.
+
+      // [GIVEN] Update Sales and Receivable Setup with Check Prepayment boolean and Create Setup for Prepayment Value.
+      Initialize;
+      UpdateCheckPrepmtInSalesReceivableSetup(TRUE);
+      SalesPrepaymentsAccount := SetupPrepaymentOrder(SalesHeader,LineGLAccount);
+      ModifySalesHeader(SalesHeader);
+
+      // Find Prepayment Line Amount before Posting Prepayment.
+      FindSalesLine(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      REPEAT
+        PrePaymentLineAmount += SalesLine."Prepmt. Line Amount";
+      UNTIL SalesLine.NEXT = 0;
+
+      // [WHEN] Post Prepayment Invoice on Sales Header.
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Prepayment No. Series");
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Verify Posted Sales Invoice Line with Prepayment Line Amount, 1 is required because every time it will post with 1 Quantity.
+      VerifySalesInvoiceLine(DocumentNo,SalesInvoiceLine.Type::"G/L Account",SalesPrepaymentsAccount,1,PrePaymentLineAmount);
+    END;
+
+    [Test]
+    PROCEDURE PrerpmtWithSalesOrder@39();
+    VAR
+      LineGLAccount@1003 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesPostPrepayments@1011 : Codeunit 442;
+      NewPrePaymentAmount@1002 : Decimal;
+      TotalLineAmount@1015 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment Amount]
+      // [SCENARIO 257200] Check each Prepayment Line amount on Sales Line after Modifying with Random Values.
+
+      // [GIVEN] Update Sales and Receivable Setup with Check Prepayment boolean and Create Setup for Prepayment Value.
+      Initialize;
+      UpdateCheckPrepmtInSalesReceivableSetup(TRUE);
+      SetupPrepaymentOrder(SalesHeader,LineGLAccount);
+
+      // [WHEN] Modify Sales Line PrePayment Amount field with Random values.
+      NewPrePaymentAmount := LibraryRandom.RandDec(10,2);
+      SalesPostPrepayments.UpdatePrepmtAmountOnSaleslines(SalesHeader,NewPrePaymentAmount);
+
+      // [THEN] Verify each created Sales Line with Prepayment Line Amount.
+      TotalLineAmount := FindSalesLineAmount(SalesHeader."Document Type",SalesHeader."No.");
+      FindSalesLine(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      REPEAT
+        SalesLine.TESTFIELD("Prepmt. Line Amount",ROUND(NewPrePaymentAmount * SalesLine."Line Amount" / TotalLineAmount));
+      UNTIL SalesLine.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceGetReceiptLine@5();
+    VAR
+      LineGLAccount@1007 : Record 15;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1008 : Record 39;
+      VATPostingSetup@1005 : Record 325;
+      PurchasePostPrepayments@1003 : Codeunit 444;
+      VATAmount@1004 : Decimal;
+      DocumentNo@1000 : Code[20];
+      PurchPrepaymentsAccount@1002 : Code[20];
+      VendorNo@1010 : Code[20];
+      ItemNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [VAT]
+      // [SCENARIO 234368] Post Prepayment Purchase Order as Receive. Post Invoice using Get Receipt Line functionality and Verify VAT and Prepayment Entry.
+
+      // [GIVEN] Create Order and Post as Receive. Setup Prepayments Accounts for Purchase and Post Prepayment Invoice.
+      // [GIVEN] 100 is required for Purchase Header as Prepayment %.
+      Initialize;
+
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType::"Normal VAT");
+
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,100,'');
+
+      VATAmount := PurchaseLine."Line Amount" * PurchaseLine."VAT %" / 100;
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      // [WHEN] Get Posted Purchase Receipt and Post Invoice.
+      DocumentNo := InvoicePostedPurchaseOrder(PurchaseHeader,PurchaseHeader."Buy-from Vendor No.",DocumentNo,'',WORKDATE);
+
+      // [THEN] Verify Prepayment and VAT Amount in G/L Entry.
+      VerifyGLEntry(DocumentNo,PurchPrepaymentsAccount,-PurchaseLine."Line Amount");
+      VATPostingSetup.GET(LineGLAccount."VAT Bus. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      VerifyGLEntry(DocumentNo,VATPostingSetup."Purchase VAT Account",VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithJob@56();
+    VAR
+      LineGLAccount@1013 : Record 15;
+      PurchaseLine@1011 : Record 39;
+      PurchaseHeader@1010 : Record 38;
+      JobTask@1009 : Record 1001;
+      GeneralPostingSetup@1007 : Record 252;
+      PurchasePostPrepayments@1006 : Codeunit 444;
+      DocumentNo@1001 : Code[20];
+      PurchPrepaymentsAccount@1000 : Code[20];
+      VendorNo@1008 : Code[20];
+      ItemNo@1012 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Job]
+      // [SCENARIO 241983] Job No. should be generated in G/L entries when Purchase Order with Job No. is posted as Receive & Invoice.
+
+      // [GIVEN] Find Job, Create Item, Vendor and Create Purchase Order with Random Prepayment Percent. Update Job No on Purchase Line.
+      Initialize;
+      FindJobTask(JobTask);
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      UpdateInventoryAdjmtAccount(
+        PurchPrepaymentsAccount,LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      CreatePurchaseOrderWithJob(
+        PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(20,2),JobTask."Job No.",JobTask."Job Task No.");
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      UpdateVendorInvoiceNo(PurchaseHeader);
+
+      // [WHEN] Post Purchase Order as Receive & Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] Verify G/L entries for Posted Purchase order.
+      GeneralPostingSetup.GET(LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      VerifyGLEntry(DocumentNo,GeneralPostingSetup."Purch. Account",PurchaseLine."Line Amount");
+      VerifyJobNoInGLEntry(DocumentNo,GeneralPostingSetup."Purch. Account",JobTask."Job No.");
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithPrepmtPct@1();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      LineGLAccount@1003 : Record 15;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1000 : Record 39;
+      PrepaymentPercent@1001 : Decimal;
+      VendorNo@1005 : Code[20];
+      ItemNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment %]
+      // [SCENARIO 203803] Setting up a Prepayment % on Purchase Header and Verify Prepayment % change while Prepayment Line Amount field change on Purchase Line.
+
+      // [GIVEN] 100 is required for Purchase Header as Prepayment %.
+      Initialize;
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,100,'');
+
+      // [WHEN] Update Purchase Line. Dividing Line Amount by 2 to change Prepmt. Line Amount.
+      PurchaseLine.VALIDATE("Prepmt. Line Amount",PurchaseLine."Line Amount" / 2);
+      PurchaseLine.MODIFY(TRUE);
+      PrepaymentPercent := (PurchaseLine."Prepmt. Line Amount" / PurchaseLine."Line Amount") * 100;
+
+      // [THEN] Verify Purchase Line "Prepayment %" field.
+      GeneralLedgerSetup.GET;
+      Assert.AreNearlyEqual(
+        PrepaymentPercent,PurchaseLine."Prepayment %",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(ValidationErr,PurchaseLine.FIELDCAPTION("Prepayment %"),PrepaymentPercent));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithVAT@18();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PrepaymentAmount@1008 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [VAT]
+      // [SCENARIO 203803] VAT Amount and Prepayment Amount in G/L Entry for Prepayment Purchase Order.
+
+      // [GIVEN] Create Purchase Order and Post Prepayment Invoice. Take 100 as Prepayment Percent. Value Required for Test.
+      Initialize;
+      // [WHEN] Post Prepayment Invoice.
+      // [THEN] Verify Posted Prepayment and VAT Amount in G/L Entry.
+      CreateAndVerifyPurchPrepayment(PurchaseLine,PrepaymentAmount,100);
+    END;
+
+    [Test]
+    PROCEDURE PurchasePrepmtLineAmountErrorOnPartialPostedInvoice@73();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1005 : Record 39;
+      PurchasePostPrepayments@1006 : Codeunit 444;
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment %]
+      // [SCENARIO 301615] Prepayment Line Amount Error while updating the Prepayment% on the Partial Posted Purchase Invoice.
+
+      // [GIVEN] Update Quantity to Receive after Posting Prepayment Invoice and Post Purchase Order.
+      Initialize;
+
+      CreatePurchaseOrderWithPrepaymentVAT(PurchaseHeader,PurchaseLine,LibraryRandom.RandDec(50,2));
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      ModifyPurchaseQtyToReceive(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No.");
+      UpdateVendorInvoiceNo(PurchaseHeader);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [WHEN] Reopen partially posted Purchase Order and Modify Prepayment %.
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+      ASSERTERROR PurchaseHeader.VALIDATE("Prepayment %",100 - PurchaseHeader."Prepayment %" + LibraryRandom.RandInt(5));
+
+      // [THEN] Error will popup after modifing Prepayment%.
+      Assert.ExpectedError(PrepmtLineAmtErr);
+    END;
+
+    [Test]
+    PROCEDURE PurchOrderWithModifyUnitCost@63();
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      LineGLAccount@1009 : Record 15;
+      GLEntry@1005 : Record 17;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      DocumentNo@1001 : Code[20];
+      VendorNo@1008 : Code[20];
+      ItemNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Receipt]
+      // [SCENARIO 243217] GL Entry after Posting Prepayment Invoice with Purchase Order after modify Direct Unit Cost.
+
+      // [GIVEN] Create and Post Purchase Order with Receive Option.
+      Initialize;
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,0,'');
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+
+      // [WHEN] Modify Purchase Receipt for Direct Unit Cost and Post with Invoice Option and Random Values.
+      PurchaseLine.GET(PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.");
+      PurchaseLine.VALIDATE("Direct Unit Cost",PurchaseLine."Direct Unit Cost" + LibraryRandom.RandDec(10,2));
+      PurchaseLine.MODIFY(TRUE);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,FALSE,TRUE);
+
+      // [THEN] Verify GL Entry with Modified Amount.
+      GeneralLedgerSetup.GET;
+      GLEntry.SETRANGE("Document Type",GLEntry."Document Type"::Invoice);
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.FINDFIRST;
+      Assert.AreNearlyEqual(
+        PurchaseLine."Line Amount",GLEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,GLEntry.FIELDCAPTION(Amount),PurchaseLine."Line Amount",GLEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtCrMemoWithPaymentCode@65();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      VendLedgEntry@1002 : Record 25;
+    BEGIN
+      // [FEATURE] [Purchase] [Credit Memo] [Payment Method]
+      // [SCENARIO 375017] 100% Prepayment Credit Memo with Payment Method should reverse Prepayment Invoice with Payment Method
+
+      // [GIVEN] Purchase Order, where "Prepayment %" is 100, "Payment Method" is "CASH"
+      CreatePurchaseOrderWithPrepaymentVAT(PurchHeader,PurchLine,100);
+      PurchHeader.VALIDATE("Payment Method Code",CreatePaymentMethodToGlAcc);
+      PurchHeader.MODIFY(TRUE);
+
+      // [GIVEN] Posted Prepayment Invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader);
+
+      // [WHEN] Posted Prepayment Credit Memo
+      LibraryPurchase.PostPurchasePrepaymentCrMemo(PurchHeader);
+
+      // [THEN] Prepayment Credit Memo Purch ledger entry is closed
+      VendLedgEntry.SETRANGE("Vendor No.",PurchHeader."Buy-from Vendor No.");
+      VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::"Credit Memo");
+      VendLedgEntry.FINDLAST;
+      VendLedgEntry.TESTFIELD(Open,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtInvoice@42();
+    VAR
+      PurchInvLine@1013 : Record 123;
+      VendorPostingGroup@1011 : Record 93;
+      LineGLAccount@1004 : Record 15;
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      Amount@1006 : Decimal;
+      AmountInclVAT@1008 : Decimal;
+      DocumentNo@1007 : Code[20];
+      VendorNo@1002 : Code[20];
+      ItemNo@1003 : Code[20];
+      PurchPrepaymentsAccount@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO 242330] GL Entry and Posted Purchase Line with Prepayment Amount after Posting Prepayment Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Purchase Order with Prepayment % with Random values.
+      Initialize;
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(10,2),'');
+
+      Amount := ROUND(PurchaseLine."Line Amount" * PurchaseLine."Prepayment %" / 100);
+      AmountInclVAT := ROUND(Amount * (1 + PurchaseLine."Prepayment VAT %" / 100));
+
+      // [WHEN] Post Purchase Order with Prepayment Invoice.
+      DocumentNo := GetPostedDocumentNo(PurchaseHeader."Prepayment No. Series");
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [THEN] Verify GL Entry and Posted Purchase Line with Prepayment Quantity and Amount.
+      VendorPostingGroup.GET(PurchaseHeader."Vendor Posting Group");
+      VerifyGLEntry(DocumentNo,PurchPrepaymentsAccount,Amount);
+      VerifyGLEntry(DocumentNo,VendorPostingGroup."Payables Account",-AmountInclVAT);
+      VerifyPurchInvLine(DocumentNo,PurchInvLine.Type::"G/L Account",PurchPrepaymentsAccount,1,Amount);
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtInvoiceError@10();
+    VAR
+      LineGLAccount@1010 : Record 15;
+      PurchaseHeader@1007 : Record 38;
+      PurchaseLine@1006 : Record 39;
+      PurchasePostPrepayments@1004 : Codeunit 444;
+      Amount@1000 : Decimal;
+      VendorNo@1009 : Code[20];
+      ItemNo@1011 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Prepayment Amount]
+      // [SCENARIO 242330] Prepayment Amount Error on Purchase Order after Posting Prepayment Invoice and Purchase Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Purchase Order with Prepayment % and Random Values.
+      Initialize;
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(10,2),'');
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      ModifyPurchaseQtyToInvoice(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No.");
+
+      // Taking Vendor Invoice No. with Qty. to Invoice to make it Unique every time.
+      UpdateVendorInvoiceNo(PurchaseHeader);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [WHEN] Try to Validate Prepayment Amount on Purchase Line with Less values.
+      // Customized Formula is required to match the amount on Raised Error.
+      PurchaseLine.GET(PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No.");
+      Amount :=
+        PurchaseLine."Prepmt. Amt. Inv." - PurchaseLine."Prepmt Amt Deducted" -
+        (PurchaseLine.Quantity - PurchaseLine."Qty. to Invoice" - PurchaseLine."Quantity Invoiced") * PurchaseLine."Direct Unit Cost";
+      ASSERTERROR PurchaseLine.VALIDATE(
+          "Prepmt Amt to Deduct",PurchaseLine."Prepmt Amt to Deduct" - LibraryRandom.RandDec(10,2));
+
+      // [THEN] Verify Error during validate of Prepayment Amount to Deduct on Purchase Order after Posting Purchase Invoice.
+      Assert.AreEqual(
+        STRSUBSTNO(PurchasePrepaymentErr,PurchaseLine.FIELDCAPTION("Prepmt Amt to Deduct"),Amount,
+          PurchaseLine.TABLECAPTION,PurchaseLine.FIELDCAPTION("Document Type"),PurchaseLine."Document Type",
+          PurchaseLine.FIELDCAPTION("Document No."),PurchaseLine."Document No.",PurchaseLine.FIELDCAPTION("Line No."),
+          PurchaseLine."Line No."),GETLASTERRORTEXT,ErrorValidateMsg);
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtInvoiceWithCurrency@27();
+    VAR
+      Currency@1001 : Record 4;
+      GLEntry@1009 : Record 17;
+      LineGLAccount@1005 : Record 15;
+      PurchaseHeader@1008 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      DocumentNo@1006 : Code[20];
+      PrepaymentAmount@1004 : Decimal;
+      VendorNo@1000 : Code[20];
+      ItemNo@1012 : Code[20];
+      PurchPrepaymentsAccount@1011 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [FCY]
+      // [SCENARIO 240175] GL Entry for Prepayment Amount after Posting Purchase Prepayment Invoice with Currency.
+
+      // [GIVEN] Update General Posting Setup and Create Purchase Order with Prepayment % and Currency with Random values.
+      Initialize;
+      LibraryERM.FindCurrency(Currency);
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(10,2),Currency.Code);
+      PrepaymentAmount :=
+        ROUND(LibraryERM.ConvertCurrency(PurchaseLine."Line Amount" * PurchaseLine."Prepayment %" / 100,
+            PurchaseHeader."Currency Code",'',PurchaseHeader."Posting Date"));
+      DocumentNo := GetPostedDocumentNo(PurchaseHeader."Prepayment No. Series");
+
+      // [WHEN] Post Purchase Order with Prepayment Invoice.
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [THEN] Verify Prepayment Amount in G/L Entry.
+      FindGLEntry(GLEntry,DocumentNo,PurchPrepaymentsAccount);
+      Assert.AreNearlyEqual(
+        PrepaymentAmount,GLEntry.Amount,Currency."Invoice Rounding Precision",
+        STRSUBSTNO(AmountErr,GLEntry.FIELDCAPTION(Amount),PrepaymentAmount,GLEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtInvoiceWithPartial@62();
+    VAR
+      GeneralPostingSetup@1016 : Record 252;
+      PurchInvLine@1013 : Record 123;
+      PurchInvHeader@1012 : Record 122;
+      VendorPostingGroup@1011 : Record 93;
+      LineGLAccount@1009 : Record 15;
+      PurchaseHeader@1006 : Record 38;
+      PurchaseLine@1005 : Record 39;
+      PurchasePostPrepayments@1003 : Codeunit 444;
+      Amount@1001 : Decimal;
+      AmountInclVAT@1000 : Decimal;
+      PrepaymentAmount@1014 : Decimal;
+      PrepaymentAmountInclVAT@1004 : Decimal;
+      VendorNo@1008 : Code[20];
+      ItemNo@1010 : Code[20];
+      PurchPrepaymentsAccount@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Final Invoice]
+      // [SCENARIO 242330] GL Entry and Posted Purchase Line with Prepayment Amount after Posting Prepayment Invoice and Partial Qty. to Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Purchase Order with Prepayment % with Random Values.
+      Initialize;
+      PurchPrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,LibraryRandom.RandDec(10,2),'');
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      ModifyPurchaseQtyToInvoice(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No.");
+
+      Amount := ROUND(PurchaseLine."Qty. to Invoice" * PurchaseLine."Direct Unit Cost");
+      PrepaymentAmount := ROUND(Amount * PurchaseLine."Prepayment %" / 100);
+      AmountInclVAT := ROUND(PurchaseLine."Qty. to Invoice" * PurchaseLine."Direct Unit Cost" * (1 + PurchaseLine."VAT %" / 100));
+      PrepaymentAmountInclVAT := ROUND(PrepaymentAmount * (1 + PurchaseLine."Prepayment VAT %" / 100));
+
+      // Taking Vendor Invoice No. with Amount to make it Unique every time.
+      UpdateVendorInvoiceNo(PurchaseHeader);
+      // [WHEN] Post Purchase Order
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] Verify GL Entry and Posted Purchase Line with Partial PrePayment Amount and Quantity.
+      PurchInvHeader.SETRANGE("Order No.",PurchaseLine."Document No.");
+      PurchInvHeader.FINDFIRST;
+      PurchInvLine.SETRANGE("Document No.",PurchInvHeader."No.");
+      PurchInvLine.FINDFIRST;
+      VerifyPurchInvLine(PurchInvLine."Document No.",PurchInvLine.Type::"G/L Account",PurchPrepaymentsAccount,-1,-PrepaymentAmount);
+      VerifyPurchInvLine(PurchInvLine."Document No.",PurchInvLine.Type::Item,ItemNo,PurchaseLine."Qty. to Invoice",Amount);
+
+      GeneralPostingSetup.GET(LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      VendorPostingGroup.GET(PurchaseHeader."Vendor Posting Group");
+      VerifyGLEntry(PurchInvLine."Document No.",PurchPrepaymentsAccount,-PrepaymentAmount);
+      VerifyGLEntry(PurchInvLine."Document No.",VendorPostingGroup."Payables Account",-(AmountInclVAT - PrepaymentAmountInclVAT));
+      VerifyGLEntry(PurchInvLine."Document No.",GeneralPostingSetup."Purch. Account",Amount);
+    END;
+
+    [Test]
+    PROCEDURE PurchPrepmtPartialReceipt@29();
+    VAR
+      GeneralPostingSetup@1011 : Record 252;
+      PurchaseHeader@1010 : Record 38;
+      PurchaseLine@1009 : Record 39;
+      VendorPostingGroup@1008 : Record 93;
+      PurchasePostPrepayments@1007 : Codeunit 444;
+      DocumentNo@1005 : Code[20];
+      Amount@1004 : Decimal;
+      PrepaymentAmount@1003 : Decimal;
+      PrepaymentVATAmount@1002 : Decimal;
+      VATAmount@1001 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Final Invoice]
+      // [SCENARIO 243338] GL Entry for Prepayment Amount, VAT Amount after Posting Prepayment Invoice and Partial Qty. to Receive.
+
+      // [GIVEN] Update Quantity to Receive after Posting Prepayment Invoice for Purchase Order.
+      Initialize;
+      CreatePurchaseOrderWithPrepaymentVAT(PurchaseHeader,PurchaseLine,LibraryRandom.RandDec(10,2));
+      PurchasePostPrepayments.Invoice(PurchaseHeader);
+      ModifyPurchaseQtyToReceive(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No.");
+      Amount := ROUND(PurchaseLine."Qty. to Receive" * PurchaseLine."Direct Unit Cost");
+      PrepaymentAmount := ROUND(Amount * PurchaseHeader."Prepayment %" / 100);
+      PrepaymentVATAmount := ROUND(PrepaymentAmount * PurchaseLine."VAT %" / 100);
+      VATAmount := ROUND(Amount * PurchaseLine."VAT %" / 100);
+      UpdateVendorInvoiceNo(PurchaseHeader);  // Updating new Invoice No.
+
+      // [WHEN] Post Purchase Order
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] Verify GL Entry for Prepayment Amount, VAT Amount and Partial Amount, Partial VAT Amount.
+      GeneralPostingSetup.GET(PurchaseLine."Gen. Bus. Posting Group",PurchaseLine."Gen. Prod. Posting Group");
+      VendorPostingGroup.GET(PurchaseHeader."Vendor Posting Group");
+      VerifyAmountAndVATInGLEntry(DocumentNo,GeneralPostingSetup."Purch. Prepayments Account",-PrepaymentAmount,-PrepaymentVATAmount);
+      VerifyAmountAndVATInGLEntry(DocumentNo,GeneralPostingSetup."Purch. Account",Amount,VATAmount);
+      VerifyGLEntry(DocumentNo,VendorPostingGroup."Payables Account",-(Amount + VATAmount - PrepaymentAmount - PrepaymentVATAmount));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceGetShipmentLine@6();
+    VAR
+      LineGLAccount@1002 : Record 15;
+      SalesHeader@1006 : Record 36;
+      SalesLine@1005 : Record 37;
+      VATPostingSetup@1004 : Record 325;
+      CustomerNo@1008 : Code[20];
+      ItemNo@1009 : Code[20];
+      VATAmount@1003 : Decimal;
+      SalesPrepaymentsAccount@1001 : Code[20];
+      DocumentNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines] [VAT]
+      // [SCENARIO] Post Prepayment Sales Order as Ship. Post Invoice using Get Shipment Line functionality and Verify VAT and Prepayment Entry.
+
+      // [GIVEN] Create Order and Post as Ship.
+      // 100 is required for Purchase Header as Prepayment %.
+      Initialize;
+
+      SalesPrepaymentsAccount := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType::"Normal VAT");
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreateSalesDocument(SalesHeader,SalesLine,CustomerNo,SalesLine.Type::Item,ItemNo,100,'');
+      VATAmount := SalesLine."Line Amount" * SalesLine."VAT %" / 100;
+      // [GIVEN] Post Prepayment Invoice.
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [WHEN] Get Posted Sales Shipment and Post Invoice.
+      DocumentNo := InvoicePostedSalesOrder(SalesHeader,SalesHeader."Sell-to Customer No.",DocumentNo,'',WORKDATE);
+
+      // [THEN] Verify Prepayment and VAT Amount in G/L Entry.
+      VerifyGLEntry(DocumentNo,SalesPrepaymentsAccount,SalesLine."Line Amount");
+      VATPostingSetup.GET(LineGLAccount."VAT Bus. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      VerifyGLEntry(DocumentNo,VATPostingSetup."Sales VAT Account",-VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceGetShipmentLines@71();
+    VAR
+      LineGLAccount@1002 : Record 15;
+      SalesHeader@1006 : Record 36;
+      SalesLine@1005 : Record 37;
+      SalesHeader2@1009 : Record 36;
+      SalesLine2@1008 : Record 37;
+      VATPostingSetup@1004 : Record 325;
+      CustomerNo@1012 : Code[20];
+      ItemNo@1013 : Code[20];
+      VATAmount@1003 : Decimal;
+      VATAmount2@1010 : Decimal;
+      SalesPrepaymentsAccount@1001 : Code[20];
+      DocumentNo@1000 : Code[20];
+      DocumentNo2@1011 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines] [VAT]
+      // [SCENARIO] Post Prepayment Sales Order as Ship. Post Invoice using Get Shipment Lines functionality and Verify VAT and Prepayment Entry.
+      Initialize;
+
+      SalesPrepaymentsAccount := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType::"Normal VAT");
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+
+      // [GIVEN] Create Order "A"  with 100% prepayment.
+      CreateSalesDocument(SalesHeader,SalesLine,CustomerNo,SalesLine.Type::Item,ItemNo,100,'');
+      VATAmount := SalesLine."Line Amount" * SalesLine."VAT %" / 100;
+
+      // [GIVEN] Create Order "B" with 100% prepayment.
+      CreateSalesDocument(SalesHeader2,SalesLine2,CustomerNo,SalesLine.Type::Item,ItemNo,100,'');
+      VATAmount2 := SalesLine2."Line Amount" * SalesLine2."VAT %" / 100;
+
+      // [GIVEN] Post Prepayment Invoice for Order "A".
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      // [GIVEN] Ship Sales Order "A"
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [GIVEN] Post Prepayment Invoice for Order "B".
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader2);
+      // [GIVEN] Ship Sales Order "B"
+      DocumentNo2 := LibrarySales.PostSalesDocument(SalesHeader2,TRUE,FALSE);
+
+      // [WHEN] Get Posted Sales Shipment and Post Invoice.
+      DocumentNo :=
+        InvoicePostedSalesOrder(SalesHeader,SalesHeader."Sell-to Customer No.",STRSUBSTNO('%1|%2',DocumentNo,DocumentNo2),'',WORKDATE);
+
+      // [THEN] Verify Prepayment and VAT Amount in G/L Entry.
+      VerifyGLEntry(DocumentNo,SalesPrepaymentsAccount,SalesLine."Line Amount" + SalesLine2."Line Amount");
+      VATPostingSetup.GET(LineGLAccount."VAT Bus. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      VerifyGLEntry(DocumentNo,VATPostingSetup."Sales VAT Account",-VATAmount - VATAmount2);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithPrepmtPct@12();
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      LineGLAccount@1005 : Record 15;
+      SalesHeader@1004 : Record 36;
+      SalesLine@1000 : Record 37;
+      PrepaymentPercent@1001 : Decimal;
+      CustomerNo@1003 : Code[20];
+      ItemNo@1006 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment %]
+      // [SCENARIO 203803] Setting up a Prepayment % on Sales Header and Verify Prepayment % change while Prepayment Line Amount field change on Sales Line.
+
+      // [GIVEN] 100 is required for Purchase Header as Prepayment %.
+      Initialize;
+      LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreateSalesDocument(SalesHeader,SalesLine,CustomerNo,SalesLine.Type::Item,ItemNo,100,'');
+
+      // [WHEN] Update Sales Line. Dividing Line Amount by 2 to change Prepmt. Line Amount.
+      SalesLine.VALIDATE("Prepmt. Line Amount",SalesLine."Line Amount" / 2);
+      SalesLine.MODIFY(TRUE);
+      PrepaymentPercent := (SalesLine."Prepmt. Line Amount" / SalesLine."Line Amount") * 100;
+
+      // [THEN] Verify Sales Line "Prepayment %" field.
+      GeneralLedgerSetup.GET;
+      Assert.AreNearlyEqual(
+        PrepaymentPercent,SalesLine."Prepayment %",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(ValidationErr,SalesLine.FIELDCAPTION("Prepayment %"),PrepaymentPercent));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithVAT@46();
+    VAR
+      SalesLine@1005 : Record 37;
+      PrepaymentAmount@1008 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [VAT]
+      // [SCENARIO 203803] VAT Amount and Prepayment Amount in G/L Entry for Prepayment Sales Order.
+
+      // [GIVEN] Create Sales Order and Post Prepayment Invoice. Take 100 as Prepayment Percent. Value Required for Test.
+      Initialize;
+      // [WHEN] Post Prepayment Invoice.
+      // [THEN] Verify Posted Prepayment and VAT Amount in G/L Entry.
+      CreateAndVerifySalesPrepayment(SalesLine,PrepaymentAmount,100);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtCrMemoWithPaymentCode@84();
+    VAR
+      CustLedgEntry@1005 : Record 21;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1004 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Credit Memo] [Payment Method]
+      // [SCENARIO 375017] 100% Prepayment Credit Memo with Payment Method should reverse Prepayment Invoice with Payment Method
+      Initialize;
+      // [GIVEN] Sales Order, where "Prepayment %" is 100, "Payment Method" is "CASH"
+      CreateSalesOrderWithPrepaymentVAT(SalesHeader,SalesLine,100);
+      SalesHeader.VALIDATE("Payment Method Code",CreatePaymentMethodToGlAcc);
+      SalesHeader.MODIFY(TRUE);
+
+      // [GIVEN] Posted Prepayment Invoice
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [WHEN] Posted Prepayment Credit Memo
+      LibrarySales.PostSalesPrepaymentCrMemo(SalesHeader);
+
+      // [THEN] Prepayment Credit Memo sales ledger entry is closed
+      CustLedgEntry.SETRANGE("Customer No.",SalesHeader."Sell-to Customer No.");
+      CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::"Credit Memo");
+      CustLedgEntry.FINDLAST;
+      CustLedgEntry.TESTFIELD(Open,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtInvoice@51();
+    VAR
+      SalesInvoiceLine@1012 : Record 113;
+      CustomerPostingGroup@1010 : Record 92;
+      LineGLAccount@1006 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      DocumentNo@1007 : Code[20];
+      Amount@1009 : Decimal;
+      AmountInclVAT@1005 : Decimal;
+      PrepmtGLAccountNo@1002 : Code[20];
+      CustomerNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment Invoice]
+      // [SCENARIO 242329] GL Entry and Posted Sales Line with Prepayment Amount after Posting Prepayment Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Sales Order with Prepayment %.
+      Initialize;
+      PrepmtGLAccountNo := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      CreateSalesDocument(
+        SalesHeader,SalesLine,CustomerNo,SalesLine.Type::"G/L Account",LineGLAccount."No.",LibraryRandom.RandDec(10,2),'');
+      Amount := ROUND(SalesLine."Line Amount" * SalesLine."Prepayment %" / 100);
+      AmountInclVAT := ROUND(Amount * (1 + SalesLine."Prepayment VAT %" / 100));
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Prepayment No. Series");
+
+      // [WHEN] Post Prepayment Invoice on Sales Order.
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Verify GL Entry and Sales Invoice Line with GL Account Entry and prepayment Amount.
+      CustomerPostingGroup.GET(SalesHeader."Customer Posting Group");
+      VerifyGLEntry(DocumentNo,PrepmtGLAccountNo,-Amount);
+      VerifyGLEntry(DocumentNo,CustomerPostingGroup."Receivables Account",AmountInclVAT);
+      VerifySalesInvoiceLine(DocumentNo,SalesInvoiceLine.Type::"G/L Account",PrepmtGLAccountNo,1,Amount);
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtInvoiceError@16();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      LineGLAccount@1006 : Record 15;
+      Amount@1009 : Decimal;
+      CustomerNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment Amount]
+      // [SCENARIO 242329] Prepayment Amount Error on Sales Order after Posting Prepayment Invoice and Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Sales Order with Prepayment %.
+      Initialize;
+      LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      CreateSalesDocument(
+        SalesHeader,SalesLine,CustomerNo,SalesLine.Type::"G/L Account",LineGLAccount."No.",LibraryRandom.RandDec(10,2),'');
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      ModifySalesQtyToInvoice(SalesLine,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Try to Validate Prepayment Amount on Sales Line with Less Values.
+      // Customized Formula is required to match the amount on Raised Error.
+      SalesLine.GET(SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+      Amount :=
+        SalesLine."Prepmt. Amt. Inv." - SalesLine."Prepmt Amt Deducted" -
+        (SalesLine.Quantity - SalesLine."Qty. to Invoice" - SalesLine."Quantity Invoiced") * SalesLine."Unit Price";
+      ASSERTERROR SalesLine.VALIDATE("Prepmt Amt to Deduct",SalesLine."Prepmt Amt to Deduct" - LibraryRandom.RandDec(10,2));
+
+      // [THEN] Verify Error during validate of Prepayment Amount to Deduct on Sales Order after Posting Sales Invoice.
+      Assert.AreEqual(
+        STRSUBSTNO(SalesPrepaymentErr,SalesLine.FIELDCAPTION("Prepmt Amt to Deduct"),Amount,SalesLine.TABLECAPTION,
+          SalesLine.FIELDCAPTION("Document Type"),SalesLine."Document Type",SalesLine.FIELDCAPTION("Document No."),SalesLine.
+          "Document No.",SalesLine.FIELDCAPTION("Line No."),SalesLine."Line No."),GETLASTERRORTEXT,'Error must be same');
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtInvoiceWithCurrency@23();
+    VAR
+      Currency@1005 : Record 4;
+      GLEntry@1007 : Record 17;
+      LineGLAccount@1009 : Record 15;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      DocumentNo@1004 : Code[20];
+      PrepaymentAmount@1006 : Decimal;
+      CustomerNo@1000 : Code[20];
+      PrepmtGLAccountNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [FCY]
+      // [SCENARIO 240175] GL Entry for Prepayment Amount after Posting Sales Prepayment Invoice with Currency.
+
+      // [GIVEN] Update General Posting Setup and Create Sales Order with Prepayment % and Currency with Random values.
+      Initialize;
+      LibraryERM.FindCurrency(Currency);
+      PrepmtGLAccountNo := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      CreateSalesDocument(
+        SalesHeader,SalesLine,CustomerNo,SalesLine.Type::"G/L Account",LineGLAccount."No.",LibraryRandom.RandDec(10,2),Currency.Code);
+      PrepaymentAmount :=
+        ROUND(LibraryERM.ConvertCurrency(SalesLine."Line Amount" * SalesHeader."Prepayment %" / 100,
+            SalesHeader."Currency Code",'',SalesHeader."Posting Date"));
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Prepayment No. Series");
+
+      // [WHEN] Post Prepayment Invoice on Sales Order.
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Verify G/L Entry for posted Prepayment Invoice.
+      FindGLEntry(GLEntry,DocumentNo,PrepmtGLAccountNo);
+      Assert.AreNearlyEqual(
+        -PrepaymentAmount,GLEntry.Amount,Currency."Invoice Rounding Precision",
+        STRSUBSTNO(AmountErr,GLEntry.FIELDCAPTION(Amount),-PrepaymentAmount,GLEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtInvoiceWithPartial@19();
+    VAR
+      SalesInvoiceHeader@1016 : Record 112;
+      SalesInvoiceLine@1012 : Record 113;
+      CustomerPostingGroup@1010 : Record 92;
+      LineGLAccount@1006 : Record 15;
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      CustomerNo@1003 : Code[20];
+      Amount@1009 : Decimal;
+      AmountInclVAT@1007 : Decimal;
+      PrepmtGLAccountNo@1002 : Code[20];
+      PrepaymentAmount@1014 : Decimal;
+      PrepaymentAmountInclVAT@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [Final Invoice]
+      // [SCENARIO 242329] GL Entry and Posted Sales Line with Prepayment Amount after Posting Prepayment Invoice and Partial Qty. to Invoice.
+
+      // [GIVEN] Update General Posting Setup and Create Sales Order with Prepayment %.
+      Initialize;
+      PrepmtGLAccountNo := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      CreateSalesDocument(
+        SalesHeader,SalesLine,CustomerNo,SalesLine.Type::"G/L Account",LineGLAccount."No.",LibraryRandom.RandDec(10,2),'');
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      ModifySalesQtyToInvoice(SalesLine,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+
+      Amount := ROUND(SalesLine."Qty. to Invoice" * SalesLine."Unit Price");
+      PrepaymentAmount := ROUND(Amount * SalesLine."Prepayment %" / 100);
+      AmountInclVAT := ROUND(SalesLine."Qty. to Invoice" * SalesLine."Unit Price" * (1 + SalesLine."VAT %" / 100));
+      PrepaymentAmountInclVAT := ROUND(PrepaymentAmount * (1 + SalesLine."Prepayment VAT %" / 100));
+
+      // [WHEN] Post Sales Order
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Verify GL Entry and Sales Invoice Line for Prepayment Amount after Posting Sales Order with Partial Qty. to Invoice.
+      SalesInvoiceHeader.SETRANGE("Order No.",SalesLine."Document No.");
+      SalesInvoiceHeader.FINDFIRST;
+      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      SalesInvoiceLine.FINDFIRST;
+      VerifySalesInvoiceLine(
+        SalesInvoiceLine."Document No.",SalesInvoiceLine.Type::"G/L Account",PrepmtGLAccountNo,-1,-PrepaymentAmount);
+      VerifySalesInvoiceLine(
+        SalesInvoiceLine."Document No.",SalesInvoiceLine.Type::"G/L Account",LineGLAccount."No.",SalesLine."Qty. to Invoice",Amount);
+
+      CustomerPostingGroup.GET(SalesHeader."Customer Posting Group");
+      VerifyGLEntry(SalesInvoiceLine."Document No.",PrepmtGLAccountNo,PrepaymentAmount);
+      VerifyGLEntry(
+        SalesInvoiceLine."Document No.",CustomerPostingGroup."Receivables Account",
+        AmountInclVAT - PrepaymentAmountInclVAT);
+      VerifyGLEntry(SalesInvoiceLine."Document No.",LineGLAccount."No.",-Amount);
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetShipmentLinesPageHandler)]
+    PROCEDURE SalesPrepmtLinesInGetShpmtLines@81();
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines]
+      // [SCENARIO] Get Shipment Lines shows lines from Sales Order that has prepayment.
+
+      // [GIVEN] Ship twice Sales Order with non-zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(2);
+      PrepareShptLinesWithPrepmtPerc(SalesLine,LibraryRandom.RandIntInRange(1,99),TRUE);
+
+      // [WHEN] "Get Shipment Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Sales-Get Shipment",SalesLine);
+
+      // [THEN] 2 Shipment Lines are in the list
+      // Verification in VerifyNoOfGetShipmentLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetShipmentLinesPageHandler)]
+    PROCEDURE SalesLinesInGetShpmtLinesNoPrepmt@85();
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines]
+      // [SCENARIO 341471] Get Shipment Lines shows lines from Sales Order that doesn't have prepayment.
+
+      // [GIVEN] Ship twice Sales Order with zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(2);
+      PrepareShptLinesWithPrepmtPerc(SalesLine,0,TRUE);
+
+      // [WHEN] "Get Shipment Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Sales-Get Shipment",SalesLine);
+
+      // [THEN] 2 Shipment Lines are in the list
+      // Verification in VerifyNoOfGetShipmentLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetReceiptLinesPageHandler)]
+    PROCEDURE PurchPrepmtLinesInGetRcptLines@87();
+    VAR
+      PurchLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase] [Get Receipt Lines]
+      // [SCENARIO] Get Receipt Lines shows lines from Purchase Order that has prepayment.
+
+      // [GIVEN] Receive twice Purchase Order with non-zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(2);
+      PrepareRcptLinesWithPrepmtPerc(PurchLine,LibraryRandom.RandIntInRange(1,99),TRUE);
+
+      // [WHEN] "Get Receipt Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Get Receipt",PurchLine);
+
+      // [THEN] 2 Receipt Lines are in the list
+      // Verification in VerifyNoOfGetReceiptLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetReceiptLinesPageHandler)]
+    PROCEDURE PurchLinesInGetRcptLinesNoPrepmt@92();
+    VAR
+      PurchLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase] [Get Receipt Lines]
+      // [SCENARIO 341471] Get Receipt Lines shows lines from Purchase Order that doesn't have prepayment.
+
+      // [GIVEN] Receive twice Purchase Order with zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(2);
+      PrepareRcptLinesWithPrepmtPerc(PurchLine,0,TRUE);
+
+      // [WHEN] "Get Receipt Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Get Receipt",PurchLine);
+
+      // [THEN] 2 Receipt Lines are in the list
+      // Verification in VerifyNoOfGetReceiptLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetShipmentLinesPageHandler)]
+    PROCEDURE SalesLinesInGetShpmtLinesWithPrepmtAndFullShip@107();
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines]
+      // [SCENARIO 352832] Get Shipment Lines shows lines from Sales Order that has prepayment and fully shipped.
+
+      // [GIVEN] Ship once Sales Order with non-zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(1);
+      PrepareShptLinesWithPrepmtPerc(SalesLine,LibraryRandom.RandIntInRange(1,50),FALSE);
+
+      // [WHEN] "Get Shipment Lines" on the new Invoice
+      LibrarySales.GetShipmentLines(SalesLine);
+      // [THEN] Shipment Line is in the list
+      // Verification in VerifyNoOfGetShipmentLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyNoOfGetReceiptLinesPageHandler)]
+    PROCEDURE PurchLinesInGetRcptLinesWithPrepmtAndFullRecpt@108();
+    VAR
+      PurchLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase] [Get Receipt Lines]
+      // [SCENARIO 352832] Get Receipt Lines shows lines from Purchase Order that has prepayment and fully received.
+
+      // [GIVEN] Receive once Purchase Order with non-zero Prepayment %
+      Initialize;
+      LibraryVariableStorage.Enqueue(1);
+      PrepareRcptLinesWithPrepmtPerc(PurchLine,LibraryRandom.RandIntInRange(1,50),FALSE);
+
+      // [WHEN] "Get Receipt Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Get Receipt",PurchLine);
+      // [THEN] Receipt Line is in the list
+      // Verification in VerifyNoOfGetShipmentLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyDocNoInGetReceiptLinesPageHandler)]
+    PROCEDURE CheckDocNoInGetRcptLines@82();
+    VAR
+      PurchLine@1000 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase] [Get Receipt Lines]
+      // [SCENARIO 351945] Lines in Get receipt Lines have non-empty Document No.
+
+      // [GIVEN] Receive twice Purchase Order with zero Prepayment %
+      Initialize;
+      PrepareSeveralRcptLinesWithPrepmtPerc(PurchLine,0,2);
+
+      // [WHEN] "Get Receipt Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Get Receipt",PurchLine);
+
+      // [THEN] Lines in the list have no non-empty "Document No."
+      // Verification is in VerifyDocNoInGetReceiptLinesPageHandler
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyDocNoInGetShipmentLinesPageHandler)]
+    PROCEDURE CheckDocNoInGetShptLines@93();
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Get Shipment Lines]
+      // [SCENARIO 351945] Lines in Get Shipment Lines have non-empty Document No.
+
+      // [GIVEN] Ship twice Sales Order with zero Prepayment %
+      Initialize;
+      PrepareSeveralShptLinesWithPrepmtPerc(SalesLine,0,2);
+
+      // [WHEN] "Get Shipment Lines" on the new Invoice
+      CODEUNIT.RUN(CODEUNIT::"Sales-Get Shipment",SalesLine);
+
+      // [THEN] Lines in the list have no non-empty "Document No."
+      // Verification is in VerifyDocNoInGetShipmentLinesPageHandler
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtLineAmountErrorOnPartialPostedInvoice@89();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Prepayment %]
+      // [SCENARIO 301615] Prepayment Line Amount Error while updating the Prepayment% on the Partial Posted Sales Invoice.
+
+      // [GIVEN] Update Quantity to Ship after Posting Prepayment Invoice and Post Sales Order.
+      Initialize;
+      CreateSalesOrderWithPrepaymentVAT(SalesHeader,SalesLine,LibraryRandom.RandDec(50,2));
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      ModifySalesQtyToShip(SalesLine,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Open Partial Posted Sales Order.
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+
+      // [THEN] Error will pop-up after updating Prepayment %.
+      ASSERTERROR SalesHeader.VALIDATE("Prepayment %",100 - SalesHeader."Prepayment %" + LibraryRandom.RandInt(5));
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtPartialShipment@76();
+    VAR
+      CustomerPostingGroup@1011 : Record 92;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesPrepmtAccount@1001 : Code[20];
+      DocumentNo@1005 : Code[20];
+      Amount@1006 : Decimal;
+      PrepaymentAmount@1008 : Decimal;
+      PrepaymentVATAmount@1009 : Decimal;
+      VATAmount@1007 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [VAT]
+      // [SCENARIO 243338] GL Entry for Prepayment Amount, VAT Amount after Posting Prepayment Invoice and Partial Qty. to Ship.
+
+      // [GIVEN] Update Quantity to Ship after Posting Prepayment Invoice for Sales Order.
+      Initialize;
+      SalesPrepmtAccount := CreateSalesOrderWithPrepaymentVAT(SalesHeader,SalesLine,LibraryRandom.RandDec(10,2));
+      SalesHeader.GET(SalesLine."Document Type"::Order,SalesLine."Document No.");
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      ModifySalesQtyToShip(SalesLine,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Posting No. Series");
+      Amount := ROUND(SalesLine."Qty. to Ship" * SalesLine."Unit Price");
+      VATAmount := ROUND(Amount * SalesLine."VAT %" / 100);
+      PrepaymentAmount := ROUND(Amount * SalesHeader."Prepayment %" / 100);
+      PrepaymentVATAmount := ROUND(PrepaymentAmount * SalesLine."VAT %" / 100);
+
+      // [WHEN] Post Sales Order
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Verify different GL Entries for Amount and VAT Amount.
+      CustomerPostingGroup.GET(SalesHeader."Customer Posting Group");
+      VerifyAmountAndVATInGLEntry(DocumentNo,SalesPrepmtAccount,PrepaymentAmount,PrepaymentVATAmount);
+      VerifyAmountAndVATInGLEntry(DocumentNo,SalesLine."No.",-Amount,-VATAmount);
+      VerifyGLEntry(
+        DocumentNo,CustomerPostingGroup."Receivables Account",(Amount + VATAmount - PrepaymentAmount - PrepaymentVATAmount));
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE SalesPrepmtWithCurrency@64();
+    VAR
+      InventorySetup@1010 : Record 313;
+      SalesHeader@1007 : Record 36;
+      SalesLine@1006 : Record 37;
+      DocumentNo@1001 : Code[20];
+      AmountLCY@1000 : Decimal;
+      GLAccountNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [FCY]
+      // [SCENARIO 243217] GL Entry after Posting Prepayment Sales Invoice with Currency.
+
+      // [GIVEN] Update General Ledger, Inventory Setup and Create Sales Prepayment Invoice.
+      Initialize;
+      LibraryERM.SetUseLegacyGLEntryLocking(TRUE);
+      InventorySetup.GET;
+      UpdateInventorySetup(TRUE,InventorySetup."Automatic Cost Adjustment"::Always);
+      GLAccountNo := SetupAndCreateSalesPrepayment(SalesLine,LibraryRandom.RandDec(10,2));
+
+      // [WHEN] Post Sales Prepayment Invoice
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      AmountLCY := ROUND(LibraryERM.ConvertCurrency(SalesLine."Prepmt. Line Amount",SalesHeader."Currency Code",'',WORKDATE));
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Prepayment No. Series");
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Verify GL Entry Amount after Conversion with Currency Exchange Rate.
+      VerifyGLEntry(DocumentNo,GLAccountNo,-AmountLCY);
+
+      // Tear Down.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,MessageHandler)]
+    PROCEDURE SalesPrepmtWithModifyCurrency@75();
+    VAR
+      GeneralPostingSetup@1010 : Record 252;
+      SalesHeader@1009 : Record 36;
+      SalesLine@1008 : Record 37;
+      InventorySetup@1012 : Record 313;
+      SalesOrder@1011 : TestPage 42;
+      SalesPrepaymentsAccount@1005 : Code[20];
+      DocumentNo@1002 : Code[20];
+      AmountLCY@1001 : Decimal;
+      PrePaymentAmount@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Sales] [FCY]
+      // [SCENARIO 243217] GL Entry after Posting Prepayment Sales Invoice and Post as Invoice after modify Currency exchange rate.
+
+      // [GIVEN] Update General Ledger, Inventory Setup and Create Sales Prepayment Invoice.
+      Initialize;
+      LibraryERM.SetUseLegacyGLEntryLocking(TRUE);
+      InventorySetup.GET;
+      UpdateInventorySetup(TRUE,InventorySetup."Automatic Cost Adjustment"::Always);
+      SalesPrepaymentsAccount := SetupAndCreateSalesPrepayment(SalesLine,LibraryRandom.RandDec(10,2));
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [GIVEN] Reopen Posted Prepayment Inovice and Modify Exchange Rate.
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+      ModifyExchangeRate(SalesHeader."Currency Code");
+      AmountLCY := ROUND(LibraryERM.ConvertCurrency(SalesLine."Line Amount",SalesHeader."Currency Code",'',WORKDATE));
+      PrePaymentAmount := ROUND(LibraryERM.ConvertCurrency(SalesLine."Prepmt. Line Amount",SalesHeader."Currency Code",'',WORKDATE));
+
+      // [GIVEN] Modify Currency again on Sales Header through page.
+      SalesOrder.OPENEDIT;
+      SalesOrder.FILTER.SETFILTER("No.",SalesHeader."No.");
+      SalesOrder."Currency Code".SETVALUE(SalesHeader."Currency Code");
+
+      // [WHEN] Post Sales Order.
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Posting No. Series");
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Verify GL Entry Amount and Prepayment amount with Different GL Account No.
+      GeneralPostingSetup.GET(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
+      VerifyGLEntry(DocumentNo,GeneralPostingSetup."Sales Account",-AmountLCY);
+      VerifyGLEntry(DocumentNo,SalesPrepaymentsAccount,PrePaymentAmount);
+
+      // Tear Down.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemChargeAssignmentPurchaseHandler)]
+    PROCEDURE PurchOrderwithPartialReceiveAndInv@80();
+    VAR
+      GeneralPostingSetup@1010 : Record 252;
+      LineGLAccount@1005 : Record 15;
+      Vendor@1004 : Record 23;
+      PurchHeader@1002 : Record 38;
+      PurchLine@1001 : Record 39;
+      DocumentNo@1000 : Code[20];
+      ExpectedAmount@1008 : Decimal;
+      Quantity@1006 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase] [Item Charges]
+      // [SCENARIO 327577] Purchase line for Item Charges is posted with prepayment
+      Initialize;
+
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      // [GIVEN] Create Vendor Purchase Order with prepayment
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Gen. Bus. Posting Group",LineGLAccount."Gen. Bus. Posting Group");
+      Vendor.VALIDATE("VAT Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      Vendor.MODIFY(TRUE);
+      CreatePurchHeaderPrepaymentPercentage(PurchHeader,Vendor."No.");
+      CreatePurchLineQtyToReceive(PurchLine,PurchHeader,LineGLAccount);
+      // [GIVEN] Create Purchase Line or Item Charges
+      Quantity := CreatePurchLineWithItemCharge(PurchLine,PurchHeader,LineGLAccount);
+      // [GIVEN] Post Purchase Prepayment Invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader);
+      // [GIVEN] Receive Purchase Order
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE);
+      ExpectedAmount := UpdateItemChargeQtyToAssign(PurchLine,Quantity);
+      PurchHeader.VALIDATE("Vendor Invoice No.",PurchHeader."Buy-from Vendor No.");
+      PurchHeader.MODIFY(TRUE);
+      // [WHEN] Post Purchase Order
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,FALSE,TRUE);
+
+      // [THEN] Verify balance on "Purch. Account" in G/L
+      GeneralPostingSetup.GET(LineGLAccount."Gen. Bus. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      VerifyGLEntryAmountForPurch(DocumentNo,GeneralPostingSetup."Purch. Account",ExpectedAmount);
+    END;
+
+    [Test]
+    PROCEDURE PrepaymentCreditMemoWithJobJobTask@9();
+    VAR
+      GLAccount@1006 : Record 15;
+      PurchaseLine@1000 : Record 39;
+      PurchaseHeader@1004 : Record 38;
+      JobTask@1002 : Record 1001;
+      DocumentNo@1010 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Job]
+      // [SCENARIO 363786] Job No. and Job Task No. filled in Purch. Cr. Memo Line when prepayment Credit Memo with Job No. is posted.
+      Initialize;
+
+      // [GIVEN] Job = X, Job Task = Y.
+      CreateJobTask(JobTask);
+
+      // [GIVEN] Purchase Order with "Job No." = X, "Job Task No." = Y on Purchase Line.
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,VATCalculationType);
+      CreatePurchaseOrderWithJob(
+        PurchaseLine,CreateVendorWithPostingSetup(GLAccount),
+        CreateItemWithPostingSetup(GLAccount),LibraryRandom.RandInt(10),JobTask."Job No.",JobTask."Job Task No.");
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [WHEN] Post Prepayment Credit Memo.
+      DocumentNo := GetPostedDocumentNo(PurchaseHeader."Prepmt. Cr. Memo No. Series");
+      LibraryPurchase.PostPurchasePrepaymentCrMemo(PurchaseHeader);
+
+      // [THEN] Prepayment Purch. Cr. Memo Line "Job No." = X, "Job Task No." = Y
+      VerifyPurchCrMemoLineJobNoJobTaskNo(DocumentNo,JobTask."Job No.",JobTask."Job Task No.");
+    END;
+
+    [Test]
+    PROCEDURE GainLossOfPurchaseInvoiceForPartialReceiptWith100PctPrepaymentInFCY@132();
+    VAR
+      PurchaseHeader@1007 : Record 38;
+      PurchaseLine@1006 : Record 39;
+      Currency@1003 : Record 4;
+      InvoiceNo@1001 : Code[20];
+      ReceiptNo1@1002 : Code[20];
+      ReceiptNo2@1005 : Code[20];
+      AmountLCYPrepmt@1000 : Decimal;
+      AmountLCYInvoice@1004 : Decimal;
+      InvPostingDate@1008 : Date;
+    BEGIN
+      // [FEATURE] [Purchase] [FCY]
+      // [SCENARIO 380692] Gain/Loss Entries of Purchase Invoice for partially received FCY Purchase Order with Full Prepayment
+      Initialize;
+
+      // [GIVEN] Currency with Exch.Rates on 01-10-16 and 15-10-16
+      SetupAndCreatePurchasePrepayment(PurchaseLine,100);
+      InvPostingDate := LibraryRandom.RandDate(5);
+      CreateCurrencyExchRateOnDate(PurchaseLine."Currency Code",InvPostingDate);
+
+      // [GIVEN] 100% Prepayment Invoice posted on 01-10-16 with Amount LCY = 100
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      AmountLCYPrepmt :=
+        ROUND(LibraryERM.ConvertCurrency(PurchaseLine."Prepmt. Line Amount",PurchaseHeader."Currency Code",'',WORKDATE));
+      AmountLCYInvoice :=
+        ROUND(LibraryERM.ConvertCurrency(PurchaseLine."Prepmt. Line Amount",PurchaseHeader."Currency Code",'',InvPostingDate));
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [GIVEN] Partially received Purchase Order
+      ModifyPurchaseQtyToReceive(PurchaseLine,PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.");
+      ReceiptNo1 := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+      ReceiptNo2 := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      // [WHEN] Get Posted Purchase Receipt and Post Invoice on 15-10-16 with Amount LCY = 150
+      InvoiceNo :=
+        InvoicePostedPurchaseOrder(
+          PurchaseHeader,PurchaseHeader."Buy-from Vendor No.",STRSUBSTNO('%1|%2',ReceiptNo1,ReceiptNo2),
+          PurchaseHeader."Currency Code",InvPostingDate);
+
+      // [THEN] "Realized Gains Acc." in G/L Entry has Amount = -50
+      Currency.GET(PurchaseHeader."Currency Code");
+      VerifyGLEntry(InvoiceNo,Currency."Realized Gains Acc.",AmountLCYPrepmt - AmountLCYInvoice);
+    END;
+
+    [Test]
+    PROCEDURE GainLossOfSalesInvoiceForPartialShipmentWith100PctPrepaymentInFCY@86();
+    VAR
+      SalesHeader@1007 : Record 36;
+      SalesLine@1006 : Record 37;
+      Currency@1002 : Record 4;
+      InvoiceNo@1001 : Code[20];
+      ShipmentNo1@1009 : Code[20];
+      ShipmentNo2@1008 : Code[20];
+      AmountLCYPrepmt@1005 : Decimal;
+      AmountLCYInvoice@1004 : Decimal;
+      InvPostingDate@1003 : Date;
+    BEGIN
+      // [FEATURE] [Sales] [FCY]
+      // [SCENARIO 380692] Gain/Loss Entries of Sales Invoice for partially received FCY Sales Order with Full Prepayment
+      Initialize;
+
+      // [GIVEN] Currency with Exch.Rates on 01-10-16 and 15-10-16
+      SetupAndCreateSalesPrepayment(SalesLine,100);
+      InvPostingDate := LibraryRandom.RandDate(5);
+      CreateCurrencyExchRateOnDate(SalesLine."Currency Code",InvPostingDate);
+
+      // [GIVEN] 100% Prepayment Invoice posted on 01-10-16 with Amount LCY = 100
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      AmountLCYPrepmt :=
+        ROUND(LibraryERM.ConvertCurrency(SalesLine."Prepmt. Line Amount",SalesHeader."Currency Code",'',WORKDATE));
+      AmountLCYInvoice :=
+        ROUND(LibraryERM.ConvertCurrency(SalesLine."Prepmt. Line Amount",SalesHeader."Currency Code",'',InvPostingDate));
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [GIVEN] Partially shipped Sales Order
+      ModifySalesQtyToShip(SalesLine,SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+      ShipmentNo1 := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      ShipmentNo2 := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [WHEN] Get Posted Sales Shipment and Post Invoice on 15-10-16 with Amount LCY = 150
+      InvoiceNo :=
+        InvoicePostedSalesOrder(
+          SalesHeader,SalesHeader."Sell-to Customer No.",STRSUBSTNO('%1|%2',ShipmentNo1,ShipmentNo2),
+          SalesHeader."Currency Code",InvPostingDate);
+
+      // [THEN] "Realized Losses Acc." in G/L Entry has Amount = 50
+      Currency.GET(SalesHeader."Currency Code");
+      VerifyGLEntry(InvoiceNo,Currency."Realized Losses Acc.",-AmountLCYPrepmt + AmountLCYInvoice);
+    END;
+
+    [Test]
+    PROCEDURE ReleaseSalesOrderWithNotPostedPrepayment@78();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO 217427] User cannot release Sales Order when Prepayment Invoice is not posted
+      Initialize;
+
+      // [GIVEN] Sales Order with prepayment
+      SetupAndCreateSalesPrepayment(SalesLine,LibraryRandom.RandDec(100,2));
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      COMMIT;
+
+      // [WHEN] Release Sales Order
+      ASSERTERROR LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+      // [THEN] Status of Sales Order is Open
+      SalesHeader.FIND;
+      SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
+    END;
+
+    [Test]
+    PROCEDURE ReleasedSalesOrderWithPostedPrepayment@91();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Sales]
+      // [SCENARIO 217427] Sales Order has Status 'Pending Prepayment' when Prepayment Invoice is posted
+      Initialize;
+      SetupAndCreateSalesPrepayment(SalesLine,LibraryRandom.RandDec(100,2));
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+
+      // [WHEN] Post Sales Prepayment Invoice
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Status of Sales Order is 'Pending Prepayment'
+      SalesHeader.FIND;
+      SalesHeader.TESTFIELD(Status,SalesHeader.Status::"Pending Prepayment");
+    END;
+
+    [Test]
+    PROCEDURE ReleasePurchaseOrderWithNotPostedPrepayment@104();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO 217427] User cannot release Purchase Order when Prepayment Invoice is not posted
+      Initialize;
+
+      // [GIVEN] Purchase Order with prepayment
+      SetupAndCreatePurchasePrepayment(PurchaseLine,LibraryRandom.RandDec(100,2));
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      COMMIT;
+
+      // [WHEN] Release Purchase Order
+      ASSERTERROR LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+
+      // [THEN] Status of Purchase Order is Open
+      PurchaseHeader.FIND;
+      PurchaseHeader.TESTFIELD(Status,PurchaseHeader.Status::Open);
+    END;
+
+    [Test]
+    PROCEDURE ReleasedPurchaseOrderWithPostedPrepayment@95();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO 217427]
+      Initialize;
+      SetupAndCreatePurchasePrepayment(PurchaseLine,LibraryRandom.RandDec(100,2));
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+
+      // [WHEN] Post Sales Prepayment Invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [THEN] Status of Purchase Order is 'Pending Prepayment'
+      PurchaseHeader.FIND;
+      PurchaseHeader.TESTFIELD(Status,PurchaseHeader.Status::"Pending Prepayment");
+    END;
+
+    [Test]
+    PROCEDURE PrepmtAutoUpdateFrequencyOnSalesSetup@24();
+    VAR
+      SalesReceivablesSetup@1000 : TestPage 459;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Sales] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Prepmt. Auto Update Frequency is accessible and editable on Sales & Receivables Setup page
+      Initialize;
+      LibraryApplicationArea.EnablePrepaymentsSetup;
+      SalesReceivablesSetup.OPENEDIT;
+      Assert.IsTrue(
+        SalesReceivablesSetup."Prepmt. Auto Update Frequency".ENABLED,'');
+      Assert.IsTrue(
+        SalesReceivablesSetup."Prepmt. Auto Update Frequency".EDITABLE,'');
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+    END;
+
+    [Test]
+    PROCEDURE PrepmtAutoUpdateFrequencyOnPurchaseSetup@22();
+    VAR
+      PurchasesPayablesSetup@1000 : TestPage 460;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Purchase] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Prepmt. Auto Update Frequency is accessible and editable on Purchases & Payables Setup page
+      Initialize;
+      LibraryApplicationArea.EnablePrepaymentsSetup;
+      PurchasesPayablesSetup.OPENEDIT;
+      Assert.IsTrue(
+        PurchasesPayablesSetup."Prepmt. Auto Update Frequency".ENABLED,'');
+      Assert.IsTrue(
+        PurchasesPayablesSetup."Prepmt. Auto Update Frequency".EDITABLE,'');
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+    END;
+
+    [Test]
+    PROCEDURE UpdatePendingPrepmtSalesWithCheckPrepmtWhenPostingNo@133();
+    VAR
+      SalesHeader1@1000 : Record 36;
+      SalesHeader2@1001 : Record 36;
+      PrepmtInvoiceNo1@1002 : Code[20];
+      PrepmtInvoiceNo2@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Status in sales order with paid and not paid prepayments is changed to 'Released' from 'Pending Prepayment'
+      // [SCENARIO 273807] when "Check Prepmt. when Posting" is No in Sales Setup
+      Initialize;
+
+      // [GIVEN] "Check Prepmt. when Posting" is No in Sales Setup
+      UpdateCheckPrepmtInSalesReceivableSetup(FALSE);
+
+      // [GIVEN] Sales Order "SO1" with prepayment invoice
+      // [GIVEN] Sales Order "SO2" with paid prepayment invoice
+      CreateSalesOrderWithPostedPrepmtInvoice(SalesHeader1,PrepmtInvoiceNo1);
+      CreateSalesOrderWithPostedPrepmtInvoice(SalesHeader2,PrepmtInvoiceNo2);
+      PostPaymentToPrepaymentInvoiceSales(SalesHeader2."Sell-to Customer No.",PrepmtInvoiceNo2);
+
+      // [WHEN] Update Pending Prepayments for sales
+      CODEUNIT.RUN(CODEUNIT::"Upd. Pending Prepmt. Sales");
+
+      // [THEN] Status is changed to Released in sales orders "SO1" and "SO2"
+      VerifyStatusOnSalesHeader(SalesHeader1,SalesHeader1.Status::Released);
+      VerifyStatusOnSalesHeader(SalesHeader2,SalesHeader2.Status::Released);
+    END;
+
+    [Test]
+    PROCEDURE UpdatePendingPrepmtSalesWithCheckPrepmtWhenPostingYes@145();
+    VAR
+      SalesHeader1@1000 : Record 36;
+      SalesHeader2@1001 : Record 36;
+      PrepmtInvoiceNo1@1002 : Code[20];
+      PrepmtInvoiceNo2@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Sales] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Status in sales order is changed to 'Released' from 'Pending Prepayment' only when prepayment is paid
+      // [SCENARIO 273807] when "Check Prepmt. when Posting" is Yes in Sales Setup
+      Initialize;
+
+      // [GIVEN] "Check Prepmt. when Posting" is No in Sales Setup
+      UpdateCheckPrepmtInSalesReceivableSetup(TRUE);
+
+      // [GIVEN] Sales Order "SO1" with prepayment invoice
+      // [GIVEN] Sales Order "SO2" with paid prepayment invoice
+      CreateSalesOrderWithPostedPrepmtInvoice(SalesHeader1,PrepmtInvoiceNo1);
+      CreateSalesOrderWithPostedPrepmtInvoice(SalesHeader2,PrepmtInvoiceNo2);
+      PostPaymentToPrepaymentInvoiceSales(SalesHeader2."Sell-to Customer No.",PrepmtInvoiceNo2);
+
+      // [WHEN] Update Pending Prepayments for sales
+      CODEUNIT.RUN(CODEUNIT::"Upd. Pending Prepmt. Sales");
+
+      // [THEN] Status stayed 'Pending Prepayment' in sales orders "SO1"
+      // [THEN] Status is changed to Released in sales orders "SO2"
+      VerifyStatusOnSalesHeader(SalesHeader1,SalesHeader1.Status::"Pending Prepayment");
+      VerifyStatusOnSalesHeader(SalesHeader2,SalesHeader2.Status::Released);
+    END;
+
+    [Test]
+    PROCEDURE UpdatePendingPrepmtPurchaseWithCheckPrepmtWhenPostingNo@163();
+    VAR
+      PurchaseHeader1@1000 : Record 38;
+      PurchaseHeader2@1001 : Record 38;
+      PrepmtInvoiceNo1@1002 : Code[20];
+      PrepmtInvoiceNo2@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Status in purchase order with paid and not paid prepayments is changed to 'Released' from 'Pending Prepayment'
+      // [SCENARIO 273807] when "Check Prepmt. when Posting" is No in Purchase Setup
+      Initialize;
+
+      // [GIVEN] "Check Prepmt. when Posting" is No in Purchase Setup
+      UpdateCheckPrepmtInPurchaseReceivableSetup(FALSE);
+
+      // [GIVEN] Purchase Order "PO1" with prepayment invoice
+      // [GIVEN] Purchase Order "PO2" with paid prepayment invoice
+      CreatePurchaseOrderWithPostedPrepmtInvoice(PurchaseHeader1,PrepmtInvoiceNo1);
+      CreatePurchaseOrderWithPostedPrepmtInvoice(PurchaseHeader2,PrepmtInvoiceNo2);
+      PostPaymentToPrepaymentInvoicePurchase(PurchaseHeader2."Buy-from Vendor No.",PrepmtInvoiceNo2);
+
+      // [WHEN] Update Pending Prepayments for purchases
+      CODEUNIT.RUN(CODEUNIT::"Upd. Pending Prepmt. Purchase");
+
+      // [THEN] Status is changed to Released in purchase orders "PO1" and "PO2"
+      VerifyStatusOnPurchaseHeader(PurchaseHeader1,PurchaseHeader1.Status::Released);
+      VerifyStatusOnPurchaseHeader(PurchaseHeader2,PurchaseHeader2.Status::Released);
+    END;
+
+    [Test]
+    PROCEDURE UpdatePendingPrepmtPurchaseWithCheckPrepmtWhenPostingYes@162();
+    VAR
+      PurchaseHeader1@1000 : Record 38;
+      PurchaseHeader2@1001 : Record 38;
+      PrepmtInvoiceNo1@1002 : Code[20];
+      PrepmtInvoiceNo2@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Purchase] [Prepmt. Auto Update]
+      // [SCENARIO 273807] Status in purchase order is changed to 'Released' from 'Pending Prepayment' only when prepayment is paid
+      // [SCENARIO 273807] when "Check Prepmt. when Posting" is Yes in Purchase Setup
+      Initialize;
+
+      // [GIVEN] "Check Prepmt. when Posting" is No in Purchase Setup
+      UpdateCheckPrepmtInPurchaseReceivableSetup(TRUE);
+
+      // [GIVEN] Purchase Order "PO1" with prepayment invoice
+      // [GIVEN] Purchase Order "PO2" with paid prepayment invoice
+      CreatePurchaseOrderWithPostedPrepmtInvoice(PurchaseHeader1,PrepmtInvoiceNo1);
+      CreatePurchaseOrderWithPostedPrepmtInvoice(PurchaseHeader2,PrepmtInvoiceNo2);
+      PostPaymentToPrepaymentInvoicePurchase(PurchaseHeader2."Buy-from Vendor No.",PrepmtInvoiceNo2);
+
+      // [WHEN] Update Pending Prepayments for purchases
+      CODEUNIT.RUN(CODEUNIT::"Upd. Pending Prepmt. Purchase");
+
+      // [THEN] Status stayed 'Pending Prepayment' in purchase orders "PO1"
+      // [THEN] Status is changed to Released in purchase orders "PO2"
+      VerifyStatusOnPurchaseHeader(PurchaseHeader1,PurchaseHeader1.Status::"Pending Prepayment");
+      VerifyStatusOnPurchaseHeader(PurchaseHeader2,PurchaseHeader2.Status::Released);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Prepayment II");
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Prepayment II");
+
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      LibrarySales.SetInvoiceRounding(FALSE);
+      VATCalculationType := LibraryERMCountryData.GetVATCalculationType;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdatePrepaymentAccounts;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryInventory.UpdateGenProdPostingSetup;
+      LibraryERMCountryData.RemoveBlankGenJournalTemplate;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      UpdateInventorySetupCostPosting;
+
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Prepayment II");
+    END;
+
+    LOCAL PROCEDURE ApplyGeneralJournal@52(DocumentType@1000 : Option;AccountNo@1001 : Code[20]);
+    VAR
+      GeneralJournal@1003 : TestPage 39;
+    BEGIN
+      GeneralJournal.OPENVIEW;
+      GeneralJournal.FILTER.SETFILTER("Document Type",FORMAT(DocumentType));
+      GeneralJournal.FILTER.SETFILTER("Account No.",AccountNo);
+      GeneralJournal."Apply Entries".INVOKE;
+    END;
+
+    LOCAL PROCEDURE CreateAndVerifyPurchPrepayment@28(VAR PurchaseLine@1000 : Record 39;VAR PrepaymentAmount@1003 : Decimal;PrepaymentPct@1006 : Decimal);
+    VAR
+      PurchaseHeader@1010 : Record 38;
+      DocumentNo@1005 : Code[20];
+      PrepaymentVATAmount@1002 : Decimal;
+      PrepaymentAccount@1001 : Code[20];
+    BEGIN
+      // [GIVEN] Create Purchase Order.
+      PrepaymentAccount := CreatePurchaseOrderWithPrepaymentVAT(PurchaseHeader,PurchaseLine,PrepaymentPct);
+      PrepaymentAmount := ROUND(PurchaseLine."Line Amount" * PurchaseHeader."Prepayment %" / 100);
+      PrepaymentVATAmount := ROUND(PrepaymentAmount * PurchaseLine."VAT %" / 100);
+      DocumentNo := GetPostedDocumentNo(PurchaseHeader."Prepayment No. Series");
+
+      // [WHEN] Post Prepayment Invoice.
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+
+      // [THEN] Verify Posted Prepayment and VAT Amount in G/L Entry.
+      VerifyAmountAndVATInGLEntry(DocumentNo,PrepaymentAccount,PrepaymentAmount,PrepaymentVATAmount);
+    END;
+
+    LOCAL PROCEDURE CreateAndVerifySalesPrepayment@36(VAR SalesLine@1001 : Record 37;VAR PrepaymentAmount@1009 : Decimal;PrepaymentPct@1002 : Decimal);
+    VAR
+      SalesHeader@1010 : Record 36;
+      DocumentNo@1006 : Code[20];
+      PrepaymentVATAmount@1003 : Decimal;
+      PrepaymentAccount@1004 : Code[20];
+    BEGIN
+      // [GIVEN] Create Sales Order.
+      PrepaymentAccount := CreateSalesOrderWithPrepaymentVAT(SalesHeader,SalesLine,PrepaymentPct);
+      PrepaymentAmount := ROUND(SalesLine."Line Amount" * SalesHeader."Prepayment %" / 100);
+      PrepaymentVATAmount := ROUND(PrepaymentAmount * SalesLine."VAT %" / 100);
+      DocumentNo := GetPostedDocumentNo(SalesHeader."Prepayment No. Series");
+
+      // [WHEN] Post Prepayment Invoice.
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+
+      // [THEN] Verify Posted Prepayment and VAT Amount in G/L Entry.
+      VerifyAmountAndVATInGLEntry(DocumentNo,PrepaymentAccount,-PrepaymentAmount,-PrepaymentVATAmount);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyAndExchangeRate@69() : Code[10];
+    VAR
+      Currency@1000 : Record 4;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.SetCurrencyGainLossAccounts(Currency);
+
+      // Create Currency Exchange Rate.
+      LibraryERM.CreateRandomExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyExchRateOnDate@121(CurrencyCode@1000 : Code[10];PostingDate@1001 : Date);
+    VAR
+      CurrencyExchangeRate@1002 : Record 330;
+      CurrencyExchangeRateCopy@1003 : Record 330;
+      Currency@1004 : Record 4;
+    BEGIN
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      CurrencyExchangeRate.FINDFIRST;
+      CurrencyExchangeRateCopy := CurrencyExchangeRate;
+      CurrencyExchangeRateCopy."Starting Date" := PostingDate;
+      CurrencyExchangeRateCopy."Exchange Rate Amount" := CurrencyExchangeRate."Exchange Rate Amount" / 2;
+      CurrencyExchangeRateCopy."Adjustment Exch. Rate Amount" := CurrencyExchangeRate."Adjustment Exch. Rate Amount" / 2;
+      CurrencyExchangeRateCopy.INSERT;
+      Currency.GET(CurrencyCode);
+      Currency.VALIDATE("Realized Gains Acc.",LibraryERM.CreateGLAccountNo);
+      Currency.VALIDATE("Realized Losses Acc.",LibraryERM.CreateGLAccountNo);
+      Currency.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithPostingSetup@83(LineGLAccount@1002 : Record 15) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Gen. Bus. Posting Group",LineGLAccount."Gen. Bus. Posting Group");
+      Customer.VALIDATE("VAT Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      Customer.VALIDATE("Prepayment %",LibraryRandom.RandDec(99,5));  // Random Number Generator for Prepayment Percent.
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItem@15(VAR Item@1000 : Record 27);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithPostingSetup@135(LineGLAccount@1001 : Record 15) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      CreateItem(Item);
+      Item.VALIDATE("Gen. Prod. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      Item.VALIDATE("VAT Prod. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemChargeWithPostingSetup@264(LineGLAccount@1001 : Record 15) : Code[20];
+    VAR
+      ItemCharge@1000 : Record 5800;
+    BEGIN
+      WITH ItemCharge DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateGUID;
+        "Gen. Prod. Posting Group" := LineGLAccount."Gen. Prod. Posting Group";
+        "VAT Prod. Posting Group" := LineGLAccount."VAT Prod. Posting Group";
+        INSERT(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobTask@26(VAR JobTask@1001 : Record 1001);
+    VAR
+      Job@1000 : Record 167;
+    BEGIN
+      LibraryJob.CreateJob(Job);
+      LibraryJob.CreateJobTask(Job,JobTask);
+    END;
+
+    LOCAL PROCEDURE CreatePaymentMethodToGlAcc@98() : Code[10];
+    VAR
+      PaymentMethod@1000 : Record 289;
+    BEGIN
+      LibraryERM.CreatePaymentMethod(PaymentMethod);
+      PaymentMethod."Bal. Account Type" := PaymentMethod."Bal. Account Type"::"G/L Account";
+      PaymentMethod."Bal. Account No." := LibraryERM.CreateGLAccountNo;
+      PaymentMethod.MODIFY(TRUE);
+      EXIT(PaymentMethod.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@2(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;BuyFromVendorNo@1002 : Code[20];No@1004 : Code[20];PrePaymentPct@1003 : Decimal;CurrencyCode@1005 : Code[10]);
+    BEGIN
+      // Using Random for Quantity and Direct Unit Cost. Taking Direct Unit Cost more than 100. Value is important for test.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,BuyFromVendorNo);
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.VALIDATE("Prepayment %",PrePaymentPct);
+      UpdateVendorInvoiceNo(PurchaseHeader);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,No,LibraryRandom.RandDec(10,2));
+      PurchaseLine.VALIDATE("Direct Unit Cost",100 + LibraryRandom.RandDec(100,2));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithJob@55(VAR PurchaseLine@1001 : Record 39;VendorNo@1002 : Code[20];ItemNo@1003 : Code[20];PrepaymentPct@1004 : Decimal;JobNo@1006 : Code[20];JobTaskNo@1005 : Code[20]);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,PrepaymentPct,'');
+      PurchaseLine.VALIDATE("Job No.",JobNo);
+      PurchaseLine.VALIDATE("Job Task No.",JobTaskNo);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithPrepaymentVAT@79(VAR PurchaseHeader@1004 : Record 38;VAR PurchaseLine@1001 : Record 39;PrepaymentPct@1000 : Decimal) : Code[20];
+    VAR
+      LineGLAccount@1007 : Record 15;
+      VendorNo@1006 : Code[20];
+      ItemNo@1005 : Code[20];
+      PurchPrepaymentsAccount@1003 : Code[20];
+    BEGIN
+      PurchPrepaymentsAccount := LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,VendorNo,ItemNo,PrepaymentPct,'');
+      EXIT(PurchPrepaymentsAccount);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithPostedPrepmtInvoice@138(VAR PurchaseHeader@1000 : Record 38;VAR DocumentNo@1002 : Code[20]);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      SetupAndCreatePurchasePrepayment(PurchaseLine,LibraryRandom.RandDec(100,2));
+      PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+      DocumentNo := LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateResourceWithPostingSetup@112(LineGLAccount@1000 : Record 15) : Code[20];
+    VAR
+      Resource@1001 : Record 156;
+    BEGIN
+      LibraryResource.CreateResource(Resource,LineGLAccount."VAT Bus. Posting Group");
+      Resource.VALIDATE("Gen. Prod. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      Resource.VALIDATE("VAT Prod. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      Resource.MODIFY(TRUE);
+      EXIT(Resource."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@3(VAR SalesHeader@1003 : Record 36;VAR SalesLine@1000 : Record 37;SellToCustomerNo@1004 : Code[20];Type@1006 : Option;No@1001 : Code[20];PrePaymentPct@1002 : Decimal;CurrencyCode@1005 : Code[10]);
+    BEGIN
+      // Using Random for Quantity and Unit Price.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SellToCustomerNo);
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.VALIDATE("Prepayment %",PrePaymentPct);
+      SalesHeader.MODIFY(TRUE);
+      CreateSalesLine(SalesLine,SalesHeader,Type,No);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocumentWithResource@88(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;LineGLAccount@1002 : Record 15;CustomerNo@1005 : Code[20];PrepmtPct@1003 : Decimal) : Code[20];
+    BEGIN
+      // Using Random for Quantity and Unit Price.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SalesHeader.VALIDATE("Prepayment %",PrepmtPct);
+      SalesHeader.MODIFY(TRUE);
+      EXIT(CreateSalesLineWithResource(SalesLine,SalesHeader,LineGLAccount));
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@61(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36;Type@1003 : Option;No@1002 : Code[20]);
+    BEGIN
+      // Take Quantity and Unit Price with Random values. Lower bound is important for test.
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,Type,No,10);
+      SalesLine.VALIDATE("Unit Price",1000);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineWithResource@90(VAR SalesLine@1002 : Record 37;SalesHeader@1001 : Record 36;LineGLAccount@1000 : Record 15) ResourceNo : Code[20];
+    BEGIN
+      // Take Quantity and Unit Price with Random values.
+      ResourceNo := CreateResourceWithPostingSetup(LineGLAccount);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Resource,
+        ResourceNo,2 * LibraryRandom.RandIntInRange(1,50));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDecInRange(10,1000,2));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithPrepaymentVAT@33(VAR SalesHeader@1004 : Record 36;VAR SalesLine@1002 : Record 37;PrepaymentPct@1000 : Decimal) : Code[20];
+    VAR
+      LineGLAccount@1007 : Record 15;
+      CustomerNo@1005 : Code[20];
+      PrepaymentsAccount@1003 : Code[20];
+    BEGIN
+      PrepaymentsAccount := LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      CreateSalesDocument(SalesHeader,SalesLine,CustomerNo,SalesLine.Type::"G/L Account",LineGLAccount."No.",PrepaymentPct,'');
+      EXIT(PrepaymentsAccount);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithPostedPrepmtInvoice@131(VAR SalesHeader@1000 : Record 36;VAR DocumentNo@1002 : Code[20]);
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      SetupPrepaymentOrder(SalesHeader,GLAccount);
+      DocumentNo := LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithPostingSetup@210(LineGLAccount@1002 : Record 15) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Gen. Bus. Posting Group",LineGLAccount."Gen. Bus. Posting Group");
+      Vendor.VALIDATE("VAT Bus. Posting Group",LineGLAccount."VAT Bus. Posting Group");
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE FindGLEntry@25(VAR GLEntry@1002 : Record 17;DocumentNo@1001 : Code[20];GLAccountNo@1000 : Code[20]);
+    BEGIN
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindJobTask@48(VAR JobTask@1000 : Record 1001);
+    BEGIN
+      JobTask.SETRANGE("Job Task Type",JobTask."Job Task Type"::Posting);
+      JobTask.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindSalesLine@47(VAR SalesLine@1002 : Record 37;DocumentType@1000 : Option;DocumentNo@1001 : Code[20]);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",DocumentType);
+      SalesLine.SETRANGE("Document No.",DocumentNo);
+      SalesLine.FINDSET;
+    END;
+
+    LOCAL PROCEDURE FindSalesLineAmount@30(DocumentType@1000 : Option;DocumentNo@1001 : Code[20]) TotalLineAmount : Decimal;
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      FindSalesLine(SalesLine,DocumentType,DocumentNo);
+      REPEAT
+        TotalLineAmount += SalesLine."Line Amount";
+      UNTIL SalesLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetPostedDocumentNo@32(NoSeriesCode@1001 : Code[20]) DocumentNo : Code[20];
+    VAR
+      NoSeriesManagement@1000 : Codeunit 396;
+    BEGIN
+      CLEAR(NoSeriesManagement);
+      DocumentNo := NoSeriesManagement.GetNextNo(NoSeriesCode,WORKDATE,FALSE);
+    END;
+
+    LOCAL PROCEDURE GetSalesInvAmount@134(DocumentNo@1000 : Code[20]) : Decimal;
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      CustLedgerEntry.SETRANGE("Document No.");
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,DocumentNo);
+      CustLedgerEntry.CALCFIELDS("Amount (LCY)");
+      EXIT(CustLedgerEntry."Amount (LCY)");
+    END;
+
+    LOCAL PROCEDURE GetPurchaseInvAmount@118(DocumentNo@1000 : Code[20]) : Decimal;
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Document No.");
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Invoice,DocumentNo);
+      VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
+      EXIT(VendorLedgerEntry."Amount (LCY)");
+    END;
+
+    LOCAL PROCEDURE InvoicePostedPurchaseOrder@35(VAR PurchaseHeader@1000 : Record 38;BuyFromVendorNo@1005 : Code[20];DocumentNoFilter@1001 : Text;CurrencyCode@1003 : Code[10];PostingDate@1006 : Date) : Code[20];
+    VAR
+      PurchRcptLine@1004 : Record 121;
+      PurchGetReceipt@1002 : Codeunit 74;
+    BEGIN
+      // Create a Purchase Invoice for the given posted Purchase Order, finally the Order and the Invoice will be linked.
+
+      // Create Invoice for Posted Receipt Line.
+      CLEAR(PurchaseHeader);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,BuyFromVendorNo);
+      UpdateVendorInvoiceNo(PurchaseHeader);
+      PurchaseHeader.VALIDATE("Posting Date",PostingDate);
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.MODIFY(TRUE);
+
+      // Link Purchase Order with Purchase Invoice
+      PurchRcptLine.SETFILTER("Document No.",DocumentNoFilter);
+      PurchGetReceipt.SetPurchHeader(PurchaseHeader);
+      PurchGetReceipt.CreateInvLines(PurchRcptLine);
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE InvoicePostedSalesOrder@17(VAR SalesHeader@1002 : Record 36;SellToCustomerNo@1001 : Code[20];DocumentNoFilter@1000 : Text;CurrencyCode@1004 : Code[10];PostingDate@1003 : Date) : Code[20];
+    VAR
+      SalesShipmentLine@1006 : Record 111;
+      SalesGetShipment@1005 : Codeunit 64;
+    BEGIN
+      // Creates a Sales Invoice for the given posted Sales Order, finally the order and the invoice will be linked.
+      // Create Invoice for Posted Shipment Line.
+      CLEAR(SalesHeader);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,SellToCustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.MODIFY(TRUE);
+
+      // Link Sales Order with Sales Invoice
+      SalesShipmentLine.SETFILTER("Document No.",DocumentNoFilter);
+      SalesGetShipment.SetSalesHeader(SalesHeader);
+      SalesGetShipment.CreateInvLines(SalesShipmentLine);
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE ModifyExchangeRate@72(CurrencyCode@1000 : Code[10]) : Decimal;
+    VAR
+      CurrencyExchangeRate@1001 : Record 330;
+    BEGIN
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      CurrencyExchangeRate.FINDFIRST;
+      CurrencyExchangeRate.VALIDATE(
+        "Relational Exch. Rate Amount",CurrencyExchangeRate."Relational Exch. Rate Amount" + LibraryRandom.RandDec(10,2));
+      CurrencyExchangeRate.MODIFY(TRUE);
+      EXIT(CurrencyExchangeRate."Relational Exch. Rate Amount");
+    END;
+
+    LOCAL PROCEDURE ModifyPurchaseQtyToInvoice@21(VAR PurchaseLine@1000 : Record 39;DocumentType@1001 : Option;DocumentNo@1002 : Code[20];LineNo@1003 : Integer);
+    BEGIN
+      PurchaseLine.GET(DocumentType,DocumentNo,LineNo);
+      PurchaseLine.VALIDATE("Qty. to Invoice",PurchaseLine."Qty. to Invoice" / 2);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifyPurchaseQtyToReceive@44(VAR PurchaseLine@1000 : Record 39;DocumentType@1001 : Option;DocumentNo@1002 : Code[20];LineNo@1003 : Integer);
+    BEGIN
+      PurchaseLine.GET(DocumentType,DocumentNo,LineNo);
+      PurchaseLine.VALIDATE("Qty. to Receive",PurchaseLine.Quantity / 2);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifySalesHeader@49(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      // Modify Prepayment % with Random Values.
+      SalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
+      SalesHeader.VALIDATE("Prepayment %",LibraryRandom.RandDec(10,2));
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifySalesQtyToInvoice@13(VAR SalesLine@1002 : Record 37;DocumentType@1000 : Option;DocumentNo@1001 : Code[20];LineNo@1003 : Integer);
+    BEGIN
+      SalesLine.GET(DocumentType,DocumentNo,LineNo);
+      SalesLine.VALIDATE("Qty. to Invoice",SalesLine."Qty. to Invoice" / 2);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifySalesQtyToShip@31(VAR SalesLine@1002 : Record 37;DocumentType@1000 : Option;DocumentNo@1001 : Code[20];LineNo@1003 : Integer);
+    BEGIN
+      SalesLine.GET(DocumentType,DocumentNo,LineNo);
+      SalesLine.VALIDATE("Qty. to Ship",SalesLine."Qty. to Ship" / 2);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE PostPaymentToPrepaymentInvoiceSales@114(AccountNo@1001 : Code[20];PrepmtInvoiceNo@1000 : Code[20]);
+    VAR
+      DummyGenJournalLine@1002 : Record 81;
+    BEGIN
+      PostPaymentToInvoice(
+        DummyGenJournalLine."Account Type"::Customer,AccountNo,PrepmtInvoiceNo,-GetSalesInvAmount(PrepmtInvoiceNo));
+    END;
+
+    LOCAL PROCEDURE PostPaymentToPrepaymentInvoicePurchase@115(AccountNo@1001 : Code[20];PrepmtInvoiceNo@1000 : Code[20]);
+    VAR
+      DummyGenJournalLine@1002 : Record 81;
+    BEGIN
+      PostPaymentToInvoice(
+        DummyGenJournalLine."Account Type"::Vendor,AccountNo,PrepmtInvoiceNo,-GetPurchaseInvAmount(PrepmtInvoiceNo));
+    END;
+
+    LOCAL PROCEDURE PostPaymentToInvoice@119(AccountType@1004 : Integer;AccountNo@1001 : Code[20];DocumentNo@1000 : Code[20];Amount@1003 : Decimal);
+    VAR
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,AccountType,AccountNo,Amount);
+      GenJournalLine.VALIDATE("Applies-to Doc. Type",GenJournalLine."Applies-to Doc. Type"::Invoice);
+      GenJournalLine.VALIDATE("Applies-to Doc. No.",DocumentNo);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@50(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+      // Select General Journal Batch and clear General Journal Lines to make sure that no line exist before creating
+      // General Journal Lines.
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch)
+    END;
+
+    LOCAL PROCEDURE SetupAndCreateSalesPrepayment@70(VAR SalesLine@1009 : Record 37;PrepmtPct@1000 : Decimal) SalesPrepaymentsAccount : Code[20];
+    VAR
+      LineGLAccount@1002 : Record 15;
+      SalesHeader@1001 : Record 36;
+      CustomerNo@1006 : Code[20];
+      ItemNo@1003 : Code[20];
+    BEGIN
+      SalesPrepaymentsAccount :=
+        LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      CreateSalesDocument(
+        SalesHeader,SalesLine,CustomerNo,SalesLine.Type::Item,ItemNo,
+        PrepmtPct,CreateCurrencyAndExchangeRate);
+    END;
+
+    LOCAL PROCEDURE SetupPrepaymentOrder@58(VAR SalesHeader@1000 : Record 36;VAR LineGLAccount@1003 : Record 15) SalesPrepaymentsAccount : Code[20];
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesPrepaymentPct@1008 : Record 459;
+      ItemNo@1002 : ARRAY [2] OF Code[20];
+      CustomerNo@1005 : Code[20];
+    BEGIN
+      SalesPrepaymentsAccount :=
+        LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      // Create Prepayment % for Customer.
+      ItemNo[1] := CreateItemWithPostingSetup(LineGLAccount);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      LibrarySales.CreateSalesPrepaymentPct(
+        SalesPrepaymentPct,SalesPrepaymentPct."Sales Type"::Customer,CustomerNo,ItemNo[1],WORKDATE);
+      SalesPrepaymentPct.VALIDATE("Prepayment %",LibraryRandom.RandDec(10,2));
+      SalesPrepaymentPct.MODIFY(TRUE);
+
+      // Create Sales Order with Two Item Lines with different Prepayment Amount field.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SalesPrepaymentPct."Sales Code");
+      CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo[1]);
+      ItemNo[2] := CreateItemWithPostingSetup(LineGLAccount);
+      CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo[2]);
+      EXIT(SalesPrepaymentsAccount);
+    END;
+
+    LOCAL PROCEDURE SetupAndCreatePurchasePrepayment@94(VAR PurchaseLine@1009 : Record 39;PrepmtPct@1004 : Decimal) PurchasePrepaymentsAccount : Code[20];
+    VAR
+      LineGLAccount@1002 : Record 15;
+      PurchaseHeader@1001 : Record 38;
+      VendorNo@1006 : Code[20];
+      ItemNo@1003 : Code[20];
+    BEGIN
+      PurchasePrepaymentsAccount :=
+        LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType::"Normal VAT");
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(
+        PurchaseHeader,PurchaseLine,VendorNo,ItemNo,PrepmtPct,CreateCurrencyAndExchangeRate);
+    END;
+
+    LOCAL PROCEDURE UpdateInventoryAdjmtAccount@45(InventoryAdjmtAccount@1002 : Code[20];GenBusPostingGroup@1001 : Code[20];GenProdPostingGroup@1000 : Code[20]) OldInventoryAdjmtAccount : Code[20];
+    VAR
+      GeneralPostingSetup@1003 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      OldInventoryAdjmtAccount := GeneralPostingSetup."Inventory Adjmt. Account";
+      GeneralPostingSetup.VALIDATE("Inventory Adjmt. Account",InventoryAdjmtAccount);
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateInventorySetup@68(AutomaticCostPosting@1002 : Boolean;AutomaticCostAdjustment@1003 : Option);
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Automatic Cost Posting",AutomaticCostPosting);
+      InventorySetup.VALIDATE("Automatic Cost Adjustment",AutomaticCostAdjustment);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateCheckPrepmtInSalesReceivableSetup@40(CheckPrepmtwhenPosting@1002 : Boolean);
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup.VALIDATE("Check Prepmt. when Posting",CheckPrepmtwhenPosting);
+      SalesReceivablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateCheckPrepmtInPurchaseReceivableSetup@166(CheckPrepmtwhenPosting@1002 : Boolean);
+    VAR
+      PurchasesPayablesSetup@1000 : Record 312;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup.VALIDATE("Check Prepmt. when Posting",CheckPrepmtwhenPosting);
+      PurchasesPayablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVendorInvoiceNo@34(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",LibraryUtility.GenerateGUID);
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",LibraryUtility.GenerateGUID);
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyAmountAndVATInGLEntry@38(DocumentNo@1001 : Code[20];GLAccountNo@1002 : Code[20];Amount@1005 : Decimal;VATAmount@1003 : Decimal);
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      FindGLEntry(GLEntry,DocumentNo,GLAccountNo);
+      Assert.AreNearlyEqual(
+        Amount,GLEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(ValidationErr,GLEntry.FIELDCAPTION(Amount),Amount));
+
+      Assert.AreNearlyEqual(
+        VATAmount,GLEntry."VAT Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(ValidationErr,GLEntry.FIELDCAPTION("VAT Amount"),VATAmount));
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@14(DocumentNo@1001 : Code[20];GLAccountNo@1002 : Code[20];Amount@1003 : Decimal);
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      FindGLEntry(GLEntry,DocumentNo,GLAccountNo);
+      Assert.AreNearlyEqual(
+        Amount,GLEntry.Amount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(ValidationErr,GLEntry.FIELDCAPTION(Amount),Amount));
+    END;
+
+    LOCAL PROCEDURE VerifyJobNoInGLEntry@57(DocumentNo@1003 : Code[20];GLAccountNo@1002 : Code[20];JobNo@1001 : Code[20]);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      FindGLEntry(GLEntry,DocumentNo,GLAccountNo);
+      Assert.AreEqual(JobNo,GLEntry."Job No.",STRSUBSTNO(ValidationErr,GLEntry.FIELDCAPTION("Job No."),JobNo));
+    END;
+
+    LOCAL PROCEDURE VerifyPurchInvLine@11(DocumentNo@1016 : Code[20];Type@1017 : Option;No@1018 : Code[20];Quantity@1019 : Decimal;LineAmount@1020 : Decimal);
+    VAR
+      GeneralLedgerSetup@1013 : Record 98;
+      PurchInvLine@1012 : Record 123;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      PurchInvLine.SETRANGE("Document No.",DocumentNo);
+      PurchInvLine.SETRANGE(Type,Type);
+      PurchInvLine.SETRANGE("No.",No);
+      PurchInvLine.FINDFIRST;
+      PurchInvLine.TESTFIELD(Quantity,Quantity);
+      Assert.AreNearlyEqual(
+        LineAmount,PurchInvLine."Line Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,PurchInvLine.FIELDCAPTION("Line Amount"),LineAmount,PurchInvLine.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyPurchInvLineJobNoJobTaskNo@4(DocumentNo@1002 : Code[20];JobNo@1003 : Code[20];JobTaskNo@1004 : Code[20]);
+    VAR
+      PurchInvLine@1000 : Record 123;
+    BEGIN
+      WITH PurchInvLine DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        FINDFIRST;
+        Assert.AreEqual(JobNo,"Job No.",FIELDCAPTION("Job No."));
+        Assert.AreEqual(JobTaskNo,"Job Task No.",FIELDCAPTION("Job Task No."));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchCrMemoLineJobNoJobTaskNo@60(DocumentNo@1002 : Code[20];JobNo@1003 : Code[20];JobTaskNo@1004 : Code[20]);
+    VAR
+      PurchCrMemoLine@1000 : Record 125;
+    BEGIN
+      WITH PurchCrMemoLine DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        FINDFIRST;
+        Assert.AreEqual(JobNo,"Job No.",FIELDCAPTION("Job No."));
+        Assert.AreEqual(JobTaskNo,"Job Task No.",FIELDCAPTION("Job Task No."));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifySalesInvoiceLine@20(DocumentNo@1016 : Code[20];Type@1017 : Option;No@1018 : Code[20];Quantity@1019 : Decimal;LineAmount@1020 : Decimal);
+    VAR
+      GeneralLedgerSetup@1013 : Record 98;
+      SalesInvoiceLine@1012 : Record 113;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      SalesInvoiceLine.SETRANGE("Document No.",DocumentNo);
+      SalesInvoiceLine.SETRANGE(Type,Type);
+      SalesInvoiceLine.SETRANGE("No.",No);
+      SalesInvoiceLine.FINDFIRST;
+      SalesInvoiceLine.TESTFIELD(Quantity,Quantity);
+      Assert.AreNearlyEqual(
+        LineAmount,SalesInvoiceLine."Line Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErr,SalesInvoiceLine.FIELDCAPTION("Line Amount"),LineAmount,SalesInvoiceLine.TABLECAPTION));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyCustEntryPageHandler@59(VAR ApplyCustomerEntries@1000 : TestPage 232);
+    BEGIN
+      ApplyCustomerEntries."Set Applies-to ID".INVOKE;
+      ApplyCustomerEntries.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@74(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@66(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreatePurchHeaderPrepaymentPercentage@223(VAR PurchHeader@1002 : Record 38;VendorNo@1001 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Order,VendorNo);
+      PurchHeader.VALIDATE("Prepayment %",LibraryRandom.RandInt(99));
+      PurchHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchLineQtyToReceive@222(VAR PurchLine@1000 : Record 39;PurchHeader@1004 : Record 38;LineGLAccount@1001 : Record 15);
+    VAR
+      Item@1006 : Record 27;
+      Quantity@1002 : Decimal;
+    BEGIN
+      Quantity := LibraryRandom.RandIntInRange(3,13);
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Gen. Prod. Posting Group",LineGLAccount."Gen. Prod. Posting Group");
+      Item.VALIDATE("VAT Prod. Posting Group",LineGLAccount."VAT Prod. Posting Group");
+      Item.MODIFY(TRUE);
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::Item,Item."No.",Quantity);
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(1000,2));
+      PurchLine.VALIDATE("Qty. to Receive",LibraryRandom.RandIntInRange(3,Quantity));
+      PurchLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchLineWithItemCharge@127(VAR PurchLine@1002 : Record 39;PurchHeader@1000 : Record 38;LineGLAccount@1001 : Record 15) : Decimal;
+    VAR
+      ItemChargeNo@1004 : Code[20];
+      Quantity@1003 : Decimal;
+    BEGIN
+      Quantity := LibraryRandom.RandIntInRange(3,13);
+      ItemChargeNo := CreateItemChargeWithPostingSetup(LineGLAccount);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchLine,PurchHeader,PurchLine.Type::"Charge (Item)",ItemChargeNo,Quantity);
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(1000,2));
+      PurchLine.MODIFY(TRUE);
+      EXIT(PurchLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE UpdateItemChargeQtyToAssign@125(VAR PurchLine@1000 : Record 39;QtyToReceive@1003 : Decimal) : Decimal;
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      WITH PurchLine DO BEGIN
+        GET("Document Type","Document No.","Line No.");
+        VALIDATE("Qty. to Invoice",QtyToReceive);
+        MODIFY(TRUE);
+        LibraryVariableStorage.Enqueue(QtyToReceive);
+        ShowItemChargeAssgnt;
+        EXIT(ROUND("Direct Unit Cost" * "Qty. to Invoice",GeneralLedgerSetup."Amount Rounding Precision"));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryAmountForPurch@221(DocumentNo@1002 : Code[20];AccountNo@1001 : Code[20];ExpectedAmount@1003 : Decimal);
+    VAR
+      GLEntry@1004 : Record 17;
+    BEGIN
+      FindGLEntry(GLEntry,DocumentNo,AccountNo);
+      GLEntry.TESTFIELD(Amount,ExpectedAmount);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemChargeAssignmentPurchaseHandler@137(VAR ItemChargeAssignmentPurch@1000 : TestPage 5805);
+    VAR
+      QtytoInvoice@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(QtytoInvoice);
+      ItemChargeAssignmentPurch."Qty. to Assign".SETVALUE(QtytoInvoice);
+      ItemChargeAssignmentPurch.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE PrepareShptLinesWithPrepmtPerc@116(VAR SalesLine2@1006 : Record 37;PrepaymentPct@1008 : Integer;PartialShipment@1000 : Boolean);
+    VAR
+      LineGLAccount@1003 : Record 15;
+      SalesHeader@1005 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesHeader2@1001 : Record 36;
+      CustomerNo@1002 : Code[20];
+    BEGIN
+      LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      CreateSalesDocumentWithResource(SalesHeader,SalesLine,LineGLAccount,CustomerNo,PrepaymentPct);
+      IF PrepaymentPct <> 0 THEN
+        LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      IF PartialShipment THEN BEGIN
+        ModifySalesQtyToShip(SalesLine,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+        LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      END;
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::Invoice,CustomerNo);
+      SalesLine2."Document Type" := SalesHeader2."Document Type";
+      SalesLine2."Document No." := SalesHeader2."No.";
+    END;
+
+    LOCAL PROCEDURE PrepareRcptLinesWithPrepmtPerc@103(VAR PurchLine2@1006 : Record 39;PrepaymentPct@1000 : Integer;PartialReceipt@1007 : Boolean);
+    VAR
+      PurchHeader@1005 : Record 38;
+      PurchLine@1004 : Record 39;
+      PurchHeader2@1001 : Record 38;
+      LineGLAccount@1009 : Record 15;
+      VendorNo@1002 : Code[20];
+      ItemNo@1003 : Code[20];
+    BEGIN
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchHeader,PurchLine,VendorNo,ItemNo,PrepaymentPct,'');
+      IF PrepaymentPct <> 0 THEN
+        LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader);
+      IF PartialReceipt THEN BEGIN
+        ModifyPurchaseQtyToReceive(PurchLine,PurchHeader."Document Type",PurchHeader."No.",PurchLine."Line No.");
+        LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE);
+      END;
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE);
+      LibraryPurchase.CreatePurchHeader(PurchHeader2,PurchHeader2."Document Type"::Invoice,VendorNo);
+      PurchLine2."Document Type" := PurchHeader2."Document Type";
+      PurchLine2."Document No." := PurchHeader2."No.";
+    END;
+
+    LOCAL PROCEDURE PrepareSeveralShptLinesWithPrepmtPerc@105(VAR SalesLine2@1006 : Record 37;PrepaymentPct@1008 : Integer;NoOfLines@1000 : Integer);
+    VAR
+      LineGLAccount@1009 : Record 15;
+      SalesHeader@1005 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesHeader2@1001 : Record 36;
+      CustomerNo@1007 : Code[20];
+    BEGIN
+      LibrarySales.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      CustomerNo := CreateCustomerWithPostingSetup(LineGLAccount);
+      CreateSalesDocumentWithResource(SalesHeader,SalesLine,LineGLAccount,CustomerNo,PrepaymentPct);
+      NoOfLines -= 1;
+      WHILE NoOfLines > 0 DO BEGIN
+        CreateSalesLineWithResource(SalesLine,SalesHeader,LineGLAccount);
+        NoOfLines -= 1;
+      END;
+      IF PrepaymentPct <> 0 THEN
+        LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      SalesLine.VALIDATE("Qty. to Ship",0);
+      SalesLine.MODIFY(TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::Invoice,CustomerNo);
+      SalesLine2."Document Type" := SalesHeader2."Document Type";
+      SalesLine2."Document No." := SalesHeader2."No.";
+    END;
+
+    LOCAL PROCEDURE PrepareSeveralRcptLinesWithPrepmtPerc@99(VAR PurchLine2@1006 : Record 39;PrepaymentPct@1000 : Integer;NoOfLines@1007 : Integer);
+    VAR
+      PurchHeader@1005 : Record 38;
+      PurchLine@1004 : Record 39;
+      PurchHeader2@1001 : Record 38;
+      LineGLAccount@1008 : Record 15;
+      VendorNo@1002 : Code[20];
+      ItemNo@1003 : Code[20];
+    BEGIN
+      LibraryPurchase.CreatePrepaymentVATSetup(LineGLAccount,VATCalculationType);
+      VendorNo := CreateVendorWithPostingSetup(LineGLAccount);
+      ItemNo := CreateItemWithPostingSetup(LineGLAccount);
+      CreatePurchaseDocument(PurchHeader,PurchLine,VendorNo,ItemNo,PrepaymentPct,'');
+      NoOfLines -= 1;
+      WHILE NoOfLines > 0 DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(
+          PurchLine,PurchHeader,PurchLine.Type::Item,ItemNo,LibraryRandom.RandDec(10,2));
+        NoOfLines -= 1;
+      END;
+      IF PrepaymentPct <> 0 THEN
+        LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader);
+      PurchLine.VALIDATE("Qty. to Receive",0);
+      PurchLine.MODIFY(TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE);
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,FALSE);
+      LibraryPurchase.CreatePurchHeader(PurchHeader2,PurchHeader2."Document Type"::Invoice,VendorNo);
+      PurchLine2."Document Type" := PurchHeader2."Document Type";
+      PurchLine2."Document No." := PurchHeader2."No.";
+    END;
+
+    LOCAL PROCEDURE CountLinesInGetShptLines@101(VAR GetShptLines@1000 : TestPage 5708) : Integer;
+    VAR
+      Count@1001 : Integer;
+    BEGIN
+      IF GetShptLines.FIRST THEN
+        REPEAT
+          Count += 1;
+        UNTIL NOT GetShptLines.NEXT;
+      EXIT(Count);
+    END;
+
+    LOCAL PROCEDURE CountLinesInGetRcptLines@110(VAR GetRcptLines@1000 : TestPage 5709) : Integer;
+    VAR
+      Count@1001 : Integer;
+    BEGIN
+      IF GetRcptLines.FIRST THEN
+        REPEAT
+          Count += 1;
+        UNTIL NOT GetRcptLines.NEXT;
+      EXIT(Count);
+    END;
+
+    LOCAL PROCEDURE UpdateInventorySetupCostPosting@195();
+    VAR
+      InventorySetup@1001 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Automatic Cost Posting",FALSE);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyNoOfGetShipmentLinesPageHandler@96(VAR GetShipmentLines@1000 : TestPage 5708);
+    VAR
+      NoOfLines@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(NoOfLines);
+      Assert.AreEqual(NoOfLines,CountLinesInGetShptLines(GetShipmentLines),ShipmentLinesErr);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyNoOfGetReceiptLinesPageHandler@111(VAR GetReceiptLines@1000 : TestPage 5709);
+    VAR
+      NoOfLines@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(NoOfLines);
+      Assert.AreEqual(NoOfLines,CountLinesInGetRcptLines(GetReceiptLines),ReceiptLinesErr);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyDocNoInGetShipmentLinesPageHandler@100(VAR GetShipmentLines@1000 : TestPage 5708);
+    BEGIN
+      WITH GetShipmentLines DO BEGIN
+        IF FIRST THEN
+          REPEAT
+            Assert.AreNotEqual('',FORMAT("Document No."),ShipmentLinesDocNoErr);
+          UNTIL NOT NEXT;
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyDocNoInGetReceiptLinesPageHandler@102(VAR GetReceiptLines@1000 : TestPage 5709);
+    BEGIN
+      WITH GetReceiptLines DO BEGIN
+        IF FIRST THEN
+          REPEAT
+            Assert.AreNotEqual('',FORMAT("Document No."),ReceiptLinesDocNoErr);
+          UNTIL NOT NEXT;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyStatusOnSalesHeader@53(VAR SalesHeader@1000 : Record 36;ExpectedStatus@1001 : Option);
+    BEGIN
+      SalesHeader.FIND;
+      SalesHeader.TESTFIELD(Status,ExpectedStatus);
+    END;
+
+    LOCAL PROCEDURE VerifyStatusOnPurchaseHeader@173(VAR PurchaseHeader@1000 : Record 38;ExpectedStatus@1001 : Option);
+    BEGIN
+      PurchaseHeader.FIND;
+      PurchaseHeader.TESTFIELD(Status,ExpectedStatus);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

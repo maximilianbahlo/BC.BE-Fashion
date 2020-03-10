@@ -1,0 +1,225 @@
+﻿OBJECT XMLport 5407557 Webshop Contact Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopkontaktimport;
+               ENU=Webshop Contact Import];
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,TRUE,6,XMLPORT::"Webshop Contact Import",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{90338643-E4CA-4EA1-B810-16A29400F26A}];  ;webshopContacts     ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{BFF3B322-2683-418C-8F76-C63F6C3E31D8}];1 ;webshopContact      ;Element ;Table   ;
+                                                  ReqFilterFields=Field1,Field120;
+                                                  SourceTable=Table5407568;
+                                                  SourceTableView=SORTING(Field1);
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                // Import erfolgreich
+                                                                                "Webshop Contact"."Has Error" := FALSE;
+                                                                                "Webshop Contact"."Import Date" := WORKDATE;
+                                                                                "Webshop Contact"."Import Time" := TIME;
+                                                                                "Webshop Contact"."Contact Created" := FALSE;
+                                                                                "Webshop Contact"."Contact Modified" := FALSE;
+                                                                                "Webshop Contact".MODIFY;
+                                                                              END;
+                                                                               }
+
+    { [{FDEFC59E-132C-40E4-BA88-25A79490F2F2}];2 ;webshopChannel      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::webshopChannel }
+
+    { [{EA752BC4-C699-419B-87F6-56EE5E8627F1}];2 ;contactNo           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactNo }
+
+    { [{F18B7C6A-2493-415A-ACEF-6A3EEB321677}];2 ;contactName         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactname }
+
+    { [{3F3C5358-348C-42B8-ACE5-6F01FB2ADD98}];2 ;contactName2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactName2 }
+
+    { [{F24DDD62-0DEC-4961-9C08-BA14C80BA04B}];2 ;contactAddress      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactAddress }
+
+    { [{4A9231AB-862D-4D8E-842C-8F4F5F364955}];2 ;contactHouseNo      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactHouseNo }
+
+    { [{07BF633D-3CF4-4F42-8248-1ED685EBD704}];2 ;contactAddress2     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactAddress2 }
+
+    { [{25F89325-B49A-44F1-9EEE-6456A2C5D2CB}];2 ;contactCity         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactCity }
+
+    { [{4E75BA04-C4D7-4926-98EB-947DFD197933}];2 ;currencyCode        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::currencyCode }
+
+    { [{D71DFB20-7503-4C81-BEC6-8B60F2B59AE8}];2 ;languageCode        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::languageCode }
+
+    { [{E60E0D18-7A84-4783-956A-E7BEA5D6299B}];2 ;phoneNo             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::phoneNo }
+
+    { [{E1BFBF8C-D9F9-40C8-90F7-B17C2F7249A7}];2 ;contactCountry      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::iso_contactCountry }
+
+    { [{921375E4-1573-49A7-8151-BCA491521572}];2 ;postCode            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::postCode }
+
+    { [{7B34AED6-3706-4006-9ABA-4B99206BB1D8}];2 ;contactCounty       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactCounty }
+
+    { [{7E4B37FD-3B3B-4E11-8CF8-98D10850CBAB}];2 ;contactEmail        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactEmail }
+
+    { [{090257A0-8915-40DF-9DEB-DBBF5885E5E9}];2 ;firstName           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::firstName }
+
+    { [{43331332-0B3F-4EE1-9573-ED22A66E8489}];2 ;contactSurname      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactSurname }
+
+    { [{387659FB-3692-4672-A335-562C7B0568A2}];2 ;contactSalutation   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::contactSalutation }
+
+    { [{925B9C1D-78B9-4A2E-8697-8BECD2961CDC}];2 ;companyName         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact::companyName }
+
+    { [{A7E4F46D-B3BC-41CA-9381-B2350AB74807}];2 ;webshopContactShipToAddresses;Element;Text;
+                                                  MinOccurs=Zero;
+                                                  MaxOccurs=Once }
+
+    { [{DD6869F2-7EF6-447A-A60A-9065C9889202}];3 ;webshopContactShipToAddress;Element;Table;
+                                                  SourceTable=Table5407575;
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Webshop Contact;
+                                                  MinOccurs=Zero;
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 LineNo_G +=10000;
+                                                                                 "Webshop Contact Line"."Document No." := "Webshop Contact"."No.";
+                                                                                 "Webshop Contact Line"."Line No." := LineNo_G;
+                                                                                 "Webshop Contact Line".contactNo := "Webshop Contact".contactNo;
+                                                                                 "Webshop Contact Line"."Contact No." := "Webshop Contact"."Contact No.";
+                                                                               END;
+                                                                                }
+
+    { [{5C716E6F-5E5A-4AA8-AC92-E29C77E2FB7D}];4 ;importType          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::importtype }
+
+    { [{96E23FE2-EA47-4F02-B4C8-A0AEBAE754B9}];4 ;shipToCode          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::shiptoCode }
+
+    { [{B3E614E7-C127-48D6-81C2-2524B2AF258C}];4 ;shipToName          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactname }
+
+    { [{509EF888-A0AE-4BBB-9E1E-CEF6091FBAA5}];4 ;shipToName2         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactName2 }
+
+    { [{02FB23F4-4E92-4C9C-976B-7AC9924ED390}];4 ;shipToAddress       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactAddress }
+
+    { [{B3ADD323-7EA7-43E6-8756-DA74DA85B2BD}];4 ;shipToHouseNo       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactHouseNo }
+
+    { [{E093815C-9CE4-4FE0-AA1F-C32BE260C04D}];4 ;shipToAddress2      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactAddress2 }
+
+    { [{3D1344B1-FF48-4374-A569-A8BDE3C475CC}];4 ;shipToCity          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactCity }
+
+    { [{C602F929-C1A0-4188-BF0E-F5D6D551CCC8}];4 ;shipToPhoneNo       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::phoneNo }
+
+    { [{B9CE081B-60DC-491A-B6ED-1189428762D6}];4 ;shipToCountry       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::iso_contactCountry }
+
+    { [{9D43F50C-C0C0-4CC7-B215-37F8026E159B}];4 ;shipToPostCode      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::postCode }
+
+    { [{98EB5457-5398-4A7C-88D2-E015B90B6650}];4 ;shipToCounty        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactCounty }
+
+    { [{6876D3BA-EF71-47B7-B696-0A79C5964F3A}];4 ;shipToEmail         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Contact Line::contactEmail }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079202 : Record 5407551;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+      LineNo_G@5079203 : Integer;
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

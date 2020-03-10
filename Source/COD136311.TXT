@@ -1,0 +1,1357 @@
+﻿OBJECT Codeunit 136311 Job Reports II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Reports] [Job]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DummyJobsSetup@1015 : Record 315;
+      LibraryJob@1003 : Codeunit 131920;
+      LibraryResource@1042 : Codeunit 130511;
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1027 : Codeunit 131300;
+      LibraryRandom@1043 : Codeunit 130440;
+      LibraryService@1001 : Codeunit 131902;
+      LibraryReportValidation@1007 : Codeunit 131002;
+      LibraryVariableStorage@1035 : Codeunit 131004;
+      LibraryReportDataset@1036 : Codeunit 131007;
+      LibraryUtility@1041 : Codeunit 131000;
+      IsInitialized@1000 : Boolean;
+      AmountErr@1006 : TextConst 'ENU=Total amount must be equal.';
+      CurrencyField@1016 : 'Local Currency,Foreign Currency';
+      AmountField@1020 : ' ,Budget Price,Usage Price,Billable Price,Invoiced Price,Budget Cost,Usage Cost,Billable Cost,Invoiced Cost,Budget Profit,Usage Profit,Billable Profit,Invoiced Profit';
+      ContractPriceTxt@1026 : TextConst 'ENU=Billable Price\%1';
+      ContractCostTxt@1025 : TextConst 'ENU=Billable Cost\%1';
+      ContractProfitTxt@1024 : TextConst 'ENU=Billable Profit\%1';
+      JobJournalTemplateName@1028 : Code[10];
+      JobJournalBatchName@1029 : Code[10];
+      ContractLineAmountTxt@1009 : TextConst 'ENU=Billable Line Amount';
+      DimensionTxt@1033 : TextConst 'ENU=%1 - %2';
+      InvoicedPriceTxt@1023 : TextConst 'ENU=Inv. Price\%1';
+      InvoicedCostTxt@1022 : TextConst 'ENU=Inv. Cost\%1';
+      InvoicedProfitTxt@1021 : TextConst 'ENU=Inv. Profit\%1';
+      LineDiscountAmountTxt@1019 : TextConst 'ENU=Line Discount Amount (%1)';
+      LineAmountTxt@1018 : TextConst 'ENU=Line Amount (%1)';
+      SchedulePriceTxt@1012 : TextConst 'ENU=Budget Price\%1';
+      ScheduleCostTxt@1011 : TextConst 'ENU=Budget Cost\%1';
+      ScheduleProfitTxt@1010 : TextConst 'ENU=Budget Profit\%1';
+      ScheduleLineAmountTxt@1004 : TextConst 'ENU=Budget Line Amount';
+      TotalContractTxt@1034 : TextConst 'ENU=Total Billable';
+      TotalCostTxt@1017 : TextConst 'ENU=Total Cost (%1)';
+      UsagePriceTxt@1032 : TextConst 'ENU=Usage Price\%1';
+      UsageCostTxt@1031 : TextConst 'ENU=Usage Cost\%1';
+      UsageProfitTxt@1030 : TextConst 'ENU=Usage Profit\%1';
+      UsageLineAmountTxt@1005 : TextConst 'ENU=Usage Line Amount';
+      ValueNotFoundErr@1014 : TextConst 'ENU=Value must exist.';
+      ValueFoundErr@1013 : TextConst 'ENU=Value must not exist.';
+      ValueNotMatchErr@1008 : TextConst 'ENU=Value must match.';
+      DocEntryTableNameTxt@1037 : TextConst 'ENU=DocEntryTableName';
+      DocEntryNoofRecordsTxt@1038 : TextConst 'ENU=DocEntryNoofRecords';
+      PostingDateTxt@1039 : TextConst 'ENU=PstDate_ResLedgEntry';
+      UnitCostResLedgEntryTxt@1040 : TextConst 'ENU=UnitCost_ResLedgEntry';
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobPerCustomerReport@4();
+    VAR
+      Job@1001 : Record 167;
+    BEGIN
+      // Verify Jobs Per Customer report.
+
+      // 1. Setup.
+      Initialize;
+      CreateInitialSetupForJob(Job);
+
+      // 2. Exercise: Run Jobs Per Customer Report.
+      RunJobPerCustomerReport(Job."Bill-to Customer No.");
+
+      // 3. Verify: Verify Jobs Per Customer report preview.
+      VerifyJobPerCustomerReport(Job."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE ItemPerJobReport@38();
+    VAR
+      JobJournalLine@1007 : Record 210;
+      JobNo@1000 : Code[20];
+    BEGIN
+      // Verify Item Per Job report.
+
+      // 1. Setup: Create Job with Job Task and Resource.
+      Initialize;
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::" ",'');
+
+      // 2. Exercise: Run Item Per Job Report.
+      RunItemPerJobReport(JobNo);
+
+      // 3. Verify: Verify Items PerJob report preview.
+      VerifyItemPerJobReport(JobNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobPerItemReport@9();
+    VAR
+      JobJournalLine@1007 : Record 210;
+      JobNo@1000 : Code[20];
+    BEGIN
+      // Verify Job Per Item report.
+
+      // 1. Setup: Create Job with Job Task.
+      Initialize;
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::" ",'');
+
+      // 2. Exercise: Run Job Per Item Report.
+      RunJobPerItemReport;
+
+      // 3. Verify: Verify Job Per Item report preview.
+      VerifyJobPerItemReport(JobNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobRegisterReport@61();
+    VAR
+      JobJournalLine@1007 : Record 210;
+      JobNo@1000 : Code[20];
+    BEGIN
+      // Verify Job Register report.
+
+      // 1. Setup: Create Job with Job Task.
+      Initialize;
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::" ",'');
+
+      // 2. Exercise: Run Job Register Report.
+      RunJobRegisterReport;
+
+      // 3. Verify: Verify Job Register report preview.
+      VerifyJobRegisterReport(JobNo);
+    END;
+
+    [Test]
+    PROCEDURE JobPlanningLinesReportWithLCY@25();
+    BEGIN
+      // Verify Job Planning Lines Report with Local Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      JobPlanningLinesReportWithCurrency('',GetLCYCode);  // Use blank for Currency.
+    END;
+
+    [Test]
+    PROCEDURE JobPlanningLinesReportWithFCY@27();
+    VAR
+      CurrencyCode@1003 : Code[10];
+    BEGIN
+      // Verify Job Planning Lines Report with Foreign Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Foreign Currency";  // Assign in Global variable.
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobPlanningLinesReportWithCurrency(CurrencyCode,CurrencyCode);
+    END;
+
+    [Test]
+    PROCEDURE VerifyJobPlanningLinesReportDates@79();
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+      ContractPrice@1004 : Decimal;
+      ContractCost@1005 : Decimal;
+    BEGIN
+      // Verify Job Planning Lines report with Planning Date Filter.
+
+      // Setup.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      PrepareJobPlanningLinesReportWithCurrency('',JobPlanningLine,ContractPrice,ContractCost);
+      WITH JobPlanningLine DO BEGIN
+        VALIDATE("Planning Date",CALCDATE('<+1M>',WORKDATE));
+        MODIFY;
+      END;
+
+      // Exercise.
+      RunJobPlanningLinesReportWorkdate(JobPlanningLine);
+
+      // Verify.
+      VerifyJobPlanningLinesReportWorkdate(
+        JobPlanningLine."Line Amount",JobPlanningLine."Total Cost",ContractPrice,ContractCost);
+    END;
+
+    [Test]
+    PROCEDURE JobPlanningLineReportHeading@80();
+    VAR
+      Job@1002 : Record 167;
+      JobTask@1000 : Record 1001;
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      // Verify printing of job no. header info in Job Planning Lines report.
+
+      // Setup.
+      Initialize;
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE(Description,LibraryUtility.GenerateGUID);
+      Job.MODIFY(TRUE);
+      LibraryJob.CreateJobTask(Job,JobTask);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Resource,JobTask,JobPlanningLine);
+
+      // Exercise.
+      RunJobPlanningLinesReportWorkdate(JobPlanningLine);
+
+      // Verify
+      VerifyJobPlanningLinesReportHeading(Job);
+    END;
+
+    LOCAL PROCEDURE JobPlanningLinesReportWithCurrency@36(CurrencyCode@1000 : Code[10];CurrencyOption@1002 : Code[10]);
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+      ContractPrice@1005 : Decimal;
+      ContractCost@1004 : Decimal;
+    BEGIN
+      // 1. Setup.
+      PrepareJobPlanningLinesReportWithCurrency(CurrencyCode,JobPlanningLine,ContractPrice,ContractCost);
+
+      // 2. Exercise: Save Job Planning Lines Report.
+      RunJobPlanningLinesReport(JobPlanningLine);
+
+      // 3. Verify: Verify Job Planning Lines Report.
+      VerifyJobPlanningLinesReport(
+        JobPlanningLine,CurrencyOption,JobPlanningLine."Line Amount",JobPlanningLine."Total Cost",ContractPrice,ContractCost);
+    END;
+
+    LOCAL PROCEDURE PrepareJobPlanningLinesReportWithCurrency@88(CurrencyCode@1000 : Code[10];VAR JobPlanningLine@1004 : Record 1003;VAR ContractPrice@1001 : Decimal;VAR ContractCost@1003 : Decimal);
+    VAR
+      JobTask@1002 : Record 1001;
+    BEGIN
+      // Create Job and Job Task with Currency and create Job Planning Lines for Schedule and Contract.
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Resource,JobTask,JobPlanningLine);
+      ContractPrice := JobPlanningLine."Line Amount";
+      ContractCost := JobPlanningLine."Total Cost";
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportForScheduleWithLCY@2();
+    BEGIN
+      // Verify Job Analysis report for Schedule Price, Schedule Cost and Schedule Profit in Local Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      JobAnalysisReportForSchedule('',GetLCYCode);  // Use blank for Currency.
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportForScheduleWithFCY@3();
+    VAR
+      CurrencyCode@1000 : Code[10];
+    BEGIN
+      // Verify Job Analysis report for Schedule Price, Schedule Cost and Schedule Profit in Foreign Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Foreign Currency";  // Assign in Global variable.
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobAnalysisReportForSchedule(CurrencyCode,CurrencyCode);
+    END;
+
+    LOCAL PROCEDURE JobAnalysisReportForSchedule@49(CurrencyCode@1001 : Code[10];CurrencyOption@1000 : Code[10]);
+    VAR
+      JobTask@1005 : Record 1001;
+      JobPlanningLine@1004 : Record 1003;
+      NewAmountField@1003 : ARRAY [8] OF Option;
+      NewCurrencyField@1002 : ARRAY [8] OF Option;
+    BEGIN
+      // 1. Setup: Create Job and Job Task with Currency and create Job Planning Lines for Schedule.
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      SetupAmountArray(NewAmountField,AmountField::"Budget Price",AmountField::"Budget Cost",AmountField::"Budget Profit");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Save Job Analysis Report.
+      RunJobAnalysisReport(JobPlanningLine."Job No.",NewAmountField,NewCurrencyField,FALSE);
+
+      // 3. Verify: Verify Job Analysis Report.
+      VerifyJobAnalysisReport(JobPlanningLine,STRSUBSTNO(SchedulePriceTxt,CurrencyOption),
+        STRSUBSTNO(ScheduleCostTxt,CurrencyOption),STRSUBSTNO(ScheduleProfitTxt,CurrencyOption));
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportForContractWithLCY@5();
+    BEGIN
+      // Verify Job Analysis report for Contract Price, Contract Cost and Contract Profit in Local Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      JobAnalysisReportForContract('',GetLCYCode);  // Use blank for Currency.
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportForContractWithFCY@18();
+    VAR
+      CurrencyCode@1004 : Code[10];
+    BEGIN
+      // Verify Job Analysis report for Contract Price, Contract Cost and Contract Profit in Foreign Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Foreign Currency";  // Assign in Global variable.
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobAnalysisReportForContract(CurrencyCode,CurrencyCode);
+    END;
+
+    LOCAL PROCEDURE JobAnalysisReportForContract@17(CurrencyCode@1001 : Code[10];CurrencyOption@1000 : Code[10]);
+    VAR
+      JobTask@1005 : Record 1001;
+      JobPlanningLine@1004 : Record 1003;
+      NewAmountField@1003 : ARRAY [8] OF Option;
+      NewCurrencyField@1002 : ARRAY [8] OF Option;
+    BEGIN
+      // 1. Setup: Create Job and Job Task with Currency and create Job Planning Lines for Contract.
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      SetupAmountArray(NewAmountField,AmountField::"Billable Price",AmountField::"Billable Cost",AmountField::"Billable Profit");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Save Job Analysis Report.
+      RunJobAnalysisReport(JobPlanningLine."Job No.",NewAmountField,NewCurrencyField,FALSE);
+
+      // 3. Verify: Verify Job Analysis Report.
+      VerifyJobAnalysisReport(JobPlanningLine,STRSUBSTNO(ContractPriceTxt,CurrencyOption),
+        STRSUBSTNO(ContractCostTxt,CurrencyOption),STRSUBSTNO(ContractProfitTxt,CurrencyOption));
+    END;
+
+    [Test]
+    [HandlerFunctions(JobTransferJobPlanningLinePageHandler,ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobAnalysisReportForUsageWithLCY@21();
+    BEGIN
+      // Verify Job Analysis report for Usage Price, Usage Cost and Usage Profit in Local Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      JobAnalysisReportForUsage('',GetLCYCode);  // Use blank for Currency.
+    END;
+
+    [Test]
+    [HandlerFunctions(JobTransferJobPlanningLinePageHandler,ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobAnalysisReportForUsageWithFCY@26();
+    VAR
+      CurrencyCode@1003 : Code[10];
+    BEGIN
+      // Verify Job Analysis report for Usage Price, Usage Cost and Usage Profit in Foreign Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Foreign Currency";  // Assign in Global variable.
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobAnalysisReportForUsage(CurrencyCode,CurrencyCode);
+    END;
+
+    LOCAL PROCEDURE JobAnalysisReportForUsage@45(CurrencyCode@1001 : Code[10];CurrencyOption@1000 : Code[10]);
+    VAR
+      JobPlanningLine@1004 : Record 1003;
+      NewAmountField@1003 : ARRAY [8] OF Option;
+      NewCurrencyField@1002 : ARRAY [8] OF Option;
+    BEGIN
+      // 1. Setup: Post Usage for Job with Currency.
+      CreateAndPostJobJournalLineForUsage(JobPlanningLine,CurrencyCode);
+      SetupAmountArray(NewAmountField,AmountField::"Usage Price",AmountField::"Usage Cost",AmountField::"Usage Profit");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Save Job Analysis Report.
+      RunJobAnalysisReport(JobPlanningLine."Job No.",NewAmountField,NewCurrencyField,FALSE);
+
+      // 3. Verify: Verify Job Analysis Report.
+      VerifyJobAnalysisReport(JobPlanningLine,STRSUBSTNO(UsagePriceTxt,CurrencyOption),
+        STRSUBSTNO(UsageCostTxt,CurrencyOption),STRSUBSTNO(UsageProfitTxt,CurrencyOption));
+    END;
+
+    [Test]
+    [HandlerFunctions(JobTransferToSalesInvoiceRequestPageHandler,MessageHandler)]
+    PROCEDURE JobAnalysisReportForInvoiceWithLCY@28();
+    BEGIN
+      // Verify Job Analysis report for Invoiced Price, Invoiced Cost and Invoiced Profit in Local Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      JobAnalysisReportForInvoice('',GetLCYCode);  // Use blank for Currency.
+    END;
+
+    [Test]
+    [HandlerFunctions(JobTransferToSalesInvoiceRequestPageHandler,MessageHandler)]
+    PROCEDURE JobAnalysisReportForInvoiceWithFCY@29();
+    VAR
+      CurrencyCode@1003 : Code[10];
+    BEGIN
+      // Verify Job Analysis report for Invoiced Price, Invoiced Cost and Invoiced Profit in Foreign Currency.
+      Initialize;
+      CurrencyField := CurrencyField::"Foreign Currency";  // Assign in Global variable.
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobAnalysisReportForInvoice(CurrencyCode,CurrencyCode);
+    END;
+
+    LOCAL PROCEDURE JobAnalysisReportForInvoice@46(CurrencyCode@1001 : Code[10];CurrencyOption@1000 : Code[10]);
+    VAR
+      JobPlanningLine@1004 : Record 1003;
+      NewAmountField@1003 : ARRAY [8] OF Option;
+      NewCurrencyField@1002 : ARRAY [8] OF Option;
+    BEGIN
+      // 1. Setup: Post Sales Invoice for Job with Currency.
+      CreateAndPostSalesInvoiceForJob(JobPlanningLine,CurrencyCode);
+      SetupAmountArray(NewAmountField,AmountField::"Invoiced Price",AmountField::"Invoiced Cost",AmountField::"Invoiced Profit");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Save Job Analysis Report.
+      RunJobAnalysisReport(JobPlanningLine."Job No.",NewAmountField,NewCurrencyField,FALSE);
+
+      // 3. Verify: Verify Job Analysis Report.
+      VerifyJobAnalysisReport(JobPlanningLine,STRSUBSTNO(InvoicedPriceTxt,CurrencyOption),
+        STRSUBSTNO(InvoicedCostTxt,CurrencyOption),STRSUBSTNO(InvoicedProfitTxt,CurrencyOption));
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportExcludeZeroLine@41();
+    VAR
+      JobTaskNo@1000 : Code[20];
+    BEGIN
+      // Verify Job Task Line with zero amount does not exist on Job Analysis Report when Exclude Zero Lines boolean is True.
+      Initialize;
+      JobTaskNo := RunJobAnalysisReportWithMultipleJobTask(TRUE);  // True is to Exclude Zero Lines.
+
+      // 3. Verify: Verify Job Task Line with zero amount does not exist on Job Analysis Report.
+      LibraryReportValidation.OpenFile;
+      Assert.IsFalse(LibraryReportValidation.CheckIfValueExists(JobTaskNo),ValueFoundErr);
+    END;
+
+    [Test]
+    PROCEDURE JobAnalysisReportIncludeZeroLine@1();
+    VAR
+      JobTaskNo@1001 : Code[20];
+    BEGIN
+      // Verify Job Task Line with zero amount exists on Job Analysis Report when Exclude Zero Lines boolean is False.
+      Initialize;
+      JobTaskNo := RunJobAnalysisReportWithMultipleJobTask(FALSE);  // False is to Include Zero Lines.
+
+      // 3. Verify: Verify Job Task Line with zero amount exists on Job Analysis Report.
+      LibraryReportValidation.OpenFile;
+      Assert.IsTrue(LibraryReportValidation.CheckIfValueExists(JobTaskNo),ValueNotFoundErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobActualToBudgetWithLCY@58();
+    BEGIN
+      // Verify Job Actual To Budget Report.
+      JobActualToBudget('',CurrencyField::"Local Currency");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobActualToBudgetWithFCY@86();
+    BEGIN
+      // Verify Job Actual To Budget Report With Currency.
+      JobActualToBudget(CreateCurrencyWithExchangeRate,CurrencyField::"Foreign Currency");
+    END;
+
+    LOCAL PROCEDURE JobActualToBudget@71(CurrencyCode@1001 : Code[10];NewCurrencyField@1000 : Option);
+    VAR
+      JobJournalLine@1004 : Record 210;
+      JobLedgerEntry@1003 : Record 169;
+      JobNo@1002 : Code[20];
+    BEGIN
+      // 1. Setup.
+      Initialize;
+      CurrencyField := NewCurrencyField;  // Assign in Global variable.
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::Billable,CurrencyCode);
+
+      // 2. Exercise: Run Job Actual To Budget Report.
+      RunJobActualToBudgetReport(JobNo);
+
+      // 3. Verify: Verify Job Actual To Budget Report.
+      FindJobLedgerEntry(JobLedgerEntry,JobNo);
+      VerfiyJobActualToBudgetReport(JobLedgerEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobSuggestedBillingWithLCY@57();
+    BEGIN
+      // Verify Job Suggested Billing Report.
+
+      // 1. Setup.
+      Initialize;
+      JobSuggestedBilling('',GetLCYCode,CurrencyField::"Local Currency");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobSuggestedBillingWithFCY@56();
+    VAR
+      CurrencyCode@1005 : Code[10];
+    BEGIN
+      // Verify Job Suggested Billing Report with Curreny.
+
+      // 1. Setup.
+      Initialize;
+      CurrencyCode := CreateCurrencyWithExchangeRate;
+      JobSuggestedBilling(CurrencyCode,CurrencyCode,CurrencyField::"Foreign Currency");
+    END;
+
+    LOCAL PROCEDURE JobSuggestedBilling@73(CurrencyCode@1003 : Code[10];LCYCurrencyCode@1005 : Code[10];NewCurrencyField@1004 : Option);
+    VAR
+      JobJournalLine@1000 : Record 210;
+      JobLedgerEntry@1002 : Record 169;
+      JobNo@1001 : Code[20];
+    BEGIN
+      CurrencyField := NewCurrencyField;  // Assign in Global variable.
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::Billable,CurrencyCode);
+
+      // 2. Exercise: Run Job Suggested Billing Report.
+      RunJobSuggestedBilling(JobNo);
+
+      // 3. Verify: Verify Job Suggested Billing Report.
+      FindJobLedgerEntry(JobLedgerEntry,JobNo);
+      VerfiyJobSuggestedBillingReport(JobLedgerEntry);
+      Assert.IsTrue(LibraryReportValidation.CheckIfValueExists(LCYCurrencyCode),ValueNotFoundErr);
+    END;
+
+    [Test]
+    PROCEDURE JobJournalTest@55();
+    VAR
+      JobTask@1001 : Record 1001;
+      JobJournalLine@1000 : Record 210;
+    BEGIN
+      // Verify Job Journal Test Report.
+
+      // 1. Setup.
+      Initialize;
+      CreateJobWithJobTask(JobTask,'');
+      LibraryJob.CreateJobJournalLineForType(JobJournalLine."Line Type"::Billable,JobJournalLine.Type::Item,JobTask,JobJournalLine);
+
+      // 2. Exercise: Run Job Journal Test Report.
+      RunJobJournalTestReport(JobJournalLine,FALSE);
+
+      // 3. Verify: Verify Job Journal Test Report preview.
+      VerifyJobJournalTestReport(JobJournalLine);
+    END;
+
+    [Test]
+    PROCEDURE JobJournalTestWithDimension@53();
+    VAR
+      Dimension@1005 : Record 348;
+      DefaultDimension@1004 : Record 352;
+      DimensionValue@1003 : Record 349;
+      Item@1002 : Record 27;
+      JobTask@1001 : Record 1001;
+      JobJournalLine@1000 : Record 210;
+      LibraryDimension@1006 : Codeunit 131001;
+      LibraryInventory@1007 : Codeunit 132201;
+    BEGIN
+      // Verify Job Journal Test Report with Dimension.
+
+      // 1. Setup.
+      Initialize;
+      CreateJobWithJobTask(JobTask,'');
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      LibraryDimension.CreateDefaultDimensionItem(
+        DefaultDimension,LibraryInventory.CreateItem(Item),Dimension.Code,DimensionValue.Code);
+      LibraryJob.CreateJobJournalLineForType(JobJournalLine."Line Type"::Billable,JobJournalLine.Type::Item,JobTask,JobJournalLine);
+      UpdateJobJournalLine(JobJournalLine,Item."No.",LibraryRandom.RandInt(100),LibraryRandom.RandInt(100));  // Using Random for Quantity and Unit Cost.
+
+      // 2. Exercise: Run Job Journal Test Report.
+      RunJobJournalTestReport(JobJournalLine,TRUE);
+
+      // 3. Verify: Verify Job Journal Test Report preview.
+      VerifyJobJournalTestReport(JobJournalLine);
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfValueExists(STRSUBSTNO(DimensionTxt,Dimension.Code,DimensionValue.Code)),ValueNotMatchErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobTransactionDetailWithLCY@52();
+    BEGIN
+      // Verify Job Transaction Detail Report.
+      JobTransactionDetail('',CurrencyField::"Local Currency");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobTransactionDetailWithFCY@51();
+    BEGIN
+      // Verify Job Transaction Detail Report with Curreny.
+      JobTransactionDetail(CreateCurrencyWithExchangeRate,CurrencyField::"Foreign Currency");
+    END;
+
+    LOCAL PROCEDURE JobTransactionDetail@81(CurrencyCode@1004 : Code[10];NewCurrencyField@1000 : Option);
+    VAR
+      JobJournalLine@1001 : Record 210;
+      JobLedgerEntry@1003 : Record 169;
+      Job@1005 : Record 167;
+      JobNo@1002 : Code[20];
+    BEGIN
+      // 1. Setup.
+      Initialize;
+      CurrencyField := NewCurrencyField;
+      JobNo := CreateAndPostJobJournalLine(JobJournalLine."Line Type"::Billable,CurrencyCode);
+
+      // 2. Exercise: Run Job Journal Test Report.
+      Job.GET(JobNo);
+      Job.SETRECFILTER;
+      RunJobTransactionDetail(Job);
+
+      // 3. Verify: Verify Job Transaction Detail Report.
+      FindJobLedgerEntry(JobLedgerEntry,JobNo);
+      VerfiyJobTransactionDetailReport(JobLedgerEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler)]
+    PROCEDURE JobTransactionDetailsMultipleLineInJobTask@134();
+    VAR
+      JobToReport@1017 : Record 167;
+      Job@1003 : ARRAY [2] OF Record 167;
+      JobTask@1000 : ARRAY [2,2] OF Record 1001;
+      JobJournalLine@1001 : Record 210;
+      JobCalculateBatches@1004 : Codeunit 1005;
+      JobIndex@1016 : Integer;
+      JobTaskIndex@1002 : Integer;
+      LineIndex@1007 : Integer;
+      RowNo@1005 : Integer;
+      ColumnNo@1006 : Integer;
+      TotalCostColumnNo@1008 : Integer;
+      TotalPriceColumnNo@1009 : Integer;
+      LineCost@1010 : ARRAY [2,2,2] OF Decimal;
+      LinePrice@1011 : ARRAY [2,2,2] OF Decimal;
+      JobTotalCost@1012 : Decimal;
+      JobTotalPrice@1013 : Decimal;
+      JobTaskTotalCost@1015 : Decimal;
+      JobTaskTotalPrice@1014 : Decimal;
+    BEGIN
+      // [SCENARIO 322646] Calculation Total and SubTotal amounts in report "Job - Transaction Details" for job tasks having multiple job ledger entries
+      Initialize;
+
+      FOR JobIndex := 1 TO ARRAYLEN(Job) DO BEGIN
+        LibraryJob.CreateJob(Job[JobIndex]);
+        FOR JobTaskIndex := 1 TO ARRAYLEN(JobTask,2) DO BEGIN
+          CLEAR(JobJournalLine);
+          LibraryJob.CreateJobTask(Job[JobIndex],JobTask[JobIndex,JobTaskIndex]);
+          FOR LineIndex := 1 TO ARRAYLEN(LineCost,3) DO BEGIN
+            LibraryJob.CreateJobJournalLineForType(
+              JobJournalLine."Line Type"::Billable,JobJournalLine.Type::Item,JobTask[JobIndex,JobTaskIndex],JobJournalLine);
+            LineCost[JobIndex,JobTaskIndex,LineIndex] := JobJournalLine."Total Cost";
+            LinePrice[JobIndex,JobTaskIndex,LineIndex] := JobJournalLine."Total Price";
+          END;
+          LibraryJob.PostJobJournal(JobJournalLine);
+        END;
+      END;
+
+      JobCalculateBatches.GetCurrencyCode(Job[1],1,CurrencyField::"Local Currency");
+
+      JobToReport.SETFILTER("No.",'%1|%2',Job[1]."No.",Job[2]."No.");
+      RunJobTransactionDetail(JobToReport);
+
+      LibraryReportValidation.OpenFile;
+      TotalCostColumnNo :=
+        LibraryReportValidation.FindColumnNoFromColumnCaption(
+          JobCalculateBatches.GetCurrencyCode(JobToReport,0,CurrencyField::"Local Currency"));
+      TotalPriceColumnNo :=
+        LibraryReportValidation.FindColumnNoFromColumnCaption(
+          JobCalculateBatches.GetCurrencyCode(JobToReport,1,CurrencyField::"Local Currency"));
+
+      FOR JobIndex := 1 TO ARRAYLEN(Job) DO BEGIN
+        JobTotalCost := 0;
+        JobTotalPrice := 0;
+        FOR JobTaskIndex := 1 TO ARRAYLEN(JobTask,2) DO BEGIN
+          JobTaskTotalCost := 0;
+          JobTaskTotalPrice := 0;
+          LibraryReportValidation.FindRowNoColumnNoByValueOnWorksheet(
+            JobTask[JobIndex,JobTaskIndex]."Job Task No.",JobIndex,RowNo,ColumnNo);
+          FOR LineIndex := 1 TO ARRAYLEN(LineCost,3) DO BEGIN
+            JobTaskTotalCost += LineCost[JobIndex,JobTaskIndex,LineIndex];
+            JobTaskTotalPrice += LinePrice[JobIndex,JobTaskIndex,LineIndex];
+          END;
+          LibraryReportValidation.VerifyCellValue(
+            RowNo + 3,TotalCostColumnNo,LibraryReportValidation.FormatDecimalValue(JobTaskTotalCost));
+          LibraryReportValidation.VerifyCellValue(
+            RowNo + 3,TotalPriceColumnNo,LibraryReportValidation.FormatDecimalValue(JobTaskTotalPrice));
+          JobTotalCost += JobTaskTotalCost;
+          JobTotalPrice += JobTaskTotalPrice;
+        END;
+
+        LibraryReportValidation.FindRowNoColumnNoByValueOnWorksheet('Total Usage',JobIndex,RowNo,ColumnNo);
+        LibraryReportValidation.VerifyCellValue(RowNo,ColumnNo + 2,LibraryReportValidation.FormatDecimalValue(JobTotalCost));
+        LibraryReportValidation.VerifyCellValue(RowNo,ColumnNo + 3,LibraryReportValidation.FormatDecimalValue(JobTotalPrice));
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue,MessageHandler,DocumentEntriesReqPageHandler,NavigatePageHandler)]
+    PROCEDURE DocumentEntriesForJobAndResource@74();
+    VAR
+      JobTask@1000 : Record 1001;
+      JobJournalLine@1001 : Record 210;
+      JobLedgerEntry@1004 : Record 169;
+      ResLedgerEntry@1003 : Record 203;
+      JobLedgerEntries@1002 : TestPage 92;
+    BEGIN
+      // Verify: Verify Document Entries Report with Job Ledger, Res. Ledger and Unit Cost.
+
+      // Setup: Create Job Task, create Job Journal Line and post.
+      Initialize;
+      CreateJobWithJobTask(JobTask,CreateCurrencyWithExchangeRate);
+      LibraryJob.CreateJobJournalLineForType(
+        JobJournalLine."Line Type"::Billable,JobJournalLine.Type::Resource,JobTask,JobJournalLine);
+      LibraryJob.PostJobJournal(JobJournalLine);
+      LibraryVariableStorage.Enqueue(FALSE);  // Enqueue for DocumentEntriesReqPageHandler.
+      JobLedgerEntries.OPENVIEW;
+      JobLedgerEntries.FILTER.SETFILTER("Job No.",JobTask."Job No.");
+
+      // Exercise.
+      JobLedgerEntries.Action22.INVOKE;  // Navigate.
+
+      // Verify: Verify Document Entries Report with Job Ledger, Res. Ledger and Unit Cost.
+      JobLedgerEntry.SETRANGE("Job No.",JobTask."Job No.");
+      LibraryReportDataset.LoadDataSetFile;
+      VerifyDocumentEntries(JobLedgerEntry.TABLECAPTION,JobLedgerEntry.COUNT);
+      ResLedgerEntry.SETRANGE("Job No.",JobTask."Job No.");
+      VerifyDocumentEntries(ResLedgerEntry.TABLECAPTION,ResLedgerEntry.COUNT);
+      FindJobLedgerEntry(JobLedgerEntry,JobTask."Job No.");
+      LibraryReportDataset.SetRange(PostingDateTxt,FORMAT(JobLedgerEntry."Posting Date"));
+      LibraryReportDataset.GetNextRow;
+      LibraryReportDataset.AssertCurrentRowValueEquals(UnitCostResLedgEntryTxt,JobLedgerEntry."Unit Cost (LCY)");
+    END;
+
+    LOCAL PROCEDURE Initialize@42();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Job Reports II");
+      LibraryVariableStorage.Clear;
+      // To clear all Global variables.
+      ClearGlobals;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Job Reports II");
+
+      LibraryService.SetupServiceMgtNoSeries;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      DummyJobsSetup."Allow Sched/Contract Lines Def" := FALSE;
+      DummyJobsSetup."Apply Usage Link by Default" := FALSE;
+      DummyJobsSetup.MODIFY;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Job Reports II");
+    END;
+
+    LOCAL PROCEDURE RunJobAnalysisReportWithMultipleJobTask@43(ExcludeZeroLines@1006 : Boolean) : Code[20];
+    VAR
+      Job@1005 : Record 167;
+      JobTask@1004 : Record 1001;
+      JobPlanningLine@1003 : Record 1003;
+      NewAmountField@1001 : ARRAY [8] OF Option;
+      NewCurrencyField@1000 : ARRAY [8] OF Option;
+    BEGIN
+      // 1. Setup: Create Job and Job Planning Lines with Multiple Job Tasks.
+      CurrencyField := CurrencyField::"Local Currency";  // Assign in Global variable.
+      LibraryJob.CreateJob(Job);
+      LibraryJob.CreateJobTask(Job,JobTask);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      LibraryJob.CreateJobTask(Job,JobTask);
+      LibraryJob.CreateJobPlanningLine(
+        JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::"G/L Account",JobTask,JobPlanningLine);
+      JobPlanningLine.VALIDATE(Quantity,0); // Take zero Quantity to make the Amounts zero on the line.
+      JobPlanningLine.MODIFY(TRUE);
+      SetupAmountArray(NewAmountField,AmountField::"Billable Price",AmountField::"Billable Cost",AmountField::"Billable Profit");
+      SetupCurrencyArray(NewCurrencyField);
+
+      // 2. Exercise: Save Job Analysis Report.
+      RunJobAnalysisReport(JobPlanningLine."Job No.",NewAmountField,NewCurrencyField,ExcludeZeroLines);
+      EXIT(JobPlanningLine."Job Task No.");
+    END;
+
+    LOCAL PROCEDURE ClearGlobals@40();
+    BEGIN
+      CLEAR(LibraryReportValidation);
+      CLEAR(CurrencyField);
+      CLEAR(AmountField);
+      JobJournalTemplateName := '';
+      JobJournalBatchName := '';
+    END;
+
+    LOCAL PROCEDURE CreateAndPostJobJournalLine@6(LineType@1000 : Option;CurrencyCode@1002 : Code[10]) : Code[20];
+    VAR
+      JobJournalLine@1001 : Record 210;
+      JobTask@1003 : Record 1001;
+    BEGIN
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      LibraryJob.CreateJobJournalLineForType(LineType,JobJournalLine.Type::Item,JobTask,JobJournalLine);
+      LibraryJob.PostJobJournal(JobJournalLine);
+      EXIT(JobTask."Job No.");
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithExchangeRate@82() : Code[10];
+    VAR
+      Currency@1000 : Record 4;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.CreateRandomExchangeRate(Currency.Code);
+      EXIT(Currency.Code);
+    END;
+
+    PROCEDURE CreateInitialSetupForJob@50(VAR Job@1001 : Record 167);
+    VAR
+      JobWIPMethod@1000 : Record 1006;
+      JobPlanningLine@1003 : Record 1003;
+      JobTask@1002 : Record 1001;
+      JobJournalLine@1004 : Record 210;
+    BEGIN
+      LibraryJob.CreateJobWIPMethod(JobWIPMethod);
+      CreateJobWithWIPMethod(Job,JobWIPMethod.Code);
+      CreateJobTask(JobTask,Job,JobTask."Job Task Type"::Posting,JobTask."WIP-Total"::" ");
+      CreateJobPlanningLine(JobPlanningLine,JobTask);
+      LibraryJob.CreateJobJournalLineForType(LibraryJob.UsageLineTypeContract,LibraryJob.ResourceType,JobTask,JobJournalLine);
+      UpdateJobJournalLine(JobJournalLine,JobPlanningLine."No.",JobPlanningLine.Quantity / 2,JobPlanningLine."Unit Cost");  // Use partial Quantity.
+      LibraryJob.PostJobJournal(JobJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateJobPlanningLine@13(VAR JobPlanningLine@1001 : Record 1003;JobTask@1000 : Record 1001);
+    BEGIN
+      // Use Random values for Quantity and Unit Cost because values are not important.
+      LibraryJob.CreateJobPlanningLine(LibraryJob.PlanningLineTypeSchedule,LibraryJob.ResourceType,JobTask,JobPlanningLine);
+      JobPlanningLine.VALIDATE("No.",CreateResource);
+      JobPlanningLine.VALIDATE(Quantity,LibraryRandom.RandInt(100));
+      JobPlanningLine.VALIDATE("Unit Cost",LibraryRandom.RandInt(100));
+      JobPlanningLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateJobTask@10(VAR JobTask@1000 : Record 1001;Job@1001 : Record 167;JobTaskType@1003 : Option;WIPTotal@1002 : Option);
+    BEGIN
+      LibraryJob.CreateJobTask(Job,JobTask);
+      JobTask.VALIDATE("Job Task Type",JobTaskType);
+      JobTask.VALIDATE("WIP-Total",WIPTotal);
+      JobTask.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateJobWithWIPMethod@23(VAR Job@1001 : Record 167;WIPMethod@1000 : Code[20]);
+    BEGIN
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE("WIP Method",WIPMethod);
+      Job.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateResource@11() : Code[20];
+    BEGIN
+      EXIT(LibraryResource.CreateResourceNo);
+    END;
+
+    PROCEDURE CreateJobWithJobTask@39(VAR JobTask@1000 : Record 1001;CurrencyCode@1002 : Code[10]);
+    VAR
+      Job@1001 : Record 167;
+    BEGIN
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE("Currency Code",CurrencyCode);
+      Job.MODIFY(TRUE);
+      LibraryJob.CreateJobTask(Job,JobTask);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvoiceForJob@35(VAR JobPlanningLine@1000 : Record 1003;CurrencyCode@1001 : Code[10]);
+    VAR
+      Job@1002 : Record 167;
+      JobTask@1007 : Record 1001;
+      SalesHeader@1004 : Record 36;
+      LibrarySales@1005 : Codeunit 130509;
+      JobCreateInvoice@1003 : Codeunit 1002;
+    BEGIN
+      // Create Job and Job Task with Currency and create and modify Job Planning Lines for Contract.
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      Job.GET(JobTask."Job No.");
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      UpdateJobPlanningLineForQuantity(JobPlanningLine,JobPlanningLine.Quantity,0);  // Use zero for Qty. to Transfer to Journal.
+      COMMIT;  // Commit is required before running the Job Transfer to Sales Invoice Report.
+
+      // Create Sales Invoice from Job Planning Line.
+      JobCreateInvoice.CreateSalesInvoice(JobPlanningLine,FALSE);  // Use False To create Sales Invoice.
+
+      // Post Sales Invoice.
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
+      SalesHeader.SETRANGE("Currency Code",CurrencyCode);
+      SalesHeader.SETRANGE("Sell-to Customer No.",Job."Bill-to Customer No.");
+      SalesHeader.FINDFIRST;
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostJobJournalLineForUsage@33(VAR JobPlanningLine@1000 : Record 1003;CurrencyCode@1001 : Code[10]);
+    VAR
+      JobTask@1007 : Record 1001;
+      JobJournalBatch@1006 : Record 237;
+      JobJournalLine@1005 : Record 210;
+      JobJournalTemplate@1004 : Record 209;
+      JobPlanningLines@1002 : TestPage 1007;
+    BEGIN
+      // Create Job and Job Task with Currency and create and modify Job Planning Lines for Contract.
+      CreateJobWithJobTask(JobTask,CurrencyCode);
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Billable,JobPlanningLine.Type::Item,JobTask,JobPlanningLine);
+      UpdateJobPlanningLineForQuantity(JobPlanningLine,0,JobPlanningLine.Quantity);  // Use zero for Qty. to Transfer to Invoice.
+
+      // Create Job Journal Line through Job Planning Line. Here we are using Job Planning Lines page since the code is written on page to create Job Journal Line.
+      JobJournalTemplateName := LibraryJob.GetJobJournalTemplate(JobJournalTemplate);  // Assign in Global variable.
+      JobJournalBatchName := LibraryJob.CreateJobJournalBatch(JobJournalTemplateName,JobJournalBatch);  // Assign in Global variable.
+      JobPlanningLines.OPENEDIT;
+      JobPlanningLines.FILTER.SETFILTER("Job No.",JobPlanningLine."Job No.");
+      JobPlanningLines.CreateJobJournalLines.INVOKE;
+
+      // Post Job Journal Line for Usage.
+      JobJournalLine.SETRANGE("Job No.",JobPlanningLine."Job No.");
+      JobJournalLine.FINDFIRST;
+      LibraryJob.PostJobJournal(JobJournalLine);
+    END;
+
+    LOCAL PROCEDURE CropTo@85(String@1000 : Text[1024];Length@1001 : Integer) : Text[250];
+    BEGIN
+      IF STRLEN(String) > Length THEN
+        EXIT(PADSTR(String,Length));
+      EXIT(String)
+    END;
+
+    LOCAL PROCEDURE FindJobLedgerEntry@69(VAR JobLedgerEntry@1001 : Record 169;JobNo@1000 : Code[20]);
+    BEGIN
+      JobLedgerEntry.SETRANGE("Job No.",JobNo);
+      JobLedgerEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GetLCYCode@44() : Code[10];
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      EXIT(GeneralLedgerSetup."LCY Code");
+    END;
+
+    LOCAL PROCEDURE RunJobActualToBudgetReport@70(No@1000 : Code[20]);
+    VAR
+      Job@1001 : Record 167;
+      JobActualToBudget@1002 : Report 1009;
+    BEGIN
+      Job.SETRANGE("No.",No);
+      JobActualToBudget.SETTABLEVIEW(Job);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobActualToBudget.InitializeRequest(CurrencyField);
+      JobActualToBudget.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobAnalysisReport@22(No@1000 : Code[20];NewAmountField@1005 : ARRAY [8] OF Option;NewCurrencyField@1003 : ARRAY [8] OF Option;NewExcludeJobTask@1004 : Boolean);
+    VAR
+      Job@1002 : Record 167;
+      JobAnalysis@1001 : Report 1008;
+    BEGIN
+      CLEAR(JobAnalysis);
+      Job.SETRANGE("No.",No);
+      JobAnalysis.SETTABLEVIEW(Job);
+      JobAnalysis.InitializeRequest(NewAmountField,NewCurrencyField,NewExcludeJobTask);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobAnalysis.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobJournalTestReport@68(JobJournalLine@1003 : Record 210;NewShowDim@1002 : Boolean);
+    VAR
+      JobJournalBatch@1001 : Record 237;
+      JobJournalTest@1000 : Report 1005;
+    BEGIN
+      CLEAR(JobJournalTest);
+      JobJournalBatch.SETRANGE("Journal Template Name",JobJournalLine."Journal Template Name");
+      JobJournalBatch.SETRANGE(Name,JobJournalLine."Journal Batch Name");
+      JobJournalTest.SETTABLEVIEW(JobJournalBatch);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobJournalTest.InitializeRequest(NewShowDim);
+      JobJournalTest.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobPerCustomerReport@15(No@1002 : Code[20]);
+    VAR
+      Customer@1001 : Record 18;
+      JobsPerCustomer@1000 : Report 1012;
+    BEGIN
+      Customer.SETRANGE("No.",No);
+      CLEAR(JobsPerCustomer);
+      JobsPerCustomer.SETTABLEVIEW(Customer);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobsPerCustomer.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunItemPerJobReport@12(No@1002 : Code[20]);
+    VAR
+      Job@1001 : Record 167;
+      ItemsPerJob@1000 : Report 1013;
+    BEGIN
+      Job.SETRANGE("No.",No);
+      CLEAR(ItemsPerJob);
+      ItemsPerJob.SETTABLEVIEW(Job);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      ItemsPerJob.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobPerItemReport@19();
+    VAR
+      JobsPerItem@1000 : Report 1014;
+    BEGIN
+      CLEAR(JobsPerItem);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobsPerItem.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobPlanningLinesReport@8(JobPlanningLine@1000 : Record 1003);
+    VAR
+      JobTask@1002 : Record 1001;
+      JobPlanningLines@1001 : Report 1006;
+    BEGIN
+      CLEAR(JobPlanningLines);
+      JobTask.SETRANGE("Job No.",JobPlanningLine."Job No.");
+      JobTask.SETRANGE("Job Task No.",JobPlanningLine."Job Task No.");
+      RunJobPlanningLinesReportWithJobTask(JobTask);
+    END;
+
+    LOCAL PROCEDURE RunJobPlanningLinesReportWorkdate@94(JobPlanningLine@1000 : Record 1003);
+    VAR
+      JobTask@1002 : Record 1001;
+      JobPlanningLines@1001 : Report 1006;
+    BEGIN
+      CLEAR(JobPlanningLines);
+      JobTask.SETRANGE("Job No.",JobPlanningLine."Job No.");
+      JobTask.SETRANGE("Job Task No.",JobPlanningLine."Job Task No.");
+      JobTask.SETFILTER("Planning Date Filter",FORMAT(WORKDATE));
+      JobTask.SETFILTER("Posting Date Filter",FORMAT(WORKDATE));
+      RunJobPlanningLinesReportWithJobTask(JobTask);
+    END;
+
+    LOCAL PROCEDURE RunJobPlanningLinesReportWithJobTask@97(VAR JobTask@1000 : Record 1001);
+    VAR
+      JobPlanningLines@1001 : Report 1006;
+    BEGIN
+      JobPlanningLines.SETTABLEVIEW(JobTask);
+      JobPlanningLines.InitializeRequest(CurrencyField);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobPlanningLines.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobRegisterReport@64();
+    VAR
+      JobRegisterReport@1000 : Report 1015;
+    BEGIN
+      CLEAR(JobRegisterReport);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobRegisterReport.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobSuggestedBilling@67(No@1001 : Code[20]);
+    VAR
+      Job@1002 : Record 167;
+      JobSuggestedBilling@1000 : Report 1011;
+    BEGIN
+      CLEAR(JobSuggestedBilling);
+      Job.SETRANGE("No.",No);
+      JobSuggestedBilling.SETTABLEVIEW(Job);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobSuggestedBilling.InitializeRequest(CurrencyField);
+      JobSuggestedBilling.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE RunJobTransactionDetail@66(VAR Job@1002 : Record 167);
+    VAR
+      JobTransactionDetail@1001 : Report 1007;
+    BEGIN
+      JobTransactionDetail.SETTABLEVIEW(Job);
+      LibraryReportValidation.SetFileName(CREATEGUID);
+      JobTransactionDetail.InitializeRequest(CurrencyField);
+      JobTransactionDetail.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+      LibraryReportValidation.DownloadFile;
+    END;
+
+    LOCAL PROCEDURE SetupAmountArray@31(VAR NewAmountField@1002 : ARRAY [8] OF ' ,Budget Price,Usage Price,Billable Price,Invoiced Price,Budget Cost,Usage Cost,Billable Cost,Invoiced Cost,Budget Profit,Usage Profit,Billable Profit,Invoiced Profit';AmountOption@1000 : Option;AmountOption2@1001 : Option;AmountOption3@1003 : Option);
+    BEGIN
+      NewAmountField[1] := AmountOption;
+      NewAmountField[2] := AmountOption2;
+      NewAmountField[3] := AmountOption3;
+      NewAmountField[4] := AmountField::" ";
+      NewAmountField[5] := AmountField::" ";
+      NewAmountField[6] := AmountField::" ";
+      NewAmountField[7] := AmountField::" ";
+      NewAmountField[8] := AmountField::" ";
+    END;
+
+    LOCAL PROCEDURE SetupCurrencyArray@32(VAR NewCurrencyField@1001 : ARRAY [8] OF Option);
+    VAR
+      Counter@1000 : Integer;
+    BEGIN
+      FOR Counter := 1 TO 8 DO
+        NewCurrencyField[Counter] := CurrencyField;
+    END;
+
+    LOCAL PROCEDURE UpdateJobJournalLine@65(VAR JobJournalLine@1001 : Record 210;No@1000 : Code[20];Quantity@1003 : Decimal;UnitCost@1002 : Decimal);
+    BEGIN
+      JobJournalLine.VALIDATE("No.",No);
+      JobJournalLine.VALIDATE(Quantity,Quantity);
+      JobJournalLine.VALIDATE("Unit Cost",UnitCost);
+      JobJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateJobPlanningLineForQuantity@48(VAR JobPlanningLine@1000 : Record 1003;QtyToTransferToInvoice@1001 : Decimal;QtyToTransferToJournal@1002 : Decimal);
+    BEGIN
+      JobPlanningLine.VALIDATE("Qty. to Transfer to Invoice",QtyToTransferToInvoice);
+      JobPlanningLine.VALIDATE("Qty. to Transfer to Journal",QtyToTransferToJournal);
+      JobPlanningLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentEntries@111(DocEntryTableName@1000 : Text[50];RowValue@1001 : Decimal);
+    BEGIN
+      LibraryReportDataset.SetRange(DocEntryTableNameTxt,DocEntryTableName);
+      LibraryReportDataset.GetNextRow;
+      LibraryReportDataset.AssertCurrentRowValueEquals(DocEntryNoofRecordsTxt,RowValue)
+    END;
+
+    LOCAL PROCEDURE VerfiyJobActualToBudgetReport@72(JobLedgerEntry@1005 : Record 169);
+    VAR
+      Job@1001 : Record 167;
+      JobCalculateBatches@1002 : Codeunit 1005;
+    BEGIN
+      Job.GET(JobLedgerEntry."Job No.");
+      LibraryReportValidation.OpenFile;
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfDecimalValueExists(JobLedgerEntry."Total Cost"),ValueNotFoundErr);
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfDecimalValueExists(JobLedgerEntry."Line Amount"),ValueNotFoundErr);
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfValueExists(JobCalculateBatches.GetCurrencyCode(Job,0,CurrencyField)),ValueNotFoundErr);
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfValueExists(JobCalculateBatches.GetCurrencyCode(Job,3,CurrencyField)),ValueNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE VerifyJobAnalysisReport@24(JobPlanningLine@1000 : Record 1003;Column@1002 : Text[250];Column2@1003 : Text[250];Column3@1004 : Text[250]);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobPlanningLine.FIELDCAPTION("Job Task No."),FORMAT(JobPlanningLine."Job Task No."));
+      LibraryReportValidation.SetColumn(Column);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Line Amount"),ValueNotFoundErr);
+      LibraryReportValidation.SetColumn(Column2);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Total Cost"),ValueNotFoundErr);
+      LibraryReportValidation.SetColumn(Column3);
+      Assert.IsTrue(
+        LibraryReportValidation.CheckIfDecimalValueExists(
+          JobPlanningLine."Line Amount" - JobPlanningLine."Total Cost"),ValueNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE VerifyJobJournalTestReport@59(JobJournalLine@1000 : Record 210);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobJournalLine.FIELDCAPTION("Posting Date"),FORMAT(JobJournalLine."Posting Date"));
+      VerifyJobReports(JobJournalLine.FIELDCAPTION(Quantity),JobJournalLine.Quantity);
+      VerifyJobReports(JobJournalLine.FIELDCAPTION("Unit Cost (LCY)"),JobJournalLine."Unit Cost (LCY)");
+      VerifyJobReports(JobJournalLine.FIELDCAPTION("Total Cost (LCY)"),JobJournalLine."Total Cost (LCY)");
+      VerifyJobReportsNearlyEqual(JobJournalLine.FIELDCAPTION("Unit Price"),JobJournalLine."Unit Price",0.01);
+      VerifyJobReports(JobJournalLine.FIELDCAPTION("Line Amount"),JobJournalLine."Line Amount");
+    END;
+
+    LOCAL PROCEDURE VerifyJobReports@7(ColumnCaption@1000 : Text[250];LineAmount@1001 : Decimal);
+    BEGIN
+      VerifyJobReportsNearlyEqual(ColumnCaption,LineAmount,0);
+    END;
+
+    LOCAL PROCEDURE VerifyJobReportsNearlyEqual@78(ColumnCaption@1000 : Text[250];LineAmount@1001 : Decimal;Delta@4047 : Decimal);
+    VAR
+      Amount@1002 : Decimal;
+    BEGIN
+      LibraryReportValidation.SetColumn(ColumnCaption);
+      EVALUATE(Amount,LibraryReportValidation.GetValue);
+      Assert.AreNearlyEqual(LineAmount,Amount,Delta,AmountErr);
+    END;
+
+    LOCAL PROCEDURE VerifyJobPerCustomerReport@16(No@1001 : Code[20]);
+    VAR
+      JobLedgerEntry@1002 : Record 169;
+      LibraryUtility@1000 : Codeunit 131000;
+      UsageAmount@1004 : Decimal;
+    BEGIN
+      FindJobLedgerEntry(JobLedgerEntry,No);
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobLedgerEntry.FIELDCAPTION("Job No."),No);
+      UsageAmount := JobLedgerEntry.Quantity * JobLedgerEntry."Unit Price";
+
+      VerifyJobReports(ScheduleLineAmountTxt,JobLedgerEntry."Line Amount" + UsageAmount);
+
+      VerifyJobReports(CropTo(CONVERTSTR(UsageLineAmountTxt,' ',LibraryUtility.LineBreak),250),UsageAmount);
+      VerifyJobReports(CropTo(CONVERTSTR(ContractLineAmountTxt,' ',LibraryUtility.LineBreak),250),JobLedgerEntry."Line Amount");
+    END;
+
+    LOCAL PROCEDURE VerifyItemPerJobReport@34(No@1001 : Code[20]);
+    VAR
+      JobLedgerEntry@1002 : Record 169;
+      ItemLedgerEntry@1000 : Record 32;
+    BEGIN
+      FindJobLedgerEntry(JobLedgerEntry,No);
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(ItemLedgerEntry.FIELDCAPTION("Item No."),JobLedgerEntry."No.");
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION(Quantity),JobLedgerEntry.Quantity);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Total Cost"),JobLedgerEntry."Total Cost");
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Line Amount"),JobLedgerEntry."Line Amount");
+    END;
+
+    LOCAL PROCEDURE VerifyJobPerItemReport@47(No@1001 : Code[20]);
+    VAR
+      JobLedgerEntry@1002 : Record 169;
+    BEGIN
+      FindJobLedgerEntry(JobLedgerEntry,No);
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobLedgerEntry.FIELDCAPTION("Job No."),No);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION(Quantity),JobLedgerEntry.Quantity);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Total Cost"),JobLedgerEntry."Total Cost");
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Line Amount"),JobLedgerEntry."Line Amount");
+    END;
+
+    LOCAL PROCEDURE VerifyJobPlanningLinesReport@20(JobPlanningLine@1000 : Record 1003;CurrencyCode@1001 : Code[10];SchedulePrice@1006 : Decimal;ScheduleCost@1005 : Decimal;ContractPrice@1004 : Decimal;ContractCost@1003 : Decimal);
+    VAR
+      QuantityInteger@1002 : Integer;
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(SchedulePrice),ValueNotFoundErr);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(ScheduleCost),ValueNotFoundErr);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(ContractPrice),ValueNotFoundErr);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(ContractCost),ValueNotFoundErr);
+
+      JobPlanningLine.SETRANGE("Job No.",JobPlanningLine."Job No.");
+      JobPlanningLine.SETRANGE("Job Task No.",JobPlanningLine."Job Task No.");
+      JobPlanningLine.FINDSET;
+      REPEAT
+        LibraryReportValidation.SetRange(JobPlanningLine.FIELDCAPTION("No."),FORMAT(JobPlanningLine."No."));
+        LibraryReportValidation.SetColumn(FORMAT(JobPlanningLine.FIELDCAPTION(Quantity)));
+        EVALUATE(QuantityInteger,LibraryReportValidation.GetValue,1);
+        JobPlanningLine.TESTFIELD(Quantity,QuantityInteger);
+
+        LibraryReportValidation.SetColumn(JobPlanningLine.FIELDCAPTION("Unit of Measure Code"));
+        JobPlanningLine.TESTFIELD("Unit of Measure Code",LibraryReportValidation.GetValue);
+
+        LibraryReportValidation.SetColumn(STRSUBSTNO(TotalCostTxt,CurrencyCode));
+        Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Total Cost"),ValueNotFoundErr);
+
+        LibraryReportValidation.SetColumn(STRSUBSTNO(LineDiscountAmountTxt,CurrencyCode));
+        Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Line Discount Amount"),ValueNotFoundErr);
+
+        LibraryReportValidation.SetColumn(STRSUBSTNO(LineAmountTxt,CurrencyCode));
+        Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(JobPlanningLine."Line Amount"),ValueNotFoundErr);
+      UNTIL JobPlanningLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyJobPlanningLinesReportWorkdate@75(SchedulePrice@1006 : Decimal;ScheduleCost@1005 : Decimal;ContractPrice@1004 : Decimal;ContractCost@1003 : Decimal);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      Assert.IsFalse(LibraryReportValidation.CheckIfDecimalValueExists(SchedulePrice),ValueFoundErr);
+      Assert.IsFalse(LibraryReportValidation.CheckIfDecimalValueExists(ScheduleCost),ValueFoundErr);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(ContractPrice),ValueNotFoundErr);
+      Assert.IsTrue(LibraryReportValidation.CheckIfDecimalValueExists(ContractCost),ValueNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE VerifyJobPlanningLinesReportHeading@93(Job@1000 : Record 167);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      WITH Job DO
+        Assert.IsTrue(
+          LibraryReportValidation.CheckIfValueExists(STRSUBSTNO('%1 %2 %3 %4',TABLECAPTION,FIELDCAPTION("No."),"No.",Description)),
+          ValueNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE VerifyJobRegisterReport@63(No@1001 : Code[20]);
+    VAR
+      JobLedgerEntry@1002 : Record 169;
+    BEGIN
+      FindJobLedgerEntry(JobLedgerEntry,No);
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobLedgerEntry.FIELDCAPTION("Job No."),No);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION(Quantity),JobLedgerEntry.Quantity);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Total Cost (LCY)"),JobLedgerEntry."Total Cost (LCY)");
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Line Amount (LCY)"),JobLedgerEntry."Line Amount (LCY)");
+    END;
+
+    LOCAL PROCEDURE VerfiyJobSuggestedBillingReport@62(JobLedgerEntry@1000 : Record 169);
+    BEGIN
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobLedgerEntry.FIELDCAPTION("Job Task No."),JobLedgerEntry."Job Task No.");
+      VerifyJobReports(TotalContractTxt,JobLedgerEntry."Total Cost");
+    END;
+
+    LOCAL PROCEDURE VerfiyJobTransactionDetailReport@60(JobLedgerEntry@1000 : Record 169);
+    VAR
+      Job@1002 : Record 167;
+      JobCalculateBatches@1001 : Codeunit 1005;
+    BEGIN
+      Job.GET(JobLedgerEntry."Job No.");
+      LibraryReportValidation.OpenFile;
+      LibraryReportValidation.SetRange(JobLedgerEntry.FIELDCAPTION("Posting Date"),FORMAT(JobLedgerEntry."Posting Date"));
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION(Quantity),JobLedgerEntry.Quantity);
+      VerifyJobReports(JobLedgerEntry.FIELDCAPTION("Entry No."),JobLedgerEntry."Entry No.");
+      VerifyJobReports(JobCalculateBatches.GetCurrencyCode(Job,1,CurrencyField),JobLedgerEntry."Total Price");
+      VerifyJobReports(JobCalculateBatches.GetCurrencyCode(Job,0,CurrencyField),JobLedgerEntry."Total Cost");
+      VerifyJobReports(JobCalculateBatches.GetCurrencyCode(Job,3,CurrencyField),JobLedgerEntry."Line Amount");
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTrue@54(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE DocumentEntriesReqPageHandler@77(VAR DocumentEntries@1000 : TestRequestPage 35);
+    VAR
+      CurrecnyInLcy@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(CurrecnyInLcy);
+      DocumentEntries.Control3.SETVALUE(CurrecnyInLcy);  // Boolean Show Amount in LCY
+      DocumentEntries.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@14(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE JobTransferJobPlanningLinePageHandler@30(VAR JobTransferJobPlanningLine@1000 : TestPage 1014);
+    BEGIN
+      JobTransferJobPlanningLine.JobJournalTemplateName.SETVALUE(JobJournalTemplateName);
+      JobTransferJobPlanningLine.JobJournalBatchName.SETVALUE(JobJournalBatchName);
+      JobTransferJobPlanningLine.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE JobTransferToSalesInvoiceRequestPageHandler@37(VAR JobTransferToSalesInvoice@1000 : TestRequestPage 1094);
+    BEGIN
+      JobTransferToSalesInvoice.OK.INVOKE;
+    END;
+
+    [PageHandler]
+    PROCEDURE NavigatePageHandler@76(VAR Navigate@1000 : TestPage 344);
+    BEGIN
+      Navigate.Print.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1344 @@
+﻿OBJECT Codeunit 92005 FN Purchase Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.10.19;
+    Time=11:02:48;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [EDI] [FN WHS] [AdvText]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempDocumentEntry2@5079221 : TEMPORARY Record 265;
+      Assert_GC@5079220 : Codeunit 130000;
+      LibraryTestInitialize@5079219 : Codeunit 132250;
+      LibraryERM@5079218 : Codeunit 131300;
+      LibraryPurchase_GC@5079217 : Codeunit 130512;
+      LibrarySales@5079216 : Codeunit 130509;
+      LibraryWarehouse_GC@5079215 : Codeunit 132204;
+      LibraryUtility_GC@5079214 : Codeunit 131000;
+      LibraryInventory@5079213 : Codeunit 132201;
+      LibraryService@5079212 : Codeunit 131902;
+      LibraryVariableStorage@5079211 : Codeunit 131004;
+      LibraryDimension@5079210 : Codeunit 131001;
+      LibraryFixedAsset@5079209 : Codeunit 131330;
+      LibraryRandom@5079208 : Codeunit 130440;
+      LibraryJob@5079207 : Codeunit 131920;
+      LibrarySetupStorage@5079206 : Codeunit 131009;
+      LibraryApplicationArea@5079205 : Codeunit 131102;
+      LibraryPurchaseFN_GC@5079222 : Codeunit 92006;
+      LibraryEDIFN_GC@5079258 : Codeunit 92012;
+      LibraryInventoryFN_GC@5079259 : Codeunit 92001;
+      LibraryCosting_GC@5079260 : Codeunit 132200;
+      isInitialized@5079204 : Boolean;
+      PostingDate2@5079203 : Date;
+      DocumentNo2@5079202 : Code[20];
+      DocType@5079201 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+      OptionStringRef@5079200 : 'Posted Receipts,Posted Invoices,Posted Return Shipments,Posted Cr. Memos';
+      FieldError@5079257 : TextConst 'ENU=Number of Lines for %1 and %2  must be Equal.';
+      CurrencyError@5079256 : TextConst 'ENU=%1 must be Equal in %2.';
+      AmountError@5079255 : TextConst 'ENU=%1 must be %2 in %3.';
+      PostError@5079254 : TextConst 'ENU="Amount must be negative in %1 %2='''',%3='''',%4=''0''."';
+      PostingError@5079253 : TextConst 'ENU="%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty."';
+      StatusErr@5079252 : TextConst 'ENU="Status must be equal to ''Open''  in %1: Document Type=%2, No.=%3. Current value is ''Released''."';
+      CountErr@5079251 : TextConst 'ENU=There must be %1 record(-s) in table %2 with the following filters: %3';
+      ColumnWrongVisibilityErr@5079250 : TextConst 'ENU=Column[%1] has wrong visibility';
+      IncorrectFieldValueErr@5079249 : TextConst 'ENU=Incorrect %1 field value.';
+      IncorrectDimSetIDErr@5079248 : TextConst 'ENU=Incorrect Dimension Set ID in %1.';
+      WrongQtyToReceiveErr@5079247 : TextConst 'ENU=Qty. to Receive should not be non zero because Quantity was not changed.';
+      JobUnitPriceErr@5079246 : TextConst 'ENU=Job Unit Price is incorrect.';
+      WrongDimValueErr@5079245 : TextConst 'ENU=Wrong dimension value in Sales Header %1.';
+      WrongValuePurchaseHeaderInvoiceErr@5079244 : TextConst 'ENU=The value of field Invoice in copied Purchase Order must be ''No''.';
+      WrongValuePurchaseHeaderReceiveErr@5079243 : TextConst 'ENU=The value of field Receive in copied Purchase Order must be ''No''.';
+      WrongInvDiscAmountErr@5079242 : TextConst 'ENU=Wrong Invoice Discount Amount in Purchase Line.';
+      QtyToRecvBaseErr@5079241 : TextConst 'ENU=Qty. to Receive (Base) must be equal to Qty. to Receive in Purchase Line';
+      ReturnQtyToShipBaseErr@5079240 : TextConst 'ENU=Return Qty. to Ship (Base) must be equal to Return Qty. to Ship in Purchase Line';
+      QuantityToRecvBaseErr@5079239 : TextConst 'ENU=Qty. to Receive (Base) must be equal to Quantity in Purchase Line';
+      ReturnQuantitytyToShipBaseErr@5079238 : TextConst 'ENU=Return Qty. to Ship (Base) must be equal to Quantity in Purchase Line';
+      WrongJobTotalPriceErr@5079237 : TextConst 'ENU=Wrong Job Total Price in Purchase Line.';
+      WrongJobTotalPriceLCYErr@5079236 : TextConst 'ENU=Wrong Job Total Price (LCY) in Purchase Line.';
+      YouMustDeleteExistingLinesErr@5079235 : TextConst '@@@=%1 - FieldCaption;ENU=You must delete the existing purchase lines before you can change %1.';
+      PostedDocsToPrintCreatedMsg@5079234 : TextConst 'ENU=One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.';
+      AmountToAssignErr@5079233 : TextConst 'ENU=Wrong Amount to Assign on reassigned lines';
+      InvoiceDiscountChangedErr@5079232 : TextConst 'ENU=Invoice Discount % must not be auto calculated for header on open page.';
+      MixedDropshipmentErr@5079231 : TextConst 'ENU=You cannot print the purchase order because it contains one or more lines for drop shipment in addition to regular purchase lines.';
+      ContactShouldNotBeEditableErr@5079230 : TextConst 'ENU=Contact should not be editable when vendor is not selected.';
+      ContactShouldBeEditableErr@5079229 : TextConst 'ENU=Contact should be editable when vendorr is selected.';
+      PayToAddressFieldsNotEditableErr@5079228 : TextConst 'ENU=Pay-to address fields should not be editable.';
+      PayToAddressFieldsEditableErr@5079227 : TextConst 'ENU=Pay-to address fields should be editable.';
+      ShipmentMethodCodeIsDisabledErr@5079226 : TextConst 'ENU=Shipment Method Code field on Purchase Order Page is disabled.';
+      ShipToAddrOnCompanyInfoIsDisabledErr@5079225 : TextConst 'ENU=One of Ship-To Address fields on Company Information page is disabled.';
+      PurchLineGetLineAmountToHandleErr@5079224 : TextConst 'ENU=Incorrect amount returned by PurchLine.GetLineAmountToHandle().';
+      SuggestAssignmentErr@5079223 : TextConst 'ENU=Qty. to Invoice must have a value in Purchase Line';
+
+    [Test]
+    PROCEDURE PurchaseOrderCreation@5079204();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+    BEGIN
+      // beterna SKe 04.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung anlegen
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [WHEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [THEN] Einkaufsbestellung muss angelegt sein
+      PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDFIRST;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderCreationAndRelease@5079200();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+    BEGIN
+      // beterna SKe 04.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung anlegen & freigeben
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung errichten
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [WHEN] Einkaufsbestellung freigegeben
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+
+      // [THEN] Einkaufsbestellung muss auf Kopf und Zeilen Status "freigegeben" haben
+      PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type",PurchaseHeader_LT."No.");
+      PurchaseHeader_LT.TESTFIELD(Status,PurchaseHeader_LT.Status::Released);
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        PurchaseLine_LT.TESTFIELD(Status,PurchaseLine_LT.Status::Released);
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderReleaseAndReopen@5079203();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+    BEGIN
+      // beterna SKe 05.07.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung anlegen & freigeben & Status zurücksetzen
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen und freigeben
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+      PurchaseHeader_LT.TESTFIELD(Status,PurchaseHeader_LT.Status::Released);
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        PurchaseLine_LT.TESTFIELD(Status,PurchaseLine_LT.Status::Released);
+      UNTIL PurchaseLine_LT.NEXT = 0;
+
+      // [WHEN] Einkaufsbestellung zurücksetzen
+      LibraryPurchase_GC.ReopenPurchaseDocument(PurchaseHeader_LT);
+
+      // [THEN] Status der Einkaufsbestellung muss auf Kopf un Zeilen "Offen" sein
+      PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type",PurchaseHeader_LT."No.");
+      PurchaseHeader_LT.TESTFIELD(Status,PurchaseHeader_LT.Status::Open);
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        PurchaseLine_LT.TESTFIELD(Status,PurchaseLine_LT.Status::Open);
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderDeletion@5079210();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      PurchaseHeaderArchive_LT@5079203 : Record 5109;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchasesPayablesSetup_LT@5079205 : Record 312;
+    BEGIN
+      // beterna SKe 04.09.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Ccreate Purchase order and delete it.
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Set AutoArchive for Sales Orders on deletion.
+      PurchasesPayablesSetup_LT.GET;
+      PurchasesPayablesSetup_LT."Archive Orders" := TRUE;
+      PurchasesPayablesSetup_LT.MODIFY;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [WHEN] Delete Purchase Order.
+      PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type",PurchaseHeader_LT."No.");
+      PurchaseHeader_LT.DELETE(TRUE);
+
+      // [THEN] Verify Purchase Order Archive is "Deleted manually".
+      PurchaseHeaderArchive_LT.RESET;
+      PurchaseHeaderArchive_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseHeaderArchive_LT.SETRANGE("No.",PurchaseHeader_LT."No.");
+      PurchaseHeaderArchive_LT.SETRANGE("Doc. No. Occurrence",PurchaseHeader_LT."Doc. No. Occurrence");
+      PurchaseHeaderArchive_LT.SETRANGE("Version No.",1);
+      PurchaseHeaderArchive_LT.FINDFIRST;
+      PurchaseHeaderArchive_LT.TESTFIELD("Deleted manually", TRUE);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderAsReceive_FN@5079206();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 04.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung liefern
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLineCount_L := PurchaseLine_LT.COUNT;
+
+      // [WHEN] Einkaufsbestellung buchen (liefern)
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [THEN] Abzahl Bestellzeilen entspricht Anzahl Lieferzeilen
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+      Assert_GC.AreEqual(
+        PurchaseLineCount_L,PurchRcptLine_LT.COUNT,STRSUBSTNO(FieldError,PurchaseLine_LT.TABLECAPTION,PurchRcptLine_LT.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderAsInvoice_FN@5079213();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchInvHeader_LT@5079206 : Record 122;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 04.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung liefern & fakturieren
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLineCount_L := PurchaseLine_LT.COUNT;
+
+      // [WHEN] Einkaufsbestellung buchen (liefern & fakturieren)
+      PostedDocumentNo_L  := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,TRUE);
+
+      // [THEN] Prüfe GL Entry, Vendor Ledger Entry, Value Entry and VAT Entry.
+      PurchInvHeader_LT.GET(PostedDocumentNo_L);
+      PurchInvHeader_LT.CALCFIELDS(Amount,"Amount Including VAT");
+      VerifyGLEntry(PostedDocumentNo_L,PurchInvHeader_LT."Amount Including VAT");
+      VerifyVendorLedgerEntry(PostedDocumentNo_L,PurchInvHeader_LT."Amount Including VAT");
+      VerifyVATEntry(PostedDocumentNo_L,PurchInvHeader_LT."Amount Including VAT");
+      VerifyValueEntry(PostedDocumentNo_L,PurchInvHeader_LT.Amount);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderForWhseLocation_FN@5079201();
+    VAR
+      NoSeriesManagement_LC@5079208 : Codeunit 396;
+      PurchaseHeader_LT@5079206 : Record 38;
+      Location_LT@5079205 : Record 14;
+      PurchaseLine_LT@5079204 : Record 39;
+      PurchRcptLine_LT@5079203 : Record 121;
+      PurchInvHeader_LT@5079202 : Record 122;
+      WarehouseEmployee_LT@5079207 : Record 7301;
+      PostedWhseReceiptLine_LT@5079209 : Record 7319;
+      ItemLedgerEntry_LT@5079210 : Record 32;
+      PurchaseLineCount_L@5079201 : Integer;
+      PostedDocumentNo_L@5079200 : Code[20];
+    BEGIN
+      // beterna SKe 06.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Test if Post a Purchase Order with Warehouse Location and verify Posted Purchase Receipt Entry.
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,TRUE,FALSE); // Require Receive
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT,Location_LT.Code,FALSE);
+      PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series",WORKDATE,FALSE);
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+      LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+
+      // [WHEN] Wareneingang buchen
+      ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.",0,FALSE);
+
+      // Verify Quantity Posted Receipt Document.
+      // [THEN] EK-Lieferung muss existieren
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+      PurchRcptLine_LT.FINDFIRST;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
+        PurchRcptLine_LT.RESET;
+        PurchRcptLine_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PurchRcptLine_LT.Quantity,STRSUBSTNO(FieldError,PurchaseLine_LT.TABLECAPTION,
+          PurchRcptLine_LT.TABLECAPTION));
+        PurchRcptLine_LT.TESTFIELD("No.",PurchaseLine_LT."No.");
+        PurchRcptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
+        PurchRcptLine_LT.TESTFIELD("Item Category Code", PurchaseLine_LT."Item Category Code");
+        PurchRcptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
+        PurchRcptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
+        PurchRcptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
+        PurchRcptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+        PurchRcptLine_LT.TESTFIELD(Season, PurchaseLine_LT.Season);
+        PurchRcptLine_LT.TESTFIELD("Order Season", PurchaseLine_LT."Order Season");
+        PurchRcptLine_LT.TESTFIELD(Brand, PurchaseLine_LT.Brand);
+        PurchRcptLine_LT.TESTFIELD("Order Type (variable)", PurchaseLine_LT."Order Type (variable)");
+        PurchRcptLine_LT.TESTFIELD(Division, PurchaseLine_LT.Division);
+        PurchRcptLine_LT.TESTFIELD("Main Waregroup", PurchaseLine_LT."Main Waregroup");
+        PurchRcptLine_LT.TESTFIELD("Agent No.", PurchaseLine_LT."Agent No.");
+        PurchRcptLine_LT.TESTFIELD("Purchaser Code", PurchaseLine_LT."Purchaser Code");
+
+        // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Source Type", DATABASE::"Purchase Line");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
+        PostedWhseReceiptLine_LT.SETRANGE("Source No.", PurchaseLine_LT."Document No.");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Line No.", PurchaseLine_LT."Line No.");
+        PostedWhseReceiptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PostedWhseReceiptLine_LT.Quantity,STRSUBSTNO(FieldError,PostedWhseReceiptLine_LT.TABLECAPTION,
+          PostedWhseReceiptLine_LT.TABLECAPTION));
+        PostedWhseReceiptLine_LT.TESTFIELD("Item No.",PurchaseLine_LT."No.");
+        PostedWhseReceiptLine_LT.TESTFIELD("Item No. 2",PurchaseLine_LT."No. 2");
+        PostedWhseReceiptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
+        PostedWhseReceiptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
+        PostedWhseReceiptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
+        PostedWhseReceiptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
+        PostedWhseReceiptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+
+        PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine_LT."No.");
+        PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine_LT."Line No.");
+
+        // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
+        ItemLedgerEntry_LT.RESET;
+        ItemLedgerEntry_LT.SETRANGE("Entry Type", ItemLedgerEntry_LT."Entry Type"::Purchase);
+        ItemLedgerEntry_LT.SETRANGE("Location Code", PurchRcptLine_LT."Location Code");
+        ItemLedgerEntry_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+        ItemLedgerEntry_LT.SETRANGE("Item No.", PurchRcptLine_LT."No.");
+        ItemLedgerEntry_LT.SETRANGE("Variant Code", PurchRcptLine_LT."Variant Code");
+        ItemLedgerEntry_LT.SETRANGE(Quantity, PurchRcptLine_LT.Quantity);
+        ItemLedgerEntry_LT.FINDFIRST;
+        ItemLedgerEntry_LT.TESTFIELD("Item No.",PurchRcptLine_LT."No.");
+        ItemLedgerEntry_LT.TESTFIELD("Variant Code", PurchRcptLine_LT."Variant Code");
+        ItemLedgerEntry_LT.TESTFIELD("Item Category Code", PurchRcptLine_LT."Item Category Code");
+        ItemLedgerEntry_LT.TESTFIELD("Size Run", PurchRcptLine_LT."Size Run");
+        ItemLedgerEntry_LT.TESTFIELD(Size, PurchRcptLine_LT.Size);
+        ItemLedgerEntry_LT.TESTFIELD("Statistic Colour Code", PurchRcptLine_LT."Statistic Colour Code");
+        ItemLedgerEntry_LT.TESTFIELD(Colour, PurchRcptLine_LT.Colour);
+        ItemLedgerEntry_LT.TESTFIELD(Season, PurchRcptLine_LT.Season);
+        ItemLedgerEntry_LT.TESTFIELD("Order Season", PurchRcptLine_LT."Order Season");
+        ItemLedgerEntry_LT.TESTFIELD(Brand, PurchRcptLine_LT.Brand);
+        ItemLedgerEntry_LT.TESTFIELD("Order Type (variable)", PurchRcptLine_LT."Order Type (variable)");
+        ItemLedgerEntry_LT.TESTFIELD(Division, PurchRcptLine_LT.Division);
+        ItemLedgerEntry_LT.TESTFIELD("Main Waregroup", PurchRcptLine_LT."Main Waregroup");
+        ItemLedgerEntry_LT.TESTFIELD("Agent No.", PurchRcptLine_LT."Agent No.");
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    [HandlerFunctions(PurchInvoicesPageHandler)]
+    PROCEDURE PurchaseOrderForWhseLocationAndCreatePurchaseInvoice_FN@5079219();
+    VAR
+      NoSeriesManagement_LC@5079208 : Codeunit 396;
+      PurchaseHeader_LT@5079206 : Record 38;
+      PurchaseHeader2_LT@5079211 : Record 38;
+      Location_LT@5079205 : Record 14;
+      PurchaseLine_LT@5079204 : Record 39;
+      PurchRcptLine_LT@5079203 : Record 121;
+      PurchInvHeader_LT@5079202 : Record 122;
+      WarehouseEmployee_LT@5079207 : Record 7301;
+      PostedWhseReceiptLine_LT@5079209 : Record 7319;
+      ItemLedgerEntry_LT@5079210 : Record 32;
+      WarehouseReceiptHeader_LT@5079212 : Record 7316;
+      PurchaseLineCount_L@5079201 : Integer;
+      PostedDocumentNo_L@5079200 : Code[20];
+    BEGIN
+      // beterna SKe 06.06.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Test if Post a Purchase Order with Warehouse Location and verify Posted Purchase Receipt Entry.
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,TRUE,FALSE); // Require Receive
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT,Location_LT.Code,FALSE);
+      PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series",WORKDATE,FALSE);
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+      LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+
+      WarehouseReceiptHeader_LT.RESET;
+      WarehouseReceiptHeader_LT.FINDLAST;
+      WarehouseReceiptHeader_LT.VALIDATE("Vendor Invoice No.",LibraryUtility_GC.GenerateRandomCode(WarehouseReceiptHeader_LT.FIELDNO("Vendor Invoice No."),DATABASE::"Warehouse Receipt Header"));
+      WarehouseReceiptHeader_LT.MODIFY;
+
+      // [WHEN] Wareneingang buchen
+      ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.",0,TRUE);
+
+      // [THEN] EK-Lieferung muss existieren
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+      PurchRcptLine_LT.FINDFIRST;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
+        PurchRcptLine_LT.RESET;
+        PurchRcptLine_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PurchRcptLine_LT.Quantity,STRSUBSTNO(FieldError,PurchaseLine_LT.TABLECAPTION,
+          PurchRcptLine_LT.TABLECAPTION));
+
+        // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Source Type", DATABASE::"Purchase Line");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
+        PostedWhseReceiptLine_LT.SETRANGE("Source No.", PurchaseLine_LT."Document No.");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Line No.", PurchaseLine_LT."Line No.");
+        PostedWhseReceiptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PostedWhseReceiptLine_LT.Quantity,STRSUBSTNO(FieldError,PostedWhseReceiptLine_LT.TABLECAPTION,
+          PostedWhseReceiptLine_LT.TABLECAPTION));
+
+        // [THEN] Prüfe ob Einkaufsrechnung erstellt ist
+        PurchaseHeader2_LT.RESET;
+        PurchaseHeader2_LT.SETRANGE("Document Type",PurchaseHeader2_LT."Document Type"::Invoice);
+        PurchaseHeader2_LT.SETRANGE("Whse. Receipt No.",PostedWhseReceiptLine_LT."Whse. Receipt No.");
+        PurchaseHeader2_LT.FINDSET;
+        REPEAT
+          // Pro Bestellung eine Rechnung für ggf. weitere Testfunktionen
+        UNTIL PurchaseHeader2_LT.NEXT = 0;
+
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWarehouseReceiveWithFNWhsePosting_FN@5079202();
+    VAR
+      NoSeriesManagement_LC@5079212 : Codeunit 396;
+      FashionSetupMgt_LC@5079208 : Codeunit 5138672;
+      PurchaseHeader_LT@5079211 : Record 38;
+      PurchaseHeader2_LT@5079210 : Record 38;
+      Location_LT@5079209 : Record 14;
+      PurchRcptLine_LT@5079207 : Record 121;
+      PurchInvHeader_LT@5079206 : Record 122;
+      WarehouseEmployee_LT@5079205 : Record 7301;
+      PostedWhseReceiptLine_LT@5079204 : Record 7319;
+      ItemLedgerEntry_LT@5079203 : Record 32;
+      WarehouseReceiptHeader_LT@5079202 : Record 7316;
+      PurchaseLine_LT@5079213 : Record 39;
+      WarehouseEntry_LT@5079216 : Record 7312;
+      WarehouseReceiptLine_LT@5079214 : Record 7317;
+      Bin_LT@5079215 : Record 7354;
+      PurchaseLineCount_L@5079201 : Integer;
+      PostedDocumentNo_L@5079200 : Code[20];
+      ILECountBeforePosting_L@5079218 : Integer;
+      WhseEntryCountBeforePosting_L@5079217 : Integer;
+    BEGIN
+      // beterna SKe 14.06.2019
+      // [FEATURE] [Purchase] [FN WHS]
+      // [SCENARIO] Wareneingang mit Lagerplätzen und FN nachgelagerter Whse Jnl Buchung
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+      FashionSetupMgt_LC.DisableDefaultBinLength;
+
+      // [GIVEN] Einkaufsbestellung und Lagerort mit Lagerplätzen anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,TRUE,FALSE,FALSE,TRUE,FALSE); // Require Receive
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      // Create Bin for each Purchase Line
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.", PurchaseHeader_LT."No.");
+      LibraryWarehouse_GC.CreateNumberOfBins(Location_LT.Code,'','',PurchaseLine_LT.COUNT + 1,FALSE); // min 2 bins
+
+      // [GIVEN] Wareneingang erstellen
+      LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT,Location_LT.Code,FALSE);
+      PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series",WORKDATE,FALSE);
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+      LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+
+      WarehouseReceiptHeader_LT.RESET;
+      WarehouseReceiptHeader_LT.FINDLAST;
+      WarehouseReceiptHeader_LT.VALIDATE("Vendor Invoice No.",LibraryUtility_GC.GenerateRandomCode(WarehouseReceiptHeader_LT.FIELDNO("Vendor Invoice No."),DATABASE::"Warehouse Receipt Header"));
+      WarehouseReceiptHeader_LT.MODIFY;
+
+      // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
+      Bin_LT.RESET;
+      Bin_LT.SETRANGE("Location Code",Location_LT.Code);
+      Bin_LT.FINDSET;
+      WarehouseReceiptLine_LT.RESET;
+      WarehouseReceiptLine_LT.SETRANGE("No.", WarehouseReceiptHeader_LT."No.");
+      WarehouseReceiptLine_LT.FINDSET;
+      REPEAT
+        WarehouseReceiptLine_LT.VALIDATE("Bin Code",Bin_LT.Code);
+        WarehouseReceiptLine_LT.MODIFY;
+        Bin_LT.NEXT;
+      UNTIL WarehouseReceiptLine_LT.NEXT = 0;
+
+      WarehouseEntry_LT.RESET;
+      WhseEntryCountBeforePosting_L := WarehouseEntry_LT.COUNT;
+
+      ItemLedgerEntry_LT.RESET;
+      ILECountBeforePosting_L := ItemLedgerEntry_LT.COUNT;
+
+      // [WHEN] Wareneingang buchen
+      ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.",0,FALSE);
+
+      // [THEN] EK-Lieferung muss existieren
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+      PurchRcptLine_LT.FINDFIRST;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETRANGE("Document Type", PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
+        PurchRcptLine_LT.RESET;
+        PurchRcptLine_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PurchRcptLine_LT.Quantity,STRSUBSTNO(FieldError,PurchaseLine_LT.TABLECAPTION,
+          PurchRcptLine_LT.TABLECAPTION));
+        PurchRcptLine_LT.TESTFIELD("No.",PurchaseLine_LT."No.");
+        PurchRcptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
+        PurchRcptLine_LT.TESTFIELD("Item Category Code", PurchaseLine_LT."Item Category Code");
+        PurchRcptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
+        PurchRcptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
+        PurchRcptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
+        PurchRcptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+        PurchRcptLine_LT.TESTFIELD(Season, PurchaseLine_LT.Season);
+        PurchRcptLine_LT.TESTFIELD("Order Season", PurchaseLine_LT."Order Season");
+        PurchRcptLine_LT.TESTFIELD(Brand, PurchaseLine_LT.Brand);
+        PurchRcptLine_LT.TESTFIELD("Order Type (variable)", PurchaseLine_LT."Order Type (variable)");
+        PurchRcptLine_LT.TESTFIELD(Division, PurchaseLine_LT.Division);
+        PurchRcptLine_LT.TESTFIELD("Main Waregroup", PurchaseLine_LT."Main Waregroup");
+        PurchRcptLine_LT.TESTFIELD("Agent No.", PurchaseLine_LT."Agent No.");
+        PurchRcptLine_LT.TESTFIELD("Purchaser Code", PurchaseLine_LT."Purchaser Code");
+
+        // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Source Type", DATABASE::"Purchase Line");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
+        PostedWhseReceiptLine_LT.SETRANGE("Source No.", PurchaseLine_LT."Document No.");
+        PostedWhseReceiptLine_LT.SETRANGE("Source Line No.", PurchaseLine_LT."Line No.");
+        PostedWhseReceiptLine_LT.FINDFIRST;
+        Assert_GC.AreEqual(
+        PurchaseLine_LT."Quantity Received",PostedWhseReceiptLine_LT.Quantity,STRSUBSTNO(FieldError,PostedWhseReceiptLine_LT.TABLECAPTION,
+          PostedWhseReceiptLine_LT.TABLECAPTION));
+        PostedWhseReceiptLine_LT.TESTFIELD("Item No.",PurchaseLine_LT."No.");
+        PostedWhseReceiptLine_LT.TESTFIELD("Item No. 2",PurchaseLine_LT."No. 2");
+        PostedWhseReceiptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
+        PostedWhseReceiptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
+        PostedWhseReceiptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
+        PostedWhseReceiptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
+        PostedWhseReceiptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+
+        PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine_LT."No.");
+        PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine_LT."Line No.");
+
+        // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
+        ItemLedgerEntry_LT.RESET;
+        ItemLedgerEntry_LT.SETRANGE("Entry Type", ItemLedgerEntry_LT."Entry Type"::Purchase);
+        ItemLedgerEntry_LT.SETRANGE("Location Code", PurchRcptLine_LT."Location Code");
+        ItemLedgerEntry_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+        ItemLedgerEntry_LT.SETRANGE("Item No.", PurchRcptLine_LT."No.");
+        ItemLedgerEntry_LT.SETRANGE("Variant Code", PurchRcptLine_LT."Variant Code");
+        ItemLedgerEntry_LT.SETRANGE(Quantity, PurchRcptLine_LT.Quantity);
+        ItemLedgerEntry_LT.FINDFIRST;
+        ItemLedgerEntry_LT.TESTFIELD("Item No.",PurchRcptLine_LT."No.");
+        ItemLedgerEntry_LT.TESTFIELD("Variant Code", PurchRcptLine_LT."Variant Code");
+        ItemLedgerEntry_LT.TESTFIELD("Item Category Code", PurchRcptLine_LT."Item Category Code");
+        ItemLedgerEntry_LT.TESTFIELD("Size Run", PurchRcptLine_LT."Size Run");
+        ItemLedgerEntry_LT.TESTFIELD(Size, PurchRcptLine_LT.Size);
+        ItemLedgerEntry_LT.TESTFIELD("Statistic Colour Code", PurchRcptLine_LT."Statistic Colour Code");
+        ItemLedgerEntry_LT.TESTFIELD(Colour, PurchRcptLine_LT.Colour);
+        ItemLedgerEntry_LT.TESTFIELD(Season, PurchRcptLine_LT.Season);
+        ItemLedgerEntry_LT.TESTFIELD("Order Season", PurchRcptLine_LT."Order Season");
+        ItemLedgerEntry_LT.TESTFIELD(Brand, PurchRcptLine_LT.Brand);
+        ItemLedgerEntry_LT.TESTFIELD("Order Type (variable)", PurchRcptLine_LT."Order Type (variable)");
+        ItemLedgerEntry_LT.TESTFIELD(Division, PurchRcptLine_LT.Division);
+        ItemLedgerEntry_LT.TESTFIELD("Main Waregroup", PurchRcptLine_LT."Main Waregroup");
+        ItemLedgerEntry_LT.TESTFIELD("Agent No.", PurchRcptLine_LT."Agent No.");
+
+        // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
+        WarehouseEntry_LT.RESET;
+        WarehouseEntry_LT.SETRANGE("Reference No.", PurchRcptLine_LT."Document No.");
+        WarehouseEntry_LT.SETRANGE("Source Document", WarehouseEntry_LT."Source Document"::"P. Order");
+        WarehouseEntry_LT.SETRANGE("Source No.", PurchRcptLine_LT."Order No.");
+        WarehouseEntry_LT.SETRANGE("Source Line No.", PurchRcptLine_LT."Order Line No.");
+        WarehouseEntry_LT.SETRANGE("Bin Code", PurchRcptLine_LT."Bin Code");
+        WarehouseEntry_LT.SETRANGE("Item No.", PurchRcptLine_LT."No.");
+        WarehouseEntry_LT.SETRANGE("Variant Code", PurchRcptLine_LT."Variant Code");
+        WarehouseEntry_LT.SETRANGE(Quantity, PurchRcptLine_LT.Quantity);
+        WarehouseEntry_LT.FINDFIRST;
+
+      UNTIL PurchaseLine_LT.NEXT = 0;
+
+      // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
+      ItemLedgerEntry_LT.RESET;
+      IF NOT Assert_GC.Compare(ILECountBeforePosting_L + PurchaseLine_LT.COUNT,ItemLedgerEntry_LT.COUNT) THEN
+        ERROR('Anzahl Posten abweichend');
+
+      WarehouseEntry_LT.RESET;
+      IF NOT Assert_GC.Compare(WhseEntryCountBeforePosting_L + PurchaseLine_LT.COUNT,WarehouseEntry_LT.COUNT) THEN
+        ERROR('Anzahl Posten abweichend');
+    END;
+
+    [Test]
+    PROCEDURE CreateOUTORDER@5079205();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      Vendor_LT@5079203 : Record 23;
+      EDIPartner_LT@5079204 : Record 5407700;
+      EDIPartnerOrderType_LT@5079205 : Record 5407707;
+      EDIExportHandler_LT@5079206 : Record 5407710;
+    BEGIN
+      // beterna SKe 05.07.2019
+      // [FEATURE] [Purchase] [EDI]
+      // [SCENARIO] Einkaufsbestellung anlegen & freigeben, OUT ORDER erstellen
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
+      Vendor_LT.GET(LibraryPurchase_GC.CreateVendorNo);
+      LibraryEDIFN_GC.CreateEDIPartner(EDIPartner_LT);
+      Vendor_LT."EDI Partner Code" := EDIPartner_LT.Code;
+      Vendor_LT.MODIFY;
+
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,Vendor_LT."No.");
+
+      EDIPartner_LT."Create OUT ORDER" := TRUE;
+      EDIPartner_LT.MODIFY;
+
+      // AUftragsart EDI Partner zuordnen
+      EDIPartnerOrderType_LT.INIT;
+      EDIPartnerOrderType_LT."EDI Partner Code" := EDIPartner_LT.Code;
+      EDIPartnerOrderType_LT."Order Type" := EDIPartnerOrderType_LT."Order Type"::Purchase;
+      EDIPartnerOrderType_LT."Order Code" := PurchaseHeader_LT."Order Type (variable)";
+      EDIPartnerOrderType_LT."Create OUT ORDER" := EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release";
+      EDIPartnerOrderType_LT.INSERT;
+
+      // [WHEN] Freigabe der Einkaufsbestellung
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+
+      // [THEN] EDI Export Posten erstellt
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE("Source Type", DATABASE::"Purchase Header");
+      EDIExportHandler_LT.SETRANGE("Source Subtype", PurchaseHeader_LT."Document Type");
+      EDIExportHandler_LT.SETRANGE("Source No.", PurchaseHeader_LT."No.");
+      EDIExportHandler_LT.FINDFIRST;
+    END;
+
+    [Test]
+    PROCEDURE CreatePurchOrderForEDIVendorAndSkipEDI@5079207();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      Vendor_LT@5079203 : Record 23;
+      EDIPartner_LT@5079204 : Record 5407700;
+      EDIPartnerOrderType_LT@5079205 : Record 5407707;
+      EDIExportHandler_LT@5079206 : Record 5407710;
+    BEGIN
+      // beterna SKe 05.07.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung anlegen & freigeben für EDI-Vendor. "Send as EDI" = false auf Purchase Header setzen -> EDI Beleg darf nicht erstellt werden.
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
+      Vendor_LT.GET(LibraryPurchase_GC.CreateVendorNo);
+      LibraryEDIFN_GC.CreateEDIPartner(EDIPartner_LT);
+      Vendor_LT."EDI Partner Code" := EDIPartner_LT.Code;
+      Vendor_LT.MODIFY;
+
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,Vendor_LT."No.");
+
+      EDIPartner_LT."Create OUT ORDER" := TRUE;
+      EDIPartner_LT.MODIFY;
+
+      // AUftragsart EDI Partner zuordnen
+      EDIPartnerOrderType_LT.INIT;
+      EDIPartnerOrderType_LT."EDI Partner Code" := EDIPartner_LT.Code;
+      EDIPartnerOrderType_LT."Order Type" := EDIPartnerOrderType_LT."Order Type"::Purchase;
+      EDIPartnerOrderType_LT."Order Code" := PurchaseHeader_LT."Order Type (variable)";
+      EDIPartnerOrderType_LT."Create OUT ORDER" := EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release";
+      EDIPartnerOrderType_LT.INSERT;
+
+      // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
+      PurchaseHeader_LT."Send as EDI" := FALSE;
+      PurchaseHeader_LT.MODIFY;
+
+      // [WHEN] Freigabe der Einkaufsbestellung
+      LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+
+      // [THEN] EDI Export Posten erstellt
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE("Source Type", DATABASE::"Purchase Header");
+      EDIExportHandler_LT.SETRANGE("Source Subtype", PurchaseHeader_LT."Document Type");
+      EDIExportHandler_LT.SETRANGE("Source No.", PurchaseHeader_LT."No.");
+      IF EDIExportHandler_LT.FINDFIRST THEN BEGIN
+        ERROR('OUT ORDER Beleg trotz "Send as EDI" := FALSE erstellt');
+      END;
+    END;
+
+    [Test]
+    PROCEDURE UndoPurchaseReceipt@5079208();
+    VAR
+      UndoPurchaseReceiptLine_LC@5079206 : Codeunit 5813;
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchRcptLine2_LT@5079207 : Record 121;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 12.07.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung liefern und anschließend Einkaufslieferung stornieren
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLineCount_L := PurchaseLine_LT.COUNT;
+
+      // [GIVEN] Einkaufsbestellung buchen (liefern)
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [WHEN] Einkaufslieferung stornieren
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Order No.",PurchaseHeader_LT."No.");
+      UndoPurchaseReceiptLine_LC.SetHideDialog(TRUE);
+      UndoPurchaseReceiptLine_LC.RUN(PurchRcptLine_LT);
+
+      // [THEN] Einkaufslieferung muss storniert sein
+
+      // [THEN] Doppelt so viele Lieferzeilen wie Bestellzeilen müssen existieren
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Document No.",PostedDocumentNo_L);
+      Assert_GC.AreEqual(
+        PurchaseLineCount_L,PurchRcptLine_LT.COUNT / 2 ,STRSUBSTNO(FieldError,PurchaseLine_LT.TABLECAPTION,PurchRcptLine_LT.TABLECAPTION));
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        // [THEN] Einkaufslieferzeile mit positiver Menge muss existieren
+        PurchRcptLine_LT.RESET;
+        PurchRcptLine_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine_LT.SETRANGE(Quantity, PurchaseLine_LT.Quantity);
+        PurchRcptLine_LT.FINDFIRST;
+
+        // [THEN] Einkaufslieferzeile mit negativer Menge (Storno) muss existieren
+        PurchRcptLine2_LT.RESET;
+        PurchRcptLine2_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine2_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine2_LT.SETRANGE(Quantity, PurchaseLine_LT.Quantity  * (-1));
+        PurchRcptLine2_LT.FINDFIRST;
+        PurchRcptLine2_LT.TESTFIELD(Amount, PurchRcptLine_LT.Amount * (-1));
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE UndoPurchaseReceiptAndCheckRecNotInvoiceFlag@5079209();
+    VAR
+      UndoPurchaseReceiptLine_LC@5079206 : Codeunit 5813;
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchRcptLine2_LT@5079207 : Record 121;
+      PurchRcptHeader_LT@5079208 : Record 120;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 15.07.2019
+      // [FEATURE] [Purchase]
+      // [SCENARIO] Einkaufsbestellung liefern und anschließend Einkaufslieferung stornieren. Prüfung auf Kennzeichen "Received Not Invoiced"
+      // [SCENARIO] Testfall für Programmierung in COD5813 "Undo Purchase Receipt Line". Allerdings können nur nicht fakturierte Lieferungen
+      // [SCENARIO] storniert werden, daher erschließt sich der Sinn der Programmierung nicht --> Testfall im Moment immer erfolgreich
+
+      EXIT;
+
+      // [GIVEN] FN Test Setup.
+      Initialize;
+
+      // [GIVEN] Einkaufsbestellung anlegen
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLineCount_L := PurchaseLine_LT.COUNT;
+
+      // [GIVEN] Einkaufsbestellung buchen (liefern)
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,TRUE);
+
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Order No.",PurchaseHeader_LT."No.");
+      PurchRcptLine_LT.FINDFIRST;
+      PurchRcptHeader_LT.GET(PurchRcptLine_LT."Document No.");
+      PurchRcptHeader_LT.TESTFIELD("Received Not Invoiced",FALSE);
+
+      // [WHEN] Einkaufslieferung stornieren
+      UndoPurchaseReceiptLine_LC.SetHideDialog(TRUE);
+      UndoPurchaseReceiptLine_LC.RUN(PurchRcptLine_LT);
+
+      // [THEN] Einkaufslieferung muss storniert sein
+    END;
+
+    [Test]
+    PROCEDURE CreatePurchaseOrderWithItemWithAdvText@5079211();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      AdvancedTextMgtHeader_LT@5079204 : Record 5232600;
+      AdvancedTextMgtLine_LT@5079203 : Record 5232601;
+    BEGIN
+      // beterna SKe 23.09.2019
+      // [FEATURE] [Purchase] [AdvText]
+      // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Check if texts are copied to purchase order.
+
+      Initialize;
+
+      // [GIVEN] Create purchase order for items with adv text
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [WHEN] Loop through sales lines
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        // [THEN] Adv text must be copied to purchase line
+        AdvancedTextMgtHeader_LT.RESET;
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 1", '1');
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 2", PurchaseLine_LT."Document No.");
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
+        AdvancedTextMgtHeader_LT.FINDFIRST;
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE CreatePurchaseOrderWithItemWithAdvTextAndDeletePurchLine@5079216();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      AdvancedTextMgtHeader_LT@5079204 : Record 5232600;
+      AdvancedTextMgtLine_LT@5079203 : Record 5232601;
+    BEGIN
+      // beterna SKe 23.09.2019
+      // [FEATURE] [Purchase] [AdvText]
+      // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Delete purchase line and check if adv text gets deleted.
+
+      Initialize;
+
+      // [GIVEN] Create purchase order for items with adv text
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [GIVEN] Adv texts must be copied to purchase lines
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        AdvancedTextMgtHeader_LT.RESET;
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 1", '1');
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 2", PurchaseLine_LT."Document No.");
+        AdvancedTextMgtHeader_LT.SETRANGE("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
+        AdvancedTextMgtHeader_LT.FINDFIRST;
+      UNTIL PurchaseLine_LT.NEXT = 0;
+
+      // [WHEN] Delete purchase line
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.DELETEALL(TRUE);
+
+      // [THEN] Adv text must be deleted
+      AdvancedTextMgtHeader_LT.RESET;
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 1", '1');
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 2", PurchaseLine_LT."Document No.");
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
+      IF AdvancedTextMgtHeader_LT.FINDFIRST THEN
+        ERROR('AdvancedTextMgtHeader not deleted.');
+    END;
+
+    [Test]
+    PROCEDURE CreatePurchaseOrderWithItemWithAdvTextAndUpdatePurchLine@5079221();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      AdvancedTextMgtHeader_LT@5079204 : Record 5232600;
+      AdvancedTextMgtLine_LT@5079203 : Record 5232601;
+      ItemVariant_LT@5079205 : Record 5401;
+      Item_LT@5079206 : Record 27;
+    BEGIN
+      // beterna SKe 23.09.2019
+      // [FEATURE] [Purchase] [AdvText]
+      // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Update purchase line with new item.
+
+      Initialize;
+
+      // [GIVEN] Create purchase order for items with adv text
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code,'');
+
+      // [GIVEN] Create new item without Adv Texts
+      LibraryInventoryFN_GC.CreateItemFN(Item_LT, ItemVariant_LT);
+
+      // [WHEN] Find first sales line and change item no.
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDFIRST;
+      PurchaseLine_LT.VALIDATE("No.", Item_LT."No.");
+      PurchaseLine_LT.MODIFY(TRUE);
+
+      // [THEN] Adv text for sales line must be deleted because new item has no adv. text
+      AdvancedTextMgtHeader_LT.RESET;
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 1", '1');
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 2", PurchaseLine_LT."Document No.");
+      AdvancedTextMgtHeader_LT.SETRANGE("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
+      IF AdvancedTextMgtHeader_LT.FINDFIRST THEN
+        ERROR('AdvancedTextMgtHeader not deleted.');
+    END;
+
+    [Test]
+    PROCEDURE CheckGetPurchPrice_FN@5079215();
+    VAR
+      PurchPriceCalcFunctions_LC@5079202 : Codeunit 5232575;
+      ItemVariant_LT@5079201 : Record 5401;
+      Item_LT@5079200 : Record 27;
+      Vendor_LT@5079203 : Record 23;
+      PurchaseLine_LT@5079204 : Record 39;
+      PurchasePrice_LT@5079205 : Record 7012;
+    BEGIN
+      // beterna SKe 30.09.2019
+      // [SCENARIO] Check fashion purchase price finding
+
+      Initialize;
+
+      // [GIVEN] Create item
+      LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
+
+      // [GIVEN] Create vendor
+      LibraryPurchase_GC.CreateVendor(Vendor_LT);
+
+      // [GIVEN] Create purchase price for item and vendor
+      LibraryCosting_GC.CreatePurchasePrice(PurchasePrice_LT,Vendor_LT."No.",Item_LT."No.",WORKDATE,'','','',0);
+      PurchasePrice_LT."Direct Unit Cost" := Item_LT."Unit Cost";
+      PurchasePrice_LT.MODIFY;
+
+      // [WHEN] Execute GetPurchPrice_FN()
+      PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchaseLine_LT,Vendor_LT."No.",Item_LT."No.",ItemVariant_LT,'',WORKDATE,'','');
+
+      // [THEN] Purchase price equals purchase price on item
+      Assert_GC.AreEqual(Item_LT."Unit Cost",PurchaseLine_LT."Direct Unit Cost",'Unit Prices not equal');
+    END;
+
+    [Test]
+    PROCEDURE SetPurchRcptLineQtyInInvoice_FN@5079212();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      PurchaseHeader2_LT@5079206 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 23.09.2019
+      // [FEATURE] [Purchase] [Invoice]
+      // [SCENARIO] Create purchase invoice for purchase receipt and check "Quantity in Invoice"
+
+      Initialize;
+
+      // [GIVEN] Create purchase order and receive
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [WHEN] Create new purchase invoice and add all purchase receipt lines
+      LibraryPurchaseFN_GC.InvoicePostedPurchaseOrder_FN(PurchaseHeader2_LT,PurchaseHeader_LT);
+
+      // [THEN] Purchase receipt lines are complete in purchase invoice
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        PurchRcptLine_LT.RESET;
+        PurchRcptLine_LT.SETRANGE("Order No.", PurchaseLine_LT."Document No.");
+        PurchRcptLine_LT.SETRANGE("Order Line No.", PurchaseLine_LT."Line No.");
+        PurchRcptLine_LT.FINDFIRST;
+        PurchRcptLine_LT.TESTFIELD("Complete in Invoice", TRUE);
+        PurchRcptLine_LT.TESTFIELD("Quantity in Invoice", PurchaseLine_LT.Quantity);
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE UpdatePurchRcptLineQtyInInvoice_FN@5079214();
+    VAR
+      PurchaseHeader_LT@5079200 : Record 38;
+      PurchaseHeader2_LT@5079206 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079202 : Record 39;
+      PurchRcptLine_LT@5079205 : Record 121;
+      PurchaseLineCount_L@5079203 : Integer;
+      PostedDocumentNo_L@5079204 : Code[20];
+    BEGIN
+      // beterna SKe 23.09.2019
+      // [FEATURE] [Purchase] [Invoice]
+      // [SCENARIO] Create purchase invoice for purchase receipt. Delete sales line and check "Quantity in Invoice" on sales shipment line.
+
+      Initialize;
+
+      // [GIVEN] Create purchase order and receive
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [GIVEN] Create new purchase invoice and add all purchase receipt lines
+      LibraryPurchaseFN_GC.InvoicePostedPurchaseOrder_FN(PurchaseHeader2_LT,PurchaseHeader_LT);
+
+      // [WHEN] Delete first purchase line (invoice)
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Order No.", PurchaseHeader_LT."No.");
+      PurchRcptLine_LT.SETRANGE("Order Line No.", 10000);
+      PurchRcptLine_LT.FINDFIRST;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader2_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader2_LT."No.");
+      PurchaseLine_LT.SETRANGE("Receipt No.", PurchRcptLine_LT."Document No.");
+      PurchaseLine_LT.SETRANGE("Receipt Line No.", PurchRcptLine_LT."Line No.");
+      PurchaseLine_LT.FINDFIRST;
+      PurchaseLine_LT.DELETE(TRUE);
+
+      // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
+      PurchRcptLine_LT.RESET;
+      PurchRcptLine_LT.SETRANGE("Order No.", PurchaseHeader_LT."No.");
+      PurchRcptLine_LT.SETRANGE("Order Line No.", 10000);
+      PurchRcptLine_LT.FINDFIRST;
+      PurchRcptLine_LT.TESTFIELD("Complete in Invoice", FALSE);
+      PurchRcptLine_LT.TESTFIELD("Quantity in Invoice", 0);
+    END;
+
+    [Test]
+    PROCEDURE SetReturnShipmentLineQtyInCrMemo_FN@5079217();
+    VAR
+      PurchaseHeader_LT@5079203 : Record 38;
+      PurchaseHeader2_LT@5079202 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079204 : Record 39;
+      ReturnShipmentLine_LT@5079205 : Record 6651;
+      PostedDocumentNo_L@5079200 : Code[20];
+    BEGIN
+      // beterna SKe 01.10.2019
+      // [FEATURE] [Purchase] [Credit Memo]
+      // [SCENARIO] Create purchase credit memo for return shipment and check "Quantity in Cr. Memo"
+
+      // [GIVEN] Create purchase return order and ship
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [GIVEN] Create new purchase credit memo and add all return shipment lines
+      LibraryPurchaseFN_GC.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+
+      // [WHEN] Delete first purchase line (credit memo)
+      ReturnShipmentLine_LT.RESET;
+      ReturnShipmentLine_LT.SETRANGE("Return Order No.",PurchaseHeader_LT."No.");
+      ReturnShipmentLine_LT.SETRANGE("Return Order Line No.", 10000);
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader2_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader2_LT."No.");
+      PurchaseLine_LT.SETRANGE("Return Shipment No.", ReturnShipmentLine_LT."Document No.");
+      PurchaseLine_LT.SETRANGE("Return Shipment Line No.", ReturnShipmentLine_LT."Line No.");
+      PurchaseLine_LT.FINDFIRST;
+      PurchaseLine_LT.DELETE(TRUE);
+
+      // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
+      ReturnShipmentLine_LT.RESET;
+      ReturnShipmentLine_LT.SETRANGE("Return Order No.",PurchaseHeader_LT."No.");
+      ReturnShipmentLine_LT.SETRANGE("Return Order Line No.", 10000);
+      ReturnShipmentLine_LT.FINDFIRST;
+      ReturnShipmentLine_LT.TESTFIELD("Complete in Cr. Memo", FALSE);
+      ReturnShipmentLine_LT.TESTFIELD("Quantity in Cr. Memo", 0);
+    END;
+
+    [Test]
+    PROCEDURE UpdateReturnShipmentLineQtyInCrMemo_FN@5079223();
+    VAR
+      PurchaseHeader_LT@5079203 : Record 38;
+      PurchaseHeader2_LT@5079202 : Record 38;
+      Location_LT@5079201 : Record 14;
+      PurchaseLine_LT@5079204 : Record 39;
+      ReturnShipmentLine_LT@5079205 : Record 6651;
+      PostedDocumentNo_L@5079200 : Code[20];
+    BEGIN
+      // beterna SKe 01.10.2019
+      // [FEATURE] [Purchase] [Credit Memo]
+      // [SCENARIO] Create purchase credit memo for return shipment and check "Quantity in Cr. Memo"
+
+      // [GIVEN] Create purchase return order and ship
+      LibraryWarehouse_GC.CreateLocationWMS(Location_LT,FALSE,FALSE,FALSE,FALSE,FALSE);
+      LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code,'');
+      PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT,TRUE,FALSE);
+
+      // [WHEN] Create new purchase credit memo and add all return shipment lines
+      LibraryPurchaseFN_GC.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+
+      // [THEN] Return receipt lines are complete in purchase credit memo
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.FINDSET;
+      REPEAT
+        ReturnShipmentLine_LT.RESET;
+        ReturnShipmentLine_LT.SETRANGE("Return Order No.",PurchaseLine_LT."Document No.");
+        ReturnShipmentLine_LT.SETRANGE("Return Order Line No.", PurchaseLine_LT."Line No.");
+        ReturnShipmentLine_LT.FINDFIRST;
+        ReturnShipmentLine_LT.TESTFIELD("Complete in Cr. Memo",TRUE);
+        ReturnShipmentLine_LT.TESTFIELD("Quantity in Cr. Memo", PurchaseLine_LT.Quantity);
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    [PageHandler]
+    PROCEDURE PurchInvoicesPageHandler@5079235(VAR PurchaseInvoices@5079200 : TestPage 9308);
+    BEGIN
+      // beterna SKe 14.06.2019
+      // Handler Einkaufsrechnung
+      PurchaseInvoices.CLOSE;
+    END;
+
+    [External]
+    PROCEDURE ReceiveWarehouseDocument_FN@20(DocumentNo_P@1000 : Code[20];LineNo_P@5079202 : Integer;CreateInvoice_P@5079201 : Boolean);
+    VAR
+      WarehouseReceiptLine_LT@1002 : Record 7317;
+      WhsePostReceiptFN_LC@5079200 : Codeunit 5138666;
+    BEGIN
+      // beterna SKe 06.06.2019
+      // WE buchen mit FN Buchungsfunktion
+      WarehouseReceiptLine_LT.RESET;
+      WarehouseReceiptLine_LT.SETRANGE("Source No.",DocumentNo_P);
+      IF LineNo_P > 0 THEN
+        WarehouseReceiptLine_LT.SETRANGE("Source Line No.",LineNo_P);
+      WarehouseReceiptLine_LT.FINDFIRST;
+      WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
+      WhsePostReceiptFN_LC.RUN(WarehouseReceiptLine_LT);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@2(DocumentNo@1000 : Code[20];Amount@1001 : Decimal);
+    VAR
+      GLEntry@1002 : Record 17;
+      GeneralLedgerSetup@1004 : Record 98;
+      TotalGLAmount@1003 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("Document Type",GLEntry."Document Type"::Invoice);
+      GLEntry.SETFILTER(Amount,'>0');
+      GLEntry.FINDSET;
+      REPEAT
+        TotalGLAmount += GLEntry.Amount;
+      UNTIL GLEntry.NEXT = 0;
+      Assert_GC.AreNearlyEqual(
+        Amount,TotalGLAmount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountError,GLEntry.FIELDCAPTION(Amount),Amount,GLEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyVendorLedgerEntry@11(DocumentNo@1001 : Code[20];Amount@1000 : Decimal);
+    VAR
+      VendorLedgerEntry@1002 : Record 25;
+      GeneralLedgerSetup@1003 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      VendorLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      VendorLedgerEntry.SETRANGE("Document Type",VendorLedgerEntry."Document Type"::Invoice);
+      VendorLedgerEntry.FINDFIRST;
+      VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
+      Assert_GC.AreNearlyEqual(
+        Amount,ABS(VendorLedgerEntry."Amount (LCY)"),GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountError,VendorLedgerEntry.FIELDCAPTION("Amount (LCY)"),Amount,VendorLedgerEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyValueEntry@15(DocumentNo@1001 : Code[20];Amount@1000 : Decimal);
+    VAR
+      GeneralLedgerSetup@1003 : Record 98;
+      ValueEntry@1002 : Record 5802;
+      PurchaseAmount@1004 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      ValueEntry.SETRANGE("Document No.",DocumentNo);
+      ValueEntry.FINDSET;
+      REPEAT
+        PurchaseAmount += ValueEntry."Purchase Amount (Actual)";
+      UNTIL ValueEntry.NEXT = 0;
+      Assert_GC.AreNearlyEqual(
+        Amount,PurchaseAmount,GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountError,ValueEntry.FIELDCAPTION("Purchase Amount (Actual)"),Amount,ValueEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntry@7(DocumentNo@1001 : Code[20];Amount@1000 : Decimal);
+    VAR
+      GeneralLedgerSetup@1003 : Record 98;
+      VATEntry@1002 : Record 254;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      VATEntry.SETRANGE("Document No.",DocumentNo);
+      VATEntry.SETRANGE("Document Type",VATEntry."Document Type"::Invoice);
+      VATEntry.FINDFIRST;
+      Assert_GC.AreNearlyEqual(
+        Amount,ABS(VATEntry.Base + VATEntry.Amount),GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountError,VATEntry.FIELDCAPTION(Amount),Amount,VATEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      LibraryERMCountryData@1001 : Codeunit 131305;
+      FashionSetupMgt_LC@5079200 : Codeunit 5138672;
+    BEGIN
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyVendorAddressNotificationId);
+      PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+
+      // FN Standardeinrichtung aktivieren
+      FashionSetupMgt_LC.EnableDefaultFNChecks;
+
+      // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+      FashionSetupMgt_LC.DeleteItemJournalLines;
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      isInitialized := TRUE;
+      COMMIT;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 04.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

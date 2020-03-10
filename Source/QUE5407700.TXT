@@ -1,0 +1,83 @@
+﻿OBJECT Query 5407700 Purchase Order Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EK-Bestellliste;
+               ENU=Purchase Order Search];
+  }
+  ELEMENTS
+  {
+    { 71500;   ;DataItem;                    ;
+               DataItemTable=Table38 }
+
+    { 71501;1  ;Filter  ;DocumentType_Filter ;
+               DataSource=Document Type }
+
+    { 71502;1  ;Filter  ;No_Filter           ;
+               DataSource=No. }
+
+    { 71503;1  ;Filter  ;VendorOrderNo_Filter;
+               DataSource=Vendor Order No. }
+
+    { 71516;1  ;Filter  ;BuyFromVendorNo_Filter;
+               DataSource=Buy-from Vendor No. }
+
+    { 71518;1  ;Filter  ;OrderDate_Filter    ;
+               DataSource=Order Date }
+
+    { 71504;1  ;Column  ;No                  ;
+               DataSource=No. }
+
+    { 71505;1  ;Column  ;BuyFromVendorNo     ;
+               DataSource=Buy-from Vendor No. }
+
+    { 71506;1  ;Column  ;VendorOrderNo       ;
+               DataSource=Vendor Order No. }
+
+    { 71507;1  ;DataItem;                    ;
+               DataItemTable=Table39;
+               DataItemLink=Document Type=Purchase_Header."Document Type",
+                            Document No.=Purchase_Header."No." }
+
+    { 71508;2  ;Filter  ;ItemNo_Filter       ;
+               DataSource=No. }
+
+    { 71509;2  ;Filter  ;VariantCode_Filter  ;
+               DataSource=Variant Code }
+
+    { 71510;2  ;Filter  ;LocationCode_Filter ;
+               DataSource=Location Code }
+
+    { 71517;2  ;Filter  ;OutstandingQuantity_Filter;
+               DataSource=Outstanding Quantity }
+
+    { 71511;2  ;Column  ;LineNo              ;
+               DataSource=Line No. }
+
+    { 71512;2  ;Column  ;ItemNo              ;
+               DataSource=No. }
+
+    { 71513;2  ;Column  ;LocationCode        ;
+               DataSource=Location Code }
+
+    { 71514;2  ;Column  ;VariantCode         ;
+               DataSource=Variant Code }
+
+    { 71515;2  ;Column  ;Quantity            ;
+               DataSource=Quantity }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

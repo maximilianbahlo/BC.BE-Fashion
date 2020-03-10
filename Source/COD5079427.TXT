@@ -1,0 +1,29 @@
+﻿OBJECT Codeunit 5079427 Release Sales Document FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.06.19;
+    Time=10:13:30;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=36;
+    OnRun=VAR
+            ReleaseSalesDocument_LC@5079200 : Codeunit 414;
+          BEGIN
+            ReleaseSalesDocument_LC.PerformManualRelease(Rec);
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna SKe 27.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

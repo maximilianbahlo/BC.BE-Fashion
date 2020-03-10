@@ -1,0 +1,79 @@
+﻿OBJECT Page 5138655 Scenario Dimension
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Szenariodimension;
+               ENU=Scenario Dimension];
+    SourceTable=Table5138657;
+    PageType=ListPart;
+    OnInit=BEGIN
+             CodeEditable := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       OnAfterGetCurrRecord;
+                     END;
+
+    OnNewRecord=BEGIN
+                  OnAfterGetCurrRecord;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Scenario Code";
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Code;
+                Editable=CodeEditable }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Table No.";
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                DrillDown=No;
+                SourceExpr=Lines;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ForcedDocNo_G@1117300005 : Code[10];
+      CodeEditable@19001698 : Boolean INDATASET;
+
+    PROCEDURE UpdateSubform1@1117300000();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE OnAfterGetCurrRecord@19077479();
+    BEGIN
+      xRec := Rec;
+      CodeEditable := NOT Dateline;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
