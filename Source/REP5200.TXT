@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Mitarbeiterbeschriftungen;
                ENU=Employee Labels];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#BasicHR;
     UsageCategory=ReportsAndAnalysis;
   }
   DATASET
@@ -188,6 +188,7 @@
       ColumnNo@1007 : Integer;
       i@1008 : Integer;
 
+    [External]
     PROCEDURE InitializeRequest@1(AddrFormatFrom@1001 : Option;LabelFormatFrom@1000 : Option);
     BEGIN
       AddrFormat := AddrFormatFrom;

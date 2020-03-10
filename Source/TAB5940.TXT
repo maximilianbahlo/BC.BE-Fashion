@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
 
     OnRename=BEGIN
                IF "No." <> xRec."No." THEN BEGIN
+                 DimMgt.RenameDefaultDim(DATABASE::"Service Item",xRec."No.","No.");
                  ServLogMgt.ServItemNoChange(Rec,xRec);
                  ServContractLine.RESET;
                  ServContractLine.SETCURRENTKEY("Service Item No.","Contract Status");
@@ -151,7 +152,7 @@
 
                                                    CaptionML=[DEU=Serviceartikelgruppencode;
                                                               ENU=Service Item Group Code] }
-    { 4   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 4   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
                                                                   "Search Description" := Description;
                                                               END;
@@ -179,7 +180,9 @@
                                                                     ENU=Low,Medium,High];
                                                    OptionString=Low,Medium,High }
     { 8   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF "Customer No." <> xRec."Customer No." THEN BEGIN
                                                                   IF CheckifActiveServContLineExist THEN
                                                                     ERROR(
@@ -187,9 +190,8 @@
                                                                       FIELDCAPTION("Customer No."),"Customer No.",TABLECAPTION,"No.");
                                                                   ServItemLinesExistErr(FIELDCAPTION("Customer No."));
                                                                   IF ServLedgEntryExist THEN
-                                                                    IF NOT CONFIRM(
-                                                                         Text017,
-                                                                         FALSE,TABLECAPTION,FIELDCAPTION("Customer No."))
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text017,TABLECAPTION,FIELDCAPTION("Customer No.")),TRUE)
                                                                     THEN BEGIN
                                                                       "Customer No." := xRec."Customer No.";
                                                                       EXIT;
@@ -208,7 +210,9 @@
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.] }
     { 9   ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF "Ship-to Code" <> xRec."Ship-to Code" THEN BEGIN
                                                                   IF CheckifActiveServContLineExist THEN
                                                                     ERROR(
@@ -216,9 +220,8 @@
                                                                       FIELDCAPTION("Ship-to Code"),"Ship-to Code",TABLECAPTION,"No.");
                                                                   ServItemLinesExistErr(FIELDCAPTION("Ship-to Code"));
                                                                   IF ServLedgEntryExist THEN
-                                                                    IF NOT CONFIRM(
-                                                                         Text017,
-                                                                         FALSE,TABLECAPTION,FIELDCAPTION("Customer No."))
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text017,TABLECAPTION,FIELDCAPTION("Customer No.")),TRUE)
                                                                     THEN BEGIN
                                                                       "Ship-to Code" := xRec."Ship-to Code";
                                                                       EXIT;
@@ -230,15 +233,17 @@
                                                    CaptionML=[DEU=Lief. an Code;
                                                               ENU=Ship-to Code] }
     { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF "Item No." <> xRec."Item No." THEN BEGIN
                                                                   IF "Item No." <> '' THEN BEGIN
                                                                     CALCFIELDS("Service Item Components");
                                                                     IF "Service Item Components" THEN
-                                                                      IF NOT CONFIRM(
-                                                                           Text005 +
-                                                                           Text006,FALSE,
-                                                                           FIELDCAPTION("Item No."),FIELDCAPTION("Service Item Components"))
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
+                                                                           STRSUBSTNO(
+                                                                             ChangeItemQst,FIELDCAPTION("Item No."),
+                                                                             FIELDCAPTION("Service Item Components")),TRUE)
                                                                       THEN BEGIN
                                                                         "Item No." := xRec."Item No.";
                                                                         EXIT;
@@ -484,23 +489,22 @@
     { 33  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 34  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Code20 -> Code35 }
+    { 34  ;   ;Vendor Item No.     ;Code20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 47  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
-    { 48  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+    { 48  ;   ;Item Description    ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
                                                    CaptionML=[DEU=Artikelbeschreibung;
                                                               ENU=Item Description];
                                                    Editable=No }
-    { 49  ;   ;Name                ;Text50        ;FieldClass=FlowField;
+    { 49  ;   ;Name                ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    Editable=No }
-    { 50  ;   ;Address             ;Text50        ;FieldClass=FlowField;
+    { 50  ;   ;Address             ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Address WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Adresse;
                                                               ENU=Address];
@@ -522,7 +526,7 @@
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City];
                                                    Editable=No }
-    { 54  ;   ;Contact             ;Text50        ;FieldClass=FlowField;
+    { 54  ;   ;Contact             ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Contact WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Kontakt;
                                                               ENU=Contact];
@@ -533,13 +537,13 @@
                                                    CaptionML=[DEU=Telefonnr.;
                                                               ENU=Phone No.];
                                                    Editable=No }
-    { 56  ;   ;Ship-to Name        ;Text50        ;FieldClass=FlowField;
+    { 56  ;   ;Ship-to Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".Name WHERE (Customer No.=FIELD(Customer No.),
                                                                                                     Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name];
                                                    Editable=No }
-    { 57  ;   ;Ship-to Address     ;Text50        ;FieldClass=FlowField;
+    { 57  ;   ;Ship-to Address     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".Address WHERE (Customer No.=FIELD(Customer No.),
                                                                                                        Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Adresse;
@@ -565,7 +569,7 @@
                                                    CaptionML=[DEU=Lief. an Ort;
                                                               ENU=Ship-to City];
                                                    Editable=No }
-    { 61  ;   ;Ship-to Contact     ;Text50        ;FieldClass=FlowField;
+    { 61  ;   ;Ship-to Contact     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".Contact WHERE (Customer No.=FIELD(Customer No.),
                                                                                                        Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Kontakt;
@@ -662,12 +666,12 @@
                                                               ENU=Cost Used];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 71  ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+    { 71  ;   ;Vendor Name         ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
                                                    CaptionML=[DEU=Kreditorenname;
                                                               ENU=Vendor Name];
                                                    Editable=No }
-    { 72  ;   ;Vendor Item Name    ;Text50        ;CaptionML=[DEU=Kred.-Artikelbeschreibung;
+    { 72  ;   ;Vendor Item Name    ;Text100       ;CaptionML=[DEU=Kred.-Artikelbeschreibung;
                                                               ENU=Vendor Item Name] }
     { 73  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Service Comment Line" WHERE (Table Name=CONST(Service Item),
@@ -771,7 +775,7 @@
                                                               ENU=Prepaid Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 88  ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 88  ;   ;Search Description  ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Description] }
     { 89  ;   ;Service Contracts   ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Service Contract Line" WHERE (Service Item No.=FIELD(No.)));
@@ -842,11 +846,8 @@
       Text002@1002 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da er in einem oder mehreren Verträgen vorhanden ist.;ENU=You cannot delete %1 %2, because it belongs to one or more contracts.';
       Text003@1003 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 already exists in %3 %4.';
       Text004@1004 : TextConst 'DEU=Sie können %1 %2 nicht ändern, da der %3 %4 in einem oder mehreren Verträgen vorhanden ist.;ENU=You cannot change %1 %2 because the %3 %4 belongs to one or more contracts.';
-      Text005@1005 : TextConst 'DEU=Wenn Sie die %1 ändern, werden vorhandene %2 in den %2 gelöscht.\\;ENU=Changing the %1 will delete the existing %2 on the %2 list.\\';
-      Text006@1006 : TextConst 'DEU=Möchten Sie %1 ändern?;ENU=Do you want to change the %1?';
       Text007@1007 : TextConst 'DEU=%1 kann nicht nach %2 liegen.;ENU=%1 cannot be later than %2.';
-      Text014@1014 : TextConst 'DEU=Sie haben %1 für den Serviceartikel geändert. Die zugehörigen Serviceaufträge/-angebote wurden jedoch nicht geändert.\;ENU=You have changed %1 on the service item, but it has not been changed on the associated service orders/quotes.\';
-      Text015@1015 : TextConst 'DEU=Sie müssen sie manuell aktualisieren.;ENU=You must update them manually.';
+      FieldUpdateConfirmQst@1014 : TextConst '@@@="%1 = field name";DEU=Sie haben %1 für den Serviceartikel geändert. Die zugehörigen Serviceaufträge/-angebote wurden jedoch nicht geändert.\Sie müssen sie manuell aktualisieren.;ENU=You have changed %1 on the service item, but it has not been changed on the associated service orders/quotes.\You must update them manually.';
       ServMgtSetup@1016 : Record 5911;
       ServItem@1017 : Record 5940;
       ServItemGr@1018 : Record 5904;
@@ -869,6 +870,7 @@
       CancelResSkillChanges@1035 : Boolean;
       CancelResSkillAssignment@1036 : Boolean;
       ChgCustomerErr@1010 : TextConst '@@@="%1 - Field Caption; %2 - Service Order No.;%3 - Serice Line No.;%4 - Service Item No.;%5 - Serial No.;%6 - Customer No.;%7 - Ship to Code.";DEU=Sie können %1 im Serviceartikel aufgrund folgender ausstehender Serviceauftragszeile nicht ändern:\\ Auftrag %2, Zeile %3, Nummer des Serviceartikels %4, Seriennummer %5, Debitor %6, Lief. an Code %7.;ENU=You cannot change the %1 in the service item because of the following outstanding service order line:\\ Order %2, line %3, service item number %4, serial number %5, customer %6, ship-to code %7.';
+      ChangeItemQst@1009 : TextConst '@@@=%1 - Field Caption, %2 - Field Caption;DEU=Beim Ändern von %1 wird das vorhandene %2 auf der Liste %2 gelöscht.\\Möchten Sie %1 ändern?;ENU=Changing the %1 will delete the existing %2 on the %2 list.\\Do you want to change the %1?';
 
     [External]
     PROCEDURE AssistEdit@3(OldServItem@1000 : Record 5940) : Boolean;
@@ -894,12 +896,15 @@
     END;
 
     LOCAL PROCEDURE MessageIfServItemLinesExist@8(ChangedFieldName@1000 : Text[100]);
+    VAR
+      MessageText@1001 : Text;
+      ShowMessage@1002 : Boolean;
     BEGIN
-      IF ServItemLinesExist THEN
-        MESSAGE(
-          Text014 +
-          Text015,
-          ChangedFieldName);
+      ShowMessage := ServItemLinesExist;
+      MessageText := STRSUBSTNO(FieldUpdateConfirmQst,ChangedFieldName);
+      OnBeforeMessageIfServItemLinesExist(Rec,ChangedFieldName,MessageText,ShowMessage);
+      IF ShowMessage THEN
+        MESSAGE(MessageText);
     END;
 
     LOCAL PROCEDURE DeleteServItemComponents@6();
@@ -979,6 +984,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssignItemValues@9(VAR ServiceItem@1000 : Record 5940;VAR xServiceItem@1001 : Record 5940;Item@1002 : Record 27;CurrFieldNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMessageIfServItemLinesExist@11(ServiceItem@1000 : Record 5940;ChangedFieldName@1001 : Text[100];VAR MessageText@1002 : Text;VAR ShowMessage@1003 : Boolean);
     BEGIN
     END;
 

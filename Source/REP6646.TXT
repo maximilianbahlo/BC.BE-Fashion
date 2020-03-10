@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -49,6 +51,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Return Receipt Header");
+                              END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
 
@@ -498,9 +504,9 @@
       FormatAddr@1010 : Codeunit 365;
       FormatDocument@1035 : Codeunit 368;
       SegManagement@1028 : Codeunit 5051;
-      CustAddr@1011 : ARRAY [8] OF Text[50];
-      ShipToAddr@1012 : ARRAY [8] OF Text[50];
-      CompanyAddr@1013 : ARRAY [8] OF Text[50];
+      CustAddr@1011 : ARRAY [8] OF Text[100];
+      ShipToAddr@1012 : ARRAY [8] OF Text[100];
+      CompanyAddr@1013 : ARRAY [8] OF Text[100];
       SalesPersonText@1014 : Text[20];
       ReferenceText@1015 : Text[80];
       CopyText@1016 : Text[30];
@@ -531,6 +537,7 @@
       LineDimensionsCaptionLbl@3801 : TextConst 'DEU=Zeilendimensionen;ENU=Line Dimensions';
       BilltoAddressCaptionLbl@4097 : TextConst 'DEU=Rech. an Adresse;ENU=Bill-to Address';
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(20) <> '';
@@ -557,6 +564,16 @@
 
         ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@2();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@5(VAR ReturnReceiptHeader@1000 : Record 6660);
+    BEGIN
     END;
 
     BEGIN

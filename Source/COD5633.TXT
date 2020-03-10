@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,8 +52,6 @@
       NoOfPostingNoSeries@1031 : Integer;
       PostingNoSeriesNo@1032 : Integer;
       PreviewMode@1014 : Boolean;
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
 
     LOCAL PROCEDURE Code@1();
     VAR
@@ -156,15 +154,16 @@
             FAJnlLine3.RESET;
             FAJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
             FAJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF NOT FAJnlLine3.FINDLAST THEN
-              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-                FAJnlBatch.GET("Journal Template Name","Journal Batch Name");
-                FAJnlBatch.DELETE;
-                FAJnlSetup.IncFAJnlBatchName(FAJnlBatch);
-                FAJnlBatch.Name := INCSTR("Journal Batch Name");
-                IF FAJnlBatch.INSERT THEN;
-                "Journal Batch Name" := FAJnlBatch.Name;
-              END;
+            IF FAJnlTemplate."Increment Batch Name" THEN
+              IF NOT FAJnlLine3.FINDLAST THEN
+                IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                  FAJnlBatch.GET("Journal Template Name","Journal Batch Name");
+                  FAJnlBatch.DELETE;
+                  FAJnlSetup.IncFAJnlBatchName(FAJnlBatch);
+                  FAJnlBatch.Name := INCSTR("Journal Batch Name");
+                  IF FAJnlBatch.INSERT THEN;
+                  "Journal Batch Name" := FAJnlBatch.Name;
+                END;
 
             FAJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
             IF (FAJnlBatch."No. Series" = '') AND NOT FAJnlLine3.FINDLAST THEN BEGIN
@@ -185,9 +184,8 @@
             NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
           UNTIL NoSeries.NEXT = 0;
 
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PostFADuplicateFromRegister(FAReg."No.",FALSE);
-        // gbedv FA -------------------------------------------------- BEGIN
+        OnBeforeCommit(FARegNo);
+
         IF PreviewMode THEN
           GenJnlPostPreview.ThrowError;
 
@@ -309,16 +307,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCommit@5(FARegNo@1000 : Integer);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

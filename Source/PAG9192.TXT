@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -219,9 +219,9 @@
                 GroupType=Group }
 
     { 30  ;3   ;Group     ;
-                CaptionML=[DEU=Fügt Benutzer zum neuen Mandanten hinzu oder entfernt sie.;
-                           ENU=Add users to or remove users from the new company.];
-                GroupType=Group }
+                GroupType=Group;
+                InstructionalTextML=[DEU=Fügt Benutzer zum neuen Mandanten hinzu oder entfernt sie.;
+                                     ENU=Add users to or remove users from the new company.] }
 
     { 29  ;4   ;Field     ;
                 Name=ManageUserLabel;
@@ -300,7 +300,7 @@
       MediaResourcesDone@1029 : Record 2000000182;
       TempUser@1033 : TEMPORARY Record 2000000120;
       AssistedCompanySetup@1021 : Codeunit 1800;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       Step@1002 : 'Start,Creation,Add Users,Finish';
       TopBannerVisible@1003 : Boolean;
       FirstStepVisible@1004 : Boolean;

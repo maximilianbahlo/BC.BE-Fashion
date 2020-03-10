@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -37,12 +37,6 @@
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
                DataItemTableView=SORTING(Vendor Posting Group);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 PeriodBeginBalance,PeriodDebitAmt,PeriodCreditAmt,YTDBeginBalance,
-                                 YTDDebitAmt,YTDCreditAmt,YTDTotal);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CalcAmounts(
                                     PeriodStartDate,PeriodEndDate,

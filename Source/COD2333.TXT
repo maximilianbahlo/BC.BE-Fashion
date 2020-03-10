@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,12 +18,13 @@
       InvDisplayDataTxt@1003 : TextConst '@@@={Locked};DEU="display/invoicing/?puid=%1";ENU="display/invoicing/?puid=%1"';
       InvRenderDataTxt@1004 : TextConst '@@@={Locked};DEU="render/invoicing/?culture=%1&puid=%2";ENU="render/invoicing/?culture=%1&puid=%2"';
       NetPromoterScoreMgt@1005 : Codeunit 1432;
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
       InvDeviceRenderDataTxt@1001 : TextConst '@@@={Locked};DEU="render/invoicing/?culture=%1&puid=%2&client=%3";ENU="render/invoicing/?culture=%1&puid=%2&client=%3"';
       UniversalWindowsPlatformTxt@1002 : TextConst '@@@={Locked};DEU=wp;ENU=wp';
       NpsCategoryLbl@1009 : TextConst '@@@={Locked};DEU=AL NPS Prompt;ENU=AL NPS Prompt';
       NPSPageTelemetryTxt@1006 : TextConst '@@@={Locked};DEU=NPS prompt is displayed.;ENU=NPS prompt is displayed.';
 
+    [External]
     PROCEDURE ShowNpsDialog@1() : Boolean;
     VAR
       NetPromoterScoreSetup@1002 : Record 1432;
@@ -73,6 +74,7 @@
       EXIT(Display);
     END;
 
+    [External]
     PROCEDURE TestInvConnection@5(BaseUrl@1001 : Text;VAR Response@1000 : Text;VAR ErrorMessage@1002 : Text) : Boolean;
     VAR
       TestUrl@1003 : Text;
@@ -85,6 +87,7 @@
       EXIT(Success);
     END;
 
+    [External]
     PROCEDURE GetInvDisplayUrl@12() : Text;
     VAR
       Data@1001 : Text;
@@ -97,6 +100,7 @@
       EXIT(FullUrl);
     END;
 
+    [External]
     PROCEDURE GetInvRenderUrl@13() : Text;
     VAR
       Data@1002 : Text;
@@ -109,6 +113,7 @@
       EXIT(FullUrl);
     END;
 
+    [External]
     PROCEDURE GetInvTestUrl@27(BaseUrl@1000 : Text) : Text;
     VAR
       Data@1001 : Text;

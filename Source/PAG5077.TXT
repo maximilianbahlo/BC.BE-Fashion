@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -386,7 +386,7 @@
       SalesPurchPerson@1007 : Record 13;
       Campaign@1008 : Record 5071;
       Task@1022 : Record 5080;
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
       HTMLContentBodyText@1011 : Text;
       CampaignDescriptionEditable@19061248 : Boolean INDATASET;
       OpportunityDescriptionEditable@19023234 : Boolean INDATASET;

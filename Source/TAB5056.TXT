@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,17 +51,17 @@
                                                    CaptionML=[DEU=Verteilercode;
                                                               ENU=Mailing Group Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 3   ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
                                                    Editable=No }
-    { 4   ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 4   ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact."Company Name" WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
                                                               ENU=Contact Company Name];
                                                    Editable=No }
-    { 5   ;   ;Mailing Group Description;Text50   ;FieldClass=FlowField;
+    { 5   ;   ;Mailing Group Description;Text100  ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Mailing Group".Description WHERE (Code=FIELD(Mailing Group Code)));
                                                    CaptionML=[DEU=Verteilerbeschreibung;
                                                               ENU=Mailing Group Description];

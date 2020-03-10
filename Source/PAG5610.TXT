@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP12.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -40,12 +40,6 @@
                       RunObject=Page 5609;
                       RunPageLink=Depreciation Book Code=FIELD(Code);
                       Image=JournalSetup }
-      { 5483220 ;2   ;Separator  }
-      { 5483221 ;2   ;Action    ;
-                      CaptionML=[DEU=OPplus Anlagen Setup;
-                                 ENU=OPplus FA Setup];
-                      ApplicationArea=#All;
-                      Image=Setup }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 40      ;1   ;ActionGroup;
@@ -377,11 +371,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -391,15 +387,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -69,9 +69,7 @@
       DisposalAmount@1025 : Decimal;
       BookValueEntry@1026 : Boolean;
       NetDisp@1028 : Boolean;
-      "+++OPplus+++"@5483220 : Integer;
-      GlobalFALedgerEntry@5483221 : Record 5601;
-      OPplusTriggerMgt@5483222 : Codeunit 5158001;
+      TemporaryRecordExpectedErr@1008 : TextConst 'DEU=Verwenden Sie einen temporären Datensatz als Parameter für GetBalAccBuffer.;ENU=Use a temporary record as a parameter for GetBalAccBuffer.';
 
     [External]
     PROCEDURE InsertMaintenanceAccNo@5(VAR MaintenanceLedgEntry@1000 : Record 5625);
@@ -112,12 +110,6 @@
 
       DimensionSetIDArr[1] := DimSetID;
 
-      // gbedv FA -------------------------------------------------- BEGIN
-      IF NOT OPplusTriggerMgt.FillAllocationBufferFromFA(GlobalFALedgerEntry,
-        TempFAGLPostBuf,FAPostingType,AllocAmount,TotalAllocAmount,DeprBookCode,PostingGrCode,
-        GlobalDim1Code,GlobalDim2Code,GLAccNo,DimSetID,NextEntryNo,GLEntryNo,NumberOfEntries,
-        AutomaticEntry,Correction,OrgGenJnlLine,NetDisp) THEN
-      // gbedv FA -------------------------------------------------- END
       WITH FAAlloc DO BEGIN
         RESET;
         SETRANGE(Code,PostingGrCode);
@@ -175,9 +167,6 @@
     PROCEDURE InsertBalAcc@9(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       // Called from codeunit 5632
-      // gbedv FA -------------------------------------------------- BEGIN
-      GlobalFALedgerEntry := FALedgEntry;
-      // gbedv FA -------------------------------------------------- END
       WITH FALedgEntry DO
         InsertBufferBalAcc(
           GetPostingType(FALedgEntry),-Amount,"Depreciation Book Code",
@@ -207,19 +196,12 @@
       END;
     END;
 
-    [External]
-    PROCEDURE GetBalAcc@6(GenJnlLine@1000 : Record 81) : Integer;
+    LOCAL PROCEDURE GetBalAccLocal@24(VAR GenJnlLine@1000 : Record 81) : Integer;
     VAR
-      TempGenJnlLine@1003 : TEMPORARY Record 81;
+      TempGenJnlLine@1002 : TEMPORARY Record 81;
+      NonBlankFAPostingType@1003 : Option;
       SkipInsert@1001 : Boolean;
     BEGIN
-      // gbedv FA -------------------------------------------------- BEGIN
-      GlobalFALedgerEntry."FA No." := GenJnlLine."Account No.";
-      IF GenJnlLine."Posting Date" <> 0D THEN
-        GlobalFALedgerEntry."Posting Date" := GenJnlLine."Posting Date"
-      ELSE
-        GlobalFALedgerEntry."Posting Date" := GenJnlLine."FA Posting Date";
-      // gbedv FA -------------------------------------------------- END
       TempFAGLPostBuf.DELETEALL;
       TempGenJnlLine.INIT;
       WITH GenJnlLine DO BEGIN
@@ -235,10 +217,12 @@
         TempGenJnlLine."FA Add.-Currency Factor" := "FA Add.-Currency Factor";
         SkipInsert := FALSE;
         OnGetBalAccAfterSaveGenJnlLineFields(TempGenJnlLine,GenJnlLine,SkipInsert);
-        IF NOT SkipInsert THEN
+        IF NOT SkipInsert THEN BEGIN
+          NonBlankFAPostingType := "FA Posting Type" - 1;
           InsertBufferBalAcc(
-            "FA Posting Type" - 1,-Amount,"Depreciation Book Code",
+            NonBlankFAPostingType,-Amount,"Depreciation Book Code",
             "Posting Group","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Dimension Set ID",FALSE,FALSE);
+        END;
         CalculateNoOfEmptyLines(GenJnlLine,NumberOfEntries);
         "Account Type" := "Account Type"::"G/L Account";
         "Depreciation Book Code" := '';
@@ -261,6 +245,20 @@
       END;
       TempFAGLPostBuf.DELETEALL;
       EXIT(GenJnlLine."Line No.");
+    END;
+
+    [External]
+    PROCEDURE GetBalAccBuffer@22(VAR GenJnlLine@1003 : Record 81) : Integer;
+    BEGIN
+      IF NOT GenJnlLine.ISTEMPORARY THEN
+        ERROR(TemporaryRecordExpectedErr);
+      EXIT(GetBalAccLocal(GenJnlLine));
+    END;
+
+    [External]
+    PROCEDURE GetBalAcc@6(GenJnlLine@1000 : Record 81) : Integer;
+    BEGIN
+      EXIT(GetBalAccLocal(GenJnlLine));
     END;
 
     [External]
@@ -348,9 +346,6 @@
             END;
           FAPostingType::Gain:
             BEGIN
-              // gbedv FA -------------------------------------------------- BEGIN
-              IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(GlobalFALedgerEntry,FAPostingGr,FAPostingType,GLAccNo) THEN
-              // gbedv FA -------------------------------------------------- END
               GLAccNo := GetGainsAccountOnDisposal;
               CALCFIELDS("Allocated Gain %");
               IF "Allocated Gain %" > 100 THEN
@@ -358,9 +353,6 @@
             END;
           FAPostingType::Loss:
             BEGIN
-              // gbedv FA -------------------------------------------------- BEGIN
-              IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(GlobalFALedgerEntry,FAPostingGr,FAPostingType,GLAccNo) THEN
-              // gbedv FA -------------------------------------------------- END
               GLAccNo := GetLossesAccountOnDisposal;
               CALCFIELDS("Allocated Loss %");
               IF "Allocated Loss %" > 100 THEN
@@ -498,9 +490,6 @@
         GLAmount := GainLossAmount
       ELSE
         GLAmount := FADeprBook."Gain/Loss";
-      // gbedv FA -------------------------------------------------- BEGIN
-      OPplusTriggerMgt.GetSalesAccNo(TempFAGLPostBuf,FAPostingGr2);
-      // gbedv FA -------------------------------------------------- END
       IF GLAmount <= 0 THEN
         TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain
       ELSE
@@ -632,15 +621,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

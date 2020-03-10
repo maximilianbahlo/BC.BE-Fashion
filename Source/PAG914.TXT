@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     PopulateAllFields=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Zeile;
+                                ENU=New,Process,Report,Navigate,Line];
     OnAfterGetRecord=BEGIN
                        UpdateAvailWarning;
                      END;
@@ -81,7 +83,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten der Stückliste an, der die Artikel und Ressourcen erforderlich, um den Montageartikel zu montieren erhalten.;
                                  ENU=View or edit the bill of material that specifies which items and resources are required to assemble the assembly item.];
                       ApplicationArea=#Assembly;
+                      Promoted=Yes;
                       Image=BulletList;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowAssemblyList;
                                END;
@@ -132,7 +136,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -146,7 +152,7 @@
                       ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       Image=ItemTrackingLines;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -128,6 +128,7 @@
 
     { 3   ;1   ;Field     ;
                 Name=LastPaymentDate;
+                AccessByPermission=TableData 25=R;
                 CaptionML=[DEU=Letztes Fälligkeitsdatum;
                            ENU=Last Payment Date];
                 ToolTipML=[DEU=Gibt das Buchungsdatum der letzten Zahlung an, die an den Kreditor getätigt wurde.;

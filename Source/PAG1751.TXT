@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -63,8 +63,8 @@
                       Name=Set Up Data Classifications;
                       CaptionML=[DEU=Datenklassifizierungen einrichten;
                                  ENU=Set Up Data Classifications];
-                      ToolTipML=[DEU=Unterstütztes Setup der Datenklassifizierung öffnen;
-                                 ENU=Open the Data Classification Assisted Setup Guide];
+                      ToolTipML=[DEU=Öffnet das unterstützte Setup der Datenklassifizierung.;
+                                 ENU=Open the Data Classification Assisted Setup Guide.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -79,8 +79,8 @@
                       Name=Find New Fields;
                       CaptionML=[DEU=Neue Felder suchen;
                                  ENU=Find New Fields];
-                      ToolTipML=[DEU=Nach neuen Feldern suchen und im Datenklassifizierungsarbeitsblatt hinzufügen;
-                                 ENU=Search for new fields and add them in the data classification worksheet];
+                      ToolTipML=[DEU=Sucht nach neuen Feldern und fügt sie dem Datenklassifizierungsarbeitsblatt hinzu.;
+                                 ENU=Search for new fields and add them in the data classification worksheet.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -97,8 +97,8 @@
                       Name=Set as Sensitive;
                       CaptionML=[DEU=Als "Vertraulich" festlegen;
                                  ENU=Set as Sensitive];
-                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Vertraulich" fest;
-                                 ENU=Set the Data Sensitivity of the selected fields to Sensitive];
+                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Vertraulich" fest.;
+                                 ENU=Set the data sensitivity of the selected fields to Sensitive.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -113,8 +113,8 @@
                       Name=Set as Personal;
                       CaptionML=[DEU=Als "Persönlich" festlegen;
                                  ENU=Set as Personal];
-                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Persönlich" fest;
-                                 ENU=Set the Data Sensitivity of the selected fields to Personal];
+                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Persönlich" fest.;
+                                 ENU=Set the data sensitivity of the selected fields to Personal.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -129,8 +129,8 @@
                       Name=Set as Normal;
                       CaptionML=[DEU=Als "Normal" festlegen;
                                  ENU=Set as Normal];
-                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Normal" fest;
-                                 ENU=Set the Data Sensitivity of the selected fields to Normal];
+                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Normal" fest.;
+                                 ENU=Set the data sensitivity of the selected fields to Normal.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -145,8 +145,8 @@
                       Name=Set as Company Confidential;
                       CaptionML=[DEU=Als "Firma (vertraulich)" festlegen;
                                  ENU=Set as Company Confidential];
-                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Firma (vertraulich)" fest;
-                                 ENU=Set the Data Sensitivity of the selected fields to Company Confidential];
+                      ToolTipML=[DEU=Legt die Datensensitivität der ausgewählten Felder auf "Firma (vertraulich)" fest.;
+                                 ENU=Set the data sensitivity of the selected fields to Company Confidential.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -187,8 +187,8 @@
                       Name=View Unclassified;
                       CaptionML=[DEU="""Nicht klassifiziert"" anzeigen";
                                  ENU=View Unclassified];
-                      ToolTipML=[DEU=Zeigt nur nicht klassifizierte Felder an;
-                                 ENU=View only unclassified fields];
+                      ToolTipML=[DEU=Zeigt nur nicht klassifizierte Felder an.;
+                                 ENU=View only unclassified fields.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -204,8 +204,8 @@
                       Name=View Sensitive;
                       CaptionML=[DEU="""Vertraulich"" anzeigen";
                                  ENU=View Sensitive];
-                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Vertraulich" klassifiziert sind;
-                                 ENU=View only fields classified as Sensitive];
+                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Vertraulich" klassifiziert sind.;
+                                 ENU=View only fields classified as Sensitive.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=FilterLines;
@@ -220,8 +220,8 @@
                       Name=View Personal;
                       CaptionML=[DEU="""Persönlich"" anzeigen";
                                  ENU=View Personal];
-                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Persönlich" klassifiziert sind;
-                                 ENU=View only fields classified as Personal];
+                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Persönlich" klassifiziert sind.;
+                                 ENU=View only fields classified as Personal.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=FilterLines;
@@ -236,8 +236,8 @@
                       Name=View Normal;
                       CaptionML=[DEU="""Normal"" anzeigen";
                                  ENU=View Normal];
-                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Normal" klassifiziert sind;
-                                 ENU=View only fields classified as Normal];
+                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Normal" klassifiziert sind.;
+                                 ENU=View only fields classified as Normal.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=FilterLines;
@@ -252,8 +252,8 @@
                       Name=View Company Confidential;
                       CaptionML=[DEU="""Firma (vertraulich)"" anzeigen";
                                  ENU=View Company Confidential];
-                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Firma (vertraulich)" klassifiziert sind;
-                                 ENU=View only fields classified as Company Confidential];
+                      ToolTipML=[DEU=Zeigt nur Felder an, die als "Firma (vertraulich)" klassifiziert sind.;
+                                 ENU=View only fields classified as Company Confidential.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=FilterLines;
@@ -268,8 +268,8 @@
                       Name=View All;
                       CaptionML=[DEU=Alle anzeigen;
                                  ENU=View All];
-                      ToolTipML=[DEU=Zeigt alle Felder an;
-                                 ENU=View all fields];
+                      ToolTipML=[DEU=Zeigt alle Felder an.;
+                                 ENU=View all fields.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=ClearFilter;
@@ -285,8 +285,8 @@
                       Name=Show Field Content;
                       CaptionML=[DEU=Feldinhalt anzeigen;
                                  ENU=Show Field Content];
-                      ToolTipML=[DEU=Zeigt alle eindeutigen Werte des ausgewählten Felds an;
-                                 ENU=Show all the unique values of the selected field];
+                      ToolTipML=[DEU=Zeigt alle eindeutigen Werte des ausgewählten Felds an.;
+                                 ENU=Show all the unique values of the selected field.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Enabled=FieldContentEnabled;
@@ -321,12 +321,16 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der betroffenen Tabelle an.;
+                           ENU=Specifies the number of the affected table.];
                 ApplicationArea=#All;
                 SourceExpr="Table No";
                 Enabled=FALSE;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des betroffenen Felds an.;
+                           ENU=Specifies the number of the affected field.];
                 ApplicationArea=#All;
                 SourceExpr="Field No";
                 Enabled=FALSE;
@@ -334,6 +338,8 @@
 
     { 5   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Gibt den Anzeigenamen der betroffenen Tabelle an.;
+                           ENU=Specifies the display name of the affected table.];
                 ApplicationArea=#All;
                 SourceExpr="Table Caption";
                 Enabled=FALSE;
@@ -341,6 +347,8 @@
 
     { 6   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Gibt den Anzeigenamen des betroffenen Berichts an.;
+                           ENU=Specifies the display name of the affected field.];
                 ApplicationArea=#All;
                 SourceExpr="Field Caption";
                 Enabled=FALSE;
@@ -350,6 +358,8 @@
 
     { 7   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Gibt den Typ des betroffenen Felds an.;
+                           ENU=Specifies the type of the affected field.];
                 ApplicationArea=#All;
                 SourceExpr="Field Type";
                 Enabled=FALSE;
@@ -358,6 +368,8 @@
                 StyleExpr=TRUE }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vertraulichkeit der Daten an. Vertraulich: Informationen über ethnische Herkunft, politische Meinung, Religionszugehörigkeit, Gewerkschaftsanbindung, körperliche oder geistige Gesundheit, sexuelle Ausrichtung oder Details zum Strafregister. Persönlich: Informationen, mit denen eine Person entweder direkt oder im Zusammenhang mit anderen Daten identifiziert werden kann. Vertraulich: Geschäftsdaten, die Sie für die Buchhaltung oder andere Unternehmenszwecke verwenden und anderen Entitäten nicht zur Verfügung stellen möchten. Dies können z. B. Sachposten sein. Normal: Allgemeine Daten, die keiner anderen Kategorie angehören.;
+                           ENU="Specifies the sensitivity of the data. Sensitive: Information about a data subject's racial or ethnic origin, political opinions, religious beliefs, involvement with trade unions, physical or mental health, sexuality, or details about criminal offenses. Personal: Information that can be used to identify a data subject, either directly or in combination with other data or information. Confidential: Business data that you use for accounting or other business purposes, and do not want to expose to other entities. For example, this might include ledger entries. Normal: General data that does not belong to any other categories. "];
                 OptionCaptionML=[DEU=Nicht klassifiziert,Vertraulich,Persönlich,Firma (vertraulich),Normal;
                                  ENU=Unclassified,Sensitive,Personal,Company Confidential,Normal];
                 ApplicationArea=#All;
@@ -370,6 +382,8 @@
                             }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Klassifizierung der Daten an. Öffnen Sie die Hilfe, um mehr zu erfahren.;
+                           ENU=Specifies the classification of the data. Open Help to lean more.];
                 ApplicationArea=#All;
                 SourceExpr="Data Classification";
                 Visible=FALSE;
@@ -379,12 +393,16 @@
     { 24  ;2   ;Field     ;
                 CaptionML=[DEU=Zuletzt geändert von;
                            ENU=Last Modified By];
+                ToolTipML=[DEU=Gibt an, wer das Feld zuletzt geändert hat.;
+                           ENU=Specifies who last changed the field.];
                 ApplicationArea=#All;
                 SourceExpr=LastModifiedBy;
                 Enabled=FALSE;
                 Editable=FALSE }
 
     { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeitpunkt der letzten Änderung des Felds an.;
+                           ENU=Specifies when the field was last changed.];
                 ApplicationArea=#All;
                 SourceExpr="Last Modified";
                 Enabled=FALSE;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,8 @@
                OnPostDataItem=VAR
                                 DimValue@1004 : Record 349;
                                 BusUnit@1007 : Record 220;
+                                ConfirmManagement@1008 : Codeunit 27;
+                                TypeHelper@1009 : Codeunit 10;
                                 Window@1000 : Dialog;
                                 RecNo@1001 : Integer;
                                 TotalRecNo@1002 : Integer;
@@ -157,7 +159,9 @@
                                 IF TempPeriod.FIND('-') THEN
                                   REPEAT
                                     ColNo := ColNo + 1;
-                                    EnterCell(HeaderRowNo,ColNo,FORMAT(TempPeriod."Period Start"),FALSE,TRUE,'',ExcelBuf."Cell Type"::Date);
+                                    EnterCell(
+                                      HeaderRowNo,ColNo,COPYSTR(TypeHelper.FormatDateWithCurrentCulture(TempPeriod."Period Start"),1,250),
+                                      FALSE,TRUE,'',ExcelBuf."Cell Type"::Date);
                                   UNTIL TempPeriod.NEXT = 0;
 
                                 COPYFILTER("G/L Account No.",GLAcc."No.");
@@ -218,7 +222,7 @@
 
                                 EnterRangeOfValues(DimensionRange,BusUnit,DimValue);
                                 IF HasFormulaError THEN
-                                  IF NOT CONFIRM(STRSUBSTNO(Text007,ExcelBuf.GetExcelReference(7))) THEN
+                                  IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text007,ExcelBuf.GetExcelReference(7)),TRUE) THEN
                                     CurrReport.BREAK;
 
                                 ExcelBuf.CreateBook(ServerFileName,ExcelBuf.GetExcelReference(10));

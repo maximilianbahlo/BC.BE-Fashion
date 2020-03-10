@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -88,9 +88,8 @@
 
       TimeStamp := CURRENTDATETIME;
       UpdateParentIntegrationRecord(RecRef,TimeStamp);
-      IF IsIntegrationRecord(RecRef.NUMBER) THEN BEGIN
-        IntegrationRecord.SETRANGE("Record ID",RecRef.RECORDID);
-        IF IntegrationRecord.FINDFIRST THEN BEGIN
+      IF IsIntegrationRecord(RecRef.NUMBER) THEN
+        IF IntegrationRecord.FindByRecordId(RecRef.RECORDID) THEN BEGIN
           // Handle exceptions where "Deleted On" should not be set.
           IF RecRef.NUMBER = DATABASE::"Sales Header" THEN BEGIN
             RecRef.SETTABLE(SalesHeader);
@@ -110,7 +109,6 @@
           IntegrationRecord."Modified On" := TimeStamp;
           IntegrationRecord.MODIFY;
         END;
-      END;
     END;
 
     [External]
@@ -124,13 +122,12 @@
 
       TimeStamp := CURRENTDATETIME;
       UpdateParentIntegrationRecord(RecRef,TimeStamp);
-      IF IsIntegrationRecord(RecRef.NUMBER) THEN BEGIN
-        IntegrationRecord.SETRANGE("Record ID",XRecRef.RECORDID);
-        IF IntegrationRecord.FINDFIRST THEN BEGIN
+      IF IsIntegrationRecord(RecRef.NUMBER) THEN
+        IF IntegrationRecord.FindByRecordId(XRecRef.RECORDID) THEN BEGIN
           IntegrationRecord."Record ID" := RecRef.RECORDID;
           IntegrationRecord.MODIFY;
         END;
-      END;
+
       InsertUpdateIntegrationRecord(RecRef,TimeStamp);
     END;
 
@@ -317,6 +314,7 @@
         AddToIntegrationPageList(PAGE::"Payment Methods Entity",DATABASE::"Payment Method",TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Employee Entity",DATABASE::Employee,TempNameValueBuffer,NextId);
         AddToIntegrationPageList(PAGE::"Unlinked Attachments",DATABASE::"Unlinked Attachment",TempNameValueBuffer,NextId);
+        AddToIntegrationPageList(PAGE::"Time Registration Entity",DATABASE::"Time Sheet Detail",TempNameValueBuffer,NextId);
       END;
     END;
 
@@ -334,6 +332,7 @@
       EXIT(GetIntegrationActivated);
     END;
 
+    [External]
     PROCEDURE EnableIntegrationServices@25();
     BEGIN
       IF IsIntegrationServicesEnabled THEN
@@ -410,7 +409,8 @@
          DATABASE::"Unlinked Attachment",
          DATABASE::"Purchase Header",
          DATABASE::"Purch. Inv. Header",
-         DATABASE::"G/L Entry"]);
+         DATABASE::"G/L Entry",
+         DATABASE::"Time Sheet Detail"]);
     END;
 
     [Integration]
@@ -582,16 +582,15 @@
     BEGIN
       IF IsIntegrationRecord(RecRef.NUMBER) THEN
         WITH IntegrationRecord DO BEGIN
-          SETRANGE("Record ID",RecRef.RECORDID);
-          IF FINDFIRST THEN BEGIN
+          IF FindByRecordId(RecRef.RECORDID) THEN BEGIN
             "Modified On" := IntegrationLastModified;
-            OnUpdateReferencedIdField(RecRef,"Integration ID",Handled);
+            UpdateReferencedIdField("Integration ID",RecRef,Handled);
             OnUpdateRelatedRecordIdFields(RecRef);
             MODIFY;
           END ELSE BEGIN
             RESET;
             INIT;
-            OnGetPredefinedIdValue("Integration ID",RecRef,Handled);
+            GetPredefinedIdValue("Integration ID",RecRef,Handled);
             IF NOT Handled THEN
               "Integration ID" := CREATEGUID;
             "Record ID" := RecRef.RECORDID;
@@ -599,7 +598,7 @@
             "Modified On" := IntegrationLastModified;
             INSERT;
             IF NOT Handled THEN
-              OnUpdateReferencedIdField(RecRef,"Integration ID",Handled);
+              UpdateReferencedIdField("Integration ID",RecRef,Handled);
             OnUpdateRelatedRecordIdFields(RecRef);
           END;
 
@@ -612,20 +611,28 @@
     VAR
       JobQueueEntry@1001 : Record 472;
       DataUpgradeMgt@1002 : Codeunit 9900;
+      TypeHelper@1003 : Codeunit 10;
+      MomentForJobToBeReady@1004 : DateTime;
     BEGIN
       IF DataUpgradeMgt.IsUpgradeInProgress THEN
         EXIT;
       JobQueueEntry.FilterInactiveOnHoldEntries;
+      JobQueueEntry.SETRANGE("Recurring Job",TRUE);
       IF JobQueueEntry.ISEMPTY THEN
         EXIT;
       JobQueueEntry.FINDSET;
       REPEAT
-        IF IsJobActsOnTable(JobQueueEntry,TableNo) THEN
-          JobQueueEntry.Restart;
+        // Restart only those jobs whose time to re-execute has nearly arrived.
+        // This postpones locking of the Job Queue Entries when restarting.
+        MomentForJobToBeReady := TypeHelper.AddMinutesToDateTime(JobQueueEntry."Last Ready State",
+            JobQueueEntry."No. of Minutes between Runs");
+        IF CURRENTDATETIME > MomentForJobToBeReady THEN
+          IF DoesJobActOnTable(JobQueueEntry,TableNo) THEN
+            JobQueueEntry.Restart;
       UNTIL JobQueueEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE IsJobActsOnTable@32(JobQueueEntry@1001 : Record 472;TableNo@1000 : Integer) : Boolean;
+    LOCAL PROCEDURE DoesJobActOnTable@32(JobQueueEntry@1001 : Record 472;TableNo@1000 : Integer) : Boolean;
     VAR
       IntegrationTableMapping@1004 : Record 5335;
       RecRef@1002 : RecordRef;
@@ -660,6 +667,249 @@
     PROCEDURE GetIdWithoutBrackets@31(Id@1000 : GUID) : Text;
     BEGIN
       EXIT(COPYSTR(FORMAT(Id),2,STRLEN(FORMAT(Id)) - 2));
+    END;
+
+    LOCAL PROCEDURE GetPredefinedIdValue@35(VAR Id@1000 : GUID;VAR RecRef@1002 : RecordRef;VAR Handled@1001 : Boolean);
+    VAR
+      DummyGenJnlLine@1004 : Record 81;
+      DummyGLAccount@1005 : Record 15;
+      DummyTaxGroup@1006 : Record 321;
+      DummyVATProductPostingGroup@1007 : Record 324;
+      DummyGenJournalBatch@1008 : Record 232;
+      DummyCustomer@1009 : Record 18;
+      DummyVendor@1010 : Record 23;
+      DummyCompanyInfo@1011 : Record 79;
+      DummyItem@1012 : Record 27;
+      DummySalesInvoiceEntityAggregate@1014 : Record 5475;
+      DummyPurchInvEntityAggregate@1031 : Record 5477;
+      DummyEmployee@1015 : Record 5200;
+      DummyCurrency@1016 : Record 4;
+      DummyPaymentMethod@1017 : Record 289;
+      DummyDimension@1018 : Record 348;
+      DummyDimensionValue@1019 : Record 349;
+      DummyPaymentTerms@1020 : Record 3;
+      DummyShipmentMethod@1021 : Record 10;
+      DummyItemCategory@1022 : Record 5722;
+      DummyCountryRegion@1023 : Record 9;
+      DummyUnitOfMeasure@1024 : Record 204;
+      DummyPurchaseHeader@1025 : Record 38;
+      DummyUnlinkedAttachment@1026 : Record 138;
+      DummyTaxArea@1027 : Record 318;
+      DummySalesCrMemoEntityBuffer@1028 : Record 5507;
+      DummyIncomingDocumentAttachment@1029 : Record 133;
+      DummyTimeSheetDetail@1030 : Record 952;
+      GraphMgtGeneralTools@1003 : Codeunit 5465;
+      GraphMgtSalesHeader@1013 : Codeunit 5474;
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"Gen. Journal Line":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"Gen. Journal Line",DummyGenJnlLine.FIELDNO(Id));
+        DATABASE::"G/L Account":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"G/L Account",DummyGLAccount.FIELDNO(Id));
+        DATABASE::"Tax Group":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,RecRef.NUMBER,DummyTaxGroup.FIELDNO(Id));
+        DATABASE::"VAT Product Posting Group":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,RecRef.NUMBER,DummyVATProductPostingGroup.FIELDNO(Id));
+        DATABASE::"Gen. Journal Batch":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"Gen. Journal Batch",DummyGenJournalBatch.FIELDNO(Id));
+        DATABASE::Customer:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,DATABASE::Customer,DummyCustomer.FIELDNO(Id));
+        DATABASE::Vendor:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,DATABASE::Vendor,DummyVendor.FIELDNO(Id));
+        DATABASE::"Company Information":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,
+            Handled,DATABASE::"Company Information",DummyCompanyInfo.FIELDNO(Id));
+        DATABASE::Item:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,DATABASE::Item,DummyItem.FIELDNO(Id));
+        DATABASE::"Sales Header":
+          GraphMgtSalesHeader.GetPredefinedIdValue(Id,RecRef,Handled);
+        DATABASE::"Sales Invoice Header":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,RecRef.NUMBER,DummySalesInvoiceEntityAggregate.FIELDNO(Id));
+        DATABASE::Employee:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::Employee,DummyEmployee.FIELDNO(Id));
+        DATABASE::Currency:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::Currency,DummyCurrency.FIELDNO(Id));
+        DATABASE::"Payment Method":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Payment Method",DummyPaymentMethod.FIELDNO(Id));
+        DATABASE::Dimension:
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::Dimension,DummyDimension.FIELDNO(Id));
+        DATABASE::"Dimension Value":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"Dimension Value",DummyDimensionValue.FIELDNO(Id));
+        DATABASE::"Payment Terms":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"Payment Terms",DummyPaymentTerms.FIELDNO(Id));
+        DATABASE::"Shipment Method":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,DATABASE::"Shipment Method",DummyShipmentMethod.FIELDNO(Id));
+        DATABASE::"Item Category":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Item Category",DummyItemCategory.FIELDNO(Id));
+        DATABASE::"Country/Region":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Country/Region",DummyCountryRegion.FIELDNO(Id));
+        DATABASE::"Unit of Measure":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Unit of Measure",DummyUnitOfMeasure.FIELDNO(Id));
+        DATABASE::"Purchase Header":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Purchase Header",DummyPurchaseHeader.FIELDNO(Id));
+        DATABASE::"Unlinked Attachment":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Unlinked Attachment",DummyUnlinkedAttachment.FIELDNO(Id));
+        DATABASE::"VAT Business Posting Group",DATABASE::"Tax Area",DATABASE::"VAT Clause":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            RecRef.NUMBER,DummyTaxArea.FIELDNO(Id));
+        DATABASE::"Sales Cr.Memo Header":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,RecRef.NUMBER,DummySalesCrMemoEntityBuffer.FIELDNO(Id));
+        DATABASE::"Purch. Inv. Header":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(
+            Id,RecRef,Handled,RecRef.NUMBER,DummyPurchInvEntityAggregate.FIELDNO(Id));
+        DATABASE::"Incoming Document Attachment":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Incoming Document Attachment",DummyIncomingDocumentAttachment.FIELDNO(Id));
+        DATABASE::"Time Sheet Detail":
+          GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
+            DATABASE::"Time Sheet Detail",DummyTimeSheetDetail.FIELDNO(Id));
+        DATABASE::"Sales Invoice Line",DATABASE::"Purch. Inv. Line",DATABASE::"Vendor Bank Account":
+          Handled := TRUE;
+        ELSE
+          OnGetPredefinedIdValue(Id,RecRef,Handled)
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateReferencedIdField@37(VAR Id@1000 : GUID;VAR RecRef@1002 : RecordRef;VAR Handled@1001 : Boolean);
+    VAR
+      DummyGenJnlLine@1004 : Record 81;
+      DummyGLAccount@1005 : Record 15;
+      DummyTaxGroup@1006 : Record 321;
+      DummyVATProductPostingGroup@1007 : Record 324;
+      DummyGenJournalBatch@1008 : Record 232;
+      DummyCustomer@1009 : Record 18;
+      DummyVendor@1010 : Record 23;
+      DummyCompanyInfo@1011 : Record 79;
+      DummyItem@1012 : Record 27;
+      DummySalesInvoiceEntityAggregate@1014 : Record 5475;
+      DummyPurchInvEntityAggregate@1031 : Record 5477;
+      DummyEmployee@1015 : Record 5200;
+      DummyCurrency@1016 : Record 4;
+      DummyPaymentMethod@1017 : Record 289;
+      DummyDimension@1018 : Record 348;
+      DummyDimensionValue@1019 : Record 349;
+      DummyPaymentTerms@1020 : Record 3;
+      DummyShipmentMethod@1021 : Record 10;
+      DummyItemCategory@1022 : Record 5722;
+      DummyCountryRegion@1023 : Record 9;
+      DummyUnitOfMeasure@1024 : Record 204;
+      DummyPurchaseHeader@1025 : Record 38;
+      DummyUnlinkedAttachment@1026 : Record 138;
+      DummyTaxArea@1027 : Record 318;
+      DummySalesCrMemoEntityBuffer@1028 : Record 5507;
+      DummyIncomingDocumentAttachment@1029 : Record 133;
+      DummyTimeSheetDetail@1030 : Record 952;
+      GraphMgtGeneralTools@1003 : Codeunit 5465;
+      GraphMgtSalesHeader@1013 : Codeunit 5474;
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"Gen. Journal Line":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Gen. Journal Line",DummyGenJnlLine.FIELDNO(Id));
+        DATABASE::"G/L Account":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"G/L Account",DummyGLAccount.FIELDNO(Id));
+        DATABASE::"Tax Group":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,RecRef.NUMBER,DummyTaxGroup.FIELDNO(Id));
+        DATABASE::"VAT Product Posting Group":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,RecRef.NUMBER,DummyVATProductPostingGroup.FIELDNO(Id));
+        DATABASE::"Gen. Journal Batch":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Gen. Journal Batch",DummyGenJournalBatch.FIELDNO(Id));
+        DATABASE::Customer:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::Customer,DummyCustomer.FIELDNO(Id));
+        DATABASE::Vendor:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::Vendor,DummyVendor.FIELDNO(Id));
+        DATABASE::"Company Information":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Company Information",DummyCompanyInfo.FIELDNO(Id));
+        DATABASE::Item:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::Item,DummyItem.FIELDNO(Id));
+        DATABASE::"Sales Header":
+          GraphMgtSalesHeader.UpdateReferencedIdFieldOnSalesHeader(RecRef,Id,Handled);
+        DATABASE::"Sales Invoice Header":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,RecRef.NUMBER,DummySalesInvoiceEntityAggregate.FIELDNO(Id));
+        DATABASE::Employee:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::Employee,DummyEmployee.FIELDNO(Id));
+        DATABASE::Currency:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::Currency,DummyCurrency.FIELDNO(Id));
+        DATABASE::"Payment Method":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::"Payment Method",DummyPaymentMethod.FIELDNO(Id));
+        DATABASE::Dimension:
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::Dimension,DummyDimension.FIELDNO(Id));
+        DATABASE::"Dimension Value":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Dimension Value",DummyDimensionValue.FIELDNO(Id));
+        DATABASE::"Payment Terms":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Payment Terms",DummyPaymentTerms.FIELDNO(Id));
+        DATABASE::"Shipment Method":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Shipment Method",DummyShipmentMethod.FIELDNO(Id));
+        DATABASE::"Item Category":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::"Item Category",DummyItemCategory.FIELDNO(Id));
+        DATABASE::"Country/Region":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::"Country/Region",DummyCountryRegion.FIELDNO(Id));
+        DATABASE::"Unit of Measure":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Unit of Measure",DummyUnitOfMeasure.FIELDNO(Id));
+        DATABASE::"Purchase Header":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::"Purchase Header",DummyPurchaseHeader.FIELDNO(Id));
+        DATABASE::"Unlinked Attachment":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Unlinked Attachment",DummyUnlinkedAttachment.FIELDNO(Id));
+        DATABASE::"VAT Business Posting Group",DATABASE::"Tax Area",DATABASE::"VAT Clause":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,RecRef.NUMBER,DummyTaxArea.FIELDNO(Id));
+        DATABASE::"Sales Cr.Memo Header":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Sales Cr.Memo Header",DummySalesCrMemoEntityBuffer.FIELDNO(Id));
+        DATABASE::"Purch. Inv. Header":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,RecRef.NUMBER,DummyPurchInvEntityAggregate.FIELDNO(Id));
+        DATABASE::"Incoming Document Attachment":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
+            RecRef,Id,Handled,DATABASE::"Incoming Document Attachment",DummyIncomingDocumentAttachment.FIELDNO(Id));
+        DATABASE::"Time Sheet Detail":
+          GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,Id,Handled,
+            DATABASE::"Time Sheet Detail",DummyTimeSheetDetail.FIELDNO(Id));
+        DATABASE::"Sales Invoice Line",DATABASE::"Purch. Inv. Line",DATABASE::"Vendor Bank Account":
+          Handled := TRUE;
+        ELSE
+          OnUpdateReferencedIdField(RecRef,Id,Handled);
+      END;
     END;
 
     [Integration]

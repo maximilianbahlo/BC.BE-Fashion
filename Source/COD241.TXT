@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,15 +30,21 @@
       TempJnlBatchName@1009 : Code[10];
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      HideDialog@1000 : Boolean;
     BEGIN
+      HideDialog := FALSE;
+      OnBeforeCode(ItemJnlLine,HideDialog);
+
       WITH ItemJnlLine DO BEGIN
         ItemJnlTemplate.GET("Journal Template Name");
         ItemJnlTemplate.TESTFIELD("Force Posting Report",FALSE);
         IF ItemJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
-        IF NOT CONFIRM(Text001,FALSE) THEN
-          EXIT;
+        IF NOT HideDialog THEN
+          IF NOT CONFIRM(Text001,FALSE) THEN
+            EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
 
@@ -64,6 +70,11 @@
           "Line No." := 1;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@2(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
       HideValidationDialog@1001 : Boolean;
 
     [External]
-    PROCEDURE CreateProdOrder@1(SalesLine@1000 : Record 37;ProdOrderStatus@1001 : 'Simulated,Planned,Firm Planned,Released,Finished';OrderType@1002 : 'ItemOrder,ProjectOrder,ItemGroup');
+    PROCEDURE CreateProdOrder@1(SalesLine@1000 : Record 37;ProdOrderStatus@1001 : 'Simulated,Planned,Firm Planned,Released,Finished';OrderType@1002 : 'ItemOrder,ProjectOrder');
     VAR
       ProdOrder@1004 : Record 5405;
       ProdOrderLine@1005 : Record 5406;
@@ -33,53 +33,30 @@
       ProdOrderRowID@1006 : Text[250];
       IsHandled@1003 : Boolean;
     BEGIN
-      // Fashion: additional Option for OrderType "ItemGroup"
-
       ProdOrder.INIT;
       ProdOrder.Status := ProdOrderStatus;
       ProdOrder."No." := '';
       ProdOrder.INSERT(TRUE);
-      // Fashion...
-      ProdOrder."Starting Time" := TIME;
-      ProdOrder."Ending Time" := TIME;
-      // ...Fashion
+
       ProdOrder."Starting Date" := WORKDATE;
       ProdOrder."Creation Date" := WORKDATE;
       ProdOrder."Low-Level Code" := 0;
-      // Fashion : IF OrderType = OrderType::ProjectOrder THEN BEGIN
-      // Fashion...
-      CASE OrderType OF
-        OrderType::ProjectOrder :
-          BEGIN
-          // ...Fashion
-            ProdOrder."Source Type" := ProdOrder."Source Type"::"Sales Header";
-            ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
-            ProdOrder."Due Date" := SalesLine."Shipment Date";
-            ProdOrder."Ending Date" :=
-              LeadTimeMgt.PlannedEndingDate(SalesLine."No.",SalesLine."Location Code",'',ProdOrder."Due Date",'',2);
-          // Fashion...
-          END;
-        OrderType::ItemGroup:
-          BEGIN
-            ProdOrder."Source Type" := ProdOrder."Source Type"::"Item Group";
-            ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
-            ProdOrder."Source No. Fashion" := SalesLine."No.";
-            ProdOrder."Due Date" := SalesLine."Shipment Date";
-            ProdOrder."Ending Date" :=
-              LeadTimeMgt.PlannedEndingDate(SalesLine."No.",SalesLine."Location Code",'',ProdOrder."Due Date",'',2);
-          END;
-        // ...Fashion
-        ELSE BEGIN
-          ProdOrder."Due Date" := SalesLine."Shipment Date";
-          ProdOrder."Source Type" := ProdOrder."Source Type"::Item;
-          ProdOrder."Location Code" := SalesLine."Location Code";
-          ProdOrder."Bin Code" := SalesLine."Bin Code";
-          ProdOrder.VALIDATE("Source No.",SalesLine."No.");
-          ProdOrder.VALIDATE(Description,SalesLine.Description);
-          SalesLine.CALCFIELDS("Reserved Qty. (Base)");
-          ProdOrder.Quantity := SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)";
-        END;
-      END;  // Fashion
+      IF OrderType = OrderType::ProjectOrder THEN BEGIN
+        ProdOrder."Source Type" := ProdOrder."Source Type"::"Sales Header";
+        ProdOrder.VALIDATE("Source No.",SalesLine."Document No.");
+        ProdOrder."Due Date" := SalesLine."Shipment Date";
+        ProdOrder."Ending Date" :=
+          LeadTimeMgt.PlannedEndingDate(SalesLine."No.",SalesLine."Location Code",'',ProdOrder."Due Date",'',2);
+      END ELSE BEGIN
+        ProdOrder."Due Date" := SalesLine."Shipment Date";
+        ProdOrder."Source Type" := ProdOrder."Source Type"::Item;
+        ProdOrder."Location Code" := SalesLine."Location Code";
+        ProdOrder."Bin Code" := SalesLine."Bin Code";
+        ProdOrder.VALIDATE("Source No.",SalesLine."No.");
+        ProdOrder.VALIDATE(Description,SalesLine.Description);
+        SalesLine.CALCFIELDS("Reserved Qty. (Base)");
+        ProdOrder.Quantity := SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)";
+      END;
       OnAfterCreateProdOrderFromSalesLine(ProdOrder,SalesLine);
       ProdOrder.MODIFY;
       ProdOrder.SETRANGE("No.",ProdOrder."No.");
@@ -155,9 +132,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

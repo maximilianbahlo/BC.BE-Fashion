@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN8.01,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -226,7 +226,8 @@
         TempWhseActivLine.SetSourceFilter(
           "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.",FALSE);
         IF TempWhseActivLine.FIND('-') THEN BEGIN
-          TempWhseActivLine."Qty. to Handle" := TempWhseActivLine."Qty. to Handle" + "Qty. to Handle";
+          TempWhseActivLine."Qty. to Handle" += "Qty. to Handle";
+          TempWhseActivLine."Qty. to Handle (Base)" += "Qty. to Handle (Base)";
           TempWhseActivLine.MODIFY;
         END ELSE BEGIN
           TempWhseActivLine.INIT;
@@ -356,20 +357,25 @@
       SalesLine@1000 : Record 37;
       ATOLink@1001 : Record 904;
     BEGIN
+      OnBeforeUpdateSourceDocument(TempWhseActivLine);
+
       WITH TempWhseActivLine DO
         CASE "Source Type" OF
           DATABASE::"Purchase Line":
             BEGIN
-              IF "Activity Type" = "Activity Type"::"Invt. Pick" THEN
+              IF "Activity Type" = "Activity Type"::"Invt. Pick" THEN BEGIN
                 "Qty. to Handle" := -"Qty. to Handle";
+                "Qty. to Handle (Base)" := -"Qty. to Handle (Base)";
+              END;
               PurchLine.GET("Source Subtype","Source No.","Source Line No.");
               IF "Source Document" = "Source Document"::"Purchase Order" THEN BEGIN
                 PurchLine.VALIDATE("Qty. to Receive","Qty. to Handle");
+                PurchLine."Qty. to Receive (Base)" := "Qty. to Handle (Base)";
                 IF InvoiceSourceDoc THEN
                   PurchLine.VALIDATE("Qty. to Invoice","Qty. to Handle");
               END ELSE BEGIN
-                PurchLine.VALIDATE(
-                  "Return Qty. to Ship",-"Qty. to Handle");
+                PurchLine.VALIDATE("Return Qty. to Ship",-"Qty. to Handle");
+                PurchLine."Return Qty. to Ship (Base)" := -"Qty. to Handle (Base)";
                 IF InvoiceSourceDoc THEN
                   PurchLine.VALIDATE("Qty. to Invoice",-"Qty. to Handle");
               END;
@@ -380,15 +386,19 @@
             END;
           DATABASE::"Sales Line":
             BEGIN
-              IF "Activity Type" = "Activity Type"::"Invt. Pick" THEN
+              IF "Activity Type" = "Activity Type"::"Invt. Pick" THEN BEGIN
                 "Qty. to Handle" := -"Qty. to Handle";
+                "Qty. to Handle (Base)" := -"Qty. to Handle (Base)";
+              END;
               SalesLine.GET("Source Subtype","Source No.","Source Line No.");
               IF "Source Document" = "Source Document"::"Sales Order" THEN BEGIN
                 SalesLine.VALIDATE("Qty. to Ship",-"Qty. to Handle");
+                SalesLine."Qty. to Ship (Base)" := -"Qty. to Handle (Base)";
                 IF InvoiceSourceDoc THEN
                   SalesLine.VALIDATE("Qty. to Invoice",-"Qty. to Handle");
               END ELSE BEGIN
                 SalesLine.VALIDATE("Return Qty. to Receive","Qty. to Handle");
+                SalesLine."Return Qty. to Receive (Base)" := "Qty. to Handle (Base)";
                 IF InvoiceSourceDoc THEN
                   SalesLine.VALIDATE("Qty. to Invoice","Qty. to Handle");
               END;
@@ -407,9 +417,11 @@
               IF "Activity Type" = "Activity Type"::"Invt. Put-away" THEN BEGIN
                 TransLine."Transfer-To Bin Code" := "Bin Code";
                 TransLine.VALIDATE("Qty. to Receive","Qty. to Handle");
+                TransLine."Qty. to Receive (Base)" := "Qty. to Handle (Base)";
               END ELSE BEGIN
                 TransLine."Transfer-from Bin Code" := "Bin Code";
                 TransLine.VALIDATE("Qty. to Ship","Qty. to Handle");
+                TransLine."Qty. to Ship (Base)" := "Qty. to Handle (Base)";
               END;
               TransLine.MODIFY;
               OnUpdateSourceDocumentOnAfterTransLineModify(TransLine,TempWhseActivLine);
@@ -526,9 +538,6 @@
     LOCAL PROCEDURE CreateWhseJnlLine@22(VAR WhseJnlLine@1001 : Record 7311;WhseActivLine@1000 : Record 5767);
     VAR
       WMSMgt@1003 : Codeunit 7302;
-      "---WHS---"@5079201 : Integer;
-      Item_LT@5079200 : Record 27;
-      "---WHS----"@5079202 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -608,19 +617,6 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        IF Item_LT.GET(WhseJnlLine."Item No.") THEN BEGIN
-          WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        END;
-        // ...Fashion WHS
-
       END;
 
       OnAfterCreateWhseJnlLine(WhseJnlLine,WhseActivLine);
@@ -932,6 +928,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateSourceDocument@35(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeWhseActivLineDelete@34(WarehouseActivityLine@1000 : Record 5767;VAR ForceDelete@1001 : Boolean);
     BEGIN
     END;
@@ -957,9 +958,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

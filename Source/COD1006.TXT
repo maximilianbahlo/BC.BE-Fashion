@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
       JobTaskDateRangeTo@1005 : Date;
 
     [External]
-    PROCEDURE CopyJob@1(SourceJob@1000 : Record 167;TargetJobNo@1003 : Code[20];TargetJobDescription@1002 : Text[50];TargetJobBillToCustomer@1001 : Code[20]);
+    PROCEDURE CopyJob@1(SourceJob@1000 : Record 167;TargetJobNo@1003 : Code[20];TargetJobDescription@1002 : Text[100];TargetJobBillToCustomer@1001 : Code[20]);
     VAR
       TargetJob@1004 : Record 167;
     BEGIN
@@ -39,15 +39,14 @@
       IF TargetJobBillToCustomer <> '' THEN
         TargetJob.VALIDATE("Bill-to Customer No.",TargetJobBillToCustomer);
       TargetJob.VALIDATE(Status,TargetJob.Status::Planning);
-      IF CopyDimensions THEN BEGIN
+      IF CopyDimensions THEN
         CopyJobDimensions(SourceJob,TargetJob);
-        TargetJob.FIND;
-      END;
       CopyJobTasks(SourceJob,TargetJob);
 
       IF CopyPrices THEN
         CopyJobPrices(SourceJob,TargetJob);
 
+      OnAfterCopyJob(TargetJob,SourceJob);
       TargetJob.MODIFY;
     END;
 
@@ -252,14 +251,19 @@
         UNTIL SourceJobGLAccountPrice.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CopyJobDimensions@10(SourceJob@1001 : Record 167;TargetJob@1000 : Record 167);
+    LOCAL PROCEDURE CopyJobDimensions@10(SourceJob@1001 : Record 167;VAR TargetJob@1000 : Record 167);
     VAR
       DefaultDimension@1002 : Record 352;
       NewDefaultDimension@1003 : Record 352;
+      DimMgt@1004 : Codeunit 408;
     BEGIN
       DefaultDimension.SETRANGE("Table ID",DATABASE::Job);
       DefaultDimension.SETRANGE("No.",TargetJob."No.");
-      DefaultDimension.DELETEALL(TRUE);
+      IF DefaultDimension.FINDSET THEN
+        REPEAT
+          DimMgt.DefaultDimOnDelete(DefaultDimension);
+          DefaultDimension.DELETE;
+        UNTIL DefaultDimension.NEXT = 0;
 
       DefaultDimension.SETRANGE("No.",SourceJob."No.");
       IF DefaultDimension.FINDSET THEN
@@ -270,9 +274,13 @@
             "No." := TargetJob."No.";
             "Dimension Code" := DefaultDimension."Dimension Code";
             TRANSFERFIELDS(DefaultDimension,FALSE);
-            INSERT(TRUE);
+            INSERT;
+            DimMgt.DefaultDimOnInsert(DefaultDimension);
           END;
         UNTIL DefaultDimension.NEXT = 0;
+
+      DimMgt.UpdateDefaultDim(
+        DATABASE::Job,TargetJob."No.",TargetJob."Global Dimension 1 Code",TargetJob."Global Dimension 2 Code");
     END;
 
     LOCAL PROCEDURE CopyJobTaskDimensions@4(SourceJobTask@1000 : Record 1001;TargetJobTask@1001 : Record 1001);
@@ -384,6 +392,11 @@
       IF JobPlanningLine.FINDLAST THEN
         EXIT(JobPlanningLine."Line No.");
       EXIT(0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyJob@16(VAR TargetJob@1000 : Record 167;SourceJob@1001 : Record 167);
+    BEGIN
     END;
 
     [Integration]

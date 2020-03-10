@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN7.04,PROV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,10 +20,20 @@
     OnInit=VAR
              ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
            BEGIN
+             PurchasesPayablesSetup.GET;
              TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
              IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
              Currency.InitRoundingPrecision;
            END;
+
+    OnOpenPage=BEGIN
+                 SetDimensionsVisibility;
+               END;
+
+    OnFindRecord=BEGIN
+                   DocumentTotals.PurchaseCheckAndClearTotals(Rec,xRec,TotalPurchaseLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+                   EXIT(FIND(Which));
+                 END;
 
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
@@ -46,6 +56,10 @@
                   UpdateTypeText;
                 END;
 
+    OnModifyRecord=BEGIN
+                     DocumentTotals.PurchaseCheckIfDocumentChanged(Rec,xRec);
+                   END;
+
     OnDeleteRecord=VAR
                      ReservePurchLine@1000 : Codeunit 99000834;
                    BEGIN
@@ -55,16 +69,13 @@
                          EXIT(FALSE);
                        ReservePurchLine.DeleteLine(Rec);
                      END;
+                     DocumentTotals.PurchaseDocTotalsNotUpToDate;
                    END;
 
     OnAfterGetCurrRecord=BEGIN
+                           GetTotalPurchHeader;
+                           CalculateTotals;
                            UpdateEditableOnRow;
-
-                           IF PurchHeader.GET("Document Type","Document No.") THEN;
-
-                           DocumentTotals.PurchaseUpdateTotalsControls(Rec,TotalPurchaseHeader,TotalPurchaseLine,RefreshMessageEnabled,
-                             TotalAmountStyle,RefreshMessageText,InvDiscAmountEditable,VATAmount);
-                           UpdateCurrency;
                            UpdateTypeText;
                            SetItemChargeFieldsStyle;
                          END;
@@ -140,16 +151,6 @@
                       Image=ReturnShipment;
                       OnAction=BEGIN
                                  GetReturnShipment;
-                               END;
-                                }
-      { 5079305 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matri&xerfassung;
-                                 ENU=Matri&x Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -253,17 +254,6 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079200 ;2   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN PROV;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Purchase),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
       { 985     ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -299,10 +289,9 @@
                 OnValidate=BEGIN
                              NoOnAfterValidate;
 
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateEditableOnRow;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -325,6 +314,7 @@
                              TempOptionLookupBuffer.ValidateOption(TypeAsText);
                              UpdateEditableOnRow;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -338,15 +328,11 @@
                              NoOnAfterValidate;
                              UpdateEditableOnRow;
 
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=NOT IsCommentLine }
-
-    { 5079205;2;Field     ;
-                SourceExpr="No. 2" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -395,10 +381,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="EAN-Code";
-                Visible=FALSE }
-
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -413,7 +395,7 @@
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE;
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -431,9 +413,8 @@
                              ShowShortcutDimCode(ShortcutDimCode);
                              NoOnAfterValidate;
 
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=NOT IsCommentLine }
@@ -445,22 +426,13 @@
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem sich die Artikel in der Zeile befinden.;
                            ENU=Specifies the code for the location where the items on the line will be located.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine }
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber) }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
@@ -475,10 +447,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
@@ -491,7 +463,7 @@
                 Enabled=UnitofMeasureCodeIsChangeable;
                 Editable=UnitofMeasureCodeIsChangeable;
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -500,11 +472,7 @@
                            ENU=Specifies the name of the unit of measure for the item, such as 1 bottle or 1 piece.];
                 ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
-                           END;
-                            }
+                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
@@ -512,10 +480,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Direct Unit Cost";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
@@ -525,33 +493,21 @@
                            ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Indirect Cost %";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
-                           END;
-                            }
+                Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandspreis des Artikels in der Zeile an.;
                            ENU=Specifies the unit cost of the item on the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost (LCY)";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
-                           END;
-                            }
+                Visible=FALSE }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis für eine Einheit des Artikels an.;
                            ENU=Specifies the price for one unit of the item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price (LCY)";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
-                           END;
-                            }
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
@@ -559,10 +515,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -572,10 +528,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -585,10 +541,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount Amount";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -597,14 +553,22 @@
                            ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Invoice Disc.";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für die Zeile an.;
                            ENU=Specifies the invoice discount amount for the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Discount Amount";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie dieser Zeile Artikelzuschläge/-abschläge zuordnen können.;
@@ -776,11 +740,6 @@
                 SourceExpr="Depr. Acquisition Cost";
                 Visible=FALSE }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="FA Error Entry No.";
-                Visible=FALSE }
-
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellung an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order that the record originates from.];
@@ -820,88 +779,94 @@
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
+                Visible=DimVisible1 }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
+                Visible=DimVisible2 }
 
     { 300 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode3;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
                            END;
                             }
 
     { 302 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode4;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
                            END;
                             }
 
     { 304 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode5;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
                            END;
                             }
 
     { 306 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode6;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
                            END;
                             }
 
     { 308 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode7;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
                            END;
                             }
 
     { 310 ;2   ;Field     ;
-                ApplicationArea=#Suite;
+                Name=ShortcutDimCode8;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
                            END;
@@ -913,6 +878,19 @@
     { 41  ;2   ;Group     ;
                 GroupType=Group }
 
+    { 15  ;3   ;Field     ;
+                Name=AmountBeforeDiscount;
+                CaptionML=[DEU=Zwischensumme ohne MwSt.;
+                           ENU=Subtotal Excl. VAT];
+                ToolTipML=[DEU=Gibt die Summe des Werts im Feld "Zeilenbetrag ohne MwSt." in allen Zeilen im Beleg an.;
+                           ENU=Specifies the sum of the value in the Line Amount Excl. VAT field on all lines in the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TotalPurchaseLine."Line Amount";
+                AutoFormatType=1;
+                AutoFormatExpr="Currency Code";
+                CaptionClass=DocumentTotals.GetTotalLineAmountWithVATAndCurrencyCaption(Currency.Code,TotalPurchaseHeader."Prices Including VAT");
+                Editable=FALSE }
+
     { 39  ;3   ;Field     ;
                 Name=Invoice Discount Amount;
                 CaptionML=[DEU=Rechnungsrab.-Betrag;
@@ -920,19 +898,14 @@
                 ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=TotalPurchaseLine."Inv. Discount Amount";
+                SourceExpr=InvoiceDiscountAmount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetInvoiceDiscAmountWithVATAndCurrencyCaption(FIELDCAPTION("Inv. Discount Amount"),Currency.Code);
                 Editable=InvDiscAmountEditable;
-                Style=Subordinate;
-                StyleExpr=RefreshMessageEnabled;
-                OnValidate=VAR
-                             PurchaseHeader@1000 : Record 38;
-                           BEGIN
-                             PurchaseHeader.GET("Document Type","Document No.");
-                             PurchCalcDiscByType.ApplyInvDiscBasedOnAmt(TotalPurchaseLine."Inv. Discount Amount",PurchaseHeader);
-                             CurrPage.UPDATE(FALSE);
+                OnValidate=BEGIN
+                             ValidateInvoiceDiscountAmount;
+                             DocumentTotals.PurchaseDocTotalsNotUpToDate;
                            END;
                             }
 
@@ -943,11 +916,16 @@
                 ToolTipML=[DEU=Gibt einen Rabattprozentsatz an, der gewährt wird, wenn für den Debitor eingerichtete Kriterien erfüllt werden.;
                            ENU=Specifies a discount percentage that is granted if criteria that you have set up for the customer are met.];
                 ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=0:2;
-                SourceExpr=PurchCalcDiscByType.GetVendInvoiceDiscountPct(Rec);
+                DecimalPlaces=0:3;
+                SourceExpr=InvoiceDiscountPct;
                 Editable=FALSE;
-                Style=Subordinate;
-                StyleExpr=RefreshMessageEnabled }
+                OnValidate=BEGIN
+                             AmountWithDiscountAllowed := DocumentTotals.CalcTotalPurchAmountOnlyDiscountAllowed(Rec);
+                             InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
+                             ValidateInvoiceDiscountAmount;
+                             DocumentTotals.PurchaseDocTotalsNotUpToDate;
+                           END;
+                            }
 
     { 23  ;2   ;Group     ;
                 GroupType=Group }
@@ -962,11 +940,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchaseLine.Amount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalExclVATCaption(Currency.Code);
-                Editable=FALSE;
-                Style=Subordinate;
-                StyleExpr=RefreshMessageEnabled }
+                Editable=FALSE }
 
     { 19  ;3   ;Field     ;
                 Name=Total VAT Amount;
@@ -977,11 +953,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalVATCaption(Currency.Code);
-                Editable=FALSE;
-                Style=Subordinate;
-                StyleExpr=RefreshMessageEnabled }
+                Editable=FALSE }
 
     { 17  ;3   ;Field     ;
                 Name=Total Amount Incl. VAT;
@@ -992,25 +966,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalPurchaseLine."Amount Including VAT";
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalInclVATCaption(Currency.Code);
-                Editable=FALSE;
-                StyleExpr=TotalAmountStyle }
-
-    { 15  ;3   ;Field     ;
-                Name=RefreshTotals;
-                DrillDown=Yes;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=RefreshMessageText;
-                Enabled=RefreshMessageEnabled;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalPurchaseLine);
-                              DocumentTotals.PurchaseUpdateTotalsControls(Rec,TotalPurchaseHeader,TotalPurchaseLine,RefreshMessageEnabled,
-                                TotalAmountStyle,RefreshMessageText,InvDiscAmountEditable,VATAmount);
-                            END;
-
-                ShowCaption=No }
+                Editable=FALSE }
 
   }
   CODE
@@ -1018,50 +976,79 @@
     VAR
       TotalPurchaseHeader@1014 : Record 38;
       TotalPurchaseLine@1013 : Record 39;
-      PurchHeader@1012 : Record 38;
       Currency@1005 : Record 4;
+      PurchasesPayablesSetup@1034 : Record 312;
       TempOptionLookupBuffer@1020 : TEMPORARY Record 1670;
       TransferExtendedText@1002 : Codeunit 378;
       ItemAvailFormsMgt@1004 : Codeunit 353;
       PurchCalcDiscByType@1016 : Codeunit 66;
       DocumentTotals@1015 : Codeunit 57;
       ShortcutDimCode@1003 : ARRAY [8] OF Code[20];
-      UpdateAllowedVar@1000 : Boolean;
       Text000@1001 : TextConst 'DEU=Diese Funktion kann im Ansichtsmodus nicht ausgeführt werden.;ENU=Unable to run this function while in View mode.';
       VATAmount@1011 : Decimal;
-      InvDiscAmountEditable@1010 : Boolean;
-      TotalAmountStyle@1009 : Text;
-      RefreshMessageEnabled@1008 : Boolean;
-      RefreshMessageText@1007 : Text;
+      InvoiceDiscountAmount@1032 : Decimal;
+      InvoiceDiscountPct@1010 : Decimal;
+      AmountWithDiscountAllowed@1008 : Decimal;
+      InvDiscAmountEditable@1007 : Boolean;
+      UpdateAllowedVar@1000 : Boolean;
       TypeAsText@1021 : Text[30];
       ItemChargeStyleExpression@1026 : Text;
       UnitofMeasureCodeIsChangeable@1006 : Boolean;
       IsFoundation@1018 : Boolean;
       IsCommentLine@1019 : Boolean;
+      IsBlankNumber@1031 : Boolean;
       CurrPageIsEditable@1017 : Boolean;
+      DimVisible1@1030 : Boolean;
+      DimVisible2@1029 : Boolean;
+      DimVisible3@1028 : Boolean;
+      DimVisible4@1027 : Boolean;
+      DimVisible5@1025 : Boolean;
+      DimVisible6@1024 : Boolean;
+      DimVisible7@1023 : Boolean;
+      DimVisible8@1022 : Boolean;
+      UpdateInvDiscountQst@1033 : TextConst 'DEU=Mindestens eine Zeile wurde fakturiert. Der auf fakturierte Zeilen verteilte Rabatt wird nicht berücksichtigt.\\Möchten Sie den Rechnungsrabatt aktualisieren?;ENU=One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
 
     [External]
     PROCEDURE ApproveCalcInvDisc@6();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Purch.-Disc. (Yes/No)",Rec);
+      DocumentTotals.PurchaseDocTotalsNotUpToDate;
+    END;
+
+    LOCAL PROCEDURE ValidateInvoiceDiscountAmount@17();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      ConfirmManagement@1001 : Codeunit 27;
+    BEGIN
+      PurchaseHeader.GET("Document Type","Document No.");
+      IF PurchaseHeader.InvoicedLineExists THEN
+        IF NOT ConfirmManagement.ConfirmProcess(UpdateInvDiscountQst,TRUE) THEN
+          EXIT;
+
+      DocumentTotals.PurchaseDocTotalsNotUpToDate;
+      PurchCalcDiscByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,PurchaseHeader);
+      CurrPage.UPDATE(FALSE);
     END;
 
     [External]
     PROCEDURE CalcInvDisc@1();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",Rec);
+      DocumentTotals.PurchaseDocTotalsNotUpToDate;
     END;
 
     [External]
     PROCEDURE ExplodeBOM@3();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Purch.-Explode BOM",Rec);
+      DocumentTotals.PurchaseDocTotalsNotUpToDate;
     END;
 
     [External]
     PROCEDURE GetReturnShipment@2();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Purch.-Get Return Shipments",Rec);
+      DocumentTotals.PurchaseDocTotalsNotUpToDate;
     END;
 
     [External]
@@ -1130,44 +1117,22 @@
       InsertExtendedText(FALSE);
     END;
 
-    LOCAL PROCEDURE RedistributeTotalsOnAfterValidate@8();
+    LOCAL PROCEDURE GetTotalPurchHeader@18();
     BEGIN
-      CurrPage.SAVERECORD;
-
-      PurchHeader.GET("Document Type","Document No.");
-      IF DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) THEN
-        DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalPurchaseLine);
-      CurrPage.UPDATE;
+      DocumentTotals.GetTotalPurchaseHeaderAndCurrency(Rec,TotalPurchaseHeader,Currency);
     END;
 
-    PROCEDURE "####Fashion####"@5079200();
+    LOCAL PROCEDURE CalculateTotals@25();
     BEGIN
+      DocumentTotals.PurchaseCheckIfDocumentChanged(Rec,xRec);
+      DocumentTotals.CalculatePurchaseSubPageTotals(
+        TotalPurchaseHeader,TotalPurchaseLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      DocumentTotals.RefreshPurchaseLine(Rec);
     END;
 
-    PROCEDURE FindLastRecord_FN@5079202();
+    LOCAL PROCEDURE DeltaUpdateTotals@8();
     BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE GetReturnShipmentHeaders@5079205(PurchCrMemoHeader_PT@5079200 : Record 38);
-    VAR
-      GetPurchReturnShipments_LP@5079202 : Page 5407530;
-      GetReturnShipments_LC@5079201 : Codeunit 6648;
-    BEGIN
-      // Fashion BEDAV USC 28.01.2015...
-      PurchCrMemoHeader_PT.TESTFIELD("Document Type",PurchCrMemoHeader_PT."Document Type"::"Credit Memo");
-      PurchCrMemoHeader_PT.TESTFIELD("Buy-from Vendor No.");
-
-      CLEAR(GetPurchReturnShipments_LP);
-      GetPurchReturnShipments_LP.FillTempRecord(PurchCrMemoHeader_PT);
-      GetPurchReturnShipments_LP.LOOKUPMODE(TRUE);
-      GetPurchReturnShipments_LP.EDITABLE(TRUE);
-      GetPurchReturnShipments_LP.RUN;
-      // ...Fashion BEDAV USC 28.01.2015
+      DocumentTotals.PurchaseDeltaUpdateTotals(Rec,xRec,TotalPurchaseLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@19();
@@ -1179,12 +1144,17 @@
 
       IsCommentLine := Type = Type::" ";
       CurrPageIsEditable := CurrPage.EDITABLE;
+      IsBlankNumber := "No." = '';
+      InvDiscAmountEditable := CurrPageIsEditable AND NOT PurchasesPayablesSetup."Calc. Inv. Discount";
     END;
 
     LOCAL PROCEDURE UpdateTypeText@11();
     VAR
       RecRef@1000 : RecordRef;
     BEGIN
+      IF NOT IsFoundation THEN
+        EXIT;
+
       RecRef.GETTABLE(Rec);
       TypeAsText := TempOptionLookupBuffer.FormatOption(RecRef.FIELD(FIELDNO(Type)));
     END;
@@ -1196,13 +1166,23 @@
         ItemChargeStyleExpression := 'Unfavorable';
     END;
 
-    LOCAL PROCEDURE UpdateCurrency@13();
+    LOCAL PROCEDURE SetDimensionsVisibility@15();
+    VAR
+      DimMgt@1000 : Codeunit 408;
     BEGIN
-      IF Currency.Code <> TotalPurchaseHeader."Currency Code" THEN
-        IF NOT Currency.GET(TotalPurchaseHeader."Currency Code") THEN BEGIN
-          CLEAR(Currency);
-          Currency.InitRoundingPrecision;
-        END
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
+
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
     END;
 
     [Integration]
@@ -1216,17 +1196,6 @@
     END;
 
     BEGIN
-    {
-      Fashion PROV
-      Fashion BEDAV USC 28.01.2015 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   24.11.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

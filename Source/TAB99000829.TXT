@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
 
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 13  ;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=BEGIN
@@ -803,6 +803,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetRequisitionLine@10(RequisitionLine@1000 : Record 246);
     BEGIN
       ReqLine := RequisitionLine;
@@ -875,7 +876,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR PlanningComponent@1000 : Record 99000829;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

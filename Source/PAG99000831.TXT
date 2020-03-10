@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     SourceTable=Table5405;
     SourceTableView=WHERE(Status=CONST(Released));
     PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Auftrag;
+                                ENU=New,Process,Report,Order];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -79,7 +81,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -111,8 +116,9 @@
                                   No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 71      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -122,7 +128,9 @@
                       RunObject=Page 99000838;
                       RunPageLink=Status=FIELD(Status),
                                   Prod. Order No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 7301    ;2   ;Action    ;
                       CaptionML=[DEU=Einlagerungs-/Kommissionierzeilen/Umlagerungszeilen;
                                  ENU=Put-away/Pick Lines/Movement Lines];
@@ -578,11 +586,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,14 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                TESTFIELD("Primary Key",'');
+             END;
+
+    OnModify=BEGIN
+               "Last G/L Entry Included" := 0;
+               "Data Last Updated" := 0DT;
              END;
 
     OnDelete=VAR
@@ -42,7 +47,8 @@
                                                    OptionCaptionML=[DEU=Geschäftsjahr - Letzter gesperrter Zeitraum,Aktuelles Geschäftsjahr,Aktuelles Kalenderjahr,Aktuelles Kalenderquartal,Aktueller Monat,Heute,Aktueller Zeitraum,Letzter gesperrter Zeitraum,Aktuelles Geschäftsjahr + 3 vorherige Jahre;
                                                                     ENU=Fiscal Year - Last Locked Period,Current Fiscal Year,Current Calendar Year,Current Calendar Quarter,Current Month,Today,Current Period,Last Locked Period,Current Fiscal Year + 3 Previous Years];
                                                    OptionString=Fiscal Year - Last Locked Period,Current Fiscal Year,Current Calendar Year,Current Calendar Quarter,Current Month,Today,Current Period,Last Locked Period,Current Fiscal Year + 3 Previous Years }
-    { 5   ;   ;View By             ;Option        ;CaptionML=[DEU=Anzeigen nach;
+    { 5   ;   ;View By             ;Option        ;InitValue=Month;
+                                                   CaptionML=[DEU=Anzeigen nach;
                                                               ENU=View By];
                                                    OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                                                     ENU=Day,Week,Month,Quarter,Year,Period];
@@ -68,6 +74,22 @@
                                                    CaptionML=[DEU=Veröffentlicht;
                                                               ENU=Published];
                                                    Editable=No }
+    { 8   ;   ;Data Last Updated   ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Daten zuletzt aktualisiert am;
+                                                              ENU=Data Last Updated];
+                                                   Editable=No }
+    { 9   ;   ;Last G/L Entry Included;Integer    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Letzter enthaltener Sachposten;
+                                                              ENU=Last G/L Entry Included];
+                                                   Editable=No }
+    { 10  ;   ;Data Time To Live (hours);Integer  ;InitValue=24;
+                                                   OnValidate=BEGIN
+                                                                IF "Data Time To Live (hours)" = 0 THEN
+                                                                  "Data Time To Live (hours)" := 4;
+                                                              END;
+
+                                                   CaptionML=[DEU=Datengültigkeitsdauer (Std.);
+                                                              ENU=Data Time To Live (hours)] }
   }
   KEYS
   {
@@ -86,7 +108,6 @@
     VAR
       AccountingPeriod@1002 : Record 50;
       TotalNoOfDays@1000 : Integer;
-      NoOfDaysPerLine@1001 : Integer;
     BEGIN
       CASE Period OF
         Period::"Fiscal Year - Last Locked Period":
@@ -96,8 +117,8 @@
         Period::"Current Period":
           BEGIN
             AccountingPeriod.SETFILTER("Starting Date",'<=%1',WORKDATE);
-            AccountingPeriod.FINDLAST;
-            StartDate := AccountingPeriod."Starting Date";
+            IF AccountingPeriod.FINDLAST THEN
+              StartDate := AccountingPeriod."Starting Date";
             AccountingPeriod.SETRANGE("Starting Date");
             IF AccountingPeriod.FIND('>') THEN
               EndDate := AccountingPeriod."Starting Date" - 1
@@ -107,8 +128,8 @@
         Period::"Last Locked Period":
           BEGIN
             AccountingPeriod.SETFILTER("Starting Date",'<=%1',GetLastClosedAccDate);
-            AccountingPeriod.FINDLAST;
-            StartDate := AccountingPeriod."Starting Date";
+            IF AccountingPeriod.FINDLAST THEN
+              StartDate := AccountingPeriod."Starting Date";
             AccountingPeriod.SETRANGE("Starting Date");
             IF AccountingPeriod.FIND('>') THEN
               EndDate := AccountingPeriod."Starting Date" - 1
@@ -140,29 +161,32 @@
             GetFiscalYear(WORKDATE,StartDate,EndDate);
             StartDate := CALCDATE('<-3Y>',StartDate);
             AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-            AccountingPeriod.FINDFIRST; // Get oldest accounting year
-            IF AccountingPeriod."Starting Date" > StartDate THEN
-              StartDate := AccountingPeriod."Starting Date";
+            IF AccountingPeriod.FINDFIRST THEN // Get oldest accounting year
+              IF AccountingPeriod."Starting Date" > StartDate THEN
+                StartDate := AccountingPeriod."Starting Date";
           END;
       END;
       TotalNoOfDays := EndDate - StartDate + 1;
 
       CASE "View By" OF
         "View By"::Period:
-          NoOfDaysPerLine := TotalNoOfDays;
+          BEGIN
+            AccountingPeriod.RESET;
+            AccountingPeriod.SETRANGE("Starting Date",StartDate,EndDate);
+            NoOfLines := AccountingPeriod.COUNT;
+          END;
         "View By"::Year:
-          NoOfDaysPerLine := TotalNoOfDays;
+          NoOfLines := CalcNoOfLines(365,TotalNoOfDays);
         "View By"::Quarter:
-          NoOfDaysPerLine := 90;
+          NoOfLines := CalcNoOfLines(90,TotalNoOfDays);
         "View By"::Month:
-          NoOfDaysPerLine := 30;
+          NoOfLines := CalcNoOfLines(30,TotalNoOfDays);
         "View By"::Week:
-          NoOfDaysPerLine := 7;
+          NoOfLines := CalcNoOfLines(7,TotalNoOfDays);
         "View By"::Day:
-          NoOfDaysPerLine := 1;
+          NoOfLines := CalcNoOfLines(1,TotalNoOfDays);
       END;
 
-      NoOfLines := TotalNoOfDays DIV NoOfDaysPerLine;
       IF NoOfLines = 0 THEN
         NoOfLines := 1;
     END;
@@ -181,6 +205,11 @@
         EndDate := AccountingPeriod."Starting Date" - 1
       ELSE
         EndDate := CALCDATE('<1Y-1D>',StartDate);
+    END;
+
+    LOCAL PROCEDURE CalcNoOfLines@14(NoOfDaysPerLine@1000 : Integer;TotalNoOfDays@1001 : Integer) : Integer;
+    BEGIN
+      EXIT(TotalNoOfDays DIV NoOfDaysPerLine);
     END;
 
     [External]
@@ -245,36 +274,67 @@
     VAR
       WebService@1000 : Record 2000000076;
       WebServiceManagement@1001 : Codeunit 9750;
+      PermissionManager@1002 : Codeunit 9002;
     BEGIN
       TESTFIELD("Web Service Name");
       DeleteWebService;
-      WebServiceManagement.CreateWebService(WebService."Object Type"::Page,
-        PAGE::"Acc. Sched. KPI Web Service","Web Service Name",TRUE);
-      WebServiceManagement.CreateWebService(WebService."Object Type"::Query,
-        QUERY::"Dimension Sets",'',TRUE);
+
+      IF PermissionManager.SoftwareAsAService THEN BEGIN
+        WebServiceManagement.CreateTenantWebService(WebService."Object Type"::Page,
+          PAGE::"Acc. Sched. KPI Web Service","Web Service Name",TRUE);
+        WebServiceManagement.CreateTenantWebService(WebService."Object Type"::Query,
+          QUERY::"Dimension Sets",'',TRUE);
+      END ELSE BEGIN
+        WebServiceManagement.CreateWebService(WebService."Object Type"::Page,
+          PAGE::"Acc. Sched. KPI Web Service","Web Service Name",TRUE);
+        WebServiceManagement.CreateWebService(WebService."Object Type"::Query,
+          QUERY::"Dimension Sets",'',TRUE);
+      END;
     END;
 
     PROCEDURE DeleteWebService@12();
     VAR
       WebService@1000 : Record 2000000076;
+      TenantWebService@1001 : Record 2000000168;
+      PermissionManager@1002 : Codeunit 9002;
     BEGIN
-      WebService.SETRANGE("Object Type",WebService."Object Type"::Page);
-      WebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI Web Service");
-      WebService.SETRANGE("Service Name","Web Service Name");
-      IF WebService.ISEMPTY THEN
-        WebService.SETRANGE("Service Name");
-      MarkAndReset(WebService);
+      IF PermissionManager.SoftwareAsAService THEN BEGIN
+        TenantWebService.SETRANGE("Object Type",WebService."Object Type"::Page);
+        TenantWebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI Web Service");
+        TenantWebService.SETRANGE("Service Name","Web Service Name");
+        IF TenantWebService.ISEMPTY THEN
+          TenantWebService.SETRANGE("Service Name");
+        MarkAndResetTenantWebService(TenantWebService);
 
-      WebService.SETRANGE("Object Type",WebService."Object Type"::Page);
-      WebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI WS Dimensions");
-      MarkAndReset(WebService);
+        TenantWebService.SETRANGE("Object Type",WebService."Object Type"::Page);
+        TenantWebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI WS Dimensions");
+        MarkAndResetTenantWebService(TenantWebService);
 
-      WebService.SETRANGE("Object Type",WebService."Object Type"::Query);
-      WebService.SETRANGE("Object ID",QUERY::"Dimension Sets");
-      MarkAndReset(WebService);
+        TenantWebService.SETRANGE("Object Type",WebService."Object Type"::Query);
+        TenantWebService.SETRANGE("Object ID",QUERY::"Dimension Sets");
+        MarkAndResetTenantWebService(TenantWebService);
 
-      WebService.MARKEDONLY(TRUE);
-      WebService.DELETEALL;
+        TenantWebService.MARKEDONLY(TRUE);
+        TenantWebService.DELETEALL;
+      END ELSE BEGIN
+        WebService.SETRANGE("Object Type",WebService."Object Type"::Page);
+        WebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI Web Service");
+        WebService.SETRANGE("Service Name","Web Service Name");
+        IF WebService.ISEMPTY THEN
+          WebService.SETRANGE("Service Name");
+        MarkAndReset(WebService);
+
+        WebService.SETRANGE("Object Type",WebService."Object Type"::Page);
+        WebService.SETRANGE("Object ID",PAGE::"Acc. Sched. KPI WS Dimensions");
+        MarkAndReset(WebService);
+
+        WebService.SETRANGE("Object Type",WebService."Object Type"::Query);
+        WebService.SETRANGE("Object ID",QUERY::"Dimension Sets");
+        MarkAndReset(WebService);
+
+        WebService.MARKEDONLY(TRUE);
+        WebService.DELETEALL;
+      END;
     END;
 
     LOCAL PROCEDURE MarkAndReset@25(VAR WebService@1000 : Record 2000000076);
@@ -286,6 +346,17 @@
       WebService.SETRANGE("Object Type");
       WebService.SETRANGE("Object ID");
       WebService.SETRANGE("Service Name");
+    END;
+
+    LOCAL PROCEDURE MarkAndResetTenantWebService@3(VAR TenantWebService@1000 : Record 2000000168);
+    BEGIN
+      IF TenantWebService.FINDSET THEN
+        REPEAT
+          TenantWebService.MARK(TRUE);
+        UNTIL TenantWebService.NEXT = 0;
+      TenantWebService.SETRANGE("Object Type");
+      TenantWebService.SETRANGE("Object ID");
+      TenantWebService.SETRANGE("Service Name");
     END;
 
     BEGIN

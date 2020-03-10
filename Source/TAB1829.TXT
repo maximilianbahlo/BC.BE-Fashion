@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.];
                                                    NotBlank=Yes }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 3   ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
                                                               ENU=Income/Balance];
@@ -39,12 +39,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE PopulateAccounts@1();
     BEGIN
       InsertData('10100','Checking account',1,TRUE);
     END;
 
-    LOCAL PROCEDURE InsertData@2(AccountNo@1000 : Code[20];AccountName@1001 : Text[50];IncomeBalance@1003 : Option;DirectPosting@1009 : Boolean);
+    LOCAL PROCEDURE InsertData@2(AccountNo@1000 : Code[20];AccountName@1001 : Text[100];IncomeBalance@1003 : Option;DirectPosting@1009 : Boolean);
     VAR
       ConsolidationAccount@1010 : Record 1829;
     BEGIN
@@ -56,6 +57,7 @@
       ConsolidationAccount.INSERT;
     END;
 
+    [External]
     PROCEDURE PopulateConsolidationAccountsForExistingCompany@4(ConsolidatedCompany@1000 : Text[50]);
     VAR
       GLAccount@1001 : Record 15;
@@ -69,6 +71,7 @@
         UNTIL GLAccount.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ValidateCountry@3(CountryCode@1000 : Code[2]) : Boolean;
     VAR
       ApplicationSystemConstants@1001 : Codeunit 9015;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -54,11 +54,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -71,10 +73,10 @@
       Qualified@1001 : Boolean;
       ResourceSkillType@1004 : 'Resource,Service Item Group,Item,Service Item';
       ResourceSkillNo@1005 : Code[20];
-      Description@1006 : Text[50];
+      Description@1006 : Text[100];
 
     [External]
-    PROCEDURE Initialize@3(Type2@1000 : 'Resource,Service Item Group,Item,Service Item';No2@1001 : Code[20];Description2@1002 : Text[50]);
+    PROCEDURE Initialize@3(Type2@1000 : 'Resource,Service Item Group,Item,Service Item';No2@1001 : Code[20];Description2@1002 : Text[100]);
     BEGIN
       ResourceSkillType := Type2;
       ResourceSkillNo := No2;

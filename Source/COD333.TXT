@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
       NameAddressDetails@1024 : Text;
       SuppressCommit@1045 : Boolean;
 
+    [External]
     PROCEDURE CarryOutBatchAction@18(VAR ReqLine2@1000 : Record 246);
     VAR
       ReqLine@1001 : Record 246;
@@ -227,6 +228,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCreatedDocumentBuffer@24(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
     BEGIN
       TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
@@ -431,7 +433,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE InitPurchOrderLine@44(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;RequisitionLine@1002 : Record 246);
+    [External]
+    PROCEDURE InitPurchOrderLine@44(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;RequisitionLine@1002 : Record 246);
     BEGIN
       WITH RequisitionLine DO BEGIN
         PurchOrderLine.INIT;
@@ -444,12 +447,7 @@
         PurchOrderLine.VALIDATE(Type,Type);
         OnBeforePurchOrderLineValidateNo(PurchOrderLine,RequisitionLine);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -460,7 +458,6 @@
           PurchOrderLine.VALIDATE("Direct Unit Cost","Direct Unit Cost" * (1 + PurchOrderLine."VAT %" / 100))
         ELSE
           PurchOrderLine.VALIDATE("Direct Unit Cost","Direct Unit Cost");
-
         PurchOrderLine.VALIDATE("Line Discount %","Line Discount %");
         PurchOrderLine."Vendor Item No." := "Vendor Item No.";
         PurchOrderLine.Description := Description;
@@ -480,7 +477,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertPurchOrderLine@3(VAR ReqLine2@1000 : Record 246;VAR PurchOrderHeader@1001 : Record 38);
+    [External]
+    PROCEDURE InsertPurchOrderLine@3(VAR ReqLine2@1000 : Record 246;VAR PurchOrderHeader@1001 : Record 38);
     VAR
       PurchOrderLine2@1003 : Record 39;
       AddOnIntegrMgt@1002 : Codeunit 5403;
@@ -587,7 +585,7 @@
         END;
       END;
 
-      OnAfterInsertPurchOrderLine(PurchOrderLine,NextLineNo);
+      OnAfterInsertPurchOrderLine(PurchOrderLine,NextLineNo,ReqLine2);
     END;
 
     LOCAL PROCEDURE InsertHeader@4(VAR ReqLine2@1000 : Record 246);
@@ -708,18 +706,19 @@
         ReqLine2.SETRANGE("Currency Code",PurchOrderHeader."Currency Code");
         ReqLine2.SETRANGE("Location Code",PrevLocationCode);
         ReqLine2.SETRANGE("Purchasing Code",PrevPurchCode);
-        ReqLine2.SETFILTER("Line No.",'..%1',ReqLine."Line No.");
-        IF ReqLine2.FIND('-') THEN BEGIN
+        IF ReqLine2.FINDSET THEN BEGIN
           ReqLine2.BlockDynamicTracking(TRUE);
           ReservEntry.SETCURRENTKEY(
             "Source ID","Source Ref. No.","Source Type","Source Subtype",
             "Source Batch Name","Source Prod. Order Line");
           REPEAT
-            TempFailedReqLine := ReqLine2;
-            IF NOT TempFailedReqLine.FIND THEN BEGIN
-              ReserveReqLine.FilterReservFor(ReservEntry,ReqLine2);
-              ReservEntry.DELETEALL(TRUE);
-              ReqLine2.DELETE(TRUE);
+            IF PurchaseOrderLineMatchReqLine(ReqLine2) THEN BEGIN
+              TempFailedReqLine := ReqLine2;
+              IF NOT TempFailedReqLine.FIND THEN BEGIN
+                ReserveReqLine.FilterReservFor(ReservEntry,ReqLine2);
+                ReservEntry.DELETEALL(TRUE);
+                ReqLine2.DELETE(TRUE);
+              END;
             END;
           UNTIL ReqLine2.NEXT = 0;
         END;
@@ -973,10 +972,12 @@
         RequisitionLine.TESTFIELD("Location Code");
     END;
 
-    LOCAL PROCEDURE CheckInsertFinalizePurchaseOrderHeader@21(RequisitionLine@1000 : Record 246;VAR PurchOrderHeader@1002 : Record 38;UpdateAddressDetails@1001 : Boolean) Result : Boolean;
+    LOCAL PROCEDURE CheckInsertFinalizePurchaseOrderHeader@21(RequisitionLine@1000 : Record 246;VAR PurchOrderHeader@1002 : Record 38;UpdateAddressDetails@1001 : Boolean) : Boolean;
+    VAR
+      CheckInsert@1003 : Boolean;
     BEGIN
       WITH RequisitionLine DO
-        Result :=
+        CheckInsert :=
           (PurchOrderHeader."Buy-from Vendor No." <> "Vendor No.") OR
           (PurchOrderHeader."Sell-to Customer No." <> "Sell-to Customer No.") OR
           (PrevShipToCode <> "Ship-to Code") OR
@@ -985,6 +986,9 @@
           (PrevPurchCode <> "Purchasing Code") OR
           (PrevLocationCode <> "Location Code") OR
           CheckAddressDetails("Sales Order No.","Sales Order Line No.",UpdateAddressDetails);
+
+      OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine,PurchOrderHeader,CheckInsert);
+      EXIT(CheckInsert);
     END;
 
     LOCAL PROCEDURE CheckDropShptAddressDetails@79(SalesNo@1002 : Code[20];UpdateAddressDetails@1003 : Boolean) : Boolean;
@@ -1047,7 +1051,22 @@
       SuppressCommit := NewSuppressCommit;
     END;
 
-    [Integration]
+    LOCAL PROCEDURE PurchaseOrderLineMatchReqLine@49(ReqLine@1000 : Record 246) : Boolean;
+    BEGIN
+      IF PurchOrderLine."Drop Shipment" THEN
+        EXIT(
+          (ReqLine."Sales Order No." = PurchOrderLine."Sales Order No.") AND
+          (ReqLine."Sales Order Line No." = PurchOrderLine."Sales Order Line No."));
+
+      IF PurchOrderLine."Special Order" THEN
+        EXIT(
+          (ReqLine."Sales Order No." = PurchOrderLine."Special Order Sales No.") AND
+          (ReqLine."Sales Order Line No." = PurchOrderLine."Special Order Sales Line No."));
+
+      EXIT(TRUE);
+    END;
+
+    [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnBeforeCode@38(VAR ReqLine@1000 : Record 246);
     BEGIN
     END;
@@ -1069,6 +1088,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePurchOrderLineValidateNo@42(VAR PurchOrderLine@1000 : Record 39;VAR RequisitionLine@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckInsertFinalizePurchaseOrderHeader@33(RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38;VAR CheckInsert@1002 : Boolean);
     BEGIN
     END;
 
@@ -1103,7 +1127,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInsertPurchOrderLine@43(VAR PurchOrderLine@1000 : Record 39;NextLineNo@1001 : Integer);
+    LOCAL PROCEDURE OnAfterInsertPurchOrderLine@43(VAR PurchOrderLine@1000 : Record 39;VAR NextLineNo@1001 : Integer;VAR RequisitionLine@1002 : Record 246);
     BEGIN
     END;
 
@@ -1123,11 +1147,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      beterna CLI 30.11.18 Code aus Fkt. "InsertPurchOrderLine" in Fkt. "InsertPurchOrderLine" ausgelagert
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -77,16 +77,18 @@
     BEGIN
       IF ProdOrder.Status = ProdOrder.Status::Finished THEN
         ProdOrder.FIELDERROR(Status);
+
       FirmPlannedStatusEditable := ProdOrder.Status < ProdOrder.Status::"Firm Planned";
       ReleasedStatusEditable := ProdOrder.Status <> ProdOrder.Status::Released;
       FinishedStatusEditable := ProdOrder.Status = ProdOrder.Status::Released;
-
       IF ProdOrder.Status > ProdOrder.Status::Simulated THEN
         ProdOrderStatus.Status := ProdOrder.Status + 1
       ELSE
         ProdOrderStatus.Status := ProdOrderStatus.Status::"Firm Planned";
 
       PostingDate := WORKDATE;
+
+      OnAfterSet;
     END;
 
     [External]
@@ -101,6 +103,11 @@
     BEGIN
       IF NOT StatusEditable THEN
         ERROR(Text666,ProdOrderStatus.Status);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterSet@2();
+    BEGIN
     END;
 
     BEGIN

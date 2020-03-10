@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       BlockForm := TRUE;
     END;
 
+    [External]
     PROCEDURE SetCreatedDocumentBuffer@6(VAR TempDocumentEntry@1000 : TEMPORARY Record 265);
     BEGIN
       CarryOutActionMsgPlan.SetCreatedDocumentBuffer(TempDocumentEntry);

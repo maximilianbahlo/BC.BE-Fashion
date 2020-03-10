@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                                                    CaptionML=[DEU=Zollpos.;
                                                               ENU=Tariff No.];
                                                    NotBlank=Yes }
-    { 7   ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikelbeschreibung;
+    { 7   ;   ;Item Description    ;Text100       ;CaptionML=[DEU=Artikelbeschreibung;
                                                               ENU=Item Description] }
     { 8   ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Länder-/Regionscode;
@@ -164,7 +164,7 @@
 
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 21  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 21  ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 22  ;   ;Total Weight        ;Decimal       ;CaptionML=[DEU=Totalgewicht;
                                                               ENU=Total Weight];

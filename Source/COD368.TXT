@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,13 +25,49 @@
       AutoFormatManagement@1007 : Codeunit 45;
 
     [External]
+    PROCEDURE GetRecordFiltersWithCaptions@25(RecVariant@1001 : Variant) Filters : Text;
+    VAR
+      RecRef@1002 : RecordRef;
+      FieldRef@1003 : FieldRef;
+      FieldFilter@1005 : Text;
+      Name@1006 : Text;
+      Cap@1000 : Text;
+      Pos@1007 : Integer;
+      i@1004 : Integer;
+    BEGIN
+      // <summary>
+      // The function generated a string containg all filters applied to a record.
+      // It is used mainly in reports to demonstrate which filters were used when the generating the report.
+      // </summary>
+      // <param name="RecVariant">Variant hodling the record to check</param>
+      // <returns>Text representation of all field filter applied to a record</returns>
+
+      RecRef.GETTABLE(RecVariant);
+      Filters := RecRef.GETFILTERS;
+      IF Filters = '' THEN
+        EXIT;
+
+      FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+        FieldRef := RecRef.FIELDINDEX(i);
+        FieldFilter := FieldRef.GETFILTER;
+        IF FieldFilter <> '' THEN BEGIN
+          Name := STRSUBSTNO('%1: ',FieldRef.NAME);
+          Cap := STRSUBSTNO('%1: ',FieldRef.CAPTION);
+          Pos := STRPOS(Filters,Name);
+          IF Pos <> 0 THEN
+            Filters := INSSTR(DELSTR(Filters,Pos,STRLEN(Name)),Cap,Pos);
+        END;
+      END;
+    END;
+
+    [External]
     PROCEDURE GetCOPYText@10() : Text[30];
     BEGIN
       EXIT(' ' + COPYTxt);
     END;
 
     [External]
-    PROCEDURE ParseComment@11(Comment@1000 : Text[80];VAR Description@1001 : Text[50];VAR Description2@1002 : Text[50]);
+    PROCEDURE ParseComment@11(Comment@1000 : Text[80];VAR Description@1001 : Text[100];VAR Description2@1002 : Text[100]);
     VAR
       SpacePointer@1003 : Integer;
     BEGIN
@@ -158,7 +194,7 @@
     [External]
     PROCEDURE SetSalesInvoiceLine@17(VAR SalesInvoiceLine@1000 : Record 113;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text;VAR FormattedLineAmount@1002 : Text);
     BEGIN
-      SetSalesPurchaseLine(SalesInvoiceLine.Type = SalesInvoiceLine.Type::" ",
+      SetSalesPurchaseLine(NOT SalesInvoiceLine.HasTypeToFillMandatoryFields,
         SalesInvoiceLine.Quantity,
         SalesInvoiceLine."Unit Price",
         SalesInvoiceLine."VAT %",
@@ -173,7 +209,7 @@
     [External]
     PROCEDURE SetSalesLine@18(VAR SalesLine@1000 : Record 37;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text;VAR FormattedLineAmount@1002 : Text);
     BEGIN
-      SetSalesPurchaseLine(SalesLine.Type = SalesLine.Type::" ",
+      SetSalesPurchaseLine(NOT SalesLine.HasTypeToFillMandatoryFields,
         SalesLine.Quantity,
         SalesLine."Unit Price",
         SalesLine."VAT %",
@@ -188,7 +224,7 @@
     [External]
     PROCEDURE SetSalesCrMemoLine@9(VAR SalesCrMemoLine@1000 : Record 115;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text;VAR FormattedLineAmount@1002 : Text);
     BEGIN
-      SetSalesPurchaseLine(SalesCrMemoLine.Type = SalesCrMemoLine.Type::" ",
+      SetSalesPurchaseLine(NOT SalesCrMemoLine.HasTypeToFillMandatoryFields,
         SalesCrMemoLine.Quantity,
         SalesCrMemoLine."Unit Price",
         SalesCrMemoLine."VAT %",
@@ -206,7 +242,7 @@
       TempVatPct@1001 : Text;
       TempLineAmount@1005 : Text;
     BEGIN
-      SetSalesPurchaseLine(PurchaseLine.Type = PurchaseLine.Type::" ",
+      SetSalesPurchaseLine(NOT PurchaseLine.HasTypeToFillMandatoryFields,
         PurchaseLine.Quantity,
         PurchaseLine."Direct Unit Cost",
         PurchaseLine."VAT %",
@@ -231,6 +267,14 @@
         FormattedVATPercentage := FORMAT(VATPercentage);
         FormattedLineAmount := FORMAT(LineAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
       END;
+      OnAfterSetSalesPurchaseLine(
+        Quantity,UnitPrice,VATPercentage,LineAmount,CurrencyCode,
+        FormattedQuantity,FormattedUnitPrice,FormattedVATPercentage,FormattedLineAmount);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesPurchaseLine@13(Quantity@1008 : Decimal;UnitPrice@1007 : Decimal;VATPercentage@1006 : Decimal;LineAmount@1005 : Decimal;CurrencyCode@1004 : Code[10];VAR FormattedQuantity@1003 : Text;VAR FormattedUnitPrice@1002 : Text;VAR FormattedVATPercentage@1001 : Text;VAR FormattedLineAmount@1000 : Text);
+    BEGIN
     END;
 
     BEGIN

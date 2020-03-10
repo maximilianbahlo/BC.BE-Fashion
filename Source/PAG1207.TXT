@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     DataCaptionFields=No.,Identifier,Created Date-Time;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Debitorenzahlung erfassen;
+                             ENU=collect customer payment];
     ActionList=ACTIONS
     {
       { 14      ;    ;ActionContainer;
@@ -162,10 +164,12 @@
                 ContainerType=FactBoxArea }
 
     { 12  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
     { 13  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 

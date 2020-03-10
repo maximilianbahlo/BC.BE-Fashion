@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,218 +15,14 @@
     DataCaptionExpr=FormCaption;
     PageType=Worksheet;
     OnInit=BEGIN
-             Field100Visible := TRUE;
-             Field99Visible := TRUE;
-             Field98Visible := TRUE;
-             Field97Visible := TRUE;
-             Field96Visible := TRUE;
-             Field95Visible := TRUE;
-             Field94Visible := TRUE;
-             Field93Visible := TRUE;
-             Field92Visible := TRUE;
-             Field91Visible := TRUE;
-             Field90Visible := TRUE;
-             Field89Visible := TRUE;
-             Field88Visible := TRUE;
-             Field87Visible := TRUE;
-             Field86Visible := TRUE;
-             Field85Visible := TRUE;
-             Field84Visible := TRUE;
-             Field83Visible := TRUE;
-             Field82Visible := TRUE;
-             Field81Visible := TRUE;
-             Field80Visible := TRUE;
-             Field79Visible := TRUE;
-             Field78Visible := TRUE;
-             Field77Visible := TRUE;
-             Field76Visible := TRUE;
-             Field75Visible := TRUE;
-             Field74Visible := TRUE;
-             Field73Visible := TRUE;
-             Field72Visible := TRUE;
-             Field71Visible := TRUE;
-             Field70Visible := TRUE;
-             Field69Visible := TRUE;
-             Field68Visible := TRUE;
-             Field67Visible := TRUE;
-             Field66Visible := TRUE;
-             Field65Visible := TRUE;
-             Field64Visible := TRUE;
-             Field63Visible := TRUE;
-             Field62Visible := TRUE;
-             Field61Visible := TRUE;
-             Field60Visible := TRUE;
-             Field59Visible := TRUE;
-             Field58Visible := TRUE;
-             Field57Visible := TRUE;
-             Field56Visible := TRUE;
-             Field55Visible := TRUE;
-             Field54Visible := TRUE;
-             Field53Visible := TRUE;
-             Field52Visible := TRUE;
-             Field51Visible := TRUE;
-             Field50Visible := TRUE;
-             Field49Visible := TRUE;
-             Field48Visible := TRUE;
-             Field47Visible := TRUE;
-             Field46Visible := TRUE;
-             Field45Visible := TRUE;
-             Field44Visible := TRUE;
-             Field43Visible := TRUE;
-             Field42Visible := TRUE;
-             Field41Visible := TRUE;
-             Field40Visible := TRUE;
-             Field39Visible := TRUE;
-             Field38Visible := TRUE;
-             Field37Visible := TRUE;
-             Field36Visible := TRUE;
-             Field35Visible := TRUE;
-             Field34Visible := TRUE;
-             Field33Visible := TRUE;
-             Field32Visible := TRUE;
-             Field31Visible := TRUE;
-             Field30Visible := TRUE;
-             Field29Visible := TRUE;
-             Field28Visible := TRUE;
-             Field27Visible := TRUE;
-             Field26Visible := TRUE;
-             Field25Visible := TRUE;
-             Field24Visible := TRUE;
-             Field23Visible := TRUE;
-             Field22Visible := TRUE;
-             Field21Visible := TRUE;
-             Field20Visible := TRUE;
-             Field19Visible := TRUE;
-             Field18Visible := TRUE;
-             Field17Visible := TRUE;
-             Field16Visible := TRUE;
-             Field15Visible := TRUE;
-             Field14Visible := TRUE;
-             Field13Visible := TRUE;
-             Field12Visible := TRUE;
-             Field11Visible := TRUE;
-             Field10Visible := TRUE;
-             Field9Visible := TRUE;
-             Field8Visible := TRUE;
-             Field7Visible := TRUE;
-             Field6Visible := TRUE;
-             Field5Visible := TRUE;
-             Field4Visible := TRUE;
-             Field3Visible := TRUE;
-             Field2Visible := TRUE;
-             Field1Visible := TRUE;
+             SetFieldsVisibility(100);
            END;
 
     OnOpenPage=VAR
                  ConfigPackageField@1000 : Record 8616;
-                 NoOfFields@1001 : Integer;
                BEGIN
-                 ConfigPackageField.SETRANGE("Package Code",PackageCode);
-                 ConfigPackageField.SETRANGE("Table ID",TableNo);
-                 ConfigPackageField.SETRANGE("Include Field",TRUE);
-                 IF NOT ShowDim THEN
-                   ConfigPackageField.SETRANGE(Dimension,FALSE);
-                 NoOfFields := ConfigPackageField.COUNT;
-                 Field1Visible := NoOfFields >= 1;
-                 Field2Visible := NoOfFields >= 2;
-                 Field3Visible := NoOfFields >= 3;
-                 Field4Visible := NoOfFields >= 4;
-                 Field5Visible := NoOfFields >= 5;
-                 Field6Visible := NoOfFields >= 6;
-                 Field7Visible := NoOfFields >= 7;
-                 Field8Visible := NoOfFields >= 8;
-                 Field9Visible := NoOfFields >= 9;
-                 Field10Visible := NoOfFields >= 10;
-                 Field11Visible := NoOfFields >= 11;
-                 Field12Visible := NoOfFields >= 12;
-                 Field13Visible := NoOfFields >= 13;
-                 Field14Visible := NoOfFields >= 14;
-                 Field15Visible := NoOfFields >= 15;
-                 Field16Visible := NoOfFields >= 16;
-                 Field17Visible := NoOfFields >= 17;
-                 Field18Visible := NoOfFields >= 18;
-                 Field19Visible := NoOfFields >= 19;
-                 Field20Visible := NoOfFields >= 20;
-                 Field21Visible := NoOfFields >= 21;
-                 Field22Visible := NoOfFields >= 22;
-                 Field23Visible := NoOfFields >= 23;
-                 Field24Visible := NoOfFields >= 24;
-                 Field25Visible := NoOfFields >= 25;
-                 Field26Visible := NoOfFields >= 26;
-                 Field27Visible := NoOfFields >= 27;
-                 Field28Visible := NoOfFields >= 28;
-                 Field29Visible := NoOfFields >= 29;
-                 Field30Visible := NoOfFields >= 30;
-                 Field31Visible := NoOfFields >= 31;
-                 Field32Visible := NoOfFields >= 32;
-                 Field33Visible := NoOfFields >= 33;
-                 Field34Visible := NoOfFields >= 34;
-                 Field35Visible := NoOfFields >= 35;
-                 Field36Visible := NoOfFields >= 36;
-                 Field37Visible := NoOfFields >= 37;
-                 Field38Visible := NoOfFields >= 38;
-                 Field39Visible := NoOfFields >= 39;
-                 Field40Visible := NoOfFields >= 40;
-                 Field41Visible := NoOfFields >= 41;
-                 Field42Visible := NoOfFields >= 42;
-                 Field43Visible := NoOfFields >= 43;
-                 Field44Visible := NoOfFields >= 44;
-                 Field45Visible := NoOfFields >= 45;
-                 Field46Visible := NoOfFields >= 46;
-                 Field47Visible := NoOfFields >= 47;
-                 Field48Visible := NoOfFields >= 48;
-                 Field49Visible := NoOfFields >= 49;
-                 Field50Visible := NoOfFields >= 50;
-                 Field51Visible := NoOfFields >= 51;
-                 Field52Visible := NoOfFields >= 52;
-                 Field53Visible := NoOfFields >= 53;
-                 Field54Visible := NoOfFields >= 54;
-                 Field55Visible := NoOfFields >= 55;
-                 Field56Visible := NoOfFields >= 56;
-                 Field57Visible := NoOfFields >= 57;
-                 Field58Visible := NoOfFields >= 58;
-                 Field59Visible := NoOfFields >= 59;
-                 Field60Visible := NoOfFields >= 60;
-                 Field61Visible := NoOfFields >= 61;
-                 Field62Visible := NoOfFields >= 62;
-                 Field63Visible := NoOfFields >= 63;
-                 Field64Visible := NoOfFields >= 64;
-                 Field65Visible := NoOfFields >= 65;
-                 Field66Visible := NoOfFields >= 66;
-                 Field67Visible := NoOfFields >= 67;
-                 Field68Visible := NoOfFields >= 68;
-                 Field69Visible := NoOfFields >= 69;
-                 Field70Visible := NoOfFields >= 70;
-                 Field71Visible := NoOfFields >= 71;
-                 Field72Visible := NoOfFields >= 72;
-                 Field73Visible := NoOfFields >= 73;
-                 Field74Visible := NoOfFields >= 74;
-                 Field75Visible := NoOfFields >= 75;
-                 Field76Visible := NoOfFields >= 76;
-                 Field77Visible := NoOfFields >= 77;
-                 Field78Visible := NoOfFields >= 78;
-                 Field79Visible := NoOfFields >= 79;
-                 Field80Visible := NoOfFields >= 80;
-                 Field81Visible := NoOfFields >= 81;
-                 Field82Visible := NoOfFields >= 82;
-                 Field83Visible := NoOfFields >= 83;
-                 Field84Visible := NoOfFields >= 84;
-                 Field85Visible := NoOfFields >= 85;
-                 Field86Visible := NoOfFields >= 86;
-                 Field87Visible := NoOfFields >= 87;
-                 Field88Visible := NoOfFields >= 88;
-                 Field89Visible := NoOfFields >= 89;
-                 Field90Visible := NoOfFields >= 90;
-                 Field91Visible := NoOfFields >= 91;
-                 Field92Visible := NoOfFields >= 92;
-                 Field93Visible := NoOfFields >= 93;
-                 Field94Visible := NoOfFields >= 94;
-                 Field95Visible := NoOfFields >= 95;
-                 Field96Visible := NoOfFields >= 96;
-                 Field97Visible := NoOfFields >= 97;
-                 Field98Visible := NoOfFields >= 98;
-                 Field99Visible := NoOfFields >= 99;
-                 Field100Visible := NoOfFields >= 100;
+                 FindPackageFields(ConfigPackageField);
+                 SetFieldsVisibility(ConfigPackageField.COUNT);
                END;
 
     OnClosePage=BEGIN
@@ -238,13 +34,7 @@
                      BEGIN
                        MatrixColumnOrdinal := 0;
                        CLEAR(MatrixCellData);
-
-                       ConfigPackageField.SETRANGE("Package Code","Package Code");
-                       ConfigPackageField.SETRANGE("Table ID","Table ID");
-                       ConfigPackageField.SETRANGE("Include Field",TRUE);
-                       IF NOT ShowDim THEN
-                         ConfigPackageField.SETRANGE(Dimension,FALSE);
-                       IF ConfigPackageField.FINDSET THEN
+                       IF FindPackageFields(ConfigPackageField) THEN
                          REPEAT
                            MatrixColumnOrdinal := MatrixColumnOrdinal + 1;
                            IF ConfigPackageData.GET("Package Code","Table ID","No.",ConfigPackageField."Field ID") THEN BEGIN
@@ -1451,11 +1241,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -1475,6 +1267,7 @@
       TableNo@1006 : Integer;
       Text001@1007 : TextConst 'DEU=Der %1-Wert ''%2'' ist nicht vorhanden.;ENU=%1 value ''%2'' does not exist.';
       Text002@1008 : TextConst 'DEU=Der Datensatz enthält keine Datenmigrationsfehler.;ENU=There are no data migration errors in this record.';
+      ErrorFieldNo@1012 : Integer;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -1585,6 +1378,133 @@
       PackageCode := PackageCode1;
       TableNo := TableNo1;
       ShowDim := ShowDim1;
+    END;
+
+    LOCAL PROCEDURE FindPackageFields@5(VAR ConfigPackageField@1000 : Record 8616) : Boolean;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code",PackageCode);
+      ConfigPackageField.SETRANGE("Table ID",TableNo);
+      IF ErrorFieldNo = 0 THEN
+        ConfigPackageField.SETRANGE("Include Field",TRUE)
+      ELSE BEGIN
+        ConfigPackageField.FILTERGROUP(-1);
+        ConfigPackageField.SETRANGE("Primary Key",TRUE);
+        ConfigPackageField.SETRANGE("Field ID",ErrorFieldNo);
+        ConfigPackageField.FILTERGROUP(0);
+      END;
+      IF NOT ShowDim THEN
+        ConfigPackageField.SETRANGE(Dimension,FALSE);
+      EXIT(ConfigPackageField.FINDSET);
+    END;
+
+    [External]
+    PROCEDURE SetErrorFieldNo@3(FieldNo@1000 : Integer);
+    BEGIN
+      ErrorFieldNo := FieldNo;
+    END;
+
+    LOCAL PROCEDURE SetFieldsVisibility@4(NoOfFields@1000 : Integer);
+    BEGIN
+      Field1Visible := NoOfFields >= 1;
+      Field2Visible := NoOfFields >= 2;
+      Field3Visible := NoOfFields >= 3;
+      Field4Visible := NoOfFields >= 4;
+      Field5Visible := NoOfFields >= 5;
+      Field6Visible := NoOfFields >= 6;
+      Field7Visible := NoOfFields >= 7;
+      Field8Visible := NoOfFields >= 8;
+      Field9Visible := NoOfFields >= 9;
+      Field10Visible := NoOfFields >= 10;
+      Field11Visible := NoOfFields >= 11;
+      Field12Visible := NoOfFields >= 12;
+      Field13Visible := NoOfFields >= 13;
+      Field14Visible := NoOfFields >= 14;
+      Field15Visible := NoOfFields >= 15;
+      Field16Visible := NoOfFields >= 16;
+      Field17Visible := NoOfFields >= 17;
+      Field18Visible := NoOfFields >= 18;
+      Field19Visible := NoOfFields >= 19;
+      Field20Visible := NoOfFields >= 20;
+      Field21Visible := NoOfFields >= 21;
+      Field22Visible := NoOfFields >= 22;
+      Field23Visible := NoOfFields >= 23;
+      Field24Visible := NoOfFields >= 24;
+      Field25Visible := NoOfFields >= 25;
+      Field26Visible := NoOfFields >= 26;
+      Field27Visible := NoOfFields >= 27;
+      Field28Visible := NoOfFields >= 28;
+      Field29Visible := NoOfFields >= 29;
+      Field30Visible := NoOfFields >= 30;
+      Field31Visible := NoOfFields >= 31;
+      Field32Visible := NoOfFields >= 32;
+      Field33Visible := NoOfFields >= 33;
+      Field34Visible := NoOfFields >= 34;
+      Field35Visible := NoOfFields >= 35;
+      Field36Visible := NoOfFields >= 36;
+      Field37Visible := NoOfFields >= 37;
+      Field38Visible := NoOfFields >= 38;
+      Field39Visible := NoOfFields >= 39;
+      Field40Visible := NoOfFields >= 40;
+      Field41Visible := NoOfFields >= 41;
+      Field42Visible := NoOfFields >= 42;
+      Field43Visible := NoOfFields >= 43;
+      Field44Visible := NoOfFields >= 44;
+      Field45Visible := NoOfFields >= 45;
+      Field46Visible := NoOfFields >= 46;
+      Field47Visible := NoOfFields >= 47;
+      Field48Visible := NoOfFields >= 48;
+      Field49Visible := NoOfFields >= 49;
+      Field50Visible := NoOfFields >= 50;
+      Field51Visible := NoOfFields >= 51;
+      Field52Visible := NoOfFields >= 52;
+      Field53Visible := NoOfFields >= 53;
+      Field54Visible := NoOfFields >= 54;
+      Field55Visible := NoOfFields >= 55;
+      Field56Visible := NoOfFields >= 56;
+      Field57Visible := NoOfFields >= 57;
+      Field58Visible := NoOfFields >= 58;
+      Field59Visible := NoOfFields >= 59;
+      Field60Visible := NoOfFields >= 60;
+      Field61Visible := NoOfFields >= 61;
+      Field62Visible := NoOfFields >= 62;
+      Field63Visible := NoOfFields >= 63;
+      Field64Visible := NoOfFields >= 64;
+      Field65Visible := NoOfFields >= 65;
+      Field66Visible := NoOfFields >= 66;
+      Field67Visible := NoOfFields >= 67;
+      Field68Visible := NoOfFields >= 68;
+      Field69Visible := NoOfFields >= 69;
+      Field70Visible := NoOfFields >= 70;
+      Field71Visible := NoOfFields >= 71;
+      Field72Visible := NoOfFields >= 72;
+      Field73Visible := NoOfFields >= 73;
+      Field74Visible := NoOfFields >= 74;
+      Field75Visible := NoOfFields >= 75;
+      Field76Visible := NoOfFields >= 76;
+      Field77Visible := NoOfFields >= 77;
+      Field78Visible := NoOfFields >= 78;
+      Field79Visible := NoOfFields >= 79;
+      Field80Visible := NoOfFields >= 80;
+      Field81Visible := NoOfFields >= 81;
+      Field82Visible := NoOfFields >= 82;
+      Field83Visible := NoOfFields >= 83;
+      Field84Visible := NoOfFields >= 84;
+      Field85Visible := NoOfFields >= 85;
+      Field86Visible := NoOfFields >= 86;
+      Field87Visible := NoOfFields >= 87;
+      Field88Visible := NoOfFields >= 88;
+      Field89Visible := NoOfFields >= 89;
+      Field90Visible := NoOfFields >= 90;
+      Field91Visible := NoOfFields >= 91;
+      Field92Visible := NoOfFields >= 92;
+      Field93Visible := NoOfFields >= 93;
+      Field94Visible := NoOfFields >= 94;
+      Field95Visible := NoOfFields >= 95;
+      Field96Visible := NoOfFields >= 96;
+      Field97Visible := NoOfFields >= 97;
+      Field98Visible := NoOfFields >= 98;
+      Field99Visible := NoOfFields >= 99;
+      Field100Visible := NoOfFields >= 100;
     END;
 
     LOCAL PROCEDURE ValidatePackageData@9(ColumnID@1000 : Integer);

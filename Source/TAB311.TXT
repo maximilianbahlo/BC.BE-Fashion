@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,FN7.05;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -148,7 +148,7 @@
                                                    OptionString=Remainder,Blank }
     { 37  ;   ;Archive Quotes and Orders;Boolean  ;ObsoleteState=Pending;
                                                    ObsoleteReason=Replaced by new fields Archive Quotes and Archive Orders;
-                                                   CaptionML=[DEU=Anfragen und Aufträge archivieren;
+                                                   CaptionML=[DEU=Angebote und Aufträge archivieren;
                                                               ENU=Archive Quotes and Orders] }
     { 38  ;   ;Post with Job Queue ;Boolean       ;CaptionML=[DEU=Mit Aufgabenwarteschlange buchen;
                                                               ENU=Post with Job Queue] }
@@ -191,18 +191,30 @@
     { 51  ;   ;Create Item from Description;Boolean;
                                                    CaptionML=[DEU=Artikel aus Beschreibung erstellen;
                                                               ENU=Create Item from Description] }
-    { 52  ;   ;Archive Quotes      ;Option        ;CaptionML=[DEU=Anfragen archivieren;
+    { 52  ;   ;Archive Quotes      ;Option        ;CaptionML=[DEU=Angebote archivieren;
                                                               ENU=Archive Quotes];
                                                    OptionCaptionML=[DEU=Nie,Fragen,Immer;
                                                                     ENU=Never,Question,Always];
                                                    OptionString=Never,Question,Always }
-    { 53  ;   ;Archive Orders      ;Boolean       ;CaptionML=[DEU=Aufträge archivieren;
+    { 53  ;   ;Archive Orders      ;Boolean       ;CaptionML=[DEU=Bestellungen archivieren;
                                                               ENU=Archive Orders] }
-    { 54  ;   ;Archive Blanket Orders;Boolean     ;CaptionML=[DEU=Rahmenaufträge archivieren;
+    { 54  ;   ;Archive Blanket Orders;Boolean     ;CaptionML=[DEU=Rahmenbestellungen archivieren;
                                                               ENU=Archive Blanket Orders] }
     { 55  ;   ;Archive Return Orders;Boolean      ;CaptionML=[DEU=Reklamationen archivieren;
                                                               ENU=Archive Return Orders] }
-    { 60  ;   ;Batch Archiving Quotes;Boolean     ;CaptionML=[DEU=Anfragen stapelarchivieren;
+    { 57  ;   ;Create Item from Item No.;Boolean  ;CaptionML=[DEU=Artikel aus Artikelnr. erstellen;
+                                                              ENU=Create Item from Item No.] }
+    { 58  ;   ;Copy Customer Name to Entries;Boolean;
+                                                   OnValidate=VAR
+                                                                CustEntryEdit@1000 : Codeunit 103;
+                                                              BEGIN
+                                                                IF "Copy Customer Name to Entries" THEN
+                                                                  CustEntryEdit.UpdateCustomerNamesInLedgerEntries;
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitorenname in Posten kopieren;
+                                                              ENU=Copy Customer Name to Entries] }
+    { 60  ;   ;Batch Archiving Quotes;Boolean     ;CaptionML=[DEU="Angebote stapelarchivieren ";
                                                               ENU=Batch Archiving Quotes] }
     { 61  ;   ;Ignore Updated Addresses;Boolean   ;CaptionML=[DEU=Aktualisierte Adressen ignorieren;
                                                               ENU=Ignore Updated Addresses] }
@@ -300,8 +312,7 @@
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Arch. Aufträge und Reklamationen;
-                                                              ENU=Arch. Orders and Ret. Orders];
-                                                   Description=FN BEDAV USC Caption Orders = Aufträge }
+                                                              ENU=Arch. Orders and Ret. Orders] }
     { 5005132;;Archiving Sales Quote;Option       ;ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Angebot archivieren;
@@ -332,6 +343,16 @@
   {
     VAR
       Text001@1000 : TextConst 'DEU=Der Wert für die Aufgabenwarteschlangenpriorität muss null oder positiv sein.;ENU=Job Queue Priority must be zero or positive.';
+      RecordHasBeenRead@1001 : Boolean;
+
+    [External]
+    PROCEDURE GetRecordOnce@3();
+    BEGIN
+      IF RecordHasBeenRead THEN
+        EXIT;
+      GET;
+      RecordHasBeenRead := TRUE;
+    END;
 
     [External]
     PROCEDURE GetLegalStatement@11() : Text;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,FN7.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
                          CompanyInfo2.CALCFIELDS(Picture);
                        END;
                    END;
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -66,7 +68,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archive Quotes" = SalesSetup."Archive Quotes"::Always)
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -97,6 +99,8 @@
                                     IF Print AND (NoOfRecords = 1) THEN
                                       IF CONFIRM(Text007) THEN
                                         CreateTask;
+
+                                OnAfterPostDataItem("Sales Header");
                               END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
@@ -375,7 +379,6 @@
                                  CurrReport.BREAK;
                                SalesLine.SETRANGE("Line No.",0,SalesLine."Line No.");
                                SETRANGE(Number,1,SalesLine.COUNT);
-                               CurrReport.CREATETOTALS(SalesLine."Line Amount",SalesLine."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -623,9 +626,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -787,7 +787,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text008 + Text009
@@ -1053,9 +1054,9 @@
       SegManagement@1020 : Codeunit 5051;
       ArchiveManagement@1046 : Codeunit 5063;
       FormatDocument@1064 : Codeunit 368;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       SalesPersonText@1024 : Text[30];
       VATNoText@1025 : Text[80];
       ReferenceText@1026 : Text[80];
@@ -1131,6 +1132,7 @@
       ShipmentMethod_DescriptionCaptionLbl@1316 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       Ship_to_AddressCaptionLbl@7560 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
 
+    [External]
     PROCEDURE InitializeRequest@1(NoOfCopiesFrom@1000 : Integer;ShowInternalInfoFrom@1001 : Boolean;ArchiveDocumentFrom@1002 : Boolean;LogInteractionFrom@1003 : Boolean;PrintFrom@1004 : Boolean);
     BEGIN
       NoOfCopies := NoOfCopiesFrom;
@@ -1170,6 +1172,16 @@
       FormatAddr.GetCompanyAddr(SalesHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
       FormatAddr.SalesHeaderBillTo(CustAddr,SalesHeader);
       ShowShippingAddr := FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,SalesHeader);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@4();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@5(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     BEGIN

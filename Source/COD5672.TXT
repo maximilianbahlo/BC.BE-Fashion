@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,13 +29,18 @@
       TempJnlBatchName@1008 : Code[10];
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      HideDialog@1000 : Boolean;
     BEGIN
       WITH InsuranceJnlLine DO BEGIN
         InsuranceJnlTempl.GET("Journal Template Name");
         InsuranceJnlTempl.TESTFIELD("Posting Report ID");
 
-        IF NOT CONFIRM(Text000,FALSE) THEN
-          EXIT;
+        HideDialog := FALSE;
+        OnBeforePostJournalBatch(InsuranceJnlLine,HideDialog);
+        IF NOT HideDialog THEN
+          IF NOT CONFIRM(Text000,FALSE) THEN
+            EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
 
@@ -65,6 +70,11 @@
           "Line No." := 1;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR InsuranceJournalLine@1000 : Record 5635;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

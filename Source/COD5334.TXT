@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,14 +17,18 @@
     VAR
       JobQueueEntryNameTok@1002 : TextConst '@@@="%1 = The Integration Table Name to synchronized (ex. CUSTOMER), %2 = CRM product name";DEU=" %1 - %2-Synchronisierungsauftrag.";ENU=" %1 - %2 synchronization job."';
       IntegrationTablePrefixTok@1003 : TextConst '@@@={Locked} Product name;DEU=Dynamics CRM;ENU=Dynamics CRM';
-      CustomStatisticsSynchJobDescTxt@1006 : TextConst '@@@="%1 = CRM product name";DEU=Debitorenstatistik - %1-Synchronisierungsauftrag.;ENU=Customer Statistics - %1 synchronization job.';
+      CustomStatisticsSynchJobDescTxt@1006 : TextConst '@@@="%1 = CRM product name";DEU=Debitorenstatistik - %1-Synchronisierungsauftrag;ENU=Customer Statistics - %1 synchronization job';
+      CustomSalesOrderSynchJobDescTxt@1004 : TextConst '@@@="%1 = CRM product name";DEU=Auftragsstatus - %1-Synchronisierungsauftrag;ENU=Sales Order Status - %1 synchronization job';
+      CustomSalesOrderNotesSynchJobDescTxt@1011 : TextConst '@@@="%1 = CRM product name";DEU=Auftragsstatusnotizen - %1-Synchronisierungsauftrag;ENU=Sales Order Notes - %1 synchronization job';
       CRMAccountConfigTemplateCodeTok@1007 : TextConst '@@@=Config. Template code for CRM Accounts created from Customers. Max length 10.;DEU=CRMACCOUNT;ENU=CRMACCOUNT';
       CRMAccountConfigTemplateDescTxt@1009 : TextConst '@@@=Max. length 50.;DEU=Neue CRM-Kontodatensätze wurden während der Synchronisierung erstellt.;ENU=New CRM Account records created during synch.';
       CustomerConfigTemplateCodeTok@1008 : TextConst '@@@=Customer template code for new customers created from CRM data. Max length 10.;DEU=CRMCUST;ENU=CRMCUST';
       CustomerConfigTemplateDescTxt@1010 : TextConst '@@@=Max. length 50.;DEU=Neue Debitorendatensätze wurden während der Synchronisierung erstellt.;ENU=New Customer records created during synch.';
       CRMProductName@1000 : Codeunit 5344;
       AutoCreateSalesOrdersTxt@1001 : TextConst '@@@="%1 = CRM product name";DEU=Verkaufsaufträge automatisch aus Verkaufsaufträgen erstellen, die in %1 übermittelt wurden.;ENU=Automatically create sales orders from sales orders that are submitted in %1.';
+      AutoProcessQuotesTxt@1005 : TextConst '@@@="%1 = CRM product name";DEU=Verkaufsangebote automatisch aus in %1 aktivierten Verkaufsangeboten verarbeiten.;ENU=Automatically process sales quotes from sales quotes that are activated in %1.';
 
+    [External]
     PROCEDURE ResetConfiguration@9(CRMConnectionSetup@1000 : Record 5330);
     VAR
       TempCRMConnectionSetup@1004 : TEMPORARY Record 5330;
@@ -52,10 +56,18 @@
       ResetShipmentMethodMapping('SHIPMENT METHOD');
       ResetPaymentTermsMapping('PAYMENT TERMS');
       ResetOpportunityMapping('OPPORTUNITY');
+      IF CRMConnectionSetup."Is S.Order Integration Enabled" THEN BEGIN
+        ResetSalesOrderMapping('SALESORDER-ORDER',EnqueueJobQueEntries);
+        RecreateSalesOrderStatusJobQueueEntry(EnqueueJobQueEntries);
+        RecreateSalesOrderNotesJobQueueEntry(EnqueueJobQueEntries);
+        CODEUNIT.RUN(CODEUNIT::"CRM Enable Posts");
+      END;
 
       RecreateStatisticsJobQueueEntry(EnqueueJobQueEntries);
       IF CRMConnectionSetup."Auto Create Sales Orders" THEN
         RecreateAutoCreateSalesOrdersJobQueueEntry(EnqueueJobQueEntries);
+      IF CRMConnectionSetup."Auto Process Sales Quotes" THEN
+        RecreateAutoProcessSalesQuotesJobQueueEntry(EnqueueJobQueEntries);
 
       IF CRMIntegrationManagement.IsCRMSolutionInstalled THEN
         ResetCRMNAVConnectionData;
@@ -287,7 +299,9 @@
         '',TRUE,FALSE);
       SetIntegrationFieldMappingClearValueOnFailedSync;
 
-      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,ShouldRecreateJobQueueEntry,720);
+      OnAfterResetCustomerAccountMapping(IntegrationTableMappingName);
+
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,ShouldRecreateJobQueueEntry,720);
     END;
 
     LOCAL PROCEDURE ResetContactContactMapping@3(IntegrationTableMappingName@1005 : Code[20];EnqueueJobQueEntry@1003 : Boolean);
@@ -475,7 +489,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         FORMAT(CRMContact.ParentCustomerIdType::account),FALSE,FALSE);
 
-      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry,720);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry,720);
     END;
 
     LOCAL PROCEDURE ResetCurrencyTransactionCurrencyMapping@10(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -518,7 +532,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry,720);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry,720);
     END;
 
     LOCAL PROCEDURE ResetItemProductMapping@12(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -700,7 +714,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry,720);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry,720);
     END;
 
     LOCAL PROCEDURE ResetSalesInvoiceHeaderInvoiceMapping@23(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
@@ -985,6 +999,244 @@
         '',TRUE,FALSE);
     END;
 
+    LOCAL PROCEDURE ResetSalesOrderMapping@46(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
+    VAR
+      IntegrationTableMapping@1005 : Record 5335;
+      IntegrationFieldMapping@1000 : Record 5336;
+      SalesHeader@1003 : Record 36;
+      CRMSalesorder@1004 : Record 5353;
+    BEGIN
+      InsertIntegrationTableMapping(
+        IntegrationTableMapping,IntegrationTableMappingName,
+        DATABASE::"Sales Header",DATABASE::"CRM Salesorder",
+        CRMSalesorder.FIELDNO(SalesOrderId),CRMSalesorder.FIELDNO(ModifiedOn),
+        '','',TRUE);
+      SalesHeader.RESET;
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+      SalesHeader.SETRANGE(Status,SalesHeader.Status::Released);
+      IntegrationTableMapping.SetTableFilter(
+        GetTableFilterFromView(DATABASE::"Sales Header",SalesHeader.TABLECAPTION,SalesHeader.GETVIEW));
+      IntegrationTableMapping."Dependency Filter" := 'OPPORTUNITY';
+      IntegrationTableMapping.Direction := IntegrationTableMapping.Direction::ToIntegrationTable;
+      IntegrationTableMapping.MODIFY;
+
+      // "No." > OrderNumber
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("No."),
+        CRMSalesorder.FIELDNO(OrderNumber),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // OwnerId = systemuser
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        0,CRMSalesorder.FIELDNO(OwnerIdType),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        FORMAT(CRMSalesorder.OwnerIdType::systemuser),FALSE,FALSE);
+
+      // Salesperson Code > OwnerId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Salesperson Code"),
+        CRMSalesorder.FIELDNO(OwnerId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+      SetIntegrationFieldMappingNotNull;
+
+      // "Currency Code" > TransactionCurrencyId
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Currency Code"),
+        CRMSalesorder.FIELDNO(TransactionCurrencyId),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Ship-to Name
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to Name"),
+        CRMSalesorder.FIELDNO(ShipTo_Name),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Ship-to Address
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to Address"),
+        CRMSalesorder.FIELDNO(ShipTo_Line1),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Ship-to Address 2
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to Address 2"),
+        CRMSalesorder.FIELDNO(ShipTo_Line2),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Ship-to City
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to City"),
+        CRMSalesorder.FIELDNO(ShipTo_City),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Ship-to Country/Region Code"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to Country/Region Code"),
+        CRMSalesorder.FIELDNO(ShipTo_Country),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Ship-to Post Code"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to Post Code"),
+        CRMSalesorder.FIELDNO(ShipTo_PostalCode),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Ship-to County"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Ship-to County"),
+        CRMSalesorder.FIELDNO(ShipTo_StateOrProvince),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Shipment Date"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Last Shipment Date"),
+        CRMSalesorder.FIELDNO(DateFulfilled),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Bill-to Name
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to Name"),
+        CRMSalesorder.FIELDNO(BillTo_Name),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Bill-to Address
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to Address"),
+        CRMSalesorder.FIELDNO(BillTo_Line1),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Bill-to Address 2
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to Address 2"),
+        CRMSalesorder.FIELDNO(BillTo_Line2),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Bill-to City
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to City"),
+        CRMSalesorder.FIELDNO(BillTo_City),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Bill-to Country/Region Code
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to Country/Region Code"),
+        CRMSalesorder.FIELDNO(BillTo_Country),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Bill-to Post Code"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to Post Code"),
+        CRMSalesorder.FIELDNO(BillTo_PostalCode),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Bill-to County"
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Bill-to County"),
+        CRMSalesorder.FIELDNO(BillTo_StateOrProvince),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Amount > TotalAmountLessFreight
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO(Amount),
+        CRMSalesorder.FIELDNO(TotalAmountLessFreight),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Amount Including VAT" > TotalAmount
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Amount Including VAT"),
+        CRMSalesorder.FIELDNO(TotalAmount),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Invoice Discount Amount" > DiscountAmount
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Invoice Discount Amount"),
+        CRMSalesorder.FIELDNO(DiscountAmount),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Shipping Agent Code > address1_shippingmethodcode
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Shipping Agent Code"),
+        CRMSalesorder.FIELDNO(ShippingMethodCode),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // Payment Terms Code > paymenttermscode
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Payment Terms Code"),
+        CRMSalesorder.FIELDNO(PaymentTermsCode),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      // "Requested Delivery Date" -> RequestDeliveryBy
+      InsertIntegrationFieldMapping(
+        IntegrationTableMappingName,
+        SalesHeader.FIELDNO("Requested Delivery Date"),
+        CRMSalesorder.FIELDNO(RequestDeliveryBy),
+        IntegrationFieldMapping.Direction::ToIntegrationTable,
+        '',TRUE,FALSE);
+
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry,720);
+    END;
+
+    PROCEDURE ResetSalesOrderMappingConfiguration@47(CRMConnectionSetup@1001 : Record 5330);
+    VAR
+      EnqueueJobQueueEntries@1000 : Boolean;
+    BEGIN
+      EnqueueJobQueueEntries := CRMConnectionSetup.DoReadCRMData;
+      IF CRMConnectionSetup."Is S.Order Integration Enabled" THEN BEGIN
+        ResetSalesOrderMapping('SALESORDER-ORDER',EnqueueJobQueueEntries);
+        RecreateSalesOrderStatusJobQueueEntry(EnqueueJobQueueEntries);
+        RecreateSalesOrderNotesJobQueueEntry(EnqueueJobQueueEntries);
+        CODEUNIT.RUN(CODEUNIT::"CRM Enable Posts")
+      END ELSE
+        DeleteSalesOrderSyncMappingAndJobQueueEntries('SALESORDER-ORDER');
+    END;
+
     LOCAL PROCEDURE ResetCustomerPriceGroupPricelevelMapping@28(IntegrationTableMappingName@1002 : Code[20];EnqueueJobQueEntry@1001 : Boolean);
     VAR
       IntegrationTableMapping@1005 : Record 5335;
@@ -1104,7 +1356,7 @@
         IntegrationFieldMapping.Direction::ToIntegrationTable,
         '',TRUE,FALSE);
 
-      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,2,EnqueueJobQueEntry,720);
+      RecreateJobQueueEntryFromIntTableMapping(IntegrationTableMapping,30,EnqueueJobQueEntry,720);
     END;
 
     LOCAL PROCEDURE ResetShippingAgentMapping@35(IntegrationTableMappingName@1003 : Code[20]);
@@ -1317,6 +1569,26 @@
         FALSE);
     END;
 
+    LOCAL PROCEDURE RecreateSalesOrderStatusJobQueueEntry@48(EnqueueJobQueEntry@1001 : Boolean);
+    BEGIN
+      RecreateJobQueueEntry(
+        EnqueueJobQueEntry,
+        CODEUNIT::"CRM Order Status Update Job",
+        7,
+        STRSUBSTNO(CustomSalesOrderSynchJobDescTxt,CRMProductName.SHORT),
+        FALSE);
+    END;
+
+    LOCAL PROCEDURE RecreateSalesOrderNotesJobQueueEntry@52(EnqueueJobQueEntry@1001 : Boolean);
+    BEGIN
+      RecreateJobQueueEntry(
+        EnqueueJobQueEntry,
+        CODEUNIT::"CRM Notes Synch Job",
+        5,
+        STRSUBSTNO(CustomSalesOrderNotesSynchJobDescTxt,CRMProductName.SHORT),
+        FALSE);
+    END;
+
     LOCAL PROCEDURE RecreateJobQueueEntryFromIntTableMapping@8(IntegrationTableMapping@1003 : Record 5335;IntervalInMinutes@1002 : Integer;ShouldRecreateJobQueueEntry@1000 : Boolean;InactivityTimeoutPeriod@1004 : Integer);
     VAR
       JobQueueEntry@1001 : Record 472;
@@ -1346,6 +1618,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ResetCRMNAVConnectionData@19();
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -1355,13 +1628,25 @@
         CRMIntegrationManagement.GetItemAvailabilityWebServiceURL,'','');
     END;
 
+    [External]
     PROCEDURE RecreateAutoCreateSalesOrdersJobQueueEntry@42(EnqueueJobQueEntry@1001 : Boolean);
     BEGIN
       RecreateJobQueueEntry(
         EnqueueJobQueEntry,
         CODEUNIT::"Auto Create Sales Orders",
-        2,
+        30,
         STRSUBSTNO(AutoCreateSalesOrdersTxt,CRMProductName.SHORT),
+        FALSE);
+    END;
+
+    [External]
+    PROCEDURE RecreateAutoProcessSalesQuotesJobQueueEntry@50(EnqueueJobQueEntry@1001 : Boolean);
+    BEGIN
+      RecreateJobQueueEntry(
+        EnqueueJobQueEntry,
+        CODEUNIT::"Auto Process Sales Quotes",
+        30,
+        STRSUBSTNO(AutoProcessQuotesTxt,CRMProductName.SHORT),
         FALSE);
     END;
 
@@ -1392,6 +1677,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteAutoCreateSalesOrdersJobQueueEntry@41();
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -1399,6 +1685,38 @@
       WITH JobQueueEntry DO BEGIN
         SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
         SETRANGE("Object ID to Run",CODEUNIT::"Auto Create Sales Orders");
+        DeleteTasks;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteSalesOrderSyncMappingAndJobQueueEntries@49(IntegrationTableMappingName@1001 : Code[20]);
+    VAR
+      JobQueueEntry@1000 : Record 472;
+      IntegrationTableMapping@1002 : Record 5335;
+    BEGIN
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"CRM Order Status Update Job");
+      JobQueueEntry.DeleteTasks;
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"CRM Notes Synch Job");
+      JobQueueEntry.DeleteTasks;
+
+      IF IntegrationTableMapping.GET(IntegrationTableMappingName) THEN BEGIN
+        JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Integration Synch. Job Runner");
+        JobQueueEntry.SETRANGE("Record ID to Process",IntegrationTableMapping.RECORDID);
+        JobQueueEntry.DeleteTasks;
+        IntegrationTableMapping.DELETE;
+      END;
+    END;
+
+    [External]
+    PROCEDURE DeleteAutoProcessSalesQuotesJobQueueEntry@51();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
+        SETRANGE("Object ID to Run",CODEUNIT::"Auto Process Sales Quotes");
         DeleteTasks;
       END;
     END;
@@ -1445,6 +1763,10 @@
           EXIT(DATABASE::"CRM Uomschedule");
         DATABASE::Opportunity:
           EXIT(DATABASE::"CRM Opportunity");
+        DATABASE::"Sales Header":
+          EXIT(DATABASE::"CRM Salesorder");
+        DATABASE::"Record Link":
+          EXIT(DATABASE::"CRM Annotation");
       END;
     END;
 
@@ -1776,6 +2098,11 @@
       IntegrationTableMapping.SetIntegrationTableFilter(
         GetTableFilterFromView(DATABASE::"CRM Product",CRMProduct.TABLECAPTION,CRMProduct.GETVIEW));
       IntegrationTableMapping.MODIFY;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResetCustomerAccountMapping@45(IntegrationTableMappingName@1000 : Code[20]);
+    BEGIN
     END;
 
     BEGIN

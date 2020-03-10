@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -188,12 +188,14 @@
       UNTIL TempField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetSuggestedFields@9(VAR TempField@1000 : TEMPORARY Record 2000000041);
     BEGIN
       GetMandatoryFields(TempField);
       GetCommonlyUsedFields(TempField);
     END;
 
+    [External]
     PROCEDURE GetMandatoryFields@4(VAR TempField@1000 : TEMPORARY Record 2000000041);
     VAR
       CurrencyExchangeRate@1002 : Record 330;

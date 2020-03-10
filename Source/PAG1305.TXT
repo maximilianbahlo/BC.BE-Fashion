@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Herzlich Willkommen;
+    CaptionML=[DEU=Herzlich willkommen;
                ENU=Welcome];
     SourceTable=Table1309;
     PageType=NavigatePage;
@@ -75,24 +75,16 @@
                 MultiLine=Yes;
                 ShowCaption=No }
 
-    { 8   ;3   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=SandboxTextLbl;
-                Editable=FALSE;
-                MultiLine=Yes;
-                ShowCaption=No }
-
   }
   CODE
   {
     VAR
       O365GettingStartedPageData@1001 : Record 1308;
-      MainTextLbl@1008 : TextConst 'DEU="Diese Umgebung dient zum Ausprobieren verschiedener Produktfunktionen ohne Auswirkungen auf die Daten oder Einstellungen in Ihrer Produktivumgebung. Sie können sie für verschiedene Aktivitäten (z. B. Test, Demo oder Entwicklung) nutzen. ";ENU="This environment is for you to try out different product features without affecting data or settings in your production environment. You can use it for different non-production activities such as test, demonstration, or development. "';
+      MainTextLbl@1008 : TextConst 'DEU=Diese Sandbox-Umgebung wird als kostenlose Vorschau ausschließlich zu Test-, Entwicklungs- und Evaluierungszwecken bereitgestellt. Sie dürfen die Sandbox-Umgebung nicht in einer Produktivumgebung einsetzen. Microsoft darf die Sandbox-Umgebung nach eigenem Ermessen verändern, für eine finale, kommerzielle Version (sofern vorhanden) eine Gebühr erheben oder entscheiden, keine kommerzielle Version zu veröffentlichen.;ENU=This Sandbox environment is a free preview solely for testing, development and evaluation. You will not use the Sandbox in a live operating environment. Microsoft may, in its sole discretion, change the Sandbox environment or subject it to a fee for a final, commercial version, if any, or may elect not to release one.';
       LearnMoreLbl@1009 : TextConst '@@@={Locked};DEU=https://aka.ms/d365fobesandbox;ENU=https://aka.ms/d365fobesandbox';
       PageDataMediaResources@1003 : Record 2000000182;
-      ClientTypeManagement@1004 : Codeunit 4;
+      ClientTypeManagement@1004 : Codeunit 4030;
       FirstPageVisible@1000 : Boolean;
-      SandboxTextLbl@1002 : TextConst 'DEU=Diese Sandkastenumgebung wird als kostenlose Vorschau bereitgestellt. Sie dient nur zum Testen, Entwickeln und Evaluieren. Sie dürfen die Sandkastenumgebung nicht in einer Produktivumgebung einsetzen. Microsoft darf die Sandkastenumgebung nach eigenem Ermessen verändern, für eine finale, kommerzielle Version (sofern vorhanden) eine Gebühr erheben oder keine kommerzielle Version veröffentlichen.;ENU=This Sandbox environment feature is provided as a free preview solely for testing, development and evaluation. You will not use the Sandbox in a live operating environment. Microsoft may, in its sole discretion, change the Sandbox environment or subject it to a fee for a final, commercial version, if any, or may elect not to release one.';
 
     LOCAL PROCEDURE MarkAsCompleted@6();
     BEGIN

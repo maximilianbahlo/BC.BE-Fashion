@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
       NewTime@1140004 : Time;
       OldTime@1140003 : Time;
       NextLineNo@1140002 : Integer;
-      KeyAlreadyExistsErr@1140010 : TextConst '@@@=When you run the Suggest Lines action, it will add a VAT Report line for VAT Reg. No. 123425, but one or more lines already exists for this VAT Reg. No. Delete the existing lines and run the action again.;DEU=Wenn Sie die Aktion "Vorschlagszeilen" ausführen, wird für USt-IdNr.  %1 eine MwSt.-Erklärungsposition hinzugefügt, obwohl bereits mindestens eine Position für diese USt-IdNr. vorhanden ist. Löschen Sie die vorhandenen Positionen, und führen Sie die Aktion ern;ENU=When you run the Suggest Lines action, it will add a VAT Report line for VAT Reg. No. %1, but one or more lines already exists for this VAT Reg. No. Delete the existing lines and run the action again.';
+      KeyAlreadyExistsErr@1140010 : TextConst '@@@=When you run the Suggest Lines action, it will add a VAT Report line for VAT Reg. No. 123425, but one or more lines already exists for this VAT Reg. No. Delete the existing lines and run the action again.;DEU=Wenn Sie die Aktion "Zeilen vorschlagen" ausführen, wird für USt-IdNr.  %1 eine MwSt.-Erklärungsposition hinzugefügt, obwohl bereits mindestens eine Position für diese USt-IdNr. vorhanden ist. Löschen Sie die vorhandenen Positionen, und führen Sie die Aktion ern;ENU=When you run the Suggest Lines action, it will add a VAT Report line for VAT Reg. No. %1, but one or more lines already exists for this VAT Reg. No. Delete the existing lines and run the action again.';
 
     PROCEDURE AddBuffer@1470000(VATEntry@1470000 : Record 254);
     BEGIN

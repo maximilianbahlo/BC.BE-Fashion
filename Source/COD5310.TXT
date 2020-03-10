@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,11 @@
       Text001@1000 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
       Text002@1001 : TextConst '@@@=%1 - product name;DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten von %1 nicht versendet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from %1 could not be sent. Try again later and if the problem persists contact your system administrator.';
 
+    [Internal]
     PROCEDURE Process@1(UserID@1000 : Code[50];VAR XMLMessage@1001 : Text);
     VAR
       OsynchOutlookMgt@1003 : Codeunit 5304;
-      ErrorLogXMLWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      ErrorLogXMLWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
     BEGIN
       IF NOT (STRLEN(XMLMessage) > 0) THEN
         ERROR(Text001);

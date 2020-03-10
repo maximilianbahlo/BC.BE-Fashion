@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,6 @@
     OnRun=VAR
             BankAccount@1005 : Record 270;
             CreditTransferRegister@1003 : Record 1205;
-            GenJnlBatch@1001 : Record 232;
             GenJnlLine@1000 : Record 81;
             GenJnlLine2@1008 : Record 81;
             DataExch@1004 : Record 1220;
@@ -24,9 +23,8 @@
             GenJnlLine.COPYFILTERS(Rec);
             GenJnlLine.FINDFIRST;
 
-            GenJnlBatch.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name");
-            BankAccount.GET(GenJnlBatch."Bal. Account No.");
-            DataExchDef.GET(BankAccount."Payment Export Format");
+            BankAccount.GET(GenJnlLine."Bal. Account No.");
+            BankAccount.GetDataExchDefPaymentExport(DataExchDef);
 
             CreditTransferRegister.CreateNew(DataExchDef.Code,GenJnlLine."Bal. Account No.");
             COMMIT;

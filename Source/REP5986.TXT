@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -198,6 +198,7 @@
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
       Warning_CaptionLbl@2766 : TextConst 'DEU=Warnung!;ENU=Warning!';
 
+    [External]
     PROCEDURE InitVariables@2(LocalUntilDate@1000 : Date;LocalPostingDate@1001 : Date);
     BEGIN
       UntilDate := LocalUntilDate;

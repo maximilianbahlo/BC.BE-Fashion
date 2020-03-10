@@ -2,21 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufsgutschrift;
                ENU=Posted Purchase Credit Memo];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table124;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Abbrechen;
-                                ENU=New,Process,Report,Cancel];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Abbrechen,Navigieren,Drucken/Senden,Gutschrift;
+                                ENU=New,Process,Report,Cancel,Navigate,Print/Send,Credit Memo];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
@@ -59,8 +58,9 @@
                       RunObject=Page 401;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category7 }
       { 47      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -71,7 +71,9 @@
                       RunPageLink=Document Type=CONST(Posted Credit Memo),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category7 }
       { 79      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -80,7 +82,10 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -92,7 +97,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -108,7 +115,7 @@
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=Attach;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1000 : Page 1173;
                                  RecRef@1001 : RecordRef;
@@ -131,7 +138,7 @@
                       RunPageLink=No.=FIELD(Buy-from Vendor No.);
                       Promoted=Yes;
                       Image=Vendor;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 48      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -142,7 +149,7 @@
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(PurchCrMemoHeader);
                                  PurchCrMemoHeader.PrintRecords(TRUE);
@@ -157,7 +164,7 @@
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -733,11 +740,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -751,7 +760,6 @@
       ChangeExchangeRate@1001 : Page 511;
       HasIncomingDocument@1002 : Boolean;
       IsOfficeAddin@1003 : Boolean;
-      PurchCrMemoHdrExtended_GT@5079200 : Record 5232548;
       IsFoundationEnabled@1005 : Boolean;
       PurchCorrectiveCrMemoExists@1006 : Boolean;
       IsBuyFromCountyVisible@1009 : Boolean;
@@ -766,12 +774,6 @@
     END;
 
     BEGIN
-    {
-      Fashion: Editable NO
-
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-      beterna USC 05.05.2017 PurchCrMemoHdrExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

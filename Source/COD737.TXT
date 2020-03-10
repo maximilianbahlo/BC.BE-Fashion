@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 737 VAT Report Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00,NAVDE14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

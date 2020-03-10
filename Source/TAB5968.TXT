@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,10 +19,14 @@
              END;
 
     OnDelete=BEGIN
-               DimMgt.DeleteDefaultDim(DATABASE::"Service Contract Header","No.");
+               DimMgt.DeleteDefaultDim(DATABASE::"Service Contract Template","No.");
                ServContract.SETCURRENTKEY("Template No.");
                ServContract.SETRANGE("Template No.","No.");
                ServContract.MODIFYALL("Template No.",'');
+             END;
+
+    OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Service Contract Template",xRec."No.","No.");
              END;
 
     ReplicateData=No;
@@ -43,7 +47,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Invoice Period      ;Option        ;CaptionML=[DEU=Fakturierungsintervall;
                                                               ENU=Invoice Period];

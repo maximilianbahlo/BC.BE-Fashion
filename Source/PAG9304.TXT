@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     UsageCategory=Lists;
     CardPageID=Sales Return Order;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigung anfordern,Freigeben;
-                                ENU=New,Process,Report,Request Approval,Release];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigung anfordern,Freigeben,Drucken/Senden,Buchen,Reklamation;
+                                ENU=New,Process,Report,Request Approval,Release,Print/Send,Posting,Return Order];
     OnOpenPage=VAR
                  SalesSetup@1000 : Record 311;
                BEGIN
@@ -54,8 +54,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category8;
                       OnAction=BEGIN
                                  OpenSalesOrderStatistics;
                                END;
@@ -68,9 +67,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
-                      Promoted=No;
-                      PromotedIsBig=No;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category8;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -83,7 +83,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category8;
                       OnAction=VAR
                                  WorkflowsEntriesBuffer@1000 : Record 832;
                                BEGIN
@@ -100,9 +102,10 @@
                       RunPageLink=Document Type=CONST(Return Order),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Promoted=No;
+                      Promoted=Yes;
                       PromotedIsBig=No;
-                      Image=ViewComments }
+                      Image=ViewComments;
+                      PromotedCategory=Category8 }
       { 9       ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -120,7 +123,7 @@
       { 1102601032;2 ;Action    ;
                       CaptionML=[DEU=&Gutschriften;
                                  ENU=Cred&it Memos];
-                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsgutschriften für den Auftrag an.;
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Einkaufsgutschriften für die Bestellung an.;
                                  ENU=View a list of ongoing credit memos for the order.];
                       ApplicationArea=#SalesReturnOrder;
                       RunObject=Page 144;
@@ -165,8 +168,7 @@
                       ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  DocPrint.PrintSalesHeader(Rec);
                                END;
@@ -246,23 +248,6 @@
                                    ICInboxOutboxMgt.SendSalesDoc(Rec,FALSE);
                                END;
                                 }
-      { 5079203 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Drucken;
-                                 ENU=Print];
-                      ActionContainerType=NewDocumentItems }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Versandlabel erstellen;
-                                 ENU=Create Shipping Label];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=BarCode;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalMgt_LC@63000 : Codeunit 5232715;
-                               BEGIN
-                                 SalMgt_LC.CreateShipment_SalesHeader(Rec,TRUE); // ... BEDAV BSF 31.03.16 ...
-                               END;
-                                }
       { 16      ;1   ;ActionGroup;
                       CaptionML=[DEU=Genehmigungsanforderung;
                                  ENU=Request Approval] }
@@ -273,12 +258,8 @@
                       ToolTipML=[DEU=Fordert eine Genehmigung für den Beleg an.;
                                  ENU=Request approval of the document.];
                       ApplicationArea=#SalesReturnOrder;
-                      Promoted=Yes;
                       Enabled=NOT OpenApprovalEntriesExist;
-                      PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -293,12 +274,8 @@
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
                       ApplicationArea=#SalesReturnOrder;
-                      Promoted=Yes;
                       Enabled=CanCancelApprovalForRecord;
-                      PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -364,8 +341,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesHeader@1003 : Record 36;
                                  SalesBatchPostMgt@1002 : Codeunit 1371;
@@ -389,7 +365,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#SalesReturnOrder;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesPostYesNo@1001 : Codeunit 81;
                                BEGIN
@@ -407,9 +385,9 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
+                                 AssertSalesOrderNotEmpty;
                                  SendToPosting(CODEUNIT::"Sales-Post + Print");
                                END;
                                 }
@@ -422,11 +400,11 @@
                       ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=PostMail;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesPostPrint@1000 : Codeunit 82;
                                BEGIN
+                                 AssertSalesOrderNotEmpty;
                                  SalesPostPrint.PostAndEmail(Rec);
                                END;
                                 }
@@ -439,7 +417,7 @@
                       ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=PostBatch;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Batch Post Sales Return Orders",TRUE,TRUE,Rec);
                                  CurrPage.UPDATE(FALSE);
@@ -458,6 +436,7 @@
                                END;
                                 }
     }
+    QueryCategory=Sales Return Order List;
   }
   CONTROLS
   {
@@ -472,12 +451,6 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No." }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben worden ist.;
-                           ENU=Specifies if the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr=Status }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -642,11 +615,45 @@
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben worden ist.;
+                           ENU=Specifies if the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr=Status }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Verkaufsreklamation bezahlt werden muss.;
                            ENU=Specifies when the sales return order must be paid.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Due Date";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
+                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Payment Discount %";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Zusteller an, der die Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Shipping Agent Service Code";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
@@ -684,79 +691,6 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
-    { 5079213;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Belegzeilen an.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the document lines.];
-                ApplicationArea=#SalesReturnOrder;
-                BlankZero=Yes;
-                SourceExpr=Amount }
-
-    { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
-                           ENU=Specifies the total of the amounts, including VAT, on all the lines in the document.];
-                ApplicationArea=#SalesReturnOrder;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079205;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
-                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Payment Discount %";
-                Visible=FALSE }
-
-    { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Zusteller an, der die Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Shipping Agent Code" }
-
-    { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
-                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Shipping Agent Service Code";
-                Visible=FALSE }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Last Tracking ID";
-                Editable=false }
-
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt die Kampagnennummer an, mit der der Beleg verknüpft ist.;
                            ENU=Specifies the campaign number that the document is linked to.];
@@ -770,6 +704,18 @@
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Applies-to Doc. Type";
                 Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Belegzeilen an.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the document lines.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr=Amount }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
+                           ENU=Specifies the total of the amounts, including VAT, on all the lines in the document.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Amount Including VAT" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Buchungsinformationen für den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefügt werden.;
@@ -796,11 +742,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -814,8 +762,8 @@
       JobQueueActive@1000 : Boolean INDATASET;
       OpenApprovalEntriesExist@1004 : Boolean;
       CanCancelApprovalForRecord@1001 : Boolean;
-      SalesHeaderExtended_GT@5079200 : Record 5232540;
       ReadyToPostQst@1002 : TextConst '@@@=%1 - selected count, %2 - total count;DEU=%1 von %2 ausgewählten Reklamationen sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?;ENU=%1 out of %2 selected return orders are ready for post. \Do you want to continue and post them?';
+      NoSalesOrderErr@1003 : TextConst 'DEU=Sie müssen eine Verkaufsreklamation auswählen, bevor Sie diese Aktion durchführen können.;ENU=You must select a sales return order before you can perform this action.';
 
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
@@ -826,13 +774,13 @@
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
     END;
 
+    LOCAL PROCEDURE AssertSalesOrderNotEmpty@3();
     BEGIN
-    {
-      Fashion
+      IF NOT FIND THEN
+        ERROR(NoSalesOrderErr);
+    END;
 
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
+    BEGIN
     END.
   }
 }

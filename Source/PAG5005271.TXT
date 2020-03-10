@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
                       Name=InsertExtTexts;
                       CaptionML=[DEU=Textbausteine &einfügen;
                                  ENU=Insert &Ext. Texts];
+                      ToolTipML=[DEU=Fügt die erweiterte Artikelbeschreibung ein, die für den Artikel eingerichtet ist, der in der Zeile verarbeitet wird.;
+                                 ENU=Insert the extended item description that is set up for the item that is being processed on the line.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Text;
                       OnAction=BEGIN
@@ -107,7 +109,6 @@
                 ToolTipML=[DEU=Gibt das Bestelldatum der Bestellung an, deren Lieferung angemahnt wird.;
                            ENU=Specifies the Order Date of the purchase order to remind.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr="Order Date" }
 
     { 1140021;2;Field     ;

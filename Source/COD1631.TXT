@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,27 +17,27 @@
     VAR
       OfficeHostNotInitializedErr@1000 : TextConst 'DEU=Der Office-Host wurde nicht initialisiert.;ENU=The Office host has not been initialized.';
 
-    [External]
-    PROCEDURE InitializeHost@1(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
+    [Internal]
+    PROCEDURE InitializeHost@1(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
     BEGIN
       OnInitializeHost(NewOfficeHost,NewHostType);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE InitializeContext@6(TempNewOfficeAddinContext@1000 : TEMPORARY Record 1600);
     BEGIN
       CheckHost;
       OnInitializeContext(TempNewOfficeAddinContext);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE InitializeExchangeObject@17();
     BEGIN
       CheckHost;
       OnInitializeExchangeObject;
     END;
 
-    [External]
+    [Internal]
     PROCEDURE GetHostType@2() : Text;
     VAR
       HostType@1000 : Text;
@@ -47,20 +47,20 @@
       EXIT(HostType);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE CloseCurrentPage@3();
     BEGIN
       OnCloseCurrentPage;
     END;
 
-    [External]
+    [Internal]
     PROCEDURE InvokeExtension@5(FunctionName@1002 : Text;Parameter1@1001 : Variant;Parameter2@1000 : Variant;Parameter3@1003 : Variant;Parameter4@1004 : Variant);
     BEGIN
       CheckHost;
       OnInvokeExtension(FunctionName,Parameter1,Parameter2,Parameter3,Parameter4);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE IsAvailable@11() : Boolean;
     VAR
       Result@1000 : Boolean;
@@ -69,19 +69,19 @@
       EXIT(Result);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE GetTempOfficeAddinContext@13(VAR TempOfficeAddinContext@1001 : TEMPORARY Record 1600);
     BEGIN
       OnGetTempOfficeAddinContext(TempOfficeAddinContext);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE SendToOCR@21(IncomingDocument@1000 : Record 130);
     BEGIN
       OnSendToOCR(IncomingDocument);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE EmailHasAttachments@24() : Boolean;
     VAR
       Result@1000 : Boolean;
@@ -90,23 +90,25 @@
       EXIT(Result);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE GetEmailAndAttachments@27(VAR TempExchangeObject@1001 : TEMPORARY Record 1602;Action@1000 : 'InitiateSendToOCR,InitiateSendToIncomingDocuments,InitiateSendToWorkFlow';VendorNumber@1002 : Code[20]);
     BEGIN
       OnGetEmailAndAttachments(TempExchangeObject,Action,VendorNumber);
     END;
 
+    [Internal]
     PROCEDURE GetEmailBody@25(OfficeAddinContext@1000 : Record 1600) EmailBody : Text;
     BEGIN
       OnGetEmailBody(OfficeAddinContext."Item ID",EmailBody);
     END;
 
+    [Internal]
     PROCEDURE GetFinancialsDocument@19(OfficeAddinContext@1000 : Record 1600) DocumentJSON : Text;
     BEGIN
       OnGetFinancialsDocument(OfficeAddinContext."Item ID",DocumentJSON);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE CheckHost@7();
     VAR
       Result@1000 : Boolean;
@@ -117,7 +119,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitializeHost@8(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
+    LOCAL PROCEDURE OnInitializeHost@8(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1002 : Text);
     BEGIN
     END;
 

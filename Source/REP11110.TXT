@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00,NAVDE13.00;
+    Version List=NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -337,7 +337,6 @@
                   ToolTipML=[DEU=Gibt die Nummer gemäß Artikel 6 Absatz 1 an, wenn Sie steuerfreie Einnahmen ohne Vorsteuerabzug geltend machen möchten.;
                              ENU=Specifies the number according to article 6 section 1 if you want to claim tax-free revenues without input tax reduction.];
                   ApplicationArea=#Basic,#Suite;
-                  Numeric=Yes;
                   BlankZero=Yes;
                   SourceExpr=NumberPar6Abs1;
                   MinValue=0;

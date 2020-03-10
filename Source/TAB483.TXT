@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -145,6 +145,7 @@
         Progress := "Completed Records" / "Total Records" * 10000;
     END;
 
+    [External]
     PROCEDURE Update@37(CurrentRecNo@1000 : Integer;StartedFromRecord@1001 : Integer) : Boolean;
     BEGIN
       IF "Completed Records" = CurrentRecNo THEN
@@ -171,6 +172,7 @@
       EXIT(MODIFY);
     END;
 
+    [External]
     PROCEDURE UpdateWithCommit@28(CurrentRecNo@1000 : Integer;StartedFromRecord@1001 : Integer) Completed : Boolean;
     BEGIN
       IF Update(CurrentRecNo,StartedFromRecord) THEN
@@ -178,6 +180,7 @@
       Completed := Status = Status::Completed;
     END;
 
+    [External]
     PROCEDURE UpdateWithoutCommit@7(CurrentRecNo@1000 : Integer;StartedFromRecord@1001 : Integer) Completed : Boolean;
     BEGIN
       Update(CurrentRecNo,StartedFromRecord);
@@ -196,6 +199,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ChangeDimOnRecord@22(VAR RecRef@1000 : RecordRef;DimNo@1001 : Integer;GlobalDimFieldRef@1003 : FieldRef;OldDimValueCode@1004 : Code[20]);
     VAR
       NewValue@1002 : Code[20];
@@ -213,6 +217,7 @@
       GlobalDimFieldRef.VALUE(NewValue);
     END;
 
+    [External]
     PROCEDURE GetFieldRefValues@32(RecRef@1002 : RecordRef;VAR GlobalDimFieldRef@1001 : ARRAY [2] OF FieldRef;VAR DimValueCode@1000 : ARRAY [2] OF Code[20]);
     BEGIN
       GlobalDimFieldRef[1] := RecRef.FIELD("Global Dim.1 Field No.");
@@ -221,6 +226,7 @@
       DimValueCode[2] := GlobalDimFieldRef[2].VALUE;
     END;
 
+    [External]
     PROCEDURE FindDimensionSetIDField@27(RecRef@1000 : RecordRef) : Boolean;
     VAR
       Field@1001 : Record 2000000041;
@@ -239,6 +245,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindDimensionValueCode@5(RecRef@1003 : RecordRef;DimNo@1000 : Integer) : Code[20];
     VAR
       GeneralLedgerSetup@1001 : Record 98;
@@ -303,6 +310,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FillData@10(RecRef@1001 : RecordRef);
     VAR
       PKeyFieldRef@1002 : FieldRef;
@@ -336,6 +344,7 @@
       EXIT("Change Type 2");
     END;
 
+    [External]
     PROCEDURE GetPrimaryKeyFieldRef@19(RecRef@1000 : RecordRef;VAR PKeyFieldRef@1001 : FieldRef);
     VAR
       PKeyRef@1002 : KeyRef;
@@ -353,6 +362,7 @@
       RecRef.CLOSE;
     END;
 
+    [External]
     PROCEDURE SendTraceTagOnError@20();
     BEGIN
       SENDTRACETAG(
@@ -361,6 +371,7 @@
         DATACLASSIFICATION::SystemMetadata);
     END;
 
+    [External]
     PROCEDURE SendTraceTagOnRerun@18();
     BEGIN
       SENDTRACETAG(
@@ -369,6 +380,7 @@
         DATACLASSIFICATION::SystemMetadata);
     END;
 
+    [External]
     PROCEDURE SendTraceTagOnScheduling@13();
     BEGIN
       SENDTRACETAG(
@@ -377,6 +389,7 @@
         DATACLASSIFICATION::SystemMetadata);
     END;
 
+    [External]
     PROCEDURE SetSessionInProgress@6();
     BEGIN
       "Session ID" := SESSIONID;
@@ -385,6 +398,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE UpdateStatus@4() OldStatus : Integer;
     VAR
       ActiveSession@1000 : Record 2000000110;
@@ -413,6 +427,7 @@
             END;
     END;
 
+    [External]
     PROCEDURE ShowError@3();
     VAR
       JobQueueLogEntry@1000 : Record 474;

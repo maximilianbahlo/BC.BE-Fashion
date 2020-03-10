@@ -1,0 +1,60 @@
+﻿OBJECT Codeunit 3038 DotNet_XslCompiledTransform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXslCompiledTransform@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XslCompiledTransform";
+
+    [External]
+    PROCEDURE XslCompiledTransform@1();
+    BEGIN
+      DotNetXslCompiledTransform := DotNetXslCompiledTransform.XslCompiledTransform;
+    END;
+
+    [External]
+    PROCEDURE Load@2(VAR DotNet_XmlDocument@1000 : Codeunit 3013);
+    VAR
+      DotNetXPathNavigatable@1001 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.IXPathNavigable";
+    BEGIN
+      DotNet_XmlDocument.GetXmlDocument(DotNetXPathNavigatable);
+      DotNetXslCompiledTransform.Load(DotNetXPathNavigatable);
+    END;
+
+    [External]
+    PROCEDURE Transform@3(VAR DotNet_XmlDocument@1000 : Codeunit 3013;DotNet_XsltArgumentList@1004 : Codeunit 3040;VAR DestinationStream@1001 : OutStream);
+    VAR
+      DotNetXPathNavigatable@1002 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.IXPathNavigable";
+      DotNetXsltArgumentList@1003 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XsltArgumentList";
+    BEGIN
+      DotNet_XmlDocument.GetXmlDocument(DotNetXPathNavigatable);
+      DotNet_XsltArgumentList.GetXsltArgumentList(DotNetXsltArgumentList);
+      DotNetXslCompiledTransform.Transform(DotNetXPathNavigatable,DotNetXsltArgumentList,DestinationStream);
+    END;
+
+    PROCEDURE GetXslCompiledTransform@4(VAR DotNetXslCompiledTransform2@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XslCompiledTransform");
+    BEGIN
+      DotNetXslCompiledTransform2 := DotNetXslCompiledTransform;
+    END;
+
+    PROCEDURE SetXslCompiledTransform@5(DotNetXslCompiledTransform2@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XslCompiledTransform");
+    BEGIN
+      DotNetXslCompiledTransform := DotNetXslCompiledTransform2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

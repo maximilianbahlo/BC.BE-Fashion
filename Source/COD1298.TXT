@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,10 @@
     [External]
     PROCEDURE GetRequestToken@1(ConsumerKey@1004 : Text;ConsumerSecret@1005 : Text;RequestTokenUrl@1006 : Text;CallbackUrl@1007 : Text;VAR RequestTokenKey@1008 : Text;VAR RequestTokenSecret@1009 : Text);
     VAR
-      OAuthAuthorization@1003 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
-      Consumer@1000 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
-      Token@1002 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
-      RequestToken@1001 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      OAuthAuthorization@1003 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
+      Consumer@1000 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
+      Token@1002 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      RequestToken@1001 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
     BEGIN
       Token := Token.Token('','');
       Consumer := Consumer.Consumer(ConsumerKey,ConsumerSecret);
@@ -36,10 +36,10 @@
     [External]
     PROCEDURE GetAccessToken@5(AccessTokenUrl@1000 : Text;Verifier@1001 : Text;ConsumerKey@1006 : Text;ConsumerSecret@1007 : Text;RequestTokenKey@1008 : Text;RequestTokenSecret@1009 : Text;VAR AccessTokenKey@1002 : Text;VAR AccessTokenSecret@1003 : Text);
     VAR
-      OAuthAuthorization@1011 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
-      Consumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
-      RequestToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
-      AccessToken@1010 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      OAuthAuthorization@1011 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
+      Consumer@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
+      RequestToken@1004 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      AccessToken@1010 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
     BEGIN
       RequestToken := RequestToken.Token(RequestTokenKey,RequestTokenSecret);
       Consumer := Consumer.Consumer(ConsumerKey,ConsumerSecret);
@@ -54,9 +54,9 @@
     [External]
     PROCEDURE GetAuthorizationHeader@17(ConsumerKey@1000 : Text;ConsumerSecret@1001 : Text;AccessTokenKey@1006 : Text;AccessTokenSecret@1009 : Text;RequestUrl@1002 : Text;RequestMethod@1003 : Text) AuthorizationHeader : Text;
     VAR
-      OAuthAuthorization@1008 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
-      Consumer@1007 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
-      AccessToken@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
+      OAuthAuthorization@1008 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.OAuthAuthorization";
+      Consumer@1007 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Consumer";
+      AccessToken@1005 : DotNet "'Microsoft.Dynamics.Nav.OAuth, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OAuthHelper.Token";
     BEGIN
       AccessToken := AccessToken.Token(AccessTokenKey,AccessTokenSecret);
       Consumer := Consumer.Consumer(ConsumerKey,ConsumerSecret);

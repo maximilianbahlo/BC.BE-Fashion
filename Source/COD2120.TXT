@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
     VAR
       IdentityManagement@1000 : Codeunit 9801;
-      NotAccessibleInMicrosoftInvoicingErr@1001 : TextConst '@@@="%1 = url to help page";DEU=Diese Seite ist derzeit nicht verfügbar in Microsoft Invoicing verfügbar.\Weitere Informationen finden Sie unter %1.;ENU=This page is currently not available in Microsoft Invoicing.\For more information, see %1.';
+      NotAccessibleInMicrosoftInvoicingErr@1001 : TextConst '@@@="%1 = url to help page";DEU=Diese Seite ist derzeit nicht in Microsoft Invoicing verfügbar.\Weitere Informationen finden Sie unter %1.;ENU=This page is currently not available in Microsoft Invoicing.\For more information, see %1.';
       NotAccessibleInMicrosoftInvoicingUrlTxt@1002 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=2005502";ENU="https://go.microsoft.com/fwlink/?linkid=2005502"';
 
     [EventSubscriber(Page,9176,OnOpenPageEvent)]

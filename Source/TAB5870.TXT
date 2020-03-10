@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 5   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
@@ -420,7 +420,7 @@
       "Qty. per Top Item" := ROUND(ParentQtyPer * "Qty. per Parent",0.00001);
       "Qty. per Parent" := ROUND("Qty. per Parent",0.00001);
 
-      "Scrap Qty. per Parent" := "Qty. per Parent" - (ProdBOMLine."Quantity per" / BOMQtyPerUOM);
+      "Scrap Qty. per Parent" := "Qty. per Parent" - (ProdBOMLine.Quantity / BOMQtyPerUOM);
       "Scrap Qty. per Top Item" :=
         "Qty. per Top Item" -
         ROUND((ParentQtyPer - ParentScrapQtyPer) * ("Qty. per Parent" - "Scrap Qty. per Parent"),0.00001);
@@ -434,6 +434,7 @@
       "Needed by Date" := NeedByDate;
       Indentation := NewIndentation;
 
+      OnTransferFromProdCompCopyFields(Rec,ProdBOMLine);
       INSERT(TRUE);
     END;
 
@@ -1090,6 +1091,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnTransferFromBOMCompCopyFields@44(VAR BOMBuffer@1000 : Record 5870;BOMComponent@1001 : Record 90);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferFromProdCompCopyFields@49(VAR BOMBuffer@1001 : Record 5870;ProductionBOMLine@1000 : Record 99000772);
     BEGIN
     END;
 

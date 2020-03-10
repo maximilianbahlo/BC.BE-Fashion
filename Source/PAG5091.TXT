@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,9 +13,7 @@
     SourceTable=Table5076;
     PopulateAllFields=Yes;
     PageType=ListPlus;
-    OnInit=VAR
-             PermissionManager@1000 : Codeunit 9002;
-           BEGIN
+    OnInit=BEGIN
              UnitDurationMinEnable := TRUE;
              UnitCostLCYEnable := TRUE;
              InitiatedByEnable := TRUE;
@@ -27,7 +25,6 @@
              CorrespondenceTypeDefaultEnabl := TRUE;
              CampaignResponseEnable := TRUE;
              CampaignTargetEnable := TRUE;
-             ExportContactsVisible := PermissionManager.SoftwareAsAService;
            END;
 
     OnAfterGetRecord=BEGIN
@@ -306,18 +303,22 @@
                                END;
                                 }
       { 34      ;2   ;Action    ;
+                      Name=ExportContacts;
                       CaptionML=[DEU=Kontakte e&xportieren;
                                  ENU=E&xport Contacts];
                       ToolTipML=[DEU=Exportiert die Segmentkontaktübersicht als Excel-Datei.;
                                  ENU=Export the segment contact list as an Excel file.];
                       ApplicationArea=#RelationshipMgmt;
-                      Visible=ExportContactsVisible;
                       Image=ExportFile;
                       OnAction=VAR
                                  SegLineLocal@1001 : Record 5077;
+                                 PermissionManager@1000 : Codeunit 9002;
                                BEGIN
                                  SegLineLocal.SETRANGE("Segment No.","No.");
-                                 SegLineLocal.ExportODataFields;
+                                 IF PermissionManager.SoftwareAsAService THEN
+                                   SegLineLocal.ExportODataFields
+                                 ELSE
+                                   XMLPORT.RUN(XMLPORT::"Export Segment Contact",FALSE,FALSE,SegLineLocal);
                                END;
                                 }
       { 35      ;2   ;Action    ;
@@ -625,11 +626,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -652,7 +655,6 @@
       UnitCostLCYEnable@19056514 : Boolean INDATASET;
       UnitDurationMinEnable@19041420 : Boolean INDATASET;
       CreateOppQst@1000 : TextConst 'DEU=Möchten Sie eine Verkaufschance für alle Kontakte im Segment erstellen?;ENU=Do you want to create an opportunity for all contacts in segment?';
-      ExportContactsVisible@1001 : Boolean;
 
     LOCAL PROCEDURE UpdateEditable@4();
     VAR

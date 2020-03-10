@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,8 @@
                                                                 IF NOT Dimension THEN BEGIN
                                                                   IF xRec."Validate Field" AND NOT "Validate Field" AND "Primary Key" THEN
                                                                     ERROR(Text000,"Field Caption");
+                                                                  IF "Validate Field" THEN
+                                                                    ThrowErrorIfFieldRemoved;
                                                                   UpdateFieldErrors;
                                                                 END;
                                                               END;
@@ -48,6 +50,8 @@
                                                                 IF NOT Dimension THEN BEGIN
                                                                   IF xRec."Include Field" AND NOT "Include Field" AND "Primary Key" THEN
                                                                     ERROR(Text000,"Field Caption");
+                                                                  IF "Include Field" THEN
+                                                                    ThrowErrorIfFieldRemoved;
                                                                   "Validate Field" := "Include Field";
                                                                   UpdateFieldErrors;
                                                                 END;
@@ -98,9 +102,6 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=AutoIncrement;
                                                               ENU=AutoIncrement] }
-    { 5157802;;OPP_Preview         ;Boolean       ;CaptionML=[DEU=OPP_Vorschau;
-                                                              ENU=OPP_Preview];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -132,9 +133,10 @@
       FieldRef@1003 : FieldRef;
     BEGIN
       IF NOT Dimension THEN BEGIN
-        RecRef.OPEN("Table ID",TRUE);
-        FieldRef := RecRef.FIELD("Field ID");
-
+        IF "Include Field" THEN BEGIN
+          RecRef.OPEN("Table ID",TRUE);
+          FieldRef := RecRef.FIELD("Field ID");
+        END;
         ConfigPackageData.SETRANGE("Package Code","Package Code");
         ConfigPackageData.SETRANGE("Table ID","Table ID");
         ConfigPackageData.SETRANGE("Field ID","Field ID");
@@ -172,6 +174,7 @@
       ConfigFieldMapping.DELETEALL;
     END;
 
+    [External]
     PROCEDURE GetRelationTablesID@2() Result : Text;
     VAR
       TableRelationsMetadata@1002 : Record 2000000141;
@@ -194,25 +197,16 @@
           Field.FIELDERROR(Type,MustBeIntegersErr);
     END;
 
+    LOCAL PROCEDURE ThrowErrorIfFieldRemoved@3();
+    VAR
+      Field@1001 : Record 2000000041;
+      TypeHelper@1000 : Codeunit 10;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      Field.GET("Table ID","Field ID");
+      TypeHelper.TestFieldIsNotObsolete(Field);
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - New Field
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.01.11   Extended Application
-                      - Field deleted
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

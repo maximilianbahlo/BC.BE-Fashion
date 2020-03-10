@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,6 @@
     VAR
       Text000@1000 : TextConst 'DEU=Sie können keinen %1 erstellen, da das Feld %2 nicht leer ist.;ENU=You cannot create a %1, because the %2 field is not empty.';
       Text001@1001 : TextConst 'DEU=Bevor Sie einen neuen %6 erstellen können, müssen Sie in %4 %5 Folgendes angeben: %1, %2 und %3.;ENU=You must specify %1, %2 and %3 in %4 %5, before you create new %6.';
-      Text002@1002 : TextConst 'DEU=Dieser Debitor ist bereits vorhanden.\\;ENU=This customer already exists.\\';
-      Text003@1003 : TextConst 'DEU=Möchten Sie einen neuen %1 erstellen, statt den bereits vorhandenen zu verwenden?;ENU=Do you want create a new %1 instead of using the existing one?';
       Text004@1004 : TextConst 'DEU=Es sind keine Debitorenvorlagen vorhanden.;ENU=There are no Customer Templates.';
       Text005@1005 : TextConst 'DEU=Die Buchung kann nicht erfolgreich abgeschlossen werden. Feld %1 in den Servicerechnungszeilen muss 1 enthalten, weil %2 %3 ersetzt wurde.;ENU=Posting cannot be completed successfully. The %1 field on the service invoice lines should contain 1 because %2 %3 was replaced.';
       Text006@1006 : TextConst 'DEU=Der %1 %2 ist bereits der %3 %4 zugewiesen.;ENU=The %1 %2 is already assigned to %3 %4.';
@@ -27,6 +25,7 @@
       Text009@1009 : TextConst 'DEU=Reisekosten für %2 %3 können in der Tabelle %1 nicht gefunden werden.;ENU=Travel fee in the %1 table with %2 %3 cannot be found.';
       Text011@1011 : TextConst 'DEU=Kein %1 für %2 %3.;ENU=There is no %1 for %2 %3.';
       Text012@1012 : TextConst 'DEU=Sie können %1 %2 nicht buchen.\\Dies wird durch %3 %4 in %5, Zeilennr. %6, verhindert.;ENU=You can not post %1 %2.\\%3 %4 in %5 line %6 is preventing it.';
+      NewCustomerQst@1010 : TextConst '@@@=%1 - Table caption;DEU=Der Debitor ist bereits vorhanden.\\Möchten Sie einen neuen %1 erstellen, statt den vorhanden zu verwenden?;ENU=This customer already exists.\\Do you want create a new %1 instead of using the existing one?';
 
     [External]
     PROCEDURE ServHeaderLookup@5(DocumentType@1003 : Integer;VAR DocumentNo@1000 : Code[20]) : Boolean;
@@ -89,6 +88,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateNewCustomer@2(VAR ServHeader@1000 : Record 5900);
     VAR
       Cust@1001 : Record 18;
@@ -98,6 +98,7 @@
       FromCustInvDisc@1004 : Record 19;
       ToCustInvDisc@1006 : Record 19;
       CustContUpdate@1007 : Codeunit 5056;
+      ConfirmManagement@1008 : Codeunit 27;
     BEGIN
       WITH ServHeader DO BEGIN
         IF "Customer No." <> '' THEN
@@ -115,10 +116,8 @@
         Cust.SETRANGE(Address,Address);
         Cust.SETRANGE(City,City);
         IF Cust.FINDFIRST THEN
-          IF NOT
-             CONFIRM(
-               Text002 + Text003,
-               FALSE,Cust.TABLECAPTION)
+          IF NOT ConfirmManagement.ConfirmProcess(
+               STRSUBSTNO(NewCustomerQst,Cust.TABLECAPTION),FALSE)
           THEN BEGIN
             VALIDATE("Customer No.",Cust."No.");
             EXIT;
@@ -138,22 +137,7 @@
           Cust."Phone No." := "Phone No.";
           Cust."E-Mail" := "E-Mail";
           Cust.Blocked := Cust.Blocked::" ";
-          Cust."Territory Code" := CustTempl."Territory Code";
-          Cust."Global Dimension 1 Code" := CustTempl."Global Dimension 1 Code";
-          Cust."Global Dimension 2 Code" := CustTempl."Global Dimension 2 Code";
-          Cust."Customer Posting Group" := CustTempl."Customer Posting Group";
-          Cust."Currency Code" := CustTempl."Currency Code";
-          Cust."Invoice Disc. Code" := CustTempl."Invoice Disc. Code";
-          Cust."Customer Price Group" := CustTempl."Customer Price Group";
-          Cust."Customer Disc. Group" := CustTempl."Customer Disc. Group";
-          Cust."Country/Region Code" := CustTempl."Country/Region Code";
-          Cust."Allow Line Disc." := CustTempl."Allow Line Disc.";
-          Cust."Gen. Bus. Posting Group" := CustTempl."Gen. Bus. Posting Group";
-          Cust."VAT Bus. Posting Group" := CustTempl."VAT Bus. Posting Group";
-          Cust.VALIDATE("Payment Terms Code",CustTempl."Payment Terms Code");
-          Cust.VALIDATE("Payment Method Code",CustTempl."Payment Method Code");
-          Cust."Prices Including VAT" := CustTempl."Prices Including VAT";
-          Cust."Shipment Method Code" := CustTempl."Shipment Method Code";
+          Cust.CopyFromCustomerTemplate(CustTempl);
           Cust.INSERT(TRUE);
 
           IF "Contact Name" <> '' THEN BEGIN
@@ -183,6 +167,7 @@
                 ToCustInvDisc."Minimum Amount" := FromCustInvDisc."Minimum Amount";
                 ToCustInvDisc."Discount %" := FromCustInvDisc."Discount %";
                 ToCustInvDisc."Service Charge" := FromCustInvDisc."Service Charge";
+                OnBeforeToCustInvDiscInsert(ToCustInvDisc,FromCustInvDisc);
                 ToCustInvDisc.INSERT;
               UNTIL FromCustInvDisc.NEXT = 0;
           END;
@@ -644,7 +629,13 @@
     PROCEDURE CalcContractDates@56(VAR ServHeader@1000 : Record 5900;VAR ServItemLine@1002 : Record 5901);
     VAR
       ServContractLine@1001 : Record 5964;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcContractDates(ServHeader,ServItemLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF ServContractLine.GET(
            ServContractLine."Contract Type"::Contract,
            ServItemLine."Contract No.",
@@ -675,6 +666,16 @@
           ServItem."Last Service Date" := ServHeader."Posting Date";
         ServItem.MODIFY;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcContractDates@15(VAR ServiceHeader@1000 : Record 5900;VAR ServiceItemLine@1002 : Record 5901;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToCustInvDiscInsert@16(VAR ToCustInvoiceDisc@1000 : Record 19;FromCustInvoiceDisc@1001 : Record 19);
+    BEGIN
     END;
 
     BEGIN

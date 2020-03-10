@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,43 +64,53 @@
       AmountType@1014 : ',Amount,DiscAmount,UnitPrice,UnitCost';
       TempServLedgEntriesIsSet@1023 : Boolean;
 
-    PROCEDURE CreateInvoice@3(ServContractToInvoice@1001 : Record 5965) InvNo@1000 : Code[20];
+    PROCEDURE CreateInvoice@3(ServiceContractHeader@1001 : Record 5965) InvNo@1000 : Code[20];
     VAR
       InvoicedAmount@1002 : Decimal;
-      InvoiceFrom@1004 : Date;
-      InvoiceTo@1005 : Date;
+      InvoiceFromDate@1004 : Date;
+      InvoiceToDate@1005 : Date;
     BEGIN
-      ServContractToInvoice.TESTFIELD("Change Status",ServContractToInvoice."Change Status"::Locked);
-      GetNextInvoicePeriod(ServContractToInvoice,InvoiceFrom,InvoiceTo);
-      IF ServContractToInvoice.Prepaid THEN
-        PostingDate := InvoiceFrom
-      ELSE
-        PostingDate := InvoiceTo;
-      InvoicedAmount := CalcContractAmount(ServContractToInvoice,InvoiceFrom,InvoiceTo);
+      ServiceContractHeader.TESTFIELD("Change Status",ServiceContractHeader."Change Status"::Locked);
+      GetNextInvoicePeriod(ServiceContractHeader,InvoiceFromDate,InvoiceToDate);
+      CreateInvoiceSetPostingDate(ServiceContractHeader,InvoiceFromDate,InvoiceToDate,PostingDate);
 
+      InvoicedAmount := CalcContractAmount(ServiceContractHeader,InvoiceFromDate,InvoiceToDate);
       IF InvoicedAmount = 0 THEN
         ERROR(Text007);
 
-      InvNo := CreateRemainingPeriodInvoice(ServContractToInvoice);
+      InvNo := CreateRemainingPeriodInvoice(ServiceContractHeader);
 
       IF InvNo = '' THEN
-        InvNo := CreateServHeader(ServContractToInvoice,PostingDate,FALSE);
+        InvNo := CreateServHeader(ServiceContractHeader,PostingDate,FALSE);
 
       IF InvoicingStartingPeriod THEN BEGIN
-        GetNextInvoicePeriod(ServContractToInvoice,InvoiceFrom,InvoiceTo);
-        PostingDate := InvoiceFrom;
-        InvoicedAmount := CalcContractAmount(ServContractToInvoice,InvoiceFrom,InvoiceTo);
+        GetNextInvoicePeriod(ServiceContractHeader,InvoiceFromDate,InvoiceToDate);
+        PostingDate := InvoiceFromDate;
+        InvoicedAmount := CalcContractAmount(ServiceContractHeader,InvoiceFromDate,InvoiceToDate);
       END;
 
-      IF NOT CheckIfServiceExist(ServContractToInvoice) THEN
+      IF NOT CheckIfServiceExist(ServiceContractHeader) THEN
         ERROR(
           Text010,
-          ServContractToInvoice."Contract No.",
-          ServContractToInvoice.FIELDCAPTION("Invoice after Service"));
+          ServiceContractHeader."Contract No.",
+          ServiceContractHeader.FIELDCAPTION("Invoice after Service"));
 
-      CreateAllServLines(InvNo,ServContractToInvoice);
+      CreateAllServLines(InvNo,ServiceContractHeader);
+
+      OnAfterCreateInvoice(ServiceContractHeader,PostingDate);
     END;
 
+    LOCAL PROCEDURE CreateInvoiceSetPostingDate@39(ServiceContractHeader@1004 : Record 5965;InvoiceFromDate@1002 : Date;InvoiceToDate@1003 : Date;VAR PostingDate@1000 : Date);
+    BEGIN
+      IF ServiceContractHeader.Prepaid THEN
+        PostingDate := InvoiceFromDate
+      ELSE
+        PostingDate := InvoiceToDate;
+
+      OnAfterCreateInvoiceSetPostingDate(ServiceContractHeader,InvoiceFromDate,InvoiceToDate,PostingDate);
+    END;
+
+    [External]
     PROCEDURE CreateServiceLedgerEntry@4(ServHeader2@1001 : Record 5900;ContractType@1020 : Integer;ContractNo@1002 : Code[20];InvFrom@1003 : Date;InvTo@1004 : Date;SigningContract@1023 : Boolean;AddingNewLines@1012 : Boolean;LineNo@1018 : Integer) ReturnLedgerEntry@1000 : Integer;
     VAR
       ServContractLine@1022 : Record 5964;
@@ -335,6 +345,7 @@
           -ROUND(ServiceLedgerEntry."Discount Amount" / ServiceLedgerEntry."Unit Price" * 100,0.00001);
     END;
 
+    [External]
     PROCEDURE CreateServHeader@5(ServContract2@1001 : Record 5965;PostDate@1003 : Date;ContractExists@1009 : Boolean) ServInvNo@1000 : Code[20];
     VAR
       ServHeader2@1005 : Record 5900;
@@ -428,6 +439,7 @@
       OnAfterCreateServHeader(ServHeader2,ServContract2);
     END;
 
+    [External]
     PROCEDURE CreateServLine@9(ServHeader@1000 : Record 5900;ContractType@1010 : Integer;ContractNo@1001 : Code[20];InvFrom@1002 : Date;InvTo@1003 : Date;ServiceApplyEntry@1005 : Integer;SignningContract@1011 : Boolean);
     VAR
       ServContractHeader@1009 : Record 5965;
@@ -541,10 +553,12 @@
           ServLine.Description := StdText.Description;
         END ELSE
           ServLine.Description := Text003;
+        OnCreateDetailedServLineOnBeforeServLineInsertFirstLine(ServLine,ServContractHeader);
         ServLine.INSERT;
       END;
 
       IF NewContract THEN BEGIN
+        OnBeforeCreateServLineForNewContract(ServHeader,ServContractHeader,ServLineNo);
         ServLine.INIT;
         ServLineNo := ServLineNo + 10000;
         ServLine."Document Type" := ServHeader."Document Type";
@@ -563,6 +577,7 @@
           ServLine.Description := COPYSTR(TempServLineDescription,1,MAXSTRLEN(ServLine.Description));
         END ELSE
           ServLine.Description := STRSUBSTNO(Text002,ServContractHeader."Contract No.");
+        OnCreateDetailedServLineOnBeforeServLineInsertNewContract(ServLine,ServContractHeader);
         ServLine.INSERT;
       END;
 
@@ -612,6 +627,7 @@
       ServDocReg@1005 : Record 5936;
       CurrExchRate@1006 : Record 330;
       UserMgt@1008 : Codeunit 5700;
+      ConfirmManagement@1009 : Codeunit 27;
       CreditMemoForm@1102601000 : Page 5935;
       ServContractForm@1102601001 : Page 6050;
       LocationCode@1102601003 : Code[10];
@@ -632,7 +648,7 @@
         Cust.GET(ServHeader2."Bill-to Customer No.");
         LocationCode := UserMgt.GetLocation(2,Cust."Location Code",ServContract."Responsibility Center");
         IF ServHeader2."Location Code" <> LocationCode THEN
-          IF NOT CONFIRM(
+          IF NOT ConfirmManagement.ConfirmProcess(
                STRSUBSTNO(
                  Text015,
                  ServHeader2.FIELDCAPTION("Location Code"),
@@ -641,7 +657,7 @@
                  ServInvoiceNo,
                  ServContractForm.CAPTION,
                  ServContract."Contract No.",
-                 LocationCode))
+                 LocationCode),TRUE)
           THEN
             ERROR('');
         EXIT;
@@ -712,7 +728,7 @@
         ServHeader2."No.");
     END;
 
-    LOCAL PROCEDURE CreateCreditLine@16(CreditNo@1000 : Code[20];AccountNo@1001 : Code[20];CreditAmount@1002 : Decimal;PeriodStarts@1003 : Date;PeriodEnds@1004 : Date;LineDescription@1005 : Text[50];ServItemNo@1010 : Code[20];ServContract@1009 : Record 5965;CreditCost@1011 : Decimal;CreditUnitPrice@1012 : Decimal;DiscAmount@1013 : Decimal;ApplyDiscAmt@1014 : Boolean;ServLedgEntryNo@1015 : Integer);
+    LOCAL PROCEDURE CreateCreditLine@16(CreditNo@1000 : Code[20];AccountNo@1001 : Code[20];CreditAmount@1002 : Decimal;PeriodStarts@1003 : Date;PeriodEnds@1004 : Date;LineDescription@1005 : Text[100];ServItemNo@1010 : Code[20];ServContract@1009 : Record 5965;CreditCost@1011 : Decimal;CreditUnitPrice@1012 : Decimal;DiscAmount@1013 : Decimal;ApplyDiscAmt@1014 : Boolean;ServLedgEntryNo@1015 : Integer);
     VAR
       ServHeader2@1006 : Record 5900;
       ServLine2@1007 : Record 5902;
@@ -769,15 +785,15 @@
       ServLine2."Posting Date" := PeriodStarts;
       IF ApplyDiscAmt THEN
         ServLine2.VALIDATE("Line Discount Amount",DiscAmount);
+      ServLine2.CreateDim(
+        DimMgt.TypeToTableID5(ServLine2.Type),ServLine2."No.",
+        DATABASE::Job,ServLine2."Job No.",
+        DATABASE::"Responsibility Center",ServLine2."Responsibility Center");
+      OnBeforeServLineInsert(ServLine2,ServHeader2);
       ServLine2.INSERT;
-
-      WITH ServLine2 DO
-        CreateDim(
-          DimMgt.TypeToTableID5(Type),"No.",
-          DATABASE::Job,"Job No.",
-          DATABASE::"Responsibility Center","Responsibility Center");
     END;
 
+    [External]
     PROCEDURE CreateContractLineCreditMemo@17(VAR FromContractLine@1001 : Record 5964;Deleting@1010 : Boolean) CreditMemoNo@1000 : Code[20];
     VAR
       ServItem@1009 : Record 5940;
@@ -791,7 +807,7 @@
       FirstPrepaidPostingDate@1005 : Date;
       LastIncomePostingDate@1006 : Date;
       WDate@1016 : Date;
-      LineDescription@1007 : Text[50];
+      LineDescription@1007 : Text[100];
     BEGIN
       CreditMemoNo := '';
       WITH FromContractLine DO BEGIN
@@ -891,7 +907,7 @@
       EXIT(0D);
     END;
 
-    LOCAL PROCEDURE CreateAllCreditLines@36(CreditNo@1000 : Code[20];ContractLineAmount@1001 : Decimal;PeriodStarts@1002 : Date;PeriodEnds@1003 : Date;LineDescription@1004 : Text[50];ServItemNo@1005 : Code[20];ItemNo@1022 : Code[20];ServContract@1006 : Record 5965;ContractLineCost@1007 : Decimal;ContractLineUnitPrice@1008 : Decimal;LastIncomePostingDate@1009 : Date;ContractLineStartingDate@1010 : Date);
+    LOCAL PROCEDURE CreateAllCreditLines@36(CreditNo@1000 : Code[20];ContractLineAmount@1001 : Decimal;PeriodStarts@1002 : Date;PeriodEnds@1003 : Date;LineDescription@1004 : Text[100];ServItemNo@1005 : Code[20];ItemNo@1022 : Code[20];ServContract@1006 : Record 5965;ContractLineCost@1007 : Decimal;ContractLineUnitPrice@1008 : Decimal;LastIncomePostingDate@1009 : Date;ContractLineStartingDate@1010 : Date);
     VAR
       Currency@1011 : Record 4;
       ServContractAccGr@1012 : Record 5973;
@@ -1139,9 +1155,11 @@
         AnnualAmount / 12 * NoOfMonthsAndMPartsInPeriod(PeriodStarts,PeriodEnds);
     END;
 
+    [External]
     PROCEDURE CreateRemainingPeriodInvoice@20(VAR CurrServContract@1001 : Record 5965) InvoiceNo@1000 : Code[20];
     VAR
       ServContractLine@1006 : Record 5964;
+      ConfirmManagement@1004 : Codeunit 27;
       InvFrom@1002 : Date;
       InvTo@1003 : Date;
     BEGIN
@@ -1177,7 +1195,7 @@
 
       IF (InvFrom = 0D) OR (InvFrom > InvTo) THEN
         EXIT;
-      IF CONFIRM(Text006,TRUE,InvFrom,InvTo) THEN BEGIN
+      IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text006,InvFrom,InvTo),TRUE) THEN BEGIN
         InvoiceNo := CreateServHeader(CurrServContract,PostingDate,FALSE);
         ServHeader.GET(ServHeader."Document Type"::Invoice,InvoiceNo);
         ServMgtSetup.GET;
@@ -1268,6 +1286,7 @@
         ServiceRegister."From Warranty Entry No." := KeepFromWarrEntryNo;
         ServiceRegister."To Warranty Entry No." := KeepToWarrEntryNo;
         ServiceRegister."Creation Date" := TODAY;
+        ServiceRegister."Creation Time" := TIME;
         SourceCodeSetup.GET;
         ServiceRegister."Source Code" := SourceCodeSetup."Service Management";
         ServiceRegister."User ID" := USERID;
@@ -1318,6 +1337,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateAllServLines@2(InvNo@1001 : Code[20];ServContractToInvoice@1000 : Record 5965);
     VAR
       ServContractLine@1007 : Record 5964;
@@ -1449,6 +1469,7 @@
         UNTIL ServContractLine.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ChangeCustNoOnServContract@23(NewCustomertNo@1000 : Code[20];NewShipToCode@1001 : Code[10];ServContractHeader@1002 : Record 5965);
     VAR
       ServContractLine@1018 : Record 5964;
@@ -1581,6 +1602,7 @@
         ServLine.Description := COPYSTR(TempServLineDescription,1,MAXSTRLEN(ServLine.Description));
       END ELSE
         ServLine.Description := STRSUBSTNO(Text002,ServContractHeader."Contract No.");
+      OnCreateHeadingServLineOnBeforeServLineInsert(ServLine,ServContractHeader,ServHeader);
       ServLine.INSERT;
     END;
 
@@ -1952,7 +1974,7 @@
         ServContractLine."Invoiced to Date" := InvTo;
     END;
 
-    LOCAL PROCEDURE CreateDescriptionServiceLines@46(ServContractLineItemNo@1002 : Code[20];ServContractLineDesc@1001 : Text[50]);
+    LOCAL PROCEDURE CreateDescriptionServiceLines@46(ServContractLineItemNo@1002 : Code[20];ServContractLineDesc@1001 : Text[100]);
     VAR
       ServLineDescription@1003 : Text;
       RequiredLength@1004 : Integer;
@@ -1967,7 +1989,7 @@
         InsertDescriptionServiceLine(ServContractLineDesc);
     END;
 
-    LOCAL PROCEDURE InsertDescriptionServiceLine@48(Description@1002 : Text[50]);
+    LOCAL PROCEDURE InsertDescriptionServiceLine@48(Description@1002 : Text[100]);
     BEGIN
       ServLine.INIT;
       ServLine."Line No." := ServLine.GetNextLineNo(ServLine,TRUE);
@@ -2116,7 +2138,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateInvoice@44(VAR ServiceContractHeader@1000 : Record 5965;PostingDate@1001 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInvoiceSetPostingDate@53(ServiceContractHeader@1000 : Record 5965;InvoiceFromDate@1001 : Date;InvoiceToDate@1002 : Date;VAR PostingDate@1003 : Date);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCreateServHeader@7(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateServLineForNewContract@55(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965;VAR ServLineNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLineInsert@50(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateDetailedServLineOnBeforeServLineInsertFirstLine@56(VAR ServiceLine@1000 : Record 5902;VAR ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateDetailedServLineOnBeforeServLineInsertNewContract@62(VAR ServiceLine@1001 : Record 5902;VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateHeadingServLineOnBeforeServLineInsert@57(VAR ServiceLine@1000 : Record 5902;ServiceContractHeader@1001 : Record 5965;ServiceHeader@1002 : Record 5900);
     BEGIN
     END;
 

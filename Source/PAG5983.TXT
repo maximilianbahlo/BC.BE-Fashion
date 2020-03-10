@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,11 +16,6 @@
     LinksAllowed=No;
     SourceTable=Table5940;
     PageType=ListPlus;
-    OnAfterGetRecord=BEGIN
-                       ServItemNo := "No.";
-                       UpdateSubForm;
-                     END;
-
     OnAfterGetCurrRecord=BEGIN
                            ServItemNo := "No.";
                            UpdateSubForm;

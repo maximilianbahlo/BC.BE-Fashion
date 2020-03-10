@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -74,7 +74,7 @@
                                                               ENU=Due Date] }
     { 28  ;   ;Reminder Level      ;Integer       ;CaptionML=[DEU=Mahnstufe;
                                                               ENU=Reminder Level] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Delivery Reminder Comment Line" WHERE (Document Type=CONST(Issued Delivery Reminder),

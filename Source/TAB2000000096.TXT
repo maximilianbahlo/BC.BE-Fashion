@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -10,15 +10,27 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
+    CaptionML=[DEU=API-Webhook-Benachrichtigung;
+               ENU=API Webhook Notification];
   }
   FIELDS
   {
-    { 1   ;   ;ID                  ;GUID           }
-    { 2   ;   ;Subscription ID     ;Text150        }
-    { 3   ;   ;Created By User SID ;GUID          ;TableRelation=User."User Security ID" }
-    { 4   ;   ;Entity Key Value    ;Text250        }
-    { 5   ;   ;Last Modified Date Time;DateTime    }
-    { 6   ;   ;Change Type         ;Option        ;OptionString=Created,Updated,Deleted,Collection }
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Subscription ID     ;Text150       ;CaptionML=[DEU=Abonnement-ID;
+                                                              ENU=Subscription ID] }
+    { 3   ;   ;Created By User SID ;GUID          ;TableRelation=User."User Security ID";
+                                                   CaptionML=[DEU=Erstellt von Benutzer-SID;
+                                                              ENU=Created By User SID] }
+    { 4   ;   ;Entity Key Value    ;Text250       ;CaptionML=[DEU=Entitätsschlüsselwert;
+                                                              ENU=Entity Key Value] }
+    { 5   ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit letzte Änderung;
+                                                              ENU=Last Modified Date Time] }
+    { 6   ;   ;Change Type         ;Option        ;CaptionML=[DEU=Änderungstyp;
+                                                              ENU=Change Type];
+                                                   OptionCaptionML=[DEU=Erstellt,Aktualisiert,Gelöscht,Sammlung;
+                                                                    ENU=Created,Updated,Deleted,Collection];
+                                                   OptionString=Created,Updated,Deleted,Collection }
   }
   KEYS
   {

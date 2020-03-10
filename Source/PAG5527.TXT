@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,16 @@
     ChangeTrackingAllowed=Yes;
     EntitySetName=purchaseInvoices;
     EntityName=purchaseInvoice;
+    OnOpenPage=BEGIN
+                 CheckPermissions;
+               END;
+
     OnAfterGetRecord=VAR
                        PurchInvAggregator@1000 : Codeunit 5529;
                      BEGIN
                        SetCalculatedFields;
-                       PurchInvAggregator.RedistributeInvoiceDiscounts(Rec);
+                       IF HasWritePermission THEN
+                         PurchInvAggregator.RedistributeInvoiceDiscounts(Rec);
                      END;
 
     OnNewRecord=BEGIN
@@ -35,6 +40,8 @@
                      ProcessBillingPostalAddress;
 
                      PurchInvAggregator.PropagateOnInsert(Rec,TempFieldBuffer);
+                     UpdateDiscount;
+
                      SetCalculatedFields;
 
                      PurchInvAggregator.RedistributeInvoiceDiscounts(Rec);
@@ -51,6 +58,7 @@
                      ProcessBillingPostalAddress;
 
                      PurchInvAggregator.PropagateOnModify(Rec,TempFieldBuffer);
+                     UpdateDiscount;
 
                      SetCalculatedFields;
 
@@ -262,6 +270,8 @@
                 SourceExpr="Invoice Discount Amount";
                 OnValidate=BEGIN
                              RegisterFieldSet(FIELDNO("Invoice Discount Amount"));
+                             InvoiceDiscountAmount := "Invoice Discount Amount";
+                             DiscountAmountSet := TRUE;
                            END;
                             }
 
@@ -340,6 +350,10 @@
       CouldNotFindVendorErr@1008 : TextConst '@@@={Locked};DEU=The vendor cannot be found.;ENU=The vendor cannot be found.';
       DraftInvoiceActionErr@1011 : TextConst '@@@={Locked};DEU=The action can be applied to a draft invoice only.;ENU=The action can be applied to a draft invoice only.';
       CannotFindInvoiceErr@1007 : TextConst '@@@={Locked};DEU=The invoice cannot be found.;ENU=The invoice cannot be found.';
+      DiscountAmountSet@1013 : Boolean;
+      InvoiceDiscountAmount@1012 : Decimal;
+      HasWritePermission@1014 : Boolean;
+      PurchaseInvoicePermissionsErr@1015 : TextConst '@@@={Locked};DEU=You do not have permissions to read Purchase Invoices.;ENU=You do not have permissions to read Purchase Invoices.';
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -352,6 +366,8 @@
     LOCAL PROCEDURE ClearCalculatedFields@10();
     BEGIN
       CLEAR(BillingPostalAddressJSONText);
+      CLEAR(InvoiceDiscountAmount);
+      CLEAR(DiscountAmountSet);
       TempFieldBuffer.DELETEALL;
     END;
 
@@ -378,6 +394,17 @@
          ("Vendor Id" = BlankGUID)
       THEN
         ERROR(VendorNotProvidedErr);
+    END;
+
+    LOCAL PROCEDURE CheckPermissions@4();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Invoice);
+      IF NOT PurchaseHeader.READPERMISSION THEN
+        ERROR(PurchaseInvoicePermissionsErr);
+
+      HasWritePermission := PurchaseHeader.WRITEPERMISSION;
     END;
 
     LOCAL PROCEDURE ProcessBillingPostalAddress@5();
@@ -408,6 +435,24 @@
         RegisterFieldSet(FIELDNO("Buy-from County"));
     END;
 
+    LOCAL PROCEDURE UpdateDiscount@3();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchInvAggregator@1001 : Codeunit 5529;
+      PurchCalcDiscByType@1000 : Codeunit 66;
+    BEGIN
+      IF Posted THEN
+        EXIT;
+
+      IF NOT DiscountAmountSet THEN BEGIN
+        PurchInvAggregator.RedistributeInvoiceDiscounts(Rec);
+        EXIT;
+      END;
+
+      PurchaseHeader.GET("Document Type"::Invoice,"No.");
+      PurchCalcDiscByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,PurchaseHeader);
+    END;
+
     LOCAL PROCEDURE GetDraftInvoice@36(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       IF Posted THEN
@@ -431,7 +476,7 @@
       PurchInvHeader.FINDFIRST;
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";InvoiceId@1000 : GUID);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";InvoiceId@1000 : GUID);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -441,7 +486,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Post@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Post@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       PurchaseHeader@1001 : Record 38;
       PurchInvHeader@1002 : Record 122;

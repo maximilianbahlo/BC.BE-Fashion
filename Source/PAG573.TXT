@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,16 @@
     DataCaptionFields=Cust. Ledger Entry No.,Customer No.;
     PageType=List;
     UsageCategory=History;
+    AdditionalSearchTermsML=[DEU=Auftragsabwicklung,Zahlungseingang;
+                             ENU=sales transaction,payment receipt];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     OnInit=BEGIN
              AmountVisible := TRUE;
            END;
 
     OnOpenPage=BEGIN
-                 SetConrolVisibility;
+                 SetControlVisibility;
                END;
 
     ActionList=ACTIONS
@@ -40,7 +44,9 @@
                       ToolTipML=[DEU=Hebt die Auswahl eines oder mehrerer Posten auf, auf die dieser Datensatz nicht angewendet werden soll.;
                                  ENU=Unselect one or more ledger entries that you want to unapply this record.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=UnApply;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  CustEntryApplyPostedEntries@1000 : Codeunit 226;
                                BEGIN
@@ -55,7 +61,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -221,11 +227,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -238,7 +246,7 @@
       AmountVisible@1002 : Boolean;
       DebitCreditVisible@1001 : Boolean;
 
-    LOCAL PROCEDURE SetConrolVisibility@8();
+    LOCAL PROCEDURE SetControlVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

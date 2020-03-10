@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -91,11 +91,13 @@
       NoOverdueMsg@1000 : TextConst 'DEU=Keine überfälligen Rechnungen vorhanden;ENU=There are no overdue invoices.';
       RequestedDateMustBeInAccountingPeriodErr@1003 : TextConst '@@@="%1 = The first date of the current fiscal year, %2 = The last date of the current fiscal year.";DEU=Das Anforderungsdatum muss im laufenden Geschäftsjahr ''%1...%2'' liegen.;ENU=The requested date must be in the current fiscal year ''%1..%2''.';
 
+    [External]
     PROCEDURE OnOpenActivitiesPage@1(VAR CurrencyFormatTxt@1004 : Text);
     BEGIN
       OnOpenActivitiesPageForRequestedDate(CurrencyFormatTxt,0DT);
     END;
 
+    [External]
     PROCEDURE OnOpenActivitiesPageForRequestedDate@9(VAR CurrencyFormatTxt@1004 : Text;RequestedDateTime@1005 : DateTime);
     VAR
       AccountingPeriod@1003 : Record 50;
@@ -136,10 +138,11 @@
 
       IF GUIALLOWED THEN BEGIN
         RoleCenterNotificationMgt.ShowNotifications;
-        ConfPersonalizationMgt.OnRoleCenterOpen;
+        ConfPersonalizationMgt.RaiseOnOpenRoleCenterEvent;
       END
     END;
 
+    [External]
     PROCEDURE ShowInvoices@3(OnlyOverdue@1000 : Boolean);
     VAR
       SalesInvoiceEntityAggregate@1001 : Record 5475;
@@ -159,6 +162,7 @@
           MESSAGE(NoOutstandingMsg);
     END;
 
+    [External]
     PROCEDURE ShowMonthlySalesOverview@4();
     VAR
       TempNameValueBuffer@1002 : TEMPORARY Record 823;
@@ -172,6 +176,7 @@
       PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
     END;
 
+    [External]
     PROCEDURE ShowYearlySalesOverview@5();
     VAR
       O365SalesStatistics@1000 : Codeunit 2100;
@@ -184,16 +189,19 @@
         ShowMonthlySalesOverview; // the current month is the first month in the FY
     END;
 
+    [External]
     PROCEDURE ShowQuotes@6();
     BEGIN
       ShowUnpostedDocuments(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowDraftInvoices@7();
     BEGIN
       ShowUnpostedDocuments(FALSE);
     END;
 
+    [External]
     PROCEDURE ShowUnpostedDocuments@11(FilterToQuotes@1001 : Boolean);
     VAR
       O365SalesDocument@1000 : Record 2103;
@@ -208,6 +216,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowUnpaidInvoices@2();
     VAR
       O365SalesDocument@1000 : Record 2103;
@@ -219,6 +228,7 @@
       PAGE.RUN(PAGE::"BC O365 Invoice List",O365SalesDocument);
     END;
 
+    [External]
     PROCEDURE GetNumberOfUnpaidInvoices@8() Number : Integer;
     VAR
       SalesInvoiceEntityAggregate@1000 : Record 5475;

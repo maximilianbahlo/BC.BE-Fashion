@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -373,7 +373,7 @@
 
                                VATAmountLine.DELETEALL;
                                SETFILTER("Line No.",'<%1',EndLineNo);
-                               CurrReport.CREATETOTALS("Remaining Amount","VAT Amount",ReminderInterestAmount);
+                               CLEAR(ReminderInterestAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -596,7 +596,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -806,8 +805,8 @@
       CurrExchRate@1031 : Record 330;
       FormatAddr@1008 : Codeunit 365;
       SegManagement@1009 : Codeunit 5051;
-      CustAddr@1010 : ARRAY [8] OF Text[50];
-      CompanyAddr@1011 : ARRAY [8] OF Text[50];
+      CustAddr@1010 : ARRAY [8] OF Text[100];
+      CompanyAddr@1011 : ARRAY [8] OF Text[100];
       VATNoText@1012 : Text[30];
       ReferenceText@1013 : Text[35];
       TotalText@1014 : Text[50];

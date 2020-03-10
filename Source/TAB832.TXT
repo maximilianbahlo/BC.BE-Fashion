@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE AddWorkflowWebhookEntry@4(WorkflowWebhookEntry@1000 : Record 467;VAR WorkflowsCounter@1001 : Integer);
     BEGIN
       IF NOT GET(WorkflowWebhookEntry."Workflow Step Instance ID") THEN BEGIN
@@ -93,6 +94,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddApprovalEntry@5(ApprovalEntry@1000 : Record 454;VAR WorkflowsCounter@1001 : Integer);
     VAR
       AzureAdMgt@1002 : Codeunit 6300;

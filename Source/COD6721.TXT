@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -97,7 +97,7 @@
       BookingItem.FINDSET;
     END;
 
-    LOCAL PROCEDURE CanHandleHeader@21(SalesHeader@1000 : Record 36) : Boolean;
+    LOCAL PROCEDURE CanHandleHeader@21(VAR SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       IF SalesHeader.ISTEMPORARY THEN
         EXIT(FALSE);
@@ -108,7 +108,7 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE CanHandleLine@14(SalesLine@1000 : Record 37) : Boolean;
+    LOCAL PROCEDURE CanHandleLine@14(VAR SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       IF SalesLine.ISTEMPORARY THEN
         EXIT(FALSE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                                                               ENU=Item No.] }
     { 4   ;   ;Version Code        ;Code20        ;CaptionML=[DEU=Versionscode;
                                                               ENU=Version Code] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Quantity Needed     ;Decimal       ;CaptionML=[DEU=Bedarfsmenge;
                                                               ENU=Quantity Needed];

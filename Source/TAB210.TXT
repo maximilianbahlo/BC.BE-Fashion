@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -135,7 +135,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 9   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 9   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
                                                                 "Quantity (Base)" := CalcBaseQty(Quantity);
@@ -361,6 +361,9 @@
                                                    AccessByPermission=TableData 27=R;
                                                    CaptionML=[DEU=Ausgleich mit Lfd. Nr.;
                                                               ENU=Applies-to Entry] }
+    { 40  ;   ;Shpt. Method Code   ;Code10        ;TableRelation="Shipment Method";
+                                                   CaptionML=[DEU=Liefermethodencode;
+                                                              ENU=Shpt. Method Code] }
     { 61  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=Verbrauch,Verkauf;
@@ -869,7 +872,7 @@
       IF "Time Sheet No." = '' THEN
         Resource.TESTFIELD("Use Time Sheet",FALSE);
 
-      OnAfterAssignResourceValues(Rec,Res);
+      OnAfterAssignResourceValues(Rec,Resource);
     END;
 
     LOCAL PROCEDURE CopyFromItem@30();
@@ -1207,7 +1210,8 @@
       HasGotGLSetup := TRUE;
     END;
 
-    LOCAL PROCEDURE UpdateAllAmounts@37();
+    [External]
+    PROCEDURE UpdateAllAmounts@37();
     BEGIN
       OnBeforeUpdateAllAmounts(Rec,xRec);
       InitRoundingPrecisions;
@@ -1223,7 +1227,8 @@
       OnAfterUpdateAllAmounts(Rec,xRec);
     END;
 
-    LOCAL PROCEDURE UpdateUnitCost@36();
+    [External]
+    PROCEDURE UpdateUnitCost@36();
     VAR
       RetrievedCost@1000 : Decimal;
     BEGIN
@@ -1289,6 +1294,7 @@
             ResCost.Code := "No.";
             ResCost."Work Type Code" := "Work Type Code";
             CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+            OnAfterResourceFindCost(Rec,ResCost);
             "Direct Unit Cost (LCY)" := ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision);
             RetrievedCost := ResCost."Unit Cost" * "Qty. per Unit of Measure";
             "Unit Cost" := ROUND(
@@ -1344,7 +1350,8 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE UpdateTotalCost@34();
+    [External]
+    PROCEDURE UpdateTotalCost@34();
     BEGIN
       "Total Cost" := ROUND("Unit Cost" * Quantity,AmountRoundingPrecisionFCY);
       "Total Cost (LCY)" := ROUND(
@@ -1576,6 +1583,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDeleteAmounts@41(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResourceFindCost@28(VAR JobJournalLine@1000 : Record 210;VAR ResourceCost@1001 : Record 202);
     BEGIN
     END;
 

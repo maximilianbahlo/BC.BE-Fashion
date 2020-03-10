@@ -2,24 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=38;
-    OnRun=BEGIN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF IsOnRunHandled(Rec) THEN
+              EXIT;
+
             TESTFIELD("Document Type","Document Type"::"Blanket Order");
-            IF NOT CONFIRM(Text000,FALSE) THEN
+            IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
               EXIT;
 
             BlanketPurchOrderToOrder.RUN(Rec);
             BlanketPurchOrderToOrder.GetPurchOrderHeader(PurchOrderHeader);
 
-            MESSAGE(
-              Text001,
-              PurchOrderHeader."No.","No.");
+            MESSAGE(Text001,PurchOrderHeader."No.","No.");
           END;
 
   }
@@ -30,6 +33,18 @@
       Text001@1001 : TextConst 'DEU=Bestellung %1 wurde aus Rahmenbestellung %2 erstellt.;ENU=Order %1 has been created from blanket order %2.';
       PurchOrderHeader@1002 : Record 38;
       BlanketPurchOrderToOrder@1003 : Codeunit 97;
+
+    LOCAL PROCEDURE IsOnRunHandled@3(VAR PurchaseHeader@1000 : Record 38) IsHandled : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeRun(PurchaseHeader,IsHandled);
+      EXIT(IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@4(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

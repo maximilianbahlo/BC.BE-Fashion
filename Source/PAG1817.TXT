@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -129,7 +129,7 @@
                                      CRMSystemuser.SETVIEW(IntTableFilter);
                                      CRMSystemuserList.SETTABLEVIEW(CRMSystemuser);
                                      CRMSystemuserList.Initialize(TRUE);
-                                     CRMSystemuserList.RUNMODAL;
+                                     CRMSystemuserList.RUN;
                                    END;
                                  CurrPage.CLOSE;
                                END;
@@ -239,8 +239,8 @@
 
     { 22  ;2   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Dieses Konto muss bereits ein gültiger Benutzer in Dynamics 365 for Sales sein.;
-                                     ENU=This account must already be a valid user in Dynamics 365 for Sales.] }
+                InstructionalTextML=[DEU=Dieses Konto muss ein gültiger Benutzer in Dynamics 365 for Sales sein, der nicht über die Rolle "Systemadministrator" verfügt.;
+                                     ENU=This account must be a valid user in Dynamics 365 for Sales that does not have the System Administrator role.] }
 
     { 7   ;2   ;Group     ;
                 CaptionML=[DEU=Erweiterte Einstellungen;
@@ -357,7 +357,7 @@
       MediaResourcesStandard@1025 : Record 2000000182;
       MediaResourcesDone@1018 : Record 2000000182;
       CRMProductName@1029 : Codeunit 5344;
-      ClientTypeManagement@1030 : Codeunit 4;
+      ClientTypeManagement@1030 : Codeunit 4030;
       Step@1000 : 'Start,Credentials,Finish';
       TopBannerVisible@1013 : Boolean;
       BackActionEnabled@1001 : Boolean;

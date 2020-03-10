@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
 
     { 5   ;1   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Did you know that you can also get Microsoft Invoicing on your phone?;
+                InstructionalTextML=[DEU=Wussten Sie, dass Sie Microsoft Invoicing auf Ihr Smartphone herunterladen können?;
                                      ENU=Did you know that you can also get Microsoft Invoicing on your phone?] }
 
     { 2   ;1   ;Field     ;
@@ -39,7 +39,7 @@
   CODE
   {
     VAR
-      LearnMoreLbl@1001 : TextConst 'DEU=Learn more;ENU=Learn more';
+      LearnMoreLbl@1001 : TextConst 'DEU=Weitere Informationen;ENU=Learn more';
       InvoicingDocsUrlTok@1000 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=2030384";ENU="https://go.microsoft.com/fwlink/?linkid=2030384"';
       InvoicingMobileAppSettingsCategoryLbl@1006 : TextConst '@@@={LOCKED};DEU=AL Invoicing Mobile App Settings;ENU=AL Invoicing Mobile App Settings';
       LearnMoreTelemetryTxt@1005 : TextConst '@@@={LOCKED};DEU=Learn more link has been clicked.;ENU=Learn more link has been clicked.';

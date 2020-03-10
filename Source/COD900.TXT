@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -97,7 +97,7 @@
             "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
             IF NOT GenJnlPostPreview.IsActive THEN BEGIN
               MODIFY;
-              // Fashion: COMMIT;
+              COMMIT;
             END;
           END;
 
@@ -107,7 +107,7 @@
           Status := Status::Open;
           IF NOT GenJnlPostPreview.IsActive THEN BEGIN
             MODIFY;
-            // Fashion: COMMIT;
+            COMMIT;
           END;
           Status := Status::Released;
         END;
@@ -528,10 +528,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","No.");
-        //STATT:ItemJnlLine."Item No." := "No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -539,10 +536,7 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine.Quantity := QtyToConsume;
         ItemJnlLine."Quantity (Base)" := QtyToConsumeBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT: ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -591,10 +585,7 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        // Fashion...
-        ItemJnlLine.VALIDATE("Item No.","Item No.");
-        //STATT: ItemJnlLine."Item No." := "Item No.";
-        // ...Fashion
+        ItemJnlLine."Item No." := "Item No.";
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -604,10 +595,7 @@
         ItemJnlLine."Invoiced Quantity" := QtyToOutput;
         ItemJnlLine."Quantity (Base)" := QtyToOutputBase;
         ItemJnlLine."Invoiced Qty. (Base)" := QtyToOutputBase;
-        // Fashion...
-        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
-        //STATT:ItemJnlLine."Variant Code" := "Variant Code";
-        // ...Fashion
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -916,6 +904,7 @@
         PostedAssemblyHeader."Item Rcpt. Entry No." := ItemLedgEntryNo;
     END;
 
+    [External]
     PROCEDURE Undo@21(VAR PostedAsmHeader@1000 : Record 910;RecreateAsmOrder@1001 : Boolean);
     VAR
       WhseJnlRegisterLine@1002 : Codeunit 7301;
@@ -953,6 +942,8 @@
         TempItemLedgEntry.RESET;
         TempItemLedgEntry.DELETEALL;
       END;
+
+      OnAfterUndoInitPost(PostedAsmHeader);
     END;
 
     LOCAL PROCEDURE UndoFinalizePost@26(VAR PostedAsmHeader@1000 : Record 910;RecreateAsmOrder@1001 : Boolean);
@@ -973,6 +964,8 @@
       AssembledItem.GET(PostedAsmHeader."Item No.");
       UndoPostHeader(PostedAsmHeader,ItemJnlPostLine,WhseJnlRegisterLine);
       UndoPostLines(PostedAsmHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
+
+      OnAfterUndoPost(PostedAsmHeader);
     END;
 
     LOCAL PROCEDURE UndoPostLines@31(PostedAsmHeader@1001 : Record 910;VAR ItemJnlPostLine@1007 : Codeunit 22;VAR ResJnlPostLine@1006 : Codeunit 212;VAR WhseJnlRegisterLine@1003 : Codeunit 7301);
@@ -995,6 +988,7 @@
         IF FINDSET THEN
           REPEAT
             AsmLine.TRANSFERFIELDS(PostedAsmLine);
+            OnUndoPostLinesOnAfterTransferFields(AsmLine,AsmHeader,PostedAsmHeader);
             AsmLine."Document Type" := AsmHeader."Document Type"::Order;
             AsmLine."Document No." := PostedAsmHeader."Order No.";
 
@@ -1034,6 +1028,7 @@
     BEGIN
       WITH PostedAsmHeader DO BEGIN
         AsmHeader.TRANSFERFIELDS(PostedAsmHeader);
+        OnUndoPostHeaderOnAfterTransferFields(AsmHeader,PostedAsmHeader);
         AsmHeader."Document Type" := AsmHeader."Document Type"::Order;
         AsmHeader."No." := "Order No.";
 
@@ -1136,6 +1131,8 @@
         "Quantity (Base)" := PostedAsmHeader."Quantity (Base)" + "Assembled Quantity (Base)";
         InitRemainingQty;
         InitQtyToAssemble;
+
+        OnBeforeRecreatedAsmHeaderInsert(AsmHeader,PostedAsmHeader);
         INSERT;
 
         CopyCommentLines(
@@ -1489,6 +1486,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUndoInitPost@71(VAR PostedAssemblyHeader@1000 : Record 910);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUndoPost@74(VAR PostedAssemblyHeader@1000 : Record 910);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateAsmOrderWithUndo@69(VAR PostedAssemblyHeader@1000 : Record 910;VAR AssemblyHeader@1001 : Record 900);
     BEGIN
     END;
@@ -1528,12 +1535,22 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRecreatedAsmHeaderInsert@79(VAR AssemblyHeader@1000 : Record 900;PostedAssemblyHeader@1001 : Record 910);
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Validate ItemNo, VariantCode
-      BEDAV SF 26.03.15 Commit raus , Rollback!
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUndoPostHeaderOnAfterTransferFields@77(VAR AssemblyHeader@1000 : Record 900;PostedAssemblyHeader@1001 : Record 910);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUndoPostLinesOnAfterTransferFields@73(VAR AssemblyLine@1000 : Record 901;AssemblyHeader@1001 : Record 900;PostedAssemblyHeader@1002 : Record 910);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

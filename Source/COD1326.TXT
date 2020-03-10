@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,9 +20,6 @@
       SalesLCYYCaptionTxt@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
       AllOtherCustomersTxt@1000 : TextConst 'DEU=Alle anderen Debitoren;ENU=All Other Customers';
       IdentityManagement@1006 : Codeunit 9801;
-      LastUpdatedCustLedgerEntryNo@1003 : Integer;
-      SavedCustomerName@1004 : ARRAY [6] OF Text[50];
-      SavedSalesLCY@1005 : ARRAY [6] OF Decimal;
       SalesAmountCaptionTxt@1008 : TextConst '@@@="%1=Currency Symbol (e.g. $)";DEU=Betrag ohne MwSt. (%1);ENU=Amount Excl. VAT (%1)';
 
     [External]
@@ -30,7 +27,7 @@
     VAR
       GLSetup@1004 : Record 98;
       ColumnIndex@1003 : Integer;
-      CustomerName@1002 : ARRAY [11] OF Text[50];
+      CustomerName@1002 : ARRAY [11] OF Text[100];
       SalesLCY@1001 : ARRAY [11] OF Decimal;
     BEGIN
       WITH BusChartBuf DO BEGIN
@@ -65,45 +62,37 @@
         DrillDownOtherCustList;
     END;
 
-    LOCAL PROCEDURE CalcTopSalesCustomers@9(VAR CustomerName@1002 : ARRAY [6] OF Text[50];VAR SalesLCY@1000 : ARRAY [6] OF Decimal);
+    LOCAL PROCEDURE CalcTopSalesCustomers@9(VAR CustomerName@1002 : ARRAY [6] OF Text[100];VAR SalesLCY@1000 : ARRAY [6] OF Decimal);
     VAR
-      Customer@1003 : Record 18;
-      CustLedgerEntry@1004 : Record 21;
-      LastCustLedgerEntry@1005 : Record 21;
+      TopCustomersBySalesBuffer@1005 : Record 1328;
+      TopCustomersBySalesJob@1004 : Codeunit 1328;
+      ChartManagement@1003 : Codeunit 1315;
       ColumnIndex@1001 : Integer;
+      OtherCustomersSalesLCY@1006 : Decimal;
     BEGIN
-      IF LastCustLedgerEntry.FINDLAST THEN;
-      IF LastUpdatedCustLedgerEntryNo = LastCustLedgerEntry."Entry No." THEN BEGIN // refresh if cust ledger has been updated
-        FOR ColumnIndex := 1 TO 6 DO BEGIN
-          CustomerName[ColumnIndex] := SavedCustomerName[ColumnIndex];
-          SalesLCY[ColumnIndex] := SavedSalesLCY[ColumnIndex];
+      IF TopCustomersBySalesBuffer.ISEMPTY THEN
+        TopCustomersBySalesJob.UpdateCustomerTopList;
+
+      IF TopCustomersBySalesBuffer.FINDSET THEN BEGIN
+        REPEAT
+          ColumnIndex += 1;
+          IF ColumnIndex <= 5 THEN BEGIN
+            CustomerName[TopCustomersBySalesBuffer.Ranking] := TopCustomersBySalesBuffer.CustomerName;
+            SalesLCY[TopCustomersBySalesBuffer.Ranking] := TopCustomersBySalesBuffer.SalesLCY
+          END ELSE
+            OtherCustomersSalesLCY += TopCustomersBySalesBuffer.SalesLCY;
+        UNTIL TopCustomersBySalesBuffer.NEXT = 0;
+
+        IF OtherCustomersSalesLCY <> 0 THEN BEGIN
+          CustomerName[6] := AllOtherCustomersTxt;
+          SalesLCY[6] := OtherCustomersSalesLCY
         END;
-        EXIT;
+
+        ChartManagement.ScheduleTopCustomerListRefreshTask
       END;
-      ColumnIndex := 0;
-      CustLedgerEntry.CALCSUMS("Sales (LCY)");
-      SalesLCY[6] := CustLedgerEntry."Sales (LCY)";
-      Customer.SETCURRENTKEY("Sales (LCY)");
-      Customer.ASCENDING(FALSE);
-      WITH Customer DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            ColumnIndex := ColumnIndex + 1;
-            // Return Sales (LCY) for top 5 customer, and as 6th measure - the sum of Sales (LCY) for all other customers
-            CustomerName[ColumnIndex] := Name;
-            SalesLCY[ColumnIndex] := "Sales (LCY)";
-            SalesLCY[6] -= "Sales (LCY)";
-          UNTIL (NEXT = 0) OR (ColumnIndex = 5);
-        CustomerName[6] := AllOtherCustomersTxt;
-      END;
-      FOR ColumnIndex := 1 TO 6 DO BEGIN
-        SavedCustomerName[ColumnIndex] := CustomerName[ColumnIndex];
-        SavedSalesLCY[ColumnIndex] := SalesLCY[ColumnIndex];
-      END;
-      LastUpdatedCustLedgerEntryNo := LastCustLedgerEntry."Entry No.";
     END;
 
-    LOCAL PROCEDURE DrillDownCust@1(DrillDownName@1000 : Text[50]);
+    LOCAL PROCEDURE DrillDownCust@1(DrillDownName@1000 : Text[100]);
     VAR
       Customer@1001 : Record 18;
     BEGIN
@@ -130,24 +119,19 @@
 
     LOCAL PROCEDURE GetFilterToExcludeTopFiveCustomers@11() : Text;
     VAR
-      Customer@1002 : Record 18;
+      TopCustomersBySalesBuffer@1002 : Record 1328;
       CustomerCounter@1001 : Integer;
       FilterToExcludeTopFiveCustomers@1000 : Text;
     BEGIN
       CustomerCounter := 1;
-      Customer.CALCFIELDS("Sales (LCY)");
-      Customer.SETCURRENTKEY("Sales (LCY)");
-      Customer.ASCENDING(FALSE);
-      WITH Customer DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            IF CustomerCounter = 1 THEN
-              FilterToExcludeTopFiveCustomers := STRSUBSTNO('<>%1',"No.")
-            ELSE
-              FilterToExcludeTopFiveCustomers += STRSUBSTNO('&<>%1',"No.");
-            CustomerCounter := CustomerCounter + 1;
-          UNTIL (NEXT = 0) OR (CustomerCounter = 6);
-      END;
+      IF TopCustomersBySalesBuffer.FINDSET THEN
+        REPEAT
+          IF CustomerCounter = 1 THEN
+            FilterToExcludeTopFiveCustomers := STRSUBSTNO('<>%1',TopCustomersBySalesBuffer.CustomerNo)
+          ELSE
+            FilterToExcludeTopFiveCustomers += STRSUBSTNO('&<>%1',TopCustomersBySalesBuffer.CustomerNo);
+          CustomerCounter += 1;
+        UNTIL (TopCustomersBySalesBuffer.NEXT = 0) OR (CustomerCounter = 6);
       EXIT(FilterToExcludeTopFiveCustomers);
     END;
 

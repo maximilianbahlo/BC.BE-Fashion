@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=EU-Verkaufslistenbericht;
+    CaptionML=[DEU=Zusammenfassende Meldung - Bericht;
                ENU=EC Sales List Report];
     Description=EC Sales List Report;
     LinksAllowed=No;
@@ -26,9 +26,9 @@
                       Image=Action }
       { 22      ;2   ;Action    ;
                       Name=SuggestLines;
-                      CaptionML=[DEU=Vorschlagszeilen;
+                      CaptionML=[DEU=Zeilen vorschlagen;
                                  ENU=Suggest Lines];
-                      ToolTipML=[DEU=Erstellen von Posten für die EU-Verkaufsliste auf Grundlage der erfassten Daten aus Verkaufsbelegen;
+                      ToolTipML=[DEU=Erstellen von Posten für die zusammenfassende Meldung auf Grundlage der erfassten Daten aus Verkaufsbelegen;
                                  ENU=Create EC Sales List entries based on information gathered from sales-related documents.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -44,7 +44,7 @@
                       Name=Submit;
                       CaptionML=[DEU=Übermitteln;
                                  ENU=Submit];
-                      ToolTipML=[DEU=Übermitteln des Berichts EU-Verkaufsübersicht an den Dienst der Steuerbehörde;
+                      ToolTipML=[DEU=Übermitteln des Berichts Zusammenfassende Meldung an den Dienst der Steuerbehörde;
                                  ENU=Submits the EC Sales List report to the tax authority's reporting service.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;

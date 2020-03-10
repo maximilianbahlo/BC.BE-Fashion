@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,8 +84,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Wiederherstellen;
                                  ENU=&Restore];
-                      ToolTipML=[DEU=Erstellt den gebuchten Beleg aus dem Archiv neu.;
-                                 ENU=Recreate the posted document that it was archived from.];
+                      ToolTipML=[DEU=Überträgt die Inhalte dieser archivierten Version in das ursprüngliche Dokument. Dies ist nur möglich, wenn das Original nicht gebucht oder gelöscht wurde.;
+                                 ENU="Transfer the contents of this archived version to the original document. This is only possible if the original is not posted or deleted. "];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Restore;
@@ -583,11 +583,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

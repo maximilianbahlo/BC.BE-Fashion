@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,29 +26,29 @@
     VAR
       TempBlob@1009 : Record 99008535;
       FileMgt@1005 : Codeunit 419;
+      WordManagement@1010 : Codeunit 5054;
+      WordApplicationHandler@1011 : Codeunit 5068;
       WordApplication@1001 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
       WordDocument@1000 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT;
       WdWindowState@1006 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.WdWindowState" RUNONCLIENT;
-      WordHelper@1016 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHelper" RUNONCLIENT;
-      WordHandler@1007 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
+      WordHelper@1016 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHelper" RUNONCLIENT;
+      WordHandler@1007 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
       FileName@1003 : Text;
       NewFileName@1008 : Text;
-      ErrorMessage@1004 : Text;
       LoadModifiedDoc@1002 : Boolean;
     BEGIN
       CustomReportLayout.TestLayout;
 
-      IF NOT CANLOADTYPE(WordApplication) THEN
+      WordManagement.Activate(WordApplicationHandler,9650);
+      IF NOT WordManagement.TryGetWord(WordApplication) THEN BEGIN
+        WordManagement.Deactivate(9650);
         ERROR(WordNotFoundErr);
+      END;
 
       Window.OPEN(WaitMsg);
 
       CustomReportLayout.GetLayoutBlob(TempBlob);
       FileName := FileMgt.BLOBExport(TempBlob,FileName,FALSE);
-
-      WordApplication := WordHelper.GetApplication(ErrorMessage);
-      IF ISNULL(WordApplication) THEN
-        ERROR(WordNotFoundErr);
 
       // Open word and wait for the document to be closed
       WordHandler := WordHandler.WordHandler;
@@ -68,7 +68,7 @@
 
       NewFileName := WordHandler.WaitForDocument(WordDocument);
       Window.CLOSE;
-      CLEAR(WordApplication);
+      WordManagement.Deactivate(9650);
 
       LoadModifiedDoc := CONFIRM(LoadDocQst);
 

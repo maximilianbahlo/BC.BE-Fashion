@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code];
                                                    Editable=No }
-    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 13  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 14  ;   ;Availability Date   ;Date          ;CaptionML=[DEU=Verfügbarkeitsdatum;
@@ -68,7 +68,7 @@
     { 16  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
                                                    Editable=No }
-    { 19  ;   ;Source              ;Text50        ;CaptionML=[DEU=Herkunft;
+    { 19  ;   ;Source              ;Text100       ;CaptionML=[DEU=Herkunft;
                                                               ENU=Source];
                                                    Editable=No }
     { 20  ;   ;Remaining Quantity (Base);Decimal  ;CaptionML=[DEU=Restmenge (Basis);
@@ -169,11 +169,19 @@
       "Suggested Projected Inventory" :=
         RunningInventorySuggestion + "Action Message Qty." + "Remaining Forecast" +
         ("Gross Requirement" - "Reserved Requirement") + ("Scheduled Receipt" - "Reserved Receipt");
+
+      OnUpdateInventorysOnAfterCalculatingInventorys(Rec);
+
       IF Level = 1 THEN BEGIN
         RunningInventory := "Projected Inventory";
         RunningInventoryForecast := "Forecasted Projected Inventory";
         RunningInventorySuggestion := "Suggested Projected Inventory"
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateInventorysOnAfterCalculatingInventorys@2(VAR InventoryPageData@1000 : Record 5531);
+    BEGIN
     END;
 
     BEGIN

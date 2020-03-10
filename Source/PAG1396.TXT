@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
 
     { 2   ;1   ;Field     ;
                 Name=VideoPlayer;
+                ApplicationArea=#Basic,#Suite;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.VideoPlayer;PublicKeyToken=31bf3856ad364e35] }
 
     { 3   ;1   ;Group     ;

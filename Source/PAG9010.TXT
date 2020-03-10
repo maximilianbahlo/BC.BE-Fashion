@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -104,77 +104,13 @@
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
                       ActionContainerType=HomeItems }
-      { 5       ;1   ;Action    ;
-                      CaptionML=[DEU=Simulierte Fertigungsaufträge;
-                                 ENU=Simulated Production Orders];
-                      ToolTipML=[DEU=Die Liste der laufenden simulierten Verkaufsaufträge anzeigen.;
-                                 ENU=View the list of ongoing simulated production orders.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9323 }
-      { 7       ;1   ;Action    ;
-                      CaptionML=[DEU=Geplante Fertigungsaufträge;
-                                 ENU=Planned Production Orders];
-                      ToolTipML=[DEU=Die Liste der Fertigungsaufträge mit dem Status "Geplant" anzeigen.;
-                                 ENU=View the list of production orders with status Planned.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9324 }
-      { 9       ;1   ;Action    ;
-                      CaptionML=[DEU=Fest geplante Fertigungsaufträge;
-                                 ENU=Firm Planned Production Orders];
-                      ToolTipML=[DEU="Abgeschlossene Fertigungsaufträge anzeigen. ";
-                                 ENU="View completed production orders. "];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9325 }
-      { 12      ;1   ;Action    ;
-                      CaptionML=[DEU=Freigegebene Fertigungsaufträge;
-                                 ENU=Released Production Orders];
-                      ToolTipML=[DEU=Die Liste freigegebener Fertigungsaufträge anzeigen, die für Lageraktivität verfügbar sind.;
-                                 ENU=View the list of released production order that are ready for warehouse activities.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9326 }
-      { 10      ;1   ;Action    ;
-                      CaptionML=[DEU=Beendete Fertigungsaufträge;
-                                 ENU=Finished Production Orders];
-                      ToolTipML=[DEU="Abgeschlossene Fertigungsaufträge anzeigen. ";
-                                 ENU="View completed production orders. "];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9327 }
       { 101     ;1   ;Action    ;
-                      CaptionML=[DEU=Absatzplanung;
-                                 ENU=Production Forecast];
-                      ToolTipML=[DEU=Einen Absatzplan für Ihre Verkaufsartikel, Komponenten oder beides anzeigen oder bearbeiten.;
-                                 ENU=View or edit a production forecast for your sales items, components, or both.];
+                      CaptionML=[DEU=Bedarfsplanung;
+                                 ENU=Demand Forecast];
+                      ToolTipML=[DEU=Einen Bedarfsplan für Ihre Verkaufsartikel, Komponenten oder beides anzeigen oder bearbeiten.;
+                                 ENU=View or edit a demand forecast for your sales items, components, or both.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Page 99000921 }
-      { 102     ;1   ;Action    ;
-                      CaptionML=[DEU=Rahmenaufträge;
-                                 ENU=Blanket Sales Orders];
-                      ToolTipML=[DEU=Nutzen Sie Rahmenaufträge als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Debitoren, um größere Mengen zu verkaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenaufträge decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung eines Rahmenauftrags anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
-                                 ENU=Use blanket sales orders as a framework for a long-term agreement between you and your customers to sell large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a sales order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9303 }
-      { 14      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsaufträge;
-                                 ENU=Sales Orders];
-                      ToolTipML=[DEU=Dokumentieren Sie Ihre Vereinbarungen mit Debitoren, um bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Verkaufsaufträge ermöglichen Ihnen im Gegensatz zu Verkaufsrechnungen Teillieferungen, Direktlieferungen von Ihrem Kreditor an Ihren Debitor, das Starten des Lagerdurchlaufs und das Drucken verschiedener kundenrelevanter Belege. Die Fakturierung ist in den Verkaufsauftragsprozess integriert.;
-                                 ENU=Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9305;
-                      Image=Order }
-      { 103     ;1   ;Action    ;
-                      CaptionML=[DEU=Rahmenbestellungen;
-                                 ENU=Blanket Purchase Orders];
-                      ToolTipML=[DEU=Nutzen Sie Rahmenbestellungen als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Kreditoren, um größere Mengen zu kaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenbestellungen decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung einer Rahmenbestellung anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
-                                 ENU=Use blanket purchase orders as a framework for a long-term agreement between you and your vendors to buy large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a purchase order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9310 }
-      { 6       ;1   ;Action    ;
-                      CaptionML=[DEU=Einkaufsbestellungen;
-                                 ENU=Purchase Orders];
-                      ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
-                                 ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 9307 }
       { 106     ;1   ;Action    ;
                       CaptionML=[DEU=Umlagerungsaufträge;
                                  ENU=Transfer Orders];
@@ -183,77 +119,78 @@
                       ApplicationArea=#Location;
                       RunObject=Page 5742;
                       Image=Document }
-      { 3       ;1   ;Action    ;
-                      CaptionML=[DEU=Kreditoren;
-                                 ENU=Vendors];
-                      ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
-                                 ENU=View or edit detailed information for the vendors that you trade with. From each vendor card, you can open related information, such as purchase statistics and ongoing orders, and you can define special prices and line discounts that the vendor grants you if certain conditions are met.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 27;
-                      Image=Vendor }
-      { 17      ;1   ;Action    ;
-                      Name=Items;
-                      CaptionML=[DEU=Artikel;
-                                 ENU=Items];
-                      ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
-                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 31;
-                      Image=Item }
-      { 11      ;1   ;Action    ;
-                      Name=ItemsProduced;
-                      CaptionML=[DEU=Produziert;
-                                 ENU=Produced];
-                      ToolTipML=[DEU=Liste der Artikel für Fertigungsaufträge anzeigen.;
-                                 ENU=View the list of production items.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 31;
-                      RunPageView=WHERE(Replenishment System=CONST(Prod. Order)) }
-      { 94      ;1   ;Action    ;
-                      Name=ItemsRawMaterials;
-                      CaptionML=[DEU=Rohmaterialien;
-                                 ENU=Raw Materials];
-                      ToolTipML=[DEU=Die Liste der Artikel, die keine Stücklisten sind, anzeigen.;
-                                 ENU=View the list of items that are not bills of material.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 31;
-                      RunPageView=WHERE(Low-Level Code=FILTER(>0),
-                                        Replenishment System=CONST(Purchase),
-                                        Production BOM No.=FILTER(='')) }
-      { 95      ;1   ;Action    ;
-                      CaptionML=[DEU=Lagerhaltungsdaten;
-                                 ENU=Stockkeeping Units];
-                      ToolTipML=[DEU="Öffnet die Liste der Lagerhaltungsdaten des Artikels zum Anzeigen oder Bearbeiten von Instanzen des Artikels an unterschiedlichen Lagerorten oder mit verschiedenen Varianten. ";
-                                 ENU="Open the list of item SKUs to view or edit instances of item at different locations or with different variants. "];
-                      ApplicationArea=#Warehouse;
-                      RunObject=Page 5701;
-                      Image=SKU }
-      { 16      ;1   ;Action    ;
-                      Name=ProductionBOMs;
-                      CaptionML=[DEU=Fertigungsstücklisten;
-                                 ENU=Production BOMs];
-                      ToolTipML=[DEU=Zeigt die Fertigungsstücklisten an.;
-                                 ENU=View the list of production bills of material.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000787 }
-      { 63      ;1   ;Action    ;
-                      Name=ProductionBOMsCertified;
-                      CaptionML=[DEU=Zertifiziert;
-                                 ENU=Certified];
-                      ToolTipML=[DEU=Die Liste der zertifizierten Fertigungsstücklisten anzeigen.;
-                                 ENU=View the list of certified production BOMs.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000787;
-                      RunPageView=WHERE(Status=CONST(Certified)) }
-      { 83      ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitspläne;
-                                 ENU=Routings];
-                      ToolTipML=[DEU=Vorgangsreihenfolgen und Verarbeitungsdauer für gefertigte Artikel anzeigen oder bearbeiten.;
-                                 ENU=View or edit operation sequences and process times for produced items.];
-                      ApplicationArea=#Manufacturing;
-                      RunObject=Page 99000764 }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
+      { 3       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fertigungsaufträge;
+                                 ENU=Production Orders] }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=Simulierte Fertigungsaufträge;
+                                 ENU=Simulated Production Orders];
+                      ToolTipML=[DEU=Die Liste der laufenden simulierten Verkaufsaufträge anzeigen.;
+                                 ENU=View the list of ongoing simulated production orders.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9323 }
+      { 7       ;2   ;Action    ;
+                      CaptionML=[DEU=Geplante Fertigungsaufträge;
+                                 ENU=Planned Production Orders];
+                      ToolTipML=[DEU=Die Liste der Fertigungsaufträge mit dem Status "Geplant" anzeigen.;
+                                 ENU=View the list of production orders with status Planned.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9324 }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=Fest geplante Fertigungsaufträge;
+                                 ENU=Firm Planned Production Orders];
+                      ToolTipML=[DEU="Abgeschlossene Fertigungsaufträge anzeigen. ";
+                                 ENU="View completed production orders. "];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9325 }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Freigegebene Fertigungsaufträge;
+                                 ENU=Released Production Orders];
+                      ToolTipML=[DEU=Die Liste freigegebener Fertigungsaufträge anzeigen, die für Lageraktivität verfügbar sind.;
+                                 ENU=View the list of released production order that are ready for warehouse activities.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9326 }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Beendete Fertigungsaufträge;
+                                 ENU=Finished Production Orders];
+                      ToolTipML=[DEU="Abgeschlossene Fertigungsaufträge anzeigen. ";
+                                 ENU="View completed production orders. "];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9327 }
+      { 57      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verkäufe und Einkäufe;
+                                 ENU=Sales & Purchases] }
+      { 102     ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenaufträge;
+                                 ENU=Blanket Sales Orders];
+                      ToolTipML=[DEU=Nutzen Sie Rahmenaufträge als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Debitoren, um größere Mengen zu verkaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenaufträge decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung eines Rahmenauftrags anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
+                                 ENU=Use blanket sales orders as a framework for a long-term agreement between you and your customers to sell large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a sales order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9303 }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      ToolTipML=[DEU=Dokumentieren Sie Ihre Vereinbarungen mit Debitoren, um bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Verkaufsaufträge ermöglichen Ihnen im Gegensatz zu Verkaufsrechnungen Teillieferungen, Direktlieferungen von Ihrem Kreditor an Ihren Debitor, das Starten des Lagerdurchlaufs und das Drucken verschiedener kundenrelevanter Belege. Die Fakturierung ist in den Verkaufsauftragsprozess integriert.;
+                                 ENU=Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9305;
+                      Image=Order }
+      { 103     ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenbestellungen;
+                                 ENU=Blanket Purchase Orders];
+                      ToolTipML=[DEU=Nutzen Sie Rahmenbestellungen als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Kreditoren, um größere Mengen zu kaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenbestellungen decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung einer Rahmenbestellung anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
+                                 ENU=Use blanket purchase orders as a framework for a long-term agreement between you and your vendors to buy large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a purchase order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9310 }
+      { 6       ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsbestellungen;
+                                 ENU=Purchase Orders];
+                      ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
+                                 ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 9307 }
       { 19      ;1   ;ActionGroup;
                       CaptionML=[DEU=Buch.-Blätter;
                                  ENU=Journals];
@@ -513,6 +450,174 @@
                       Promoted=Yes;
                       Image=Vendor;
                       PromotedCategory=Process }
+      { 77      ;1   ;ActionGroup;
+                      Name=SetupAndExtensions;
+                      CaptionML=[DEU=Einrichtung und Erweiterungen;
+                                 ENU=Setup & Extensions];
+                      ToolTipML=[DEU=Übersicht über und Änderung von System- und Anwendungseinstellungen sowie Verwaltung von Erweiterungen und Diensten;
+                                 ENU=Overview and change system and application settings, and manage extensions and services];
+                      Image=Setup }
+      { 76      ;2   ;Action    ;
+                      CaptionML=[DEU=Unterstütztes Setup;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
+                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1801;
+                      Image=QuestionaireSetup }
+      { 75      ;2   ;Action    ;
+                      Name=Manual Setup;
+                      CaptionML=[DEU=Manuelle Einrichtung;
+                                 ENU=Manual Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre Unternehmensrichtlinien für Unternehmensabteilungen und für allgemeine Aktivitäten, indem Sie die Einrichtungsfenster manuell ausfüllen.;
+                                 ENU=Define your company policies for business departments and for general activities by filling setup windows manually.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875 }
+      { 74      ;2   ;Action    ;
+                      Name=General;
+                      CaptionML=[DEU=Allgemein;
+                                 ENU=General];
+                      ToolTipML=[DEU="Ihre offiziellen Unternehmensinformationen ausfüllen und allgemeine Codes und Informationen definieren, die in den ganzen Unternehmensfunktionen verwendet werden, wie etwa Währungen und Sprachen. ";
+                                 ENU="Fill in your official company information, and define general codes and information that is used across the business functionality, such as currencies and languages. "];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(General)) }
+      { 73      ;2   ;Action    ;
+                      Name=Finance;
+                      CaptionML=[DEU=Finanzen;
+                                 ENU=Finance];
+                      ToolTipML=[DEU=Ihre allgemeinen Buchhaltungsrichtlinien definieren, z. B. den zulässigen Buchungszeitraum und die Verarbeitung der Zahlungen. Ihre Standarddimensionen für die Finanzanalyse einrichten.;
+                                 ENU=Define your general accounting policies, such as the allowed posting period and how payments are processed. Set up your default dimensions for financial analysis.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Finance)) }
+      { 72      ;2   ;Action    ;
+                      Name=Sales;
+                      CaptionML=[DEU=Verkauf;
+                                 ENU=Sales];
+                      ToolTipML=[DEU=Ihre allgemeinen Richtlinien für die Fakturierung von Verkäufen und Reklamationen definieren, wann etwa Kreditlimit- und Lagerbestandswarnungen angezeigt und wie Verkaufsrabatte gebucht werden sollen. Ihre Nummernserie zum Erstellen von Debitoren und verschiedenen Verkaufsbelegen einrichten.;
+                                 ENU=Define your general policies for sales invoicing and returns, such as when to show credit and stockout warnings and how to post sales discounts. Set up your number series for creating customers and different sales documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Sales)) }
+      { 71      ;2   ;Action    ;
+                      Name=Purchasing;
+                      CaptionML=[DEU=Einkauf;
+                                 ENU=Purchasing];
+                      ToolTipML=[DEU=Ihre allgemeinen Richtlinien für die Fakturierung von Einkäufen und Reklamationen definieren, ob etwa Kreditorenrechnungsnummern angezeigt und wie Einkaufsrabatte gebucht werden sollen. Ihre Nummernserie zum Erstellen von Kreditoren und verschiedenen Einkaufsbelegen einrichten.;
+                                 ENU=Define your general policies for purchase invoicing and returns, such as whether to require vendor invoice numbers and how to post purchase discounts. Set up your number series for creating vendors and different purchase documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Purchasing)) }
+      { 70      ;2   ;Action    ;
+                      Name=Jobs;
+                      CaptionML=[DEU=Aufträge;
+                                 ENU=Jobs];
+                      ToolTipML=[DEU=Eine Projektaktivität definieren, indem eine in zwei Ebenen strukturierte Projektkarte mit integrierten Projektaufgaben und Projektplanzeilen erstellt wird. Mit einer Projektaufgabe können Sie Projektplanungszeilen einrichten und den Verbrauch für das Projekt buchen. Die Projektplanzeilen geben den genauen Verbrauch von Ressourcen, Artikeln und verschiedenen Aufwandssachposten an.;
+                                 ENU=Define a project activity by creating a job card with integrated job tasks and job planning lines, structured in two layers. The job task enables you to set up job planning lines and to post consumption to the job. The job planning lines specify the detailed use of resources, items, and various general ledger expenses.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Jobs)) }
+      { 69      ;2   ;Action    ;
+                      Name=Fixed Assets;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen, und überwacht Anlagenstatistiken.;
+                                 ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Fixed Assets)) }
+      { 68      ;2   ;Action    ;
+                      Name=HR;
+                      CaptionML=[DEU=PW;
+                                 ENU=HR];
+                      ToolTipML=[DEU=Die Nummernserien zum Erstellen neuer Mitarbeiterkarten einrichten und festlegen, ob die Beschäftigungszeit nach Tagen oder Stunden gemessen wird.;
+                                 ENU=Set up number series for creating new employee cards and define if employment time is measured by days or hours.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(HR)) }
+      { 66      ;2   ;Action    ;
+                      Name=Inventory;
+                      CaptionML=[DEU=Lagerbest;
+                                 ENU=Inventory];
+                      ToolTipML=[DEU=Ihre allgemeinen Lagerrichtlinien definieren, z. B. ob negativer Bestand zugelassen ist und wie Artikelkosten gebucht und reguliert werden sollen. Ihre Nummernserie zum Erstellen neuer Lagerartikel oder Dienste einrichten.;
+                                 ENU=Define your general inventory policies, such as whether to allow negative inventory and how to post and adjust item costs. Set up your number series for creating new inventory items or services.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Inventory)) }
+      { 65      ;2   ;Action    ;
+                      Name=Service;
+                      CaptionML=[DEU=Service;
+                                 ENU=Service];
+                      ToolTipML=[DEU=Unternehmensrichtlinien für die Serviceverwaltung konfigurieren.;
+                                 ENU=Configure your company policies for service management.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Service)) }
+      { 64      ;2   ;Action    ;
+                      Name=System;
+                      CaptionML=[DEU=System;
+                                 ENU=System];
+                      ToolTipML=[DEU=System;
+                                 ENU=System];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(System)) }
+      { 62      ;2   ;Action    ;
+                      Name=Relationship Management;
+                      CaptionML=[DEU=Marketing & Vertrieb;
+                                 ENU=Relationship Management];
+                      ToolTipML=[DEU=Geschäftsbeziehungen einrichten, Verkaufsprozesse, Kampagnen und Interaktionen konfigurieren und Codes für verschiedene Marketingkommunikationen definieren.;
+                                 ENU=Set up business relations, configure sales cycles, campaigns, and interactions, and define codes for various marketing communication.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Relationship Mngt)) }
+      { 61      ;2   ;Action    ;
+                      Name=Intercompany;
+                      CaptionML=[DEU=Intercompany;
+                                 ENU=Intercompany];
+                      ToolTipML=[DEU=IC-Prozesse konfigurieren, wie etwa Posteingang und Ausgang für Geschäftsbelege, die innerhalb Ihres Konzerns ausgetauscht werden.;
+                                 ENU=Configure intercompany processes, such as the inbox and outbox for business documents exchanged within your group.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Intercompany)) }
+      { 60      ;2   ;Action    ;
+                      CaptionML=[DEU=Dienstverbindungen;
+                                 ENU=Service Connections];
+                      ToolTipML=[DEU=Aktiviert und konfiguriert externe Dienste, wie Wechselkursaktualisierungen, Microsoft Social Engagement und elektronische Bankintegration.;
+                                 ENU=Enable and configure external services, such as exchange rate updates, Microsoft Social Engagement, and electronic bank integration.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1279;
+                      Image=ServiceTasks }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=Erweiterungen;
+                                 ENU=Extensions];
+                      ToolTipML=[DEU=Installiert Erweiterungen für Funktionen des Systems.;
+                                 ENU=Install Extensions for greater functionality of the system.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 2500;
+                      Image=NonStockItemSetup }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 1       ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 53      ;1   ;Action    ;
@@ -676,38 +781,39 @@
     { 1900000008;0;Container;
                 ContainerType=RoleCenterArea }
 
-    { 1900724808;1;Group   }
-
-    { 45  ;2   ;Part      ;
+    { 45  ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page1447;
                 PartType=Page }
 
-    { 1905113808;2;Part   ;
+    { 1905113808;1;Part   ;
                 ApplicationArea=#Manufacturing;
                 PagePartID=Page9038;
                 PartType=Page }
 
-    { 1900724708;1;Group   }
-
-    { 54  ;2   ;Part      ;
+    { 54  ;1   ;Part      ;
                 ApplicationArea=#Manufacturing;
                 PagePartID=Page675;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 1905989608;2;Part   ;
+    { 1905989608;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9152;
                 PartType=Page }
 
-    { 55  ;2   ;Part      ;
+    { 58  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9043;
+                PartType=Page }
+
+    { 55  ;1   ;Part      ;
                 ApplicationArea=#Manufacturing;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 1901377608;2;Part   ;
+    { 1901377608;1;Part   ;
                 ApplicationArea=#Manufacturing;
                 PartType=System;
                 SystemPartID=MyNotes }

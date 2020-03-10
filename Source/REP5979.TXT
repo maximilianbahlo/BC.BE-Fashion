@@ -2,32 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Servicebeleg kopieren;
                ENU=Copy Service Document];
     ProcessingOnly=Yes;
-    OnPreReport=BEGIN
+    OnPreReport=VAR
+                  ConfirmManagement@1000 : Codeunit 27;
+                BEGIN
                   IF DocNo = '' THEN
                     ERROR(Text004);
                   ValidateDocNo;
                   IF FromServContractHeader."Ship-to Code" <> ServContractHeader."Ship-to Code" THEN
-                    IF NOT CONFIRM(Text003,FALSE) THEN
+                    IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
                       CurrReport.QUIT;
                   AllLinesCopied := CopyDocMgt.CopyServContractLines(ServContractHeader,DocType,DocNo,OutServContractLine);
                 END;
 
-    OnPostReport=BEGIN
+    OnPostReport=VAR
+                   ConfirmManagement@1000 : Codeunit 27;
+                 BEGIN
                    COMMIT;
                    IF NOT AllLinesCopied THEN
-                     IF CONFIRM(
-                          Text000,
-                          TRUE)
-                     THEN BEGIN
+                     IF ConfirmManagement.ConfirmProcessUI(Text000,TRUE) THEN BEGIN
                        OutServContractLine.MARKEDONLY := TRUE;
                        PAGE.RUNMODAL(PAGE::"Service Contract Line List",OutServContractLine);
                      END;
@@ -136,6 +137,7 @@
       Text003@1006 : TextConst 'DEU=Der Beleg hat einen anderen Lief. an Code.\\Möchten Sie fortfahren?;ENU=The document has a different ship-to code.\\Do you want to continue?';
       Text004@1008 : TextConst 'DEU=Sie müssen das Feld Belegnr. ausfüllen.;ENU=You must fill in the Document No. field.';
 
+    [External]
     PROCEDURE SetServContractHeader@2(VAR NewServContractHeader@1000 : Record 5965);
     BEGIN
       ServContractHeader := NewServContractHeader;
@@ -174,6 +176,7 @@
       ValidateDocNo;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(DocumentType@1000 : Option;DocumentNo@1001 : Code[20]);
     BEGIN
       DocType := DocumentType;

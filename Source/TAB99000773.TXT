@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
     { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.];
                                                    NotBlank=Yes }
-    { 10  ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 10  ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 "Search Name" := Description;
                                                               END;
 
@@ -38,7 +38,7 @@
                                                               ENU=Description] }
     { 11  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 12  ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 12  ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 13  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }

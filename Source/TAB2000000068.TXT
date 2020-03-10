@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -20,13 +20,19 @@
                                                               ENU=Link ID] }
     { 2   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
-    { 3   ;   ;URL1                ;Text250       ;CaptionML=[DEU=URL1;
+    { 3   ;   ;URL1                ;Text2048      ;CaptionML=[DEU=URL1;
                                                               ENU=URL1] }
-    { 4   ;   ;URL2                ;Text250       ;CaptionML=[DEU=URL2;
+    { 4   ;   ;URL2                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=URL1 field size increased;
+                                                   CaptionML=[DEU=URL2;
                                                               ENU=URL2] }
-    { 5   ;   ;URL3                ;Text250       ;CaptionML=[DEU=URL3;
+    { 5   ;   ;URL3                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=URL1 field size increased;
+                                                   CaptionML=[DEU=URL3;
                                                               ENU=URL3] }
-    { 6   ;   ;URL4                ;Text250       ;CaptionML=[DEU=URL4;
+    { 6   ;   ;URL4                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=URL1 field size increased;
+                                                   CaptionML=[DEU=URL4;
                                                               ENU=URL4] }
     { 7   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
@@ -54,7 +60,7 @@
   {
     {    ;Link ID                                 ;Clustered=Yes }
     {    ;Record ID                                }
-    {    ;Company                                  }
+    {    ;Company,Record ID                        }
   }
   FIELDGROUPS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,22 +21,28 @@
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
              IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+             IsDevice := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
            END;
 
+    OnFindRecord=BEGIN
+                   SETAUTOCALCFIELDS(Cancelled);
+                   EXIT(FIND(Which));
+                 END;
+
     OnAfterGetRecord=BEGIN
-                       GetDocumentStatus;
+                       O365SalesManagement.GetSalesInvoiceBrickStyleAndStatus(Rec,OutStandingStatusStyle,Status);
                      END;
 
     OnAfterGetCurrRecord=VAR
                            DummyCustLedgerEntry@1001 : Record 21;
                            Customer@1002 : Record 18;
-                           O365PostedCouponClaim@1008 : Record 2117;
                            TaxArea@1007 : Record 318;
                            TempStandardAddress@1006 : TEMPORARY Record 730;
                            O365SalesInvoicePayment@1000 : Codeunit 2105;
                            O365DocumentSendMgt@1003 : Codeunit 2158;
                          BEGIN
                            IsFullyPaid := O365SalesInvoicePayment.GetPaymentCustLedgerEntry(DummyCustLedgerEntry,"No.");
+                           FullAddress := GetFullAddress;
                            WorkDescription := GetWorkDescription;
                            UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(Rec));
                            InvoiceCancelled := O365SalesCancelInvoice.IsInvoiceCanceled(Rec);
@@ -50,7 +56,6 @@
                            TempStandardAddress.CopyFromSalesInvoiceHeaderSellTo(Rec);
                            CalcInvoiceDiscount;
                            DiscountVisible := InvoiceDiscountAmount <> 0;
-                           CouponCodes := O365PostedCouponClaim.GetAppliedClaimsForSalesInvoice(Rec);
                            O365DocumentSendMgt.ShowSalesInvoiceHeaderFailedNotification(Rec);
                            IF IsCustomerBlocked THEN
                              O365SalesInvoiceMgmt.SendCustomerHasBeenBlockedNotification("Sell-to Customer Name");
@@ -216,7 +221,6 @@
                 SourceExpr=CustomerEmail }
 
     { 31  ;2   ;Field     ;
-                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=Restbetrag;
                            ENU=Outstanding Amount];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -225,7 +229,10 @@
                 Importance=Promoted;
                 Enabled=FALSE }
 
-    { 32  ;2   ;Field     ;
+    { 18  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 32  ;3   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
@@ -233,8 +240,27 @@
                 AutoFormatExpr=CurrencyFormat;
                 Importance=Promoted;
                 Enabled=FALSE;
-                StyleExpr=OutStandingStatusStyle;
-                ShowCaption=No }
+                StyleExpr=OutStandingStatusStyle }
+
+    { 69  ;2   ;Group     ;
+                Visible=IsDevice;
+                GroupType=Group }
+
+    { 68  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
+                           ENU=Specifies the address of the customer.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=FullAddress;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempStandardAddress@1000 : TEMPORARY Record 730;
+                             BEGIN
+                               TempStandardAddress.CopyFromSalesInvoiceHeaderSellTo(Rec);
+                               IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN;
+                             END;
+                              }
 
     { 35  ;2   ;Field     ;
                 Name=ViewContactCard;
@@ -251,6 +277,7 @@
                 ShowCaption=No }
 
     { 16  ;2   ;Group     ;
+                Visible=NOT IsDevice;
                 GroupType=Group }
 
     { 14  ;3   ;Field     ;
@@ -367,16 +394,6 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="VAT Registration No.";
                 Visible=IsUsingVAT }
-
-    { 18  ;2   ;Field     ;
-                Name=CouponCodes;
-                CaptionML=[DEU=Coupons;
-                           ENU=Coupons];
-                ToolTipML=[DEU=Gibt die Coupon-Codes an, die für diese Rechnung verwendet werden.;
-                           ENU=Specifies the coupon codes used on this invoice.];
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=CouponCodes;
-                QuickEntry=FALSE }
 
     { 21  ;1   ;Part      ;
                 Name=Lines;
@@ -522,6 +539,7 @@
                 Name=PaymentHistory;
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2119;
+                Visible=NOT Cancelled;
                 PartType=Page }
 
     { 995 ;1   ;Part      ;
@@ -541,7 +559,9 @@
       O365SalesInvoicePayment@1002 : Codeunit 2105;
       O365SalesCancelInvoice@1007 : Codeunit 2103;
       NoOfAttachmentsTxt@1003 : TextConst '@@@="%1=an integer number, starting at 0";DEU=Anhänge (%1);ENU=Attachments (%1)';
+      ClientTypeManagement@1048 : Codeunit 4030;
       O365SalesAttachmentMgt@1011 : Codeunit 2112;
+      O365SalesManagement@1022 : Codeunit 2107;
       WorkDescription@1018 : Text;
       NoOfAttachmentsValueTxt@1017 : Text;
       CustomerEmail@1016 : Text;
@@ -554,11 +574,12 @@
       SubTotalAmount@1005 : Decimal;
       DiscountVisible@1006 : Boolean;
       TaxAreaDescription@1008 : Text[50];
-      CouponCodes@1009 : Text;
       Status@1000 : Text;
       OutStandingStatusStyle@1010 : Text[30];
       ViewContactDetailsLbl@1019 : TextConst 'DEU=Kontaktdetails öffnen;ENU=Open contact details';
       IsCustomerBlocked@1020 : Boolean;
+      IsDevice@1049 : Boolean;
+      FullAddress@1047 : Text;
 
     LOCAL PROCEDURE CalcInvoiceDiscount@3();
     VAR
@@ -594,24 +615,12 @@
       CurrencyFormat := STRSUBSTNO('%1<precision, 2:2><standard format, 0>',CurrencySymbol);
     END;
 
-    LOCAL PROCEDURE GetDocumentStatus@2();
+    LOCAL PROCEDURE GetFullAddress@10() : Text;
     VAR
-      O365SalesDocument@1000 : Record 2103;
+      TempStandardAddress@1000 : TEMPORARY Record 730;
     BEGIN
-      OutStandingStatusStyle := '';
-      O365SalesDocument.SETRANGE("No.","No.");
-      O365SalesDocument.SETRANGE(Posted,TRUE);
-      IF O365SalesDocument.OnFind('+') THEN BEGIN
-        Status := O365SalesDocument."Outstanding Status";
-
-        IF O365SalesDocument.IsOverduePostedInvoice OR O365SalesDocument.Canceled THEN
-          OutStandingStatusStyle := 'Unfavorable'
-        ELSE
-          IF O365SalesDocument.Posted AND NOT O365SalesDocument.Canceled AND
-             (O365SalesDocument."Outstanding Amount" <= 0)
-          THEN
-            OutStandingStatusStyle := 'Favorable';
-      END;
+      TempStandardAddress.CopyFromSalesInvoiceHeaderSellTo(Rec);
+      EXIT(TempStandardAddress.ToString);
     END;
 
     LOCAL PROCEDURE GetInvDiscountCaption@8() : Text;

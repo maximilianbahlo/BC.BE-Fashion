@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,13 +16,6 @@
     {
       { 6       ;0   ;ActionContainer;
                       ActionContainerType=HomeItems }
-      { 5       ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeitnachweise;
-                                 ENU=Time Sheets];
-                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
-                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 951 }
       { 56      ;    ;ActionContainer;
                       ActionContainerType=ActivityButtons }
       { 55      ;1   ;ActionGroup;
@@ -360,21 +353,6 @@
                                  ENU=Open the list of posted purchase receipts.];
                       ApplicationArea=#Suite;
                       RunObject=Page 145 }
-      { 19      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Genehmigungen;
-                                 ENU=Approvals];
-                      ToolTipML=[DEU=Genehmigt Anfragen von anderen Benutzern.;
-                                 ENU=Approve requests made by other users.] }
-      { 18      ;2   ;Action    ;
-                      CaptionML=[DEU=Zu genehmigende Anforderungen;
-                                 ENU=Requests to Approve];
-                      ToolTipML=[DEU=Benutzeranforderungen zum Erstellen oder Ändern bestimmter Belege, Karten oder Buch.-Blattzeilen akzeptieren oder ablehnen, die Sie genehmigen müssen, bevor die Benutzer fortfahren können. Die Liste wird nach Anforderungen gefiltert, bei denen Sie als Genehmiger angegeben sind.;
-                                 ENU=Accept or reject other users' requests to create or change certain documents, cards, or journal lines that you must approve before they can proceed. The list is filtered to requests where you are set up as the approver.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 654;
-                      Promoted=Yes;
-                      Image=Approvals;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
                                                               ENU=Data Format] }
     { 7   ;   ;Data Formatting Culture;Text10     ;CaptionML=[DEU=Datenformatierungskultur;
                                                               ENU=Data Formatting Culture] }
-    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Data Exch. Line Def Code;Code20    ;TableRelation="Data Exch. Line Def".Code WHERE (Data Exch. Def Code=FIELD(Data Exch. Def Code));
                                                    CaptionML=[DEU=Datenaustausch-Zeilendefinitionscode;
@@ -78,6 +78,8 @@
                                                    OptionCaptionML=[DEU=Rechts,Links;
                                                                     ENU=Right,Left];
                                                    OptionString=Right,Left }
+    { 18  ;   ;Use Node Name as Value;Boolean     ;CaptionML=[DEU=Knotenname als Wert verwenden;
+                                                              ENU=Use Node Name as Value] }
   }
   KEYS
   {

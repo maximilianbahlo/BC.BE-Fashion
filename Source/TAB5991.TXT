@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,11 +43,11 @@
     { 8   ;   ;Posting Group       ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+    { 13  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Einheit;
                                                               ENU=Unit of Measure] }
     { 15  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -230,11 +230,10 @@
                                                               ENU=Catalog] }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5817;   ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
                                                               ENU=Correction] }
     { 5901;   ;Appl.-to Warranty Entry;Integer    ;CaptionML=[DEU=Zielgarantieposten;
@@ -248,7 +247,7 @@
                                                               ENU=Service Item Line No.] }
     { 5905;   ;Service Item Serial No.;Code50     ;CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
-    { 5906;   ;Service Item Line Description;Text50;
+    { 5906;   ;Service Item Line Description;Text100;
                                                    CaptionML=[DEU=Beschreibung Serviceartikelzeile;
                                                               ENU=Service Item Line Description] }
     { 5908;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
@@ -627,9 +626,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

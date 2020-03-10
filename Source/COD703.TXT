@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,21 +18,31 @@
     [External]
     PROCEDURE FindNoFromTypedValue@112(Type@1007 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';Value@1000 : Code[20];UseDefaultTableRelationFilters@1001 : Boolean) : Code[20];
     VAR
-      Item@1005 : Record 27;
-      GLAccount@1004 : Record 15;
-      ResultValue@1002 : Text;
-      RecordView@1003 : Text;
+      Item@1003 : Record 27;
+      FoundNo@1002 : Code[20];
     BEGIN
       IF Type = Type::Item THEN
         EXIT(Item.GetItemNo(Value));
 
+      FoundNo := FindNoByDescription(Type,Value,UseDefaultTableRelationFilters);
+      IF FoundNo <> '' THEN
+        EXIT(FoundNo);
+      EXIT(Value);
+    END;
+
+    PROCEDURE FindNoByDescription@1(Type@1007 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';Description@1000 : Text;UseDefaultTableRelationFilters@1001 : Boolean) : Code[20];
+    VAR
+      GLAccount@1004 : Record 15;
+      ResultValue@1002 : Text;
+      RecordView@1003 : Text;
+    BEGIN
       IF UseDefaultTableRelationFilters AND (Type = Type::"G/L Account") THEN
         RecordView := GetGLAccountTableRelationView;
 
-      IF FindRecordByDescriptionAndView(ResultValue,Type,Value,RecordView) = 1 THEN
+      IF FindRecordByDescriptionAndView(ResultValue,Type,Description,RecordView) = 1 THEN
         EXIT(COPYSTR(ResultValue,1,MAXSTRLEN(GLAccount."No.")));
 
-      EXIT(Value);
+      EXIT('');
     END;
 
     [External]
@@ -154,6 +164,7 @@
         EXIT(FALSE);
 
       RecRef.RESET;
+      RecRef."SECURITYFILTERING" := SECURITYFILTER::Filtered;
       RecRef.ASCENDING(FALSE); // most likely to search for newest records
       IF RecRef.FINDSET THEN
         REPEAT

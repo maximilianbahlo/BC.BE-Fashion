@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -241,9 +241,9 @@
   {
     VAR
       AnalysisLineRowNo@1005 : Code[20];
-      AnalysisLineDescription@1004 : Text[80];
+      AnalysisLineDescription@1004 : Text[100];
       ChartType@1003 : ARRAY [12] OF ' ,Line,StepLine,Column,StackedColumn';
-      ColumnCaptions@1002 : ARRAY [12] OF Text[80];
+      ColumnCaptions@1002 : ARRAY [12] OF Text[100];
       ColumnLineNos@1001 : ARRAY [12] OF Integer;
       MaxColumns@1000 : Integer;
       Text001@1006 : TextConst 'DEU=Ungültiges Spaltenlayout.;ENU=Invalid Column Layout.';

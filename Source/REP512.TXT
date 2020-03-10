@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -172,7 +172,6 @@
                                TempGLEntry.SETCURRENTKEY("G/L Account No.");
                                TempGLEntry.SETRANGE("G/L Account No.",TempTotGLEntry."G/L Account No.");
                                SETRANGE(Number,1,TempGLEntry.COUNT);
-                               CurrReport.CREATETOTALS(TempGLEntry."Debit Amount",TempGLEntry."Credit Amount",TempGLEntry."VAT Amount");
                                BalanceAmount := 0;
                              END;
 

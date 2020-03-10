@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -188,7 +188,7 @@
       Cont@1007 : Record 5050;
       SalesCycleStage@1008 : Record 5091;
       Opp@1023 : Record 5092;
-      ClientTypeManagement@1002 : Codeunit 4;
+      ClientTypeManagement@1002 : Codeunit 4030;
       SalesCycleStageEditable@19046319 : Boolean INDATASET;
       OptionOneEnable@19038483 : Boolean INDATASET;
       OptionTwoEnable@19021894 : Boolean INDATASET;

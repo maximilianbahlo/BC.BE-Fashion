@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,9 @@
   CODE
   {
     VAR
-      ConfPersonalizationMgt@1000 : Codeunit 9170;
+      PowerBIServiceMgt@1001 : Codeunit 6301;
 
+    [External]
     PROCEDURE SetUserConfig@2(VAR PowerBIUserConfiguration@1001 : Record 6304;PageID@1002 : Text) : Boolean;
     VAR
       PowerBIVisible@1003 : Boolean;
@@ -32,7 +33,7 @@
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",PageID);
       PowerBIUserConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-      PowerBIUserConfiguration.SETFILTER("Profile ID",ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",PowerBIServiceMgt.GetEnglishContext);
       IF NOT PowerBIUserConfiguration.ISEMPTY THEN BEGIN
         PowerBIUserConfiguration.FINDFIRST;
         EXIT(PowerBIUserConfiguration."Report Visibility");
@@ -42,17 +43,18 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateOrReadUserConfigEntry@3(VAR PowerBIUserConfiguration@1001 : Record 6304;VAR LastOpenedReportID@1003 : GUID;Context@1000 : Text[50]);
     BEGIN
       // create a new Power BI User Configuration table entry or read one if it exist
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",Context);
       PowerBIUserConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-      PowerBIUserConfiguration.SETFILTER("Profile ID",ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",PowerBIServiceMgt.GetEnglishContext);
       IF PowerBIUserConfiguration.ISEMPTY THEN BEGIN
         PowerBIUserConfiguration."Page ID" := Context;
         PowerBIUserConfiguration."User Security ID" := USERSECURITYID;
-        PowerBIUserConfiguration."Profile ID" := ConfPersonalizationMgt.GetCurrentProfileIDNoError;
+        PowerBIUserConfiguration."Profile ID" := PowerBIServiceMgt.GetEnglishContext;
         PowerBIUserConfiguration."Report Visibility" := TRUE;
         // SelectedReportId field is set to an empty GUID by default
         CLEAR(LastOpenedReportID);

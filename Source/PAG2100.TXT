@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table823;
-    DataCaptionExpr=DATE2DMY(WORKDATE,3);
+    DataCaptionExpr=FORMAT(DATE2DMY(WORKDATE,3));
     PageType=CardPart;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
@@ -83,17 +83,18 @@
       PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
     END;
 
+    [External]
     PROCEDURE ShowMonthlyDataPart@2();
     BEGIN
       MonthlyDataVisible := TRUE;
     END;
 
-    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       ShowMonth(point.XValueString);
     END;
 
-    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

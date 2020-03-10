@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
     END;
 
     [External]
-    PROCEDURE GetHeadlineText@7(Qualifier@1000 : Text;Payload@1001 : Text;VAR ResultText@1002 : Text) : Boolean;
+    PROCEDURE GetHeadlineText@7(Qualifier@1000 : Text;Payload@1001 : Text;VAR ResultText@1002 : Text[250]) : Boolean;
     VAR
       TextManagement@1004 : Codeunit 41;
       PayloadWithoutEmphasize@1003 : Text[158];
@@ -73,7 +73,7 @@
       IF STRLEN(PayloadWithoutEmphasize) > GetMaxPayloadLength THEN
         EXIT(FALSE); // payload is too long for being a headline
 
-      ResultText := GetQualifierText(Qualifier) + GetPayloadText(Payload);
+      ResultText := COPYSTR(GetQualifierText(Qualifier) + GetPayloadText(Payload),1,MAXSTRLEN(ResultText));
       EXIT(TRUE);
     END;
 
@@ -98,6 +98,7 @@
       GetUserGreetingTextInternal(User."Full Name",GetTimeOfDay,GreetingText);
     END;
 
+    [External]
     PROCEDURE GetUserGreetingTextInternal@22(UserName@1005 : Text[80];CurrentTimeOfDay@1006 : Option;VAR GreetingText@1001 : Text[250]);
     VAR
       TextManagement@1004 : Codeunit 41;
@@ -193,6 +194,8 @@
     BEGIN
       OnBeforeScheduleTask(CodeunitId);
       IF NOT TASKSCHEDULER.CANCREATETASK THEN
+        EXIT;
+      IF NOT JobQueueEntry.WRITEPERMISSION THEN
         EXIT;
 
       JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);

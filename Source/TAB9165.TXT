@@ -1,0 +1,46 @@
+﻿OBJECT Table 9165 Support Contact Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Supportkontaktinformationen;
+               ENU=Support Contact Information];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 5   ;   ;Name                ;Text250       ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 9   ;   ;Email               ;Text250       ;ExtendedDatatype=E-Mail;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email] }
+    { 13  ;   ;URL                 ;Text250       ;ExtendedDatatype=URL;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=URL;
+                                                              ENU=URL] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,9 +22,14 @@
                                                                                                                 Object ID=FIELD(Table No.)));
                                                    CaptionML=[DEU=Tabellencaption;
                                                               ENU=Table Caption] }
-    { 3   ;   ;Log Insertion       ;Option        ;OnValidate=BEGIN
+    { 3   ;   ;Log Insertion       ;Option        ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF (xRec."Log Insertion" = xRec."Log Insertion"::"Some Fields") AND (xRec."Log Insertion" <> "Log Insertion") THEN
-                                                                  IF CONFIRM(STRSUBSTNO(Text001,xRec.FIELDCAPTION("Log Insertion"),xRec."Log Insertion"),FALSE) THEN
+                                                                  IF ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(
+                                                                         Text001,xRec.FIELDCAPTION("Log Insertion"),xRec."Log Insertion"),TRUE)
+                                                                  THEN
                                                                     DelChangeLogFields(0);
                                                               END;
 
@@ -33,9 +38,14 @@
                                                    OptionCaptionML=[DEU=" ,Einige Felder,Alle Felder";
                                                                     ENU=" ,Some Fields,All Fields"];
                                                    OptionString=[ ,Some Fields,All Fields] }
-    { 4   ;   ;Log Modification    ;Option        ;OnValidate=BEGIN
+    { 4   ;   ;Log Modification    ;Option        ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF (xRec."Log Modification" = xRec."Log Modification"::"Some Fields") AND (xRec."Log Modification" <> "Log Modification") THEN
-                                                                  IF CONFIRM(STRSUBSTNO(Text001,xRec.FIELDCAPTION("Log Modification"),xRec."Log Modification"),FALSE) THEN
+                                                                  IF ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(
+                                                                         Text001,xRec.FIELDCAPTION("Log Modification"),xRec."Log Modification"),TRUE)
+                                                                  THEN
                                                                     DelChangeLogFields(1);
                                                               END;
 
@@ -44,9 +54,15 @@
                                                    OptionCaptionML=[DEU=" ,Einige Felder,Alle Felder";
                                                                     ENU=" ,Some Fields,All Fields"];
                                                    OptionString=[ ,Some Fields,All Fields] }
-    { 5   ;   ;Log Deletion        ;Option        ;OnValidate=BEGIN
+    { 5   ;   ;Log Deletion        ;Option        ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF (xRec."Log Deletion" = xRec."Log Deletion"::"Some Fields") AND (xRec."Log Deletion" <> "Log Deletion") THEN
-                                                                  IF CONFIRM(STRSUBSTNO(Text001,xRec.FIELDCAPTION("Log Deletion"),xRec."Log Deletion"),FALSE) THEN
+                                                                  IF ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(
+                                                                         Text001,xRec.FIELDCAPTION("Log Deletion"),xRec."Log Deletion"),
+                                                                       TRUE)
+                                                                  THEN
                                                                     DelChangeLogFields(2);
                                                               END;
 

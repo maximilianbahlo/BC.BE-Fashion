@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,22 +26,82 @@
 
     [External]
     PROCEDURE SetUpgradeTag@2(NewTag@1000 : Code[250]);
+    BEGIN
+      SetUpgradeTagForCompany(NewTag,COMPANYNAME);
+    END;
+
+    [External]
+    PROCEDURE RegisterUpgradeTag@9(NewUpgradeTag@1001 : Text[250];VAR TempUpgradeTags@1000 : TEMPORARY Record 9999);
+    BEGIN
+      CLEAR(TempUpgradeTags);
+      TempUpgradeTags.Tag := NewUpgradeTag;
+      TempUpgradeTags.INSERT;
+    END;
+
+    [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
+    LOCAL PROCEDURE EnsureUpgradeTagsAreRegisteredForNewCompany@7();
+    VAR
+      TempPerCompanyUpgradeTags@1000 : TEMPORARY Record 9999;
+      TempPerDatabaseUpgradeTags@1002 : TEMPORARY Record 9999;
+    BEGIN
+      OnGetPerDatabaseUpgradeTags(TempPerDatabaseUpgradeTags);
+      EnsurePerDatabaseUpgradeTagsExist(TempPerDatabaseUpgradeTags);
+
+      OnGetPerCompanyUpgradeTags(TempPerCompanyUpgradeTags);
+      EnsurePerCompanyUpgradeTagsExist(TempPerCompanyUpgradeTags);
+    END;
+
+    LOCAL PROCEDURE EnsurePerCompanyUpgradeTagsExist@3(VAR TempUpgradeTags@1000 : TEMPORARY Record 9999);
+    BEGIN
+      IF NOT TempUpgradeTags.FINDFIRST THEN
+        EXIT;
+
+      REPEAT
+        IF NOT HasUpgradeTag(TempUpgradeTags.Tag) THEN
+          SetUpgradeTag(TempUpgradeTags.Tag);
+      UNTIL TempUpgradeTags.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE EnsurePerDatabaseUpgradeTagsExist@8(VAR TempUpgradeTags@1000 : TEMPORARY Record 9999);
+    VAR
+      UpgradeTags@1001 : Record 9999;
+    BEGIN
+      IF NOT TempUpgradeTags.FINDFIRST THEN
+        EXIT;
+
+      REPEAT
+        IF NOT UpgradeTags.GET(TempUpgradeTags.Tag,'') THEN
+          SetUpgradeTagForCompany(TempUpgradeTags.Tag,'');
+      UNTIL TempUpgradeTags.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetUpgradeTagForCompany@4(NewTag@1000 : Code[250];CompanyName@1001 : Text[30]);
     VAR
       UpgradeTags@1002 : Record 9999;
     BEGIN
       UpgradeTags.VALIDATE(Tag,NewTag);
       UpgradeTags.VALIDATE("Tag Timestamp",CURRENTDATETIME);
-      UpgradeTags.VALIDATE(Company,COMPANYNAME);
+      UpgradeTags.VALIDATE(Company,CompanyName);
       UpgradeTags.INSERT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPerCompanyUpgradeTags@5(VAR TempUpgradeTags@1000 : TEMPORARY Record 9999);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPerDatabaseUpgradeTags@6(VAR TempUpgradeTags@1000 : TEMPORARY Record 9999);
+    BEGIN
     END;
 
     BEGIN
     {
       Format of the upgrade tag is:
-      [TFSID]-[Description]-[YYYYMMDD]
+      [CompanyPrefix]-[TFSID]-[Description]-[YYYYMMDD]
 
       Example:
-      29901-UpdateGLEntriesIntegrationRecordIDs-20161206
+      MS-29901-UpdateGLEntriesIntegrationRecordIDs-20161206
     }
     END.
   }

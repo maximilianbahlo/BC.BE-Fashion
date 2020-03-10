@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -121,12 +121,13 @@
   CODE
   {
     VAR
-      SellToCustomer@1002 : Text[50];
+      SellToCustomer@1002 : Text[100];
       PostingDate@1000 : Date;
       Amount@1001 : Decimal;
       NewSalesInvoiceLbl@1003 : TextConst 'DEU=Neue Verkaufsrechnung erstellen;ENU=Create a new sales invoice';
       CurrentCustomerNo@1004 : Code[20];
 
+    [External]
     PROCEDURE SetCustomerNo@1(CustNo@1000 : Code[20]);
     BEGIN
       CurrentCustomerNo := CustNo;

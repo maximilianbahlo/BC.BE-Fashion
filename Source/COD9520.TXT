@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
       SMTPMail@1010 : Codeunit 400;
       FileManagement@1009 : Codeunit 419;
       InvalidEmailAddressErr@1008 : TextConst 'DEU=Die E-Mail-Adresse "%1" ist nicht gültig.;ENU=The email address "%1" is not valid.';
-      ClientTypeManagement@1020 : Codeunit 4;
+      ClientTypeManagement@1020 : Codeunit 4030;
       DoEdit@1007 : Boolean;
       HideMailDialog@1011 : Boolean;
       Cancelled@1016 : Boolean;
@@ -43,6 +43,7 @@
       GraphSupported@1021 : Boolean;
       HideSMTPError@1002 : Boolean;
       EmailAttachmentTxt@1018 : TextConst '@@@={Locked};DEU=Email.html;ENU=Email.html';
+      SMTPSetupTxt@1023 : TextConst '@@@={Locked};DEU=SmtpSetup;ENU=SmtpSetup';
 
     LOCAL PROCEDURE RunMailDialog@7() : Boolean;
     VAR
@@ -60,25 +61,8 @@
     END;
 
     LOCAL PROCEDURE SendViaSMTP@5() : Boolean;
-    VAR
-      "+++OPplus+++"@5157802 : Integer;
-      EmailItem@5157806 : Record 9500;
-      OPPLicInfo@5157803 : Codeunit 5158000;
-      DocumentMailing@5157804 : Codeunit 260;
-      BodyText@5157805 : Text;
     BEGIN
       WITH TempEmailItem DO BEGIN
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF ("Report Usage" IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),OPPLicInfo.WhatIsMandateReport]) AND ("Report Usage" <> 0) THEN BEGIN
-          BodyText := GetBodyText;
-          CASE "Report Usage" OF
-            OPPLicInfo.WhatIsAdviceReport: DocumentMailing.CalculateAdviceBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1): DocumentMailing.CalculateBalAckBodyText(BodyText,TempEmailItem,EmailItem);
-            OPPLicInfo.WhatIsMandateReport: DocumentMailing.CalculateMandateBodyText(BodyText,TempEmailItem,EmailItem);
-          END;
-          SetBodyText(BodyText);
-        END;
-        // gbedv OPP ------------------------------------------------- END
         SMTPMail.CreateMessage("From Name","From Address","Send to",Subject,GetBodyText,NOT "Plaintext Formatted");
         SMTPMail.AddAttachment("Attachment File Path","Attachment Name");
         IF "Attachment File Path 2" <> '' THEN
@@ -115,6 +99,7 @@
       EXIT(MailSent);
     END;
 
+    [External]
     PROCEDURE GetLastGraphError@41() : Text;
     BEGIN
       EXIT(GraphMail.GetGraphError);
@@ -239,6 +224,7 @@
       EXIT(SMTPMail.IsEnabled);
     END;
 
+    [Internal]
     PROCEDURE IsGraphEnabled@29() : Boolean;
     BEGIN
       EXIT(GraphMail.IsEnabled AND GraphMail.HasConfiguration);
@@ -317,6 +303,8 @@
       TempPossibleEmailNameValueBuffer@1000 : TEMPORARY Record 823;
       MailForEmails@1001 : Codeunit 397;
     BEGIN
+      OnBeforeQualifyFromAddress(TempEmailItem);
+
       IF TempEmailItem."From Address" <> '' THEN
         EXIT;
 
@@ -366,6 +354,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE SendMailOrDownload@17(TempEmailItem@1002 : TEMPORARY Record 9500;HideMailDialog@1000 : Boolean);
     VAR
       MailManagement@1001 : Codeunit 9520;
@@ -396,6 +385,7 @@
       DownloadPdfAttachment(TempEmailItem);
     END;
 
+    [External]
     PROCEDURE DownloadPdfAttachment@16(TempEmailItem@1000 : TEMPORARY Record 9500);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -408,6 +398,7 @@
             FileManagement.DownloadHandler("Body File Path",SaveFileDialogTitleMsg,'',SaveFileDialogFilterMsg,EmailAttachmentTxt);
     END;
 
+    [Internal]
     PROCEDURE ImageBase64ToUrl@18(BodyText@1007 : Text) : Text;
     VAR
       Regex@1006 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -456,16 +447,20 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE TryGetSenderEmailAddress@19(VAR FromAddress@1000 : Text[250]);
     BEGIN
       FromAddress := GetSenderEmailAddress;
     END;
 
+    [Internal]
     PROCEDURE GetSenderEmailAddress@24() : Text[250];
     BEGIN
       IF NOT IsEnabled THEN
         EXIT('');
       QualifyFromAddress;
+
+      OnAfterGetSenderEmailAddress(TempEmailItem);
       EXIT(TempEmailItem."From Address");
     END;
 
@@ -475,6 +470,44 @@
     BEGIN
       OnBeforeDoSending(CancelSending);
       EXIT(NOT CancelSending);
+    END;
+
+    [Internal]
+    PROCEDURE GetSMTPCredentials@43(VAR SMTPMailSetup@1000 : Record 409);
+    VAR
+      JSONManagement@1008 : Codeunit 5459;
+      AzureKeyVaultManagement@1009 : Codeunit 2200;
+      TenantManagement@1010 : Codeunit 417;
+      SMTPServerParameter@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      SMTPServerParameters@1007 : Text;
+      VaultAuthentication@1002 : Text;
+      VaultUserID@1003 : Text[250];
+      VaultSMTPServerPort@1004 : Text;
+      VaultSecureConnection@1005 : Text;
+      VaultPasswordKey@1006 : Text;
+    BEGIN
+      AzureKeyVaultManagement.AddAllowedSecretName(SMTPSetupTxt);
+      AzureKeyVaultManagement.GetAzureKeyVaultSecret(SMTPServerParameters,SMTPSetupTxt);
+      JSONManagement.InitializeCollection(SMTPServerParameters);
+      IF JSONManagement.GetCollectionCount = 0 THEN
+        EXIT;
+      JSONManagement.GetJObjectFromCollectionByIndex(
+        SMTPServerParameter,
+        TenantManagement.GenerateTenantIdBasedRandomNumber(JSONManagement.GetCollectionCount) - 1);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Server',SMTPMailSetup."SMTP Server");
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'ServerPort',VaultSMTPServerPort);
+      IF VaultSMTPServerPort <> '' THEN
+        EVALUATE(SMTPMailSetup."SMTP Server Port",VaultSMTPServerPort);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Authentication',VaultAuthentication);
+      IF VaultAuthentication <> '' THEN
+        EVALUATE(SMTPMailSetup.Authentication,VaultAuthentication);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'User',VaultUserID);
+      SMTPMailSetup.VALIDATE("User ID",VaultUserID);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'Password',VaultPasswordKey);
+      SMTPMailSetup.SetPassword(VaultPasswordKey);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(SMTPServerParameter,'SecureConnection',VaultSecureConnection);
+      IF VaultSecureConnection <> '' THEN
+        EVALUATE(SMTPMailSetup."Secure Connection",VaultSecureConnection);
     END;
 
     LOCAL PROCEDURE FilterEventSubscription@34(VAR EventSubscription@1000 : Record 2000000140;FunctionNameFilter@1001 : Text);
@@ -495,6 +528,7 @@
       EXIT(IsHandlingGetEmailBodyVendor);
     END;
 
+    [External]
     PROCEDURE IsHandlingGetEmailBodyCustomer@37() : Boolean;
     VAR
       EventSubscription@1000 : Record 2000000140;
@@ -505,6 +539,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE IsHandlingGetEmailBodyVendor@32() : Boolean;
     VAR
       EventSubscription@1000 : Record 2000000140;
@@ -536,6 +571,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeQualifyFromAddress@42(VAR TempEmailItem@1000 : TEMPORARY Record 9500);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeSentViaSMTP@30(VAR TempEmailItem@1000 : TEMPORARY Record 9500);
     BEGIN
     END;
@@ -550,17 +590,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSenderEmailAddress@40(VAR EmailItem@1000 : Record 9500);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

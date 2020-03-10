@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -40,6 +40,8 @@
                                                               ENU=User ID] }
     { 7   ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
                                                               ENU=Journal Batch Name] }
+    { 9   ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
   }
   KEYS
   {

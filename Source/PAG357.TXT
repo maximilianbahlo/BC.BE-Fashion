@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,10 +26,15 @@
     OnAfterGetRecord=VAR
                        AssistedCompanySetupStatus@1000 : Record 1802;
                      BEGIN
-                       IF AssistedCompanySetupStatus.GET(Name) THEN
-                         EnableAssistedCompanySetup := AssistedCompanySetupStatus.Enabled
-                       ELSE
-                         EnableAssistedCompanySetup := FALSE;
+                       EnableAssistedCompanySetup := FALSE;
+                       SetupStatus := 0;
+
+                       IF ApplicationAreaMgmt.IsAdvancedExperienceEnabled THEN
+                         CompanyCreatedDateTime := GetCompanyCreatedDateTime;
+
+                       IF NOT AssistedCompanySetupStatus.GET(Name) THEN
+                         EXIT;
+                       EnableAssistedCompanySetup := AssistedCompanySetupStatus.Enabled;
                        SetupStatus := AssistedCompanySetupStatus.GetCompanySetupStatus(Name);
                      END;
 
@@ -42,13 +47,15 @@
                        ERROR(InsertNotAllowedErr);
                    END;
 
-    OnDeleteRecord=BEGIN
+    OnDeleteRecord=VAR
+                     ConfirmManagement@1000 : Codeunit 27;
+                   BEGIN
                      IF SoftwareAsAService AND (COUNT = 1) THEN BEGIN
                        MESSAGE(DeleteLastCompanyMsg);
                        ERROR('');
                      END;
 
-                     IF NOT CONFIRM(DeleteCompanyQst,FALSE) THEN
+                     IF NOT ConfirmManagement.ConfirmProcess(DeleteCompanyQst,FALSE) THEN
                        EXIT(FALSE);
 
                      EXIT(TRUE);
@@ -90,6 +97,7 @@
                       PromotedCategory=Process;
                       OnAction=VAR
                                  Company@1000 : Record 2000000006;
+                                 AssistedCompanySetupStatus@1003 : Record 1802;
                                  CopyCompany@1001 : Report 357;
                                  PermissionManager@1002 : Codeunit 9002;
                                BEGIN
@@ -100,7 +108,8 @@
                                  CopyCompany.SETTABLEVIEW(Company);
                                  CopyCompany.RUNMODAL;
 
-                                 IF GET(CopyCompany.GetCompanyName) THEN;
+                                 IF GET(CopyCompany.GetCompanyName) THEN
+                                   AssistedCompanySetupStatus.CopySaaSCompanySetupStatus(Name,CopyCompany.GetCompanyName);
                                END;
                                 }
     }
@@ -168,15 +177,27 @@
                             END;
                              }
 
+    { 10  ;2   ;Field     ;
+                Name=CompanyCreatedDateTime;
+                CaptionML=[DEU=Unternehmen wurde erstellt;
+                           ENU=Company Created];
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Erstellung des Unternehmens an.;
+                           ENU=Specifies the date and time when the company was created.];
+                ApplicationArea=#Advanced;
+                SourceExpr=CompanyCreatedDateTime;
+                Editable=FALSE }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -186,6 +207,7 @@
   {
     VAR
       DeleteCompanyQst@1000 : TextConst 'DEU=Möchten Sie den Mandanten löschen?\Alle Mandantendaten werden gelöscht.\\Möchten Sie fortfahren?;ENU=Do you want to delete the company?\All company data will be deleted.\\Do you want to continue?';
+      ApplicationAreaMgmt@1009 : Codeunit 9178;
       SetupStatus@1004 : ' ,Completed,In Progress,Error,Missing Permission';
       EnableAssistedCompanySetup@1001 : Boolean;
       SoftwareAsAService@1002 : Boolean;
@@ -193,6 +215,17 @@
       DeleteLastCompanyMsg@1005 : TextConst 'DEU=Dieses Unternehmen kann nicht gelöscht werden. Es ist das einzige Unternehmen. Es muss mindestens ein Unternehmen vorhanden sein.;ENU=Cannot delete this company. It''s the only company you have, and you must have at least one.';
       IsFoundation@1006 : Boolean;
       OnlySuperCanCreateNewCompanyErr@1007 : TextConst 'DEU=Nur Benutzer mit dem Berechtigungssatz SUPER können ein neues Unternehmen erstellen.;ENU=Only users with the SUPER permission set can create a new company.';
+      CompanyCreatedDateTime@1008 : DateTime;
+
+    LOCAL PROCEDURE GetCompanyCreatedDateTime@1() : DateTime;
+    VAR
+      CompanyInformation@1000 : Record 79;
+    BEGIN
+      IF CompanyInformation.CHANGECOMPANY(Name) THEN
+        IF CompanyInformation.READPERMISSION THEN
+          IF CompanyInformation.GET THEN
+            EXIT(CompanyInformation."Created DateTime");
+    END;
 
     BEGIN
     END.

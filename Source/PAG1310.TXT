@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,21 +20,22 @@
            END;
 
     OnOpenPage=VAR
-                 BookingSync@1002 : Record 6702;
+                 CRMConnectionSetup@1004 : Record 5330;
+                 IntegrationSynchJobErrors@1005 : Record 5339;
                  OCRServiceMgt@1000 : Codeunit 1294;
                  RoleCenterNotificationMgt@1001 : Codeunit 1430;
                  ConfPersonalizationMgt@1003 : Codeunit 9170;
+                 NewRecord@1002 : Boolean;
                BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
                    INSERT;
                    COMMIT;
+                   NewRecord := TRUE;
                  END;
-                 SETFILTER("Due Date Filter",'>=%1',WORKDATE);
-                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
-                 SETFILTER("Due Next Week Filter",'%1..%2',CALCDATE('<1D>',WORKDATE),CALCDATE('<1W>',WORKDATE));
-                 SETRANGE("User ID Filter",USERID);
+
+                 SETFILTER("User ID Filter",USERID);
 
                  HasCamera := CameraProvider.IsAvailable;
                  IF HasCamera THEN
@@ -42,23 +43,30 @@
 
                  PrepareOnLoadDialog;
 
-                 ShowBookings := BookingSync.IsSetup;
                  ShowAwaitingIncomingDoc := OCRServiceMgt.OcrServiceIsEnable;
-                 ShowIntercompanyActivities := TRUE;
+                 ShowIntercompanyActivities := FALSE;
+                 ShowDocumentsPendingDocExchService := FALSE;
                  ShowProductVideosActivities := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
                  ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
-
+                 IntegrationSynchJobErrors.SetDataIntegrationUIElementsVisible(ShowDataIntegrationCues);
+                 ShowD365SIntegrationCues := CRMConnectionSetup.IsEnabled;
+                 ShowIntegrationErrorsCue := ShowDataIntegrationCues AND (NOT ShowD365SIntegrationCues);
                  RoleCenterNotificationMgt.ShowNotifications;
-                 ConfPersonalizationMgt.OnRoleCenterOpen;
+                 ConfPersonalizationMgt.RaiseOnOpenRoleCenterEvent;
+
+                 IF NewRecord THEN BEGIN
+                   CODEUNIT.RUN(CODEUNIT::"Activities Mgt.");
+                   EXIT;
+                 END;
+
+                 IF ActivitiesMgt.IsCueDataStale THEN
+                   IF NOT TASKSCHEDULER.CANCREATETASK THEN
+                     CODEUNIT.RUN(CODEUNIT::"Activities Mgt.")
+                   ELSE
+                     TASKSCHEDULER.CREATETASK(CODEUNIT::"Activities Mgt.",0,TRUE,COMPANYNAME,CURRENTDATETIME);
                END;
 
-    OnAfterGetRecord=VAR
-                       DocExchServiceSetup@1000 : Record 1275;
-                     BEGIN
-                       CalculateCueFieldValues;
-                       ShowDocumentsPendingDocExchService := FALSE;
-                       IF DocExchServiceSetup.GET THEN
-                         ShowDocumentsPendingDocExchService := DocExchServiceSetup.Enabled;
+    OnAfterGetRecord=BEGIN
                        SetActivityGroupVisibility;
                      END;
 
@@ -74,6 +82,22 @@
     {
       { 6       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 14      ;1   ;Action    ;
+                      Name=RefreshData;
+                      CaptionML=[DEU=Daten aktualisieren;
+                                 ENU=Refresh Data];
+                      ToolTipML=[DEU=Aktualisiert die Daten, die zum Erstellen komplexer Berechnungen erforderlich sind.;
+                                 ENU=Refreshes the data needed to make complex calculations.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Refresh;
+                      OnAction=BEGIN
+                                 "Last Date/Time Modified" := 0DT;
+                                 MODIFY;
+
+                                 CODEUNIT.RUN(CODEUNIT::"Activities Mgt.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
       { 7       ;1   ;Action    ;
                       Name=Set Up Cues;
                       CaptionML=[DEU=Stapel einrichten;
@@ -104,16 +128,22 @@
                 ActionList=ACTIONS
                 {
                   { 37      ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 38      ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -122,9 +152,9 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
@@ -167,7 +197,7 @@
 
     { 35  ;1   ;Group     ;
                 Name=Welcome;
-                CaptionML=[DEU=Herzlich Willkommen;
+                CaptionML=[DEU=Herzlich willkommen;
                            ENU=Welcome];
                 Visible=TileGettingStartedVisible;
                 GroupType=CueGroup;
@@ -220,18 +250,6 @@
                 SourceExpr="Ongoing Sales Invoices";
                 DrillDownPageID=Sales Invoice List }
 
-    { 46  ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Uninvoiced Bookings";
-                Visible=ShowBookings;
-                Enabled=ShowBookings;
-                OnDrillDown=VAR
-                              BookingManager@1000 : Codeunit 6721;
-                            BEGIN
-                              BookingManager.InvoiceBookingItems;
-                            END;
-                             }
-
     { 28  ;1   ;Group     ;
                 CaptionML=[DEU=Belegaustauschdienst;
                            ENU=Document Exchange Service];
@@ -282,7 +300,6 @@
     { 24  ;1   ;Group     ;
                 CaptionML=[DEU=Genehmigungen;
                            ENU=Approvals];
-                Visible=FALSE;
                 GroupType=CueGroup }
 
     { 25  ;2   ;Field     ;
@@ -332,7 +349,7 @@
 
                 Image=Cash }
 
-    { 19  ;2   ;Field     ;
+    { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie lange Debitoren in den letzten drei Monaten benötigten, um Rechnungen zu zahlen. Dies ist die durchschnittliche Anzahl der Tage von der Ausstellung der Rechnungen bis zu deren Bezahlung.;
                            ENU=Specifies how long customers took to pay invoices in the last three months. This is the average number of days from when invoices are issued to when customers pay the invoices.];
                 ApplicationArea=#Basic,#Suite;
@@ -360,7 +377,7 @@
                                   ApplicationArea=#Suite;
                                   Image=TileCamera;
                                   OnAction=VAR
-                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                            BEGIN
                                              IF NOT HasCamera THEN
                                                EXIT;
@@ -401,6 +418,32 @@
                             END;
                              }
 
+    { 53  ;1   ;Group     ;
+                CaptionML=[DEU=Datenintegration;
+                           ENU=Data Integration];
+                Visible=ShowDataIntegrationCues;
+                GroupType=CueGroup }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Integrationsfehler;
+                           ENU=Integration Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler in Verbindung mit der Datenintegration an.;
+                           ENU=Specifies the number of errors related to data integration.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="CDS Integration Errors";
+                Visible=ShowIntegrationErrorsCue;
+                DrillDownPageID=Integration Synch. Error List }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                           ENU=Coupled Data Synchronization Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler an, die bei der letzten Synchronisierung gekoppelter Daten zwischen Business Central und Dynamics 365 for Sales aufgetreten sind.;
+                           ENU=Specifies the number of errors that occurred in the latest synchronization of coupled data between Business Central and Dynamics 365 for Sales.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Coupled Data Synch Errors";
+                Visible=ShowD365SIntegrationCues;
+                DrillDownPageID=CRM Skipped Records }
+
     { 50  ;1   ;Group     ;
                 CaptionML=[DEU=Meine Benutzeraufgaben;
                            ENU=My User Tasks];
@@ -409,71 +452,18 @@
     { 51  ;2   ;Field     ;
                 CaptionML=[DEU=Ausstehende Benutzeraufgaben;
                            ENU=Pending User Tasks];
-                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
-                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen oder der Gruppe, deren Mitglied Sie sind, zugewiesen wurden.;
+                           ENU=Specifies the number of pending tasks that are assigned to you or to a group that you are a member of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Pending Tasks";
-                DrillDownPageID=User Task List;
-                Image=Checklist }
+                SourceExpr=UserTaskManagement.GetMyPendingUserTasksCount;
+                OnDrillDown=VAR
+                              UserTaskList@1000 : Page 1170;
+                            BEGIN
+                              UserTaskList.SetPageToShowMyPendingUserTasks;
+                              UserTaskList.RUN;
+                            END;
 
-    { 14  ;1   ;Group     ;
-                CaptionML=[DEU=Start;
-                           ENU=Start];
-                GroupType=CueGroup;
-                ActionList=ACTIONS
-                {
-                  { 15      ;    ;Action    ;
-                                  AccessByPermission=TableData 36=IMD;
-                                  CaptionML=[DEU=Verkaufsangebot;
-                                             ENU=Sales Quote];
-                                  ToolTipML=[DEU=Bietet einem Debitor Artikel oder Dienste an.;
-                                             ENU=Offer items or services to a customer.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 41;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 31      ;    ;Action    ;
-                                  AccessByPermission=TableData 36=IMD;
-                                  CaptionML=[DEU=Verkaufsauftrag;
-                                             ENU=Sales Order];
-                                  ToolTipML=[DEU=Erstellt einen neuen Auftrag für Artikel oder Dienste, die eine Teilbuchung oder Auftragsbestätigung erfordern.;
-                                             ENU=Create a new sales order for items or services that require partial posting or order confirmation.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 42;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 16      ;    ;Action    ;
-                                  AccessByPermission=TableData 36=IMD;
-                                  CaptionML=[DEU=Verkaufsrechnung;
-                                             ENU=Sales Invoice];
-                                  ToolTipML=[DEU=Erstellt eine neue Rechnung für Verkäufe von Artikeln oder Diensten. Rechnungsmengen können nicht teilweise gebucht werden.;
-                                             ENU=Create a new invoice for the sales of items or services. Invoice quantities cannot be posted partially.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 43;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 22      ;    ;Action    ;
-                                  AccessByPermission=TableData 38=IMD;
-                                  CaptionML=[DEU=Einkaufsrechnung;
-                                             ENU=Purchase Invoice];
-                                  ToolTipML=[DEU=Erstellt eine neue Einkaufsrechnung für Artikel oder Dienste.;
-                                             ENU=Create a new purchase invoice for items or services.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 51;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 100     ;    ;Action    ;
-                                  AccessByPermission=TableData 36=IMD;
-                                  CaptionML=[DEU=Verkaufsreklamation;
-                                             ENU=Sales Return Order];
-                                  ToolTipML=[DEU=Erstellt eine neue Verkaufsreklamation für Artikel oder Dienstleistungen.;
-                                             ENU=Create a new sales return order for items or services.];
-                                  ApplicationArea=#SalesReturnOrder;
-                                  RunObject=Page 6630;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                }
-                 }
+                Image=Checklist }
 
     { 52  ;1   ;Group     ;
                 CaptionML=[DEU=Produktvideos;
@@ -545,13 +535,13 @@
       ActivitiesMgt@1009 : Codeunit 1311;
       CueSetup@1005 : Codeunit 9701;
       O365GettingStartedMgt@1004 : Codeunit 1309;
-      ClientTypeManagement@1023 : Codeunit 4;
+      ClientTypeManagement@1023 : Codeunit 4030;
       PermissionManager@1099 : Codeunit 9002;
-      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
-      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      UserTaskManagement@1910 : Codeunit 1174;
+      CameraProvider@1007 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      UserTours@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       HasCamera@1008 : Boolean;
-      ShowBookings@1020 : Boolean;
       ShowDocumentsPendingDocExchService@1006 : Boolean;
       ShowAwaitingIncomingDoc@1015 : Boolean;
       ShowIntercompanyActivities@1021 : Boolean;
@@ -561,26 +551,21 @@
       ReplayGettingStartedVisible@1016 : Boolean;
       HideNpsDialog@1017 : Boolean;
       WhatIsNewTourVisible@1018 : Boolean;
-
-    LOCAL PROCEDURE CalculateCueFieldValues@6();
-    BEGIN
-      IF FIELDACTIVE("Overdue Sales Invoice Amount") THEN
-        "Overdue Sales Invoice Amount" := ActivitiesMgt.CalcOverdueSalesInvoiceAmount(FALSE);
-      IF FIELDACTIVE("Overdue Purch. Invoice Amount") THEN
-        "Overdue Purch. Invoice Amount" := ActivitiesMgt.CalcOverduePurchaseInvoiceAmount(FALSE);
-      IF FIELDACTIVE("Sales This Month") THEN
-        "Sales This Month" := ActivitiesMgt.CalcSalesThisMonthAmount(FALSE);
-      IF FIELDACTIVE("Top 10 Customer Sales YTD") THEN
-        "Top 10 Customer Sales YTD" := ActivitiesMgt.CalcTop10CustomerSalesRatioYTD;
-      IF FIELDACTIVE("Average Collection Days") THEN
-        "Average Collection Days" := ActivitiesMgt.CalcAverageCollectionDays;
-      IF FIELDACTIVE("Uninvoiced Bookings") THEN
-        "Uninvoiced Bookings" := ActivitiesMgt.CalcUninvoicedBookings;
-    END;
+      ShowD365SIntegrationCues@1010 : Boolean;
+      ShowDataIntegrationCues@1011 : Boolean;
+      ShowIntegrationErrorsCue@1012 : Boolean;
 
     LOCAL PROCEDURE SetActivityGroupVisibility@12();
+    VAR
+      DocExchServiceSetup@1001 : Record 1275;
+      CompanyInformation@1000 : Record 79;
     BEGIN
-      ShowIntercompanyActivities := ("IC Inbox Transactions" <> 0) OR ("IC Outbox Transactions" <> 0);
+      IF DocExchServiceSetup.GET THEN
+        ShowDocumentsPendingDocExchService := DocExchServiceSetup.Enabled;
+
+      IF CompanyInformation.GET THEN
+        ShowIntercompanyActivities :=
+          (CompanyInformation."IC Partner Code" <> '') AND (("IC Inbox Transactions" <> 0) OR ("IC Outbox Transactions" <> 0));
     END;
 
     LOCAL PROCEDURE StartWhatIsNewTour@45(hasTourCompleted@1000 : Boolean);

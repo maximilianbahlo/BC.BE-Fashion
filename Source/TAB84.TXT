@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,14 +31,6 @@
     { 4   ;   ;Analysis View Name  ;Code10        ;TableRelation="Analysis View";
                                                    CaptionML=[DEU=Analyseansichtsname;
                                                               ENU=Analysis View Name] }
-    { 5157882;;Assets/Liab. Calc. Type;Option     ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Aktiv/Passiv Berechnungsart;
-                                                              ENU=Assets/Liab. Calc. Type];
-                                                   OptionCaptionML=[DEU=" ,Ende Geschäftsjahr,Max. Datum,Wert";
-                                                                    ENU=" ,End of fiscal year,Max. date,Value"];
-                                                   OptionString=[ ,EOFY,MaxDate,Value];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -56,23 +48,24 @@
     PROCEDURE Print@1();
     VAR
       AccountSchedule@1000 : Report 25;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrint(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       AccountSchedule.SetAccSchedName(Name);
       AccountSchedule.SetColumnLayoutName("Default Column Layout");
       AccountSchedule.RUN;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrint@3(VAR AccScheduleName@1000 : Record 84;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

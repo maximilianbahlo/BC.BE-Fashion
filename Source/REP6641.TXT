@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     OnInitReport=BEGIN
                    GLSetup.GET;
                    CompanyInfo.GET;
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -53,6 +55,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Purchase Header");
+                              END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
 
@@ -354,7 +360,6 @@
                                  CurrReport.BREAK;
                                PurchLine.SETRANGE("Line No.",0,PurchLine."Line No.");
                                SETRANGE(Number,1,PurchLine.COUNT);
-                               CurrReport.CREATETOTALS(PurchLine."Line Amount",PurchLine."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -550,9 +555,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -630,7 +632,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text007 + Text008
@@ -802,10 +805,10 @@
       FormatDocument@1056 : Codeunit 368;
       PurchPost@1020 : Codeunit 90;
       SegManagement@1010 : Codeunit 5051;
-      VendAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
-      BuyFromAddr@1024 : ARRAY [8] OF Text[50];
+      VendAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1024 : ARRAY [8] OF Text[100];
       PurchaserText@1025 : Text[30];
       VATNoText@1026 : Text[80];
       ReferenceText@1027 : Text[80];
@@ -902,6 +905,16 @@
         ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
         VATNoText := FormatDocument.SetText("VAT Registration No." <> '',FIELDCAPTION("VAT Registration No."));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@4();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@5(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
     END;
 
     BEGIN

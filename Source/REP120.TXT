@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Aged Accounts Receivable];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
 
                   GLSetup.GET;
 
@@ -907,6 +907,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@11(NewEndingDate@1000 : Date;NewAgingBy@1001 : Option;NewPeriodLength@1002 : DateFormula;NewPrintAmountInLCY@1003 : Boolean;NewPrintDetails@1004 : Boolean;NewHeadingType@1005 : Option;NewPagePercust@1006 : Boolean);
     BEGIN
       EndingDate := NewEndingDate;

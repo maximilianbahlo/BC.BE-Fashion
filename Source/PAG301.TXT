@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02,KS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -111,32 +111,30 @@
                 SourceExpr=Contact;
                 Visible=FALSE }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den GLN-Code des Empfängers an.;
+                           ENU=Specifies the recipient's GLN code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GLN;
+                Visible=FALSE }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Lagerortcode fest, der für den Empfänger verwendet werden soll.;
                            ENU=Specifies the location code to be used for the recipient.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Distribution Center" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Source Ship-to-Addr. Cust. No.";
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Source Ship-to Code";
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -146,11 +144,6 @@
   {
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 14.03.16 Struktur
-    }
     END.
   }
 }

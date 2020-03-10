@@ -1,0 +1,34 @@
+﻿OBJECT Codeunit 3040 DotNet_XsltArgumentList
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXsltArgumentList@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XsltArgumentList";
+
+    PROCEDURE GetXsltArgumentList@1(VAR DotNetXsltArgumentList2@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XsltArgumentList");
+    BEGIN
+      DotNetXsltArgumentList2 := DotNetXsltArgumentList;
+    END;
+
+    PROCEDURE SetXsltArgumentList@3(VAR DotNetXsltArgumentList2@1000 : DotNet "'System.Xml,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.Xml.Xsl.XsltArgumentList");
+    BEGIN
+      DotNetXsltArgumentList := DotNetXsltArgumentList2
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

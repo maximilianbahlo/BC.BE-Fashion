@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Kontenschema nach Excel exp.;
                ENU=Export Acc. Sched. to Excel];
     ProcessingOnly=Yes;
-    UseRequestPage=Yes;
+    UseRequestPage=No;
   }
   DATASET
   {
@@ -19,16 +19,6 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=CONST(1));
-               OnPreDataItem=BEGIN
-                               // gbedv BM -------------------------------------------------- BEGIN
-                               OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-                               IF OPplusTAXEnabled THEN BEGIN
-                                 AccSchedManagement.CollectAccounts;
-                                 IF OPplusAnalysisSetup.GET THEN;
-                               END;
-                               // gbedv BM -------------------------------------------------- END
-                             END;
-
                OnAfterGetRecord=VAR
                                   Window@1000 : Dialog;
                                   RecNo@1001 : Integer;
@@ -53,12 +43,6 @@
                                   CLEAR(TempExcelBuffer);
 
                                   AccSchedName.GET(AccSchedLine.GETRANGEMIN("Schedule Name"));
-                                  // gbedv BM -------------------------------------------------- BEGIN
-                                  // Exploded Detail Lines must have a different number
-                                  AccScheduleLineMax.SETRANGE("Schedule Name",AccSchedName.Name) ;
-                                  IF AccScheduleLineMax.FINDLAST THEN
-                                    AccScheduleLineMax."Line No." := AccScheduleLineMax."Line No." + 100000;
-                                  // gbedv BM -------------------------------------------------- END
                                   AccSchedManagement.CheckAnalysisView(AccSchedName.Name,ColumnLayout.GETRANGEMIN("Column Layout Name"),TRUE);
                                   IF AccSchedName."Analysis View Name" <> '' THEN
                                     AnalysisView.GET(AccSchedName."Analysis View Name");
@@ -111,10 +95,6 @@
                                       ColumnNo := 2; // Skip the "Row No." column.
                                       REPEAT
                                         ColumnNo := ColumnNo + 1;
-                                        // gbedv TAX -------------------------------------------------- BEGIN
-                                        IF OPplusTAXEnabled THEN
-                                          ColumnLayout."Column Header" := OPplusAnalysisSetup.CalcHeadline(AccSchedLine,ColumnLayout,ColumnLayout."Column Header");
-                                        // gbedv TAX -------------------------------------------------- END
                                         EnterCell(
                                           RowNo,ColumnNo,ColumnLayout."Column Header",FALSE,FALSE,FALSE,FALSE,'',TempExcelBuffer."Cell Type"::Text);
                                       UNTIL ColumnLayout.NEXT = 0;
@@ -124,50 +104,17 @@
                                       Window.UPDATE(1,ROUND(RecNo / TotalRecNo * 10000,1));
                                       RowNo := RowNo + 1;
                                       ColumnNo := 1;
-                                      // gbedv BM -------------------------------------------------- BEGIN
-                                      SetShowControl(Show_control,AccSchedLine);
-                                      IF Show_control = Show_control::Yes THEN BEGIN
-                                      IF ShowStructure THEN
-                                        EnterCell(
-                                        RowNo,ColumnNo,AccSchedLine.Structure,
-                                        AccSchedLine.Bold,AccSchedLine.Italic,AccSchedLine.Underline,AccSchedLine."Double Underline",
-                                        '0',TempExcelBuffer."Cell Type"::Text)
-                                      ELSE
-                                      // gbedv BM -------------------------------------------------- END
                                       EnterCell(
                                         RowNo,ColumnNo,AccSchedLine."Row No.",
                                         AccSchedLine.Bold,AccSchedLine.Italic,AccSchedLine.Underline,AccSchedLine."Double Underline",
                                         '0',TempExcelBuffer."Cell Type"::Text);
                                       ColumnNo := 2;
-                                      // gbedv BM -------------------------------------------------- BEGIN
-                                      END ELSE
-                                        RowNo := RowNo - 1;
-                                      SetShowControl(Show_control,AccSchedLine);
-                                      IF Show_control = Show_control::Yes THEN BEGIN
-                                      // gbedv BM -------------------------------------------------- END
                                       EnterCell(
                                         RowNo,ColumnNo,AccSchedLine.Description,
                                         AccSchedLine.Bold,AccSchedLine.Italic,AccSchedLine.Underline,AccSchedLine."Double Underline",
                                         '',TempExcelBuffer."Cell Type"::Text);
-                                      // gbedv BM -------------------------------------------------- BEGIN
-                                      END;
-
-                                      IF OPplusTAXEnabled THEN BEGIN
-                                        TempExcelBuffer2.DELETEALL;
-                                        GLAccTemp.RESET;
-                                        GLAccTemp.DELETEALL;
-                                        AnalysisTools.CollectDetail(GLAccTemp,AccSchedLine,Detail);
-                                      END;
-                                      // gbedv BM -------------------------------------------------- END
                                       IF ColumnLayout.FIND('-') THEN BEGIN
                                         REPEAT
-                                          // gbedv BM -------------------------------------------------- BEGIN
-                                          IF AccSchedLine."Ext. Totaling" <> '' THEN BEGIN
-                                            ColumnValue := AccSchedManagement.CalcCell(AccSchedLine,ColumnLayout,UseAmtsInAddCurr);
-                                            IF AccSchedManagement.GetDivisionError THEN
-                                              ColumnValue := 0
-                                          END ELSE
-                                          // gbedv BM -------------------------------------------------- END
                                           IF AccSchedLine.Totaling = '' THEN
                                             ColumnValue := 0
                                           ELSE BEGIN
@@ -175,24 +122,13 @@
                                             IF AccSchedManagement.GetDivisionError THEN
                                               ColumnValue := 0
                                           END;
-                                          // gbedv BM -------------------------------------------------- BEGIN
-                                          SetShowControl(Show_control,AccSchedLine);
-                                          IF Show_control = Show_control::Yes THEN BEGIN
-                                          // gbedv BM -------------------------------------------------- END
                                           ColumnNo := ColumnNo + 1;
                                           EnterCell(
                                             RowNo,ColumnNo,MatrixMgt.FormatValue(ColumnValue,ColumnLayout."Rounding Factor",UseAmtsInAddCurr),
                                             AccSchedLine.Bold,AccSchedLine.Italic,AccSchedLine.Underline,AccSchedLine."Double Underline",
-                                            // gbedv BM -------------------------------------------------- BEGIN
-                                            '',TempExcelBuffer."Cell Type"::Number);
-                                            InsertBuffer(ColumnNo);
-                                            // gbedv BM -------------------------------------------------- END
-                                          END;
+                                            '',TempExcelBuffer."Cell Type"::Number)
                                         UNTIL ColumnLayout.NEXT = 0;
                                       END;
-                                      // gbedv BM -------------------------------------------------- BEGIN
-                                      CreateDetail(RowNo,ColumnNo);
-                                      // gbedv BM -------------------------------------------------- END
                                     UNTIL AccSchedLine.NEXT = 0;
                                   END;
 
@@ -219,94 +155,9 @@
   {
     PROPERTIES
     {
-      SaveValues=Yes;
-      OnInit=BEGIN
-               // gbedv BM -------------------------------------------------- BEGIN
-               IF OPPLicenseInfo.IsAnalysis THEN BEGIN
-                 DetailEnable := TRUE;
-                 DetailExportEnabled := FALSE;
-               END ELSE BEGIN
-                 Detail := FALSE;
-                 UseLineDetail := FALSE;
-                 SuppressZero := FALSE;
-                 ConsiderFieldShow := FALSE;
-               END;
-               // gbedv BM -------------------------------------------------- END
-             END;
-
-      OnOpenPage=BEGIN
-                   // gbedv BM -------------------------------------------------- BEGIN
-                   IF OPPLicenseInfo.IsAnalysis THEN BEGIN
-                     OPplusAnalysisSetup.GET;
-                     ConsiderFieldShow := OPplusAnalysisSetup."Consider Field Show in Excel";
-                     IF ConsiderFieldShow THEN
-                       Detail := FALSE;
-                     PageUpdateRequestForm;
-                   END;
-                   // gbedv BM -------------------------------------------------- END
-                 END;
-
     }
     CONTROLS
     {
-      { 5157807;0;Container ;
-                  ContainerType=ContentArea }
-
-      { 5157808;1;Group     ;
-                  CaptionML=[DEU=Optionen;
-                             ENU=Options] }
-
-      { 5157806;2;Field     ;
-                  Name=ShowStructure;
-                  CaptionML=[DEU=Gliederung statt Rubrik ausgeben;
-                             ENU=Show Structure instead of Row No.];
-                  ApplicationArea=#All;
-                  SourceExpr=ShowStructure }
-
-      { 5157802;2;Field     ;
-                  Name=Detail;
-                  CaptionML=[DEU=Detailexport;
-                             ENU=Export Details];
-                  ApplicationArea=#All;
-                  SourceExpr=Detail;
-                  Enabled=DetailEnable;
-                  Editable=DetailEditable;
-                  OnValidate=BEGIN
-                               PageUpdateRequestForm;
-                             END;
-                              }
-
-      { 5157803;2;Field     ;
-                  Name=ZeilenDetailexport;
-                  CaptionML=[DEU=Detailexport Zeile berücksichtigen;
-                             ENU=Use Detailexport from Line];
-                  ApplicationArea=#All;
-                  SourceExpr=UseLineDetail;
-                  Enabled=DetailExportEnabled;
-                  Editable=DetailExportEditable }
-
-      { 5157804;2;Field     ;
-                  Name=SuppressZero;
-                  CaptionML=[DEU=Nullsalden beim Detailexport unterdrücken;
-                             ENU=Suppress Export of Details without Entries];
-                  ApplicationArea=#All;
-                  SourceExpr=SuppressZero;
-                  Enabled=SuppressEnabled;
-                  Editable=SuppressEditable }
-
-      { 5157805;2;Field     ;
-                  Name=ConsiderFieldShow;
-                  CaptionML=[DEU=Feld "Anzeigen" berücksichtigen;
-                             ENU=Consider Field "Show"];
-                  ApplicationArea=#All;
-                  SourceExpr=ConsiderFieldShow;
-                  Enabled=ConsiderFieldEnable;
-                  Editable=ConsiderFieldEditable;
-                  OnValidate=BEGIN
-                               PageUpdateRequestForm;
-                             END;
-                              }
-
     }
   }
   LABELS
@@ -335,34 +186,8 @@
       DoUpdateExistingWorksheet@1010 : Boolean;
       ExcelFileExtensionTok@1012 : TextConst '@@@={Locked};DEU=.xlsx;ENU=.xlsx';
       TestMode@1019 : Boolean;
-      "+++OPplus+++"@5157823 : Integer;
-      GLAccTemp@5157822 : TEMPORARY Record 5157999;
-      GLAcc@5157821 : Record 15;
-      AccSchedLine2@5157819 : Record 85;
-      AccScheduleLineMax@5157833 : Record 85;
-      OPplusAnalysisSetup@5157818 : Record 5157882;
-      OPPLicenseInfo@5157817 : Codeunit 5158000;
-      AnalysisTools@5157836 : Codeunit 5157882;
-      Detail@5157816 : Boolean;
-      DetailEnable@5157815 : Boolean INDATASET;
-      DetailEditable@5157827 : Boolean INDATASET;
-      OPplusTAXEnabled@5157814 : Boolean;
-      Show_control@5157813 : 'Yes,No,If Any Column Not Zero,When Positive Balance,When Negative Balance';
-      ColLayoutTemp@5157812 : TEMPORARY Record 334;
-      UseLineDetail@5157805 : Boolean;
-      DetailExportEditable@5157803 : Boolean INDATASET;
-      DetailExportEnabled@5157802 : Boolean INDATASET;
-      SuppressZero@5157830 : Boolean;
-      Marker@5157831 : Boolean;
-      PrintDetail@5157826 : Boolean;
-      ConsiderFieldShow@5157999 : Boolean INDATASET;
-      ConsiderFieldEnable@5157998 : Boolean INDATASET;
-      ConsiderFieldEditable@5157997 : Boolean INDATASET;
-      SuppressEnabled@5157828 : Boolean INDATASET;
-      SuppressEditable@5157829 : Boolean INDATASET;
-      TempExcelBuffer2@5157832 : TEMPORARY Record 370;
-      ShowStructure@5157835 : Boolean;
 
+    [External]
     PROCEDURE SetOptions@3(VAR AccSchedLine2@1000 : Record 85;ColumnLayoutName2@1001 : Code[10];UseAmtsInAddCurr2@1002 : Boolean);
     BEGIN
       AccSchedLine.COPYFILTERS(AccSchedLine2);
@@ -425,16 +250,19 @@
       EXIT(COPYSTR(Dimension.GetMLFilterCaption(GLOBALLANGUAGE),1,80));
     END;
 
+    [External]
     PROCEDURE SetUpdateExistingWorksheet@1(UpdateExistingWorksheet@1000 : Boolean);
     BEGIN
       DoUpdateExistingWorksheet := UpdateExistingWorksheet;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@6(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;
     END;
 
+    [External]
     PROCEDURE SetTestMode@7(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;
@@ -460,320 +288,7 @@
       EXIT(TRUE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157804();
     BEGIN
-    END;
-
-    LOCAL PROCEDURE PageUpdateRequestForm@5157806();
-    BEGIN
-      // gbedv BM -------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      IF NOT OPplusTAXEnabled THEN BEGIN
-        Detail := FALSE;
-        DetailEnable := FALSE;
-        DetailEditable := FALSE;
-
-        UseLineDetail := FALSE;
-        DetailExportEnabled := FALSE;
-        DetailExportEditable := FALSE;
-
-        SuppressZero := FALSE;
-        SuppressEnabled := FALSE;
-        SuppressEditable := FALSE;
-
-        ConsiderFieldShow := FALSE;
-        ConsiderFieldEnable := FALSE;
-        ConsiderFieldEditable := FALSE;
-      END ELSE BEGIN
-        IF ConsiderFieldShow AND (NOT Detail) THEN BEGIN
-          UseLineDetail := FALSE;
-          SuppressZero := FALSE;
-          DetailEnable := FALSE;
-          DetailEditable := FALSE;
-          DetailExportEnabled := FALSE;
-          DetailExportEditable := FALSE;
-          SuppressEnabled := FALSE;
-          SuppressEditable := FALSE;
-          ConsiderFieldEnable := TRUE;
-          ConsiderFieldEditable := TRUE;
-        END ELSE IF (NOT ConsiderFieldShow) AND Detail THEN BEGIN
-          DetailEnable := TRUE;
-          DetailEditable := TRUE;
-          DetailExportEnabled := TRUE;
-          DetailExportEditable := TRUE;
-          SuppressEnabled := TRUE;
-          SuppressEditable := TRUE;
-          ConsiderFieldEnable := FALSE;
-          ConsiderFieldEditable := FALSE;
-        END ELSE IF (NOT ConsiderFieldShow) AND (NOT Detail) THEN BEGIN
-          UseLineDetail := FALSE;
-          SuppressZero := FALSE;
-          DetailEnable := TRUE;
-          DetailEditable := TRUE;
-          DetailExportEnabled := FALSE;
-          DetailExportEditable := FALSE;
-          SuppressEnabled := FALSE;
-          SuppressEditable := FALSE;
-          ConsiderFieldEnable := TRUE;
-          ConsiderFieldEditable := TRUE;
-        END;
-      END;
-      // gbedv BM -------------------------------------------------- END
-    END;
-
-    PROCEDURE CalcColumns@5157802(VAR AccSchedLine4@5157802 : Record 85) : Boolean;
-    VAR
-      NonZero@5157803 : Boolean;
-      ShowFormulaLine@5157804 : Boolean;
-      ColumnValuesDisplayed@5157805 : Decimal;
-      OriginalValues@5157806 : Decimal;
-    BEGIN
-      // gbedv BM -------------------------------------------------- BEGIN
-      AccSchedManagement.CopyColumnsToTemp(ColumnLayout."Column Layout Name",ColLayoutTemp);
-      NonZero := FALSE;
-      ShowFormulaLine := FALSE;
-      AccSchedLine4.COPYFILTERS(AccSchedLine);
-      WITH ColLayoutTemp DO BEGIN
-        SETRANGE("Column Layout Name",ColumnLayout."Column Layout Name");
-        IF FINDSET THEN
-          REPEAT
-            IF Show <> Show::Never THEN BEGIN
-              ColumnValuesDisplayed := 0;
-              IF AccSchedLine4."Balance Position" IN [AccSchedLine4."Balance Position"::"Assets Group",
-                AccSchedLine4."Balance Position"::"Liabilities Group"]
-              THEN
-                ColumnValuesDisplayed :=
-                  AccSchedManagement.CalcCellSum(AccSchedLine4,ColLayoutTemp,UseAmtsInAddCurr,OriginalValues)
-              ELSE
-                ColumnValuesDisplayed :=
-                AccSchedManagement.CalcCell(AccSchedLine4,ColLayoutTemp,UseAmtsInAddCurr);
-              IF AccSchedManagement.GetDivisionError THEN
-                ColumnValuesDisplayed := 0
-              ELSE IF AccSchedManagement.GetPeriodError THEN
-                ColumnValuesDisplayed := 0
-              ELSE BEGIN
-                NonZero := NonZero OR (ColumnValuesDisplayed <> 0);
-                IF AccSchedLine4."Totaling Type" = AccSchedLine4."Totaling Type"::Formula THEN BEGIN
-                  IF (ColumnValuesDisplayed > 0) AND
-                     (AccSchedLine4.Show = AccSchedLine4.Show::"When Positive Balance")
-                  THEN
-                    ShowFormulaLine := TRUE
-                  ELSE
-                    IF (ColumnValuesDisplayed < 0) AND
-                       (AccSchedLine4.Show = AccSchedLine4.Show::"When Negative Balance")
-                    THEN
-                      ShowFormulaLine := TRUE;
-                END;
-              END;
-            END;
-          UNTIL NonZero OR (NEXT = 0);
-      END;
-      IF AccSchedLine4."Totaling Type" = AccSchedLine4."Totaling Type"::Formula THEN
-        EXIT(ShowFormulaLine);
-      EXIT(NonZero);
-      // gbedv BM -------------------------------------------------- END
-    END;
-
-    PROCEDURE SetShowControl@5157803(VAR Show_control1@5157803 : 'Yes,No,If Any Column Not Zero,When Positive Balance,When Negative Balance';AccSchedLine3@5157802 : Record 85);
-    BEGIN
-      IF NOT ConsiderFieldShow THEN BEGIN
-        Show_control1 := Show_control1::Yes;
-        EXIT;
-      END;
-      CASE AccSchedLine3.Show OF
-        AccSchedLine3.Show::Yes :
-          BEGIN
-            Show_control1 := Show_control1::Yes;
-          END;
-        AccSchedLine3.Show::No :
-          BEGIN
-            Show_control1 := Show_control1::No;
-          END;
-        AccSchedLine3.Show::"If Any Column Not Zero" :
-          BEGIN
-            IF CalcColumns(AccSchedLine3) THEN BEGIN
-              Show_control1 := Show_control1::Yes;
-            END ELSE BEGIN
-              Show_control1 := Show_control1::No;
-            END;
-          END;
-        AccSchedLine3.Show::"When Positive Balance":
-          BEGIN
-            IF CalcColumns(AccSchedLine3) THEN BEGIN
-              Show_control1 := Show_control::Yes;
-            END ELSE BEGIN
-              Show_control1 := Show_control::No;
-            END;
-          END;
-        AccSchedLine3.Show::"When Negative Balance":
-          BEGIN
-            IF CalcColumns(AccSchedLine3) THEN BEGIN
-              Show_control1 := Show_control::Yes;
-            END ELSE BEGIN
-              Show_control1 := Show_control::No;
-            END;
-          END;
-      END;
-    END;
-
-    LOCAL PROCEDURE CreateDetail@5157805(VAR RowNo@5157802 : Integer;VAR ColumnNo@5157804 : Integer);
-    VAR
-      ColumnNo2@5157803 : Integer;
-    BEGIN
-      IF NOT OPplusTAXEnabled THEN
-        EXIT;
-
-      SetShowControl(Show_control,AccSchedLine);
-
-      PrintDetail := Detail AND GLAccTemp.FINDSET AND (Show_control <> Show_control::No);
-
-      IF UseLineDetail THEN
-        IF NOT AccSchedLine."Detailed Export" THEN
-          PrintDetail := FALSE;
-
-      IF NOT PrintDetail THEN
-        EXIT;
-
-      REPEAT
-        RowNo += 1;
-        GLAcc.GET(GLAccTemp."No.");
-        AccSchedLine2 := AccSchedLine;
-        AccSchedLine2.Description := GLAcc.Name;
-        AccSchedLine2.Bold := FALSE;
-        AccSchedLine2.Italic := FALSE;
-        AccSchedLine2.Underline := FALSE;
-        AccSchedLine2.COPYFILTERS(AccSchedLine);
-        AccSchedLine2."Ext. Totaling Type" := 0;
-        AccSchedLine2."Ext. Totaling" := '';
-        AccSchedLine2."Totaling Type" := AccSchedLine2."Totaling Type"::"Posting Accounts";
-        AccSchedLine2.Totaling := GLAccTemp."No.";
-        AccScheduleLineMax."Line No." := AccScheduleLineMax."Line No." + 1;
-        AccSchedLine2."Line No." := AccScheduleLineMax."Line No.";
-        IF AccSchedLine2."Balance Position" IN [
-             AccSchedLine2."Balance Position"::"Assets Group",AccSchedLine2."Balance Position"::"Liabilities Group"]
-        THEN
-          AccSchedLine2."Balance Position" := 0;
-
-        SetShowControl(Show_control,AccSchedLine2);
-        // check if a value is found  --------------- BEGIN
-        Marker := FALSE;
-        IF ColumnLayout.FIND('-') THEN BEGIN
-          ColumnNo2 := 2;
-          REPEAT
-            ColumnNo2 += 1;
-            IF TempExcelBuffer2.GET(0,ColumnNo2) THEN BEGIN
-              ColumnValue := AccSchedManagement.CalcCell(AccSchedLine2,ColumnLayout,UseAmtsInAddCurr);
-              IF AccSchedManagement.GetDivisionError THEN
-                ColumnValue := 0;
-              IF (ColumnValue <> 0) OR NOT SuppressZero THEN
-                Marker := TRUE
-            END;
-          UNTIL (ColumnLayout.NEXT = 0) OR Marker;
-        END;
-        // check if a value is found ------------------ END
-
-        IF (Show_control = Show_control::Yes) AND Marker THEN BEGIN
-          ColumnNo := 1;
-          EnterCell(
-            RowNo,
-            ColumnNo,
-            GLAcc."No.",
-            AccSchedLine2.Bold,
-            AccSchedLine2.Italic,
-            AccSchedLine2.Underline,
-            AccSchedLine2."Double Underline",
-            '',
-            TempExcelBuffer."Cell Type"::Text);
-          ColumnNo := 2;
-          EnterCell(
-            RowNo,
-            ColumnNo,
-            AccSchedLine2.Description,
-            AccSchedLine2.Bold,
-            AccSchedLine2.Italic,
-            AccSchedLine2.Underline,
-            AccSchedLine2."Double Underline",
-            '',
-            TempExcelBuffer."Cell Type"::Text);
-
-        END ELSE
-          RowNo := RowNo - 1;
-        IF ColumnLayout.FINDSET AND Marker THEN BEGIN
-          ColumnNo2 := 2;
-          REPEAT
-            ColumnNo2 += 1;
-            ColumnNo += 1;
-            IF TempExcelBuffer2.GET(0,ColumnNo2) THEN BEGIN
-              SetShowControl(Show_control,AccSchedLine2);
-
-              IF Show_control = Show_control::Yes THEN BEGIN
-                ColumnValue := AccSchedManagement.CalcCell(AccSchedLine2,ColumnLayout,UseAmtsInAddCurr);
-                IF AccSchedManagement.GetDivisionError THEN
-                  ColumnValue := 0;
-                IF ColumnValue <> 0 THEN BEGIN
-                  Marker := TRUE;
-                  EnterCell(
-                    RowNo,
-                    ColumnNo,
-                    FORMAT(ColumnValue),
-                    AccSchedLine2.Bold,
-                    AccSchedLine2.Italic,
-                    AccSchedLine2.Underline,
-                    AccSchedLine2."Double Underline",
-                    '#,##0.00',
-                    TempExcelBuffer."Cell Type"::Number)
-                END ELSE BEGIN
-                  Marker := FALSE;
-                  EnterCell(
-                    RowNo,
-                    ColumnNo,
-                    '',
-                    AccSchedLine2.Bold,
-                    AccSchedLine2.Italic,
-                    AccSchedLine2.Underline,
-                    AccSchedLine2."Double Underline",
-                    '#,##0.00',
-                    TempExcelBuffer."Cell Type"::Number);
-                END;
-              END;
-            END;
-          UNTIL ColumnLayout.NEXT = 0;
-        END;
-      UNTIL GLAccTemp.NEXT = 0;
-      RowNo += 1;
-    END;
-
-    LOCAL PROCEDURE InsertBuffer@5157810(VAR ColumnNo@5157802 : Integer);
-    BEGIN
-      // gbedv BM -------------------------------------------------- BEGIN
-      IF NOT OPplusTAXEnabled THEN
-        EXIT;
-
-      IF AccSchedLine."Balance Position" IN [AccSchedLine."Balance Position"::"Assets Group",
-        AccSchedLine."Balance Position"::"Liabilities Group"]
-      THEN BEGIN
-        IF ColumnValue <> 0 THEN BEGIN
-          TempExcelBuffer2."Column No." := ColumnNo;
-          TempExcelBuffer2.INSERT;
-        END;
-      END ELSE BEGIN
-        TempExcelBuffer2."Column No." := ColumnNo;
-        TempExcelBuffer2.INSERT;
-      END;
-      // gbedv BM -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      BM   01.11.08   Balance Module
-                      - Detailed Export
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

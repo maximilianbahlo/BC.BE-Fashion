@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
       RetainedEarningsPrimoTxt@1014 : TextConst 'DEU=Nicht ausgeschüttete Gewinne, Periodenanfang;ENU=Retained Earnings, Period Start';
       RetainedEarningsUltimoTxt@1013 : TextConst 'DEU=Nicht ausgeschüttete Gewinne, Periodenende;ENU=Retained Earnings, Period End';
 
-    LOCAL PROCEDURE CreateBalanceSheet@2();
+    PROCEDURE CreateBalanceSheet@2();
     VAR
       AccScheduleName@1004 : Record 84;
       AccScheduleLine@1003 : Record 85;
@@ -65,7 +65,7 @@
         TRUE,TRUE,TRUE,0);
     END;
 
-    LOCAL PROCEDURE CreateIncomeStatement@7();
+    PROCEDURE CreateIncomeStatement@7();
     VAR
       AccScheduleName@1004 : Record 84;
       AccScheduleLine@1003 : Record 85;
@@ -105,7 +105,7 @@
         TRUE,TRUE,TRUE,0);
     END;
 
-    LOCAL PROCEDURE CreateCashFlowStatement@3();
+    PROCEDURE CreateCashFlowStatement@3();
     VAR
       AccScheduleName@1004 : Record 84;
       AccScheduleLine@1003 : Record 85;
@@ -214,7 +214,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateRetainedEarningsStatement@27();
+    PROCEDURE CreateRetainedEarningsStatement@27();
     VAR
       AccScheduleName@1004 : Record 84;
       AccScheduleLine@1003 : Record 85;
@@ -312,6 +312,7 @@
           STRSUBSTNO(TotalingTxt,ParentGLAccountCategory.Description),
           STRSUBSTNO('%1..%2',FormatRowNo(FromRowNo,FALSE),FormatRowNo(RowNo,FALSE)),TRUE,FALSE,
           NOT ParentGLAccountCategory.PositiveNormalBalance,Indentation);
+        OnAfterAddParentAccSchedLine(AccScheduleLine,ParentGLAccountCategory);
       END ELSE BEGIN
         // Retained Earnings element of Equity must include non-closed income statement.
         TotalingFilter := ParentGLAccountCategory.GetTotaling;
@@ -327,6 +328,7 @@
           AccScheduleLine,RowNo,AccScheduleLine."Totaling Type"::"Posting Accounts",
           ParentGLAccountCategory.Description,COPYSTR(TotalingFilter,1,250),
           Indentation = 0,FALSE,NOT ParentGLAccountCategory.PositiveNormalBalance,Indentation);
+        OnAfterAddAccSchedLine(AccScheduleLine,ParentGLAccountCategory);
         AccScheduleLine.Show := AccScheduleLine.Show::"If Any Column Not Zero";
         AccScheduleLine.MODIFY;
       END;
@@ -392,6 +394,16 @@
       GLAccount.RESET;
       GLAccount.SETRANGE("Income/Balance",GLAccount."Income/Balance"::"Income Statement");
       EXIT(COPYSTR(SelectionFilterManagement.GetSelectionFilterForGLAccount(GLAccount),1,250));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAddAccSchedLine@9(VAR AccScheduleLine@1000 : Record 85;ParentGLAccountCategory@1001 : Record 570);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAddParentAccSchedLine@8(VAR AccScheduleLine@1000 : Record 85;ParentGLAccountCategory@1001 : Record 570);
+    BEGIN
     END;
 
     BEGIN

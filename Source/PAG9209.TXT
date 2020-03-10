@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -576,6 +576,7 @@
       EXIT(Amt);
     END;
 
+    [External]
     PROCEDURE Load@1125(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;_LineDimOption@1000 : Integer;_ColumnDimOption@1001 : Integer;_RoundingFactor@1002 : Integer;_DateFilter@1003 : Text[30];_ValueType@1004 : Integer;_ItemAnalysisView@1008 : Record 7152;_CurrentItemAnalysisViewCode@1010 : Code[10];_ItemFilter@1011 : Code[250];_LocationFilter@1012 : Code[250];_BudgetFilter@1013 : Code[250];_Dim1Filter@1014 : Code[250];_Dim2Filter@1015 : Code[250];_Dim3Filter@1016 : Code[250];ShowOppSign@1017 : Boolean);
     VAR
       TextManagement@1021 : Codeunit 41;

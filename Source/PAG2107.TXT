@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -360,7 +360,7 @@
       AddressLookupLbl@1009 : TextConst 'DEU=Debitorenadresse suchen;ENU=Lookup customer address';
       InvoicesForCustomerLbl@1015 : TextConst '@@@="%1= positive or zero integer: the number of invoices for the customer";DEU=Rechnungen (%1);ENU=Invoices (%1)';
       EstimatesForCustomerLbl@1016 : TextConst '@@@="%1= positive or zero integer: the number of estimates for the customer";DEU=Schätzungen (%1);ENU=Estimates (%1)';
-      DeviceContactProvider@1014 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContactProvider" WITHEVENTS RUNONCLIENT;
+      DeviceContactProvider@1014 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContactProvider" WITHEVENTS RUNONCLIENT;
       CustomerCardState@1017 : 'Keep,Delete,Prompt';
       DeviceContactProviderIsAvailable@1018 : Boolean;
       NewMode@1012 : Boolean;
@@ -454,7 +454,7 @@
       EstimatesLabelText := STRSUBSTNO(EstimatesForCustomerLbl,NumberOfEstimates);
     END;
 
-    EVENT DeviceContactProvider@1014::DeviceContactRetrieved@9(deviceContact@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContact");
+    EVENT DeviceContactProvider@1014::DeviceContactRetrieved@9(deviceContact@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.DeviceContact");
     BEGIN
       IF deviceContact.Status <> 0 THEN
         EXIT;

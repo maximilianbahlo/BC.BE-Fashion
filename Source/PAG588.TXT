@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
                       Image=Import;
                       PromotedCategory=Process;
                       OnAction=VAR
+                                 ConfirmManagement@1001 : Codeunit 27;
                                  XMLExists@1000 : Boolean;
                                  FileName@1002 : Text;
                                  i@1003 : Integer;
@@ -58,7 +59,7 @@
                                    EXIT;
                                  XSD := TempBlob.Blob;
                                  IF XMLExists THEN
-                                   IF NOT CONFIRM(Text001,FALSE) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                      EXIT;
                                  IF STRPOS(FileName,'\') <> 0 THEN BEGIN
                                    i := STRLEN(FileName);
@@ -133,11 +134,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

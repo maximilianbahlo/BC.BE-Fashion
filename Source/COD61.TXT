@@ -2,17 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=37;
-    OnRun=BEGIN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
             SalesLine.COPY(Rec);
             WITH SalesLine DO BEGIN
-              IF CONFIRM(Text000,FALSE) THEN
+              IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                 CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
             END;
             Rec := SalesLine;

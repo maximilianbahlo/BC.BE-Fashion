@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,9 @@
                InteractionCommentLine.DELETEALL;
 
                CampaignMgt.DeleteContfromTargetGr(Rec);
-               IF Attachment.GET("Attachment No.") THEN
-                 Attachment.RemoveAttachment(FALSE);
+               IF UniqueAttachment THEN
+                 IF Attachment.GET("Attachment No.") THEN
+                   Attachment.RemoveAttachment(FALSE);
              END;
 
     ReplicateData=No;
@@ -39,7 +40,7 @@
                                                               ENU=Contact Company No.] }
     { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
                                                               ENU=Date] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Information Flow    ;Option        ;CaptionML=[DEU=Informationsfluss;
                                                               ENU=Information Flow];
@@ -146,14 +147,14 @@
                                                               ENU=Interaction Language Code] }
     { 37  ;   ;E-Mail Logged       ;Boolean       ;CaptionML=[DEU=E-Mail protokolliert;
                                                               ENU=Email Logged] }
-    { 38  ;   ;Subject             ;Text50        ;CaptionML=[DEU=Betreff;
+    { 38  ;   ;Subject             ;Text100       ;CaptionML=[DEU=Betreff;
                                                               ENU=Subject] }
-    { 39  ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 39  ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
                                                    Editable=No }
-    { 40  ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 40  ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact Company No.),
                                                                                           Type=CONST(Company)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
@@ -242,6 +243,7 @@
       EXIT(NOT Canceled AND ("Opportunity No." = ''));
     END;
 
+    [External]
     PROCEDURE CopyFromSegment@14(SegLine@1001 : Record 5077);
     BEGIN
       "Contact No." := SegLine."Contact No.";
@@ -311,6 +313,7 @@
       TempTask.CreateTaskFromInteractLogEntry(Rec)
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -349,6 +352,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ToggleCanceledCheckmark@7();
     VAR
       ErrorTxt@1004 : Text[80];
@@ -369,6 +373,7 @@
       END
     END;
 
+    [Internal]
     PROCEDURE SetCanceledCheckmark@2(CanceledCheckmark@1003 : Boolean;RemoveUniqueAttachment@1004 : Boolean);
     VAR
       CampaignEntry@1000 : Record 5072;

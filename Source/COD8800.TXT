@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
           END;
 
@@ -51,6 +52,8 @@
       NoOutputErr@1025 : TextConst 'DEU=Es sind keine Daten für den angegebenen Berichtsfilter vorhanden.;ENU=No data exists for the specified report filters.';
       AnyOutputExists@1026 : Boolean;
       LastUsedTxt@1027 : TextConst '@@@=Translation must match RequestPageLatestSavedSettingsName from Lang.resx;DEU=Zuletzt verwendete Optionen und Filter;ENU=Last used options and filters';
+      WordOutputXmlHasData@1028 : Boolean;
+      WorkOutputXmlHasDataVerified@1029 : Boolean;
 
     [External]
     PROCEDURE GetLayoutIteratorKeyFilter@22(VAR FilterRecordRef@1080 : RecordRef;VAR FilterRecordKeyFieldRef@1081 : FieldRef;CustomReportLayoutCode@1003 : Code[20]);
@@ -76,6 +79,7 @@
       SetNextGroupFilter(FilterRecordRef,FilterRecordKeyFieldRef,Filter)
     END;
 
+    [Internal]
     PROCEDURE ProcessReport@43();
     VAR
       RequestPageParamsView@1000 : Text;
@@ -132,6 +136,7 @@
       END;
 
       // Download the .zip file containing the reports if one was generated (usually from being on the web client)
+      TempNameValueBuffer.RESET;  // Filters need to be cleared in order to get an accurate count.
       IF (ZipFileName <> '') AND NOT SupressOutput AND TempNameValueBuffer.FINDSET THEN
         // If there's a single file, download it directly instead of the zip file
         IF TempNameValueBuffer.COUNT = 1 THEN
@@ -162,6 +167,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ProcessReportForData@27(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Provides a single function to run initialization code, check for issues, and start report processing
@@ -339,6 +345,7 @@
       OutputType := OutputOption;
     END;
 
+    [Internal]
     PROCEDURE GetOutputOption@1(ReportID@1002 : Integer) : Integer;
     VAR
       OptionText@1001 : Text;
@@ -471,7 +478,7 @@
         FileName := GenerateFileNameForReportLayout(ReportID,'.docx','');
         File.CREATE(TempFilePath);
         File.CREATEOUTSTREAM(FileStream);
-        ReportSaved := REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Word,FileStream,DataRecRef);
+        ReportSaved := BoundCallReportSaveAs(ReportID,GetRequestParametersText(ReportID),REPORTFORMAT::Word,FileStream,DataRecRef);
         File.CLOSE;
         IF FileManagement.ServerFileExists(TempFilePath) AND ReportSaved AND NOT RemoveEmptyFile(TempFilePath) THEN
           AddFileToClientZip(TempFilePath,FileName);
@@ -524,7 +531,7 @@
       TempFilePath := FileManagement.ServerTempFileName(Extension);
       File.CREATE(TempFilePath);
       File.CREATEOUTSTREAM(FileStream);
-      ReportSaved := REPORT.SAVEAS(ReportID,GetRequestParametersText(ReportID),RepFormat,FileStream,DataRecRef);
+      ReportSaved := BoundCallReportSaveAs(ReportID,GetRequestParametersText(ReportID),RepFormat,FileStream,DataRecRef);
       File.CLOSE;
 
       IF ReportSaved AND NOT RemoveEmptyFile(TempFilePath) AND FileManagement.ServerFileExists(TempFilePath) AND NOT SupressOutput THEN
@@ -600,6 +607,7 @@
       EXIT(RequestPageParametersHelper.GetRequestPageOptionValue(OptionName,ReportParameters));
     END;
 
+    [Internal]
     PROCEDURE GetOptionValueFromRequestPageForReport@48(ReportID@1002 : Integer;OptionName@1001 : Text) : Text;
     BEGIN
       // Given a report ID - get the option from the request parameters page
@@ -788,6 +796,30 @@
       AnyOutputExists := TRUE;
     END;
 
+    [External]
+    PROCEDURE CallReportSaveAs@55(ReportID@1001 : Integer;RequestParameterText@1002 : Text;ReportFormatValue@1003 : ReportFormat;VAR FileStream@1004 : OutStream;VAR RecRef@1005 : RecordRef) : Boolean;
+    VAR
+      ReportSaved@1000 : Boolean;
+    BEGIN
+      ReportSaved := REPORT.SAVEAS(ReportID,RequestParameterText,ReportFormatValue,FileStream,RecRef);
+
+      IF NOT ReportSaved THEN
+        EXIT(FALSE);
+
+      IF NOT WorkOutputXmlHasDataVerified THEN
+        EXIT(TRUE);
+
+      EXIT(WordOutputXmlHasData);
+    END;
+
+    LOCAL PROCEDURE BoundCallReportSaveAs@62(ReportID@1001 : Integer;RequestParameterText@1002 : Text;ReportFormatValue@1003 : ReportFormat;VAR FileStream@1004 : OutStream;VAR RecRef@1005 : RecordRef) : Boolean;
+    VAR
+      CustomLayoutReporting@1000 : Codeunit 8800;
+    BEGIN
+      BINDSUBSCRIPTION(CustomLayoutReporting);
+      EXIT(CustomLayoutReporting.CallReportSaveAs(ReportID,RequestParameterText,ReportFormatValue,FileStream,RecRef))
+    END;
+
     LOCAL PROCEDURE IsWordLayout@88(ReportID@1000 : Integer;CustomReportLayoutCode@1001 : Code[20]) : Boolean;
     VAR
       CustomReportLayout@1002 : Record 9650;
@@ -852,6 +884,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsWebClient@18() : Boolean;
     BEGIN
       IF TestModeWebClient THEN
@@ -859,6 +892,7 @@
       EXIT(FileManagement.IsWebClient);
     END;
 
+    [External]
     PROCEDURE SetOutputFileBaseName@20(FileBaseName@1000 : Text);
     BEGIN
       // Sets a text base name for the output files:
@@ -866,7 +900,6 @@
       OutputFileBaseName := FileBaseName;
     END;
 
-    [Normal]
     PROCEDURE SetTestMode@35(TestMode@1000 : Boolean);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -906,6 +939,7 @@
       EXIT(ReadBoolean);
     END;
 
+    [External]
     PROCEDURE SetTestModeWebClient@38(TestModeSpoofWebClient@1000 : Boolean);
     BEGIN
       TestModeWebClient := TestModeSpoofWebClient;
@@ -935,6 +969,7 @@
       EXIT(''); // We haven't found any custom report layouts
     END;
 
+    [Internal]
     PROCEDURE InitializeData@49(ReportSelectionUsage@1005 : Integer;VAR DataRecordRef@1004 : RecordRef;SourceJoinFieldName@1003 : Text;DataRecordJoinTable@1002 : Integer;IteratorTableFieldName@1001 : Text;DataItemTableSameAsIterator@1000 : Boolean);
     BEGIN
       // Initialize parameters and request pages, but do not run the reports yet
@@ -1180,6 +1215,9 @@
       ObjectOptions@1002 : Record 2000000196;
       OutStr@1003 : OutStream;
     BEGIN
+      IF NOT IsObjectOptionsInsertDeleteAllowed THEN
+        EXIT;
+
       IF XMLText = '' THEN
         EXIT;
 
@@ -1197,6 +1235,40 @@
         OutStr.WRITETEXT(XMLText);
         INSERT;
       END;
+    END;
+
+    [EventSubscriber(Codeunit,9651,OnBeforeMergeDocument)]
+    LOCAL PROCEDURE VerifyXmlContainsDatasetOnBeforeMergeDocument@47(ReportID@1000 : Integer;ReportAction@1002 : 'SaveAsPdf,SaveAsWord,SaveAsExcel,Preview,Print,SaveAsHtml';InStrXmlData@1003 : InStream;PrinterName@1004 : Text;OutStream@1005 : OutStream;VAR Handled@1006 : Boolean;IsFileNameBlank@1009 : Boolean);
+    VAR
+      DocumentReportMgt@1010 : Codeunit 9651;
+      CancelVerification@1001 : Boolean;
+    BEGIN
+      OnBeforeVerifyXmlContainsDataset(CancelVerification);
+      IF CancelVerification THEN
+        EXIT;
+
+      WordOutputXmlHasData := DocumentReportMgt.IsStreamHasDataset(InStrXmlData);
+
+      WorkOutputXmlHasDataVerified := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVerifyXmlContainsDataset@57(VAR CancelVerification@1000 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE IsObjectOptionsInsertDeleteAllowed@58() : Boolean;
+    VAR
+      ObjectOptions@1000 : Record 2000000196;
+      User@1001 : Record 2000000120;
+    BEGIN
+      IF NOT ObjectOptions.WRITEPERMISSION THEN
+        EXIT(FALSE);
+
+      IF NOT User.GET(USERSECURITYID) THEN
+        EXIT(TRUE);
+
+      EXIT(User."License Type" <> User."License Type"::"Limited User");
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -322,7 +322,7 @@
                                  ENU=Create Vendor Payments];
                       ToolTipML=[DEU=Öffnet Kreditorenposten für alle Kreditoren mit Rechnungen, die noch nicht bezahlt wurden.;
                                  ENU=Opens vendor ledger entries for all vendors with invoices that have not been paid yet.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 29;
                       RunPageView=WHERE(Document Type=FILTER(Invoice),
                                         Remaining Amount=FILTER(<0),

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       FileFilterExtensionTxt@1004 : TextConst '@@@={Locked};DEU=txt,csv;ENU=txt,csv';
       ProcessingSetupErr@1003 : TextConst 'DEU=Sie müssen einen Lese-/Schreibe-XMLport oder eine Lese-/Schreibe-Codeunit angeben.;ENU=You must specify either a reading/writing XMLport or a reading/writing codeunit.';
 
+    [Internal]
     PROCEDURE SelectAndImportPayrollDataToGL@2(VAR GenJournalLine@1000 : Record 81;DataExchDefCode@1001 : Code[20]);
     VAR
       TempBlob@1002 : Record 99008535;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,8 @@
     SourceTableView=WHERE(Document Type=FILTER(Blanket Order));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Genehmigung anfordern;
-                                ENU=New,Process,Report,Approve,Request Approval];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Genehmigung anfordern,Drucken/Senden,Freigeben,Auftrag;
+                                ENU=New,Process,Report,Approve,Request Approval,Print/Send,Release,Order];
     OnOpenPage=BEGIN
                  IF UserMgt.GetSalesFilter <> '' THEN BEGIN
                    FILTERGROUP(2);
@@ -74,8 +74,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category8;
                       OnAction=VAR
                                  Handled@1000 : Boolean;
                                BEGIN
@@ -95,7 +96,9 @@
                       ApplicationArea=#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category8 }
       { 63      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -106,7 +109,9 @@
                       RunPageLink=Document Type=CONST(Blanket Order),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category8 }
       { 115     ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -115,8 +120,11 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Enabled="No." <> '';
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category8;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -129,7 +137,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category8;
                       OnAction=VAR
                                  WorkflowsEntriesBuffer@1000 : Record 832;
                                BEGIN
@@ -145,7 +155,7 @@
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=Attach;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category8;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1000 : Page 1173;
                                  RecRef@1001 : RecordRef;
@@ -172,6 +182,7 @@
                       PromotedIsBig=Yes;
                       Image=Approve;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -190,6 +201,7 @@
                       PromotedIsBig=Yes;
                       Image=Reject;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -207,6 +219,7 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=Delegate;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -224,6 +237,7 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=ViewComments;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -286,7 +300,11 @@
                       ToolTipML=[DEU=Gibt den Beleg für die nächste Stufe der Verarbeitung frei. Wenn ein Beleg freigegeben wird, wird er in alle Verfügbarkeitsberechnungen ab dem erwarteten Eingangsdatum der Artikel einbezogen. Sie müssen den Beleg erneut öffnen, bevor Sie an Ihm Änderungen vornehmen können.;
                                  ENU=Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ReleaseDoc;
+                      PromotedCategory=Category7;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ReleaseSalesDoc@1000 : Codeunit 414;
                                BEGIN
@@ -303,7 +321,8 @@
                       Promoted=Yes;
                       Enabled=Status <> Status::Open;
                       Image=ReOpen;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ReleaseSalesDoc@1001 : Codeunit 414;
                                BEGIN
@@ -318,6 +337,7 @@
                                  ENU=Convert the blanket sales order to a sales order.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=MakeOrder;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -337,7 +357,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  DocPrint.PrintSalesHeader(Rec);
                                END;
@@ -357,7 +377,6 @@
                       PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -374,10 +393,8 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=CanCancelApprovalForRecord;
-                      PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -400,7 +417,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=DocNoVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -450,7 +467,8 @@
                            ENU=Specifies the customer's address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Sell-to Address";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 83  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -459,7 +477,8 @@
                            ENU=Specifies an additional part of the customer's address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Sell-to Address 2";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 72  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -468,7 +487,8 @@
                            ENU=Specifies the postal code of the customer's address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Sell-to Post Code";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 86  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -477,7 +497,8 @@
                            ENU=Specifies the city of the customer's address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Sell-to City";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 125 ;3   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
@@ -532,6 +553,13 @@
                            ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
                 ApplicationArea=#Suite;
                 SourceExpr="External Document No." }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Referenz des Debitors an. Der Inhalt dieses Feldes wird auf Verkaufsbelege gedruckt.;
+                           ENU=Specifies the customer's reference. The content will be printed on sales documents.];
+                ApplicationArea=#Suite;
+                SourceExpr="Your Reference";
+                Importance=Additional }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Verkäufers an, der dem Debitor zugewiesen wird.;
@@ -766,7 +794,8 @@
                            ENU=Specifies the address that products on the sales document will be shipped to. By default, the field is filled with the value in the Address field on the customer card or with the value in the Address field in the Ship-to Address window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Ship-to Address";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 42  ;5   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -775,7 +804,8 @@
                            ENU=Specifies an additional part of the shipping address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Ship-to Address 2";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 97  ;5   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
@@ -784,7 +814,8 @@
                            ENU=Specifies the postal code of the shipping address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Ship-to Post Code";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 44  ;5   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -793,7 +824,8 @@
                            ENU=Specifies the city of the shipping address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Ship-to City";
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 29  ;5   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -803,7 +835,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Ship-to Country/Region Code";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 46  ;4   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -908,7 +941,8 @@
                 SourceExpr="Bill-to Address";
                 Importance=Additional;
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                QuickEntry=FALSE }
 
     { 22  ;4   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -919,7 +953,8 @@
                 SourceExpr="Bill-to Address 2";
                 Importance=Additional;
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                QuickEntry=FALSE }
 
     { 89  ;4   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -930,7 +965,8 @@
                 SourceExpr="Bill-to Post Code";
                 Importance=Additional;
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                QuickEntry=FALSE }
 
     { 24  ;4   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -941,7 +977,8 @@
                 SourceExpr="Bill-to City";
                 Importance=Additional;
                 Enabled="Bill-to Customer No." <> "Sell-to Customer No.";
-                Editable="Bill-to Customer No." <> "Sell-to Customer No." }
+                Editable="Bill-to Customer No." <> "Sell-to Customer No.";
+                QuickEntry=FALSE }
 
     { 127 ;4   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
@@ -1069,11 +1106,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 

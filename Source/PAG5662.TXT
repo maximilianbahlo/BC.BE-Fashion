@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,9 +42,9 @@
                                  ENU=View the data overview according to the selected filters and options.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1097 : Page 9277;
                                BEGIN
@@ -64,6 +64,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Previous);
                                END;
@@ -75,9 +76,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Next);
                                END;
@@ -158,6 +159,7 @@
       NoOfColumns@1006 : Integer;
       SetWanted@1011 : 'Initial,Previous,Same,Next';
 
+    [External]
     PROCEDURE SetStartFilter@1(SearchString@1001 : Code[10]);
     VAR
       PeriodFormMgt@1000 : Codeunit 359;

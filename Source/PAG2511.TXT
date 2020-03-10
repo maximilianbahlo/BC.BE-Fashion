@@ -2,19 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Erweiterungseinstellungen;
                ENU=Extension Settings];
-    ApplicationArea=#Basic,#Suite;
     SourceTable=Table2000000201;
     DataCaptionExpr=AppName;
     PageType=Card;
-    UsageCategory=Administration;
     OnOpenPage=BEGIN
                  IF GETFILTER("App ID") = '' THEN
                    EXIT;
@@ -72,7 +70,7 @@
                 Name=AppPublisher;
                 CaptionML=[DEU=Herausgeber;
                            ENU=Publisher];
-                ToolTipML=[DEU=Gibt den Herausgebers der Erweiterung an.;
+                ToolTipML=[DEU=Gibt den Herausgeber der Erweiterung an.;
                            ENU=Specifies the publisher of the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppPublisher;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -940,7 +940,7 @@
     { 157 ;   ;FiscalYearFormatPrefix;Option      ;InitValue=[ ];
                                                    ExternalName=fiscalyearformatprefix;
                                                    ExternalType=Picklist;
-                                                   OptionOrdinalValues=[-1;1;2];
+                                                   OptionOrdinalValues=[-1;1];
                                                    CaptionML=[DEU=Prefix for Fiscal Year;
                                                               ENU=Prefix for Fiscal Year];
                                                    OptionCaptionML=[DEU=" ,FY";
@@ -950,7 +950,7 @@
     { 158 ;   ;FiscalYearFormatSuffix;Option      ;InitValue=[ ];
                                                    ExternalName=fiscalyearformatsuffix;
                                                    ExternalType=Picklist;
-                                                   OptionOrdinalValues=[-1;1;2;3];
+                                                   OptionOrdinalValues=[-1;1;2];
                                                    CaptionML=[DEU=Suffix for Fiscal Year;
                                                               ENU=Suffix for Fiscal Year];
                                                    OptionCaptionML=[DEU=" ,FY, Fiscal Year";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,22 +13,20 @@
     ApplicationArea=#Basic,#Suite;
     EnableHyperlinks=Yes;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Debitorensaldo,Zahlungsfälligkeitsdatum;
+                             ENU=customer balance,payment due];
   }
   DATASET
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Cust. Ledger Entry"."Remaining Amt. (LCY)");
-                             END;
-
                ReqFilterFields=No.,Customer Posting Group,Currency Filter,Payment Terms Code }
 
     { 3   ;1   ;Column  ;STRSUBSTNO_Text000_FORMAT_EndDate_;
@@ -100,7 +98,6 @@
                                  SETRANGE("Due Date",0D,EndDate);
                                END ELSE
                                  SETRANGE("Due Date",0D,EndDate);
-                               CurrReport.CREATETOTALS("Remaining Amount","Remaining Amt. (LCY)");
                                Counter := 0;
                              END;
 
@@ -291,6 +288,7 @@
       OverDueMonthsCaptionLbl@7013 : TextConst 'DEU=Monate - Fälligkeit;ENU=Months Due';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(SetEndDate@1000 : Date;SetOnlyOpen@1002 : Boolean);
     BEGIN
       EndDate := SetEndDate;

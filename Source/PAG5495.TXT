@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
 
     OnAfterGetRecord=BEGIN
                        SetCalculatedFields;
-                       GraphMgtSalesOrderBuffer.RedistributeInvoiceDiscounts(Rec);
+                       IF HasWritePermission THEN
+                         GraphMgtSalesOrderBuffer.RedistributeInvoiceDiscounts(Rec);
                      END;
 
     OnNewRecord=BEGIN
@@ -518,6 +519,7 @@
       BlankGUID@1020 : GUID;
       DocumentDateSet@1027 : Boolean;
       DocumentDateVar@1026 : Date;
+      HasWritePermission@1016 : Boolean;
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -629,6 +631,8 @@
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
       IF NOT SalesHeader.READPERMISSION THEN
         ERROR(SalesOrderPermissionsErr);
+
+      HasWritePermission := SalesHeader.WRITEPERMISSION;
     END;
 
     LOCAL PROCEDURE UpdateDiscount@3();

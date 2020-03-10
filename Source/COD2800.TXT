@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       NativeEDMTypes.UpdateEDMTypes;
     END;
 
+    [External]
     PROCEDURE InsertNativeInvoicingWebServices@2(AllTenants@1000 : Boolean);
     BEGIN
       InsertNativeInvoicingODataWebService(PAGE::"Native - KPIs Entity",ApiPrefixTxt + 'KPIs',AllTenants);
@@ -74,6 +75,7 @@
         WebServiceManagement.CreateTenantWebService(DummyTenantWebService."Object Type"::Page,PageNumber,ServiceName,TRUE);
     END;
 
+    [External]
     PROCEDURE CreatePaymentRegistrationSetup@16();
     VAR
       PaymentRegistrationSetup@1000 : Record 980;
@@ -92,6 +94,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAPIPrefix@3() : Text;
     BEGIN
       EXIT(ApiPrefixTxt);

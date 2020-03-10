@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetTableName@1(DataItem@1001 : Integer) : Text;
     VAR
       AllObjWithCaption@1000 : Record 2000000058;
@@ -60,6 +61,7 @@
         EXIT(AllObjWithCaption."Object Caption");
     END;
 
+    [External]
     PROCEDURE CreateFromTemp@2(VAR TempTenantWebServiceColumns@1000 : TEMPORARY Record 6711;TenantWebServiceRecordId@1001 : RecordID);
     BEGIN
       IF TempTenantWebServiceColumns.FINDSET THEN BEGIN

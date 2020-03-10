@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
                                                               ENU=No. of Periods];
                                                    NotBlank=Yes;
                                                    BlankZero=Yes }
-    { 13  ;   ;Schedule Description;Text50        ;CaptionML=[DEU=Schemabeschreibung;
+    { 13  ;   ;Schedule Description;Text100       ;CaptionML=[DEU=Schemabeschreibung;
                                                               ENU=Schedule Description] }
     { 14  ;   ;Initial Amount to Defer;Decimal    ;CaptionML=[DEU=Erster Abgrenzungsbetrag;
                                                               ENU=Initial Amount to Defer] }

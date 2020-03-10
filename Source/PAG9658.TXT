@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,14 +43,18 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Einkaufsbestellung;
-                                 ENU=Purchase Order];
+                OptionCaptionML=[DEU=Bestellung,Kreditorremisse,Kreditorremisse - Gebuchte Einträge;
+                                 ENU=Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Usage2;
                 OnValidate=BEGIN
                              CASE Usage2 OF
                                Usage2::"Purchase Order":
                                  Usage := Usage::"P.Order";
+                               Usage2::"Vendor Remittance":
+                                 Usage := Usage::"V.Remittance";
+                               Usage2::"Vendor Remittance - Posted Entries":
+                                 Usage := Usage::"P.V.Remit.";
                              END;
                            END;
                             }
@@ -155,7 +159,7 @@
   CODE
   {
     VAR
-      Usage2@1001 : 'Purchase Order';
+      Usage2@1001 : 'Purchase Order,Vendor Remittance,Vendor Remittance - Posted Entries';
       CouldNotFindCustomReportLayoutErr@1000 : TextConst '@@@=%1 Description of custom report layout;DEU=In der Beschreibung ist kein benutzerdefiniertes Berichtslayout mit %1 vorhanden.;ENU=There is no custom report layout with %1 in the description.';
 
     LOCAL PROCEDURE MapTableUsageValueToPageValue@1();
@@ -165,6 +169,10 @@
       CASE Usage OF
         CustomReportSelection.Usage::"P.Order":
           Usage2 := Usage2::"Purchase Order";
+        CustomReportSelection.Usage::"V.Remittance":
+          Usage2 := Usage2::"Vendor Remittance";
+        CustomReportSelection.Usage::"P.V.Remit.":
+          Usage2 := Usage2::"Vendor Remittance - Posted Entries";
       END;
     END;
 

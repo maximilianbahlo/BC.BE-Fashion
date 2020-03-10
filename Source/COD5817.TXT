@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -132,6 +132,7 @@
 
     LOCAL PROCEDURE TestAllTransactions@13(UndoType@1004 : Integer;UndoID@1006 : Code[20];UndoLineNo@1005 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     BEGIN
+      OnBeforeTestAllTransactions(UndoType,UndoID,UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo);
       IF NOT TestPostedWhseReceiptLine(
            UndoType,UndoID,UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo)
       THEN BEGIN
@@ -189,7 +190,13 @@
     VAR
       WarehouseEntry@1007 : Record 7312;
       Location@1001 : Record 14;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestWarehouseEntry(UndoLineNo,PostedWhseReceiptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WarehouseEntry DO BEGIN
         IF PostedWhseReceiptLine."Location Code" = '' THEN
           EXIT;
@@ -215,11 +222,7 @@
       QtyAvailToTake@1004 : Decimal;
     BEGIN
       WITH WhseEntry DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT FINDFIRST THEN
           EXIT;
 
@@ -283,13 +286,15 @@
     LOCAL PROCEDURE TestWarehouseActivityLine@1(UndoType@1002 : Integer;UndoLineNo@1001 : Integer;SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       WarehouseActivityLine@1011 : Record 5767;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestWarehouseActivityLine(UndoType,UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WarehouseActivityLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,-1,TRUE);
         IF NOT ISEMPTY THEN BEGIN
           IF UndoType = DATABASE::"Assembly Line" THEN
             ERROR(Text002,UndoLineNo);
@@ -301,13 +306,15 @@
     LOCAL PROCEDURE TestRgstrdWhseActivityLine@2(UndoLineNo@1001 : Integer;SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       RegisteredWhseActivityLine@1010 : Record 5773;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestRgstrdWhseActivityLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH RegisteredWhseActivityLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,-1,TRUE);
         SETRANGE("Activity Type","Activity Type"::"Put-away");
         IF NOT ISEMPTY THEN
           ERROR(Text002,UndoLineNo);
@@ -317,13 +324,15 @@
     LOCAL PROCEDURE TestWarehouseReceiptLine@6(UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       WarehouseReceiptLine@1006 : Record 7317;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestWarehouseReceiptLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WarehouseReceiptLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text005,UndoLineNo);
       END;
@@ -332,13 +341,15 @@
     LOCAL PROCEDURE TestWarehouseShipmentLine@8(UndoLineNo@1005 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       WarehouseShipmentLine@1004 : Record 7321;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestWarehouseShipmentLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WarehouseShipmentLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text006,UndoLineNo);
       END;
@@ -347,13 +358,15 @@
     LOCAL PROCEDURE TestPostedWhseShipmentLine@9(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       PostedWhseShipmentLine@1003 : Record 7323;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestPostedWhseShipmentLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PostedWhseShipmentLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           IF NOT CONFIRM(Text007,TRUE,UndoLineNo) THEN
             ERROR('');
@@ -363,13 +376,15 @@
     LOCAL PROCEDURE TestWhseWorksheetLine@10(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       WhseWorksheetLine@1002 : Record 7326;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestWhseWorksheetLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseWorksheetLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text008,UndoLineNo);
       END;
@@ -378,13 +393,15 @@
     LOCAL PROCEDURE TestPostedInvtPutAwayLine@11(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1000 : Integer);
     VAR
       PostedInvtPutAwayLine@1001 : Record 7341;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestPostedInvtPutAwayLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PostedInvtPutAwayLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text009,UndoLineNo);
       END;
@@ -393,13 +410,15 @@
     LOCAL PROCEDURE TestPostedInvtPickLine@12(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer);
     VAR
       PostedInvtPickLine@1000 : Record 7343;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestPostedInvtPickLine(UndoLineNo,SourceType,SourceSubtype,SourceID,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PostedInvtPickLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         IF NOT ISEMPTY THEN
           ERROR(Text010,UndoLineNo);
       END;
@@ -617,6 +636,7 @@
                 "Qty. to Receive" := 0
               ELSE
                 InitQtyToShip;
+              UpdateWithWarehouseReceive;
             END;
           "Document Type"::Order:
             BEGIN
@@ -627,6 +647,7 @@
                 "Qty. to Receive" := 0
               ELSE
                 InitQtyToReceive;
+              UpdateWithWarehouseReceive;
             END;
           ELSE
             FIELDERROR("Document Type");
@@ -660,6 +681,7 @@
                 "Qty. to Ship" := 0
               ELSE
                 InitQtyToReceive;
+              UpdateWithWarehouseShip;
             END;
           "Document Type"::Order:
             BEGIN
@@ -670,6 +692,7 @@
                 "Qty. to Ship" := 0
               ELSE
                 InitQtyToShip;
+              UpdateWithWarehouseShip;
             END;
           ELSE
             FIELDERROR("Document Type");
@@ -713,6 +736,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateServLineCnsm@29(VAR ServLine@1000 : Record 5902;UndoQty@1005 : Decimal;UndoQtyBase@1008 : Decimal;VAR TempUndoneItemLedgEntry@1001 : TEMPORARY Record 32);
     VAR
       ServHeader@1002 : Record 5900;
@@ -865,6 +889,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReapplyJobConsumption@34(ItemRcptEntryNo@1002 : Integer);
     VAR
       ItemApplnEntry@1001 : Record 339;
@@ -877,6 +902,7 @@
       ItemJnlPostLine.ReApply(ItemLedgEntry,ItemApplnEntry."Outbound Item Entry No.");
     END;
 
+    [External]
     PROCEDURE FindItemReceiptApplication@37(VAR ItemApplnEntry@1000 : Record 339;ItemRcptEntryNo@1001 : Integer);
     BEGIN
       ItemApplnEntry.RESET;
@@ -885,6 +911,7 @@
       ItemApplnEntry.FINDFIRST;
     END;
 
+    [External]
     PROCEDURE FindItemShipmentApplication@42(VAR ItemApplnEntry@1001 : Record 339;ItemShipmentEntryNo@1000 : Integer);
     BEGIN
       ItemApplnEntry.RESET;
@@ -909,6 +936,56 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostItemJnlLine@39(VAR ItemJournalLine@1000 : Record 83;TempApplyToItemLedgEntry@1001 : TEMPORARY Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestAllTransactions@45(UndoType@1006 : Integer;UndoID@1005 : Code[20];UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestPostedInvtPickLine@49(UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestPostedInvtPutAwayLine@55(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestPostedWhseShipmentLine@48(UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestRgstrdWhseActivityLine@47(UndoLineNo@1004 : Integer;SourceType@1003 : Integer;SourceSubtype@1002 : Integer;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestWarehouseActivityLine@51(UndoType@1006 : Option;UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestWarehouseEntry@46(UndoLineNo@1001 : Integer;VAR PostedWhseReceiptLine@1000 : Record 7319;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestWarehouseReceiptLine@52(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestWarehouseShipmentLine@53(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestWhseWorksheetLine@54(UndoLineNo@1005 : Integer;SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 

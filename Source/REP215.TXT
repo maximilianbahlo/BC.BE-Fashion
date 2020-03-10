@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -340,7 +340,6 @@
                                  CurrReport.BREAK;
                                SalesLineArchTmp.SETRANGE("Line No.",0,SalesLineArchTmp."Line No.");
                                SETRANGE(Number,1,SalesLineArchTmp.COUNT);
-                               CurrReport.CREATETOTALS(SalesLineArchTmp."Line Amount",SalesLineArchTmp."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -404,6 +403,9 @@
                SourceExpr=FORMAT("Sales Line Archive"."Allow Invoice Disc.") }
 
     { 168 ;4   ;Column  ;SalesLineNo         ;
+               SourceExpr="Sales Line Archive"."Line No." }
+
+    { 172 ;4   ;Column  ;SalesLineNoText     ;
                SourceExpr=FORMAT("Sales Line Archive"."Line No.") }
 
     { 169 ;4   ;Column  ;RoundLoopBody4Visibility;
@@ -586,9 +588,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -750,7 +749,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text008 + Text009
@@ -968,9 +968,9 @@
       CurrExchRate@1060 : Record 330;
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1020 : Codeunit 368;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       SalesPersonText@1024 : Text[30];
       VATNoText@1025 : Text[80];
       ReferenceText@1026 : Text[80];
@@ -1353,6 +1353,9 @@
         </Field>
         <Field Name="SalesLineNo">
           <DataField>SalesLineNo</DataField>
+        </Field>
+        <Field Name="SalesLineNoText">
+          <DataField>SalesLineNoText</DataField>
         </Field>
         <Field Name="RoundLoopBody4Visibility">
           <DataField>RoundLoopBody4Visibility</DataField>
@@ -8110,7 +8113,7 @@
                               <DataSetName>DataSet_Result</DataSetName>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=Fields!SalesLineNo.Value</FilterExpression>
+                                  <FilterExpression>=Fields!SalesLineNoText.Value</FilterExpression>
                                   <Operator>GreaterThan</Operator>
                                   <FilterValues>
                                     <FilterValue>""</FilterValue>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,8 +60,8 @@
     VAR
       Workflow@1002 : Record 1501;
       WorkflowRule@1011 : Record 1524;
-      WorkflowInstance@1006 : Query 1501;
-      WorkflowInstance2@1004 : Query 1501;
+      WorkflowStepInstanceLoop@1004 : Record 1504;
+      WorkflowStepInstance2@1006 : Record 1504;
       RecRef@1005 : RecordRef;
       xRecRef@1010 : RecordRef;
       ActiveStepInstanceFound@1003 : Boolean;
@@ -69,28 +69,37 @@
       RecRef.GETTABLE(Variant);
       xRecRef.GETTABLE(xVariant);
 
-      WorkflowInstance.SETRANGE(Table_ID,RecRef.NUMBER);
-      WorkflowInstance.SETRANGE(Type,WorkflowInstance.Type::"Event");
-      WorkflowInstance.SETRANGE(Status,WorkflowInstance.Status::Active);
-      WorkflowInstance.SETRANGE(Function_Name,FunctionName);
-      WorkflowInstance.OPEN;
-
-      WHILE WorkflowInstance.READ DO BEGIN
-        WorkflowInstance2.SETRANGE(Step_ID,WorkflowInstance.Previous_Workflow_Step_ID);
-        WorkflowInstance2.SETRANGE(Instance_ID,WorkflowInstance.Instance_ID);
-        WorkflowInstance2.SETRANGE(Record_ID,RecRef.RECORDID);
-        WorkflowInstance2.SETRANGE(Code,WorkflowInstance.Code);
-        WorkflowInstance2.SETFILTER(Status,'%1|%2',WorkflowInstance.Status::Completed,WorkflowInstance.Status::Processing);
-        WorkflowInstance2.OPEN;
-
-        IF WorkflowInstance2.READ THEN BEGIN
-          ActiveStepInstanceFound := TRUE;
-          IF WorkflowStepInstance.GET(WorkflowInstance.Instance_ID,WorkflowInstance.Code,WorkflowInstance.Step_ID) THEN BEGIN
-            WorkflowStepInstance.FindWorkflowRules(WorkflowRule);
-            IF EvaluateCondition(RecRef,xRecRef,WorkflowStepInstance.Argument,WorkflowRule) THEN
-              EXIT(TRUE);
-          END;
+      IF NOT StartWorkflow THEN BEGIN
+        Workflow.SETRANGE(Enabled,TRUE);
+        IF Workflow.ISEMPTY THEN BEGIN
+          WorkflowStepInstanceLoop.SETRANGE(Type,WorkflowStepInstanceLoop.Type::"Event");
+          WorkflowStepInstanceLoop.SETRANGE(Status,WorkflowStepInstanceLoop.Status::Active);
+          WorkflowStepInstanceLoop.SETRANGE("Function Name",FunctionName);
+          IF WorkflowStepInstanceLoop.ISEMPTY THEN
+            EXIT(FALSE);
         END;
+      END;
+      WITH WorkflowStepInstanceLoop DO BEGIN
+        RESET;
+        SETRANGE(Type,Type::"Event");
+        SETRANGE(Status,Status::Active);
+        SETRANGE("Function Name",FunctionName);
+        SETCURRENTKEY("Sequence No.");
+
+        IF FINDSET THEN
+          REPEAT
+            IF WorkflowStepInstance2.GET(ID,"Workflow Code","Previous Workflow Step ID") THEN
+              IF (FORMAT(WorkflowStepInstance2."Record ID") = FORMAT(RecRef.RECORDID)) AND
+                 (WorkflowStepInstance2.Status IN [WorkflowStepInstance2.Status::Completed,WorkflowStepInstance2.Status::Processing])
+              THEN BEGIN
+                ActiveStepInstanceFound := TRUE;
+                IF WorkflowStepInstance.GET(ID,"Workflow Code","Workflow Step ID") THEN BEGIN
+                  WorkflowStepInstance.FindWorkflowRules(WorkflowRule);
+                  IF EvaluateCondition(RecRef,xRecRef,WorkflowStepInstance.Argument,WorkflowRule) THEN
+                    EXIT(TRUE);
+                END;
+              END;
+          UNTIL NEXT = 0;
       END;
 
       // If the execution reaches inside this IF, it means that
@@ -153,23 +162,33 @@
     VAR
       WorkflowStep@1003 : Record 1502;
       WorkflowRule@1004 : Record 1524;
-      WorkflowDefinition@1005 : Query 1502;
+      WorkflowEvent@1007 : Record 1520;
     BEGIN
-      WorkflowDefinition.SETRANGE(Table_ID,RecRef.NUMBER);
-      WorkflowDefinition.SETRANGE(Entry_Point,TRUE);
-      WorkflowDefinition.SETRANGE(Enabled,TRUE);
-      WorkflowDefinition.SETRANGE(Type,WorkflowDefinition.Type::"Event");
-      WorkflowDefinition.SETRANGE(Function_Name,FunctionName);
-      WorkflowDefinition.OPEN;
-      WHILE WorkflowDefinition.READ DO BEGIN
-        WorkflowStep.GET(WorkflowDefinition.Code,WorkflowDefinition.ID);
-        WorkflowStep.FindWorkflowRules(WorkflowRule);
-        IF EvaluateCondition(RecRef,xRecRef,WorkflowDefinition.Argument,WorkflowRule) THEN BEGIN
-          Workflow.GET(WorkflowDefinition.Code);
-          EXIT(TRUE);
-        END;
-      END;
+      Workflow.SETRANGE(Enabled,TRUE);
+      IF Workflow.ISEMPTY THEN
+        EXIT(FALSE);
 
+      WorkflowEvent.SETRANGE("Table ID",RecRef.NUMBER);
+      WorkflowEvent.SETRANGE("Function Name",FunctionName);
+
+      IF WorkflowEvent.ISEMPTY THEN
+        EXIT(FALSE);
+
+      WorkflowStep.SETRANGE("Function Name",FunctionName);
+      WorkflowStep.SETRANGE("Entry Point",TRUE);
+      WorkflowStep.SETRANGE(Type,WorkflowStep.Type::"Event");
+      IF WorkflowStep.FINDSET THEN
+        REPEAT
+          IF Workflow.GET(WorkflowStep."Workflow Code") THEN
+            IF Workflow.Enabled THEN BEGIN
+              WorkflowStep.FindWorkflowRules(WorkflowRule);
+              IF EvaluateCondition(RecRef,xRecRef,WorkflowStep.Argument,WorkflowRule) THEN BEGIN
+                Workflow.GET(Workflow.Code);
+                EXIT(TRUE);
+              END;
+            END;
+        UNTIL WorkflowStep.NEXT = 0;
+      CLEAR(Workflow);
       EXIT(FALSE);
     END;
 
@@ -206,21 +225,18 @@
     LOCAL PROCEDURE FindMatchingWorkflowStepInstance@9(RecRef@1000 : RecordRef;xRecRef@1003 : RecordRef;VAR WorkflowStepInstance@1001 : Record 1504;FunctionName@1007 : Code[128]) : Boolean;
     VAR
       WorkflowRule@1004 : Record 1524;
-      WorkflowInstance@1002 : Query 1501;
     BEGIN
-      WorkflowInstance.SETRANGE(Table_ID,RecRef.NUMBER);
-      WorkflowInstance.SETFILTER(Status,'%1|%2',WorkflowInstance.Status::Active,WorkflowInstance.Status::Processing);
-      WorkflowInstance.SETRANGE(Type,WorkflowInstance.Type::"Event");
-      WorkflowInstance.SETRANGE(Function_Name,FunctionName);
-      WorkflowInstance.OPEN;
-      WHILE WorkflowInstance.READ DO BEGIN
-        WorkflowStepInstance.GET(WorkflowInstance.Instance_ID,WorkflowInstance.Code,WorkflowInstance.Step_ID);
-        WorkflowStepInstance.FindWorkflowRules(WorkflowRule);
-        IF WorkflowStepInstance.MatchesRecordValues(RecRef) THEN
-          IF EvaluateCondition(RecRef,xRecRef,WorkflowStepInstance.Argument,WorkflowRule) THEN
-            EXIT(TRUE);
+      WorkflowStepInstance.SETRANGE("Function Name",FunctionName);
+      WorkflowStepInstance.SETRANGE(Type,WorkflowStepInstance.Type::"Event");
+      WorkflowStepInstance.SETFILTER(Status,'%1|%2',WorkflowStepInstance.Status::Active,WorkflowStepInstance.Status::Processing);
+      IF WorkflowStepInstance.FINDSET THEN BEGIN
+        REPEAT
+          WorkflowStepInstance.FindWorkflowRules(WorkflowRule);
+          IF WorkflowStepInstance.MatchesRecordValues(RecRef) THEN
+            IF EvaluateCondition(RecRef,xRecRef,WorkflowStepInstance.Argument,WorkflowRule) THEN
+              EXIT(TRUE);
+        UNTIL WorkflowStepInstance.NEXT = 0;
       END;
-
       EXIT(FALSE);
     END;
 
@@ -399,7 +415,7 @@
     [External]
     PROCEDURE HandleEvent@20(FunctionName@1001 : Code[128];Variant@1000 : Variant);
     BEGIN
-      HandleEventWithxRec(FunctionName,Variant,Variant)
+      HandleEventWithxRec(FunctionName,Variant,Variant);
     END;
 
     [External]
@@ -407,7 +423,13 @@
     VAR
       ActionableWorkflowStepInstance@1002 : Record 1504;
       RecRef@1004 : RecordRef;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeHandleEventWithxRec(FunctionName,Variant,xVariant,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       RecRef.GETTABLE(Variant);
       IF RecRef.ISTEMPORARY THEN
         EXIT;
@@ -702,6 +724,23 @@
     END;
 
     [External]
+    PROCEDURE ClearSupportedCombinations@38(FunctionName@1001 : Code[128];WFEventResponseCombinationType@1002 : 'Event,Response');
+    VAR
+      WFEventResponseCombination@1000 : Record 1509;
+    BEGIN
+      WFEventResponseCombination.SETRANGE(Type,WFEventResponseCombinationType);
+      WFEventResponseCombination.SETRANGE("Function Name",FunctionName);
+      IF NOT WFEventResponseCombination.ISEMPTY THEN
+        WFEventResponseCombination.DELETEALL(TRUE);
+
+      WFEventResponseCombination.RESET;
+      WFEventResponseCombination.SETRANGE("Predecessor Type",WFEventResponseCombinationType);
+      WFEventResponseCombination.SETRANGE("Predecessor Function Name",FunctionName);
+      IF NOT WFEventResponseCombination.ISEMPTY THEN
+        WFEventResponseCombination.DELETEALL(TRUE);
+    END;
+
+    [External]
     PROCEDURE GetWebhookClientLink@37(ClientId@1000 : GUID;ClientType@1001 : Text) : Text;
     VAR
       FlowServiceMgt@1002 : Codeunit 6400;
@@ -713,6 +752,11 @@
         END;
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleEventWithxRec@39(FunctionName@1002 : Code[128];Variant@1001 : Variant;xVariant@1000 : Variant;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

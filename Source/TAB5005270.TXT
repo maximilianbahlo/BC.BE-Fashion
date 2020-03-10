@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
     DataCaptionFields=No.,Name;
     OnInsert=BEGIN
                PurchSetup.GET;
+               OnBeforeInsert(Rec);
                IF "No." = '' THEN BEGIN
                  PurchSetup.TESTFIELD("Delivery Reminder Nos.");
                  PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
@@ -90,11 +91,11 @@
 
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -117,7 +118,7 @@
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code];
                                                    Editable=No }
-    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -154,7 +155,7 @@
 
                                                    CaptionML=[DEU=Mahnstufe;
                                                               ENU=Reminder Level] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Delivery Reminder Comment Line" WHERE (Document Type=CONST(Delivery Reminder),
@@ -180,14 +181,20 @@
                                                                 TESTFIELD("Issuing No.",'');
                                                               END;
 
-                                                   OnLookup=BEGIN
+                                                   OnLookup=VAR
+                                                              IsHandled@1140000 : Boolean;
+                                                            BEGIN
                                                               WITH DeliveryReminderHeader DO BEGIN
                                                                 DeliveryReminderHeader := Rec;
                                                                 PurchSetup.GET;
-                                                                PurchSetup.TESTFIELD("Delivery Reminder Nos.");
-                                                                PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
-                                                                IF NoSeriesMgt.LookupSeries(PurchSetup."Issued Delivery Reminder Nos.","Issuing No. Series") THEN
-                                                                  VALIDATE("Issuing No. Series");
+                                                                IsHandled := FALSE;
+                                                                OnBeforeLookupIssuingNoSeries(Rec,IsHandled);
+                                                                IF NOT IsHandled THEN BEGIN
+                                                                  PurchSetup.TESTFIELD("Delivery Reminder Nos.");
+                                                                  PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
+                                                                  IF NoSeriesMgt.LookupSeries(PurchSetup."Issued Delivery Reminder Nos.","Issuing No. Series") THEN
+                                                                    VALIDATE("Issuing No. Series");
+                                                                END;
                                                                 Rec := DeliveryReminderHeader;
                                                               END;
                                                             END;
@@ -223,22 +230,29 @@
       NoSeriesMgt@1140013 : Codeunit 396;
 
     PROCEDURE AssistEdit@1140000(OldReminderHeader@1140000 : Record 5005270) : Boolean;
+    VAR
+      IsHandled@1140001 : Boolean;
     BEGIN
       WITH DeliveryReminderHeader DO BEGIN
         DeliveryReminderHeader := Rec;
         PurchSetup.GET;
-        PurchSetup.TESTFIELD("Delivery Reminder Nos.");
-        PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
-        IF NoSeriesMgt.SelectSeries(
-             PurchSetup."Delivery Reminder Nos.",OldReminderHeader."No. Series","No. Series")
-        THEN BEGIN
-          PurchSetup.GET;
+        IsHandled := FALSE;
+        OnBeforeAssistEdit(DeliveryReminderHeader,OldReminderHeader,IsHandled);
+        IF NOT IsHandled THEN BEGIN
           PurchSetup.TESTFIELD("Delivery Reminder Nos.");
           PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
-          NoSeriesMgt.SetSeries("No.");
-          Rec := DeliveryReminderHeader;
+          IF NoSeriesMgt.SelectSeries(
+               PurchSetup."Delivery Reminder Nos.",OldReminderHeader."No. Series","No. Series")
+          THEN BEGIN
+            PurchSetup.GET;
+            PurchSetup.TESTFIELD("Delivery Reminder Nos.");
+            PurchSetup.TESTFIELD("Issued Delivery Reminder Nos.");
+            NoSeriesMgt.SetSeries("No.");
+            Rec := DeliveryReminderHeader;
+            EXIT(TRUE);
+          END;
+        END ELSE
           EXIT(TRUE);
-        END;
       END;
     END;
 
@@ -263,6 +277,21 @@
         DeliveryReminderLine.DELETEALL;
         MODIFY
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAssistEdit@1140005(VAR DeliveryReminderHeader@1140000 : Record 5005270;OldDeliveryReminderHeader@1140001 : Record 5005270;VAR IsHandled@1140002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsert@1140003(VAR DeliveryReminderHeader@1140000 : Record 5005270);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupIssuingNoSeries@1140006(VAR DeliveryReminderHeader@1140000 : Record 5005270;VAR IsHandled@1140001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

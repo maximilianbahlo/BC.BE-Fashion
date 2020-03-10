@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -566,7 +566,7 @@
             -"Qty. Shipped Not Invoiced");
     END;
 
-    LOCAL PROCEDURE CreateTSLineFromDocLine@25(TableID@1016 : Integer;ResourceNo@1000 : Code[20];PostingDate@1001 : Date;DocumentNo@1002 : Code[20];OrderNo@1008 : Code[20];OrderLineNo@1003 : Integer;WorkTypeCode@1004 : Code[10];Chargbl@1013 : Boolean;Desc@1005 : Text[50];Quantity@1006 : Decimal);
+    LOCAL PROCEDURE CreateTSLineFromDocLine@25(TableID@1016 : Integer;ResourceNo@1000 : Code[20];PostingDate@1001 : Date;DocumentNo@1002 : Code[20];OrderNo@1008 : Code[20];OrderLineNo@1003 : Integer;WorkTypeCode@1004 : Code[10];Chargbl@1013 : Boolean;Desc@1005 : Text[100];Quantity@1006 : Decimal);
     VAR
       Resource@1012 : Record 156;
       TimeSheetHeader@1011 : Record 950;
@@ -649,7 +649,7 @@
     END;
 
     [External]
-    PROCEDURE CreateTSPostingEntry@7(TimeSheetDetail@1000 : Record 952;Qty@1001 : Decimal;PostingDate@1002 : Date;DocumentNo@1003 : Code[20];Desc@1005 : Text[50]);
+    PROCEDURE CreateTSPostingEntry@7(TimeSheetDetail@1000 : Record 952;Qty@1001 : Decimal;PostingDate@1002 : Date;DocumentNo@1003 : Code[20];Desc@1005 : Text[100]);
     VAR
       TimeSheetPostingEntry@1004 : Record 958;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
       CLEAR(TempCRMUomschedule);
     END;
 
+    [External]
     PROCEDURE GetDefaultNAVPriceListName@28() : Text[50];
     BEGIN
       EXIT(STRSUBSTNO(DefaultNAVPriceListNameTxt,PRODUCTNAME.SHORT));
@@ -84,6 +85,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateCRMPricelevelInCurrency@61(VAR CRMPricelevel@1001 : Record 5346;CurrencyCode@1000 : Code[10];NewExchangeRate@1005 : Decimal);
     VAR
       CRMOrganization@1002 : Record 5363;
@@ -121,6 +123,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateCRMProductpriceIfAbsent@66(CRMInvoicedetail@1000 : Record 5356);
     BEGIN
       IF NOT ISNULLGUID(CRMInvoicedetail.ProductId) THEN
@@ -160,6 +163,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindCRMDefaultPriceList@26(VAR CRMPricelevel@1000 : Record 5346);
     VAR
       CRMConnectionSetup@1003 : Record 5330;
@@ -183,6 +187,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindCRMPriceListByCurrencyCode@81(VAR CRMPricelevel@1000 : Record 5346;CurrencyCode@1001 : Code[10]) : Boolean;
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
@@ -198,6 +203,7 @@
       EXIT(FindCachedCRMPriceLevel(CRMPricelevel));
     END;
 
+    [External]
     PROCEDURE FindCRMProductPriceFromCRMInvoicedetail@62(CRMInvoicedetail@1000 : Record 5356) : Boolean;
     VAR
       CRMInvoice@1002 : Record 5355;
@@ -248,6 +254,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindNAVLocalCurrencyInCRM@20(VAR CRMTransactioncurrency@1000 : Record 5345) : GUID;
     VAR
       NAVLCYCode@1001 : Code[10];
@@ -261,6 +268,7 @@
       EXIT(CRMTransactioncurrency.TransactionCurrencyId);
     END;
 
+    [External]
     PROCEDURE GetBaseCurrencyPrecision@32() DecimalPrecision : Decimal;
     VAR
       CRMConnectionSetup@1000 : Record 5330;
@@ -285,6 +293,7 @@
       EXIT(0.0000000001);
     END;
 
+    [External]
     PROCEDURE GetCRMLCYToFCYExchangeRate@12(ToCurrencyISOCode@1002 : Text[10]) : Decimal;
     VAR
       CRMConnectionSetup@1000 : Record 5330;
@@ -302,6 +311,7 @@
       EXIT(GetFCYtoFCYExchangeRate(CRMTransactioncurrency.ISOCurrencyCode,ToCurrencyISOCode));
     END;
 
+    [External]
     PROCEDURE GetFCYtoFCYExchangeRate@27(FromFCY@1002 : Code[10];ToFCY@1005 : Code[10]) : Decimal;
     VAR
       Currency@1003 : Record 4;
@@ -366,6 +376,7 @@
       CRMProduct.QuantityDecimal := CRMSetupDefaults.GetProductQuantityPrecision;
     END;
 
+    [External]
     PROCEDURE SetCRMDefaultPriceListOnProduct@22(VAR CRMProduct@1000 : Record 5348) AdditionalFieldsWereModified : Boolean;
     VAR
       CRMPricelevel@1001 : Record 5346;
@@ -392,6 +403,7 @@
       CRMProduct.StatusCode := CRMProduct.StatusCode::Retired;
     END;
 
+    [External]
     PROCEDURE SetContactParentCompany@2(AccountID@1003 : GUID;DestinationContactRecordRef@1007 : RecordRef) : Boolean;
     VAR
       CompanyContact@1000 : Record 5050;
@@ -409,6 +421,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE SynchRecordIfMappingExists@8(TableNo@1000 : Integer;PrimaryKey@1001 : Variant;VAR OutOfMapFilter@1008 : Boolean) : Boolean;
     VAR
       IntegrationTableMapping@1002 : Record 5335;
@@ -430,6 +443,7 @@
           (IntegrationSynchJob.Unchanged > 0));
     END;
 
+    [External]
     PROCEDURE UpdateCRMCurrencyIdIfChanged@9(CurrencyCode@1000 : Text;VAR DestinationCurrencyIDFieldRef@1001 : FieldRef) : Boolean;
     BEGIN
       // Given a source NAV currency code, find a currency with the same ISO code in CRM and update the target CRM currency value if needed
@@ -492,6 +506,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateCRMPriceListItem@1(VAR CRMProduct@1000 : Record 5348) AdditionalFieldsWereModified : Boolean;
     VAR
       CRMProductpricelevel@1001 : Record 5347;
@@ -722,6 +737,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateSalesPersonCodeIfChanged@4(SourceRecordRef@1008 : RecordRef;VAR DestinationRecordRef@1009 : RecordRef;SourceOwnerIDFieldNo@1004 : Integer;SourceOwnerTypeFieldNo@1010 : Integer;AllowedOwnerTypeValue@1011 : Option;DestinationSalesPersonCodeFieldNo@1005 : Integer) : Boolean;
     VAR
       CRMIntegrationRecord@1003 : Record 5331;
@@ -847,6 +863,7 @@
       EXIT(Currency.Code);
     END;
 
+    [External]
     PROCEDURE GetCRMTransactioncurrency@30(CurrencyCode@1001 : Text) : GUID;
     VAR
       CRMTransactioncurrency@1000 : Record 5345;

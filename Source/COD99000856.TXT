@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
       CurrTemplateName@1002 : Code[10];
       CurrWorksheetName@1001 : Code[10];
       Text000@1003 : TextConst 'DEU=Undefiniert;ENU=Undefined';
-      Text001@1004 : TextConst 'DEU=Absatzplanung;ENU=Production Forecast';
+      Text001@1004 : TextConst 'DEU=Bedarfsplanung;ENU=Demand Forecast';
       Text002@1005 : TextConst 'DEU=Rahmenbestellung;ENU=Blanket Order';
       Text003@1006 : TextConst 'DEU=Sicherheitsbestand;ENU=Safety Stock Quantity';
       Text004@1007 : TextConst 'DEU=Meldebestand;ENU=Reorder Point';

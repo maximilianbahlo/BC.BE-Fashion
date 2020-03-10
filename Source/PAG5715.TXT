@@ -2,19 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Zuständigkeitseinheiten;
                ENU=Responsibility Centers];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#Location;
     SourceTable=Table5714;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Abteilung,Büro,Niederlassung,Standort;
+                             ENU=department,office,location,site];
     CardPageID=Responsibility Center Card;
     ActionList=ACTIONS
     {
@@ -52,7 +54,7 @@
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(RespCenter);
-                                 DefaultDimMultiple.SetMultiRespCenter(RespCenter);
+                                 DefaultDimMultiple.SetMultiRecord(RespCenter,FIELDNO(Code));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -88,11 +90,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -100,6 +104,16 @@
   }
   CODE
   {
+
+    [External]
+    PROCEDURE GetSelectionFilter@1() : Text;
+    VAR
+      ResponsibilityCenter@1000 : Record 5714;
+      SelectionFilterManagement@1001 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ResponsibilityCenter);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForResponsibilityCenter(ResponsibilityCenter));
+    END;
 
     BEGIN
     END.

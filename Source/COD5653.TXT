@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -158,15 +158,16 @@
           InsuranceJnlLine3.RESET;
           InsuranceJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
           InsuranceJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-          IF NOT InsuranceJnlLine3.FINDLAST THEN
-            IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-              InsuranceJnlBatch.GET("Journal Template Name","Journal Batch Name");
-              InsuranceJnlBatch.DELETE;
-              FAJnlSetup.IncInsuranceJnlBatchName(InsuranceJnlBatch);
-              InsuranceJnlBatch.Name := INCSTR("Journal Batch Name");
-              IF InsuranceJnlBatch.INSERT THEN;
-              "Journal Batch Name" := InsuranceJnlBatch.Name;
-            END;
+          IF InsuranceJnlTempl."Increment Batch Name" THEN
+            IF NOT InsuranceJnlLine3.FINDLAST THEN
+              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                InsuranceJnlBatch.GET("Journal Template Name","Journal Batch Name");
+                InsuranceJnlBatch.DELETE;
+                FAJnlSetup.IncInsuranceJnlBatchName(InsuranceJnlBatch);
+                InsuranceJnlBatch.Name := INCSTR("Journal Batch Name");
+                IF InsuranceJnlBatch.INSERT THEN;
+                "Journal Batch Name" := InsuranceJnlBatch.Name;
+              END;
 
           InsuranceJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
           IF (InsuranceJnlBatch."No. Series" = '') AND NOT InsuranceJnlLine3.FINDLAST THEN BEGIN

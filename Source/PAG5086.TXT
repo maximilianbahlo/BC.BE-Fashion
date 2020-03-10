@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     SourceTable=Table5071;
     PopulateAllFields=Yes;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Kampagne,Navigieren;
+                                ENU=New,Process,Report,Campaign,Navigate];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -42,7 +44,9 @@
                       RunPageLink=Table Name=CONST(Campaign),
                                   No.=FIELD(No.),
                                   Sub No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 36      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -53,8 +57,9 @@
                       RunObject=Page 5088;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 37      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -65,7 +70,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5071),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=A&ufgaben;
                                  ENU=T&asks];
@@ -89,7 +97,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Segment;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 40      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufs&chancen;
                                  ENU=Oppo&rtunities];
@@ -99,7 +107,9 @@
                       RunObject=Page 5123;
                       RunPageView=SORTING(Campaign No.);
                       RunPageLink=Campaign No.=FIELD(No.);
-                      Image=OpportunitiesList }
+                      Promoted=Yes;
+                      Image=OpportunitiesList;
+                      PromotedCategory=Category5 }
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=&VK-Preise;
                                  ENU=Sales &Prices];
@@ -110,7 +120,9 @@
                       RunPageView=SORTING(Sales Type,Sales Code);
                       RunPageLink=Sales Type=CONST(Campaign),
                                   Sales Code=FIELD(No.);
-                      Image=SalesPrices }
+                      Promoted=Yes;
+                      Image=SalesPrices;
+                      PromotedCategory=Category5 }
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=VK-&Zeilenrabatte;
                                  ENU=Sales &Line Discounts];
@@ -121,7 +133,9 @@
                       RunPageView=SORTING(Sales Type,Sales Code);
                       RunPageLink=Sales Type=CONST(Campaign),
                                   Sales Code=FIELD(No.);
-                      Image=SalesLineDisc }
+                      Promoted=Yes;
+                      Image=SalesLineDisc;
+                      PromotedCategory=Category5 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 25      ;1   ;ActionGroup;
@@ -165,9 +179,7 @@
                                  ENU=Show detailed information about the campaign.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Report 5060;
-                      Promoted=Yes;
-                      Image=Report;
-                      PromotedCategory=Report }
+                      Image=Report }
     }
   }
   CONTROLS
@@ -252,11 +264,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

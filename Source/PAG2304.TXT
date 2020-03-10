@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
              IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+             ShowOnlyOnBrick := TRUE;
            END;
 
     OnAfterGetRecord=VAR
@@ -31,6 +32,7 @@
                        ELSE
                          CLEAR(VATProductPostingGroup);
                        LineQuantity := Quantity;
+                       ShowOnlyOnBrick := FALSE;
                      END;
 
   }
@@ -110,14 +112,31 @@
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormat }
 
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Zeilenbetrag;
+                           ENU=Line Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
+                           ENU=Specifies the net amount, excluding any invoice discount amount, that must be paid for products on the line.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Line Amount";
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
+                Visible=ShowOnlyOnBrick }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Price description";
+                Visible=ShowOnlyOnBrick }
+
   }
   CODE
   {
     VAR
       CurrencyFormat@1000 : Text;
-      VATProductPostingGroupDescription@1002 : Text[50];
+      VATProductPostingGroupDescription@1002 : Text[100];
       LineQuantity@1004 : Decimal;
       IsUsingVAT@1001 : Boolean;
+      ShowOnlyOnBrick@1003 : Boolean;
 
     LOCAL PROCEDURE UpdateCurrencyFormat@3();
     VAR

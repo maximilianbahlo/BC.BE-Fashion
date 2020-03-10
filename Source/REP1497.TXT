@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -154,11 +154,13 @@
       BankAccRecon@1003 : Record 273;
       GenJnlManagement@1004 : Codeunit 230;
 
+    [External]
     PROCEDURE SetBankAccRecon@1(VAR UseBankAccRecon@1000 : Record 273);
     BEGIN
       BankAccRecon := UseBankAccRecon;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(GenJnlTemplateName@1000 : Code[10];GenJnlBatchName@1001 : Code[10]);
     BEGIN
       GenJnlLine."Journal Template Name" := GenJnlTemplateName;

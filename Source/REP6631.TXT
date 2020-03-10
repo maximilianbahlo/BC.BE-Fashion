@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -55,6 +57,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Sales Header");
+                              END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
 
@@ -386,7 +392,6 @@
                                  CurrReport.BREAK;
                                SalesLine.SETRANGE("Line No.",0,SalesLine."Line No.");
                                SETRANGE(Number,1,SalesLine.COUNT);
-                               CurrReport.CREATETOTALS(SalesLine."Line Amount",SalesLine."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -568,9 +573,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -633,7 +635,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text007 + Text008
@@ -795,9 +798,9 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1060 : Codeunit 368;
       SegManagement@1009 : Codeunit 5051;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       SalesPersonText@1024 : Text[30];
       VATNoText@1025 : Text[80];
       ReferenceText@1026 : Text[80];
@@ -861,11 +864,13 @@
       VATIdentifierCaptionLbl@6906 : TextConst 'DEU=MwSt.-Kennzeichen;ENU=VAT Identifier';
       InvDiscAmtCaptionLbl@4720 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(18) <> '';
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(ShowInternalInfoFrom@1000 : Boolean;LogInteractionFrom@1001 : Boolean);
     BEGIN
       InitLogInteraction;
@@ -896,6 +901,16 @@
         ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
         VATNoText := FormatDocument.SetText("VAT Registration No." <> '',FIELDCAPTION("VAT Registration No."));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@6();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@3(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     BEGIN

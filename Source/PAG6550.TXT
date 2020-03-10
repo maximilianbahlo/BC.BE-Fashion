@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -486,11 +486,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -838,6 +840,7 @@
         InitExpirationDate;
       IF WhseItemTrackingLine2.FINDLAST THEN;
       "Entry No." := WhseItemTrackingLine2."Entry No." + 1;
+      OnBeforeItemTrackingLineInsert(Rec,WhseWrkshLine);
       INSERT;
     END;
 
@@ -872,6 +875,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetSource@11(VAR GlobalWhseWorksheetLine@1002 : Record 7326;SourceWhseWorksheetLine@1000 : Record 7326;SourceType@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemTrackingLineInsert@13(VAR WhseItemTrackingLine@1000 : Record 6550;WhseWorksheetLine@1001 : Record 7326);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
                              END;
 
                OnAfterGetRecord=VAR
+                                  VendorMgt@1002 : Codeunit 1312;
                                   TableID@1000 : ARRAY [10] OF Integer;
                                   No@1001 : ARRAY [10] OF Code[20];
                                 BEGIN
@@ -255,9 +256,8 @@
 
                                   IF "Vendor Invoice No." <> '' THEN BEGIN
                                     VendLedgEntry.SETCURRENTKEY("External Document No.");
-                                    VendLedgEntry.SETRANGE("Document Type","Document Type");
-                                    VendLedgEntry.SETRANGE("External Document No.","Vendor Invoice No.");
-                                    VendLedgEntry.SETRANGE("Vendor No.","Pay-to Vendor No.");
+                                    VendorMgt.SetFilterForExternalDocNo(
+                                      VendLedgEntry,"Document Type","Vendor Invoice No.","Pay-to Vendor No.","Document Date");
                                     IF VendLedgEntry.FINDFIRST THEN
                                       AddError(
                                         STRSUBSTNO(
@@ -800,8 +800,6 @@
                OnPreDataItem=VAR
                                MoreLines@1000 : Boolean;
                              BEGIN
-                               CurrReport.CREATETOTALS(TempPurchLine."Line Amount",TempPurchLine."Inv. Discount Amount");
-
                                MoreLines := TempPurchLine.FIND('+');
                                WHILE MoreLines AND (TempPurchLine.Description = '') AND (TempPurchLine."Description 2" = '') AND
                                      (TempPurchLine."No." = '') AND (TempPurchLine.Quantity = 0) AND
@@ -1314,10 +1312,6 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."VAT Base",VATAmountLine."VAT Amount",VATAmountLine."Amount Including VAT",
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -1480,7 +1474,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text050 + Text051
@@ -1578,7 +1573,6 @@
                OnPreDataItem=BEGIN
                                IF NOT ShowItemChargeAssgnt THEN
                                  CurrReport.BREAK;
-                               CurrReport.CREATETOTALS("Amount to Assign","Qty. to Assign");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -1810,9 +1804,9 @@
       InvtPeriod@1101 : Record 5814;
       FormatAddr@1055 : Codeunit 365;
       DimMgt@1056 : Codeunit 408;
-      PayToAddr@1057 : ARRAY [8] OF Text[50];
-      BuyFromAddr@1058 : ARRAY [8] OF Text[50];
-      ShipToAddr@1059 : ARRAY [8] OF Text[50];
+      PayToAddr@1057 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1058 : ARRAY [8] OF Text[100];
+      ShipToAddr@1059 : ARRAY [8] OF Text[100];
       PurchHeaderFilter@1060 : Text;
       ErrorText@1061 : ARRAY [99] OF Text[250];
       DimText@1062 : Text[120];
@@ -2095,6 +2089,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestJobFields@18(VAR PurchLine@1000 : Record 39);
     VAR
       Job@1001 : Record 167;
@@ -2153,6 +2148,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddDimToTempLine@2(PurchLine@1000 : Record 39);
     VAR
       SourceCodesetup@1002 : Record 242;
@@ -2178,6 +2174,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewReceiveShipOnNextPostReq@1002 : Boolean;NewInvOnNextPostReq@1000 : Boolean;NewShowDim@1001 : Boolean;NewShowItemChargeAssgnt@1003 : Boolean);
     BEGIN
       ReceiveShipOnNextPostReq := NewReceiveShipOnNextPostReq;
@@ -2236,6 +2233,7 @@
     VAR
       UserSetupManagement@1002 : Codeunit 5700;
       InvtPeriodEndDate@1001 : Date;
+      TempErrorText@1003 : Text[250];
     BEGIN
       WITH PurchaseHeader DO
         IF "Posting Date" = 0D THEN
@@ -2244,7 +2242,8 @@
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
           ELSE BEGIN
-            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+            IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+              AddError(TempErrorText);
             IF IsInvtPosting THEN BEGIN
               InvtPeriodEndDate := "Posting Date";
               IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN

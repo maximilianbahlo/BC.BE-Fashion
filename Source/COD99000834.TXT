@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
       DeleteItemTracking@1018 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@3(VAR PurchLine@1000 : Record 39;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
+    PROCEDURE CreateReservation@3(VAR PurchLine@1000 : Record 39;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
       SignFactor@1008 : Integer;
@@ -293,6 +293,8 @@
     PROCEDURE TransferPurchLineToItemJnlLine@32(VAR PurchLine@1000 : Record 39;VAR ItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal;VAR CheckApplToItemEntry@1004 : Boolean) : Decimal;
     VAR
       OldReservEntry@1003 : Record 337;
+      OppositeReservEntry@1006 : Record 337;
+      NotFullyReserved@1005 : Boolean;
     BEGIN
       IF NOT FindReservEntry(PurchLine,OldReservEntry) THEN
         EXIT(TransferQty);
@@ -325,9 +327,19 @@
         REPEAT
           OldReservEntry.TestItemFields(PurchLine."No.",PurchLine."Variant Code",PurchLine."Location Code");
 
-          IF CheckApplToItemEntry AND (OldReservEntry."Item Tracking" <> OldReservEntry."Item Tracking"::None) THEN BEGIN
-            OldReservEntry.TESTFIELD("Appl.-to Item Entry");
-            CreateReservEntry.SetApplyToEntryNo(OldReservEntry."Appl.-to Item Entry");
+          IF CheckApplToItemEntry THEN BEGIN
+            IF OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Reservation THEN BEGIN
+              OppositeReservEntry.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive);
+              IF OppositeReservEntry."Source Type" <> DATABASE::"Item Ledger Entry" THEN
+                NotFullyReserved := TRUE;
+            END ELSE
+              NotFullyReserved := TRUE;
+
+            IF OldReservEntry."Item Tracking" <> OldReservEntry."Item Tracking"::None THEN BEGIN
+              OldReservEntry.TESTFIELD("Appl.-to Item Entry");
+              CreateReservEntry.SetApplyToEntryNo(OldReservEntry."Appl.-to Item Entry");
+              CheckApplToItemEntry := FALSE;
+            END;
           END;
 
           TransferQty := CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",
@@ -336,7 +348,7 @@
               ItemJnlLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
 
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
-        CheckApplToItemEntry := FALSE;
+        CheckApplToItemEntry := CheckApplToItemEntry AND NotFullyReserved;
       END;
       EXIT(TransferQty);
     END;

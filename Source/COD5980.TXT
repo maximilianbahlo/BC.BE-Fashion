@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       PreviewMode@1019 : Boolean;
       NotSupportedDocumentTypeErr@1026 : TextConst '@@@="%1=Document Type e.g. Invoice";DEU=Der Belegtyp %1 wird nicht unterstützt.;ENU=Document type %1 is not supported.';
 
+    [External]
     PROCEDURE PostWithLines@9(VAR PassedServHeader@1003 : Record 5900;VAR PassedServLine@1011 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean);
     VAR
       ServiceHeader@1012 : Record 5900;
@@ -165,6 +166,9 @@
         END;
 
         Finalize(ServiceHeader);
+
+        OnAfterFinalizePostingOnBeforeCommit(
+          PassedServHeader,PassedServLine,ServDocumentsMgt,PassedShip,PassedConsume,PassedInvoice);
       END;
 
       IF WhseShip THEN
@@ -178,6 +182,8 @@
       UpdateItemAnalysisView.UpdateAll(0,TRUE);
 
       PassedServHeader := ServiceHeader;
+
+      OnAfterPostWithLines(PassedServHeader);
     END;
 
     LOCAL PROCEDURE Initialize@7(VAR PassedServiceHeader@1000 : Record 5900;VAR PassedServiceLine@1004 : Record 5902;VAR PassedShip@1001 : Boolean;VAR PassedConsume@1002 : Boolean;VAR PassedInvoice@1003 : Boolean);
@@ -483,6 +489,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE SendPostedDocumentRecord@223(ServiceHeader@1000 : Record 5900;VAR DocumentSendingProfile@1001 : Record 60);
     VAR
       ServiceInvHeader@1007 : Record 5992;
@@ -521,7 +528,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFinalizePostingOnBeforeCommit@16(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR ServDocumentsMgt@1002 : Codeunit 5988;VAR PassedShip@1003 : Boolean;VAR PassedConsume@1004 : Boolean;VAR PassedInvoice@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostServiceDoc@13(VAR ServiceHeader@1000 : Record 5900;ServShipmentNo@1001 : Code[20];ServInvoiceNo@1002 : Code[20];ServCrMemoNo@1003 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostWithLines@15(VAR PassedServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -184,7 +184,7 @@
       ItemChargeAssignmentPurch@1003 : Record 5805;
       IntermediateDataImport@1002 : Record 1214;
       InvoiceChargeAmount@1005 : Decimal;
-      InvoiceChargeReason@1001 : Text[50];
+      InvoiceChargeReason@1001 : Text[100];
     BEGIN
       WITH IntermediateDataImport DO BEGIN
         SETRANGE("Data Exch. No.",DataExch."Entry No.");
@@ -333,34 +333,34 @@
         // Set PK and insert
         FldNo := PurchaseHeader.FIELDNO("Document Type");
         ProcessField(TempProcessedHdrFldId,RecRef,FldNo,
-          GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Document Type")));
+          GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Document Type")));
         RecRef.INSERT(TRUE);
 
         // Vendor No.
         FldNo := PurchaseHeader.FIELDNO("Buy-from Vendor No.");
         ProcessField(TempProcessedHdrFldId,RecRef,FldNo,
-          GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor No.")));
+          GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor No.")));
 
         // Buy-from Vendor Name
         FldNo := PurchaseHeader.FIELDNO("Buy-from Vendor Name");
-        IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor Name"),Value) THEN
+        IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor Name"),Value) THEN
           ProcessFieldNoValidate(TempProcessedHdrFldId,RecRef,FldNo,
-            GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor Name")));
+            GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Vendor Name")));
 
         RecRef.MODIFY(TRUE);
         SetHeaderConfirmGeneratorFields(IntermediateDataImport,RecRef);
 
         // Pay-to Name
         FldNo := PurchaseHeader.FIELDNO("Pay-to Name");
-        IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Name"),Value) THEN
+        IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Name"),Value) THEN
           IF NOT IsFieldProcessed(TempProcessedHdrFldId,FldNo) THEN
             ProcessFieldNoValidate(TempProcessedHdrFldId,RecRef,FldNo,
-              GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Name")));
+              GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Name")));
 
         // Currency
         FldNo := PurchaseHeader.FIELDNO("Currency Code");
         ProcessField(TempProcessedHdrFldId,RecRef,FldNo,
-          GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Currency Code")));
+          GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Currency Code")));
 
         // Incoming Doc Entry No
         FldNo := PurchaseHeader.FIELDNO("Incoming Document Entry No.");
@@ -384,7 +384,7 @@
 
       // Pay-to Vendor
       FldNo := PurchaseHeader.FIELDNO("Pay-to Vendor No.");
-      IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Vendor No."),Value) THEN BEGIN
+      IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Vendor No."),Value) THEN BEGIN
         PurchaseHeader.VALIDATE("Pay-to Vendor No.",COPYSTR(Value,1,MAXSTRLEN(PurchaseHeader."Pay-to Vendor No.")));
         SetFieldProcessed(TempProcessedHdrFldId,FldNo);
         SetFieldProcessed(TempProcessedHdrFldId,PurchaseHeader.FIELDNO("Pay-to Name"));
@@ -392,21 +392,21 @@
 
       // Buy-from Contact No.
       FldNo := PurchaseHeader.FIELDNO("Buy-from Contact No.");
-      IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Contact No."),Value) THEN BEGIN
+      IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Buy-from Contact No."),Value) THEN BEGIN
         PurchaseHeader.VALIDATE("Buy-from Contact No.",COPYSTR(Value,1,MAXSTRLEN(PurchaseHeader."Buy-from Contact No.")));
         SetFieldProcessed(TempProcessedHdrFldId,FldNo);
       END;
 
       // Pay-to Contact No.
       FldNo := PurchaseHeader.FIELDNO("Pay-to Contact No.");
-      IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Contact No."),Value) THEN BEGIN
+      IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("Pay-to Contact No."),Value) THEN BEGIN
         PurchaseHeader.VALIDATE("Pay-to Contact No.",COPYSTR(Value,1,MAXSTRLEN(PurchaseHeader."Pay-to Contact No.")));
         SetFieldProcessed(TempProcessedHdrFldId,FldNo);
       END;
 
       // VAT Base Discount %
       FldNo := PurchaseHeader.FIELDNO("VAT Base Discount %");
-      IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("VAT Base Discount %"),Value) THEN BEGIN
+      IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseHeader.FIELDCAPTION("VAT Base Discount %"),Value) THEN BEGIN
         EVALUATE(DecimalValue,Value,9);
         PurchaseHeader.VALIDATE("VAT Base Discount %",DecimalValue);
         SetFieldProcessed(TempProcessedHdrFldId,FldNo);
@@ -431,7 +431,7 @@
       CorrelateCreatedPurchLineWithRecordNo(RecRef,ComposeKeyForCreatedPurchLine(ParentRecNo,RecordNo));
     END;
 
-    LOCAL PROCEDURE CreateInvoiceChargePurchaseLine@27(EntryNo@1006 : Integer;RecordNo@1005 : Integer;VAR PurchaseHeader@1000 : Record 38;InvoiceChargeReason@1001 : Text[50];InvoiceChargeAmount@1002 : Decimal);
+    LOCAL PROCEDURE CreateInvoiceChargePurchaseLine@27(EntryNo@1006 : Integer;RecordNo@1005 : Integer;VAR PurchaseHeader@1000 : Record 38;InvoiceChargeReason@1001 : Text[100];InvoiceChargeAmount@1002 : Decimal);
     VAR
       PurchaseLine@1004 : Record 39;
       PreMapIncomingPurchDoc@1003 : Codeunit 1217;
@@ -445,7 +445,6 @@
       PurchaseLine.VALIDATE(Type,PurchaseLine.Type::"G/L Account");
       PurchaseLine.VALIDATE("No.",GLAccountNo);
       PurchaseLine.VALIDATE(Description,InvoiceChargeReason);
-      PurchaseLine.VALIDATE("Description 2",InvoiceChargeReason);
       PurchaseLine.VALIDATE(Quantity,1);
       PurchaseLine.VALIDATE("Direct Unit Cost",InvoiceChargeAmount);
       PurchaseLine.MODIFY(TRUE);
@@ -466,46 +465,46 @@
 
         // Type
         FldNo := PurchaseLine.FIELDNO(Type);
-        EVALUATE(Type,GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION(Type)));
+        EVALUATE(Type,GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION(Type)));
         ProcessField(TempProcessedLineFldId,RecRef,FldNo,FORMAT(Type));
 
         IF Type <> PurchaseLine.Type::" " THEN BEGIN
           // No.
           FldNo := PurchaseLine.FIELDNO("No.");
           ProcessField(TempProcessedLineFldId,RecRef,FldNo,
-            GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("No.")));
+            GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("No.")));
 
           // Quantity
           FldNo := PurchaseLine.FIELDNO(Quantity);
           ProcessField(TempProcessedLineFldId,RecRef,FldNo,
-            GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION(Quantity)));
+            GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION(Quantity)));
 
           // UOM
           FldNo := PurchaseLine.FIELDNO("Unit of Measure Code");
-          IF TryGetValue(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("Unit of Measure Code"),Value) THEN
+          IF TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("Unit of Measure Code"),Value) THEN
             ProcessField(TempProcessedLineFldId,RecRef,FldNo,Value);
 
           // Direct Unit Cost
           FldNo := PurchaseLine.FIELDNO("Direct Unit Cost");
           ProcessField(TempProcessedLineFldId,RecRef,FldNo,
-            GetValue(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("Direct Unit Cost")));
+            GetValueFromIntermediate(IntermediateDataImport,RecRef,FldNo,PurchaseLine.FIELDCAPTION("Direct Unit Cost")));
         END;
 
         RecRef.MODIFY(TRUE);
       END;
     END;
 
-    LOCAL PROCEDURE GetValue@16(VAR IntermediateDataImport@1000 : Record 1214;RecRef@1003 : RecordRef;FieldID@1001 : Integer;FieldName@1002 : Text) : Text[250];
+    LOCAL PROCEDURE GetValueFromIntermediate@16(VAR IntermediateDataImport@1000 : Record 1214;RecRef@1003 : RecordRef;FieldID@1001 : Integer;FieldName@1002 : Text) : Text[250];
     VAR
       Value@1004 : Text[250];
     BEGIN
-      TryGetValue(IntermediateDataImport,RecRef,FieldID,FieldName,Value);
+      TryGetValueFromIntermediate(IntermediateDataImport,RecRef,FieldID,FieldName,Value);
 
       EXIT(Value);
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryGetValue@20(VAR IntermediateDataImport@1000 : Record 1214;RecRef@1003 : RecordRef;FieldID@1001 : Integer;FieldName@1002 : Text;VAR Value@1004 : Text[250]);
+    LOCAL PROCEDURE TryGetValueFromIntermediate@20(VAR IntermediateDataImport@1000 : Record 1214;RecRef@1003 : RecordRef;FieldID@1001 : Integer;FieldName@1002 : Text;VAR Value@1004 : Text[250]);
     BEGIN
       Value := '';
       IntermediateDataImport.SETRANGE("Field ID",FieldID);
@@ -619,7 +618,7 @@
       EXIT(Amount);
     END;
 
-    LOCAL PROCEDURE GetInvoiceChargeReason@22(IntermediateDataImport@1000 : Record 1214) : Text[50];
+    LOCAL PROCEDURE GetInvoiceChargeReason@22(IntermediateDataImport@1000 : Record 1214) : Text[100];
     VAR
       IntermediateDataImport2@1001 : Record 1214;
       ItemCharge@1002 : Record 5800;

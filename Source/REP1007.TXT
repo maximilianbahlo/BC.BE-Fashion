@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -114,7 +114,10 @@
                DataItemTableView=SORTING(Job No.,Job Task No.);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(TotalCostTotal,TotalPriceTotal,TotalLineDiscAmount,TotalLineAmount);
+                               CLEAR(TotalCostTotal);
+                               CLEAR(TotalPriceTotal);
+                               CLEAR(TotalLineDiscAmount);
+                               CLEAR(TotalLineAmount);
                              END;
 
                DataItemLink=Job No.=FIELD(No.) }
@@ -176,7 +179,6 @@
                                CLEAR(TotalPriceTotal);
                                CLEAR(TotalLineDiscAmount);
                                CLEAR(TotalLineAmount);
-                               CurrReport.CREATETOTALS(TotalCostTotal,TotalPriceTotal,TotalLineDiscAmount,TotalLineAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -340,6 +342,7 @@
       UsageCaptionLbl@3295 : TextConst 'DEU=Verwendung;ENU=Usage';
       SalesCaptionLbl@8567 : TextConst 'DEU=Verkauf;ENU=Sales';
 
+    [External]
     PROCEDURE InitializeRequest@4(NewCurrencyField@1001 : 'Local Currency,Foreign Currency');
     BEGIN
       CurrencyField := NewCurrencyField;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -453,7 +453,7 @@
       SalesPriceCalcMgt@1020 : Codeunit 7000;
       VATText@1013 : Text[20];
       DateReq@1014 : Date;
-      CompanyAddr@1015 : ARRAY [8] OF Text[50];
+      CompanyAddr@1015 : ARRAY [8] OF Text[100];
       CurrencyText@1016 : Text[30];
       UnitOfMeasure@1017 : Code[10];
       SalesType@1019 : 'Customer,Customer Price Group,All Customers,Campaign';
@@ -462,8 +462,8 @@
       ContNo@1029 : Code[20];
       CampaignNo@1031 : Code[20];
       ItemNo@1023 : Code[20];
-      ItemDesc@1032 : Text[50];
-      SalesDesc@1035 : Text[50];
+      ItemDesc@1032 : Text[100];
+      SalesDesc@1035 : Text[100];
       CustPriceGrCode@1021 : Code[10];
       CustDiscGrCode@1026 : Code[20];
       IsFirstSalesPrice@1022 : Boolean;

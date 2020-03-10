@@ -1,0 +1,48 @@
+﻿OBJECT Table 5887 Pstd. Exp. Phys. Invt. Track
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gebuchte erw. Inventurverfolgung;
+               ENU=Pstd. Exp. Phys. Invt. Track];
+    LookupPageID=Page5896;
+    DrillDownPageID=Page5896;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Order No            ;Code20        ;TableRelation="Pstd. Phys. Invt. Order Hdr";
+                                                   CaptionML=[DEU=Auftrags-/Bestellnr.;
+                                                              ENU=Order No] }
+    { 2   ;   ;Order Line No.      ;Integer       ;TableRelation="Pstd. Phys. Invt. Order Line"."Line No." WHERE (Document No.=FIELD(Order No));
+                                                   CaptionML=[DEU=Auftrags-/Bestellzeilennr.;
+                                                              ENU=Order Line No.] }
+    { 3   ;   ;Serial No.          ;Code50        ;CaptionML=[DEU=Seriennummer;
+                                                              ENU=Serial No.] }
+    { 4   ;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.] }
+    { 30  ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+  }
+  KEYS
+  {
+    {    ;Order No,Order Line No.,Serial No.,Lot No.;
+                                                   SumIndexFields=Quantity (Base);
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

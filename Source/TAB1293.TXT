@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -120,7 +120,7 @@
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 33  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 34  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 34  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 35  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;

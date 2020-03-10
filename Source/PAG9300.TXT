@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,10 +17,12 @@
     DataCaptionFields=Sell-to Customer No.;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Angebot;
+                             ENU=offer];
     CardPageID=Sales Quote;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Angebot,Genehmigung anfordern;
-                                ENU=New,Process,Report,Quote,Request Approval];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Angebot,Genehmigung anfordern,Drucken/Senden,Navigieren;
+                                ENU=New,Process,Report,Quote,Request Approval,Print/Send,Navigate];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
@@ -57,10 +59,8 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=QuoteActionsEnabled;
-                      PromotedIsBig=Yes;
                       Image=Approvals;
                       PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  WorkflowsEntriesBuffer@1001 : Record 832;
                                BEGIN
@@ -81,7 +81,6 @@
                       PromotedIsBig=Yes;
                       Image=Dimensions;
                       PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -100,10 +99,8 @@
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Promoted=Yes;
                       Enabled=CustomerSelected;
-                      PromotedIsBig=Yes;
                       Image=Customer;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category7 }
       { 1102601030;2 ;Action    ;
                       CaptionML=[DEU=Ko&ntakt;
                                  ENU=C&ontact];
@@ -114,10 +111,8 @@
                       RunPageLink=No.=FIELD(Sell-to Contact No.);
                       Promoted=Yes;
                       Enabled=ContactSelected;
-                      PromotedIsBig=Yes;
                       Image=Card;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category7 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 1102601026;1 ;ActionGroup;
@@ -134,6 +129,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=QuoteActionsEnabled;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
@@ -152,8 +148,10 @@
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
+                      Promoted=Yes;
                       Enabled=QuoteActionsEnabled;
-                      Image=ViewComments }
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 69      ;2   ;Action    ;
                       Name=Print;
                       Ellipsis=Yes;
@@ -162,9 +160,11 @@
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Enabled=QuoteActionsEnabled;
                       Image=Print;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  CheckSalesCheckAllLinesHaveQuantityAssigned;
                                  DocPrint.PrintSalesHeader(Rec);
@@ -181,7 +181,7 @@
                       Enabled=QuoteActionsEnabled;
                       PromotedIsBig=Yes;
                       Image=Email;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CheckSalesCheckAllLinesHaveQuantityAssigned;
@@ -209,6 +209,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Enabled=QuoteActionsEnabled;
+                      PromotedIsBig=Yes;
                       Image=MakeOrder;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -262,8 +263,10 @@
                       ToolTipML=[DEU=Erstellt eine neue Marketingaufgabe für den Kontakt.;
                                  ENU=Create a new marketing task for the contact.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Enabled=ContactSelected;
                       Image=NewToDo;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CreateTask;
                                END;
@@ -314,12 +317,8 @@
                       ToolTipML=[DEU=Fordert eine Genehmigung für den Beleg an.;
                                  ENU=Request approval of the document.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
                       Enabled=QuoteActionsEnabled AND NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
-                      PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
                                BEGIN
@@ -334,12 +333,8 @@
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
                       Enabled=QuoteActionsEnabled AND (CanCancelApprovalForRecord OR CanCancelApprovalForFlow);
-                      PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
                                  WorkflowWebhookManagement@1000 : Codeunit 1543;
@@ -349,6 +344,7 @@
                                END;
                                 }
     }
+    QueryCategory=Sales Quotes;
   }
   CONTROLS
   {
@@ -364,9 +360,6 @@
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 StyleExpr=StyleTxt }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Prices Including VAT" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -494,6 +487,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Delivery Date" }
 
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
@@ -571,27 +570,6 @@
                 SourceExpr="Opportunity No.";
                 Visible=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=Amount }
-
-    { 5079204;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079202;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
@@ -632,11 +610,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -649,7 +629,6 @@
       IsOfficeAddin@1000 : Boolean;
       CanCancelApprovalForRecord@1001 : Boolean;
       CustomerSelected@1003 : Boolean;
-      SalesHeaderExtended_GT@5079200 : Record 5232540;
       ContactSelected@1004 : Boolean;
       QuoteActionsEnabled@1005 : Boolean;
       CanRequestApprovalForFlow@1006 : Boolean;
@@ -690,11 +669,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 23.04.15 Felder ein/aus
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

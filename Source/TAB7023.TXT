@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -154,11 +154,11 @@
 
                                                    CaptionML=[DEU=Enddatum;
                                                               ENU=Ending Date] }
-    { 20  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+    { 20  ;   ;Item Description    ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
                                                    CaptionML=[DEU=Artikelbeschreibung;
                                                               ENU=Item Description] }
-    { 21  ;   ;Sales Description   ;Text50        ;CaptionML=[DEU=Verkaufsbeschreibung;
+    { 21  ;   ;Sales Description   ;Text100       ;CaptionML=[DEU=Verkaufsbeschreibung;
                                                               ENU=Sales Description] }
     { 5400;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=BEGIN

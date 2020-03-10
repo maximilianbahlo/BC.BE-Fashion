@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,10 @@
     { 9922;    ;DataItem;                    ;
                DataItemTable=Table45;
                DataItemTableView=SORTING(No.);
-               OnPreDataItem=BEGIN
-                               IF NOT CONFIRM(Text000,FALSE) THEN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
+                               IF NOT ConfirmManagement.ConfirmProcess(DeleteRegistersQst,TRUE) THEN
                                  CurrReport.BREAK;
 
                                Window.OPEN(
@@ -86,7 +88,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Möchten Sie die Journale löschen?;ENU=Do you want to delete the registers?';
       Text001@1001 : TextConst 'DEU=Leere Fibujournale löschen...\\;ENU=Deleting empty G/L registers...\\';
       Text002@1002 : TextConst 'DEU=Nr.                      #1######\;ENU=No.                      #1######\';
       Text003@1003 : TextConst 'DEU=Gebucht am               #2######\\;ENU=Posted on                #2######\\';
@@ -102,6 +103,7 @@
       Window@1010 : Dialog;
       NoOfDeleted@1011 : Integer;
       NoOfDeleted2@1012 : Integer;
+      DeleteRegistersQst@1016 : TextConst 'DEU=Möchten Sie die Journale löschen?;ENU=Do you want to delete the registers?';
 
     BEGIN
     END.

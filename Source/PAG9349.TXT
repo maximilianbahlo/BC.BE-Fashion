@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -61,8 +61,8 @@
                       Name=Delete Archived Versions;
                       CaptionML=[DEU=Archivierte Versionen löschen;
                                  ENU=Delete Archived Versions];
-                      ToolTipML=[DEU=Archivierte Auftragsversionen suchen und löschen.;
-                                 ENU=Find and delete archived sales order versions.];
+                      ToolTipML=[DEU=Archivierte Verkaufsauftragsversionen suchen und löschen, wenn der ursprüngliche Verkaufsauftrag gelöscht wurde.;
+                                 ENU=Find and delete archived sales order versions when the original sales order has been deleted.];
                       ApplicationArea=#All;
                       RunObject=Report 5180;
                       Image=Delete }
@@ -285,11 +285,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,35 @@
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
+    { 5   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Alle Konten anzeigen;
+                           ENU=Show All Accounts];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowAllAccounts;
+                OnValidate=VAR
+                             ReminderTerms@1000 : Record 292;
+                           BEGIN
+                             IF ShowAllAccounts THEN BEGIN
+                               PmtDiscountVisible := TRUE;
+                               PmtToleranceVisible := TRUE;
+                               InvRoundingVisible := TRUE;
+                               ApplnRoundingVisible := TRUE;
+                               InterestAccountVisible := TRUE;
+                               AddFeeAccountVisible := TRUE;
+                               AddFeePerLineAccountVisible := TRUE;
+                             END ELSE BEGIN
+                               SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
+                               ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
+                               UpdateAccountVisibilityBasedOnFinChargeTerms(InterestAccountVisible,AddFeeAccountVisible);
+                             END;
+
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
@@ -43,6 +72,12 @@
                            ENU=Specifies the description for the customer posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass bei der Suche über ein Feld alle möglichen Konten angezeigt werden. Wenn das Kontrollkästchen nicht aktiviert ist, werden nur Konten im Zusammenhang mit der beteiligten Kontokategorie angezeigt.;
+                           ENU=Specifies that all possible accounts are shown when you look up from a field. If the check box is not selected, then only accounts related to the involved account category are shown.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="View All Accounts on Lookup" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Forderungen von Debitoren in dieser Buchungsgruppe verwendet werden soll.;
@@ -156,11 +191,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -176,6 +213,7 @@
       InterestAccountVisible@1004 : Boolean;
       AddFeeAccountVisible@1000 : Boolean;
       AddFeePerLineAccountVisible@1006 : Boolean;
+      ShowAllAccounts@1007 : Boolean;
 
     LOCAL PROCEDURE UpdateAccountVisibilityBasedOnFinChargeTerms@1(VAR InterestAccountVisible@1000 : Boolean;VAR AddFeeAccountVisible@1001 : Boolean);
     VAR

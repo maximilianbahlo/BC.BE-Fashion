@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
@@ -23,10 +23,6 @@
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Balance (LCY)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CALCFIELDS("Balance (LCY)");
                                   FormatAddr.FormatAddr(
@@ -176,7 +172,7 @@
     VAR
       FormatAddr@1002 : Codeunit 365;
       CustFilter@1000 : Text;
-      CustAddr@1001 : ARRAY [8] OF Text[50];
+      CustAddr@1001 : ARRAY [8] OF Text[100];
       Customer___ListCaptionLbl@1458 : TextConst 'DEU=Debitor - Liste;ENU=Customer - List';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       Customer__Customer_Posting_Group_CaptionLbl@8050 : TextConst 'DEU=Debitorenbuchungsgruppe;ENU=Customer Posting Group';

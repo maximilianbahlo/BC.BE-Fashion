@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,13 @@
     LOCAL PROCEDURE SummarizeInventoryFEFO@17(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];HasExpirationDate@1210 : Boolean);
     VAR
       ItemLedgEntry@1003 : Record 32;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSummarizeInventoryFEFO(Location,ItemNo,VariantCode,HasExpirationDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemLedgEntry DO BEGIN
         RESET;
         SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Lot No.","Serial No.");
@@ -116,31 +122,44 @@
 
     LOCAL PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[50];SerialNo@1001 : Code[50];ExpirationDate@1003 : Date);
     BEGIN
-      WITH TempGlobalEntrySummary DO BEGIN
+      WITH TempGlobalEntrySummary DO
         IF (NOT StrictExpirationPosting) OR (ExpirationDate >= WORKDATE) THEN BEGIN
           INIT;
           "Entry No." := LastSummaryEntryNo + 1;
           "Serial No." := SerialNo;
           "Lot No." := LotNo;
           "Expiration Date" := ExpirationDate;
+          OnBeforeInsertEntrySummaryFEFO(TempGlobalEntrySummary);
           INSERT;
           LastSummaryEntryNo := "Entry No.";
         END ELSE
           HasExpiredItems := TRUE;
-      END;
     END;
 
     LOCAL PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[50];SerialNo@1001 : Code[50]) : Boolean;
     BEGIN
       WITH TempGlobalEntrySummary DO BEGIN
         SetTrackingFilter(SerialNo,LotNo);
+        OnEntrySummaryFEFOExistsOnAfterSetFilters(TempGlobalEntrySummary);
         EXIT(FINDSET);
       END;
     END;
 
     [External]
     PROCEDURE FindFirstEntrySummaryFEFO@61(VAR EntrySummary@1000 : Record 338) : Boolean;
+    VAR
+      IsFound@1002 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsFound := FALSE;
+      OnBeforeFindFirstEntrySummaryFEFO(TempGlobalEntrySummary,IsFound,IsHandled);
+      IF IsHandled THEN BEGIN
+        IF IsFound THEN
+          EntrySummary := TempGlobalEntrySummary;
+        EXIT(IsFound);
+      END;
+
       WITH TempGlobalEntrySummary DO BEGIN
         RESET;
         SETCURRENTKEY("Expiration Date");
@@ -247,6 +266,26 @@
           EXIT(TRUE);
 
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindFirstEntrySummaryFEFO@9(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;VAR IsFound@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertEntrySummaryFEFO@7(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSummarizeInventoryFEFO@1(Location@1003 : Record 14;ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];HasExpirationDate@1000 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEntrySummaryFEFOExistsOnAfterSetFilters@14(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338);
+    BEGIN
     END;
 
     BEGIN

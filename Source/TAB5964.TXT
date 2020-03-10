@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,9 @@
                END;
              END;
 
-    OnDelete=BEGIN
+    OnDelete=VAR
+               ConfirmManagement@1000 : Codeunit 27;
+             BEGIN
                TestStatusOpen;
                IF "Contract Type" = "Contract Type"::Contract THEN BEGIN
                  GetServContractHeader;
@@ -87,7 +89,7 @@
                    IF CreditMemoBaseExists AND
                       (NOT StatusCheckSuspended)
                    THEN
-                     IF NOT CONFIRM(Text022,FALSE) THEN
+                     IF NOT ConfirmManagement.ConfirmProcess(Text022,TRUE) THEN
                        ERROR(Text023);
                  ServMgtSetup.GET;
                  IF "Service Item No." <> '' THEN BEGIN
@@ -144,6 +146,7 @@
                                                    OnValidate=VAR
                                                                 ServiceItemLine@1003 : Record 5901;
                                                                 ServContractMgt@1004 : Codeunit 5940;
+                                                                ConfirmManagement@1005 : Codeunit 27;
                                                                 LastInvoiceDate@1000 : Date;
                                                                 NewLastInvoiceDate@1001 : Date;
                                                                 InvoicePeriod@1002 : DateFormula;
@@ -175,7 +178,7 @@
                                                                   ServContractLine.SETRANGE("Contract Type","Contract Type");
                                                                   ServContractLine.SETRANGE("Service Item No.","Service Item No.");
                                                                   ServContractLine.SETFILTER("Line No.",'<>%1',"Line No.");
-                                                                  IF ServContractLine.FINDFIRST THEN
+                                                                  IF NOT ServContractLine.ISEMPTY THEN
                                                                     ERROR(Text003);
 
                                                                   IF NOT HideDialog THEN BEGIN
@@ -185,8 +188,10 @@
                                                                     ServContractLine.SETFILTER("Contract Status",'<>%1',ServContractLine."Contract Status"::Cancelled);
                                                                     ServContractLine.SETRANGE("Contract Type",ServContractLine."Contract Type"::Contract);
                                                                     ServContractLine.SETFILTER("Contract No.",'<>%1',"Contract No.");
-                                                                    IF ServContractLine.FINDFIRST THEN BEGIN
-                                                                      IF NOT CONFIRM(Text019,TRUE,"Service Item No.") THEN BEGIN
+                                                                    IF NOT ServContractLine.ISEMPTY THEN BEGIN
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
+                                                                           STRSUBSTNO(Text019,"Service Item No."),TRUE)
+                                                                      THEN BEGIN
                                                                         "Service Item No." := xRec."Service Item No.";
                                                                         EXIT
                                                                       END;
@@ -196,8 +201,10 @@
                                                                       ServContractLine.SETRANGE("Service Item No.","Service Item No.");
                                                                       ServContractLine.SETRANGE("Contract Type",ServContractLine."Contract Type"::Quote);
                                                                       ServContractLine.SETFILTER("Contract No.",'<>%1',"Contract No.");
-                                                                      IF ServContractLine.FINDFIRST THEN
-                                                                        IF NOT CONFIRM(Text019,TRUE,"Service Item No.") THEN BEGIN
+                                                                      IF NOT ServContractLine.ISEMPTY THEN
+                                                                        IF NOT ConfirmManagement.ConfirmProcess(
+                                                                             STRSUBSTNO(Text019,"Service Item No."),TRUE)
+                                                                        THEN BEGIN
                                                                           "Service Item No." := xRec."Service Item No.";
                                                                           EXIT
                                                                         END;
@@ -207,8 +214,8 @@
                                                                   IF (ServItem."Ship-to Code" <> ServContractHeader."Ship-to Code") AND
                                                                      NOT HideDialog
                                                                   THEN
-                                                                    IF NOT CONFIRM(
-                                                                         Text001,FALSE,"Service Item No.")
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text001,"Service Item No."),TRUE)
                                                                     THEN BEGIN
                                                                       "Service Item No." := xRec."Service Item No.";
                                                                       EXIT;
@@ -259,7 +266,7 @@
 
                                                    CaptionML=[DEU=Serviceartikelnr.;
                                                               ENU=Service Item No.] }
-    { 6   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 6   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 TestStatusOpen;
                                                               END;
 
@@ -707,6 +714,12 @@
         EXIT;
       GetServContractHeader;
       ServContractHeader.TESTFIELD("Change Status",ServContractHeader."Change Status"::Open);
+    END;
+
+    [External]
+    PROCEDURE GetStatusCheckSuspended@12() : Boolean;
+    BEGIN
+      EXIT(StatusCheckSuspended);
     END;
 
     [External]

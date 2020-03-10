@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -111,7 +111,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
                                                                 TESTFIELD(Type);
@@ -277,7 +277,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardServiceLine@1000 : Record 5997;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardServiceLine@1000 : Record 5997;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -146,6 +146,7 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ApplyPackageFilter@7(ConfigPackageTable@1001 : Record 8613;VAR RecRef@1000 : RecordRef);
     VAR
       ConfigPackageFilter@1002 : Record 8626;
@@ -181,6 +182,7 @@
       ConfigPackageTable.TESTFIELD("Package Code");
       ConfigPackageTable.TESTFIELD("Table ID");
       ConfigPackage.GET(ConfigPackageTable."Package Code");
+      ExcludeRemovedFields(ConfigPackageTable);
       DocumentElement := PackageXML.DocumentElement;
       TableNode := PackageXML.CreateElement(GetElementName(ConfigPackageTable."Table Name" + 'List'));
       DocumentElement.AppendChild(TableNode);
@@ -257,6 +259,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportPackage@4(ConfigPackage@1000 : Record 8623);
     VAR
       ConfigPackageTable@1001 : Record 8613;
@@ -269,6 +272,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportPackageXML@10(VAR ConfigPackageTable@1004 : Record 8613;XMLDataFile@1000 : Text) : Boolean;
     VAR
       ConfigPackage@1001 : Record 8623;
@@ -306,6 +310,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportPackageXMLDocument@1100(VAR PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ConfigPackageTable@1101 : Record 8613;ConfigPackage@1001 : Record 8623;Advanced@1102 : Boolean);
     VAR
       DocumentElement@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
@@ -369,6 +374,7 @@
       ConfigPackageTable.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXMLFromClient@1024() : Boolean;
     VAR
       ServerFileName@1000 : Text;
@@ -384,6 +390,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXML@12(XMLDataFile@1000 : Text) : Boolean;
     VAR
       PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -417,12 +424,14 @@
       EXIT(ImportPackageXMLDocument(PackageXML,PackageCode));
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXMLDocument@1104(PackageXML@1107 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";PackageCode@1001 : Code[20]) : Boolean;
     VAR
       ConfigPackage@1004 : Record 8623;
       ConfigPackageRecord@1008 : Record 8614;
       ConfigPackageData@1010 : Record 8615;
-      ConfigPackageTable@1007 : Record 8613;
+      TempBlob@1011 : Record 99008535;
+      ParallelSessionManagement@1009 : Codeunit 490;
       DocumentElement@1101 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
       TableNodes@1102 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       TableNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -430,6 +439,7 @@
       TableID@1003 : Integer;
       NodeCount@1000 : Integer;
       Confirmed@1006 : Boolean;
+      NoOfChildNodes@1012 : Integer;
     BEGIN
       DocumentElement := PackageXML.DocumentElement;
 
@@ -473,6 +483,7 @@
           EVALUATE(ConfigPackage."Exclude Config. Tables",Value);
         ConfigPackage.MODIFY;
       END;
+      COMMIT; // to enable background processes to reference the ConfigPackage
 
       TableNodes := DocumentElement.ChildNodes;
       IF NOT HideDialog THEN
@@ -480,41 +491,44 @@
       FOR NodeCount := 0 TO (TableNodes.Count - 1) DO BEGIN
         TableNode := TableNodes.Item(NodeCount);
         IF EVALUATE(TableID,FORMAT(TableNode.FirstChild.InnerText)) THEN BEGIN
-          FillPackageMetadataFromXML(PackageCode,TableID,TableNode);
-          IF NOT TableObjectExists(TableID) THEN BEGIN
-            ConfigPackageMgt.InsertPackageTableWithoutValidation(ConfigPackageTable,PackageCode,TableID);
-            ConfigPackageMgt.InitPackageRecord(ConfigPackageRecord,PackageCode,TableID);
-            ConfigPackageMgt.RecordError(ConfigPackageRecord,0,COPYSTR(STRSUBSTNO(TableDoesNotExistErr,TableID),1,250));
-          END ELSE
-            IF PackageDataExistsInXML(PackageCode,TableID,TableNode) THEN
-              FillPackageDataFromXML(PackageCode,TableID,TableNode);
-        END;
-        IF ExcelMode THEN
-          CASE TRUE OF // Dimensions
-            ConfigMgt.IsDefaultDimTable(TableID):
-              BEGIN
-                ConfigPackageRecord.SETRANGE("Package Code",PackageCode);
-                ConfigPackageRecord.SETRANGE("Table ID",TableID);
-                IF ConfigPackageRecord.FINDSET THEN
-                  REPEAT
-                    ConfigPackageData.GET(
-                      ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",ConfigPackageRecord."No.",1);
-                    ConfigPackageMgt.UpdateDefaultDimValues(ConfigPackageRecord,COPYSTR(ConfigPackageData.Value,1,20));
-                  UNTIL ConfigPackageRecord.NEXT = 0;
-              END;
-            ConfigMgt.IsDimSetIDTable(TableID):
-              BEGIN
-                ConfigPackageRecord.SETRANGE("Package Code",PackageCode);
-                ConfigPackageRecord.SETRANGE("Table ID",TableID);
-                IF ConfigPackageRecord.FINDSET THEN
-                  REPEAT
-                    ConfigPackageMgt.HandlePackageDataDimSetIDForRecord(ConfigPackageRecord);
-                  UNTIL ConfigPackageRecord.NEXT = 0;
-              END;
+          NoOfChildNodes := TableNode.ChildNodes.Count;
+          IF (NoOfChildNodes < 5) OR ExcelMode THEN
+            ImportTableFromXMLNode(TableNode,PackageCode)
+          ELSE BEGIN
+            // Send to background
+            TempBlob.WriteAsText('<doc>' + TableNode.OuterXml + '</doc>',TEXTENCODING::UTF8);
+            ParallelSessionManagement.NewSessionRunCodeunitWithBlob(
+              CODEUNIT::"Config. Import Table in Backgr",PackageCode,0,TempBlob);
           END;
+          IF ExcelMode THEN
+            CASE TRUE OF // Dimensions
+              ConfigMgt.IsDefaultDimTable(TableID):
+                BEGIN
+                  ConfigPackageRecord.SETRANGE("Package Code",PackageCode);
+                  ConfigPackageRecord.SETRANGE("Table ID",TableID);
+                  IF ConfigPackageRecord.FINDSET THEN
+                    REPEAT
+                      ConfigPackageData.GET(
+                        ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",ConfigPackageRecord."No.",1);
+                      ConfigPackageMgt.UpdateDefaultDimValues(ConfigPackageRecord,COPYSTR(ConfigPackageData.Value,1,20));
+                    UNTIL ConfigPackageRecord.NEXT = 0;
+                END;
+              ConfigMgt.IsDimSetIDTable(TableID):
+                BEGIN
+                  ConfigPackageRecord.SETRANGE("Package Code",PackageCode);
+                  ConfigPackageRecord.SETRANGE("Table ID",TableID);
+                  IF ConfigPackageRecord.FINDSET THEN
+                    REPEAT
+                      ConfigPackageMgt.HandlePackageDataDimSetIDForRecord(ConfigPackageRecord);
+                    UNTIL ConfigPackageRecord.NEXT = 0;
+                END;
+            END;
+        END;
       END;
       IF NOT HideDialog THEN
         ConfigProgressBar.Close;
+      IF NOT ExcelMode THEN
+        ParallelSessionManagement.WaitForAllToFinish(0);
 
       ConfigPackageMgt.UpdateConfigLinePackageData(ConfigPackage.Code);
 
@@ -522,6 +536,24 @@
       ConfigPackageMgt.ApplyConfigTables(ConfigPackage);
 
       EXIT(TRUE);
+    END;
+
+    PROCEDURE ImportTableFromXMLNode@138(VAR TableNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR PackageCode@1002 : Code[20]);
+    VAR
+      ConfigPackageRecord@1005 : Record 8614;
+      ConfigPackageTable@1003 : Record 8613;
+      TableID@1001 : Integer;
+    BEGIN
+      IF EVALUATE(TableID,FORMAT(TableNode.FirstChild.InnerText)) THEN BEGIN
+        FillPackageMetadataFromXML(PackageCode,TableID,TableNode);
+        IF NOT TableObjectExists(TableID) THEN BEGIN
+          ConfigPackageMgt.InsertPackageTableWithoutValidation(ConfigPackageTable,PackageCode,TableID);
+          ConfigPackageMgt.InitPackageRecord(ConfigPackageRecord,PackageCode,TableID);
+          ConfigPackageMgt.RecordError(ConfigPackageRecord,0,COPYSTR(STRSUBSTNO(TableDoesNotExistErr,TableID),1,250));
+        END ELSE
+          IF PackageDataExistsInXML(PackageCode,TableID,TableNode) THEN
+            FillPackageDataFromXML(PackageCode,TableID,TableNode);
+      END;
     END;
 
     LOCAL PROCEDURE PackageDataExistsInXML@52(PackageCode@1001 : Code[20];TableID@1000 : Integer;VAR TableNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode") : Boolean;
@@ -563,6 +595,7 @@
 
     LOCAL PROCEDURE FillPackageMetadataFromXML@57(VAR PackageCode@1005 : Code[20];TableID@1001 : Integer;VAR TableNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
+      ConfigPackage@1007 : Record 8623;
       ConfigPackageTable@1004 : Record 8613;
       ConfigPackageField@1003 : Record 8616;
       Field@1002 : Record 2000000041;
@@ -620,7 +653,7 @@
         END ELSE BEGIN // Excel import
           Value := GetNodeValue(TableNode,GetElementName(ConfigPackageTable.FIELDNAME("Package Code")));
           IF Value <> '' THEN
-            EVALUATE(ConfigPackageTable."Package Code",COPYSTR(Value,1,MAXSTRLEN(ConfigPackageTable."Package Code")))
+            ConfigPackageTable."Package Code" := COPYSTR(Value,1,MAXSTRLEN(ConfigPackageTable."Package Code"))
           ELSE
             ERROR(MissingInExcelFileErr,ConfigPackageTable.FIELDCAPTION("Package Code"));
           Value := GetNodeValue(TableNode,GetElementName(ConfigPackageTable.FIELDNAME("Table ID")));
@@ -628,7 +661,15 @@
             EVALUATE(ConfigPackageTable."Table ID",Value)
           ELSE
             ERROR(MissingInExcelFileErr,ConfigPackageTable.FIELDCAPTION("Table ID"));
-          ConfigPackageTable.GET(ConfigPackageTable."Package Code",ConfigPackageTable."Table ID");
+          IF NOT ConfigPackageTable.FIND THEN BEGIN
+            IF NOT ConfigPackage.GET(ConfigPackageTable."Package Code") THEN BEGIN
+              ConfigPackage.INIT;
+              ConfigPackage.VALIDATE(Code,ConfigPackageTable."Package Code");
+              ConfigPackage.INSERT(TRUE);
+            END;
+            ConfigPackageTable.INIT;
+            ConfigPackageTable.INSERT(TRUE);
+          END;
           PackageCode := ConfigPackageTable."Package Code";
         END;
 
@@ -674,6 +715,7 @@
       ConfigPackageData@1001 : Record 8615;
       ConfigPackageRecord@1009 : Record 8614;
       ConfigPackageField@1010 : Record 8616;
+      TempConfigPackageField@1016 : TEMPORARY Record 8616;
       ConfigProgressBarRecord@1013 : Codeunit 8615;
       RecRef@1004 : RecordRef;
       FieldRef@1003 : FieldRef;
@@ -685,6 +727,7 @@
       ErrorText@1011 : Text[250];
     BEGIN
       IF ConfigPackageTable.GET(PackageCode,TableID) THEN BEGIN
+        ExcludeRemovedFields(ConfigPackageTable);
         IF ExcelMode THEN BEGIN
           ConfigPackageTable.CALCFIELDS("No. of Package Records");
           IF ConfigPackageTable."No. of Package Records" > 0 THEN
@@ -704,6 +747,16 @@
           ConfigProgressBarRecord.Init(RecordCount,StepCount,
             STRSUBSTNO(RecordProgressTxt,ConfigPackageTable."Table Name"));
         END;
+
+        ConfigPackageField.SETRANGE("Package Code",ConfigPackageTable."Package Code");
+        ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
+        ConfigPackageField.SETRANGE("Include Field",TRUE);
+        IF ConfigPackageField.FINDSET THEN
+          REPEAT
+            TempConfigPackageField := ConfigPackageField;
+            TempConfigPackageField.INSERT;
+          UNTIL ConfigPackageField.NEXT = 0;
+
         FOR NodeCount := 0 TO RecordCount - 1 DO BEGIN
           RecordNode := RecordNodes.Item(NodeCount);
           IF RecordNode.HasChildNodes THEN BEGIN
@@ -711,21 +764,20 @@
 
             RecRef.CLOSE;
             RecRef.OPEN(ConfigPackageTable."Table ID");
-            ConfigPackageField.SETRANGE("Package Code",ConfigPackageTable."Package Code");
-            ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
-            ConfigPackageField.SETRANGE("Include Field",TRUE);
-            IF ConfigPackageField.FINDSET THEN
+            IF TempConfigPackageField.FINDSET THEN
               REPEAT
                 ConfigPackageData.INIT;
-                ConfigPackageData."Package Code" := ConfigPackageField."Package Code";
-                ConfigPackageData."Table ID" := ConfigPackageField."Table ID";
-                ConfigPackageData."Field ID" := ConfigPackageField."Field ID";
+                ConfigPackageData."Package Code" := TempConfigPackageField."Package Code";
+                ConfigPackageData."Table ID" := TempConfigPackageField."Table ID";
+                ConfigPackageData."Field ID" := TempConfigPackageField."Field ID";
                 ConfigPackageData."No." := ConfigPackageRecord."No.";
-                IF FieldNodeExists(RecordNode,GetElementName(ConfigPackageField."Field Name")) OR ConfigPackageField.Dimension THEN
-                  GetConfigPackageDataValue(ConfigPackageData,RecordNode,GetElementName(ConfigPackageField."Field Name"));
+                IF FieldNodeExists(RecordNode,GetElementName(TempConfigPackageField."Field Name")) OR
+                   TempConfigPackageField.Dimension
+                THEN
+                  GetConfigPackageDataValue(ConfigPackageData,RecordNode,GetElementName(TempConfigPackageField."Field Name"));
                 ConfigPackageData.INSERT;
 
-                IF NOT ConfigPackageField.Dimension THEN BEGIN
+                IF NOT TempConfigPackageField.Dimension THEN BEGIN
                   FieldRef := RecRef.FIELD(ConfigPackageData."Field ID");
                   IF ConfigPackageData.Value <> '' THEN BEGIN
                     ErrorText := ConfigValidateMgt.EvaluateValue(FieldRef,ConfigPackageData.Value,NOT ExcelMode);
@@ -737,7 +789,7 @@
                     ConfigPackageData.MODIFY;
                   END;
                 END;
-              UNTIL ConfigPackageField.NEXT = 0;
+              UNTIL TempConfigPackageField.NEXT = 0;
             ConfigPackageTable."Imported Date and Time" := CURRENTDATETIME;
             ConfigPackageTable."Imported by User ID" := USERID;
             ConfigPackageTable.MODIFY;
@@ -749,6 +801,22 @@
         IF NOT HideDialog AND (RecordCount > 1000) THEN
           ConfigProgressBarRecord.Close;
       END;
+    END;
+
+    LOCAL PROCEDURE ExcludeRemovedFields@38(ConfigPackageTable@1001 : Record 8613);
+    VAR
+      Field@1002 : Record 2000000041;
+      ConfigPackageField@1000 : Record 8616;
+    BEGIN
+      Field.SETRANGE(TableNo,ConfigPackageTable."Table ID");
+      Field.SETRANGE(ObsoleteState,Field.ObsoleteState::Removed);
+      IF Field.FINDSET THEN
+        REPEAT
+          IF ConfigPackageField.GET(ConfigPackageTable."Package Code",Field.TableNo,Field."No.") THEN BEGIN
+            ConfigPackageField.VALIDATE("Include Field",FALSE);
+            ConfigPackageField.MODIFY;
+          END;
+        UNTIL Field.NEXT = 0;
     END;
 
     LOCAL PROCEDURE FieldNodeExists@36(VAR RecordNode@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";FieldNodeName@1001 : Text[250]) : Boolean;
@@ -794,7 +862,6 @@
       EXIT(InnerText);
     END;
 
-    [External]
     PROCEDURE GetAttribute@2(AttributeName@1001 : Text[1024];VAR XMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode") : Text[1000];
     VAR
       XMLAttributes@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamedNodeMap";
@@ -886,6 +953,7 @@
       EXIT(DataListTxt);
     END;
 
+    [Internal]
     PROCEDURE GetPackageCode@20(PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Code[20];
     VAR
       ConfigPackage@1002 : Record 8623;
@@ -917,6 +985,7 @@
       EXIT(FileManagement.CombinePath(WorkingFolder,GetMediaFolderName));
     END;
 
+    [Internal]
     PROCEDURE GetMediaFolder@37(VAR MediaFolderPath@1000 : Text;SourcePath@1001 : Text) : Boolean;
     VAR
       SourceDirectory@1002 : Text;
@@ -1008,11 +1077,12 @@
     [External]
     PROCEDURE TableObjectExists@18(TableId@1000 : Integer) : Boolean;
     VAR
-      AllObj@1001 : Record 2000000038;
+      TableMetadata@1001 : Record 2000000136;
     BEGIN
-      EXIT(AllObj.GET(AllObj."Object Type"::Table,TableId));
+      EXIT(TableMetadata.GET(TableId) AND (TableMetadata.ObsoleteState <> TableMetadata.ObsoleteState::Removed));
     END;
 
+    [Internal]
     PROCEDURE DecompressPackage@6(ServerFileName@1000 : Text) DecompressedFileName : Text;
     BEGIN
       DecompressedFileName := FileManagement.ServerTempFileName('');

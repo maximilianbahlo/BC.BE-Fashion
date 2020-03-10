@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN11.00,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -354,10 +354,6 @@
       WhsePhysInvJnl@1003 : Page 7326;
       BinIsEligible@1007 : Boolean;
     BEGIN
-      // Fashion WHS...
-      EXIT;
-      // ...Fashion WHS
-
       WITH ItemJnlLine DO BEGIN
         IF ("Order Type" = "Order Type"::Production) AND ("Entry Type" = "Entry Type"::Output) THEN
           IF ProdOrderLine.GET(ProdOrderLine.Status::Released,"Order No.","Order Line No.") THEN
@@ -418,10 +414,6 @@
       WhseItemJnl@1005 : Page 7324;
       TransferOrder@1003 : Page 5740;
     BEGIN
-      // Fashion WHS...
-      EXIT;
-      // ...Fashion WHS
-
       WITH ItemJnlLine DO BEGIN
         IF "Entry Type" IN
            ["Entry Type"::"Negative Adjmt.","Entry Type"::"Positive Adjmt.","Entry Type"::Sale,"Entry Type"::Purchase]
@@ -568,13 +560,11 @@
     VAR
       WhseEmployee@1000 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(UserIsNotWhseEmployeeErr,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 06.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(UserIsNotWhseEmployeeErr,USERID);
+      END;
     END;
 
     [External]
@@ -595,20 +585,14 @@
     VAR
       WhseEmployee@1000 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETCURRENTKEY(Default);
-          WhseEmployee.SETRANGE(Default,TRUE);
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF NOT WhseEmployee.FINDFIRST THEN
-            ERROR(Text003,USERID);
-          EXIT(WhseEmployee."Location Code");
-        END;
-
-      // Fashion BEDAV CLI 06.04.16 ...
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETCURRENTKEY(Default);
+        WhseEmployee.SETRANGE(Default,TRUE);
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF NOT WhseEmployee.FINDFIRST THEN
+          ERROR(Text003,USERID);
+        EXIT(WhseEmployee."Location Code");
       END;
-      EXIT('');
-      // ... Fashion BEDAV CLI 06.04.16
     END;
 
     [External]
@@ -782,18 +766,6 @@
         "Registering Date" := ItemJnlLine."Posting Date";
         "User ID" := USERID;
         "Variant Code" := ItemJnlLine."Variant Code";
-
-        // Fashion WHS...
-        EAN := ItemJnlLine."EAN-Code";
-        "Vendor Item No." := ItemJnlLine."Vendor Item No.";
-        "Size Run" := ItemJnlLine."Size Run";
-        Size := ItemJnlLine.Size;
-        Colour := ItemJnlLine.Colour;
-        "Item Category Code" := ItemJnlLine."Item Category Code";
-        "Item No. 2" := ItemJnlLine."Item No. 2";
-        Description := ItemJnlLine.Description;
-        // ...Fashion WHS
-
         IF ItemJnlLine."Qty. per Unit of Measure" = 0 THEN
           ItemJnlLine."Qty. per Unit of Measure" := 1;
         IF Location."Directed Put-away and Pick" THEN BEGIN
@@ -862,30 +834,21 @@
     VAR
       WhseEmployee@1001 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        CheckUserIsWhseEmployee;
-        IF WhseEmployee.GET(USERID,LocationCode) THEN
-          EXIT(LocationCode);
-        EXIT(GetDefaultLocation);
-
-      // Fashion BEDAV CLI 06.04.16 ...
-      END;
-      EXIT(LocationCode);
-      // ...Fashion BEDAV CLI 06.04.16
+      CheckUserIsWhseEmployee;
+      IF WhseEmployee.GET(USERID,LocationCode) THEN
+        EXIT(LocationCode);
+      EXIT(GetDefaultLocation);
     END;
 
     [External]
     PROCEDURE LocationIsAllowed@17(LocationCode@1001 : Code[10]) : Boolean;
     VAR
       WhseEmployee@1002 : Record 7301;
+      LocationAllowed@1000 : Boolean;
     BEGIN
-      IF CheckWhseEmployee_FN THEN  // Fashion BEDAV CLI 06.04.16
-        EXIT(WhseEmployee.GET(USERID,LocationCode) OR (USERID = ''))
-
-      // Fashion BEDAV CLI 06.04.16...
-      ELSE
-        EXIT(TRUE);
-      // ...Fashion BEDAV CLI 06.04.16
+      LocationAllowed := WhseEmployee.GET(USERID,LocationCode) OR (USERID = '');
+      OnBeforeLocationIsAllowed(LocationCode,LocationAllowed);
+      EXIT(LocationAllowed);
     END;
 
     [External]
@@ -1049,8 +1012,6 @@
       ProdOrderComp@1005 : Record 5407;
       AssemblyLine@1000 : Record 901;
       ServiceLine@1006 : Record 5902;
-      AdviceLine_LT@5079200 : Record 5079407;
-      AdviceLinesLookup_LP@5079201 : Page 5232563;
     BEGIN
       CASE SourceType OF
         DATABASE::"Sales Line":
@@ -1102,15 +1063,6 @@
             ServiceLine.SETRANGE("Line No.",SourceLineNo);
             PAGE.RUN(PAGE::"Service Line List",ServiceLine);
           END;
-        // Fashion...
-        DATABASE::"Advice Line" :
-          BEGIN
-            AdviceLine_LT.SETRANGE("Document No.",SourceNo);
-            AdviceLine_LT.SETRANGE("Line No.",SourceLineNo);
-            AdviceLinesLookup_LP.SETTABLEVIEW(AdviceLine_LT);
-            AdviceLinesLookup_LP.RUNMODAL;
-          END;
-        // ...Fashion
         ELSE
           OnShowSourceDocLine(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo);
       END;
@@ -1298,15 +1250,11 @@
                 WhseJnlLine."From Bin Code" := GetWhseJnlLineBinCode("Source Code","Bin Code",Location."Adjustment Bin Code")
             ELSE
               WhseJnlLine."From Bin Code" := "Bin Code";
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-            GetBin("Location Code",WhseJnlLine."From Bin Code");
-            WhseJnlLine."From Zone Code" := Bin."Zone Code";
-            WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."From Bin Code");
+              WhseJnlLine."From Zone Code" := Bin."Zone Code";
+              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
+            END;
           END ELSE
             IF "Phys. Inventory" AND (Quantity = 0) AND ("Invoiced Quantity" = 0) THEN BEGIN
               WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
@@ -1325,25 +1273,17 @@
         IF "Output Quantity" >= 0 THEN BEGIN
           WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
           WhseJnlLine."To Bin Code" := "Bin Code";
-          // Fashion WHS...
-          // IF Location."Directed Put-away and Pick" THEN BEGIN
-          // ...Fashion WHS
-          GetBin("Location Code",WhseJnlLine."To Bin Code");
-          WhseJnlLine."To Zone Code" := Bin."Zone Code";
-          // Fashion WHS...
-          // END;
-          // ...Fashion WHS
+          IF Location."Directed Put-away and Pick" THEN BEGIN
+            GetBin("Location Code",WhseJnlLine."To Bin Code");
+            WhseJnlLine."To Zone Code" := Bin."Zone Code";
+          END;
         END ELSE BEGIN
           WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
           WhseJnlLine."From Bin Code" := "Bin Code";
-          // Fashion WHS...
-          // IF Location."Directed Put-away and Pick" THEN BEGIN
-          // ...Fashion WHS
-          GetBin("Location Code",WhseJnlLine."From Bin Code");
-          WhseJnlLine."From Zone Code" := Bin."Zone Code";
-          // Fashion WHS...
-          // END;
-          // ...Fashion WHS
+          IF Location."Directed Put-away and Pick" THEN BEGIN
+            GetBin("Location Code",WhseJnlLine."From Bin Code");
+            WhseJnlLine."From Zone Code" := Bin."Zone Code";
+          END;
         END;
     END;
 
@@ -1374,39 +1314,27 @@
           END ELSE BEGIN
             WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
             WhseJnlLine."To Bin Code" := "Bin Code";
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-            GetBin("Location Code",WhseJnlLine."To Bin Code");
-            WhseJnlLine."To Zone Code" := Bin."Zone Code";
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."To Bin Code");
+              WhseJnlLine."To Zone Code" := Bin."Zone Code";
+            END;
           END
         ELSE
           IF Quantity > 0 THEN BEGIN
             WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
             WhseJnlLine."From Bin Code" := "Bin Code";
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-            GetBin("Location Code",WhseJnlLine."From Bin Code");
-            WhseJnlLine."From Zone Code" := Bin."Zone Code";
-            WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."From Bin Code");
+              WhseJnlLine."From Zone Code" := Bin."Zone Code";
+              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
+            END;
           END ELSE BEGIN
             WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
             WhseJnlLine."To Bin Code" := "Bin Code";
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-            GetBin("Location Code",WhseJnlLine."To Bin Code");
-            WhseJnlLine."To Zone Code" := Bin."Zone Code";
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."To Bin Code");
+              WhseJnlLine."To Zone Code" := Bin."Zone Code";
+            END;
           END;
     END;
 
@@ -1894,23 +1822,6 @@
           EXIT(WorkCenter.GetBinCode(UseFlushingMethod,FlushingMethod));
     END;
 
-    LOCAL PROCEDURE "###Fashion###"@5079202();
-    BEGIN
-    END;
-
-    PROCEDURE CheckWhseEmployee_FN@5079200() : Boolean;
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
-    BEGIN
-      // Fashion BEDAV CLI 06.04.16...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Check Warehouse Employee" THEN
-        EXIT(TRUE)
-      ELSE
-        EXIT(FALSE);
-      // ...Fashion
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterCheckWhseJnlLine@76(VAR WhseJnlLine@1003 : Record 7311;SourceJnl@1002 : ' ,ItemJnl,OutputJnl,ConsumpJnl,WhseJnl';DecreaseQtyBase@1001 : Decimal;ToTransfer@1000 : Boolean);
     BEGIN
@@ -1937,6 +1848,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeLocationIsAllowed@78(LocationCode@1000 : Code[10];VAR LocationAllowed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnInitWhseJnlLineCopyFromItemJnlLine@73(VAR WarehouseJournalLine@1000 : Record 7311;ItemJournalLine@1001 : Record 83);
     BEGIN
     END;
@@ -1947,16 +1863,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV CLI 06.04.16 Ticket 519: Prüfung Lagermitarbeiter schaltbar gemacht
-                         - Fkt. "CheckWhseEmployee" hinzugefügt
-                         - Fkt. "CheckUserIsWhseEmployee" angepasst
-                         - Fkt. "GetDefaultLocation" angepasst
-                         - Fkt. "GetAllowedLocation" angepasst
-                         - Fkt. "LocationIsAllowed" angepasst
-    }
     END.
   }
 }

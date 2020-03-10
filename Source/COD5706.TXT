@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -19,51 +19,33 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang,&Ohne Transitlager;ENU=&Ship,&Receive,&Without Transit';
+      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang;ENU=&Ship,&Receive';
       TransHeader@1001 : Record 5740;
-      Text001_L@5079200 : TextConst 'DEU=Direktumlagerung ohne Transitlager buchen?;ENU=Post direct transfer without transit location?';
 
     LOCAL PROCEDURE Code@1();
     VAR
       TransLine@1000 : Record 5741;
-      FashionSetup_LT@5079201 : Record 5079200;
       TransferPostShipment@1002 : Codeunit 5704;
       TransferPostReceipt@1003 : Codeunit 5705;
-      TransfOrderWithoutTransfer_LC@5079200 : Codeunit 5079345;
       DefaultNumber@1001 : Integer;
       Selection@1004 : ' ,Shipment,Receipt';
     BEGIN
       WITH TransHeader DO BEGIN
-        // Fashion...
-        IF "In-Transit Code" = '' THEN
-          DefaultNumber := 3
-        ELSE BEGIN
-          CheckInventoryType_FN();
-        // ...Fashion
-          TransLine.SETRANGE("Document No.","No.");
-          IF TransLine.FIND('-') THEN
-            REPEAT
-              IF (TransLine."Quantity Shipped" < TransLine.Quantity) AND
-                 (DefaultNumber = 0)
-              THEN
-                DefaultNumber := 1;
-              IF (TransLine."Quantity Received" < TransLine.Quantity) AND
-                 (DefaultNumber = 0)
-              THEN
-                DefaultNumber := 2;
-            UNTIL (TransLine.NEXT = 0) OR (DefaultNumber > 0);
-        END;   // Fashion
+        TransLine.SETRANGE("Document No.","No.");
+        IF TransLine.FIND('-') THEN
+          REPEAT
+            IF (TransLine."Quantity Shipped" < TransLine.Quantity) AND
+               (DefaultNumber = 0)
+            THEN
+              DefaultNumber := 1;
+            IF (TransLine."Quantity Received" < TransLine.Quantity) AND
+               (DefaultNumber = 0)
+            THEN
+              DefaultNumber := 2;
+          UNTIL (TransLine.NEXT = 0) OR (DefaultNumber > 0);
         IF "Direct Transfer" THEN BEGIN
-          // beterna DAN 10.04.18..
-          FashionSetup_LT.GET;
-          IF FashionSetup_LT."Post direct Transfer with FN" THEN BEGIN
-            IF CONFIRM(Text001_L,TRUE) THEN
-              TransfOrderWithoutTransfer_LC.RUN(TransHeader)
-          END ELSE BEGIN
-          // ..beterna DAN 10.04.18
-            TransferPostShipment.RUN(TransHeader);
-            TransferPostReceipt.RUN(TransHeader);
-          END;    // beterna DAN 10.04.18
+          TransferPostShipment.RUN(TransHeader);
+          TransferPostReceipt.RUN(TransHeader);
         END ELSE BEGIN
           IF DefaultNumber = 0 THEN
             DefaultNumber := 1;
@@ -75,29 +57,11 @@
               TransferPostShipment.RUN(TransHeader);
             Selection::Receipt:
               TransferPostReceipt.RUN(TransHeader);
-            3 :                                                 // Fashion
-              TransfOrderWithoutTransfer_LC.RUN(TransHeader);   // Fashion
           END;
         END;
       END;
 
       OnAfterPost(TransHeader);
-    END;
-
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE CheckInventoryType_FN@5079200();
-    VAR
-      TransitLoca_LT@5079200 : Record 14;
-      ToLoca_LT@5079201 : Record 14;
-    BEGIN
-      // Fashion...
-      TransitLoca_LT.GET(TransHeader."In-Transit Code");
-      ToLoca_LT.GET(TransHeader."Transfer-to Code");
-      TransitLoca_LT.TESTFIELD(Type,ToLoca_LT.Type);
-      // ...Fashion
     END;
 
     [Integration]
@@ -106,10 +70,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV USC 04.12.14 - CONFIRM bevor Posting Date auf Workdate gesetzt wird
-      beterna DAN 10.04.18 - Direct Transfer für FN
-    }
     END.
   }
 }

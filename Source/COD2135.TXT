@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       MailNotConfiguredErr@1000 : TextConst 'DEU=Ein E-Mail-Konto muss konfiguriert werden, um E-Mails zu senden.;ENU=An email account must be configured to send emails.';
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
 
     [External]
     PROCEDURE SilentSetup@5();
@@ -69,7 +69,7 @@
       IF RunSetup THEN
         IF NOT GraphMail.SetupGraph(ForceSetup) THEN // Returns if graph mail was setup
           IF NOT SMTPEmailIsSetUp THEN BEGIN // If it wasn't maybe smtp was configured instead
-            IF NOT ClientTypeManagement.IsPhoneClientType THEN
+            IF ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone THEN
               ERROR('');
             ERROR(MailNotConfiguredErr);
           END;
@@ -81,16 +81,15 @@
         IF NOT GUIALLOWED THEN
           ERROR(MailNotConfiguredErr);
 
-        IF NOT ClientTypeManagement.IsPhoneClientType THEN BEGIN
-          IF PAGE.RUNMODAL(PAGE::"BC O365 Email Setup Wizard") <> ACTION::LookupOK THEN
-            ERROR('');
-        END ELSE
-          PAGE.RUNMODAL(PAGE::"O365 Email Setup Wizard");
+        IF PAGE.RUNMODAL(PAGE::"BC O365 Email Setup Wizard") <> ACTION::LookupOK THEN
+          ERROR('');
+
         IF NOT SMTPEmailIsSetUp THEN
           ERROR(MailNotConfiguredErr);
       END;
     END;
 
+    [Internal]
     PROCEDURE SMTPEmailIsSetUp@1() : Boolean;
     VAR
       SMTPMailSetup@1001 : Record 409;

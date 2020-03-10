@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
         Contact."VAT Registration No.",CountryCode,VATRegistrationLog."Account Type"::Contact,Contact."No.");
     END;
 
+    [Internal]
     PROCEDURE LogVerification@3(VAR VATRegistrationLog@1000 : Record 249;XMLDoc@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";Namespace@1003 : Text);
     VAR
       XMLDOMMgt@1002 : Codeunit 6224;
@@ -215,10 +216,10 @@
       VATRegistrationLog@1001 : Record 249;
     BEGIN
       WITH VATRegistrationLog DO BEGIN
-        IF ISEMPTY THEN
-          LogUnloggedVATRegistrationNumbers;
         SETRANGE("Account Type","Account Type"::Customer);
         SETRANGE("Account No.",Customer."No.");
+        IF ISEMPTY THEN
+          LogUnloggedVATRegistrationNumbers;
         PAGE.RUNMODAL(PAGE::"VAT Registration Log",VATRegistrationLog);
       END;
     END;
@@ -229,10 +230,10 @@
       VATRegistrationLog@1000 : Record 249;
     BEGIN
       WITH VATRegistrationLog DO BEGIN
-        IF ISEMPTY THEN
-          LogUnloggedVATRegistrationNumbers;
         SETRANGE("Account Type","Account Type"::Vendor);
         SETRANGE("Account No.",Vendor."No.");
+        IF ISEMPTY THEN
+          LogUnloggedVATRegistrationNumbers;
         PAGE.RUNMODAL(PAGE::"VAT Registration Log",VATRegistrationLog);
       END;
     END;
@@ -243,10 +244,10 @@
       VATRegistrationLog@1000 : Record 249;
     BEGIN
       WITH VATRegistrationLog DO BEGIN
-        IF ISEMPTY THEN
-          LogUnloggedVATRegistrationNumbers;
         SETRANGE("Account Type","Account Type"::Contact);
         SETRANGE("Account No.",Contact."No.");
+        IF ISEMPTY THEN
+          LogUnloggedVATRegistrationNumbers;
         PAGE.RUNMODAL(PAGE::"VAT Registration Log",VATRegistrationLog);
       END;
     END;
@@ -287,6 +288,7 @@
       EXIT(FoundXmlNode.InnerText);
     END;
 
+    [External]
     PROCEDURE CheckVIESForVATNo@550(VAR RecordRef@1004 : RecordRef;VAR VATRegistrationLog@1040 : Record 249;RecordVariant@1001 : Variant;EntryNo@1010 : Code[20];CountryCode@1013 : Code[10];AccountType@1000 : Option);
     VAR
       Customer@1002 : Record 18;
@@ -310,6 +312,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateRecordFromVATRegLog@370(VAR RecordRef@1004 : RecordRef;RecordVariant@1001 : Variant;VATRegistrationLog@1040 : Record 249);
     VAR
       ConfirmQst@1000 : Text;
@@ -356,6 +359,7 @@
           FieldRef.VALUE(COPYSTR(VATRegistrationLog."Verified City",1,FieldRef.LENGTH));
     END;
 
+    [External]
     PROCEDURE InitServiceSetup@22();
     VAR
       VATRegNoSrvConfig@1000 : Record 248;
@@ -371,6 +375,7 @@
       VATRegNoSrvConfig.MODIFY;
     END;
 
+    [External]
     PROCEDURE SetupService@18();
     VAR
       VATRegNoSrvConfig@1000 : Record 248;
@@ -380,6 +385,7 @@
       InitServiceSetup;
     END;
 
+    [External]
     PROCEDURE EnableService@15();
     VAR
       VATRegNoSrvConfig@1000 : Record 248;
@@ -393,6 +399,7 @@
       VATRegNoSrvConfig.MODIFY;
     END;
 
+    [External]
     PROCEDURE ValidateVATRegNoWithVIES@560(VAR RecordRef@1004 : RecordRef;RecordVariant@1001 : Variant;EntryNo@1010 : Code[20];AccountType@1011 : Option;CountryCode@1013 : Code[10]);
     VAR
       VATRegistrationLog@1008 : Record 249;
@@ -403,6 +410,7 @@
         UpdateRecordFromVATRegLog(RecordRef,RecordVariant,VATRegistrationLog);
     END;
 
+    [External]
     PROCEDURE GetServiceDisclaimerUR@17() : Text;
     BEGIN
       EXIT(VATSrvDisclaimerUrlTok);

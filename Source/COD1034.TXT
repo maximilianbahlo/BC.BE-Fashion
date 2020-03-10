@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,7 @@
       UpdateResource;
     END;
 
+    [Internal]
     PROCEDURE CreateAndSend@13();
     VAR
       TempEmailItem@1000 : TEMPORARY Record 9500;
@@ -69,6 +70,7 @@
           TempEmailItem.Send(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CreateRequest@14(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1000 : Text[80];
@@ -85,6 +87,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateCancellation@7(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1001 : Text[80];
@@ -118,7 +121,7 @@
       FilePath := FileMgt.ServerTempFileName('.ics');
       FileMgt.BLOBExportToServerFile(TempBlob,FilePath);
 
-      TempEmailItem.Init;
+      TempEmailItem.Initialize;
       TempEmailItem.Subject := JobTask.Description;
       TempEmailItem."Attachment File Path" := COPYSTR(FilePath,1,250);
       TempEmailItem."Attachment Name" := STRSUBSTNO('%1.ics',JobTask.TABLECAPTION);

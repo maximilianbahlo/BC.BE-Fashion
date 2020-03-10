@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -280,6 +280,7 @@
     VAR
       Item@1005 : Record 27;
       AsmHeader@1003 : Record 900;
+      ItemCheckAvail@1007 : Codeunit 311;
       NewDate@1006 : Date;
       NewVariantCode@1002 : Code[10];
       NewLocationCode@1001 : Code[10];
@@ -297,11 +298,15 @@
             IF ShowItemAvailByDate(Item,FIELDCAPTION("Shipment Date"),"Shipment Date",NewDate) THEN
               VALIDATE("Shipment Date",NewDate);
           AvailabilityType::Variant:
-            IF ShowItemAvailVariant(Item,FIELDCAPTION("Variant Code"),"Variant Code",NewVariantCode) THEN
+            IF ShowItemAvailVariant(Item,FIELDCAPTION("Variant Code"),"Variant Code",NewVariantCode) THEN BEGIN
               VALIDATE("Variant Code",NewVariantCode);
+              ItemCheckAvail.SalesLineCheck(SalesLine);
+            END;
           AvailabilityType::Location:
-            IF ShowItemAvailByLoc(Item,FIELDCAPTION("Location Code"),"Location Code",NewLocationCode) THEN
+            IF ShowItemAvailByLoc(Item,FIELDCAPTION("Location Code"),"Location Code",NewLocationCode) THEN BEGIN
               VALIDATE("Location Code",NewLocationCode);
+              ItemCheckAvail.SalesLineCheck(SalesLine);
+            END;
           AvailabilityType::"Event":
             IF ShowItemAvailByEvent(Item,FIELDCAPTION("Shipment Date"),"Shipment Date",NewDate,FALSE) THEN
               VALIDATE("Shipment Date",NewDate);
@@ -744,6 +749,8 @@
     VAR
       ItemAvailByEvent@1004 : Page 5530;
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       IF FieldCaption <> '' THEN
         ItemAvailByEvent.LOOKUPMODE(TRUE);
       ItemAvailByEvent.SetItem(Item);
@@ -764,6 +771,8 @@
     VAR
       ItemAvailByLoc@1004 : Page 492;
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       Item.SETRANGE("Location Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByLoc.LOOKUPMODE(TRUE);
@@ -781,6 +790,8 @@
     VAR
       ItemAvailByPeriods@1004 : Page 157;
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       Item.SETRANGE("Date Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByPeriods.LOOKUPMODE(TRUE);
@@ -798,6 +809,8 @@
     VAR
       ItemAvailByVariant@1004 : Page 5414;
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       Item.SETRANGE("Variant Filter");
       IF FieldCaption <> '' THEN
         ItemAvailByVariant.LOOKUPMODE(TRUE);
@@ -813,6 +826,8 @@
 
     LOCAL PROCEDURE ShowItemAvailByBOMLevel@25(VAR Item@1003 : Record 27;FieldCaption@1002 : Text[80];OldDate@1001 : Date;VAR NewDate@1000 : Date) : Boolean;
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       CLEAR(ItemAvailByBOMLevel);
       Item.SETRANGE("Date Filter");
       ItemAvailByBOMLevel.InitItem(Item);
@@ -850,6 +865,8 @@
 
     LOCAL PROCEDURE FilterItem@38(VAR Item@1000 : Record 27;LocationCode@1001 : Code[20];VariantCode@1002 : Code[20];Date@1003 : Date);
     BEGIN
+      // Do not make global
+      // Request to make function global has been rejected as it is a skeleton function of the codeunit
       Item.SETRANGE("No.",Item."No.");
       Item.SETRANGE("Date Filter",0D,Date);
       Item.SETRANGE("Variant Filter",VariantCode);

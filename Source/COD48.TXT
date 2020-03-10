@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       SetupMissingAccountTxt@1004 : TextConst 'DEU=Fehlendes Konto einrichten;ENU=Set up missing account';
       MissingAccountNotificationTxt@1006 : TextConst 'DEU=Sachkonto ist nicht in der Buchungsgruppe oder Einrichtung vorhanden.;ENU=G/L Account is missing in posting group or setup.';
       MissingAccountNotificationDescriptionTxt@1002 : TextConst 'DEU=Warnung anzeigen, wenn erforderliches Sachkonto in der Buchungsgruppe oder Einrichtung fehlt.;ENU=Show a warning when required G/L Account is missing in posting group or setup.';
-      NotAllowedToPostAfterCurrentFiscalYearErr@1001 : TextConst 'DEU=Buchung nicht möglich, da die Datumsangaben mindestens einer Transaktion nach dem aktuellen Geschäftsjahr liegen.;ENU=Cannot post because one or more transactions have dates after the current fiscal year.';
+      NotAllowedToPostAfterCurrentDateErr@1001 : TextConst 'DEU=Buchung nicht möglich, da die Datumsangaben mindestens einer Transaktion nach dem aktuellen Kalenderdatum liegen.;ENU=Cannot post because one or more transactions have dates after the current calendar date.';
 
     [External]
     PROCEDURE CheckCustPostingGroupReceivablesAccount@26(PostingGroup@1000 : Code[20]);
@@ -148,33 +148,14 @@
         SendInvtPostingSetupNotification(InventoryPostingSetup,InventoryPostingSetup.FIELDCAPTION("Inventory Account"));
     END;
 
-    LOCAL PROCEDURE FindNextFYStartingDate@11(VAR AccountingPeriod@1000 : Record 50);
-    VAR
-      AccountingPeriodMgt@1001 : Codeunit 360;
-    BEGIN
-      IF AccountingPeriod.ISEMPTY THEN BEGIN
-        AccountingPeriodMgt.InitStartYearAccountingPeriod(AccountingPeriod,WORKDATE);
-        EXIT;
-      END;
-      AccountingPeriod.SETRANGE(Closed,FALSE);
-      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-      AccountingPeriod.FINDSET;
-      // Try to get starting period of next opened fiscal year
-      IF AccountingPeriod.NEXT = 0 THEN BEGIN
-        // If not exists then get the day after the last period of opened fiscal year
-        AccountingPeriod.SETRANGE("New Fiscal Year");
-        AccountingPeriod.FINDLAST;
-        AccountingPeriod."Starting Date" := CALCDATE('<CM+1D>',AccountingPeriod."Starting Date");
-      END;
-    END;
-
+    [External]
     PROCEDURE GetPostingSetupNotificationID@15() : GUID;
     BEGIN
       EXIT('7c2a2ca8-bdf7-4428-b520-ed17887ff30c');
     END;
 
     [External]
-    PROCEDURE ConfirmPostingAfterCurrentFiscalYear@18(ConfirmQst@1003 : Text;PostingDate@1001 : Date) : Boolean;
+    PROCEDURE ConfirmPostingAfterCurrentCalendarDate@18(ConfirmQst@1003 : Text;PostingDate@1001 : Date) : Boolean;
     VAR
       AccountingPeriod@1002 : Record 50;
       InstructionMgt@1000 : Codeunit 1330;
@@ -182,15 +163,13 @@
       IF AccountingPeriod.ISEMPTY THEN
         EXIT(TRUE);
       IF GUIALLOWED AND
-         InstructionMgt.IsMyNotificationEnabled(InstructionMgt.GetPostingAfterCurrentFiscalYeartNotificationId)
-      THEN BEGIN
-        FindNextFYStartingDate(AccountingPeriod);
-        IF PostingDate >= AccountingPeriod."Starting Date" THEN BEGIN
+         InstructionMgt.IsMyNotificationEnabled(InstructionMgt.GetPostingAfterCurrentCalendarDateNotificationId)
+      THEN
+        IF PostingDate > WORKDATE THEN BEGIN
           IF CONFIRM(ConfirmQst,FALSE) THEN
             EXIT(TRUE);
-          ERROR(NotAllowedToPostAfterCurrentFiscalYearErr);
+          ERROR(NotAllowedToPostAfterCurrentDateErr);
         END;
-      END;
     END;
 
     LOCAL PROCEDURE CreateGenPostingSetup@101(GenBusGroupCode@1001 : Code[20];GenProdGroupCode@1002 : Code[20]);
@@ -223,6 +202,7 @@
       InventoryPostingSetup.INSERT;
     END;
 
+    [External]
     PROCEDURE IsPostingSetupNotificationEnabled@16() : Boolean;
     VAR
       InstructionMgt@1000 : Codeunit 1330;
@@ -302,6 +282,7 @@
         VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
     END;
 
+    [External]
     PROCEDURE ShowCustomerPostingGroups@1(SetupNotification@1000 : Notification);
     VAR
       CustomerPostingGroup@1002 : Record 92;
@@ -318,6 +299,7 @@
       CustomerPostingGroups.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowVendorPostingGroups@2(SetupNotification@1000 : Notification);
     VAR
       VendorPostingGroup@1001 : Record 93;
@@ -334,6 +316,7 @@
       VendorPostingGroups.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowInventoryPostingSetup@5(SetupNotification@1000 : Notification);
     VAR
       InventoryPostingSetupRec@1001 : Record 5813;
@@ -352,6 +335,7 @@
       InventoryPostingSetupPage.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowGenPostingSetup@3(SetupNotification@1000 : Notification);
     VAR
       GenPostingSetupRec@1001 : Record 252;
@@ -370,6 +354,7 @@
       GenPostingSetupPage.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowVATPostingSetup@4(SetupNotification@1000 : Notification);
     VAR
       VATPostingSetupRec@1004 : Record 325;
@@ -392,7 +377,7 @@
     LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@17();
     BEGIN
       MyNotifications.InsertDefault(
-        GetPostingSetupNotificationID,MissingAccountNotificationTxt,MissingAccountNotificationDescriptionTxt,FALSE);
+        GetPostingSetupNotificationID,MissingAccountNotificationTxt,MissingAccountNotificationDescriptionTxt,TRUE);
     END;
 
     BEGIN

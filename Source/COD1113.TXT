@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,12 +30,17 @@
     LOCAL PROCEDURE Code@1();
     VAR
       TempJnlBatchName@1000 : Code[10];
+      HideDialog@1001 : Boolean;
     BEGIN
       WITH CostJnlLine DO BEGIN
         CostJnlTemplate.GET("Journal Template Name");
         CostJnlTemplate.TESTFIELD("Posting Report ID");
-        IF NOT CONFIRM(Text001) THEN
-          EXIT;
+
+        HideDialog := FALSE;
+        OnBeforePostJournalBatch(CostJnlLine,HideDialog);
+        IF NOT HideDialog THEN
+          IF NOT CONFIRM(Text001) THEN
+            EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
         CODEUNIT.RUN(CODEUNIT::"CA Jnl.-Post Batch",CostJnlLine);
@@ -60,6 +65,11 @@
           "Line No." := 1;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR CostJournalLine@1000 : Record 1101;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

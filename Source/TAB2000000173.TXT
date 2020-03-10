@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -10,14 +10,21 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
+    CaptionML=[DEU=Status der intelligenten Cloud;
+               ENU=Intelligent Cloud Status];
   }
   FIELDS
   {
-    { 1   ;   ;Table Name          ;Text250        }
-    { 2   ;   ;Company Name        ;Text30         }
-    { 3   ;   ;Table Id            ;Integer        }
-    { 4   ;   ;Synced Version      ;BigInteger     }
-    { 5   ;   ;Blocked             ;Boolean        }
+    { 1   ;   ;Table Name          ;Text250       ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 2   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Firmenname;
+                                                              ENU=Company Name] }
+    { 3   ;   ;Table Id            ;Integer       ;CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table Id] }
+    { 4   ;   ;Synced Version      ;BigInteger    ;CaptionML=[DEU=Synchronisierte Version;
+                                                              ENU=Synced Version] }
+    { 5   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
   }
   KEYS
   {

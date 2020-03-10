@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,16 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 43;
                       Image=NewSalesInvoice;
+                      RunPageMode=Create }
+      { 141     ;1   ;Action    ;
+                      AccessByPermission=TableData 38=IMD;
+                      CaptionML=[DEU=Einkaufsanfrage;
+                                 ENU=Purchase Quote];
+                      ToolTipML=[DEU=Erstellt eine neue Einkaufsanfrage.;
+                                 ENU=Create a new purchase quote.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 49;
+                      Image=NewSalesQuote;
                       RunPageMode=Create }
       { 5       ;1   ;Action    ;
                       Name=<Page Purchase Order>;
@@ -148,7 +158,7 @@
                       ToolTipML=[DEU=Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens anzeigen.;
                                  ENU=View your company's assets, liabilities, and equity.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 572;
+                      RunObject=Report 151;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -159,7 +169,7 @@
                       ToolTipML=[DEU=Einnahmen und Ausgaben Ihres Unternehmens anzeigen.;
                                  ENU=View your company's income and expenses.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 573;
+                      RunObject=Report 154;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -170,7 +180,7 @@
                       ToolTipML=[DEU=Zeigt eine Finanzauswertung an, die zeigt, wie Änderungen in Bilanzkonten und Einnahmen die liquiden Bestände des Unternehmens beeinflussen, jeweils angezeigt für Betriebs-, Investitions- und Finanzierungsaktivitäten.;
                                  ENU=View a financial statement that shows how changes in balance sheet accounts and income affect the company's cash holdings, displayed for operating, investing, and financing activities respectively.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 574;
+                      RunObject=Report 155;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -181,7 +191,7 @@
                       ToolTipML=[DEU=Zeigt einen Bericht, der die Änderungen Ihres Unternehmens bei nicht ausgeschütteten Gewinnen für eine angegebene Periode durch Abstimmung der nicht ausgeschütteten Gewinne am Anfang und Schluss der Periode mithilfe von Informationen wie Nettoeinnahmen aus den anderen Finanzauswertungen anzeigt.;
                                  ENU=View a report that shows your company's changes in retained earnings for a specified period by reconciling the beginning and ending retained earnings for the period, using information such as net income from the other financial statements.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 575;
+                      RunObject=Report 156;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -887,86 +897,6 @@
                                  ENU=Open the list of posted purchase return shipments.];
                       ApplicationArea=#SalesReturnOrder;
                       RunObject=Page 6652 }
-      { 76      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Genehmigungen;
-                                 ENU=Approvals];
-                      ToolTipML=[DEU=Genehmigt Anfragen von anderen Benutzern.;
-                                 ENU=Approve requests made by other users.] }
-      { 77      ;2   ;Action    ;
-                      CaptionML=[DEU=Zu genehmigende Anforderungen;
-                                 ENU=Requests to Approve];
-                      ToolTipML=[DEU=Benutzeranforderungen zum Erstellen oder Ändern bestimmter Belege, Karten oder Buch.-Blattzeilen akzeptieren oder ablehnen, die Sie genehmigen müssen, bevor die Benutzer fortfahren können. Die Liste wird nach Anforderungen gefiltert, bei denen Sie als Genehmiger angegeben sind.;
-                                 ENU=Accept or reject other users' requests to create or change certain documents, cards, or journal lines that you must approve before they can proceed. The list is filtered to requests where you are set up as the approver.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 654;
-                      Promoted=Yes;
-                      Image=Approvals;
-                      PromotedCategory=Process }
-      { 132     ;2   ;Action    ;
-                      CaptionML=[DEU=Workflows;
-                                 ENU=Workflows];
-                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte entweder vor oder nach Benutzeraufgaben in Workflows eingefügt werden. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
-                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 1500;
-                      Promoted=Yes;
-                      PromotedCategory=Process }
-      { 61      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Self-Service;
-                                 ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
-                                 ENU=Manage your time sheets and assignments.];
-                      Image=HumanResources }
-      { 60      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeitnachweise;
-                                 ENU=Time Sheets];
-                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
-                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951 }
-      { 111     ;2   ;Action    ;
-                      Name=Page Time Sheet List Open;
-                      CaptionML=[DEU=Öffnen;
-                                 ENU=Open];
-                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
-                                 ENU=Open the card for the selected record.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
-      { 112     ;2   ;Action    ;
-                      Name=Page Time Sheet List Submitted;
-                      CaptionML=[DEU=Übermittelt;
-                                 ENU=Submitted];
-                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
-                                 ENU=View submitted time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
-      { 65      ;2   ;Action    ;
-                      Name=Page Time Sheet List Rejected;
-                      CaptionML=[DEU=Abgelehnt;
-                                 ENU=Rejected];
-                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
-                                 ENU=View rejected time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
-      { 110     ;2   ;Action    ;
-                      Name=Page Time Sheet List Approved;
-                      CaptionML=[DEU=Genehmigt;
-                                 ENU=Approved];
-                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
-                                 ENU=View approved time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
-      { 127     ;2   ;Action    ;
-                      CaptionML=[DEU=Benutzeraufgaben;
-                                 ENU=User Tasks];
-                      ToolTipML=[DEU=Aufgaben erstellen, die Sie an die zu erledigende Arbeit erinnern. Sie können Aufgaben für sich selbst erstellen, aber Sie können auch Aufgaben anderen Benutzer zuweisen oder eine Aufgabe von jemand anderem in Ihrem Unternehmen zugewiesen bekommen.;
-                                 ENU=Create tasks to remind you of work to be done. You can create tasks for yourself, but you can also assign tasks to others or be assigned a task by someone else in your organization.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1170 }
       { 102     ;1   ;ActionGroup;
                       Name=SetupAndExtensions;
                       CaptionML=[DEU=Einrichtung und Erweiterungen;
@@ -1126,6 +1056,15 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 2500;
                       Image=NonStockItemSetup }
+      { 132     ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte entweder vor oder nach Benutzeraufgaben in Workflows eingefügt werden. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -1154,11 +1093,6 @@
                 PagePartID=Page1392;
                 PartType=Page }
 
-    { 46  ;1   ;Part      ;
-                ApplicationArea=#Suite;
-                PagePartID=Page9043;
-                PartType=Page }
-
     { 7   ;1   ;Part      ;
                 CaptionML=[DEU=Favoritenkonten;
                            ENU=Favorite Accounts];
@@ -1172,16 +1106,15 @@
                 PagePartID=Page1393;
                 PartType=Page }
 
-    { 96  ;1   ;Part      ;
-                AccessByPermission=TableData 477=IMD;
-                ApplicationArea=#Basic,#Suite;
-                PagePartID=Page681;
-                PartType=Page }
-
     { 98  ;1   ;Part      ;
                 AccessByPermission=TableData 6304=I;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page6303;
+                PartType=Page }
+
+    { 46  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9043;
                 PartType=Page }
 
     { 113 ;1   ;Part      ;
@@ -1189,6 +1122,12 @@
                            ENU=" "];
                 ApplicationArea=#Invoicing;
                 PagePartID=Page2196;
+                PartType=Page }
+
+    { 96  ;1   ;Part      ;
+                AccessByPermission=TableData 477=IMD;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page681;
                 PartType=Page }
 
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,16 +36,7 @@
       IF TableID = DATABASE::"Change Log Entry" THEN
         EXIT;
 
-      IF TableID IN
-         [DATABASE::User,
-          DATABASE::"User Property",
-          DATABASE::"Access Control",
-          DATABASE::"Permission Set",
-          DATABASE::Permission,
-          DATABASE::"Change Log Setup",
-          DATABASE::"Change Log Setup (Table)",
-          DATABASE::"Change Log Setup (Field)"]
-      THEN BEGIN
+      IF IsAlwaysLoggedTable(TableID) THEN BEGIN
         LogInsert := TRUE;
         LogModify := TRUE;
         LogDelete := TRUE;
@@ -80,16 +71,7 @@
 
     LOCAL PROCEDURE IsLogActive@2(TableNumber@1000 : Integer;FieldNumber@1001 : Integer;TypeOfChange@1002 : 'Insertion,Modification,Deletion') : Boolean;
     BEGIN
-      IF TableNumber IN
-         [DATABASE::User,
-          DATABASE::"User Property",
-          DATABASE::"Access Control",
-          DATABASE::"Permission Set",
-          DATABASE::Permission,
-          DATABASE::"Change Log Setup",
-          DATABASE::"Change Log Setup (Table)",
-          DATABASE::"Change Log Setup (Field)"]
-      THEN
+      IF IsAlwaysLoggedTable(TableNumber) THEN
         EXIT(TRUE);
 
       IF NOT ChangeLogSetupRead THEN BEGIN
@@ -153,6 +135,30 @@
         END;
     END;
 
+    LOCAL PROCEDURE IsAlwaysLoggedTable@7(TableID@1000 : Integer) AlwaysLogTable : Boolean;
+    BEGIN
+      AlwaysLogTable :=
+        TableID IN
+        [DATABASE::User,
+         DATABASE::"User Property",
+         DATABASE::"Access Control",
+         DATABASE::"Permission Set",
+         DATABASE::Permission,
+         DATABASE::"Change Log Setup",
+         DATABASE::"Change Log Setup (Table)",
+         DATABASE::"Change Log Setup (Field)",
+         DATABASE::"User Group",
+         DATABASE::"User Group Member",
+         DATABASE::"User Group Access Control",
+         DATABASE::"User Group Permission Set",
+         DATABASE::Plan,
+         DATABASE::"User Plan",
+         DATABASE::"Plan Permission Set",
+         DATABASE::"User Group Plan"];
+
+      OnAfterIsAlwaysLoggedTable(TableID,AlwaysLogTable);
+    END;
+
     LOCAL PROCEDURE InsertLogEntry@8(VAR FldRef@1000 : FieldRef;VAR xFldRef@1001 : FieldRef;VAR RecRef@1004 : RecordRef;TypeOfChange@1002 : 'Insertion,Modification,Deletion';IsReadable@1008 : Boolean);
     VAR
       ChangeLogEntry@1003 : Record 405;
@@ -160,7 +166,8 @@
       KeyRef1@1006 : KeyRef;
       i@1007 : Integer;
     BEGIN
-      ChangeLogEntry.CHANGECOMPANY(RecRef.CURRENTCOMPANY);
+      IF RecRef.CURRENTCOMPANY <> ChangeLogEntry.CURRENTCOMPANY THEN
+        ChangeLogEntry.CHANGECOMPANY(RecRef.CURRENTCOMPANY);
       ChangeLogEntry.INIT;
       ChangeLogEntry."Date and Time" := CURRENTDATETIME;
       ChangeLogEntry.Time := DT2TIME(ChangeLogEntry."Date and Time");
@@ -184,7 +191,7 @@
       END;
 
       ChangeLogEntry."Record ID" := RecRef.RECORDID;
-      ChangeLogEntry."Primary Key" := RecRef.GETPOSITION(FALSE);
+      ChangeLogEntry."Primary Key" := COPYSTR(RecRef.GETPOSITION(FALSE),1,MAXSTRLEN(ChangeLogEntry."Primary Key"));
 
       KeyRef1 := RecRef.KEYINDEX(1);
       FOR i := 1 TO KeyRef1.FIELDCOUNT DO BEGIN
@@ -194,17 +201,20 @@
           1:
             BEGIN
               ChangeLogEntry."Primary Key Field 1 No." := KeyFldRef.NUMBER;
-              ChangeLogEntry."Primary Key Field 1 Value" := FORMAT(KeyFldRef.VALUE,0,9);
+              ChangeLogEntry."Primary Key Field 1 Value" :=
+                COPYSTR(FORMAT(KeyFldRef.VALUE,0,9),1,MAXSTRLEN(ChangeLogEntry."Primary Key Field 1 Value"));
             END;
           2:
             BEGIN
               ChangeLogEntry."Primary Key Field 2 No." := KeyFldRef.NUMBER;
-              ChangeLogEntry."Primary Key Field 2 Value" := FORMAT(KeyFldRef.VALUE,0,9);
+              ChangeLogEntry."Primary Key Field 2 Value" :=
+                COPYSTR(FORMAT(KeyFldRef.VALUE,0,9),1,MAXSTRLEN(ChangeLogEntry."Primary Key Field 2 Value"));
             END;
           3:
             BEGIN
               ChangeLogEntry."Primary Key Field 3 No." := KeyFldRef.NUMBER;
-              ChangeLogEntry."Primary Key Field 3 Value" := FORMAT(KeyFldRef.VALUE,0,9);
+              ChangeLogEntry."Primary Key Field 3 Value" :=
+                COPYSTR(FORMAT(KeyFldRef.VALUE,0,9),1,MAXSTRLEN(ChangeLogEntry."Primary Key Field 3 Value"));
             END;
         END;
       END;
@@ -448,6 +458,11 @@
       END;
 
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsAlwaysLoggedTable@14(TableID@1000 : Integer;VAR AlwaysLogTable@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

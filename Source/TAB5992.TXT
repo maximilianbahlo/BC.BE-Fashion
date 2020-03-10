@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,11;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -41,11 +41,11 @@
                                                    CaptionML=[DEU=Rech. an Deb.-Nr.;
                                                               ENU=Bill-to Customer No.];
                                                    NotBlank=Yes }
-    { 5   ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+    { 5   ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name] }
     { 6   ;   ;Bill-to Name 2      ;Text50        ;CaptionML=[DEU=Rech. an Name 2;
                                                               ENU=Bill-to Name 2] }
-    { 7   ;   ;Bill-to Address     ;Text50        ;CaptionML=[DEU=Rech. an Adresse;
+    { 7   ;   ;Bill-to Address     ;Text100       ;CaptionML=[DEU=Rech. an Adresse;
                                                               ENU=Bill-to Address] }
     { 8   ;   ;Bill-to Address 2   ;Text50        ;CaptionML=[DEU=Rech. an Adresse 2;
                                                               ENU=Bill-to Address 2] }
@@ -54,18 +54,18 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Rech. an Ort;
                                                               ENU=Bill-to City] }
-    { 10  ;   ;Bill-to Contact     ;Text50        ;CaptionML=[DEU=Rech. an Kontakt;
+    { 10  ;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
                                                               ENU=Bill-to Contact] }
     { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
     { 12  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Lief. an Code;
                                                               ENU=Ship-to Code] }
-    { 13  ;   ;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+    { 13  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name] }
     { 14  ;   ;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
                                                               ENU=Ship-to Name 2] }
-    { 15  ;   ;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+    { 15  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
                                                               ENU=Ship-to Address] }
     { 16  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
                                                               ENU=Ship-to Address 2] }
@@ -74,14 +74,14 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Lief. an Ort;
                                                               ENU=Ship-to City] }
-    { 18  ;   ;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+    { 18  ;   ;Ship-to Contact     ;Text100       ;CaptionML=[DEU=Lief. an Kontakt;
                                                               ENU=Ship-to Contact] }
     { 19  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
                                                               ENU=Order Date];
                                                    NotBlank=Yes }
     { 20  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 22  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 22  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
                                                    CaptionML=[DEU=Zlg.-Bedingungscode;
@@ -209,11 +209,11 @@
     { 78  ;   ;VAT Country/Region Code;Code10     ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=MwSt.-Länder-/Regionscode;
                                                               ENU=VAT Country/Region Code] }
-    { 79  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 79  ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 80  ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 81  ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 81  ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 82  ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -222,7 +222,7 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
-    { 84  ;   ;Contact Name        ;Text50        ;CaptionML=[DEU=Kontaktname;
+    { 84  ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
     { 85  ;   ;Bill-to Post Code   ;Code20        ;TableRelation="Post Code";
                                                    ValidateTableRelation=No;
@@ -347,7 +347,7 @@
     { 5700;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
                                                    CaptionML=[DEU=Zuständigkeitseinheitencode;
                                                               ENU=Responsibility Center] }
-    { 5902;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5902;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5904;   ;Service Order Type  ;Code10        ;TableRelation="Service Order Type";
                                                    CaptionML=[DEU=Serviceauftragsart;
@@ -522,31 +522,6 @@
                                                               ENU=Expected Finishing Date] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -556,6 +531,7 @@
     {    ;Contract No.,Posting Date                }
     {    ;Response Date,Response Time,Priority     }
     {    ;Priority,Response Date,Response Time     }
+    {    ;Posting Date                             }
   }
   FIELDGROUPS
   {
@@ -580,6 +556,7 @@
       NavigateForm.RUN;
     END;
 
+    [Internal]
     PROCEDURE SendRecords@6();
     VAR
       DocumentSendingProfile@1001 : Record 60;
@@ -601,13 +578,19 @@
     END;
 
     [External]
-    PROCEDURE PrintRecords@2(ShowRequestForm@1000 : Boolean);
+    PROCEDURE PrintRecords@2(ShowRequestPage@1000 : Boolean);
     VAR
       DocumentSendingProfile@1002 : Record 60;
       DummyReportSelections@1001 : Record 77;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintRecords(Rec,ShowRequestPage,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       DocumentSendingProfile.TrySendToPrinter(
-        DummyReportSelections.Usage::"SM.Invoice",Rec,FIELDNO("Bill-to Customer No."),ShowRequestForm);
+        DummyReportSelections.Usage::"SM.Invoice",Rec,FIELDNO("Bill-to Customer No."),ShowRequestPage);
     END;
 
     [External]
@@ -661,17 +644,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintRecords@7(VAR ServiceInvoiceHeader@1000 : Record 5992;ShowRequestPage@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
       { 5       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 6       ;1   ;Action    ;
-                      Name=New;
+                      Name=_NEW_TEMP_;
                       CaptionML=[DEU=Neu;
                                  ENU=New];
                       ToolTipML=[DEU=Erstellt neue Zahlungsanweisungen für die Debitoren.;

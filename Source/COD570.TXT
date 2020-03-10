@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -69,6 +69,10 @@
       JobsCostTxt@1046 : TextConst 'DEU=Projektkosten;ENU=Jobs Cost';
       IncomeJobsTxt@1047 : TextConst 'DEU=Einnahmen, Projekte;ENU=Income, Jobs';
       JobSalesContraTxt@1048 : TextConst 'DEU=Projektverkäufe Gegenkonto;ENU=Job Sales Contra';
+      CreateAccountScheduleForBalanceSheet@1050 : Boolean;
+      CreateAccountScheduleForIncomeStatement@1051 : Boolean;
+      CreateAccountScheduleForCashFlowStatement@1052 : Boolean;
+      CreateAccountScheduleForRetainedEarnings@1053 : Boolean;
 
     [External]
     PROCEDURE InitializeAccountCategories@7();
@@ -210,14 +214,26 @@
       AddColumnLayout(BalanceColumnNameTxt,BalanceColumnDescTxt,TRUE);
       AddColumnLayout(NetChangeColumnNameTxt,NetChangeColumnDescTxt,FALSE);
 
-      IF GeneralLedgerSetup."Acc. Sched. for Balance Sheet" = '' THEN
+      IF GeneralLedgerSetup."Acc. Sched. for Balance Sheet" = '' THEN BEGIN
         GeneralLedgerSetup."Acc. Sched. for Balance Sheet" := CreateUniqueAccSchedName(BalanceSheetCodeTxt);
-      IF GeneralLedgerSetup."Acc. Sched. for Income Stmt." = '' THEN
+        CreateAccountScheduleForBalanceSheet := TRUE;
+      END;
+
+      IF GeneralLedgerSetup."Acc. Sched. for Income Stmt." = '' THEN BEGIN
         GeneralLedgerSetup."Acc. Sched. for Income Stmt." := CreateUniqueAccSchedName(IncomeStmdCodeTxt);
-      IF GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" = '' THEN
+        CreateAccountScheduleForIncomeStatement := TRUE;
+      END;
+
+      IF GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" = '' THEN BEGIN
         GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt" := CreateUniqueAccSchedName(CashFlowCodeTxt);
-      IF GeneralLedgerSetup."Acc. Sched. for Retained Earn." = '' THEN
+        CreateAccountScheduleForCashFlowStatement := TRUE;
+      END;
+
+      IF GeneralLedgerSetup."Acc. Sched. for Retained Earn." = '' THEN BEGIN
         GeneralLedgerSetup."Acc. Sched. for Retained Earn." := CreateUniqueAccSchedName(RetainedEarnCodeTxt);
+        CreateAccountScheduleForRetainedEarnings := TRUE;
+      END;
+
       GeneralLedgerSetup.MODIFY;
 
       AddAccountSchedule(GeneralLedgerSetup."Acc. Sched. for Balance Sheet",BalanceSheetDescTxt,BalanceColumnNameTxt);
@@ -264,6 +280,8 @@
 
     [External]
     PROCEDURE GetGLSetup@2(VAR GeneralLedgerSetup@1000 : Record 98);
+    VAR
+      CategGenerateAccSchedules@1001 : Codeunit 571;
     BEGIN
       GeneralLedgerSetup.GET;
       IF AnyAccSchedSetupMissing(GeneralLedgerSetup) THEN BEGIN
@@ -272,7 +290,26 @@
         IF AnyAccSchedSetupMissing(GeneralLedgerSetup) THEN
           ERROR(MissingSetupErr,GeneralLedgerSetup.FIELDCAPTION("Acc. Sched. for Balance Sheet"),GeneralLedgerSetup.TABLECAPTION);
         COMMIT;
-        CODEUNIT.RUN(CODEUNIT::"Categ. Generate Acc. Schedules");
+
+        IF CreateAccountScheduleForBalanceSheet THEN BEGIN
+          CategGenerateAccSchedules.CreateBalanceSheet;
+          CreateAccountScheduleForBalanceSheet := FALSE;
+        END;
+
+        IF CreateAccountScheduleForCashFlowStatement THEN BEGIN
+          CategGenerateAccSchedules.CreateCashFlowStatement;
+          CreateAccountScheduleForCashFlowStatement := FALSE;
+        END;
+
+        IF CreateAccountScheduleForIncomeStatement THEN BEGIN
+          CategGenerateAccSchedules.CreateIncomeStatement;
+          CreateAccountScheduleForIncomeStatement := FALSE;
+        END;
+
+        IF CreateAccountScheduleForRetainedEarnings THEN BEGIN
+          CategGenerateAccSchedules.CreateRetainedEarningsStatement;
+          CreateAccountScheduleForRetainedEarnings := FALSE;
+        END;
         COMMIT;
       END;
     END;
@@ -300,7 +337,13 @@
     PROCEDURE RunAccountScheduleReport@11(AccSchedName@1000 : Code[10]);
     VAR
       AccountSchedule@1001 : Report 25;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeOnRunAccountScheduleReport(AccSchedName,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       AccountSchedule.InitAccSched;
       AccountSchedule.SetAccSchedNameNonEditable(AccSchedName);
       AccountSchedule.RUN;
@@ -632,6 +675,12 @@
       END;
     END;
 
+    PROCEDURE CheckGLAccountWithoutCategory@57(AccNo@1000 : Code[20];CheckProdPostingGroup@1001 : Boolean;CheckDirectPosting@1002 : Boolean);
+    BEGIN
+      CheckGLAccount(AccNo,CheckProdPostingGroup,CheckDirectPosting,-1,'');
+    END;
+
+    [External]
     PROCEDURE LookupGLAccount@16(VAR AccountNo@1005 : Code[20];AccountCategory@1000 : Option;AccountSubcategoryFilter@1001 : Text);
     VAR
       GLAccount@1002 : Record 15;
@@ -663,6 +712,26 @@
         GLAccountList.GETRECORD(GLAccount);
         AccountNo := GLAccount."No.";
       END;
+    END;
+
+    PROCEDURE LookupGLAccountWithoutCategory@58(VAR AccountNo@1000 : Code[20]);
+    VAR
+      GLAccount@1004 : Record 15;
+      GLAccountList@1002 : Page 18;
+    BEGIN
+      GLAccount.RESET;
+      GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
+      GLAccountList.SETTABLEVIEW(GLAccount);
+      GLAccountList.LOOKUPMODE(TRUE);
+      IF GLAccountList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLAccountList.GETRECORD(GLAccount);
+        AccountNo := GLAccount."No.";
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRunAccountScheduleReport@10(AccSchedName@1000 : Code[10];VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

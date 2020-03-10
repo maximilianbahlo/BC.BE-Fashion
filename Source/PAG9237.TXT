@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -360,6 +360,7 @@
         MATRIX_CellData[ColumnID] := 0;
     END;
 
+    [External]
     PROCEDURE Load@3(QtyType1@1000 : 'Net Change,Balance at Date';MatrixColumns1@1001 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1002 : ARRAY [32] OF Record 2000000007;NoOfMatrixColumns1@1004 : Integer);
     VAR
       i@1005 : Integer;
@@ -374,11 +375,17 @@
     LOCAL PROCEDURE MatrixOnDrillDown@4(ColumnID@1000 : Integer);
     VAR
       ResCapacityEntries@1001 : Record 160;
+      IsHandled@1002 : Boolean;
     BEGIN
       SetDateFilter(ColumnID);
       ResCapacityEntries.SETCURRENTKEY("Resource No.",Date);
       ResCapacityEntries.SETRANGE("Resource No.","No.");
       ResCapacityEntries.SETFILTER(Date,GETFILTER("Date Filter"));
+      IsHandled := FALSE;
+      OnAfterMatrixOnDrillDown(ResCapacityEntries,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PAGE.RUN(0,ResCapacityEntries);
     END;
 
@@ -387,6 +394,11 @@
       SetDateFilter(MATRIX_ColumnOrdinal);
       CALCFIELDS(Capacity);
       VALIDATE(Capacity,MATRIX_CellData[MATRIX_ColumnOrdinal]);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMatrixOnDrillDown@2(VAR ResCapacityEntry@1000 : Record 160;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

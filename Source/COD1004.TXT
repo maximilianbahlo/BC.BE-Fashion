@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,6 +65,7 @@
       JobLedgEntry."Entry/Exit Point" := JobJnlLine2."Entry/Exit Point";
       JobLedgEntry.Area := JobJnlLine2.Area;
       JobLedgEntry."Country/Region Code" := JobJnlLine2."Country/Region Code";
+      JobLedgEntry."Shpt. Method Code" := JobJnlLine2."Shpt. Method Code";
 
       JobLedgEntry."Unit Price (LCY)" := JobJnlLine2."Unit Price (LCY)";
       JobLedgEntry."Additional-Currency Total Cost" :=

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,11 +19,13 @@
       ServiceNotConfiguredErr@1002 : TextConst 'DEU=PLZ-Dienst ist nicht konfiguriert.;ENU=Postcode service is not configured.';
       DisabledTok@1001 : TextConst 'DEU=Deaktiviert;ENU=Disabled';
 
+    [External]
     PROCEDURE DiscoverPostcodeServices@1002(VAR TempServiceListNameValueBuffer@1000 : TEMPORARY Record 823);
     BEGIN
       OnDiscoverPostcodeServices(TempServiceListNameValueBuffer);
     END;
 
+    [External]
     PROCEDURE ShowConfigurationPage@1011(ServiceKey@1000 : Text;VAR IsSuccessful@1001 : Boolean);
     BEGIN
       OnShowConfigurationPage(ServiceKey,IsSuccessful);
@@ -69,6 +71,7 @@
       EXIT(IsSuccessful);
     END;
 
+    [External]
     PROCEDURE SetSelectedService@9(ServiceKey@1000 : Text);
     VAR
       PostcodeServiceConfig@1001 : Record 9091;
@@ -144,6 +147,7 @@
       TempNameValueBuffer.INSERT;
     END;
 
+    [External]
     PROCEDURE GetActiveService@1021() : Text;
     VAR
       PostcodeServiceConfig@1000 : Record 9091;

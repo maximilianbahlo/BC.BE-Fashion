@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,11 @@
     SourceTable=Table156;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Kapazität,Auftrag,Projekt;
+                             ENU=capacity,job,project];
     CardPageID=Resource Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ressource,Navigieren;
+                                ENU=New,Process,Report,Resource,Navigate];
     OnOpenPage=VAR
                  CRMIntegrationManagement@1000 : Codeunit 5330;
                BEGIN
@@ -25,8 +29,9 @@
     OnAfterGetCurrRecord=VAR
                            CRMCouplingManagement@1001 : Codeunit 5331;
                          BEGIN
-                           CRMIsCoupledToRecord :=
-                             CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID) AND CRMIntegrationEnabled;
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled;
+                           IF CRMIsCoupledToRecord THEN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
                          END;
 
     ActionList=ACTIONS
@@ -47,8 +52,9 @@
                       RunObject=Page 223;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -58,7 +64,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Resource),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 19      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -73,7 +81,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(156),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 18      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -81,13 +91,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  Res@1001 : Record 156;
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Res);
-                                 DefaultDimMultiple.SetMultiResource(Res);
+                                 DefaultDimMultiple.SetMultiRecord(Res,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -111,9 +123,10 @@
                       RunPageView=SORTING(Resource No.)
                                   ORDER(Descending);
                       RunPageLink=Resource No.=FIELD(No.);
-                      Promoted=No;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ResourceLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=&Textbausteine;
                                  ENU=E&xtended Texts];
@@ -133,7 +146,9 @@
                       ApplicationArea=#Jobs;
                       RunObject=Page 210;
                       RunPageLink=Resource No.=FIELD(No.);
-                      Image=UnitOfMeasure }
+                      Promoted=Yes;
+                      Image=UnitOfMeasure;
+                      PromotedCategory=Category5 }
       { 23      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -244,7 +259,9 @@
                       RunObject=Page 203;
                       RunPageLink=Type=CONST(Resource),
                                   Code=FIELD(No.);
-                      Image=ResourceCosts }
+                      Promoted=Yes;
+                      Image=ResourceCosts;
+                      PromotedCategory=Category5 }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=VK-Preise;
                                  ENU=Prices];
@@ -254,7 +271,9 @@
                       RunObject=Page 204;
                       RunPageLink=Type=CONST(Resource),
                                   Code=FIELD(No.);
-                      Image=Price }
+                      Promoted=Yes;
+                      Image=Price;
+                      PromotedCategory=Category5 }
       { 27      ;1   ;ActionGroup;
                       CaptionML=[DEU=P&lanung;
                                  ENU=Plan&ning];
@@ -287,7 +306,9 @@
                       RunPageLink=No.=FIELD(No.),
                                   Unit of Measure Filter=FIELD(Unit of Measure Filter),
                                   Chargeable Filter=FIELD(Chargeable Filter);
-                      Image=Calendar }
+                      Promoted=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Category5 }
       { 1900000005;0 ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 1907665105;1 ;Action    ;
@@ -376,7 +397,9 @@
                       ToolTipML=[DEU=Erstellt neue Arbeitszeitnachweise für die ausgewählte Ressource.;
                                  ENU=Create new time sheets for the selected resource.];
                       ApplicationArea=#Jobs;
+                      Promoted=Yes;
                       Image=NewTimesheet;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CreateTimeSheets;
                                END;
@@ -518,11 +541,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

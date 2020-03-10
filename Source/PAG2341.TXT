@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,11 @@
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
-    OnOpenPage=VAR
-                 O365SalesInitialSetup@1001 : Record 2110;
-               BEGIN
-                 IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
-               END;
+    OnInit=BEGIN
+             IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+             IsDevice := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
+             FieldsVisible := TRUE;
+           END;
 
     OnNextRecord=BEGIN
                    IF NOT IsNew THEN
@@ -34,12 +34,11 @@
                  END;
 
     OnNewRecord=BEGIN
-                  CLEAR(Rec);
-                  IsNew := TRUE;
-
                   CustomerName := '';
                   CustomerEmail := '';
                   WorkDescription := '';
+                  IsNew := TRUE;
+
                   SetDefaultPaymentServices;
                 END;
 
@@ -77,6 +76,9 @@
 
                            O365SalesInvoiceMgmt.UpdateCustomerFields(Rec,CustomerName,CustomerEmail,IsCompanyContact);
                            O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
+                           IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
+                             FieldsVisible := CustomerName <> '';
 
                            O365SalesInvoiceMgmt.CalcInvoiceDiscountAmount(Rec,SubTotalAmount,DiscountTxt,InvoiceDiscountAmount,InvDiscAmountVisible);
 
@@ -127,6 +129,8 @@
                       Name=EmailQuote;
                       CaptionML=[DEU=Senden;
                                  ENU=Send];
+                      ToolTipML=[DEU=Senden Sie die Schätzung.;
+                                 ENU=Send the estimate.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Visible=NOT IsCustomerBlocked;
@@ -152,6 +156,8 @@
                       Name=MakeToInvoice;
                       CaptionML=[DEU=Rechnung erstellen;
                                  ENU=Make invoice];
+                      ToolTipML=[DEU=Erstellen Sie eine Rechnung aus der Schätzung.;
+                                 ENU=Make invoice out of the estimate.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
                       Visible=NOT IsCustomerBlocked;
@@ -181,8 +187,10 @@
                 ContainerType=ContentArea }
 
     { 5   ;1   ;Group     ;
+                Name=SellToWeb;
                 CaptionML=[DEU=Verkauf an;
                            ENU=Sell to];
+                Visible=NOT IsDevice;
                 GroupType=Group }
 
     { 9   ;2   ;Field     ;
@@ -191,7 +199,6 @@
                 ToolTipML=[DEU=Gibt den Namen des Debitors an.;
                            ENU=Specifies the customer's name.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                NotBlank=Yes;
                 SourceExpr="Sell-to Customer Name";
                 Importance=Promoted;
                 LookupPageID=BC O365 Contact Lookup;
@@ -219,7 +226,11 @@
                            END;
                             }
 
-    { 29  ;2   ;Field     ;
+    { 24  ;2   ;Group     ;
+                Visible=FieldsVisible;
+                GroupType=Group }
+
+    { 29  ;3   ;Field     ;
                 CaptionML=[DEU=Debitor akzeptiert;
                            ENU=Customer accepted];
                 ToolTipML=[DEU=Gibt an, ob der Debitor das Angebot akzeptiert hat.;
@@ -338,9 +349,144 @@
                            END;
                             }
 
+    { 46  ;1   ;Group     ;
+                Name=SellToDevice;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell to];
+                Visible=IsDevice AND NOT FieldsVisible;
+                GroupType=Group }
+
+    { 43  ;2   ;Field     ;
+                Name=EnterNewSellToCustomerName;
+                Lookup=No;
+                CaptionML=[DEU=Neuen Debitor hinzufügen;
+                           ENU=Add new customer];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr="Sell-to Customer Name";
+                Importance=Promoted;
+                OnValidate=VAR
+                             Customer@1000 : Record 18;
+                           BEGIN
+                             O365SalesInvoiceMgmt.CreateCustomer(Rec,Customer,CustomerName,CustomerEmail);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                QuickEntry=FALSE }
+
+    { 42  ;2   ;Group     ;
+                CaptionML=[DEU=Oder;
+                           ENU=Or];
+                GroupType=Group }
+
+    { 40  ;3   ;Field     ;
+                Name=PickExistingCustomer;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=PickExistingCustomerLbl;
+                Editable=FALSE;
+                LookupPageID=BC O365 Contact Lookup;
+                OnDrillDown=BEGIN
+                              IF O365SalesInvoiceMgmt.LookupContactFromSalesHeader(Rec) THEN
+                                CurrPage.UPDATE(TRUE);
+                            END;
+
+                ShowCaption=No;
+                QuickEntry=FALSE }
+
+    { 39  ;1   ;Group     ;
+                Name=SellToDeviceWithCustomerName;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell to];
+                Visible=IsDevice AND FieldsVisible;
+                GroupType=Group }
+
+    { 38  ;2   ;Field     ;
+                Name=PhoneSellToCustomerName;
+                CaptionML=[DEU=Debitorenname;
+                           ENU=Customer Name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sell-to Customer Name";
+                Importance=Promoted;
+                Visible=IsDevice;
+                LookupPageID=BC O365 Contact Lookup;
+                OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateCustomerName(Rec,CustomerName,CustomerEmail);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           IF O365SalesInvoiceMgmt.LookupContactFromSalesHeader(Rec) THEN
+                             CurrPage.UPDATE(TRUE);
+                         END;
+
+                ShowMandatory=TRUE;
+                QuickEntry=FALSE }
+
+    { 37  ;2   ;Field     ;
+                Name=PhoneCustomerEmail;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail-Adresse;
+                           ENU=Email Address];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=CustomerEmail;
+                Editable=CurrPageEditable AND (CustomerName <> '');
+                OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateCustomerEmail(Rec,CustomerEmail);
+                           END;
+                            }
+
+    { 23  ;2   ;Field     ;
+                Name=PhoneQuoteAccepted;
+                CaptionML=[DEU=Debitor akzeptiert;
+                           ENU=Customer accepted];
+                ToolTipML=[DEU=Gibt an, ob der Debitor das Angebot akzeptiert hat.;
+                           ENU=Specifies whether the customer has accepted the quote or not.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Quote Accepted";
+                Editable=CurrPageEditable AND (CustomerName <> '') }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
+                           ENU=Specifies the address of the customer.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=FullAddress;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempStandardAddress@1000 : TEMPORARY Record 730;
+                             BEGIN
+                               IF NOT CurrPageEditable THEN
+                                 EXIT;
+                               IF CustomerName = '' THEN
+                                 EXIT;
+
+                               CurrPage.SAVERECORD;
+                               COMMIT;
+                               TempStandardAddress.CopyFromSalesHeaderSellTo(Rec);
+                               IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN BEGIN
+                                 FIND;
+                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+                                 // UpdateAddress changes Bill-To address without MODIFYing: make sure the next line is either MODIFY or CurrPage.UPDATE(TRUE);
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                             END;
+                              }
+
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Erwartete Details;
                            ENU=Estimate Details];
+                Visible=FieldsVisible;
                 GroupType=Group }
 
     { 41  ;2   ;Field     ;
@@ -430,6 +576,7 @@
                 SubPageLink=Document Type=FIELD(Document Type),
                             Document No.=FIELD(No.);
                 PagePartID=Page2311;
+                Visible=FieldsVisible;
                 Enabled=CustomerName <> '';
                 Editable=CustomerName <> '';
                 PartType=Page }
@@ -437,7 +584,7 @@
     { 33  ;1   ;Group     ;
                 CaptionML=[DEU=Summen;
                            ENU=Totals];
-                Visible=NOT InvDiscAmountVisible;
+                Visible=FieldsVisible AND NOT InvDiscAmountVisible;
                 GroupType=Group }
 
     { 32  ;2   ;Group     ;
@@ -490,7 +637,7 @@
     { 20  ;1   ;Group     ;
                 CaptionML=[DEU=Summen;
                            ENU=Totals];
-                Visible=InvDiscAmountVisible;
+                Visible=FieldsVisible AND InvDiscAmountVisible;
                 GroupType=Group }
 
     { 19  ;2   ;Group     ;
@@ -557,6 +704,7 @@
     { 12  ;1   ;Group     ;
                 CaptionML=[DEU=Hinweis und Anhänge;
                            ENU=Note and attachments];
+                Visible=FieldsVisible;
                 GroupType=Group }
 
     { 36  ;2   ;Group     ;
@@ -590,7 +738,7 @@
 
                 ShowCaption=No }
 
-    { 990 ;0   ;Container ;
+    { 990 ;    ;Container ;
                 ContainerType=FactBoxArea }
 
     { 999 ;1   ;Part      ;
@@ -606,10 +754,12 @@
   CODE
   {
     VAR
+      O365SalesInitialSetup@1016 : Record 2110;
       O365SalesAttachmentMgt@1006 : Codeunit 2112;
       O365SendResendInvoice@1001 : Codeunit 2104;
+      ClientTypeManagement@1049 : Codeunit 4030;
       O365SalesInvoiceMgmt@1005 : Codeunit 2310;
-      CustomerName@1000 : Text[50];
+      CustomerName@1000 : Text[100];
       CustomerEmail@1004 : Text[80];
       WorkDescription@1002 : Text;
       FullAddress@1008 : Text;
@@ -628,7 +778,11 @@
       CountryRegionCode@1021 : Code[10];
       IsCustomerBlocked@1023 : Boolean;
       IsNew@1093 : Boolean;
+      IsDevice@1048 : Boolean;
+      FieldsVisible@1009 : Boolean;
+      PickExistingCustomerLbl@1017 : TextConst 'DEU=Vorhandenen Debitor auswählen;ENU=Choose existing customer';
 
+    [External]
     PROCEDURE SuppressExitPrompt@5();
     BEGIN
       ForceExit := TRUE;

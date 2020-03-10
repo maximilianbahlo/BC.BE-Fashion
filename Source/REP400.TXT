@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -328,8 +328,8 @@
       CreateVendLedgEntry@1221 : Record 25;
       VendLedgEntry3@1219 : Record 25;
       FormatAddr@1213 : Codeunit 365;
-      VendorAddr@1214 : ARRAY [8] OF Text[50];
-      CompanyAddr@1215 : ARRAY [8] OF Text[50];
+      VendorAddr@1214 : ARRAY [8] OF Text[100];
+      CompanyAddr@1215 : ARRAY [8] OF Text[100];
       LineAmount@1216 : Decimal;
       LineDiscount@1217 : Decimal;
       LineDiscountCurr@1218 : Decimal;
@@ -351,6 +351,7 @@
       DocDateCaptionLbl@1014 : TextConst 'DEU=Belegdatum;ENU=Document Date';
       TotalCaptionLbl@1893 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE CurrencyCode@1893(SrcCurrCode@1040 : Code[10]) : Code[10];
     BEGIN
       IF SrcCurrCode = '' THEN

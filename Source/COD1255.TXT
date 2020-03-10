@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       TempCustomerLedgerEntryMatchingBuffer@1015 : TEMPORARY Record 1248;
       TempVendorLedgerEntryMatchingBuffer@1016 : TEMPORARY Record 1248;
       TempBankAccLedgerEntryMatchingBuffer@1019 : TEMPORARY Record 1248;
+      TempDirectDebitCollectionEntryBuffer@1022 : TEMPORARY Record 1208;
       ApplyEntries@1008 : Boolean;
       CannotApplyDocumentNoOneToManyApplicationTxt@1011 : TextConst 'DEU=Belegnr. %1 wurde nicht ausgeglichen, da der Transaktionsbetrag nicht ausreichend war.;ENU=Document No. %1 was not applied because the transaction amount was insufficient.';
       UsePaymentDiscounts@1018 : Boolean;
@@ -91,6 +92,7 @@
       TempCustomerLedgerEntryMatchingBuffer.DELETEALL;
       TempVendorLedgerEntryMatchingBuffer.DELETEALL;
       TempBankAccLedgerEntryMatchingBuffer.DELETEALL;
+      TempDirectDebitCollectionEntryBuffer.DELETEALL;
 
       TempBankPmtApplRule.LoadRules;
       MinimumMatchScore := GetLowestMatchScore;
@@ -100,6 +102,7 @@
         InitializeCustomerLedgerEntriesMatchingBuffer(BankAccReconciliationLine,TempCustomerLedgerEntryMatchingBuffer);
         InitializeVendorLedgerEntriesMatchingBuffer(BankAccReconciliationLine,TempVendorLedgerEntryMatchingBuffer);
         InitializeBankAccLedgerEntriesMatchingBuffer(BankAccReconciliationLine,TempBankAccLedgerEntryMatchingBuffer);
+        InitializeDirectDebitCollectionEntriesMatchingBuffer(TempDirectDebitCollectionEntryBuffer);
 
         TotalNoOfLines := BankAccReconciliationLine.COUNT;
         ProcessedLines := 0;
@@ -243,6 +246,7 @@
     BEGIN
       ApplyEntries := FALSE;
       InitializeCustomerLedgerEntriesMatchingBuffer(BankAccReconciliationLine,TempCustomerLedgerEntryMatchingBuffer);
+      InitializeDirectDebitCollectionEntriesMatchingBuffer(TempDirectDebitCollectionEntryBuffer);
       IF TempCustomerLedgerEntryMatchingBuffer.GET(AppliesToEntryNo,TempCustomerLedgerEntryMatchingBuffer."Account Type"::Customer) THEN;
 
       FindMatchingEntry(
@@ -476,6 +480,18 @@
         UNTIL BankAccLedgerEntry.NEXT = 0;
     END;
 
+    LOCAL PROCEDURE InitializeDirectDebitCollectionEntriesMatchingBuffer@68(VAR TempDirectDebitCollectionEntryBuffer@1003 : TEMPORARY Record 1208);
+    VAR
+      DirectDebitCollectionEntry@1001 : Record 1208;
+    BEGIN
+      IF DirectDebitCollectionEntry.FINDSET THEN BEGIN
+        REPEAT
+          TempDirectDebitCollectionEntryBuffer.TRANSFERFIELDS(DirectDebitCollectionEntry);
+          TempDirectDebitCollectionEntryBuffer.INSERT;
+        UNTIL DirectDebitCollectionEntry.NEXT = 0;
+      END;
+    END;
+
     LOCAL PROCEDURE FindTextMappings@16(VAR BankAccReconciliationLine@1004 : Record 274) : Boolean;
     VAR
       TextToAccMapping@1000 : Record 1251;
@@ -671,8 +687,8 @@
       END;
 
       Customer.GET(AccountNo);
-      RelatedPartyInfoMatching(BankPmtApplRule,BankAccReconciliationLine,Customer.Name,
-        Customer.Address + Customer."Address 2",Customer.City,AccountType);
+      RelatedPartyInfoMatching(
+        BankPmtApplRule,BankAccReconciliationLine,Customer.Name,Customer.Address,Customer.City,AccountType);
     END;
 
     LOCAL PROCEDURE VendorMatching@47(VAR BankPmtApplRule@1001 : Record 1252;AccountNo@1003 : Code[20];BankAccReconciliationLine@1002 : Record 274;AccountType@1005 : Option);
@@ -685,8 +701,8 @@
         EXIT;
       END;
 
-      RelatedPartyInfoMatching(BankPmtApplRule,BankAccReconciliationLine,Vendor.Name,
-        Vendor.Address + Vendor."Address 2",Vendor.City,AccountType);
+      RelatedPartyInfoMatching(
+        BankPmtApplRule,BankAccReconciliationLine,Vendor.Name,Vendor.Address,Vendor.City,AccountType);
     END;
 
     LOCAL PROCEDURE RelatedPartyMatchingForBankAccLedgEntry@57(VAR BankPmtApplRule@1003 : Record 1252;TempLedgerEntryMatchingBuffer@1001 : TEMPORARY Record 1248;BankAccReconciliationLine@1004 : Record 274;AccountType@1000 : Option);
@@ -702,7 +718,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE RelatedPartyInfoMatching@25(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;Name@1000 : Text[50];Address@1003 : Text[100];City@1007 : Text[30];AccountType@1008 : Option);
+    LOCAL PROCEDURE RelatedPartyInfoMatching@25(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;Name@1000 : Text[100];Address@1003 : Text[100];City@1007 : Text[30];AccountType@1008 : Option);
     VAR
       USTRNameNearness@1009 : Integer;
       STRNameNearness@1004 : Integer;
@@ -768,7 +784,8 @@
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched" := BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes;
     END;
 
-    LOCAL PROCEDURE DocumentMatchingForBankLedgerEntry@49(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;TempLedgerEntryMatchingBuffer@1000 : TEMPORARY Record 1248);
+    [External]
+    PROCEDURE DocumentMatchingForBankLedgerEntry@49(VAR BankPmtApplRule@1001 : Record 1252;BankAccReconciliationLine@1002 : Record 274;TempLedgerEntryMatchingBuffer@1000 : TEMPORARY Record 1248);
     VAR
       CustLedgerEntry@1003 : Record 21;
       CustLedgerEntry2@1004 : Record 21;
@@ -790,6 +807,10 @@
         BankPmtApplRule."Doc. No./Ext. Doc. No. Matched" := BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes;
         EXIT;
       END;
+
+      OnDocumentMatchingForBankLedgerEntryOnBeforeMatch(SearchText,TempLedgerEntryMatchingBuffer,BankPmtApplRule);
+      IF BankPmtApplRule."Doc. No./Ext. Doc. No. Matched" = BankPmtApplRule."Doc. No./Ext. Doc. No. Matched"::Yes THEN
+        EXIT;
 
       CustLedgerEntry.SETRANGE("Document Type",TempLedgerEntryMatchingBuffer."Document Type");
       CustLedgerEntry.SETRANGE("Document No.",TempLedgerEntryMatchingBuffer."Document No.");
@@ -820,7 +841,8 @@
         UNTIL VendLedgerEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE DocNoMatching@15(SearchText@1002 : Text;DocNo@1000 : Code[35]) : Boolean;
+    [External]
+    PROCEDURE DocNoMatching@15(SearchText@1002 : Text;DocNo@1000 : Code[35]) : Boolean;
     VAR
       Position@1001 : Integer;
     BEGIN
@@ -902,25 +924,25 @@
     LOCAL PROCEDURE DirectDebitCollectionMatching@63(VAR BankPmtApplRule@1002 : Record 1252;BankAccReconciliationLine@1001 : Record 274;TempLedgerEntryMatchingBuffer@1000 : TEMPORARY Record 1248);
     VAR
       DirectDebitCollection@1003 : Record 1207;
-      DirectDebitCollectionEntry@1004 : Record 1208;
     BEGIN
       BankPmtApplRule."Direct Debit Collect. Matched" := BankPmtApplRule."Direct Debit Collect. Matched"::"Not Considered";
 
       IF BankAccReconciliationLine."Transaction ID" = '' THEN
         EXIT;
 
-      DirectDebitCollectionEntry.SETRANGE("Transaction ID",BankAccReconciliationLine."Transaction ID");
-      DirectDebitCollectionEntry.SETFILTER(Status,'%1|%2',
-        DirectDebitCollectionEntry.Status::"File Created",DirectDebitCollectionEntry.Status::Posted);
+      TempDirectDebitCollectionEntryBuffer.RESET;
+      TempDirectDebitCollectionEntryBuffer.SETRANGE("Transaction ID",BankAccReconciliationLine."Transaction ID");
+      TempDirectDebitCollectionEntryBuffer.SETFILTER(Status,'%1|%2',
+        TempDirectDebitCollectionEntryBuffer.Status::"File Created",TempDirectDebitCollectionEntryBuffer.Status::Posted);
 
-      IF DirectDebitCollectionEntry.ISEMPTY THEN
+      IF TempDirectDebitCollectionEntryBuffer.ISEMPTY THEN
         EXIT;
 
       BankPmtApplRule."Direct Debit Collect. Matched" := BankPmtApplRule."Direct Debit Collect. Matched"::No;
 
-      DirectDebitCollectionEntry.SETRANGE("Applies-to Entry No.",TempLedgerEntryMatchingBuffer."Entry No.");
-      IF DirectDebitCollectionEntry.FINDFIRST THEN
-        IF DirectDebitCollection.GET(DirectDebitCollectionEntry."Direct Debit Collection No.") THEN
+      TempDirectDebitCollectionEntryBuffer.SETRANGE("Applies-to Entry No.",TempLedgerEntryMatchingBuffer."Entry No.");
+      IF TempDirectDebitCollectionEntryBuffer.FINDFIRST THEN
+        IF DirectDebitCollection.GET(TempDirectDebitCollectionEntryBuffer."Direct Debit Collection No.") THEN
           IF (DirectDebitCollection.Status IN
               [DirectDebitCollection.Status::"File Created",
                DirectDebitCollection.Status::Posted,
@@ -1139,7 +1161,7 @@
       EXIT(Score);
     END;
 
-    LOCAL PROCEDURE IsNameUnique@31(Name@1000 : Text[50];AccountType@1002 : Option) : Boolean;
+    LOCAL PROCEDURE IsNameUnique@31(Name@1000 : Text[100];AccountType@1002 : Option) : Boolean;
     VAR
       Customer@1001 : Record 18;
       Vendor@1003 : Record 23;
@@ -1390,6 +1412,7 @@
         EXIT;
 
       AppliedPmtEntry.FilterAppliedPmtEntry(BankAccReconciliationLine);
+      AppliedPmtEntry.SETFILTER("Applies-to Entry No.",'<>%1',0);
       IF NOT AppliedPmtEntry.FINDSET THEN
         EXIT;
 
@@ -1425,6 +1448,11 @@
             END;
         END;
       UNTIL (AppliedPmtEntry.NEXT = 0) OR (Difference = 0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocumentMatchingForBankLedgerEntryOnBeforeMatch@66(SearchText@1000 : Text;TempLedgerEntryMatchingBuffer@1001 : TEMPORARY Record 1248;VAR BankPmtApplRule@1002 : Record 1252);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -251,8 +251,8 @@
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Planungsname;
                            ENU=Forecast Name];
-                ToolTipML=[DEU=Gibt eine Absatzplanung an, die Sie als Bedarf berücksichtigen sollten, wenn Sie die Verfügbarkeitszahlen des Artikels anzeigen.;
-                           ENU=Specifies a production forecast you want to include as demand, when showing the item's availability figures.];
+                ToolTipML=[DEU=Gibt eine Bedarfsplanung an, die Sie als Bedarf berücksichtigen sollten, wenn Sie die Verfügbarkeitszahlen des Artikels anzeigen.;
+                           ENU=Specifies a demand forecast you want to include as demand, when showing the item's availability figures.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ForecastName;
                 TableRelation="Production Forecast Name";
@@ -423,8 +423,8 @@
     { 33  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbarkeitssaldo;
                            ENU=Projected Available Balance];
-                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Absatzplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
-                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from production forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
+                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Bedarfsplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
+                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from demand forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
                 ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr="Projected Inventory";
@@ -434,8 +434,8 @@
                 StyleExpr=Emphasize }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge an, die bei der Absatzplanung angefordert wird und auf der die Verfügbarkeitszahl basiert.;
-                           ENU=Specifies the quantity that is demanded on the production forecast that the availability figure is based on.];
+                ToolTipML=[DEU=Gibt die Menge an, die bei der Bedarfsplanung angefordert wird und auf der die Verfügbarkeitszahl basiert.;
+                           ENU=Specifies the quantity that is demanded on the demand forecast that the availability figure is based on.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Forecast;
                 Editable=FALSE;
@@ -443,8 +443,8 @@
                 StyleExpr=Emphasize }
 
     { 37  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerbestand des Artikels an, einschließlich des voraussichtlichen Bedarfs aus Absatzplanungen oder Rahmenaufträgen.;
-                           ENU=Specifies the item's inventory, including anticipated demand from production forecasts or blanket sales orders.];
+                ToolTipML=[DEU=Gibt den Lagerbestand des Artikels an, einschließlich des voraussichtlichen Bedarfs aus Bedarfsplanungen oder Rahmenaufträgen.;
+                           ENU=Specifies the item's inventory, including anticipated demand from demand forecasts or blanket sales orders.];
                 ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr="Forecasted Projected Inventory";
@@ -453,8 +453,8 @@
                 StyleExpr=Emphasize }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge an, die für die Absatzplanung verbleibt, nachdem die Planungsmenge in der Verfügbarkeitszeile verbraucht wurde.;
-                           ENU=Specifies the quantity that remains on the production forecast, after the forecast quantity on the availability line has been consumed.];
+                ToolTipML=[DEU=Gibt die Menge an, die für die Bedarfsplanung verbleibt, nachdem die Planungsmenge in der Verfügbarkeitszeile verbraucht wurde.;
+                           ENU=Specifies the quantity that remains on the demand forecast, after the forecast quantity on the availability line has been consumed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Forecast";
                 Editable=FALSE;

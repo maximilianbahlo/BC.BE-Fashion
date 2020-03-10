@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,14 @@
     OnOpenPage=BEGIN
                  SETRANGE("User ID",USERID);
                END;
+
+    OnAfterGetRecord=BEGIN
+                       SyncFieldsWithItem
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(Item)
+                END;
 
     ActionList=ACTIONS
     {
@@ -27,12 +35,10 @@
                       ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
                                  ENU=Open the card for the selected record.];
                       ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 30;
+                      RunPageLink=No.=FIELD(Item No.);
                       Image=ViewDetails;
-                      RunPageMode=View;
-                      OnAction=BEGIN
-                                 OpenItemCard;
-                               END;
-                                }
+                      RunPageMode=View }
     }
   }
   CONTROLS
@@ -47,7 +53,11 @@
                 ToolTipML=[DEU=Gibt die Artikelnummern an, die im Rollencenter im Stapel "Mein Artikel" angezeigt werden.;
                            ENU=Specifies the item numbers that are displayed in the My Item Cue on the Role Center.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Item No." }
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             SyncFieldsWithItem
+                           END;
+                            }
 
     { 9   ;2   ;Field     ;
                 Lookup=No;
@@ -82,14 +92,22 @@
   }
   CODE
   {
-
-    PROCEDURE OpenItemCard@2();
     VAR
-      Item@1117300000 : Record 27;
+      Item@1000 : Record 27;
+
+    LOCAL PROCEDURE SyncFieldsWithItem@2();
+    VAR
+      MyItem@1000 : Record 9152;
     BEGIN
+      CLEAR(Item);
+
       IF Item.GET("Item No.") THEN
-        // Fashion : PAGE.RUN(PAGE::"Item Card",Item);
-        Item.OpenItemDetailsPage_FN(Item);  // Fashion
+        IF (Description <> Item.Description) OR ("Unit Price" <> Item."Unit Price") THEN BEGIN
+          Description := Item.Description;
+          "Unit Price" := Item."Unit Price";
+          IF MyItem.GET("User ID","Item No.") THEN
+            MODIFY;
+        END;
     END;
 
     BEGIN

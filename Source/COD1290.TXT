@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
       InvalidTokenFormatErr@1025 : TextConst 'DEU=Das Token muss im kompakten Serialisierungsformat JWS oder JWE vorliegen.;ENU=The token must be in JWS or JWE Compact Serialization Format.';
 
     [TryFunction]
+    [Internal]
     PROCEDURE SendRequestToWebService@17();
     VAR
       WebRequestHelper@1000 : Codeunit 1299;
@@ -172,6 +173,7 @@
       ResponseBodyTempBlob.Blob.CREATEINSTREAM(ResponseBodyInStream);
     END;
 
+    [Internal]
     PROCEDURE ProcessFaultResponse@15(SupportInfo@1001 : Text);
     VAR
       WebRequestHelper@1002 : Codeunit 1299;

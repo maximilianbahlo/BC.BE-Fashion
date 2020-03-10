@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -178,6 +178,7 @@
             ReservEntry2."Expected Receipt Date" := 0D;
           END;
           ReservEntry2.MODIFY;
+          ReservMgt.SetSkipUntrackedSurplus(TRUE);
           ReservEntry2."Quantity (Base)" :=
             ReservMgt.MatchSurplus(ReservEntry2,SurplusReservEntry,ReservEntry2."Quantity (Base)",NOT ReservEntry2.Positive,
               AvailabilityDate,Item."Order Tracking Policy");
@@ -186,6 +187,8 @@
           END ELSE BEGIN
             ReservEntry2.VALIDATE("Quantity (Base)");
             ReservEntry2.VALIDATE(Binding,ReservEntry2.Binding::" ");
+            IF Item."Order Tracking Policy" > Item."Order Tracking Policy"::None THEN
+              ReservEntry2."Untracked Surplus" := ReservEntry2.IsResidualSurplus;
             ReservEntry2.MODIFY;
 
             IF Item."Order Tracking Policy" = Item."Order Tracking Policy"::"Tracking & Action Msg." THEN BEGIN
@@ -230,7 +233,7 @@
     END;
 
     [External]
-    PROCEDURE ModifyReservEntry@68(ReservEntry@1000 : Record 337;NewQuantity@1001 : Decimal;NewDescription@1002 : Text[50];ModifyReserved@1003 : Boolean);
+    PROCEDURE ModifyReservEntry@68(ReservEntry@1000 : Record 337;NewQuantity@1001 : Decimal;NewDescription@1002 : Text[100];ModifyReserved@1003 : Boolean);
     VAR
       TotalQty@1004 : Decimal;
     BEGIN
@@ -833,6 +836,7 @@
             UNTIL TempReservEntry.NEXT = 0;
             EXIT;
           END;
+          ReservationMgt.SetSkipUntrackedSurplus(TRUE);
           FirstLoop := FALSE;
         END;
         CLEAR(SurplusEntry);

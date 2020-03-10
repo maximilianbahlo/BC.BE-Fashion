@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                ENU=Posted Purchase Return Shipments];
     ApplicationArea=#PurchReturnOrder;
     SourceTable=Table6650;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Return Shipment;
@@ -312,11 +314,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

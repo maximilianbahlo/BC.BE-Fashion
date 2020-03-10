@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -705,7 +705,7 @@
       DeprCustom1Text@1024 : Text[50];
       IncludePostedFrom@1025 : Date;
       FANo@1026 : Text[50];
-      FADescription@1027 : Text[50];
+      FADescription@1027 : Text[100];
       GroupTotals@1028 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
       BookValue@1029 : Decimal;
       NewFiscalYear@1030 : Date;
@@ -1098,6 +1098,7 @@
         PeriodLength := 365;
     END;
 
+    [External]
     PROCEDURE SetMandatoryFields@18(DepreciationBookCodeFrom@1000 : Code[10];StartingDateFrom@1002 : Date;EndingDateFrom@1001 : Date);
     BEGIN
       DeprBookCode := DepreciationBookCodeFrom;
@@ -1105,6 +1106,7 @@
       EndingDate := EndingDateFrom;
     END;
 
+    [External]
     PROCEDURE SetPeriodFields@17(PeriodLengthFrom@1001 : Integer;DaysInFirstPeriodFrom@1002 : Integer;IncludePostedFromFrom@1003 : Date;UseAccountingPeriodFrom@1000 : Boolean);
     BEGIN
       PeriodLength := PeriodLengthFrom;
@@ -1113,12 +1115,14 @@
       UseAccountingPeriod := UseAccountingPeriodFrom;
     END;
 
+    [External]
     PROCEDURE SetTotalFields@19(GroupTotalsFrom@1000 : Option;PrintDetailsFrom@1003 : Boolean);
     BEGIN
       GroupTotals := GroupTotalsFrom;
       PrintDetails := PrintDetailsFrom;
     END;
 
+    [External]
     PROCEDURE SetBudgetField@27(BudgetNameCodeFrom@1000 : Code[10];BalAccountFrom@1001 : Boolean;ProjectedDisposalFrom@1002 : Boolean;PrintAmountsPerDateFrom@1003 : Boolean);
     BEGIN
       BudgetNameCode := BudgetNameCodeFrom;
@@ -1127,6 +1131,7 @@
       PrintAmountsPerDate := PrintAmountsPerDateFrom;
     END;
 
+    [External]
     PROCEDURE GetFASetup@16();
     BEGIN
       IF DeprBookCode = '' THEN BEGIN

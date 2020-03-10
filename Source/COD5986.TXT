@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -147,6 +147,8 @@
         FALineNo := FALineNo + 1;
         InvPostingBuffer[1]."Fixed Asset Line No." := FALineNo;
       END;
+
+      OnBeforeUpdateInvPostBuffer(InvPostingBuffer[1]);
 
       InvPostingBuffer[2] := InvPostingBuffer[1];
       IF InvPostingBuffer[2].FIND THEN BEGIN
@@ -762,6 +764,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRoundAmount@23(VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1000 : Record 5902;ServLineQty@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateInvPostBuffer@24(VAR InvoicePostBuffer@1000 : Record 49);
     BEGIN
     END;
 

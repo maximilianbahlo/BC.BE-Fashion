@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -112,7 +112,7 @@
 
     { 8   ;2   ;Field     ;
                 Name=CallOrder;
-                CaptionML=[DEU=Bestellung aufrufen;
+                CaptionML=[DEU=Aufrufreihenfolge;
                            ENU=Call Order];
                 ToolTipML=[DEU=Gibt die Reihenfolge an, in der die Ereignisse aufgerufen werden.;
                            ENU=Specifies the order in which the events are called.];

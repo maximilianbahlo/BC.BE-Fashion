@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,11 +12,11 @@
                ENU=Customer - Detail Trial Bal.];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
                   GeneralLedgerSetup.GET;
                   PrintDebitCredit := GeneralLedgerSetup."Show Amounts" = GeneralLedgerSetup."Show Amounts"::"Debit/Credit Only";
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   CustDateFilter := Customer.GETFILTER("Date Filter");
                   WITH "Cust. Ledger Entry" DO
                     IF PrintAmountsInLCY THEN BEGIN
@@ -39,7 +39,7 @@
                OnPreDataItem=BEGIN
                                PageGroupNo := 1;
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS("Cust. Ledger Entry"."Amount (LCY)",StartBalanceLCY);
+                               CLEAR(StartBalanceLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -161,8 +161,10 @@
                                CustLedgEntryExists := FALSE;
                                CustTotalDebitAmount := 0;
                                CustTotalCreditAmount := 0;
+                               CustAmount := 0;
+                               CustDebitAmount := 0;
+                               CustCreditAmount := 0;
 
-                               CurrReport.CREATETOTALS(CustAmount,CustDebitAmount,CustCreditAmount,"Amount (LCY)");
                                SETAUTOCALCFIELDS(Amount,"Remaining Amount","Amount (LCY)","Remaining Amt. (LCY)");
                              END;
 
@@ -368,6 +370,7 @@
       CreditLbl@1022 : TextConst 'DEU=Habenbetrag;ENU=Credit Amount';
       ExternalDocNoCaptionLbl@1024 : TextConst 'DEU=Externe Belegnr.;ENU=External Doc. No.';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowAmountInLCY@1002 : Boolean;SetPrintOnlyOnePerPage@1000 : Boolean;SetExcludeBalanceOnly@1001 : Boolean);
     BEGIN
       PrintOnlyOnePerPage := SetPrintOnlyOnePerPage;

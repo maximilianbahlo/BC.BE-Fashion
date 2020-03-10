@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
           BEGIN
             UnapplyCostApplication("No.");
             CreateCopyDocument(Rec,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
+            OnAfterCreateCorrectiveSalesCrMemo(Rec,SalesHeader,CancellingOnly);
 
             IF SalesInvoiceLinesContainJob("No.") THEN
               CreateAndProcessJobPlanningLines(SalesHeader);
@@ -77,7 +78,13 @@
       ErrorType@1024 : 'IsPaid,CustomerBlocked,ItemBlocked,AccountBlocked,IsCorrected,IsCorrective,SerieNumInv,SerieNumCM,SerieNumPostCM,ItemIsReturned,FromOrder,PostingNotAllowed,LineFromOrder,WrongItemType,LineFromJob,DimErr,DimCombErr,DimCombHeaderErr,ExtDocErr,InventoryPostClosed';
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
       CheckPrepaymentErr@1045 : TextConst 'DEU=Sie können gebuchte Vorauszahlungsrechnungen nicht korrigieren oder stornieren.\\Öffnen Sie den entsprechenden Verkaufsauftrag und wählen Sie "Vorauszahlungsgutschrift buchen" aus.;ENU=You cannot correct or cancel a posted sales prepayment invoice.\\Open the related sales order and choose the Post Prepayment Credit Memo.';
+      InvoicePartiallyPaidMsg@1047 : TextConst '@@@=%1 - invoice no.;DEU=Rechnung %1 wurde teilweise bezahlt oder gutgeschrieben. Die Korrekturgutschrift kann durch die Rechnung möglicherweise nicht vollständig abgeschlossen werden.;ENU=Invoice %1 is partially paid or credited. The corrective credit memo may not be fully closed by the invoice.';
+      InvoiceClosedMsg@1048 : TextConst '@@@=%1 - invoice no.;DEU=Rechnung %1 ist abgeschlossen. Die Korrekturgutschrift wird nicht auf die Rechnung angewendet.;ENU=Invoice %1 is closed. The corrective credit memo will not be applied to the invoice.';
+      SkipLbl@1049 : TextConst 'DEU=Überspringen;ENU=Skip';
+      CreateCreditMemoLbl@1050 : TextConst 'DEU=Gutschrift trotzdem erstellen;ENU=Create credit memo anyway';
+      ShowEntriesLbl@1051 : TextConst 'DEU=Ausgeglichene Posten anzeigen;ENU=Show applied entries';
 
+    [External]
     PROCEDURE CancelPostedInvoice@4(VAR SalesInvoiceHeader@1000 : Record 112) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -131,11 +138,46 @@
     END;
 
     [External]
-    PROCEDURE CreateCreditMemoCopyDocument@16(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36);
+    PROCEDURE CreateCreditMemoCopyDocument@16(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36) : Boolean;
     BEGIN
       TestNoFixedAssetInSalesInvoice(SalesInvoiceHeader);
       TestNotSalesPrepaymentlInvoice(SalesInvoiceHeader);
+      IF NOT SalesInvoiceHeader.IsFullyOpen THEN BEGIN
+        ShowInvoiceAppliedNotification(SalesInvoiceHeader);
+        EXIT(FALSE);
+      END;
       CreateCopyDocument(SalesInvoiceHeader,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCorrectiveCreditMemo@48(VAR InvoiceNotification@1000 : Notification);
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.GET(InvoiceNotification.GETDATA(SalesInvoiceHeader.FIELDNAME("No.")));
+      InvoiceNotification.RECALL;
+
+      CreateCopyDocument(SalesInvoiceHeader,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
+      PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
+    END;
+
+    [External]
+    PROCEDURE ShowAppliedEntries@43(VAR InvoiceNotification@1000 : Notification);
+    VAR
+      CustLedgerEntry@1002 : Record 21;
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.GET(InvoiceNotification.GETDATA(SalesInvoiceHeader.FIELDNAME("No.")));
+      CustLedgerEntry.GET(SalesInvoiceHeader."Cust. Ledger Entry No.");
+      PAGE.RUNMODAL(PAGE::"Applied Customer Entries",CustLedgerEntry);
+    END;
+
+    [External]
+    PROCEDURE SkipCorrectiveCreditMemo@50(VAR InvoiceNotification@1000 : Notification);
+    BEGIN
+      InvoiceNotification.RECALL;
     END;
 
     LOCAL PROCEDURE CreateAndProcessJobPlanningLines@36(SalesHeader@1000 : Record 36);
@@ -173,12 +215,14 @@
       EXIT(ToJobPlanningLine."Job Contract Entry No.");
     END;
 
+    [Internal]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1002 : Record 36);
     BEGIN
       CancellingOnly := FALSE;
 
       IF CreateCreditMemo(SalesInvoiceHeader) THEN BEGIN
         CreateCopyDocument(SalesInvoiceHeader,SalesHeader,SalesHeader."Document Type"::Invoice,TRUE);
+        OnAfterCreateCorrSalesInvoice(SalesHeader);
         COMMIT;
       END;
     END;
@@ -203,6 +247,27 @@
       TestExternalDocument(SalesInvoiceHeader);
       TestInventoryPostingClosed(SalesInvoiceHeader);
       TestNotSalesPrepaymentlInvoice(SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE ShowInvoiceAppliedNotification@42(SalesInvoiceHeader@1000 : Record 112);
+    VAR
+      NotificationLifecycleMgt@1001 : Codeunit 1511;
+      InvoiceNotification@1002 : Notification;
+      NotificationText@1004 : Text;
+    BEGIN
+      InvoiceNotification.ID := CREATEGUID;
+      InvoiceNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      InvoiceNotification.SETDATA(SalesInvoiceHeader.FIELDNAME("No."),SalesInvoiceHeader."No.");
+      SalesInvoiceHeader.CALCFIELDS(Closed);
+      IF SalesInvoiceHeader.Closed THEN
+        NotificationText := STRSUBSTNO(InvoiceClosedMsg,SalesInvoiceHeader."No.")
+      ELSE
+        NotificationText := STRSUBSTNO(InvoicePartiallyPaidMsg,SalesInvoiceHeader."No.");
+      InvoiceNotification.MESSAGE(NotificationText);
+      InvoiceNotification.ADDACTION(ShowEntriesLbl,CODEUNIT::"Correct Posted Sales Invoice",'ShowAppliedEntries');
+      InvoiceNotification.ADDACTION(SkipLbl,CODEUNIT::"Correct Posted Sales Invoice",'SkipCorrectiveCreditMemo');
+      InvoiceNotification.ADDACTION(CreateCreditMemoLbl,CODEUNIT::"Correct Posted Sales Invoice",'CreateCorrectiveCreditMemo');
+      NotificationLifecycleMgt.SendNotification(InvoiceNotification,SalesInvoiceHeader.RECORDID);
     END;
 
     LOCAL PROCEDURE SetTrackInfoForCancellation@2(VAR SalesInvoiceHeader@1000 : Record 112);
@@ -706,6 +771,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTestSalesLineType@38(SalesInvoiceLine@1000 : Record 113;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateCorrSalesInvoice@40(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateCorrectiveSalesCrMemo@41(SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36;VAR CancellingOnly@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,26 +17,31 @@
     VAR
       Parameter@1000 : 'Invoice,Ship,Receive,Posting Date,Replace Posting Date,Replace Document Date,Calculate Invoice Discount,Print';
 
+    [External]
     PROCEDURE Invoice@11() : Integer;
     BEGIN
       EXIT(Parameter::Invoice);
     END;
 
+    [External]
     PROCEDURE Ship@10() : Integer;
     BEGIN
       EXIT(Parameter::Ship);
     END;
 
+    [External]
     PROCEDURE Receive@7() : Integer;
     BEGIN
       EXIT(Parameter::Receive);
     END;
 
+    [External]
     PROCEDURE Print@13() : Integer;
     BEGIN
       EXIT(Parameter::Print);
     END;
 
+    [External]
     PROCEDURE CalcInvoiceDiscount@24() : Integer;
     BEGIN
       EXIT(Parameter::"Calculate Invoice Discount");

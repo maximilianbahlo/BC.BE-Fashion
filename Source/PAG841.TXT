@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
-                                ENU=New,Process,Report,Page];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite,Zeile,Cashflow;
+                                ENU=New,Process,Report,Page,Line,Cash Flow];
     OnOpenPage=VAR
                  ServerConfigSettingHandler@1000 : Codeunit 6723;
                BEGIN
@@ -63,7 +63,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -82,7 +84,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 847;
                       RunPageLink=No.=FIELD(Cash Flow Forecast No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category6 }
       { 1057    ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Posten;
@@ -388,8 +392,8 @@
       SuggestWkshLines@1003 : Report 840;
       CashFlowManagement@1000 : Codeunit 841;
       ShortcutDimCode@1005 : ARRAY [8] OF Code[20];
-      CFName@1006 : Text[50];
-      CFAccName@1007 : Text[50];
+      CFName@1006 : Text[100];
+      CFAccName@1007 : Text[100];
       SourceNumEnabled@1001 : Boolean;
       IsSaasExcelAddinEnabled@1002 : Boolean;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00,11;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -120,11 +120,11 @@
 
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.] }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -133,6 +133,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -144,6 +148,10 @@
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
@@ -152,6 +160,10 @@
                                                               ENU=County];
                                                    CaptionClass='5,1,' + "Country/Region Code" }
     { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 11  ;   ;Language Code       ;Code10        ;TableRelation=Language;
@@ -168,7 +180,7 @@
 
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -269,7 +281,7 @@
 
                                                    CaptionML=[DEU=Mahnstufe;
                                                               ENU=Reminder Level] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Reminder Comment Line" WHERE (Type=CONST(Reminder),
@@ -381,10 +393,6 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5157840;;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -469,7 +477,7 @@
     VAR
       ReminderLine2@1000 : Record 296;
       CurrencyForReminderLevel@1002 : Record 329;
-      CaptionManagement@1003 : Codeunit 42;
+      LanguageManagement@1003 : Codeunit 43;
       AdditionalFee@1001 : Decimal;
     BEGIN
       CurrencyForReminderLevel.INIT;
@@ -507,7 +515,7 @@
           ReminderLine.VALIDATE("No.",CustPostingGr.GetAdditionalFeeAccount);
           ReminderLine.Description :=
             COPYSTR(
-              CaptionManagement.GetTranslatedFieldCaption(
+              LanguageManagement.GetTranslatedFieldCaption(
                 "Language Code",DATABASE::"Currency for Reminder Level",
                 CurrencyForReminderLevel.FIELDNO("Additional Fee")),1,100);
           ReminderLine.VALIDATE(Amount,AdditionalFee);
@@ -528,6 +536,7 @@
       OnAfterInsertLines(Rec);
     END;
 
+    [External]
     PROCEDURE UpdateLines@13(ReminderHeader@1000 : Record 295;UpdateAdditionalFee@1001 : Boolean);
     BEGIN
       ReminderLine.RESET;
@@ -555,8 +564,13 @@
     END;
 
     LOCAL PROCEDURE InsertBeginTexts@11(ReminderHeader@1000 : Record 295);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
-      OnBeforeInsertBeginTexts(ReminderHeader);
+      IsHandled := FALSE;
+      OnBeforeInsertBeginTexts(ReminderHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       ReminderLevel.SETRANGE("Reminder Terms Code",ReminderHeader."Reminder Terms Code");
       ReminderLevel.SETRANGE("No.",1,ReminderHeader."Reminder Level");
@@ -583,8 +597,12 @@
     LOCAL PROCEDURE InsertEndTexts@12(ReminderHeader@1000 : Record 295);
     VAR
       ReminderLine2@1001 : Record 296;
+      IsHandled@1002 : Boolean;
     BEGIN
-      OnBeforeInsertEndTexts(ReminderHeader);
+      IsHandled := FALSE;
+      OnBeforeInsertEndTexts(ReminderHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       ReminderLevel.SETRANGE("Reminder Terms Code",ReminderHeader."Reminder Terms Code");
       ReminderLevel.SETRANGE("No.",1,ReminderHeader."Reminder Level");
@@ -874,7 +892,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR ReminderHeader@1000 : Record 295;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR ReminderHeader@1000 : Record 295;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 
@@ -904,26 +922,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertBeginTexts@18(VAR ReminderHeader@1000 : Record 295);
+    LOCAL PROCEDURE OnBeforeInsertBeginTexts@18(VAR ReminderHeader@1000 : Record 295;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertEndTexts@21(VAR ReminderHeader@1000 : Record 295);
+    LOCAL PROCEDURE OnBeforeInsertEndTexts@21(VAR ReminderHeader@1000 : Record 295;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       Text130@1020 : TextConst '@@@={Locked};DEU=APP;ENU=APP';
       Text131@1019 : TextConst '@@@={Locked};DEU=TASK;ENU=TASK';
 
+    [External]
     PROCEDURE ResetEntity@15(SynchEntityCode@1000 : Code[10]);
     VAR
       Window@1002 : Dialog;
@@ -71,6 +72,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE InsertOSynchDefaults@2();
     VAR
       OutlookSynchEntity@1000 : Record 5300;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       HideDialog@1035 : Boolean;
       Text023@1005 : TextConst 'DEU=Tabellen werden verarbeitet...;ENU=Processing tables';
 
+    [External]
     PROCEDURE CopyDataDialog@3(NewCompanyName@1000 : Text[30];VAR ConfigLine@1001 : Record 8622);
     VAR
       ConfirmTableText@1002 : Text[250];
@@ -84,6 +85,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferContents@6(TableID@1000 : Integer;NewCompanyName@1001 : Text[30];CopyTable@1002 : Boolean) : Boolean;
     BEGIN
       TempFieldRec.DELETEALL;
@@ -156,6 +158,8 @@
 
     [External]
     PROCEDURE FindPage@9(TableID@1000 : Integer) : Integer;
+    VAR
+      PageID@1001 : Integer;
     BEGIN
       CASE TableID OF
         DATABASE::"Company Information":
@@ -620,11 +624,14 @@
           EXIT(PAGE::"Value Entries");
         DATABASE::"Source Code Setup":
           EXIT(PAGE::"Source Code Setup");
-        ELSE
-          EXIT(0);
+        ELSE BEGIN
+          OnFindPage(TableID,PageID);
+          EXIT(PageID);
+        END;
       END;
     END;
 
+    [External]
     PROCEDURE GetConfigTables@36(VAR AllObj@1004 : Record 2000000038;IncludeWithDataOnly@1006 : Boolean;IncludeRelatedTables@1007 : Boolean;IncludeDimensionTables@1008 : Boolean;IncludeLicensedTablesOnly@1010 : Boolean;IncludeReferringTable@1012 : Boolean);
     VAR
       TempInt@1013 : TEMPORARY Record 2000000026;
@@ -717,7 +724,6 @@
         UNTIL Field.NEXT = 0;
     END;
 
-    [External]
     LOCAL PROCEDURE CheckTable@22(TableID@1000 : Integer) : Boolean;
     BEGIN
       EXIT(IsNormalTable(TableID) AND TableIsInAllowedRange(TableID));
@@ -763,6 +769,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsDimSetIDTable@17(TableID@1000 : Integer) : Boolean;
     VAR
       RecRef@1001 : RecordRef;
@@ -891,10 +898,9 @@
       EXIT(999999900);
     END;
 
-    [EventSubscriber(Codeunit,5465,OnForceIsApiEnabledVerification)]
-    LOCAL PROCEDURE SetOnForceIsApiEnabledVerification@21(VAR ForceIsApiEnabledVerification@1000 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnFindPage@19(TableID@1000 : Integer;VAR PageID@1001 : Integer);
     BEGIN
-      ForceIsApiEnabledVerification := TRUE;
     END;
 
     BEGIN

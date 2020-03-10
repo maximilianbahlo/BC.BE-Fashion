@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
   {
     VAR
       CannotCreateSalesOrderInNAVTxt@1003 : TextConst 'DEU=Der Auftrag kann nicht erstellt werden.;ENU=The sales order cannot be created.';
-      CannotFindCRMAccountForOrderErr@1014 : TextConst '@@@="%1=Dynamics CRM Sales Order Name, %2 - Microsoft Dynamics CRM";DEU=Das %2-Konto für den %2-Verkaufsauftrag %1 existiert nicht.;ENU=The %2 account for %2 sales order %1 does not exist.';
+      NoCRMAccountForOrderErr@1014 : TextConst '@@@="%1=Dynamics CRM Sales Order Name, %2 - customer id type, %3 customer id, %4 - Microsoft Dynamics CRM";DEU=Verkaufsauftrag %1 wird für %2 %3 erstellt, entspricht jedoch keinem Konto in %4.;ENU=Sales order %1 is created for %2 %3, which doesn''t correspond to an account in %4.';
       ItemDoesNotExistErr@1002 : TextConst '@@@="%1= the text: ""The sales order cannot be created."", %2=product name";DEU=%1 Der Artikel %2 existiert nicht.;ENU=%1 The item %2 does not exist.';
       NoCustomerErr@1005 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=sales order title, %3 - Microsoft Dynamics CRM";DEU=%1 Im %3-Verkaufsauftrag %2 ist kein potenzieller Debitor definiert.;ENU=%1 There is no potential customer defined on the %3 sales order %2.';
       CRMSynchHelper@1017 : Codeunit 5342;
@@ -35,6 +35,10 @@
       ResourceDoesNotExistErr@1009 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Die Ressource %2 existiert nicht.;ENU=%1 The resource %2 does not exist.';
       UnexpectedProductTypeErr@1011 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Nicht erwarteter Wert des Produkttypcodes für Produkt %2. Die unterstützten Werte sind: Verkaufsbestand, Dienste.;ENU=%1 Unexpected value of product type code for product %2. The supported values are: sales inventory, services.';
       ZombieCouplingErr@1013 : TextConst '@@@=%1 - product name, %2 - Microsoft Dynamics CRM;DEU=Die Kopplung von %2 ist zwar vorhanden, der Verkaufsauftrag wurde allerdings manuell gelöscht. Verwenden Sie bei Bedarf das Menü, um ihn erneut in %1 zu erstellen.;ENU=Although the coupling from %2 exists, the sales order had been manually deleted. If needed, please use the menu to create it again in %1.';
+      MissingWriteInProductNoErr@1008 : TextConst '@@@=%1 - CRM product name,%2 - document type (order or quote), %3 - document number;DEU=%1 %2 %3 enthält ein manuell einzutragendes Produkt. Sie müssen das manuell einzutragende Standardprodukt im Fenster "Debitoren & Verkauf Einrichtung" auswählen.;ENU=%1 %2 %3 contains a write-in product. You must choose the default write-in product in Sales & Receivables Setup window.';
+      MisingWriteInProductTelemetryMsg@1010 : TextConst '@@@={Locked};DEU=The user is missing a default write-in product when creating a sales order from a %1 order.;ENU=The user is missing a default write-in product when creating a sales order from a %1 order.';
+      CrmTelemetryCategoryTok@1018 : TextConst '@@@={Locked};DEU=AL CRM Integration;ENU=AL CRM Integration';
+      SuccessfullyCoupledSalesOrderTelemetryMsg@1019 : TextConst '@@@={Locked};DEU=The user successfully coupled a sales order to a %1 order.;ENU=The user successfully coupled a sales order to a %1 order.';
 
     LOCAL PROCEDURE ApplySalesOrderDiscounts@22(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
     VAR
@@ -96,13 +100,13 @@
       THEN
         EXIT;
 
-      SalesHeader.VALIDATE("Bill-to Address",FORMAT(CRMSalesorder.BillTo_Line1,MAXSTRLEN(SalesHeader."Bill-to Address")));
-      SalesHeader.VALIDATE("Bill-to Address 2",FORMAT(CRMSalesorder.BillTo_Line2,MAXSTRLEN(SalesHeader."Bill-to Address 2")));
-      SalesHeader.VALIDATE("Bill-to City",FORMAT(CRMSalesorder.BillTo_City,MAXSTRLEN(SalesHeader."Bill-to City")));
-      SalesHeader.VALIDATE("Bill-to Post Code",FORMAT(CRMSalesorder.BillTo_PostalCode,MAXSTRLEN(SalesHeader."Bill-to Post Code")));
+      SalesHeader.VALIDATE("Bill-to Address",COPYSTR(CRMSalesorder.BillTo_Line1,1,MAXSTRLEN(SalesHeader."Bill-to Address")));
+      SalesHeader.VALIDATE("Bill-to Address 2",COPYSTR(CRMSalesorder.BillTo_Line2,1,MAXSTRLEN(SalesHeader."Bill-to Address 2")));
+      SalesHeader.VALIDATE("Bill-to City",COPYSTR(CRMSalesorder.BillTo_City,1,MAXSTRLEN(SalesHeader."Bill-to City")));
+      SalesHeader.VALIDATE("Bill-to Post Code",COPYSTR(CRMSalesorder.BillTo_PostalCode,1,MAXSTRLEN(SalesHeader."Bill-to Post Code")));
       SalesHeader.VALIDATE(
-        "Bill-to Country/Region Code",FORMAT(CRMSalesorder.BillTo_Country,MAXSTRLEN(SalesHeader."Bill-to Country/Region Code")));
-      SalesHeader.VALIDATE("Bill-to County",FORMAT(CRMSalesorder.BillTo_StateOrProvince,MAXSTRLEN(SalesHeader."Bill-to County")));
+        "Bill-to Country/Region Code",COPYSTR(CRMSalesorder.BillTo_Country,1,MAXSTRLEN(SalesHeader."Bill-to Country/Region Code")));
+      SalesHeader.VALIDATE("Bill-to County",COPYSTR(CRMSalesorder.BillTo_StateOrProvince,1,MAXSTRLEN(SalesHeader."Bill-to County")));
     END;
 
     LOCAL PROCEDURE CopyShipToInformationIfNotEmpty@31(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
@@ -117,23 +121,23 @@
       THEN
         EXIT;
 
-      SalesHeader.VALIDATE("Ship-to Address",FORMAT(CRMSalesorder.ShipTo_Line1,MAXSTRLEN(SalesHeader."Ship-to Address")));
-      SalesHeader.VALIDATE("Ship-to Address 2",FORMAT(CRMSalesorder.ShipTo_Line2,MAXSTRLEN(SalesHeader."Ship-to Address 2")));
-      SalesHeader.VALIDATE("Ship-to City",FORMAT(CRMSalesorder.ShipTo_City,MAXSTRLEN(SalesHeader."Ship-to City")));
-      SalesHeader.VALIDATE("Ship-to Post Code",FORMAT(CRMSalesorder.ShipTo_PostalCode,MAXSTRLEN(SalesHeader."Ship-to Post Code")));
+      SalesHeader.VALIDATE("Ship-to Address",COPYSTR(CRMSalesorder.ShipTo_Line1,1,MAXSTRLEN(SalesHeader."Ship-to Address")));
+      SalesHeader.VALIDATE("Ship-to Address 2",COPYSTR(CRMSalesorder.ShipTo_Line2,1,MAXSTRLEN(SalesHeader."Ship-to Address 2")));
+      SalesHeader.VALIDATE("Ship-to City",COPYSTR(CRMSalesorder.ShipTo_City,1,MAXSTRLEN(SalesHeader."Ship-to City")));
+      SalesHeader.VALIDATE("Ship-to Post Code",COPYSTR(CRMSalesorder.ShipTo_PostalCode,1,MAXSTRLEN(SalesHeader."Ship-to Post Code")));
       SalesHeader.VALIDATE(
-        "Ship-to Country/Region Code",FORMAT(CRMSalesorder.ShipTo_Country,MAXSTRLEN(SalesHeader."Ship-to Country/Region Code")));
-      SalesHeader.VALIDATE("Ship-to County",FORMAT(CRMSalesorder.ShipTo_StateOrProvince,MAXSTRLEN(SalesHeader."Ship-to County")));
+        "Ship-to Country/Region Code",COPYSTR(CRMSalesorder.ShipTo_Country,1,MAXSTRLEN(SalesHeader."Ship-to Country/Region Code")));
+      SalesHeader.VALIDATE("Ship-to County",COPYSTR(CRMSalesorder.ShipTo_StateOrProvince,1,MAXSTRLEN(SalesHeader."Ship-to County")));
     END;
 
-    LOCAL PROCEDURE CopyProductDescription@27(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CRMSalesOrderProductDescription@1002 : Text);
+    LOCAL PROCEDURE SetLineDescription@27(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;LineDescription@1002 : Text);
     BEGIN
-      IF STRLEN(CRMSalesOrderProductDescription) > MAXSTRLEN(SalesLine.Description) THEN BEGIN
-        SalesLine.Description := COPYSTR(CRMSalesOrderProductDescription,1,MAXSTRLEN(SalesLine.Description));
+      IF STRLEN(LineDescription) > MAXSTRLEN(SalesLine.Description) THEN BEGIN
+        SalesLine.Description := COPYSTR(LineDescription,1,MAXSTRLEN(SalesLine.Description));
         CreateExtendedDescriptionOrderLines(
           SalesHeader,
           COPYSTR(
-            CRMSalesOrderProductDescription,
+            LineDescription,
             MAXSTRLEN(SalesLine.Description) + 1));
       END;
     END;
@@ -164,11 +168,15 @@
         EXIT;
 
       CreateSalesOrderHeader(CRMSalesorder,SalesHeader);
+      CreateSalesOrderNotes(CRMSalesorder,SalesHeader);
       CreateSalesOrderLines(CRMSalesorder,SalesHeader);
       ApplySalesOrderDiscounts(CRMSalesorder,SalesHeader);
       CRMIntegrationRecord.CoupleRecordIdToCRMID(SalesHeader.RECORDID,CRMSalesorder.SalesOrderId);
       // Flag sales order has been submitted to NAV.
       SetLastBackOfficeSubmit(CRMSalesorder,TODAY);
+      SENDTRACETAG('000083B',CrmTelemetryCategoryTok,VERBOSITY::Normal,
+        STRSUBSTNO(SuccessfullyCoupledSalesOrderTelemetryMsg,CRMProductName.SHORT),DATACLASSIFICATION::SystemMetadata);
+
       EXIT(TRUE);
     END;
 
@@ -186,6 +194,36 @@
           IF CRMSalesorder.FIND THEN
             SetLastBackOfficeSubmit(CRMSalesorder,0D);
         END;
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
+    PROCEDURE SetCRMSalesOrderToCanceledOnSalesHeaderDelete@23(VAR Rec@1001 : Record 36;RunTrigger@1000 : Boolean);
+    VAR
+      CRMSalesorder@1004 : Record 5353;
+      CRMIntegrationRecord@1003 : Record 5331;
+      CRMIntegrationManagement@1002 : Codeunit 5330;
+    BEGIN
+      // RunTrigger is expected to be false when deleting Sales Header after posting.
+      // In this case, we should not change CRM Salesorder state here.
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      IF NOT (Rec."Document Type" = Rec."Document Type"::Order) THEN
+        EXIT;
+
+      IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
+        EXIT;
+
+      IF NOT CRMIntegrationRecord.FindIDFromRecordID(Rec.RECORDID,CRMSalesorder.SalesOrderId) THEN
+        EXIT;
+
+      IF NOT CRMSalesorder.FIND THEN
+        EXIT;
+
+      CRMSalesorder.StateCode := CRMSalesorder.StateCode::Canceled;
+      CRMSalesorder.StatusCode := CRMSalesorder.StatusCode::" ";
+      CRMSalesorder.LastBackofficeSubmit := 0D;
+      CRMSalesorder.MODIFY;
     END;
 
     LOCAL PROCEDURE CreateSalesOrderHeader@10(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
@@ -207,6 +245,41 @@
       SalesHeader.VALIDATE("Payment Discount %",CRMSalesorder.DiscountPercentage);
       SalesHeader.VALIDATE("External Document No.",COPYSTR(CRMSalesorder.Name,1,MAXSTRLEN(SalesHeader."External Document No.")));
       SalesHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderNotes@24(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
+    VAR
+      CRMAnnotation@1002 : Record 5385;
+      RecordLink@1003 : Record 2000000068;
+      CRMAnnotationCoupling@1004 : Record 5392;
+    BEGIN
+      CRMAnnotation.SETRANGE(ObjectId,CRMSalesorder.SalesOrderId);
+      CRMAnnotation.SETRANGE(IsDocument,FALSE);
+      IF CRMAnnotation.FINDSET THEN
+        REPEAT
+          CreateNote(SalesHeader,CRMAnnotation,RecordLink);
+          CRMAnnotationCoupling.CoupleRecordLinkToCRMAnnotation(RecordLink,CRMAnnotation);
+        UNTIL CRMAnnotation.NEXT = 0;
+    END;
+
+    PROCEDURE CreateNote@25(SalesHeader@1000 : Record 36;CRMAnnotation@1001 : Record 5385;VAR RecordLink@1003 : Record 2000000068);
+    VAR
+      TypeHelper@1004 : Codeunit 10;
+      RecordRef@1005 : RecordRef;
+      FieldRef@1006 : FieldRef;
+      AnnotationText@1002 : Text;
+    BEGIN
+      RecordLink."Record ID" := SalesHeader.RECORDID;
+      RecordLink.Type := RecordLink.Type::Note;
+      RecordLink.Description := CRMAnnotation.Subject;
+      CRMAnnotation.CALCFIELDS(NoteText);
+      RecordRef.GETTABLE(CRMAnnotation);
+      FieldRef := RecordRef.FIELD(CRMAnnotation.FIELDNO(NoteText));
+      AnnotationText := TypeHelper.ReadTextBlobWithTextEncoding(FieldRef,TEXTENCODING::UTF16);
+      TypeHelper.WriteRecordLinkNote(RecordLink,AnnotationText);
+      RecordLink.Created := CRMAnnotation.CreatedOn;
+      RecordLink.Company := COMPANYNAME;
+      RecordLink.INSERT;
     END;
 
     LOCAL PROCEDURE CreateSalesOrderLines@13(CRMSalesorder@1001 : Record 5353;SalesHeader@1000 : Record 36);
@@ -232,6 +305,7 @@
       SalesLine.InsertFreightLine(CRMSalesorder.FreightAmount);
     END;
 
+    [External]
     PROCEDURE CreateExtendedDescriptionOrderLines@5(SalesHeader@1000 : Record 36;FullDescription@1001 : Text);
     VAR
       SalesLine@1002 : Record 37;
@@ -295,7 +369,7 @@
 
       // Get the ID of the CRM Account associated to the sales order. Works for both CustomerType(s): account, contact
       IF NOT GetCRMAccountOfCRMSalesOrder(CRMSalesorder,CRMAccount) THEN
-        ERROR(CannotFindCRMAccountForOrderErr,CRMSalesorder.Name,CRMProductName.SHORT);
+        ERROR(NoCRMAccountForOrderErr,CRMSalesorder.Name,CRMSalesorder.CustomerIdType,CRMSalesorder.CustomerId,CRMProductName.SHORT);
       CRMAccountId := CRMAccount.AccountId;
 
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMAccountId,DATABASE::Customer,NAVCustomerRecordId) THEN
@@ -358,6 +432,8 @@
     LOCAL PROCEDURE InitializeSalesOrderLine@18(CRMSalesorderdetail@1003 : Record 5354;SalesHeader@1000 : Record 36;VAR SalesLine@1002 : Record 37);
     VAR
       CRMProduct@1004 : Record 5348;
+      TypeHelper@1005 : Codeunit 10;
+      CRMSalesOrderLineDescription@1001 : Text;
     BEGIN
       InitNewSalesLine(SalesHeader,SalesLine);
 
@@ -376,7 +452,10 @@
         END;
       END;
 
-      CopyProductDescription(SalesHeader,SalesLine,CRMSalesorderdetail.ProductDescription);
+      CRMSalesOrderLineDescription := TypeHelper.GetBlobString(CRMSalesorderdetail,CRMSalesorderdetail.FIELDNO(Description));
+      IF CRMSalesOrderLineDescription = '' THEN
+        CRMSalesOrderLineDescription := CRMSalesorderdetail.ProductDescription;
+      SetLineDescription(SalesHeader,SalesLine,CRMSalesOrderLineDescription);
 
       SalesLine.VALIDATE(Quantity,CRMSalesorderdetail.Quantity);
       SalesLine.VALIDATE("Unit Price",CRMSalesorderdetail.PricePerUnit);
@@ -422,9 +501,15 @@
     LOCAL PROCEDURE InitializeWriteInOrderLine@12(VAR SalesLine@1001 : Record 37);
     VAR
       SalesSetup@1000 : Record 311;
+      SalesHeader@1002 : Record 36;
     BEGIN
       SalesSetup.GET;
-      SalesSetup.TESTFIELD("Write-in Product No.");
+      IF SalesSetup."Write-in Product No." = '' THEN BEGIN
+        SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+        SENDTRACETAG('000083C',CrmTelemetryCategoryTok,VERBOSITY::Normal,
+          STRSUBSTNO(MisingWriteInProductTelemetryMsg,CRMProductName.SHORT),DATACLASSIFICATION::SystemMetadata);
+        ERROR(MissingWriteInProductNoErr,CRMProductName.SHORT,SalesLine."Document Type",SalesHeader."Your Reference");
+      END;
       SalesSetup.VALIDATE("Write-in Product No.");
       CASE SalesSetup."Write-in Product Type" OF
         SalesSetup."Write-in Product Type"::Item:

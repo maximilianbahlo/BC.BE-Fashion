@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
     LOCAL PROCEDURE InitTempEmailItem@1(VAR TempEmailItem@1000 : TEMPORARY Record 9500;ServiceEmailQueue@1001 : Record 5935);
     BEGIN
       WITH ServiceEmailQueue DO BEGIN
-        TempEmailItem.Init;
+        TempEmailItem.Initialize;
         TempEmailItem."Attachment File Path" := "Attachment Filename";
         TempEmailItem.SetBodyText("Body Line");
         TempEmailItem."Send to" := "To Address";

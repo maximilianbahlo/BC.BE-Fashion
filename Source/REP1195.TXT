@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Ressourcenpreise justieren;
                ENU=Adjust Resource Costs/Prices];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   RoundingMethod.SETRANGE(Code,RoundingMethod.Code);
@@ -137,6 +137,7 @@
       AdjFactor@1004 : Decimal;
       Selection@1005 : 'Direct Unit Cost,Indirect Cost %,Unit Cost,Profit %,Unit Price';
 
+    [External]
     PROCEDURE InitializeRequest@1(SelectionFrom@1000 : Option;AdjFactorFrom@1001 : Decimal;RoundingMethodCode@1002 : Code[10]);
     BEGIN
       Selection := SelectionFrom;

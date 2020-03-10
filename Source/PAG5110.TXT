@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     DataCaptionExpr=CaptionExpr;
     PageType=List;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Zeile;
+                                ENU=New,Process,Report,Print/Send,Line];
     OnInit=BEGIN
              ProfileQuestionnaireCodeNameVi := TRUE;
            END;
@@ -73,7 +75,7 @@
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=Questionaire;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  CASE Type OF
@@ -90,7 +92,9 @@
                       ToolTipML=[DEU=Zeigt, auf welchen Fragen die aktuelle Antwort basiert, sowie die Anzahl der vergebenen Punkte.;
                                  ENU=View which questions the current answer is based on with the number of points given.];
                       ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
                       Image=Trace;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  Rating@1000 : Record 5111;
                                BEGIN
@@ -138,6 +142,7 @@
                       Promoted=Yes;
                       Image=MoveUp;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  MoveUp;
@@ -152,6 +157,7 @@
                       Promoted=Yes;
                       Image=MoveDown;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  MoveDown
@@ -166,7 +172,9 @@
                       ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was der Ausdruck enthalten soll.;
                                  ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
                       ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
                       Image=Print;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ProfileQuestnHeader@1001 : Record 5087;
                                BEGIN
@@ -284,11 +292,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

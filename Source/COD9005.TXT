@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE IsPPE@1() : Boolean;
     VAR
       Url@1000 : Text;
@@ -26,6 +27,7 @@
         (STRPOS(Url,'invoicing.officeppe.com') <> 0) OR (STRPOS(Url,'businesscentral.dynamics-tie.com') <> 0));
     END;
 
+    [External]
     PROCEDURE IsPROD@2() : Boolean;
     VAR
       Url@1000 : Text;
@@ -36,6 +38,7 @@
         (STRPOS(Url,'businesscentral.dynamics.com') <> 0));
     END;
 
+    [External]
     PROCEDURE IsTIE@4() : Boolean;
     VAR
       Url@1000 : Text;
@@ -46,6 +49,7 @@
         (STRPOS(Url,'businesscentral.dynamics-servicestie.com') <> 0));
     END;
 
+    [External]
     PROCEDURE IsPartnerPPE@6() : Boolean;
     VAR
       Url@1000 : Text;
@@ -54,6 +58,7 @@
       EXIT(STRPOS(Url,'bc.dynamics-tie.com') <> 0);
     END;
 
+    [External]
     PROCEDURE IsPartnerPROD@5() : Boolean;
     VAR
       Url@1000 : Text;
@@ -62,6 +67,7 @@
       EXIT(STRPOS(Url,'bc.dynamics.com') <> 0);
     END;
 
+    [External]
     PROCEDURE IsPartnerTIE@3() : Boolean;
     VAR
       Url@1000 : Text;

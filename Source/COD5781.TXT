@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -97,15 +97,18 @@
     BEGIN
       WhseShptLine.RESET;
       WhseShptLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,FALSE);
-      WhseShptLine.MODIFYALL("Shipping Advice",ShipAdvice);
+      IF NOT WhseShptLine.ISEMPTY THEN
+        WhseShptLine.MODIFYALL("Shipping Advice",ShipAdvice);
 
       WhseActivLine.RESET;
       WhseActivLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSublineNo,FALSE);
-      WhseActivLine.MODIFYALL("Shipping Advice",ShipAdvice);
+      IF NOT WhseActivLine.ISEMPTY THEN
+        WhseActivLine.MODIFYALL("Shipping Advice",ShipAdvice);
 
       WhseWkshLine.RESET;
       WhseWkshLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,FALSE);
-      WhseWkshLine.MODIFYALL("Shipping Advice",ShipAdvice);
+      IF NOT WhseWkshLine.ISEMPTY THEN
+        WhseWkshLine.MODIFYALL("Shipping Advice",ShipAdvice);
     END;
 
     BEGIN

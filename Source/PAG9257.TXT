@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -878,27 +878,27 @@
       END;
     END;
 
-    LOCAL PROCEDURE CopyCampaignToBuf@1623(VAR TheCampaign@1000 : Record 5071;VAR RMMatrixMgt@1001 : Record 5102);
+    LOCAL PROCEDURE CopyCampaignToBuf@1623(VAR Campaign@1000 : Record 5071;VAR RMMatrixMgt@1001 : Record 5102);
     BEGIN
       WITH RMMatrixMgt DO BEGIN
         INIT;
-        "Company Name" := TheCampaign."No.";
+        "Company Name" := Campaign."No.";
         Type := Type::Person;
-        Name := TheCampaign.Description;
-        "No." := TheCampaign."No.";
+        Name := COPYSTR(Campaign.Description,1,MAXSTRLEN(Name));
+        "No." := Campaign."No.";
         "Company No." := '';
       END;
     END;
 
-    LOCAL PROCEDURE CopyContactToBuf@1624(VAR TheCont@1000 : Record 5050;VAR RMMatrixMgt@1001 : Record 5102);
+    LOCAL PROCEDURE CopyContactToBuf@1624(VAR Cont@1000 : Record 5050;VAR RMMatrixMgt@1001 : Record 5102);
     BEGIN
       WITH RMMatrixMgt DO BEGIN
         INIT;
-        "Company Name" := TheCont."Company Name";
-        Type := TheCont.Type;
-        Name := TheCont.Name;
-        "No." := TheCont."No.";
-        "Company No." := TheCont."Company No.";
+        "Company Name" := COPYSTR(Cont."Company Name",1,MAXSTRLEN("Company Name"));
+        Type := Cont.Type;
+        Name := COPYSTR(Cont.Name,1,MAXSTRLEN(Name));
+        "No." := Cont."No.";
+        "Company No." := Cont."Company No.";
       END;
     END;
 
@@ -1030,6 +1030,7 @@
       Cont.SETRANGE("Opportunity Entry Exists",TRUE);
     END;
 
+    [External]
     PROCEDURE Load@1630(MatrixColumns1@1522 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1523 : ARRAY [32] OF Record 2000000007;TableOptionLocal@1000 : 'SalesPerson,Campaign,Contact';OutPutOptionLocal@1001 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';RoundingFactorLocal@1002 : 'None,1,1000,1000000';OptionStatusFilterLocal@1003 : 'In Progress,Won,Lost';CloseOpportunityFilterLocal@1004 : Text;SuccessChanceFilterLocal@1005 : Text;ProbabilityFilterLocal@1006 : Text;CompletedFilterLocal@1007 : Text;EstimatedValueFilterLocal@1008 : Text;CalcdCurrentValueFilterLocal@1009 : Text;SalesCycleFilterLocal@1010 : Text;SalesCycleStageFilterLocal@1011 : Text;NoOfColumns@1013 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);
@@ -1053,12 +1054,6 @@
     LOCAL PROCEDURE MATRIX_OnDrillDown@1631(MATRIX_ColumnOrdinal@1525 : Integer);
     BEGIN
       TempOpp.DELETEALL;
-
-      OppEntry.SETCURRENTKEY(Active,"Salesperson Code","Estimated Close Date",
-        "Action Taken","Sales Cycle Code","Sales Cycle Stage",
-        "Completed %","Probability %","Contact No.","Contact Company No.",
-        "Campaign No.","Chances of Success %","Estimated Value (LCY)",
-        "Calcd. Current Value (LCY)","Close Opportunity Code");
 
       OppEntry.SETRANGE("Estimated Close Date",MatrixRecords[MATRIX_ColumnOrdinal]."Period Start",
         MatrixRecords[MATRIX_ColumnOrdinal]."Period End");

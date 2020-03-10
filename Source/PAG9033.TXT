@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     OnOpenPage=VAR
                  PermissionManager@1000 : Codeunit 9002;
                  InviteExternalAccountant@1001 : Codeunit 9033;
-                 NavUserAccountHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+                 NavUserAccountHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
                  ProgressWindow@1002 : Dialog;
                  ErrorMessage@1003 : Text;
                BEGIN
@@ -282,7 +282,8 @@
       WizardOpenValidationMsg@1035 : TextConst 'DEU=Überprüfen der Berechtigungen und Lizenzverfügbarkeit;ENU=Verifying permissions and license availability.';
       InviteProgressWindowMsg@1036 : TextConst 'DEU=Einladen des externen Buchhalters. Dieser Vorgang kann eine Weile dauern.;ENU=Inviting external accountant.  This process could take a little while.';
       EmailSubjectTxt@1037 : TextConst '@@@=%1 - product name;DEU=Sie wurden zu %1 eingeladen.;ENU=You have been invited to %1';
-      EmailUseThisLinkWhenAddingClientTxt@1039 : TextConst 'DEU=Navigieren Sie zu dem Link unten, um sicherzustellen, dass Sie sich anmelden können. Sie können dann den gleichen Link verwenden, wenn Sie diesen Client Ihrem Accountant Hub hinzufügen.;ENU=Navigate to the link below to verify you can log in. Then you can use the same link when adding this client in your Accountant Hub.';
+      OpenTheFollowingLinkTxt@1039 : TextConst 'DEU=Öffnen Sie den folgenden Link, um sicherzustellen, dass Sie sich anmelden können.;ENU=Open the following link to verify that you can log in.';
+      ToAddMyCompanyTxt@1007 : TextConst '@@@="%1=Link for creating a client in the Accountant Hub.";DEU="Um das Unternehmen zum Accountant Hub hinzuzufügen, klicken Sie <a href=""%1"">hier</a>.";ENU="To add my company to your Accountant Hub, click <a href=""%1"">here</a>."';
       EmailNotUsingAccountantPortalTxt@1040 : TextConst '@@@={Do not translate html portion.};DEU="Verwenden Sie den Accountant Hub nicht? Klicken Sie <a href=""https://dynamics.microsoft.com/en-us/business-central/accountants"">hier</a>, um weitere Informationen zu erhalten.";ENU="Not using the Accountant Hub?  Click <a href=""https://dynamics.microsoft.com/en-us/business-central/accountants"">here</a> to learn more."';
       InvitationResult@1023 : Text;
       FailureTxt@1041 : TextConst 'DEU=Fehler;ENU=Failure';
@@ -292,6 +293,9 @@
       WasInvitationSuccessful@1060 : Boolean;
       SMTPMustBeSetupErrorErr@1045 : TextConst 'DEU=SMTP muss vor der Einladung eines externen Buchhalters konfiguriert werden. Wenden Sie sich an den Administrator.;ENU=SMTP must be configured prior to inviting external accountant. Contact your administrator.';
       NoUserTableWritePermissionErr@1046 : TextConst 'DEU=Dieser Schritt fügt einen Benutzer zu Ihrem Unternehmen hinzu. Dies kann nur ein Administrator durchführen. Wenden Sie sich an den Administrator.;ENU=This step adds a user to your company, and only your administrator can do that. Please contact your administrator.';
+      AccountantHubPRODTxt@1003 : TextConst '@@@={Locked};DEU=https://accountants.dynamics.com;ENU=https://accountants.dynamics.com';
+      AccountantHubPPETxt@1006 : TextConst '@@@={Locked};DEU=https://accountants.dynamics-tie.com;ENU=https://accountants.dynamics-tie.com';
+      UrlPageModeFilterTxt@1017 : TextConst '@@@="%1=Link to client.  %2 =client name.  {Locked}";DEU="/?page=21&mode=Edit&filter=Customer.''Client Link'' IS ''''''%1'''''' AND Customer.Name IS ''''''%2''''''";ENU="/?page=21&mode=Edit&filter=Customer.''Client Link'' IS ''''''%1'''''' AND Customer.Name IS ''''''%2''''''"';
 
     LOCAL PROCEDURE EnableControls@1();
     BEGIN
@@ -340,7 +344,7 @@
       SMTPMail@1011 : Codeunit 400;
       MailManagement@1012 : Codeunit 9520;
       GuestGraphUser@1013 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
-      Graph@1014 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
+      Graph@1014 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
       ProgressWindow@1015 : Dialog;
       InvitedUserId@1016 : GUID;
       InviteRedeemUrl@1017 : Text;
@@ -418,14 +422,16 @@
     LOCAL PROCEDURE DefineInitialEmailBody@1046();
     VAR
       User@1010 : Record 2000000120;
+      Company@1000 : Record 2000000006;
       EmailGreeting@1011 : Text;
       EmailBody@1012 : Text;
       EmailClosing@1013 : Text;
     BEGIN
       User.GET(USERSECURITYID);
+      Company.GET(COMPANYNAME);
       EmailGreeting := EmailGreetingTxt + NewFirstName + ',' + NewLineForTextControl;
       EmailBody := STRSUBSTNO(EmailBodyTxt,PRODUCTNAME.MARKETING) + NewLineForTextControl + NewLineForTextControl;
-      EmailClosing := EmailClosingTxt + NewLineForTextControl + User."User Name" + NewLineForTextControl + COMPANYNAME;
+      EmailClosing := EmailClosingTxt + NewLineForTextControl + User."User Name" + NewLineForTextControl + Company."Display Name";
       NewUserWelcomeEmail := EmailGreeting + EmailBody + EmailClosing;
       CurrPage.UPDATE;
     END;
@@ -435,9 +441,13 @@
       EmailBody@1012 : Text;
     BEGIN
       EmailBody := ReplaceNewLinesWithHtmlLineBreak(InitialEmailMessage);
-      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail + EmailUseThisLinkWhenAddingClientTxt;
-      EmailBody := EmailBody + LineBreakForEmail + GetWebClientUrl + LineBreakForEmail;
-      EmailBody := EmailBody + LineBreakForEmail + EmailNotUsingAccountantPortalTxt + LineBreakForEmail;
+      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail;
+      EmailBody := EmailBody + OpenTheFollowingLinkTxt + LineBreakForEmail;
+      EmailBody := EmailBody + GetWebClientUrl + LineBreakForEmail;
+      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail;
+      EmailBody := EmailBody + STRSUBSTNO(ToAddMyCompanyTxt,GetCreateClientUrl) + LineBreakForEmail;
+      EmailBody := EmailBody + LineBreakForEmail + LineBreakForEmail;
+      EmailBody := EmailBody + EmailNotUsingAccountantPortalTxt + LineBreakForEmail;
       EXIT(EmailBody)
     END;
 
@@ -486,6 +496,36 @@
       ClientUrl := ClientUrl + '?redirectedfromsignup=1';
 
       EXIT(ClientUrl);
+    END;
+
+    LOCAL PROCEDURE GetAccountantHubUrl@1000() : Text;
+    VAR
+      AccountantHubUrl@1010 : Text;
+    BEGIN
+      IF InviteExternalAccountant.IsPPE THEN
+        AccountantHubUrl := AccountantHubPPETxt
+      ELSE
+        AccountantHubUrl := AccountantHubPRODTxt;
+
+      EXIT(AccountantHubUrl);
+    END;
+
+    LOCAL PROCEDURE GetCreateClientUrl@1002() : Text;
+    VAR
+      TypeHelper@1001 : Codeunit 10;
+      Graph@1004 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
+      CreateClientUrl@1010 : Text;
+      WebClientUrl@1002 : Text;
+      TenantDisplayName@1000 : Text;
+    BEGIN
+      Graph := Graph.GraphQuery;
+      TenantDisplayName := Graph.GetTenantDetail.DisplayName;
+      WebClientUrl := GetWebClientUrl;
+
+      CreateClientUrl := GetAccountantHubUrl +
+        STRSUBSTNO(UrlPageModeFilterTxt,TypeHelper.UrlEncode(WebClientUrl),TypeHelper.UrlEncode(TenantDisplayName));
+
+      EXIT(CreateClientUrl);
     END;
 
     [Integration]

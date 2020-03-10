@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
       EstimateEmailFailedTxt@1039 : TextConst '@@@={Locked};DEU=Estimate Email Failed;ENU=Estimate Email Failed';
       C2GraphUpdateActionTxt@1003 : TextConst 'DEU=KPIs aktualisieren;ENU=Update KPIs';
 
+    [Internal]
     PROCEDURE SendInvoiceInactivityEvent@15();
     VAR
       ActivityLog@1000 : Record 710;
@@ -77,6 +78,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendInvoiceOverdueEvent@14(InvoiceNo@1000 : Code[20]);
     VAR
       SalesInvoiceHeader@1004 : Record 112;
@@ -119,6 +121,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendInvoiceDraftEvent@13();
     VAR
       ActivityLog@1000 : Record 710;
@@ -148,6 +151,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendInvoiceCreatedEvent@9(InvoiceNo@1000 : Code[20]);
     VAR
       ActivityLog@1003 : Record 710;
@@ -180,6 +184,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendInvoicePaidEvent@11(InvoiceNo@1000 : Code[20]);
     VAR
       ActivityLog@1001 : Record 710;
@@ -213,6 +218,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendInvoiceEmailFailedEvent@30(InvoiceNo@1000 : Code[20]);
     VAR
       ActivityLog@1003 : Record 710;
@@ -245,6 +251,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendEstimateSentEvent@7(EstimateNo@1000 : Code[20]);
     VAR
       ActivityLog@1003 : Record 710;
@@ -277,6 +284,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendEstimateAcceptedEvent@10(EstimateNo@1000 : Code[20]);
     VAR
       ActivityLog@1001 : Record 710;
@@ -310,6 +318,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendEstimateExpiryEvent@12();
     VAR
       ActivityLog@1000 : Record 710;
@@ -339,6 +348,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendEstimateEmailFailedEvent@27(EstimateNo@1000 : Code[20]);
     VAR
       ActivityLog@1003 : Record 710;
@@ -371,6 +381,7 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::MicrosoftGraph,ConnectionId);
     END;
 
+    [Internal]
     PROCEDURE SendKPI@5();
     VAR
       O365SalesGraph@1000 : Record 2190;

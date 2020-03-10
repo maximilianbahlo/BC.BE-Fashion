@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     DataCaptionFields=No.;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Stückliste;
+                             ENU=bill of materials];
     CardPageID=Production BOM;
     ActionList=ACTIONS
     {
@@ -145,12 +147,6 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Model No." }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Model No. 2" }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Fertigungsstückliste an.;
                            ENU=Specifies a description for the production BOM.];
@@ -163,9 +159,6 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Description 2";
                 Visible=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Season }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Fertigungsstückliste an.;
@@ -203,29 +196,14 @@
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
-    { 5079202;1;Part      ;
-                SubPageLink=No.=FIELD(Model No.);
-                PagePartID=Page5232583;
-                PartType=Page }
-
-    { 5079201;1;Part      ;
-                SubPageLink=Item No.=FIELD(Model No.);
-                PagePartID=Page5232579;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 5079204;1;Part      ;
-                SubPageLink=No.=FIELD(Model No.);
-                PagePartID=Page5232577;
-                Visible=TRUE;
-                PartType=Page }
-
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

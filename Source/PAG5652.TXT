@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -110,6 +110,12 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Reason Code" }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Stapelnamen, die diese Vorlage verwenden, automatisch erhöht werden. Beispiel: Die auf STAPEL001 folgende Buchung wird automatisch STAPEL002 genannt.;
+                           ENU=Specifies if batch names using this template are automatically incremented. Example: The posting following BATCH001 is automatically named BATCH002.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Increment Batch Name" }
+
     { 20  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Berichts an, der im Feld "Testberichts-ID" festgelegt wurde.;
@@ -138,11 +144,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

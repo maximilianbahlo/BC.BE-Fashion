@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -193,6 +193,19 @@
     END;
 
     [External]
+    PROCEDURE FormatDateWithCurrentCulture@73(DateToFormat@1000 : Date) : Text;
+    VAR
+      DotNet_CultureInfo@1004 : Codeunit 3002;
+      DotNet_DateTimeFormatInfo@1007 : Codeunit 3022;
+      DotNet_DateTime@1001 : Codeunit 3003;
+    BEGIN
+      DotNet_CultureInfo.GetCultureInfoByName(GetCultureName);
+      DotNet_CultureInfo.DateTimeFormat(DotNet_DateTimeFormatInfo);
+      DotNet_DateTime.DateTimeFromYMD(DATE2DMY(DateToFormat,3),DATE2DMY(DateToFormat,2),DATE2DMY(DateToFormat,1));
+      EXIT(DotNet_DateTime.ToString(DotNet_DateTimeFormatInfo));
+    END;
+
+    [External]
     PROCEDURE IsLeapYear@46(Date@1001 : Date) : Boolean;
     VAR
       DateTime@1000 : DotNet "'mscorlib'.System.DateTime";
@@ -306,7 +319,7 @@
     PROCEDURE TestFieldIsNotObsolete@66(Field@1000 : Record 2000000041);
     BEGIN
       IF Field.ObsoleteState = Field.ObsoleteState::Removed THEN
-        ERROR(ObsoleteFieldErr);
+        ERROR(ObsoleteFieldErr,Field."Field Caption",Field.TableName);
     END;
 
     [External]
@@ -455,7 +468,7 @@
       TempBlobPdf@1001 : Record 99008535;
       InStreamWordDoc@1002 : InStream;
       OutStreamPdfDoc@1003 : OutStream;
-      PdfWriter@1004 : DotNet "'Microsoft.Dynamics.Nav.PdfWriter, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PdfWriter.WordToPdf";
+      PdfWriter@1004 : DotNet "'Microsoft.Dynamics.Nav.PdfWriter, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PdfWriter.WordToPdf";
     BEGIN
       TempBlob.Blob.CREATEINSTREAM(InStreamWordDoc);
       TempBlobPdf.Blob.CREATEOUTSTREAM(OutStreamPdfDoc);
@@ -494,6 +507,12 @@
     BEGIN
       AlphanumericRegEx := Regex.Regex(RegExExpression);
       EXIT(AlphanumericRegEx.IsMatch(Input));
+    END;
+
+    [External]
+    PROCEDURE IsAsciiLetter@74(Input@1000 : Text) : Boolean;
+    BEGIN
+      EXIT(IsMatch(Input,'^[a-zA-Z]*$'));
     END;
 
     [External]
@@ -950,6 +969,7 @@
       EXIT(DotNetIntPtr.ToString('X'));
     END;
 
+    [External]
     PROCEDURE TransferFieldsWithValidate@39(VAR TempFieldBuffer@1000 : TEMPORARY Record 8450;RecordVariant@1001 : Variant;VAR TargetTableRecRef@1002 : RecordRef);
     VAR
       DataTypeManagement@1006 : Codeunit 701;
@@ -997,6 +1017,7 @@
       EXIT(NewDateTime);
     END;
 
+    [External]
     PROCEDURE CalculateLog@54(Number@1000 : Decimal) : Decimal;
     VAR
       Math@1002 : DotNet "'mscorlib'.System.Math";

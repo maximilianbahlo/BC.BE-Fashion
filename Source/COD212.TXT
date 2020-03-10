@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
             ResReg."From Entry No." := NextEntryNo;
             ResReg."To Entry No." := NextEntryNo;
             ResReg."Creation Date" := TODAY;
+            ResReg."Creation Time" := TIME;
             ResReg."Source Code" := "Source Code";
             ResReg."Journal Batch Name" := "Journal Batch Name";
             ResReg."User ID" := USERID;
@@ -97,7 +98,6 @@
           ResLedgEntry.Quantity := -ResLedgEntry.Quantity;
           ResLedgEntry."Total Cost" := -ResLedgEntry."Total Cost";
           ResLedgEntry."Total Price" := -ResLedgEntry."Total Price";
-          ResLedgEntry."Total Price Gross" := -ResLedgEntry."Total Price Gross";  // Fashion USC 03.02.14
         END;
         ResLedgEntry."Direct Unit Cost" := ROUND(ResLedgEntry."Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
         ResLedgEntry."User ID" := USERID;
@@ -175,10 +175,6 @@
     END;
 
     BEGIN
-    {
-      BE-Fashion
-      Fashion USC 03.02.14 - "Total Price Gross"
-    }
     END.
   }
 }

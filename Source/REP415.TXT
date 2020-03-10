@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -510,9 +510,9 @@
       Language@1013 : Record 8;
       FormatAddr@1005 : Codeunit 365;
       FormatDocument@1004 : Codeunit 368;
-      VendAddr@1017 : ARRAY [8] OF Text[50];
-      ShipToAddr@1018 : ARRAY [8] OF Text[50];
-      CompanyAddr@1019 : ARRAY [8] OF Text[50];
+      VendAddr@1017 : ARRAY [8] OF Text[100];
+      ShipToAddr@1018 : ARRAY [8] OF Text[100];
+      CompanyAddr@1019 : ARRAY [8] OF Text[100];
       PurchaserText@1020 : Text[30];
       VATNoText@1021 : Text[80];
       ReferenceText@1022 : Text[80];

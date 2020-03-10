@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -215,6 +215,7 @@
     { 3   ;   ;Service Item No.    ;Code20        ;TableRelation="Service Item".No.;
                                                    OnValidate=VAR
                                                                 Cust@1000 : Record 18;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                                 ServContractList@1001 : Page 6075;
                                                               BEGIN
                                                                 IF "Loaner No." <> '' THEN
@@ -286,7 +287,9 @@
 
                                                                     IF ServContractLine.FIND('-') THEN
                                                                       IF ServContractLine.NEXT > 0 THEN BEGIN
-                                                                        IF CONFIRM(Text047,TRUE,"Service Item No.") THEN BEGIN
+                                                                        IF ConfirmManagement.ConfirmProcessUI(
+                                                                             STRSUBSTNO(Text047,"Service Item No."),TRUE)
+                                                                        THEN BEGIN
                                                                           ServContractList.SETTABLEVIEW(ServContractLine);
                                                                           ServContractList.LOOKUPMODE(TRUE);
                                                                           IF ServContractList.RUNMODAL = ACTION::LookupOK THEN BEGIN
@@ -300,12 +303,11 @@
                                                                       END;
                                                                   END;
 
-                                                                  IF (ServItem."Ship-to Code" <> ServHeader."Ship-to Code") AND
-                                                                     NOT HideDialogBox
-                                                                  THEN
-                                                                    IF NOT CONFIRM(
-                                                                         Text040,FALSE,ServItem.TABLECAPTION,
-                                                                         FIELDCAPTION("Ship-to Code"),Cust.TABLECAPTION)
+                                                                  IF (ServItem."Ship-to Code" <> ServHeader."Ship-to Code") AND NOT HideDialogBox THEN
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(
+                                                                           Text040,ServItem.TABLECAPTION,
+                                                                           FIELDCAPTION("Ship-to Code"),Cust.TABLECAPTION),TRUE)
                                                                     THEN BEGIN
                                                                       "Service Item No." := xRec."Service Item No.";
                                                                       EXIT;
@@ -417,7 +419,7 @@
 
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 7   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 7   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 UpdateResponseTimeHours;
                                                                 VALIDATE("Document No.");
                                                               END;
@@ -758,18 +760,20 @@
 
                                                    CaptionML=[DEU=Garantieende (Teile);
                                                               ENU=Warranty Ending Date (Parts)] }
-    { 21  ;   ;Warranty            ;Boolean       ;OnValidate=BEGIN
+    { 21  ;   ;Warranty            ;Boolean       ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF "Service Item No." = '' THEN BEGIN
                                                                   GetServHeader;
                                                                   IF Warranty THEN BEGIN
-                                                                    IF CONFIRM(Text024,TRUE) THEN BEGIN
+                                                                    IF ConfirmManagement.ConfirmProcess(Text024,TRUE) THEN BEGIN
                                                                       VALIDATE("Warranty Starting Date (Parts)",ServHeader."Order Date");
                                                                       VALIDATE("Warranty Starting Date (Labor)",ServHeader."Order Date");
                                                                       Warranty := TRUE;
                                                                     END ELSE
                                                                       Warranty := FALSE;
                                                                   END ELSE BEGIN
-                                                                    IF CONFIRM(Text025,TRUE) THEN BEGIN
+                                                                    IF ConfirmManagement.ConfirmProcess(Text025,TRUE) THEN BEGIN
                                                                       VALIDATE("Warranty Starting Date (Parts)",0D);
                                                                       VALIDATE("Warranty Starting Date (Labor)",0D);
                                                                       Warranty := FALSE;
@@ -864,7 +868,9 @@
                                                    CaptionML=[DEU=Garantieende (Arbeit);
                                                               ENU=Warranty Ending Date (Labor)] }
     { 26  ;   ;Contract No.        ;Code20        ;TableRelation="Service Contract Header"."Contract No." WHERE (Contract Type=CONST(Contract));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 ServHeader.GET("Document Type","Document No.");
                                                                 IF (ServHeader."Contract No." <> '') AND
                                                                    ("Contract No." <> ServHeader."Contract No.")
@@ -903,7 +909,7 @@
                                                                 ServLine.SETRANGE("Quantity Invoiced",0);
 
                                                                 IF ServLine.FIND('-') AND ("Line No." <> 0) THEN
-                                                                  IF CONFIRM(Text054,TRUE) THEN BEGIN
+                                                                  IF ConfirmManagement.ConfirmProcess(Text054,TRUE) THEN BEGIN
                                                                     MODIFY(TRUE);
                                                                     RecreateServLines(ServLine);
                                                                   END ELSE
@@ -987,16 +993,12 @@
     { 29  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 30  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 30  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 31  ;   ;Fault Reason Code   ;Code10        ;TableRelation="Fault Reason Code";
                                                    OnValidate=VAR
                                                                 FaultReasonCode@1000 : Record 5917;
+                                                                ConfirmManagement@1004 : Codeunit 27;
                                                                 RecR@1001 : RecordRef;
                                                                 TypeR@1002 : FieldRef;
                                                                 TypeStr@1003 : Text[50];
@@ -1013,7 +1015,7 @@
                                                                   IF FaultReasonCode."Exclude Warranty Discount" THEN BEGIN
                                                                     ServLine.SETFILTER(Type,'%1|%2',ServLine.Type::Cost,ServLine.Type::"G/L Account");
                                                                     IF ServLine.FIND('-') THEN
-                                                                      IF NOT CONFIRM(
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
                                                                            STRSUBSTNO(
                                                                              Text056,
                                                                              TABLECAPTION,
@@ -1044,6 +1046,7 @@
                                                    OnValidate=VAR
                                                                 ServPriceGrSetup@1001 : Record 6081;
                                                                 ServPriceMgmt@1000 : Codeunit 6080;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 GetServHeader;
                                                                 IF ("Service Price Group Code" <> '') AND
@@ -1067,7 +1070,9 @@
                                                                   IF CheckServLineExist THEN BEGIN
                                                                     ServLine.SETRANGE("Price Adjmt. Status",ServLine."Price Adjmt. Status"::Adjusted);
                                                                     IF ServLine.FIND('-') THEN BEGIN
-                                                                      IF NOT CONFIRM(STRSUBSTNO(Text038,ServLine.TABLECAPTION),FALSE) THEN
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
+                                                                           STRSUBSTNO(Text038,ServLine.TABLECAPTION),TRUE)
+                                                                      THEN
                                                                         ERROR(Text039);
                                                                       ServPriceMgmt.ResetAdjustedLines(ServLine);
                                                                     END;
@@ -1098,6 +1103,7 @@
     { 33  ;   ;Fault Area Code     ;Code10        ;TableRelation="Fault Area";
                                                    OnValidate=VAR
                                                                 ServPriceMgmt@1000 : Codeunit 6080;
+                                                                ConfirmManagement@1001 : Codeunit 27;
                                                               BEGIN
                                                                 IF (CurrFieldNo = FIELDNO("Fault Area Code")) AND
                                                                    ("Fault Area Code" <> xRec."Fault Area Code")
@@ -1110,7 +1116,9 @@
                                                                     ServLine.SETRANGE("Service Item Line No.","Line No.");
                                                                     ServLine.SETRANGE("Price Adjmt. Status",ServLine."Price Adjmt. Status"::Adjusted);
                                                                     IF ServLine.FIND('-') THEN BEGIN
-                                                                      IF NOT CONFIRM(STRSUBSTNO(Text038,ServLine.TABLECAPTION),FALSE) THEN
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
+                                                                           STRSUBSTNO(Text038,ServLine.TABLECAPTION),TRUE)
+                                                                      THEN
                                                                         ERROR(Text039);
                                                                       ServPriceMgmt.ResetAdjustedLines(ServLine);
                                                                     END;
@@ -2107,13 +2115,14 @@
     [External]
     PROCEDURE UpdateAllLineDim@41(NewParentDimSetID@1000 : Integer;OldParentDimSetID@1001 : Integer);
     VAR
+      ConfirmManagement@1003 : Codeunit 27;
       NewDimSetID@1002 : Integer;
     BEGIN
       // Update all lines with changed dimensions.
 
       IF NewParentDimSetID = OldParentDimSetID THEN
         EXIT;
-      IF NOT CONFIRM(Text060) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text060,TRUE) THEN
         EXIT;
 
       ServLine.RESET;
@@ -2150,6 +2159,8 @@
       "Vendor No." := ServItem."Vendor No.";
       "Vendor Item No." := ServItem."Vendor Item No.";
       CheckWarranty(ServHeader."Order Date");
+
+      OnAfterSetServItemInfo(Rec,xRec,ServItem);
     END;
 
     LOCAL PROCEDURE CheckTempDateErrorDate@18(Tempdate@1000 : Date;ErrorDate@1001 : Date;Caption1@1002 : Text[30];Caption2@1003 : Text[30]);
@@ -2174,10 +2185,14 @@
     END;
 
     LOCAL PROCEDURE LendLoanerWithConfirmation@19();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       IF "Loaner No." = '' THEN
         EXIT;
-      IF CONFIRM(STRSUBSTNO(Text029,Loaner.TABLECAPTION,"Loaner No."),FALSE) THEN
+      IF ConfirmManagement.ConfirmProcess(
+           STRSUBSTNO(Text029,Loaner.TABLECAPTION,"Loaner No."),TRUE)
+      THEN
         ServLoanerMgt.LendLoaner(Rec)
       ELSE
         "Loaner No." := '';
@@ -2185,6 +2200,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssignItemValues@23(VAR ServiceItemLine@1000 : Record 5901;VAR xServiceItemLine@1001 : Record 5901;Item@1002 : Record 27;ServiceHeader@1003 : Record 5900;CurrFieldNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetServItemInfo@24(VAR ServiceItemLine@1000 : Record 5901;xServiceItemLine@1001 : Record 5901;ServiceItem@1002 : Record 5940);
     BEGIN
     END;
 

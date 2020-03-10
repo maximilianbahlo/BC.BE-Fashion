@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
     { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Template Name       ;Text50        ;CaptionML=[DEU=Vorlagenname;
+    { 3   ;   ;Template Name       ;Text100       ;CaptionML=[DEU=Vorlagenname;
                                                               ENU=Template Name];
                                                    NotBlank=Yes }
     { 7   ;   ;City                ;Text30        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code".City
@@ -77,6 +77,10 @@
                                                                 END;
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
@@ -100,6 +104,10 @@
                                                    CaptionML=[DEU=Rechnungsrabattcode;
                                                               ENU=Invoice Disc. Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 47  ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
@@ -138,6 +146,10 @@
                                                                 END;
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=PLZ-Code;
@@ -163,6 +175,7 @@
   CODE
   {
     VAR
+      PostCode@1001 : Record 225;
       ConfigTemplateManagement@1000 : Codeunit 8612;
 
     [External]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -302,7 +302,7 @@
                                                    OptionCaptionML=[DEU=Niedrig,Normal,Hoch;
                                                                     ENU=Low,Normal,High];
                                                    OptionString=Low,Normal,High }
-    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 13  ;   ;Closed              ;Boolean       ;OnValidate=BEGIN
                                                                 IF Closed THEN BEGIN
@@ -356,7 +356,7 @@
 
                                                    CaptionML=[DEU=Storniert;
                                                               ENU=Canceled] }
-    { 18  ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 18  ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
@@ -372,7 +372,7 @@
                                                    CaptionML=[DEU=Verkäufername;
                                                               ENU=Salesperson Name];
                                                    Editable=No }
-    { 21  ;   ;Campaign Description;Text50        ;FieldClass=FlowField;
+    { 21  ;   ;Campaign Description;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Campaign.Description WHERE (No.=FIELD(Campaign No.)));
                                                    CaptionML=[DEU=Kampagnenbeschreibung;
                                                               ENU=Campaign Description];
@@ -380,7 +380,7 @@
     { 22  ;   ;Contact Company No. ;Code20        ;TableRelation=Contact WHERE (Type=CONST(Company));
                                                    CaptionML=[DEU=Kontaktunternehmensnummer;
                                                               ENU=Contact Company No.] }
-    { 23  ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 23  ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact Company No.)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
                                                               ENU=Contact Company Name];
@@ -404,7 +404,7 @@
                                                    OptionCaptionML=[DEU=" ,Fälligkeitsdatum,Abschlussdatum";
                                                                     ENU=" ,Due Date,Closing Date"];
                                                    OptionString=[ ,Due Date,Closing Date] }
-    { 27  ;   ;Opportunity Description;Text50     ;FieldClass=FlowField;
+    { 27  ;   ;Opportunity Description;Text100    ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Opportunity.Description WHERE (No.=FIELD(Opportunity No.)));
                                                    CaptionML=[DEU=Verkaufschancenbeschreibung;
                                                               ENU=Opportunity Description];
@@ -454,7 +454,7 @@
 
                                                    CaptionML=[DEU=Ganztägiges Ereignis;
                                                               ENU=All Day Event] }
-    { 35  ;   ;Location            ;Text50        ;CaptionML=[DEU=Ort;
+    { 35  ;   ;Location            ;Text100       ;CaptionML=[DEU=Ort;
                                                               ENU=Location] }
     { 36  ;   ;Organizer To-do No. ;Code20        ;TableRelation=To-do;
                                                    CaptionML=[DEU=Organisatoraufgabennr.;
@@ -532,7 +532,7 @@
                                                               ENU=Language Code] }
     { 39  ;   ;Attachment No.      ;Integer       ;CaptionML=[DEU=Dateianhangsnr.;
                                                               ENU=Attachment No.] }
-    { 40  ;   ;Subject             ;Text50        ;OnValidate=BEGIN
+    { 40  ;   ;Subject             ;Text100       ;OnValidate=BEGIN
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   MODIFY;
                                                               END;
@@ -609,18 +609,18 @@
                                                               ENU=Team Task] }
     { 9505;   ;Send on finish      ;Boolean       ;CaptionML=[DEU=Nach Abschluss senden;
                                                               ENU=Send on finish] }
-    { 9506;   ;Segment Description ;Text50        ;CaptionML=[DEU=Segmentbeschreibung;
+    { 9506;   ;Segment Description ;Text100       ;CaptionML=[DEU=Segmentbeschreibung;
                                                               ENU=Segment Description] }
     { 9507;   ;Team Meeting Organizer;Code20      ;CaptionML=[DEU=Organisator der Teambesprechung;
                                                               ENU=Team Meeting Organizer] }
     { 9508;   ;Activity Code       ;Code10        ;TableRelation=Activity.Code;
                                                    CaptionML=[DEU=Aktionscode;
                                                               ENU=Activity Code] }
-    { 9509;   ;Wizard Contact Name ;Text50        ;CaptionML=[DEU=Assistent für Kontaktname;
+    { 9509;   ;Wizard Contact Name ;Text100       ;CaptionML=[DEU=Assistent für Kontaktname;
                                                               ENU=Wizard Contact Name] }
-    { 9510;   ;Wizard Campaign Description;Text50 ;CaptionML=[DEU=Assistent für Kampagnenbeschreibung;
+    { 9510;   ;Wizard Campaign Description;Text100;CaptionML=[DEU=Assistent für Kampagnenbeschreibung;
                                                               ENU=Wizard Campaign Description] }
-    { 9511;   ;Wizard Opportunity Description;Text50;
+    { 9511;   ;Wizard Opportunity Description;Text100;
                                                    CaptionML=[DEU=Assistent für Verkaufschancenbeschreibung;
                                                               ENU=Wizard Opportunity Description] }
   }
@@ -750,21 +750,15 @@
     VAR
       TempSegLine@1000 : TEMPORARY Record 5077;
     BEGIN
-      CASE Type OF
-        Type::" ":
-          TempSegLine.CreateInteractionFromTask(Rec);
-        Type::Meeting:
-          ;
-        Type::"Phone Call":
-          BEGIN
-            TempSegLine."Campaign No." := "Campaign No.";
-            TempSegLine."Opportunity No." := "Opportunity No.";
-            TempSegLine."Contact No." := "Contact No.";
-            TempSegLine."To-do No." := "No.";
-            TempSegLine."Salesperson Code" := "Salesperson Code";
-            TempSegLine.CreatePhoneCall;
-          END;
-      END;
+      IF Type = Type::"Phone Call" THEN BEGIN
+        TempSegLine."Campaign No." := "Campaign No.";
+        TempSegLine."Opportunity No." := "Opportunity No.";
+        TempSegLine."Contact No." := "Contact No.";
+        TempSegLine."To-do No." := "No.";
+        TempSegLine."Salesperson Code" := "Salesperson Code";
+        TempSegLine.CreatePhoneCall;
+      END ELSE
+        TempSegLine.CreateInteractionFromTask(Rec);
     END;
 
     LOCAL PROCEDURE CreateRecurringTask@4();
@@ -819,6 +813,7 @@
           TABLECAPTION,Task2."Organizer To-do No.",TABLECAPTION,"No."));
     END;
 
+    [Internal]
     PROCEDURE InsertTask@2(Task2@1000 : Record 5080;VAR RMCommentLine@1004 : Record 5061;VAR TempAttendee@1005 : TEMPORARY Record 5199;VAR TaskInteractionLanguage@1007 : Record 5196;VAR TempAttachment@1008 : TEMPORARY Record 5062;ActivityCode@1001 : Code[10];Deliver@1010 : Boolean);
     VAR
       SegHeader@1002 : Record 5076;
@@ -1456,6 +1451,7 @@
       Task.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE SendMAPIInvitations@21(Task@1000 : Record 5080;FromWizard@1019 : Boolean);
     VAR
       Attendee@1001 : Record 5199;
@@ -1524,6 +1520,7 @@
         ProcessAttendeeAppointment(Task,Attendee);
     END;
 
+    [Internal]
     PROCEDURE CreateAttachment@23(PageNotEditable@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -1542,6 +1539,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@24(PageNotEditable@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -1554,6 +1552,7 @@
       MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@26();
     VAR
       TaskInteractionLanguage@1000 : Record 5196;
@@ -1572,6 +1571,7 @@
       MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@27();
     VAR
       TaskInteractionLanguage@1000 : Record 5196;
@@ -1584,6 +1584,7 @@
           TaskInteractionLanguage.ExportAttachment;
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@28(Prompt@1000 : Boolean);
     VAR
       TaskInteractionLanguage@1001 : Record 5196;
@@ -2064,6 +2065,7 @@
         ErrorMessage(FIELDCAPTION(Location));
     END;
 
+    [Internal]
     PROCEDURE FinishWizard@41(SendExchangeAppointment@1002 : Boolean);
     VAR
       SegLine@1000 : Record 5077;
@@ -2133,6 +2135,7 @@
       ERROR(Text043,FieldName);
     END;
 
+    [Internal]
     PROCEDURE AssignDefaultAttendeeInfo@46();
     VAR
       InteractionTemplate@1002 : Record 5064;
@@ -2328,6 +2331,7 @@
           Rec,TempTaskInteractionLanguage,TempAttachment,InteractionTemplate.Code,TRUE);
     END;
 
+    [Internal]
     PROCEDURE ValidateInteractionTemplCode@66();
     BEGIN
       UpdateInteractionTemplate(
@@ -2335,6 +2339,7 @@
       LoadTempAttachment;
     END;
 
+    [Internal]
     PROCEDURE AssistEditAttachment@58();
     BEGIN
       IF TempAttachment.GET("Attachment No.") THEN BEGIN
@@ -2368,6 +2373,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE LoadTempAttachment@45();
     VAR
       Attachment@1000 : Record 5062;
@@ -2478,6 +2484,7 @@
         ERROR(Text056,"Activity Code");
     END;
 
+    [Internal]
     PROCEDURE FinishAssignActivity@54();
     VAR
       TempRMCommentLine@1003 : TEMPORARY Record 5061;
@@ -2544,7 +2551,7 @@
         TimeZoneInfo := TimeZoneInfo.FindSystemTimeZoneById(TimeZoneID);
     END;
 
-    LOCAL PROCEDURE InitializeExchangeAppointment@81(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
+    LOCAL PROCEDURE InitializeExchangeAppointment@81(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
     VAR
       TimeZoneInfo@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo";
     BEGIN
@@ -2563,12 +2570,13 @@
           SalesPersonList += ', ' + AddSalesPersonName ;
     END;
 
-    LOCAL PROCEDURE SaveAppointment@52(VAR Appointment@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
+    LOCAL PROCEDURE SaveAppointment@52(VAR Appointment@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
     BEGIN
       Appointment.SendAppointment;
     END;
 
-    PROCEDURE UpdateAppointment@61(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";TimeZoneInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo");
+    [Internal]
+    PROCEDURE UpdateAppointment@61(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";TimeZoneInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo");
     VAR
       DateTime@1001 : DateTime;
     BEGIN
@@ -2586,6 +2594,7 @@
       Appointment.EndTimeZone := TimeZoneInfo;
     END;
 
+    [Internal]
     PROCEDURE SetupExchangeService@62(VAR ExchangeWebServicesServer@1000 : Codeunit 5321);
     VAR
       User@1001 : Record 2000000120;
@@ -2613,7 +2622,8 @@
       Attendee.MODIFY;
     END;
 
-    PROCEDURE AddAppointmentAttendee@70(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR Attendee@1001 : Record 5199;Email@1002 : Text);
+    [Internal]
+    PROCEDURE AddAppointmentAttendee@70(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR Attendee@1001 : Record 5199;Email@1002 : Text);
     BEGIN
       IF Attendee."Attendance Type" = Attendee."Attendance Type"::Required THEN
         Appointment.AddRequiredAttendee(Email)
@@ -2629,7 +2639,7 @@
       Salesperson2@1005 : Record 13;
       ExchangeWebServicesServer@1001 : Codeunit 5321;
       Mail@1009 : Codeunit 397;
-      Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";
+      Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";
       SalesPersonList@1007 : Text;
       Body@1008 : Text;
     BEGIN

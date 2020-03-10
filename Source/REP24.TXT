@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -83,7 +83,6 @@
                DataItemTableView=SORTING(Code);
                OnPreDataItem=BEGIN
                                SETRANGE("Report-to Jurisdiction",TempTaxJurisdiction.Code);
-                               CurrReport.CREATETOTALS(NonTaxableSalesAmount,TaxableSalesAmount,ExemptSalesAmount,SalesTaxAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -163,10 +162,6 @@
                DataItemTable=Table254;
                DataItemTableView=SORTING(Tax Jurisdiction Code,Tax Group Used,Tax Type,Use Tax,Posting Date)
                                  WHERE(Tax Type=CONST(Sales Tax));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(NonTaxableSalesAmount,TaxableSalesAmount,ExemptSalesAmount,SalesTaxAmount);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   ClearTaxAmounts;
                                   IF ((Type = Type::Purchase) AND IncludeUseTax AND "Use Tax") OR (Type = Type::Sale) THEN BEGIN

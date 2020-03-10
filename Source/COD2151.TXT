@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       EndTagTxt@1004 : TextConst '@@@={Locked};DEU=>;ENU=>';
       TestInvoiceTxt@1001 : TextConst 'DEU=Testrechnung;ENU=Test Invoice';
 
+    [Internal]
     PROCEDURE ShowEmailDialog@2(DocumentNo@1000 : Code[20]) : Boolean;
     VAR
       EmailParameter@1003 : Record 9510;
@@ -153,6 +154,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SaveEmailParametersIfChanged@9(DocumentNo@1001 : Code[20];ReportUsage@1002 : Integer;OldEmailAddress@1004 : Text[250];NewEmailAddress@1005 : Text[250];NewEmailSubject@1006 : Text[250]);
     VAR
       EmailParameter@1003 : Record 9510;
@@ -173,6 +175,7 @@
       EXIT(SalesInvoiceHeader.GetDefaultEmailDocumentName);
     END;
 
+    [Internal]
     PROCEDURE NativeAPISaveEmailBodyText@1(DocumentId@1000 : GUID);
     VAR
       EmailParameter@1006 : Record 9510;
@@ -188,6 +191,7 @@
       EmailParameter.SaveParameterValueWithReportUsage(DocumentNo,ReportUsage,EmailParameter."Parameter Type"::Body,BodyText);
     END;
 
+    [Internal]
     PROCEDURE NativeAPIGetEmailParametersFromId@10(DocumentId@1009 : GUID;VAR DocumentNo@1019 : Code[20];VAR CustomerNo@1003 : Code[20];VAR EmailAddress@1011 : Text[250];VAR EmailSubject@1004 : Text[250];VAR EmailBody@1010 : Text;VAR ReportUsage@1012 : Integer;VAR BodyText@1017 : Text);
     VAR
       SalesInvoiceHeader@1002 : Record 112;
@@ -307,6 +311,7 @@
         EmailBody := COPYSTR(EmailBody,PosHtml,PosMeta - PosHtml + 1) + MetaViewportFullTxt + COPYSTR(EmailBody,PosMeta + 1);
     END;
 
+    [External]
     PROCEDURE GetBodyTextEncoding@3() : TextEncoding;
     BEGIN
       EXIT(TEXTENCODING::UTF8);

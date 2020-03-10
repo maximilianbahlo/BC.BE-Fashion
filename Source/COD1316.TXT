@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,11 @@
     VAR
       CustomerXCaptionTxt@1002 : TextConst 'DEU=Debitorname;ENU=Customer Name';
       SalesLCYYCaptionTxt@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
-      AllOtherCustomersTxt@1000 : TextConst 'DEU=Alle anderen Debitoren;ENU=All Other Customers';
 
     PROCEDURE UpdateChart@3(VAR BusChartBuf@1000 : Record 485);
     VAR
       ColumnIndex@1003 : Integer;
-      CustomerName@1002 : ARRAY [11] OF Text[50];
+      CustomerName@1002 : ARRAY [11] OF Text[100];
       SalesLCY@1001 : ARRAY [11] OF Decimal;
     BEGIN
       WITH BusChartBuf DO BEGIN
@@ -52,27 +51,21 @@
         DrillDownOtherCustList;
     END;
 
-    LOCAL PROCEDURE CalcTopTenSalesCustomers@9(VAR CustomerName@1002 : ARRAY [11] OF Text[50];VAR SalesLCY@1000 : ARRAY [11] OF Decimal);
+    LOCAL PROCEDURE CalcTopTenSalesCustomers@9(VAR CustomerName@1002 : ARRAY [11] OF Text[100];VAR SalesLCY@1000 : ARRAY [11] OF Decimal);
     VAR
-      Customer@1003 : Record 18;
-      ColumnIndex@1001 : Integer;
+      TopCustomersBySalesBuffer@1004 : Record 1328;
+      TopCustomersBySalesJob@1003 : Codeunit 1328;
+      ChartManagement@1005 : Codeunit 1315;
     BEGIN
-      ColumnIndex := 1;
-      Customer.CALCFIELDS("Sales (LCY)");
-      Customer.SETCURRENTKEY("Sales (LCY)");
-      Customer.ASCENDING(FALSE);
-      WITH Customer DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            // Return Sales (LCY) for top 10 customer, and as 11th measure - the sum of Sales (LCY) for all other customers
-            IF ColumnIndex <= 10 THEN BEGIN
-              CustomerName[ColumnIndex] := Name;
-              SalesLCY[ColumnIndex] := "Sales (LCY)";
-            END ELSE
-              SalesLCY[11] += "Sales (LCY)";
-            ColumnIndex := ColumnIndex + 1;
-          UNTIL NEXT = 0;
-        CustomerName[11] := AllOtherCustomersTxt;
+      IF TopCustomersBySalesBuffer.ISEMPTY THEN
+        TopCustomersBySalesJob.UpdateCustomerTopList;
+
+      IF TopCustomersBySalesBuffer.FINDSET THEN BEGIN
+        REPEAT
+          CustomerName[TopCustomersBySalesBuffer.Ranking] := TopCustomersBySalesBuffer.CustomerName;
+          SalesLCY[TopCustomersBySalesBuffer.Ranking] := TopCustomersBySalesBuffer.SalesLCY;
+        UNTIL TopCustomersBySalesBuffer.NEXT = 0;
+        ChartManagement.ScheduleTopCustomerListRefreshTask
       END;
     END;
 
@@ -97,24 +90,19 @@
 
     LOCAL PROCEDURE GetFilterToExcludeTopTenCustomers@11() : Text;
     VAR
-      Customer@1002 : Record 18;
+      TopCustomersBySalesBuffer@1002 : Record 1328;
       CustomerCounter@1001 : Integer;
       FilterToExcludeTopTenCustomers@1000 : Text;
     BEGIN
       CustomerCounter := 1;
-      Customer.CALCFIELDS("Sales (LCY)");
-      Customer.SETCURRENTKEY("Sales (LCY)");
-      Customer.ASCENDING(FALSE);
-      WITH Customer DO BEGIN
-        IF FIND('-') THEN
-          REPEAT
-            IF CustomerCounter = 1 THEN
-              FilterToExcludeTopTenCustomers := STRSUBSTNO('<>%1',"No.")
-            ELSE
-              FilterToExcludeTopTenCustomers += STRSUBSTNO('&<>%1',"No.");
-            CustomerCounter := CustomerCounter + 1;
-          UNTIL (NEXT = 0) OR (CustomerCounter = 11);
-      END;
+      IF TopCustomersBySalesBuffer.FINDSET THEN
+        REPEAT
+          IF CustomerCounter = 1 THEN
+            FilterToExcludeTopTenCustomers := STRSUBSTNO('<>%1',TopCustomersBySalesBuffer.CustomerNo)
+          ELSE
+            FilterToExcludeTopTenCustomers += STRSUBSTNO('&<>%1',TopCustomersBySalesBuffer.CustomerNo);
+          CustomerCounter += 1;
+        UNTIL (TopCustomersBySalesBuffer.NEXT = 0) OR (CustomerCounter = 11);
       EXIT(FilterToExcludeTopTenCustomers);
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1002 : Codeunit 4;
+      ClientTypeManagement@1002 : Codeunit 4030;
       SyncModeOption@1004 : 'Full,Delta';
       ChangeType@1001 : 'Created,Updated,Deleted,Missed';
       SubscriptionRefreshTasksTxt@1000 : TextConst '@@@={Locked};DEU=Scheduled %1 future tasks to keep graph subscriptions up to date.;ENU=Scheduled %1 future tasks to keep graph subscriptions up to date.';
@@ -188,12 +188,13 @@
     LOCAL PROCEDURE CanRefreshSubscriptions@23() : Boolean;
     VAR
       ScheduledTask@1000 : Record 2000000175;
+      ClientTypeManagement@1001 : Codeunit 4030;
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Background THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Background THEN
         EXIT(FALSE);
 
       // Always allow this for UI sessions
-      IF CURRENTCLIENTTYPE IN [CLIENTTYPE::Phone,CLIENTTYPE::Tablet,CLIENTTYPE::Web,CLIENTTYPE::Windows] THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Phone,CLIENTTYPE::Tablet,CLIENTTYPE::Web,CLIENTTYPE::Windows] THEN
         EXIT(TRUE);
 
       ScheduledTask.SETRANGE(Company,COMPANYNAME);

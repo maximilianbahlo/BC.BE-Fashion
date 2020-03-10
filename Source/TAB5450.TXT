@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -478,14 +478,14 @@
       RecordRef.SETTABLE(Rec);
     END;
 
-    PROCEDURE GetXrmId@50(VAR XrmID@1003 : GUID) : Boolean;
+    PROCEDURE GetXrmId@50(VAR XrmIDParam@1003 : GUID) : Boolean;
     VAR
       JSONManagement@1004 : Codeunit 5459;
       JsonObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       XrmIDJSonString@1001 : Text;
       XrmIDValue@1000 : Text;
     BEGIN
-      CLEAR(XrmID);
+      CLEAR(XrmIDParam);
 
       XrmIDJSonString := GetBlobString(FIELDNO(XrmId));
       IF XrmIDJSonString = '' THEN
@@ -494,7 +494,7 @@
       JSONManagement.InitializeObject(XrmIDJSonString);
       JSONManagement.GetJSONObject(JsonObject);
       JSONManagement.GetStringPropertyValueFromJObjectByName(JsonObject,'Value',XrmIDValue);
-      EXIT(EVALUATE(XrmID,XrmIDValue));
+      EXIT(EVALUATE(XrmIDParam,XrmIDValue));
     END;
 
     [External]

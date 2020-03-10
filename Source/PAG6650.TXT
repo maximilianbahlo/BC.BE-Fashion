@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -123,36 +123,8 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(6650),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 14.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Return Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-                               END;
-                                }
       { 48      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -264,7 +236,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Buy-from County" }
+                SourceExpr="Buy-from County";
+                Editable=FALSE }
 
     { 9   ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -279,7 +252,8 @@
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Buy-from Country/Region Code" }
+                SourceExpr="Buy-from Country/Region Code";
+                Editable=FALSE }
 
     { 59  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -421,7 +395,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Pay-to County" }
+                SourceExpr="Pay-to County";
+                Editable=FALSE }
 
     { 17  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -436,7 +411,8 @@
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Pay-to Country/Region Code" }
+                SourceExpr="Pay-to Country/Region Code";
+                Editable=FALSE }
 
     { 32  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -589,11 +565,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -617,9 +595,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

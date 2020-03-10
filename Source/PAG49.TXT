@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,8 @@
     SourceTableView=WHERE(Document Type=FILTER(Quote));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Genehmigung anfordern;
-                                ENU=New,Process,Report,Approve,Request Approval];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Genehmigung anfordern,Drucken/Senden,Angebot,Freigeben,Navigieren;
+                                ENU=New,Process,Report,Approve,Request Approval,Print/Send,Quote,Release,Navigate];
     OnInit=BEGIN
              ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled;
            END;
@@ -65,26 +65,6 @@
                       CaptionML=[DEU=A&nfrage;
                                  ENU=&Quote];
                       Image=Quote }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 61      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -94,8 +74,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  CalcInvDiscForHeader;
                                  COMMIT;
@@ -112,10 +93,10 @@
                       ApplicationArea=#Suite;
                       RunObject=Page 26;
                       RunPageLink=No.=FIELD(Buy-from Vendor No.);
-                      Promoted=No;
+                      Promoted=Yes;
                       Enabled="Buy-from Vendor No." <> '';
-                      PromotedIsBig=No;
-                      Image=Vendor }
+                      Image=Vendor;
+                      PromotedCategory=Category9 }
       { 63      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -126,7 +107,9 @@
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category7 }
       { 111     ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -135,8 +118,11 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Enabled="No." <> '';
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
@@ -150,7 +136,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  WorkflowsEntriesBuffer@1001 : Record 832;
                                BEGIN
@@ -165,10 +153,8 @@
                                  ENU=Add a file as an attachment. You can attach images as well as documents.];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Attach;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1001 : Page 1173;
                                  RecRef@1000 : RecordRef;
@@ -195,6 +181,7 @@
                       PromotedIsBig=Yes;
                       Image=Approve;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -213,6 +200,7 @@
                       PromotedIsBig=Yes;
                       Image=Reject;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -230,6 +218,7 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=Delegate;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -247,13 +236,17 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=ViewComments;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
                                  ApprovalsMgmt.GetApprovalComment(Rec);
                                END;
                                 }
-      { 70      ;1   ;Action    ;
+      { 92      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print] }
+      { 70      ;2   ;Action    ;
                       Name=Print;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -263,7 +256,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  LinesInstructionMgt@1000 : Codeunit 1320;
                                BEGIN
@@ -271,6 +264,25 @@
                                    LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
 
                                  DocPrint.PrintPurchHeader(Rec);
+                               END;
+                                }
+      { 93      ;2   ;Action    ;
+                      Name=Send;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Senden;
+                                 ENU=Send];
+                      ToolTipML=[DEU=Senden Sie den Beleg dem Sendeprofil des Kreditors entsprechend, z. B. als E-Mail-Anhang. Das Fenster "Beleg senden an" wird zuerst geöffnet, damit Sie ein Sendeprofil bestätigen oder auswählen können.;
+                                 ENU=Prepare to send the document according to the vendor's sending profile, such as attached to an email. The Send document to window opens first so you can confirm or select a sending profile.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchaseHeader@1000 : Record 38;
+                               BEGIN
+                                 PurchaseHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(PurchaseHeader);
+                                 PurchaseHeader.SendRecords;
                                END;
                                 }
       { 3       ;1   ;ActionGroup;
@@ -287,8 +299,10 @@
                                  ENU=Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ReleaseDoc;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ReleasePurchDoc@1000 : Codeunit 415;
                                BEGIN
@@ -305,7 +319,8 @@
                       Promoted=Yes;
                       Enabled=Status <> Status::Open;
                       Image=ReOpen;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ReleasePurchDoc@1001 : Codeunit 415;
                                BEGIN
@@ -422,7 +437,7 @@
                       ToolTipML=[DEU=Erstellt einen eingehenden Beleg aus einer Datei, die Sie auf dem Datenträger auswählen. Die Datei wird an den eingehenden Belegdatensatz angehängt.;
                                  ENU=Create an incoming document from a file that you select from the disk. The file will be attached to the incoming document record.];
                       ApplicationArea=#Suite;
-                      Enabled=CreateIncomingDocumentEnabled;
+                      Enabled=("Incoming Document Entry No." = 0) AND ("No." <> '');
                       Image=Attach;
                       OnAction=VAR
                                  IncomingDocumentAttachment@1000 : Record 133;
@@ -463,7 +478,6 @@
                       PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
                                BEGIN
@@ -480,10 +494,8 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Enabled=CanCancelApprovalForRecord;
-                      PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
                                BEGIN
@@ -502,6 +514,7 @@
                                  ENU=Convert the purchase quote to a purchase order.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=MakeOrder;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -577,7 +590,8 @@
                            ENU=Specifies the address of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from Address";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 74  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -586,7 +600,8 @@
                            ENU=Specifies an additional part of the address of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from Address 2";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 79  ;3   ;Group     ;
                 Visible=IsBuyFromCountyVisible;
@@ -597,7 +612,8 @@
                            ENU=County];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from County";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 77  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -606,7 +622,8 @@
                            ENU=Specifies the post code of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from Post Code";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 76  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -615,7 +632,8 @@
                            ENU=Specifies the city of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from City";
-                Importance=Additional }
+                Importance=Additional;
+                QuickEntry=FALSE }
 
     { 78  ;3   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -626,7 +644,8 @@
                 OnValidate=BEGIN
                              IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 139 ;3   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
@@ -766,16 +785,12 @@
                              PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
-                OnAssistEdit=VAR
-                               DocumentTotals@1000 : Codeunit 57;
-                             BEGIN
+                OnAssistEdit=BEGIN
                                CLEAR(ChangeExchangeRate);
                                ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",WORKDATE);
                                IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
                                  VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
-                                 CurrPage.SAVERECORD;
-                                 DocumentTotals.PurchaseRedistributeInvoiceDiscountAmountsOnDocument(Rec);
-                                 CurrPage.UPDATE(FALSE);
+                                 SaveInvoiceDiscountAmount;
                                END;
                                CLEAR(ChangeExchangeRate);
                              END;
@@ -957,7 +972,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Address";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 44  ;5   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -967,7 +983,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Address 2";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 90  ;5   ;Group     ;
                 Visible=IsShipToCountyVisible;
@@ -981,7 +998,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to County";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 94  ;5   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
@@ -991,7 +1009,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Post Code";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 46  ;5   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -1001,7 +1020,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to City";
                 Importance=Additional;
-                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
+                Editable=ShipToOptions = ShipToOptions::"Custom Address";
+                QuickEntry=FALSE }
 
     { 88  ;5   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -1013,7 +1033,8 @@
                 OnValidate=BEGIN
                              IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 48  ;5   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -1073,7 +1094,8 @@
                 SourceExpr="Pay-to Address";
                 Importance=Additional;
                 Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                QuickEntry=FALSE }
 
     { 26  ;4   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -1084,7 +1106,8 @@
                 SourceExpr="Pay-to Address 2";
                 Importance=Additional;
                 Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                QuickEntry=FALSE }
 
     { 84  ;4   ;Group     ;
                 Visible=IsPayToCountyVisible;
@@ -1099,7 +1122,8 @@
                 SourceExpr="Pay-to County";
                 Importance=Additional;
                 Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                QuickEntry=FALSE }
 
     { 82  ;4   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
@@ -1110,7 +1134,8 @@
                 SourceExpr="Pay-to Post Code";
                 Importance=Additional;
                 Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                QuickEntry=FALSE }
 
     { 28  ;4   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -1121,7 +1146,8 @@
                 SourceExpr="Pay-to City";
                 Importance=Additional;
                 Enabled="Buy-from Vendor No." <> "Pay-to Vendor No.";
-                Editable="Buy-from Vendor No." <> "Pay-to Vendor No." }
+                Editable="Buy-from Vendor No." <> "Pay-to Vendor No.";
+                QuickEntry=FALSE }
 
     { 83  ;4   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -1134,7 +1160,8 @@
                 OnValidate=BEGIN
                              IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 141 ;4   ;Field     ;
                 CaptionML=[DEU=Kontaktnr.;
@@ -1270,11 +1297,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -1298,7 +1327,6 @@
       OpenApprovalEntriesExist@1011 : Boolean;
       ShowWorkflowStatus@1007 : Boolean;
       CanCancelApprovalForRecord@1009 : Boolean;
-      CreateIncomingDocumentEnabled@1010 : Boolean;
       ShowShippingOptionsWithLocation@1015 : Boolean;
       IsBuyFromCountyVisible@1017 : Boolean;
       IsPayToCountyVisible@1018 : Boolean;
@@ -1314,6 +1342,15 @@
     LOCAL PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
       CurrPage.PurchLines.PAGE.ApproveCalcInvDisc;
+    END;
+
+    LOCAL PROCEDURE SaveInvoiceDiscountAmount@14();
+    VAR
+      DocumentTotals@1000 : Codeunit 57;
+    BEGIN
+      CurrPage.SAVERECORD;
+      DocumentTotals.PurchaseRedistributeInvoiceDiscountAmountsOnDocument(Rec);
+      CurrPage.UPDATE(FALSE);
     END;
 
     LOCAL PROCEDURE PurchaserCodeOnAfterValidate@19046120();
@@ -1352,7 +1389,6 @@
       OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
       HasIncomingDocument := "Incoming Document Entry No." <> 0;
-      CreateIncomingDocumentEnabled := (NOT HasIncomingDocument) AND ("No." <> '')
     END;
 
     LOCAL PROCEDURE ValidateShippingOption@8();
@@ -1383,16 +1419,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

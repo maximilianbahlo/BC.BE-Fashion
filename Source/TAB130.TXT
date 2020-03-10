@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
     { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                                                               ENU=Created Date-Time];
@@ -128,16 +128,22 @@
     { 19  ;   ;URL1                ;Text250       ;CaptionML=[DEU=URL1;
                                                               ENU=URL1];
                                                    Editable=No }
-    { 20  ;   ;URL2                ;Text250       ;CaptionML=[DEU=URL2;
+    { 20  ;   ;URL2                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Unecessary field after increasing max text length of URL1 to 1024;
+                                                   CaptionML=[DEU=URL2;
                                                               ENU=URL2];
                                                    Editable=No }
-    { 21  ;   ;URL3                ;Text250       ;CaptionML=[DEU=URL3;
+    { 21  ;   ;URL3                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Unecessary field after increasing max text length of URL1 to 1024;
+                                                   CaptionML=[DEU=URL3;
                                                               ENU=URL3];
                                                    Editable=No }
-    { 22  ;   ;URL4                ;Text250       ;CaptionML=[DEU=URL4;
+    { 22  ;   ;URL4                ;Text250       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Unecessary field after increasing max text length of URL1 to 1024;
+                                                   CaptionML=[DEU=URL4;
                                                               ENU=URL4];
                                                    Editable=No }
-    { 23  ;   ;Vendor Name         ;Text50        ;CaptionML=[DEU=Kreditorenname;
+    { 23  ;   ;Vendor Name         ;Text100       ;CaptionML=[DEU=Kreditorenname;
                                                               ENU=Vendor Name] }
     { 24  ;   ;Vendor VAT Registration No.;Text30 ;CaptionML=[DEU=USt-IdNr. Kreditor;
                                                               ENU=Vendor VAT Registration No.] }
@@ -186,7 +192,8 @@
                                                    OptionCaptionML=[DEU=" ,Fehler,Warnung";
                                                                     ENU=" ,Error,Warning"];
                                                    OptionString=[ ,Error,Warning] }
-    { 42  ;   ;Vendor Id           ;GUID          ;CaptionML=[DEU=Kreditoren-ID;
+    { 42  ;   ;Vendor Id           ;GUID          ;TableRelation=Vendor.Id;
+                                                   CaptionML=[DEU=Kreditoren-ID;
                                                               ENU=Vendor Id] }
     { 50  ;   ;Currency Code       ;Code10        ;OnValidate=VAR
                                                                 GeneralLedgerSetup@1000 : Record 98;
@@ -254,6 +261,9 @@
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Status                                   }
     {    ;Document No.,Posting Date                }
+    {    ;OCR Status                               }
+    {    ;Vendor No.                               }
+    {    ;Processed                                }
   }
   FIELDGROUPS
   {
@@ -323,6 +333,7 @@
         URL4 := COPYSTR(URL,751,250);
     END;
 
+    [Internal]
     PROCEDURE Release@3();
     VAR
       ReleaseIncomingDocument@1000 : Codeunit 132;
@@ -350,7 +361,7 @@
     VAR
       RelatedRecord@1000 : Variant;
     BEGIN
-      IF GetNAVRecord(RelatedRecord) THEN
+      IF GetRecord(RelatedRecord) THEN
         ERROR(DocAlreadyCreatedErr);
 
       CreateWithDataExchange("Document Type"::" ")
@@ -371,7 +382,7 @@
       RecordRef@1000 : RecordRef;
     BEGIN
       CreateWithDataExchange("Document Type"::" ");
-      GetNAVRecord(Variant);
+      GetRecord(Variant);
       RecordRef.GETTABLE(Variant);
       IF RecordRef.NUMBER <> DATABASE::"Purchase Header" THEN
         EXIT;
@@ -439,12 +450,13 @@
         MESSAGE(DocCreatedMsg,FORMAT("Document Type"),"Document No.");
     END;
 
+    [External]
     PROCEDURE CreateManually@271();
     VAR
       RelatedRecord@1002 : Variant;
       DocumentTypeOption@1000 : Integer;
     BEGIN
-      IF GetNAVRecord(RelatedRecord) THEN
+      IF GetRecord(RelatedRecord) THEN
         ERROR(DocAlreadyCreatedErr);
 
       DocumentTypeOption :=
@@ -470,6 +482,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateGenJnlLine@5();
     VAR
       GenJnlLine@1000 : Record 81;
@@ -512,9 +525,10 @@
       IF GetURL <> '' THEN
         GenJnlLine.ADDLINK(GetURL,Description);
 
-      ShowNAVRecord;
+      ShowRecord;
     END;
 
+    [External]
     PROCEDURE CreatePurchInvoice@6();
     BEGIN
       IF "Document Type" <> "Document Type"::"Purchase Invoice" THEN
@@ -524,6 +538,7 @@
       CreatePurchDoc(DocumentType::Invoice);
     END;
 
+    [External]
     PROCEDURE CreatePurchCreditMemo@7();
     BEGIN
       IF "Document Type" <> "Document Type"::"Purchase Credit Memo" THEN
@@ -533,6 +548,7 @@
       CreatePurchDoc(DocumentType::"Credit Memo");
     END;
 
+    [External]
     PROCEDURE CreateSalesInvoice@8();
     BEGIN
       IF "Document Type" <> "Document Type"::"Sales Invoice" THEN
@@ -542,6 +558,7 @@
       CreateSalesDoc(DocumentType::Invoice);
     END;
 
+    [External]
     PROCEDURE CreateSalesCreditMemo@9();
     BEGIN
       IF "Document Type" <> "Document Type"::"Sales Credit Memo" THEN
@@ -551,13 +568,13 @@
       CreateSalesDoc(DocumentType::"Credit Memo");
     END;
 
-    [External]
+    [Internal]
     PROCEDURE CreateGeneralJournalLineWithDataExchange@45();
     VAR
       ErrorMessage@1002 : Record 700;
       RelatedRecord@1000 : Variant;
     BEGIN
-      IF GetNAVRecord(RelatedRecord) THEN
+      IF GetRecord(RelatedRecord) THEN
         ERROR(DocAlreadyCreatedErr);
 
       CreateWithDataExchange("Document Type"::Journal);
@@ -569,6 +586,7 @@
         OnAfterCreateGenJnlLineFromIncomingDocFail(Rec);
     END;
 
+    [Internal]
     PROCEDURE TryCreateGeneralJournalLineWithDataExchange@272();
     BEGIN
       CreateGeneralJournalLineWithDataExchange
@@ -609,7 +627,7 @@
       RelatedRecordFieldRef@1001 : FieldRef;
       RelatedRecord@1000 : Variant;
     BEGIN
-      IF NOT GetUnpostedNAVRecord(RelatedRecord) THEN
+      IF NOT GetUnpostedRecord(RelatedRecord) THEN
         EXIT;
       RelatedRecordRecordRef.GETTABLE(RelatedRecord);
       DataTypeManagement.FindFieldByName(
@@ -630,6 +648,7 @@
       EXIT("Entry No.");
     END;
 
+    [Internal]
     PROCEDURE CreateIncomingDocumentFromServerFile@40(FileName@1000 : Text;FilePath@1001 : Text);
     VAR
       IncomingDocument@1006 : Record 130;
@@ -750,7 +769,7 @@
       "Posted Date-Time" := CURRENTDATETIME;
       "Document No." := DocNo;
       "Posting Date" := PostingDate;
-      IF FindPostedNAVRecord(RelatedRecord) THEN BEGIN
+      IF FindPostedRecord(RelatedRecord) THEN BEGIN
         RelatedRecordRef.GETTABLE(RelatedRecord);
         "Related Record ID" := RelatedRecordRef.RECORDID;
       END;
@@ -843,7 +862,7 @@
       TestReadyForProcessing;
       SalesHeader.SETRANGE("Incoming Document Entry No.","Entry No.");
       IF NOT SalesHeader.ISEMPTY THEN BEGIN
-        ShowNAVRecord;
+        ShowRecord;
         EXIT;
       END;
       SalesHeader.RESET;
@@ -863,7 +882,7 @@
       "Document No." := SalesHeader."No.";
       MODIFY(TRUE);
       COMMIT;
-      ShowNAVRecord;
+      ShowRecord;
     END;
 
     LOCAL PROCEDURE CreatePurchDoc@15(DocType@1000 : Option);
@@ -873,7 +892,7 @@
       TestReadyForProcessing;
       PurchHeader.SETRANGE("Incoming Document Entry No.","Entry No.");
       IF NOT PurchHeader.ISEMPTY THEN BEGIN
-        ShowNAVRecord;
+        ShowRecord;
         EXIT;
       END;
       PurchHeader.RESET;
@@ -893,9 +912,10 @@
       "Document No." := PurchHeader."No.";
       MODIFY(TRUE);
       COMMIT;
-      ShowNAVRecord;
+      ShowRecord;
     END;
 
+    [External]
     PROCEDURE SetGenJournalLine@17(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       IF GenJnlLine."Incoming Document Entry No." = 0 THEN
@@ -909,6 +929,7 @@
         GenJnlLine.ADDLINK(GetURL,Description);
     END;
 
+    [External]
     PROCEDURE SetSalesDoc@19(VAR SalesHeader@1000 : Record 36);
     BEGIN
       IF SalesHeader."Incoming Document Entry No." = 0 THEN
@@ -927,6 +948,7 @@
         SalesHeader.ADDLINK(GetURL,Description);
     END;
 
+    [External]
     PROCEDURE SetPurchDoc@23(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       IF PurchaseHeader."Incoming Document Entry No." = 0 THEN
@@ -959,6 +981,7 @@
       EXIT(NOT RecordLink.ISEMPTY);
     END;
 
+    [Internal]
     PROCEDURE HyperlinkToDocument@20(DocumentNo@1000 : Code[20];PostingDate@1001 : Date);
     VAR
       IncomingDocumentAttachment@1002 : Record 133;
@@ -1017,6 +1040,7 @@
       IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.")
     END;
 
+    [Internal]
     PROCEDURE AddXmlAttachmentFromXmlText@42(VAR IncomingDocumentAttachment@1002 : Record 133;OrgFileName@1000 : Text;XmlText@1001 : Text);
     VAR
       FileManagement@1004 : Codeunit 419;
@@ -1040,6 +1064,7 @@
         IncomingDocumentAttachment.OnAttachBinaryFile;
     END;
 
+    [External]
     PROCEDURE AddAttachmentFromStream@43(VAR IncomingDocumentAttachment@1002 : Record 133;OrgFileName@1000 : Text;FileExtension@1006 : Text;VAR InStr@1001 : InStream);
     VAR
       FileManagement@1004 : Codeunit 419;
@@ -1062,6 +1087,7 @@
       IncomingDocumentAttachment.INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE AddAttachmentFromServerFile@44(FileName@1000 : Text;FilePath@1001 : Text);
     VAR
       IncomingDocumentAttachment@1005 : Record 133;
@@ -1205,6 +1231,7 @@
       IncomingDocument."Document Type" := GetPostedDocType(PostingDate,DocumentNo,IsPosted);
     END;
 
+    [Internal]
     PROCEDURE SendToJobQueue@55(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1213,6 +1240,7 @@
       SendIncomingDocumentToOCR.SendToJobQueue(Rec);
     END;
 
+    [Internal]
     PROCEDURE ResetOriginalOCRData@46();
     VAR
       OCRServiceMgt@1000 : Codeunit 1294;
@@ -1222,6 +1250,7 @@
       OCRServiceMgt.UpdateIncomingDocWithOCRData(Rec,OriginalXMLRootNode);
     END;
 
+    [Internal]
     PROCEDURE UploadCorrectedOCRData@49() : Boolean;
     VAR
       OCRServiceMgt@1000 : Codeunit 1294;
@@ -1250,6 +1279,7 @@
       SendIncomingDocumentToOCR.RemoveFromJobQueue(Rec);
     END;
 
+    [Internal]
     PROCEDURE SendToOCR@31(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1266,6 +1296,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE RetrieveFromOCR@37(ShowMessages@1001 : Boolean);
     VAR
       SendIncomingDocumentToOCR@1000 : Codeunit 133;
@@ -1340,28 +1371,29 @@
       EXIT('');
     END;
 
-    PROCEDURE ShowNAVRecord@80();
+    [External]
+    PROCEDURE ShowRecord@80();
     VAR
       PageManagement@1000 : Codeunit 700;
       DataTypeManagement@1003 : Codeunit 701;
       RecRef@1002 : RecordRef;
       RelatedRecord@1001 : Variant;
     BEGIN
-      IF GetNAVRecord(RelatedRecord) THEN BEGIN
+      IF GetRecord(RelatedRecord) THEN BEGIN
         DataTypeManagement.GetRecordRef(RelatedRecord,RecRef);
         PageManagement.PageRun(RecRef);
       END;
     END;
 
     [External]
-    PROCEDURE GetNAVRecord@59(VAR RelatedRecord@1001 : Variant) : Boolean;
+    PROCEDURE GetRecord@59(VAR RelatedRecord@1001 : Variant) : Boolean;
     BEGIN
       IF Posted THEN
-        EXIT(GetPostedNAVRecord(RelatedRecord));
-      EXIT(GetUnpostedNAVRecord(RelatedRecord));
+        EXIT(GetPostedRecord(RelatedRecord));
+      EXIT(GetUnpostedRecord(RelatedRecord));
     END;
 
-    LOCAL PROCEDURE GetPostedNAVRecord@53(VAR RelatedRecord@1000 : Variant) : Boolean;
+    LOCAL PROCEDURE GetPostedRecord@53(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
       RelatedRecordRef@1001 : RecordRef;
     BEGIN
@@ -1369,16 +1401,17 @@
         RelatedRecord := RelatedRecordRef;
         EXIT(TRUE);
       END;
-      EXIT(FindPostedNAVRecord(RelatedRecord));
+      EXIT(FindPostedRecord(RelatedRecord));
     END;
 
-    LOCAL PROCEDURE FindPostedNAVRecord@96(VAR RelatedRecord@1000 : Variant) : Boolean;
+    LOCAL PROCEDURE FindPostedRecord@96(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
       SalesInvoiceHeader@1004 : Record 112;
       SalesCrMemoHeader@1005 : Record 114;
       PurchInvHeader@1003 : Record 122;
       PurchCrMemoHdr@1006 : Record 124;
       GLEntry@1002 : Record 17;
+      RecordFound@1001 : Boolean;
     BEGIN
       CASE "Document Type" OF
         "Document Type"::Journal:
@@ -1412,10 +1445,12 @@
             EXIT(TRUE);
           END;
       END;
-      EXIT(FALSE);
+      RecordFound := FALSE;
+      OnAfterFindPostedRecord(RelatedRecord,RecordFound);
+      EXIT(RecordFound);
     END;
 
-    LOCAL PROCEDURE GetUnpostedNAVRecord@54(VAR RelatedRecord@1000 : Variant) : Boolean;
+    LOCAL PROCEDURE GetUnpostedRecord@54(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
       RelatedRecordRef@1001 : RecordRef;
     BEGIN
@@ -1423,14 +1458,15 @@
         RelatedRecord := RelatedRecordRef;
         EXIT(TRUE);
       END;
-      EXIT(FindUnpostedNAVRecord(RelatedRecord));
+      EXIT(FindUnpostedRecord(RelatedRecord));
     END;
 
-    LOCAL PROCEDURE FindUnpostedNAVRecord@95(VAR RelatedRecord@1000 : Variant) : Boolean;
+    LOCAL PROCEDURE FindUnpostedRecord@95(VAR RelatedRecord@1000 : Variant) : Boolean;
     VAR
       SalesHeader@1005 : Record 36;
       PurchaseHeader@1004 : Record 38;
       GenJournalLine@1003 : Record 81;
+      RecordFound@1001 : Boolean;
     BEGIN
       CASE "Document Type" OF
         "Document Type"::Journal:
@@ -1462,7 +1498,9 @@
             END;
           END;
       END;
-      EXIT(FALSE)
+      RecordFound := FALSE;
+      OnAfterFindUnpostedRecord(RelatedRecord,RecordFound);
+      EXIT(RecordFound);
     END;
 
     LOCAL PROCEDURE GetRelatedRecord@92(VAR RelatedRecordRef@1000 : RecordRef) : Boolean;
@@ -1500,7 +1538,7 @@
           EXIT;
 
         IF CONFIRM(DeleteRecordQst) THEN
-          IF GetNAVRecord(NavRecordVariant) THEN BEGIN
+          IF GetRecord(NavRecordVariant) THEN BEGIN
             RecRef.GETTABLE(NavRecordVariant);
             RecRef.DELETE(TRUE);
             EXIT;
@@ -1511,6 +1549,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateFromAttachment@52();
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -1548,7 +1587,7 @@
       RecRef@1000 : RecordRef;
       VariantRecord@1002 : Variant;
     BEGIN
-      IF GetNAVRecord(VariantRecord) AND DataTypeManagement.GetRecordRef(VariantRecord,RecRef) THEN
+      IF GetRecord(VariantRecord) AND DataTypeManagement.GetRecordRef(VariantRecord,RecRef) THEN
         EXIT(GetRelatedRecordCaption(RecRef));
       EXIT('');
     END;
@@ -1589,7 +1628,8 @@
         ELSE
           RecCaption := STRSUBSTNO('%1 - %2',RelatedRecordRef.CAPTION,GetRecordCaption(RelatedRecordRef));
       END;
-      EXIT(RecCaption)
+      OnAfterGetRelatedRecordCaption(RelatedRecordRef,RecCaption);
+      EXIT(RecCaption);
     END;
 
     LOCAL PROCEDURE GetRecordCaption@81(VAR RecRef@1005 : RecordRef) : Text;
@@ -1629,6 +1669,7 @@
       EXIT(FileName);
     END;
 
+    [Internal]
     PROCEDURE MainAttachmentDrillDown@47();
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1642,11 +1683,13 @@
       IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [Internal]
     PROCEDURE ReplaceOrInsertMainAttachment@71();
     BEGIN
       ReplaceMainAttachment('');
     END;
 
+    [Internal]
     PROCEDURE ReplaceMainAttachment@69(FilePath@1001 : Text);
     VAR
       MainIncomingDocumentAttachment@1002 : Record 133;
@@ -1677,6 +1720,7 @@
       ImportAttachmentIncDoc.ImportAttachment(NewIncomingDocumentAttachment,FilePath);
     END;
 
+    [Internal]
     PROCEDURE ShowMainAttachment@70();
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -1685,6 +1729,7 @@
         IncomingDocumentAttachment.Export('',TRUE);
     END;
 
+    [Internal]
     PROCEDURE OCRResultDrillDown@58();
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1771,19 +1816,16 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnCheckIncomingDocReleaseRestrictions@63();
     BEGIN
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnCheckIncomingDocCreateDocRestrictions@64();
     BEGIN
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnCheckIncomingDocSetForOCRRestrictions@65();
     BEGIN
     END;
@@ -1806,6 +1848,7 @@
       EXIT(OCRServiceSetup.Enabled);
     END;
 
+    [External]
     PROCEDURE IsADocumentAttached@75() : Boolean;
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -1848,7 +1891,22 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateDocumentFields@98(VAR IncomingDocument@1000 : Record 130;DocExists@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterFindPostedRecord@104(VAR RelatedRecord@1001 : Variant;VAR RecordFound@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindUnpostedRecord@102(VAR RelatedRecord@1000 : Variant;VAR RecordFound@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRelatedRecordCaption@106(VAR RelatedRecordRef@1000 : RecordRef;VAR RecCaption@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateDocumentFields@98(VAR IncomingDocument@1000 : Record 130;VAR DocExists@1001 : Boolean);
     BEGIN
     END;
 

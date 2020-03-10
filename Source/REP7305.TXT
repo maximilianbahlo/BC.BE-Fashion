@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,8 @@
                      END
                    END ELSE
                      ERROR(Text003);
+
+                   OnAfterPostReport(FirstActivityNo,LastActivityNo);
                  END;
 
   }
@@ -503,6 +505,8 @@
                    GetLocation(Location,GetHeaderLocationCode);
                    IF Location."Use ADCS" THEN
                      DoNotFillQtytoHandle := TRUE;
+
+                   OnAfterOpenPage(Location);
                  END;
 
     }
@@ -862,6 +866,16 @@
         WhseDoc::Assembly:
           EXIT(AssemblyHeader."Location Code");
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterOpenPage@16(VAR Location@1000 : Record 14);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostReport@17(FirstActivityNo@1000 : Code[20];LastActivityNo@1001 : Code[20]);
+    BEGIN
     END;
 
     [Integration]

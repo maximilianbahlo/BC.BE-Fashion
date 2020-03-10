@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTable=Table5405;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Fertigungsauftrag;
+                                ENU=New,Process,Report,Prod. Order];
     OnOpenPage=BEGIN
                  BuildForm;
                END;
@@ -37,7 +39,9 @@
                       ToolTipML=[DEU=Zeigt die Artikelposten des Artikels im Beleg oder der Buchungsblattzeile an.;
                                  ENU=View the item ledger entries of the item on the document or journal line.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=ItemLedger;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ItemLedgEntry@1000 : Record 32;
                                BEGIN
@@ -57,7 +61,9 @@
                       ToolTipML=[DEU=Zeigt die Kapazitätsposten des betreffenden Fertigungsauftrags an. Die Kapazität wird entweder als Zeit (Laufzeit, Stillstandzeit oder Rüstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
                                  ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=CapacityLedger;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  CapLedgEntry@1000 : Record 5832;
                                BEGIN
@@ -77,7 +83,9 @@
                       ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
                                  ENU=View the value entries of the item on the document or journal line.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=ValueLedger;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ValueEntry@1000 : Record 5802;
                                BEGIN
@@ -100,7 +108,9 @@
                       RunObject=Page 99000838;
                       RunPageLink=Status=FIELD(Status),
                                   Prod. Order No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 54      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -109,7 +119,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
@@ -128,7 +140,7 @@
                                   Date Filter=FIELD(Date Filter);
                       Promoted=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 40      ;1   ;ActionGroup;
@@ -142,7 +154,10 @@
                       ToolTipML=[DEU=Den Status des Fertigungsauftrags ändern, z. B. "Freigegeben".;
                                  ENU=Change the production order to another status, such as Released.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ChangeStatus;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  ProdOrderStatusMgt@1004 : Codeunit 5407;
                                  ChangeStatusForm@1000 : Page 99000882;
@@ -303,11 +318,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -124,8 +124,6 @@
                SourceExpr=FORMAT(RepPeriodTo) }
 
     { 1000000004;1;Column;PaketNr            ;
-               OptionCaptionML=[DEU=Paketnr.;
-                                ENU=Package No.];
                SourceExpr=PaketNr }
 
     { 1140000;1;Column  ;NoOfRecs            ;

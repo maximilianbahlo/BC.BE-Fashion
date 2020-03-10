@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -160,6 +160,7 @@
                                   TableID@1001 : ARRAY [10] OF Integer;
                                   No@1000 : ARRAY [10] OF Code[20];
                                   WrongEntryTypeComb@1003 : Boolean;
+                                  TempErrorText@1005 : Text[250];
                                 BEGIN
                                   WITH TempInvtPostToGLTestBuf DO BEGIN
                                     IF Number = 1 THEN
@@ -187,7 +188,8 @@
                                               Text012,GetAccountName,GenPostSetup.TABLECAPTION,"Gen. Bus. Posting Group","Gen. Prod. Posting Group"));
                                       END;
 
-                                      UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                      IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                        AddError(TempErrorText);
 
                                       IF "Account No." <> '' THEN
                                         CheckGLAcc(TempInvtPostToGLTestBuf);
@@ -399,7 +401,7 @@
       PostMethod@1137 : 'per Posting Group,per Entry';
       DocNo@1001 : Code[20];
       ValueEntryFilter@1085 : Text;
-      AccName@1101 : Text[50];
+      AccName@1101 : Text[100];
       ErrorText@1021 : ARRAY [50] OF Text[250];
       DimText@1020 : Text[120];
       OldDimText@1019 : Text[75];
@@ -587,6 +589,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@7(NewPostMethod@1000 : Option;NewDocNo@1002 : Code[20];NewShowDim@1004 : Boolean;NewShowOnlyWarnings@1005 : Boolean);
     BEGIN
       PostMethod := NewPostMethod;

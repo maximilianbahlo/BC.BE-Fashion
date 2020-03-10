@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       O365SalesCue@1006 : Record 9069;
       GLSetup@1004 : Record 98;
       AccountingPeriod@1005 : Record 50;
+      AutoFormatManagement@1002 : Codeunit 45;
       Month@1001 : Integer;
       TotalMonthsInCurrentFY@1003 : Integer;
     BEGIN
@@ -42,7 +43,8 @@
         TempNameValueBuffer.INIT;
         TempNameValueBuffer.ID := Month;
         TempNameValueBuffer.Name := FORMAT(CALCDATE(STRSUBSTNO('<%1M>',Month - 1),AccountingPeriod."Starting Date"),0,'<Month Text>');
-        TempNameValueBuffer.Value := GLSetup.GetCurrencySymbol + ' ' + FORMAT(O365SalesCue."Invoiced CM");
+        TempNameValueBuffer.Value := GLSetup.GetCurrencySymbol + ' ' +
+          FORMAT(O365SalesCue."Invoiced CM",0,AutoFormatManagement.AutoFormatTranslate(1,GLSetup.GetCurrencyCode('')));
         TempNameValueBuffer.INSERT;
       END;
     END;
@@ -92,7 +94,7 @@
       UNTIL CurrentMonth <> Month + 1;
     END;
 
-    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
+    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
     VAR
       TempBusinessChartBuffer@1000 : TEMPORARY Record 485;
       GLSetup@1007 : Record 98;

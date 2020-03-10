@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,12 +28,22 @@
       ValueStringToLongErr@1010 : TextConst '@@@="%1 field Value; %2 the length of the string";DEU=%1 darf nicht länger sein als %2.;ENU=%1 must not be longer than %2.';
       rdfaboutTok@1011 : TextConst '@@@={Locked};DEU=rdf:about;ENU=rdf:about';
 
-    [External]
+    [Internal]
     PROCEDURE InitializeXMLBufferFrom@15(VAR XMLBuffer@1002 : Record 1235;StreamOrServerFile@1001 : Variant);
     BEGIN
       OnlyGenerateStructure := FALSE;
       InitializeXMLReaderSettings;
       CreateXMLReaderFrom(StreamOrServerFile);
+      ReadXmlReader;
+      ParseXML(XMLBuffer);
+    END;
+
+    [External]
+    PROCEDURE InitializeXMLBufferFromStream@25(VAR XMLBuffer@1002 : Record 1235;XmlStream@1001 : InStream);
+    BEGIN
+      OnlyGenerateStructure := FALSE;
+      InitializeXMLReaderSettings;
+      CreateXMLReaderFromInStream(XmlStream);
       ReadXmlReader;
       ParseXML(XMLBuffer);
     END;
@@ -47,6 +57,7 @@
       ParseXML(XMLBuffer);
     END;
 
+    [Internal]
     PROCEDURE GenerateStructureFromPath@1(VAR XMLBuffer@1002 : Record 1235;Path@1000 : Text);
     BEGIN
       OnlyGenerateStructure := TRUE;

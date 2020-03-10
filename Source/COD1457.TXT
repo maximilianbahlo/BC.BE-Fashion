@@ -1,0 +1,32 @@
+﻿OBJECT Codeunit 1457 Headline RC Whse. Worker WMS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            HeadlineRCWhseWorkerWMS@1000 : Record 1457;
+          BEGIN
+            HeadlineRCWhseWorkerWMS.GET;
+            WORKDATE := HeadlineRCWhseWorkerWMS."Workdate for computations";
+            OnComputeHeadlines;
+          END;
+
+  }
+  CODE
+  {
+
+    [Integration]
+    LOCAL PROCEDURE OnComputeHeadlines@1();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

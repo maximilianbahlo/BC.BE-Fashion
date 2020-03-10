@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
         'NATIVE-ATTACHMENT','Native Attachments',GetAttachmentEDM);
     END;
 
+    [External]
     PROCEDURE GetSalesLineEDM@2(DocumentType@1001 : Option) : Text;
     VAR
       NativeSetupAPIs@1000 : Codeunit 2800;
@@ -66,6 +67,7 @@
       EXIT(EDM);
     END;
 
+    [Internal]
     PROCEDURE ParseSalesLinesJSON@9(DocumentType@1004 : Option;SalesLinesCollectionJSON@1000 : Text;VAR TempSalesInvoiceLineAggregate@1001 : TEMPORARY Record 5476;DocumentId@1010 : GUID);
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -86,6 +88,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WriteSalesLinesJSON@20(VAR TempSalesInvoiceLineAggregate@1000 : TEMPORARY Record 5476) : Text;
     VAR
       SalesLineJSON@1001 : Text;
@@ -104,6 +107,7 @@
       EXIT(STRSUBSTNO('[%1]',SalesLinesArrayJSON));
     END;
 
+    [Internal]
     PROCEDURE ParseSalesLineJSON@3(DocumentType@1009 : Option;JsonObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR TempSalesInvoiceLineAggregate@1001 : TEMPORARY Record 5476);
     VAR
       Item@1004 : Record 27;
@@ -164,6 +168,7 @@
       TempSalesInvoiceLineAggregate.UpdateLineDiscounts;
     END;
 
+    [External]
     PROCEDURE SalesLineToJSON@4(VAR TempSalesInvoiceLineAggregate@1003 : TEMPORARY Record 5476) : Text;
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -197,6 +202,7 @@
       EXIT(JsonObject.ToString);
     END;
 
+    [External]
     PROCEDURE GetSalesCouponEDM@6() : Text;
     VAR
       DummyO365CouponClaim@1001 : Record 2115;
@@ -219,6 +225,7 @@
         '</ComplexType>');
     END;
 
+    [Internal]
     PROCEDURE ParseCouponsJSON@24(ContactGraphId@1009 : Text[250];DocumentType@1004 : Option;DocumentNo@1000 : Code[20];CouponsJSON@1001 : Text);
     VAR
       O365CouponClaimDocLink@1003 : Record 2116;
@@ -252,6 +259,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ParseCouponJSON@1(JsonObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR O365CouponClaimDocLink@1001 : Record 2116);
     VAR
       CouponLinkRecordRef@1002 : RecordRef;
@@ -261,6 +269,7 @@
       CouponLinkRecordRef.SETTABLE(O365CouponClaimDocLink);
     END;
 
+    [External]
     PROCEDURE WriteCouponsJSON@23(DocumentType@1001 : Option;DocumentNo@1000 : Code[20]) : Text;
     VAR
       O365CouponClaimDocLink@1002 : Record 2116;
@@ -286,6 +295,7 @@
       EXIT(JSONManagement.WriteCollectionToString);
     END;
 
+    [External]
     PROCEDURE WritePostedCouponsJSON@7(PostedInvoiceNo@1000 : Code[20]) : Text;
     VAR
       O365PostedCouponClaim@1004 : Record 2117;
@@ -327,6 +337,7 @@
       WriteFieldToJSON(JsonObject,'amount',DummyO365CouponClaim.FIELDNO("Amount Text"),CouponRecordRef);
     END;
 
+    [External]
     PROCEDURE GetAttachmentEDM@8() : Text;
     VAR
       DummyAttachmentEntityBuffer@1001 : Record 5509;
@@ -341,6 +352,7 @@
         '</ComplexType>');
     END;
 
+    [Internal]
     PROCEDURE ParseAttachmentsJSON@14(AttachmentsCollectionJSON@1000 : Text;VAR TempAttachmentEntityBuffer@1001 : TEMPORARY Record 5509;DocumentId@1003 : GUID);
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -363,6 +375,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WriteAttachmentsJSON@16(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509) : Text;
     VAR
       JSONManagement@1003 : Codeunit 5459;
@@ -381,6 +394,7 @@
       EXIT(JSONManagement.WriteCollectionToString);
     END;
 
+    [Internal]
     PROCEDURE ParseAttachmentJSON@18(JsonObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR TempAttachmentEntityBuffer@1001 : TEMPORARY Record 5509);
     VAR
       AttachmentRecordRef@1005 : RecordRef;
@@ -442,6 +456,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetFieldSetBufferWithAllFieldsSet@13(VAR TempFieldBuffer@1000 : TEMPORARY Record 8450);
     VAR
       DummySalesInvoiceLineAggregate@1001 : Record 5476;
@@ -554,6 +569,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetTaxGroupFromTaxable@37(Taxable@1000 : Boolean;VAR TaxGroup@1001 : Record 321) : Boolean;
     VAR
       TaxSetup@1002 : Record 326;

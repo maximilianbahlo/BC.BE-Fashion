@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -162,6 +162,7 @@
       Text003@1001 : TextConst 'DEU=Es waren keine Projektposten vorhanden, die aktualisiert werden mussten.;ENU=There were no job ledger entries that needed to be updated.';
       HideResult@1004 : Boolean;
 
+    [External]
     PROCEDURE SetProperties@1(SuppressSummary@1000 : Boolean);
     BEGIN
       HideResult := SuppressSummary;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.01;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     ModifyAllowed=No;
     LinksAllowed=No;
     SourceTable=Table2000000120;
+    SourceTableView=SORTING(User Name)
+                    WHERE(State=CONST(Enabled));
     DataCaptionFields=User Name;
     PageType=List;
     OnOpenPage=BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       InvalidApiUriErr@1000 : TextConst 'DEU=Die API-URI muss eine gültige Cognitive Services-URI sein.;ENU=The Api Uri must be a valid Uri for Cognitive Services.';
       DoYouWantURICorrectedQst@1001 : TextConst 'DEU=Der API-URI muss auf "/analyze" enden. Sollen wir die Endung für Sie hinzufügen?;ENU=The API URI must end with "/analyze." Should we add that for you?';
 
+    [Internal]
     PROCEDURE Increment@2();
     VAR
       CortanaIntelligenceUsage@1002 : Record 2003;
@@ -87,6 +88,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ValidateApiUri@1();
     VAR
       TypeHelper@1002 : Codeunit 10;

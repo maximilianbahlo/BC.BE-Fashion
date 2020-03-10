@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
                                                               ENU=Document No.] }
     { 5   ;   ;Transaction Date    ;Date          ;CaptionML=[DEU=Transaktionsdatum;
                                                               ENU=Transaction Date] }
-    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 6   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 7   ;   ;Statement Amount    ;Decimal       ;OnValidate=BEGIN
                                                                 Difference := "Statement Amount" - "Applied Amount";
@@ -233,6 +233,8 @@
                                                    SumIndexFields=Statement Amount,Difference;
                                                    MaintainSIFTIndex=No;
                                                    Clustered=Yes }
+    {    ;Account Type,Statement Amount            }
+    {    ;Type,Applied Amount                      }
   }
   FIELDGROUPS
   {
@@ -428,9 +430,12 @@
       IF Difference * "Applied Amount" > 0 THEN BEGIN
         IF "Account Type" = "Account Type"::"Bank Account" THEN
           ERROR(ExcessiveAmountErr,Difference);
-        IF NOT CONFIRM(STRSUBSTNO(CreditTheAccountQst,GetAppliedToName,Difference)) THEN
-          EXIT;
-        TransferRemainingAmountToAccount;
+        SetAppliedPaymentEntryFromRec(AppliedPaymentEntry);
+        IF NOT AppliedPaymentEntry.FIND THEN BEGIN
+          IF NOT CONFIRM(STRSUBSTNO(CreditTheAccountQst,GetAppliedToName,Difference)) THEN
+            EXIT;
+          TransferRemainingAmountToAccount;
+        END;
       END;
 
       AppliedPaymentEntry.FilterAppliedPmtEntry(Rec);
@@ -618,6 +623,13 @@
       END;
 
       EXIT(Name);
+    END;
+
+    LOCAL PROCEDURE SetAppliedPaymentEntryFromRec@54(VAR AppliedPaymentEntry@1000 : Record 1294);
+    BEGIN
+      AppliedPaymentEntry.TransferFromBankAccReconLine(Rec);
+      AppliedPaymentEntry."Account Type" := GetAppliedToAccountType;
+      AppliedPaymentEntry."Account No." := GetAppliedToAccountNo;
     END;
 
     [External]
@@ -883,9 +895,7 @@
     BEGIN
       TESTFIELD("Account No.");
 
-      AppliedPaymentEntry.TransferFromBankAccReconLine(Rec);
-      AppliedPaymentEntry."Account Type" := GetAppliedToAccountType;
-      AppliedPaymentEntry."Account No." := GetAppliedToAccountNo;
+      SetAppliedPaymentEntryFromRec(AppliedPaymentEntry);
       AppliedPaymentEntry.VALIDATE("Applied Amount",Difference);
       AppliedPaymentEntry.VALIDATE("Match Confidence",AppliedPaymentEntry."Match Confidence"::Manual);
       AppliedPaymentEntry.INSERT(TRUE);
@@ -968,12 +978,17 @@
     PROCEDURE IsTransactionPostedAndReconciled@27() : Boolean;
     VAR
       PostedPaymentReconLine@1001 : Record 1296;
+      BankAccountStatementLine@1000 : Record 276;
     BEGIN
       IF "Transaction ID" <> '' THEN BEGIN
         PostedPaymentReconLine.SETRANGE("Bank Account No.","Bank Account No.");
         PostedPaymentReconLine.SETRANGE("Transaction ID","Transaction ID");
         PostedPaymentReconLine.SETRANGE(Reconciled,TRUE);
-        EXIT(PostedPaymentReconLine.FINDFIRST)
+        IF NOT PostedPaymentReconLine.ISEMPTY THEN
+          EXIT(TRUE);
+        BankAccountStatementLine.SETRANGE("Bank Account No.","Bank Account No.");
+        BankAccountStatementLine.SETRANGE("Transaction ID","Transaction ID");
+        EXIT(NOT BankAccountStatementLine.ISEMPTY);
       END;
       EXIT(FALSE);
     END;
@@ -1056,7 +1071,7 @@
     END;
 
     [External]
-    PROCEDURE GetDescription@53() : Text[50];
+    PROCEDURE GetDescription@53() : Text[100];
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
     BEGIN

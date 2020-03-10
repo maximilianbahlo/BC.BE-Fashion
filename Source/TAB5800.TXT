@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::"Charge (Item)",xRec."No.","No.");
                PurchaseLine.RenameNo(PurchaseLine.Type::"Charge (Item)",xRec."No.","No.");
+               DimMgt.RenameDefaultDim(DATABASE::"Item Charge",xRec."No.","No.");
              END;
 
     CaptionML=[DEU=Artikel Zu-/Abschlag;
@@ -38,7 +39,7 @@
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 2   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
                                                                   "Search Description" := Description;
                                                               END;
@@ -62,7 +63,7 @@
     { 5   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 6   ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 6   ;   ;Search Description  ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Description] }
     { 7   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
                                                    OnValidate=BEGIN

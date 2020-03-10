@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,29 +57,18 @@
         Date := WORKDATE;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE ShowPurchComment_FN@5079201(DocType_P@5079200 : Integer;No_P@5079201 : Code[20];LineNo_P@5079202 : Integer);
-    VAR
-      PurchCommentLine_LT@5079205 : Record 43;
-    BEGIN
-      // Fashion..
-      PurchCommentLine_LT.RESET;
-      PurchCommentLine_LT.SETRANGE("Document Type",DocType_P);
-      PurchCommentLine_LT.SETRANGE("No.",No_P);
-      PurchCommentLine_LT.SETRANGE("Document Line No.",LineNo_P);
-      PAGE.RUN(PAGE::"Purch. Comment Sheet",PurchCommentLine_LT);
-      // ..Fashion
-    END;
-
     [External]
     PROCEDURE CopyComments@22(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNumber@1002 : Code[20];ToNumber@1003 : Code[20]);
     VAR
       PurchCommentLine@1004 : Record 43;
       PurchCommentLine2@1005 : Record 43;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCopyComments(PurchCommentLine,ToDocumentType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PurchCommentLine.SETRANGE("Document Type",FromDocumentType);
       PurchCommentLine.SETRANGE("No.",FromNumber);
       IF PurchCommentLine.FINDSET THEN
@@ -100,6 +89,7 @@
         DELETEALL;
     END;
 
+    [External]
     PROCEDURE ShowComments@3(DocType@1001 : Option;DocNo@1002 : Code[20];DocLineNo@1003 : Integer);
     VAR
       PurchCommentSheet@1000 : Page 66;
@@ -110,6 +100,11 @@
       CLEAR(PurchCommentSheet);
       PurchCommentSheet.SETTABLEVIEW(Rec);
       PurchCommentSheet.RUNMODAL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyComments@4(VAR PurchCommentLine@1000 : Record 43;ToDocumentType@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

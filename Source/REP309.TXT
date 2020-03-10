@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor Purchase List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
@@ -23,10 +23,6 @@
   {
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(AmtPurchLCY);
-                             END;
-
                OnAfterGetRecord=VAR
                                   FormatAddr@1000 : Codeunit 365;
                                 BEGIN
@@ -152,7 +148,7 @@
       MinAmtLCY@1002 : Decimal;
       HideAddr@1003 : Boolean;
       AmtPurchLCY@1000 : Decimal;
-      VendorAddr@1004 : ARRAY [8] OF Text[50];
+      VendorAddr@1004 : ARRAY [8] OF Text[100];
       VendFilter@1001 : Text;
       VendPurchListCaptLbl@8129 : TextConst 'DEU=Kreditor - Einkaufsübersicht;ENU=Vendor - Purchase List';
       CurrRptPageNoCaptLbl@4215 : TextConst 'DEU=Seite;ENU=Page';

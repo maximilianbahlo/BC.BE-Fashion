@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
                DataItemTable=Table5090;
                DataItemTableView=SORTING(Code);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(NoOfOpportunities,AverageNoOfDays);
+                               CLEAR(NoOfOpportunities);
+                               CLEAR(AverageNoOfDays);
                              END;
 
                ReqFilterFields=Code,Blocked }
@@ -73,7 +74,8 @@
                DataItemTable=Table5091;
                DataItemTableView=SORTING(Sales Cycle Code,Stage);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(NoOfOpportunities,AverageNoOfDays);
+                               CLEAR(NoOfOpportunities);
+                               CLEAR(AverageNoOfDays);
                              END;
 
                OnAfterGetRecord=BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -39,11 +39,6 @@
     { 8129;    ;DataItem;                    ;
                DataItemTable=Table27;
                DataItemTableView=SORTING(No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(ValueEntry."Cost Amount (Actual)",
-                                 ValueEntry."Cost Amount (Expected)",ValueEntry."Cost Posted to G/L");
-                             END;
-
                OnAfterGetRecord=VAR
                                   ItemLedgEntry@1140000 : Record 32;
                                 BEGIN

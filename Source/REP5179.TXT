@@ -2,17 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Archivierte Angebotsversionen löschen;
                ENU=Delete Archived Sales Quote Versions];
     ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   DeletedDocuments := 0;
+                 END;
+
     OnPostReport=BEGIN
-                   MESSAGE(Text000);
+                   MESSAGE(Text000,DeletedDocuments);
                  END;
 
   }
@@ -29,8 +33,10 @@
                                   SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
                                   SalesHeader.SETRANGE("No.","No.");
                                   SalesHeader.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
-                                  IF NOT SalesHeader.FINDFIRST THEN
+                                  IF NOT SalesHeader.FINDFIRST THEN BEGIN
                                     DELETE(TRUE);
+                                    DeletedDocuments += 1;
+                                  END;
                                 END;
 
                ReqFilterFields=No.,Date Archived,Sell-to Customer No. }
@@ -51,7 +57,8 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Archivierte Versionen wurden gelöscht.;ENU=Archived versions deleted.';
+      Text000@1000 : TextConst '@@@="%1=Count of deleted documents";DEU=%1 archivierte Versionen wurden gelöscht.;ENU=%1 archived versions deleted.';
+      DeletedDocuments@1001 : Integer;
 
     BEGIN
     END.

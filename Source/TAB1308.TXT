@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
   {
     VAR
       AllDisplayTargetsTxt@1000 : TextConst '@@@={LOCKED};DEU=DEFAULT;ENU=DEFAULT';
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
 
     [External]
     PROCEDURE GetPageBodyText@2(VAR O365GettingStartedPageData@1002 : Record 1308;CurrentPageID@1001 : Integer;WizardID@1004 : Integer) : Boolean;

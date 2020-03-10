@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -245,7 +245,7 @@
     VAR
       FormatAddr@1001 : Codeunit 365;
       ContactFilter@1000 : Text;
-      ContAddr@1002 : ARRAY [8] OF Text[50];
+      ContAddr@1002 : ARRAY [8] OF Text[100];
       NoOfRecord@1000000000 : Integer;
       Contact___Person_SummaryCaptionLbl@6679 : TextConst 'DEU=Kontakt - Personenübersicht;ENU=Contact - Person Summary';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';

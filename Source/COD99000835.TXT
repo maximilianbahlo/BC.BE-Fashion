@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
       DeleteItemTracking@1005 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@4(VAR ItemJnlLine@1000 : Record 83;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
+    PROCEDURE CreateReservation@4(VAR ItemJnlLine@1000 : Record 83;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -260,6 +260,8 @@
     VAR
       ItemJnlLine@1002 : Record 83;
     BEGIN
+      OnBeforeVerifyQuantity(NewItemJnlLine,OldItemJnlLine);
+
       IF Blocked THEN
         EXIT;
 
@@ -445,6 +447,11 @@
       ItemTrackingLines.SetFormRunMode(FormRunMode::Reclass);
       ItemTrackingLines.RegisterItemTrackingLines(
         SourceTrackingSpecification,ItemJournalLine."Posting Date",TempTrackingSpecification);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVerifyQuantity@8(VAR NewItemJournalLine@1000 : Record 83;OldItemJournalLine@1001 : Record 83);
+    BEGIN
     END;
 
     [Integration]

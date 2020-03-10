@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Zahlungsanw.-Übers.;
                ENU=O365 Payment Instr. Transl.];
   }
@@ -37,6 +38,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetTransPaymentInstructions@14() : Text;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -50,6 +52,7 @@
       EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
     END;
 
+    [External]
     PROCEDURE SetTranslPaymentInstructions@15(NewParameter@1001 : Text);
     VAR
       TempBlob@1000 : Record 99008535;

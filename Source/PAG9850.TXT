@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,13 +26,16 @@
     OnOpenPage=VAR
                  TenantPermissionSet@1000 : Record 2000000165;
                  PermissionSetLink@1001 : Record 9802;
+                 PermissionPagesMgt@1002 : Codeunit 9001;
                BEGIN
-                 IF ISNULLGUID(CurrentAppID) THEN
-                   IF GETFILTER("App ID") <> '' THEN
-                     CurrentAppID := GETRANGEMIN("App ID")
-                   ELSE
-                     IF TenantPermissionSet.FINDFIRST THEN
-                       CurrentAppID := TenantPermissionSet."App ID";
+                 IF GETFILTER("App ID") <> '' THEN
+                   CurrentAppID := GETRANGEMIN("App ID")
+                 ELSE
+                   IF TenantPermissionSet.FINDFIRST THEN
+                     CurrentAppID := TenantPermissionSet."App ID";
+
+                 IF NOT ISNULLGUID(CurrentAppID) THEN
+                   PermissionPagesMgt.RaiseNotificationThatSecurityFilterNotEditableForSystemAndExtension;
 
                  IF CurrentRoleID = '' THEN
                    IF GETFILTER("Role ID") <> '' THEN
@@ -296,7 +299,7 @@
                                  ENU=Indirect];
                       ToolTipML=[DEU=Zugriff zum Bearbeiten von Daten in das Objekt zulassen, wenn Bearbeitungszugriff auf ein verknüpftes Objekt besteht.;
                                  ENU=Allow access to modify data in the object if there is modify access to a related object.];
-                      ApplicationArea=#Advanced;
+                      ApplicationArea=#Basic,#Suite;
                       Image=Indent;
                       OnAction=BEGIN
                                  UpdateSelected('M',"Modify Permission"::Indirect);
@@ -501,8 +504,10 @@
                       ToolTipML=[DEU=Starten Sie die Aufzeichnung von UI-Aktivitäten, um den erforderlichen Berechtigungssatz zu generieren.;
                                  ENU=Start recording UI activities to generate the required permission set.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Enabled=NOT PermissionLoggingRunning;
                       Image=Start;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(StartRecordingQst) THEN
                                    EXIT;
@@ -518,8 +523,10 @@
                       ToolTipML=[DEU=Aufzeichnung beenden.;
                                  ENU=Stop recording.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Enabled=PermissionLoggingRunning;
                       Image=Stop;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TempTablePermissionBuffer@1000 : TEMPORARY Record 9800;
                                BEGIN
@@ -721,7 +728,7 @@
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Sicherheitsfilter an, der auf diesen Berechtigungssatz angewendet wird, um den Zugriff dieses Berechtigungssatzes auf die Daten in dieser Tabelle einzuschränken.;
-                           ENU=Specifies a securiry filter that applies to this permission set to limit the access that this permission set has to the data contained in this table.];
+                           ENU=Specifies a security filter that applies to this permission set to limit the access that this permission set has to the data contained in this table.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Security Filter";
                 Enabled=IsTableData;
@@ -731,6 +738,11 @@
                                PermissionPagesMgt@1000 : Codeunit 9001;
                                OutputSecurityFilter@1001 : Text;
                              BEGIN
+                               // User cannot edit Security filter field for Extensions but can edit for user created types.
+                               // Since this field is empty and GUID exists for Extensions it can be used as a flag for them.
+                               IF (FORMAT("Security Filter") = '') AND (NOT ISNULLGUID(CurrentAppID)) THEN
+                                 EXIT;
+
                                IF PermissionPagesMgt.ShowSecurityFilterForTenantPermission(OutputSecurityFilter,Rec,ControlsAreEditable) THEN
                                  EVALUATE("Security Filter",OutputSecurityFilter);
                              END;
@@ -1004,11 +1016,13 @@
         ObjectName := COPYSTR(STRSUBSTNO(AllObjTxt,TenantPermission."Object Type"),1,MAXSTRLEN(TenantPermission."Object Name"));
     END;
 
+    [External]
     PROCEDURE SetControlsAsEditable@4();
     BEGIN
       ControlsAreEditable := TRUE;
     END;
 
+    [External]
     PROCEDURE SetControlsAsReadOnly@3();
     BEGIN
       ControlsAreEditable := FALSE;

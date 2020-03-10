@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -590,7 +590,7 @@
       MediaRepositoryDone@1021 : Record 9400;
       MediaResourcesStandard@1020 : Record 2000000182;
       MediaResourcesDone@1019 : Record 2000000182;
-      ClientTypeManagement@1024 : Codeunit 4;
+      ClientTypeManagement@1024 : Codeunit 4030;
       TopBannerVisible@1018 : Boolean;
       Step@1010 : 'Welcome,Choose Mode,Set Rules,Apply,Verify,Verify Related Fields,Finish';
       StatusStyle@1001 : Text;
@@ -632,7 +632,7 @@
       RESET;
 
       IF ISEMPTY THEN
-        DataClassificationMgt.OnGetPrivacyMasterTables(Rec);
+        DataClassificationMgt.GetPrivacyMasterTables(Rec);
 
       CASE Step OF
         Step::Welcome:

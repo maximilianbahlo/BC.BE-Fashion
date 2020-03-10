@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,8 +26,8 @@
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS(Amount,AmountPrinted,AmountVoided);
                                RecordCounter := 0;
+                               ClearAmounts;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -127,7 +127,7 @@
                                RecordCounter := RecordCounter + 1;
 
                                CheckLedgEntryExists := FALSE;
-                               CurrReport.CREATETOTALS(Amount,AmountPrinted,AmountVoided);
+                               ClearAmounts;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -254,9 +254,16 @@
       AmountVoided_Control69CaptionLbl@6366 : TextConst 'DEU=Stornierter Betrag;ENU=Voided Amount';
       AmountPrinted_Control67CaptionLbl@1608 : TextConst 'DEU=Gedruckter Betrag;ENU=Printed Amount';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintOnlyOnePerPage@1000 : Boolean);
     BEGIN
       PrintOnlyOnePerPage := NewPrintOnlyOnePerPage;
+    END;
+
+    LOCAL PROCEDURE ClearAmounts@2();
+    BEGIN
+      CLEAR(AmountPrinted);
+      CLEAR(AmountVoided);
     END;
 
     BEGIN

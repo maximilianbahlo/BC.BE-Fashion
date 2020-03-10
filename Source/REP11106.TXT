@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -522,7 +522,7 @@
                                       LF;
                                       IntraFile.WRITE(Text050 + DecimalZeroFormat(IntrastatJnlLine."Total Weight",12) + EndOfLine);
                                       LF;
-                                      IF "Supplementary Units" THEN BEGIN
+                                      IF IntrastatJnlLine."Supplementary Units" THEN BEGIN
                                         IntraFile.WRITE(Text051 + DecimalZeroFormat(IntrastatJnlLine.Quantity,12) + EndOfLine);
                                         LF;
                                         Segments := Segments + 8;
@@ -579,7 +579,7 @@
                                   LF;
                                   IntraFile.WRITE(Text050 + DecimalZeroFormat(IntrastatJnlLine."Total Weight",12) + EndOfLine);
                                   LF;
-                                  IF "Supplementary Units" THEN BEGIN
+                                  IF IntrastatJnlLine."Supplementary Units" THEN BEGIN
                                     IntraFile.WRITE(Text051 + DecimalZeroFormat(IntrastatJnlLine.Quantity,12) + EndOfLine);
                                     LF;
                                     Segments := Segments + 8;

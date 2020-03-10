@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,10 +26,6 @@
                                   SalesHeader@1000 : Record 36;
                                   PurchHeader@1001 : Record 38;
                                 BEGIN
-                                  IF UniqueAttachment THEN BEGIN
-                                    Attachment.GET("Attachment No.");
-                                    Attachment.DELETE(TRUE);
-                                  END;
                                   NoOfInteractions := NoOfInteractions + 1;
 
                                   IF "Version No." <> 0 THEN
@@ -69,7 +65,6 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=%1 %2 wurden gelöscht.;ENU=%1 %2 has been deleted.';
-      Attachment@1002 : Record 5062;
       NoOfInteractions@1003 : Integer;
 
     LOCAL PROCEDURE SetPurchDocInteraction@1(InteractionLogEntry@1001 : Record 5065;DocumentType@1000 : Option);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -367,6 +367,7 @@
       UnitCost := UnitCost + CostAmount / ABS(Quantity);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@10(NewValuationDate@1000 : Date);
     BEGIN
       ValuationDate := NewValuationDate;

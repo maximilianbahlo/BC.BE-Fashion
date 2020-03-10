@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,8 +23,11 @@
                DataItemTable=Table5990;
                DataItemTableView=SORTING(Responsibility Center,Posting Date);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(SalesAmount,DiscountAmount,ContractDiscAmount,CostAmount,ProfitAmount);
-
+                               CLEAR(SalesAmount);
+                               CLEAR(DiscountAmount);
+                               CLEAR(ContractDiscAmount);
+                               CLEAR(CostAmount);
+                               CLEAR(ProfitAmount);
                                CLEAR(ServLedgerEntry);
                                ServLedgerEntry.SETCURRENTKEY(
                                  "Service Order No.","Service Item No. (Serviced)","Entry Type","Moved from Prepaid Acc.","Posting Date",Open,Type);
@@ -199,6 +202,7 @@
       ProfitCaptionLbl@8628 : TextConst 'DEU=DB %;ENU=Profit %';
       ServShpHdrPostingDateCaptionLbl@2167 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowDetailFrom@1000 : Boolean);
     BEGIN
       ShowDetail := ShowDetailFrom;

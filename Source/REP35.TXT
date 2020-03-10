@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1869,6 +1869,7 @@
       CapLedgEntryPostDtCaptionLbl@4590 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
       WhseEntryRegisteringDateCaptionLbl@1577 : TextConst 'DEU=Registriert am;ENU=Registering Date';
 
+    [External]
     PROCEDURE TransferDocEntries@1(VAR NewDocEntry@1000 : Record 265);
     VAR
       TempDocumentEntry@1001 : Record 265;
@@ -1883,6 +1884,7 @@
       NewDocEntry := TempDocumentEntry;
     END;
 
+    [External]
     PROCEDURE TransferFilters@4(NewDocNoFilter@1000 : Text;NewPostingDateFilter@1001 : Text);
     BEGIN
       DocNoFilter := NewDocNoFilter;

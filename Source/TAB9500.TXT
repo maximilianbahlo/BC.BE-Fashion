@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -101,10 +101,6 @@
                                                               ENU=Attachment File Path 7] }
     { 32  ;   ;Attachment Name 7   ;Text50        ;CaptionML=[DEU=Dateianhangname 7;
                                                               ENU=Attachment Name 7] }
-    { 5157802;;Report Usage        ;Integer       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verwendeter Bericht;
-                                                              ENU=Report Usage];
-                                                   Description=OPP }
   }
   KEYS
   {
@@ -119,7 +115,7 @@
       O365EmailSetup@1000 : Record 2118;
 
     [External]
-    PROCEDURE Init@1();
+    PROCEDURE Initialize@1();
     BEGIN
       ID := CREATEGUID;
     END;
@@ -129,6 +125,7 @@
     VAR
       MailManagement@1001 : Codeunit 9520;
     BEGIN
+      OnBeforeSend(Rec,HideMailDialog,MailManagement);
       MailManagement.SendMailOrDownload(Rec,HideMailDialog);
       EXIT(MailManagement.IsSent);
     END;
@@ -145,6 +142,7 @@
       BodyText.WRITE(DataStream);
     END;
 
+    [Internal]
     PROCEDURE GetBodyText@3() Value : Text;
     VAR
       TempBlob@1005 : Record 99008535;
@@ -197,6 +195,7 @@
       "Send BCC" := O365EmailSetup.GetBCCAddressesFromO365EmailSetup;
     END;
 
+    [Internal]
     PROCEDURE AttachIncomingDocuments@7(SalesInvoiceNo@1001 : Code[20]);
     VAR
       SalesHeader@1000 : Record 36;
@@ -207,6 +206,7 @@
       OutStr@1008 : OutStream;
       File@1009 : File;
       AttachmentCounter@1004 : Integer;
+      MaxAttachmentNameLength@1012 : Integer;
       FilePath@1005 : Text[250];
       AttachmentName@1010 : Text[50];
       IsPostedDocument@1011 : Boolean;
@@ -241,10 +241,10 @@
             IncomingDocumentAttachment.Content.CREATEINSTREAM(InStr);
             COPYSTREAM(OutStr,InStr);
             File.CLOSE;
-            AttachmentName :=
-              COPYSTR(
-                STRSUBSTNO(
-                  '%1.%2',IncomingDocumentAttachment.Name,IncomingDocumentAttachment."File Extension"),1,MAXSTRLEN(AttachmentName));
+            // To ensure that attachement file name has . followed by extension in the email item
+            MaxAttachmentNameLength := MAXSTRLEN(AttachmentName) - STRLEN(IncomingDocumentAttachment."File Extension") - 1;
+            AttachmentName := COPYSTR(IncomingDocumentAttachment.Name,1,MaxAttachmentNameLength);
+            AttachmentName := STRSUBSTNO('%1.%2',AttachmentName,IncomingDocumentAttachment."File Extension");
 
             CASE AttachmentCounter OF
               1:
@@ -282,17 +282,12 @@
         UNTIL (AttachmentCounter = 6) OR (IncomingDocumentAttachment.NEXT = 0);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSend@8(VAR EmailItem@1000 : Record 9500;VAR HideMailDialog@1001 : Boolean;VAR MailManagement@1002 : Codeunit 9520);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

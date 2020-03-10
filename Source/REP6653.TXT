@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -238,6 +238,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewPostingDate@1000 : Date;NewDocumentDate@1001 : Date;NewCalcInvDisc@1002 : Boolean;NewPostCreditMemo@1003 : Boolean);
     BEGIN
       PostingDateReq := NewPostingDate;

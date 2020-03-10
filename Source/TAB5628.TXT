@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
              END;
 
     OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::Insurance,xRec."No.","No.");
                "Last Date Modified" := TODAY;
              END;
 
@@ -126,14 +127,14 @@
                                                               ENU=Location Code] }
     { 32  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
-    { 33  ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 33  ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
                                                                   "Search Description" := Description;
                                                               END;
 
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 34  ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 34  ;   ;Search Description  ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Description] }
     { 35  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;

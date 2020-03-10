@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -228,6 +228,7 @@
     {    ;Table ID                                 }
     {    ;Vertical Sorting                         }
     {    ;Line Type,Parent Line No.                }
+    {    ;Package Code                             }
   }
   FIELDGROUPS
   {
@@ -438,11 +439,13 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE GetNoOfRecords@11() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter"));
     END;
 
+    [External]
     PROCEDURE GetNoOfRecordsSourceTable@12() : Integer;
     BEGIN
       EXIT(GetNoOfDatabaseRecords("Table ID","Company Filter (Source Table)"));

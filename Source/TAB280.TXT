@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.13;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW16.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               // Fashion commented out: ExtendedTextHeader.GET("Table Name","No.","Language Code","Text No.");
+               ExtendedTextHeader.GET("Table Name","No.","Language Code","Text No.");
              END;
 
     CaptionML=[DEU=Textbausteinzeile;
@@ -35,7 +35,7 @@
                                                               ENU=Text No.] }
     { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 6   ;   ;Text                ;Text50        ;CaptionML=[DEU=Text;
+    { 6   ;   ;Text                ;Text100       ;CaptionML=[DEU=Text;
                                                               ENU=Text] }
   }
   KEYS

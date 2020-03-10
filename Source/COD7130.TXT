@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -109,6 +109,7 @@
       ColumnDimOption := DimCodeToOption(ColumnDimCode,ItemBudgetName);
     END;
 
+    [External]
     PROCEDURE FindRec@59(ItemBudgetName@1022 : Record 7132;DimOption@1000 : Option;VAR DimCodeBuf@1001 : Record 367;Which@1002 : Text[250];ItemFilter@1011 : Text;SourceNoFilter@1012 : Text;PeriodType@1016 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1014 : Text;VAR PeriodInitialized@1013 : Boolean;InternalDateFilter@1015 : Text;GlobalDim1Filter@1021 : Text;GlobalDim2Filter@1020 : Text;BudgetDim1Filter@1019 : Text;BudgetDim2Filter@1018 : Text;BudgetDim3Filter@1017 : Text) : Boolean;
     VAR
       Item@1003 : Record 27;
@@ -199,6 +200,7 @@
       END
     END;
 
+    [External]
     PROCEDURE NextRec@60(ItemBudgetName@1022 : Record 7132;DimOption@1000 : Option;VAR DimCodeBuf@1001 : Record 367;Steps@1002 : Integer;ItemFilter@1021 : Text;SourceNoFilter@1020 : Text;PeriodType@1019 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1018 : Text;GlobalDim1Filter@1015 : Text;GlobalDim2Filter@1014 : Text;BudgetDim1Filter@1013 : Text;BudgetDim2Filter@1012 : Text;BudgetDim3Filter@1011 : Text) : Integer;
     VAR
       Item@1003 : Record 27;

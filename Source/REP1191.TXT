@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -192,12 +192,14 @@
       UnitPriceFactor@1006 : Decimal;
       PriceLowerLimit@1007 : Decimal;
 
+    [External]
     PROCEDURE InitializeCopyToResPrice@2(CurrencyCode@1000 : Code[10];WorkTypeCode@1002 : Code[10]);
     BEGIN
       ToCurrency.Code := CurrencyCode;
       ToWorkType.Code := WorkTypeCode;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(PriceLowerLimitFrom@1003 : Decimal;UnitPriceFactorFrom@1004 : Decimal;RoundingMethodCode@1005 : Code[10];CreateNewPricesFrom@1006 : Boolean);
     BEGIN
       PriceLowerLimit := PriceLowerLimitFrom;

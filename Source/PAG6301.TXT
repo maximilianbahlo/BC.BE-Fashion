@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -109,12 +109,14 @@
       RedirectUrl := AzureADMgt.GetDefaultRedirectUrl;
     END;
 
+    [External]
     PROCEDURE SetAppDetails@6(ApplicationId@1000 : GUID;Key@1001 : Text);
     BEGIN
       AppId := ApplicationId;
       SecretKey := Key;
     END;
 
+    [External]
     PROCEDURE GetRedirectUrl@2() : Text;
     BEGIN
       EXIT(RedirectUrl);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
             FINDSET;
             REPEAT
               OnMigrateGlAccount("Staging Table RecId To Process");
+              OnMigrateGlAccountDimensions("Staging Table RecId To Process");
               OnCreateOpeningBalanceTrx("Staging Table RecId To Process");
               OnMigratePostingGroups("Staging Table RecId To Process");
               OnMigrateAccountTransactions("Staging Table RecId To Process");
@@ -108,22 +109,7 @@
     [External]
     PROCEDURE CreateGenProductPostingGroupIfNeeded@5(PostingGroupCode@1000 : Code[20];PostingGroupDescription@1001 : Text[50]);
     VAR
-      GenBusinessPostingGroup@1002 : Record 250;
-    BEGIN
-      IF GenBusinessPostingGroup.GET(PostingGroupCode) THEN
-        EXIT;
-
-      GenBusinessPostingGroup.INIT;
-      GenBusinessPostingGroup.VALIDATE(Code,PostingGroupCode);
-      GenBusinessPostingGroup.VALIDATE(Description,PostingGroupDescription);
-      GenBusinessPostingGroup.VALIDATE("Auto Insert Default",TRUE);
-      GenBusinessPostingGroup.INSERT(TRUE);
-    END;
-
-    [External]
-    PROCEDURE CreateGenBusinessPostingGroupIfNeeded@6(PostingGroupCode@1000 : Code[20];PostingGroupDescription@1001 : Text[50]);
-    VAR
-      GenProductPostingGroup@1002 : Record 251;
+      GenProductPostingGroup@1003 : Record 251;
     BEGIN
       IF GenProductPostingGroup.GET(PostingGroupCode) THEN
         EXIT;
@@ -133,6 +119,21 @@
       GenProductPostingGroup.VALIDATE(Description,PostingGroupDescription);
       GenProductPostingGroup.VALIDATE("Auto Insert Default",TRUE);
       GenProductPostingGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateGenBusinessPostingGroupIfNeeded@6(PostingGroupCode@1000 : Code[20];PostingGroupDescription@1001 : Text[50]);
+    VAR
+      GenBusinessPostingGroup@1003 : Record 250;
+    BEGIN
+      IF GenBusinessPostingGroup.GET(PostingGroupCode) THEN
+        EXIT;
+
+      GenBusinessPostingGroup.INIT;
+      GenBusinessPostingGroup.VALIDATE(Code,PostingGroupCode);
+      GenBusinessPostingGroup.VALIDATE(Description,PostingGroupDescription);
+      GenBusinessPostingGroup.VALIDATE("Auto Insert Default",TRUE);
+      GenBusinessPostingGroup.INSERT(TRUE);
     END;
 
     [External]
@@ -523,6 +524,39 @@
 
       GeneralPostingSetup.VALIDATE("Purchase Variance Account",PurchaseVarianceAccount);
       GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnMigrateGlAccountDimensions@34(RecordIdToMigrate@1000 : RecordID);
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE CreateDefaultDimensionAndRequirementsIfNeeded@35(DimensionCode@1003 : Text[20];DimensionDescription@1002 : Text[50];DimensionValueCode@1001 : Code[20];DimensionValueName@1000 : Text[30]);
+    VAR
+      Dimension@1005 : Record 348;
+      DimensionValue@1004 : Record 349;
+    BEGIN
+      IF NOT GLAccountIsSet THEN
+        ERROR(InternalGLAccountNotSetErr);
+
+      DataMigrationFacadeHelper.GetOrCreateDimension(DimensionCode,DimensionDescription,Dimension);
+      DataMigrationFacadeHelper.GetOrCreateDimensionValue(Dimension.Code,DimensionValueCode,DimensionValueName,
+        DimensionValue);
+      DataMigrationFacadeHelper.CreateOnlyDefaultDimensionIfNeeded(Dimension.Code,DimensionValue.Code,
+        DATABASE::"G/L Account",GlobalGLAccount."No.");
+    END;
+
+    [External]
+    PROCEDURE SetGeneralJournalLineDimension@36(VAR GenJournalLine@1005 : Record 81;DimensionCode@1003 : Code[20];DimensionDescription@1002 : Text[50];DimensionValueCode@1001 : Code[20];DimensionValueName@1000 : Text[50]);
+    VAR
+      DataMigrationFacadeHelper@1004 : Codeunit 1797;
+    BEGIN
+      GenJournalLine.VALIDATE("Dimension Set ID",
+        DataMigrationFacadeHelper.CreateDimensionSetId(GenJournalLine."Dimension Set ID",
+          DimensionCode,DimensionDescription,
+          DimensionValueCode,DimensionValueName));
+      GenJournalLine.MODIFY(TRUE);
     END;
 
     BEGIN

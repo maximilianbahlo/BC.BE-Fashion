@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,8 +53,8 @@
                                   RecRef@1000 : RecordRef;
                                 BEGIN
                                   FindReceipientUser;
+                                  NotificationSetup.GetNotificationSetupForUser(Type,ReceipientUser."User Name");
                                   CreateSettingsLink;
-                                  NotificationSetup.GetNotificationSetup(Type);
                                   DataTypeManagement.GetRecordRef("Triggered By Record",RecRef);
                                   SetDocumentTypeAndNumber(RecRef);
                                   SetActionText;
@@ -175,7 +175,6 @@
       IF SettingsURL <> '' THEN
         EXIT;
 
-      NotificationSetup.SETRANGE("User ID",ReceipientUser."User Name");
       DataTypeManagement.GetRecordRef(NotificationSetup,RecRef);
       PageID := PageManagement.GetPageID(RecRef);
       SettingsURL := PageManagement.GetWebUrl(RecRef,PageID);
@@ -199,7 +198,6 @@
 
     LOCAL PROCEDURE SetReportFieldPlaceholders@3(SourceRecRef@1000 : RecordRef);
     VAR
-      User@1014 : Record 2000000120;
       Customer@1004 : Record 18;
       Vendor@1005 : Record 23;
       Item@1002 : Record 27;
@@ -223,13 +221,7 @@
       CLEAR(DetailsValue);
 
       DetailsLabel := DetailsLbl;
-      DetailsValue := "Notification Entry".FIELDCAPTION("Created By") + ' ';
-
-      User.SETRANGE("User Name","Notification Entry"."Created By");
-      IF User.FINDFIRST AND (User."Full Name" <> '') THEN
-        DetailsValue += User."Full Name"
-      ELSE
-        DetailsValue += "Notification Entry"."Created By";
+      DetailsValue := "Notification Entry".FIELDCAPTION("Created By") + ' ' + GetCreatedByText;
 
       IF SourceRecRef.NUMBER = DATABASE::"Approval Entry" THEN BEGIN
         HasApprovalEntryAmount := TRUE;
@@ -464,6 +456,23 @@
     LOCAL PROCEDURE FormatAmount@8(Amount@1000 : Decimal) : Text;
     BEGIN
       EXIT(FORMAT(Amount,0,'<Precision,2><Standard Format,0>'));
+    END;
+
+    LOCAL PROCEDURE GetCreatedByText@10() : Text;
+    BEGIN
+      IF "Notification Entry"."Sender User ID" <> '' THEN
+        EXIT(GetUserFullName("Notification Entry"."Sender User ID"));
+      EXIT(GetUserFullName("Notification Entry"."Created By"));
+    END;
+
+    LOCAL PROCEDURE GetUserFullName@13(NotificationUserID@1001 : Code[50]) : Text[80];
+    VAR
+      User@1000 : Record 2000000120;
+    BEGIN
+      User.SETRANGE("User Name",NotificationUserID);
+      IF User.FINDFIRST AND (User."Full Name" <> '') THEN
+        EXIT(User."Full Name");
+      EXIT(NotificationUserID);
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,10 +24,9 @@
                DataItemTableView=SORTING(Code);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 "Customer Balance","Customer Balance (LCY)",CustCurrentBalanceLCY,
-                                 "Vendor Balance","Vendor Balance (LCY)",VendCurrentBalanceLCY,
-                                 "Bank Account".Balance,"Bank Account"."Balance (LCY)",BankAccCurrentBalanceLCY);
+                               CLEAR(CustCurrentBalanceLCY);
+                               CLEAR(VendCurrentBalanceLCY);
+                               CLEAR(BankAccCurrentBalanceLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -140,7 +139,7 @@
                DataItemTable=Table270;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Balance,"Balance (LCY)",BankAccCurrentBalanceLCY);
+                               CLEAR(BankAccCurrentBalanceLCY);
                              END;
 
                OnAfterGetRecord=BEGIN

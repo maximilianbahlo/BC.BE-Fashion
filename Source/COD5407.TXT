@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -461,6 +461,7 @@
       OutputQtyBase@1013 : Decimal;
       ActualOutputAndScrapQty@1012 : Decimal;
       ActualOutputAndScrapQtyBase@1011 : Decimal;
+      PutawayQtyBaseToCalc@1014 : Decimal;
     BEGIN
       IF NewStatus < NewStatus::Released THEN
         EXIT;
@@ -491,6 +492,7 @@
               ActualOutputAndScrapQtyBase :=
                 CostCalcMgt.CalcActOperOutputAndScrap(ProdOrderLine,ProdOrderRtngLine);
               ActualOutputAndScrapQty := ActualOutputAndScrapQtyBase / ProdOrderLine."Qty. per Unit of Measure";
+              PutawayQtyBaseToCalc := ActualOutputAndScrapQtyBase - CostCalcMgt.CalcActQtyBase(ProdOrderLine,ProdOrderRtngLine);
             END;
 
             IF (ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Forward) OR
@@ -508,7 +510,7 @@
               InitItemJnlLineFromProdOrderLine(ItemJnlLine,ProdOrder,ProdOrderLine,ProdOrderRtngLine,PostingDate);
               IF ProdOrderRtngLine."Concurrent Capacities" = 0 THEN
                 ProdOrderRtngLine."Concurrent Capacities" := 1;
-              SetTimeAndQuantityOmItemJnlLine(ItemJnlLine,ProdOrderRtngLine,OutputQtyBase,OutputQty);
+              SetTimeAndQuantityOmItemJnlLine(ItemJnlLine,ProdOrderRtngLine,OutputQtyBase,OutputQty,PutawayQtyBaseToCalc);
               ItemJnlLine."Source Code" := SourceCodeSetup.Flushing;
               IF NOT (ItemJnlLine.TimeIsEmpty AND (ItemJnlLine."Output Quantity" = 0)) THEN BEGIN
                 DimMgt.UpdateGlobalDimFromDimSetID(ItemJnlLine."Dimension Set ID",ItemJnlLine."Shortcut Dimension 1 Code",
@@ -524,6 +526,7 @@
               THEN BEGIN
                 OutputQty += ActualOutputAndScrapQty;
                 OutputQtyBase += ActualOutputAndScrapQtyBase;
+                PutawayQtyBaseToCalc := 0;
               END;
             UNTIL ProdOrderRtngLine.NEXT = 0;
           END;
@@ -651,28 +654,31 @@
       END;
 
       WITH ProdOrderLine DO BEGIN
+        ShowWarning := FALSE;
         SETRANGE(Status,ProdOrder.Status);
         SETRANGE("Prod. Order No.",ProdOrder."No.");
         SETFILTER("Remaining Quantity",'<>0');
-        IF NOT ISEMPTY THEN BEGIN
-          ProdOrderRtngLine.SETRANGE(Status,ProdOrder.Status);
-          ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrder."No.");
-          ProdOrderRtngLine.SETRANGE("Next Operation No.",'');
-          IF NOT ProdOrderRtngLine.ISEMPTY THEN BEGIN
-            ProdOrderRtngLine.SETFILTER("Flushing Method",'<>%1',ProdOrderRtngLine."Flushing Method"::Backward);
-            ShowWarning := NOT ProdOrderRtngLine.ISEMPTY;
-          END ELSE
-            ShowWarning := TRUE;
+        IF FINDSET THEN
+          REPEAT
+            ProdOrderRtngLine.SETRANGE(Status,Status);
+            ProdOrderRtngLine.SETRANGE("Prod. Order No.","Prod. Order No.");
+            ProdOrderRtngLine.SETRANGE("Routing Reference No.","Line No.");
+            ProdOrderRtngLine.SETRANGE("Next Operation No.",'');
+            IF NOT ProdOrderRtngLine.ISEMPTY THEN BEGIN
+              ProdOrderRtngLine.SETFILTER("Flushing Method",'<>%1',ProdOrderRtngLine."Flushing Method"::Backward);
+              ShowWarning := NOT ProdOrderRtngLine.ISEMPTY;
+            END ELSE
+              ShowWarning := TRUE;
+          UNTIL (NEXT = 0) OR ShowWarning;
 
-          IF ShowWarning THEN BEGIN;
-            IF CONFIRM(STRSUBSTNO(Text004,ProdOrder.TABLECAPTION,ProdOrder."No.")) THEN
-              EXIT;
+        OnCheckMissingOutput(ProdOrder,ProdOrderLine,ProdOrderRtngLine,ShowWarning);
+        IF ShowWarning THEN
+          IF NOT CONFIRM(STRSUBSTNO(Text004,ProdOrder.TABLECAPTION,ProdOrder."No.")) THEN
             ERROR(Text005);
-          END;
-        END;
       END;
 
       WITH ProdOrderComp DO BEGIN
+        ShowWarning := FALSE;
         SETAUTOCALCFIELDS("Pick Qty. (Base)");
         SETRANGE(Status,ProdOrder.Status);
         SETRANGE("Prod. Order No.",ProdOrder."No.");
@@ -684,12 +690,13 @@
                 ("Flushing Method" <> "Flushing Method"::"Pick + Backward") AND
                 ("Routing Link Code" = '')) OR
                (("Routing Link Code" <> '') AND NOT RtngWillFlushComp(ProdOrderComp))
-            THEN BEGIN
-              IF CONFIRM(STRSUBSTNO(Text006,ProdOrder.TABLECAPTION,ProdOrder."No.")) THEN
-                EXIT;
-              ERROR(Text005);
-            END;
+            THEN
+              ShowWarning := TRUE;
           UNTIL NEXT = 0;
+
+        IF ShowWarning THEN
+          IF NOT CONFIRM(STRSUBSTNO(Text006,ProdOrder.TABLECAPTION,ProdOrder."No.")) THEN
+            ERROR(Text005);
       END;
     END;
 
@@ -784,7 +791,7 @@
       EXIT(NOT CapLedgEntry.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE SetTimeAndQuantityOmItemJnlLine@8(VAR ItemJnlLine@1000 : Record 83;ProdOrderRtngLine@1001 : Record 5409;OutputQtyBase@1003 : Decimal;OutputQty@1004 : Decimal);
+    LOCAL PROCEDURE SetTimeAndQuantityOmItemJnlLine@8(VAR ItemJnlLine@1000 : Record 83;ProdOrderRtngLine@1001 : Record 5409;OutputQtyBase@1003 : Decimal;OutputQty@1004 : Decimal;PutawayQtyBaseToCalc@1006 : Decimal);
     VAR
       CostCalculationManagement@1002 : Codeunit 5836;
     BEGIN
@@ -805,7 +812,7 @@
         ItemJnlLine.VALIDATE(
           "Run Time",
           CostCalculationManagement.CalcCostTime(
-            OutputQtyBase,
+            OutputQtyBase + PutawayQtyBaseToCalc,
             ProdOrderRtngLine."Setup Time",ProdOrderRtngLine."Setup Time Unit of Meas. Code",
             ProdOrderRtngLine."Run Time",ProdOrderRtngLine."Run Time Unit of Meas. Code",
             ProdOrderRtngLine."Lot Size",
@@ -871,6 +878,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostFlushItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckMissingOutput@36(VAR ProductionOrder@1000 : Record 5405;VAR ProdOrderLine@1001 : Record 5406;VAR ProdOrderRoutingLine@1002 : Record 5409;VAR ShowWarning@1003 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Employee Card];
     SourceTable=Table5200;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Mitarbeiter,Navigieren;
+                                ENU=New,Process,Report,Employee,Navigate];
     OnOpenPage=BEGIN
                  SetNoFieldVisible;
                  IsCountyVisible := FormatAddress.UseCounty("Country/Region Code");
@@ -34,7 +36,9 @@
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 184     ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -45,7 +49,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5200),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 76      ;2   ;Action    ;
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
@@ -54,7 +61,9 @@
                       ApplicationArea=#BasicHR;
                       RunObject=Page 5202;
                       RunPageLink=No.=FIELD(No.);
-                      Image=Picture }
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Category5 }
       { 75      ;2   ;Action    ;
                       Name=AlternativeAddresses;
                       CaptionML=[DEU=&Alternative Adressen;
@@ -91,7 +100,10 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5221;
                       RunPageLink=Employee No.=FIELD(No.);
-                      Image=Lock }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Lock;
+                      PromotedCategory=Category5 }
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=&Qualifikationen;
                                  ENU=Q&ualifications];
@@ -100,7 +112,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5206;
                       RunPageLink=Employee No.=FIELD(No.);
-                      Image=Certificate }
+                      Promoted=Yes;
+                      Image=Certificate;
+                      PromotedCategory=Category5 }
       { 87      ;2   ;Action    ;
                       CaptionML=[DEU=&Abwesenheiten;
                                  ENU=A&bsences];
@@ -109,7 +123,10 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5211;
                       RunPageLink=Employee No.=FIELD(No.);
-                      Image=Absence }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Absence;
+                      PromotedCategory=Category5 }
       { 23      ;2   ;Separator  }
       { 95      ;2   ;Action    ;
                       CaptionML=[DEU=A&bwesenheiten nach Kategorien;
@@ -150,8 +167,9 @@
                                   ORDER(Descending);
                       RunPageLink=Employee No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=VendorLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1901458458;2 ;Action    ;
                       Name=Attachments;
                       CaptionML=[DEU=Anhänge;
@@ -160,10 +178,8 @@
                                  ENU=Add a file as an attachment. You can attach images as well as documents.];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Attach;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1000 : Page 1173;
                                  RecRef@1001 : RecordRef;
@@ -204,7 +220,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                AssistEdit;
@@ -575,11 +591,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

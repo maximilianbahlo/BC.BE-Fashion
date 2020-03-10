@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,8 +60,11 @@
                                  ENU=Create a new template for a customer card.];
                       ApplicationArea=#All;
                       RunObject=Page 1341;
+                      Promoted=Yes;
                       Visible=CreateCustomerActionVisible;
                       Image=NewDocument;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
       { 3       ;1   ;Action    ;
                       Name=NewVendorTemplate;
@@ -71,8 +74,11 @@
                                  ENU=Create a new template for a vendor card.];
                       ApplicationArea=#All;
                       RunObject=Page 1344;
+                      Promoted=Yes;
                       Visible=CreateVendorActionVisible;
                       Image=NewDocument;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
       { 8       ;1   ;Action    ;
                       Name=NewItemTemplate;
@@ -82,8 +88,11 @@
                                  ENU=Create a new template for an item card.];
                       ApplicationArea=#All;
                       RunObject=Page 1342;
+                      Promoted=Yes;
                       Visible=CreateItemActionVisible;
                       Image=NewDocument;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
       { 9       ;1   ;Action    ;
                       Name=NewConfigTemplate;
@@ -93,8 +102,11 @@
                                  ENU=Create a new configuration template.];
                       ApplicationArea=#All;
                       RunObject=Page 8618;
+                      Promoted=Yes;
                       Visible=CreateConfigurationTemplateActionVisible;
                       Image=NewDocument;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       RunPageMode=Create }
       { 7       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -106,7 +118,10 @@
                       ToolTipML=[DEU=Bearbeiten Sie die ausgewählte Vorlage.;
                                  ENU=Edit the selected template.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
                       Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=VAR
                                  TempMiniCustomerTemplate@1000 : TEMPORARY Record 1300;
@@ -141,7 +156,10 @@
                       ToolTipML=[DEU=Löscht den Datensatz.;
                                  ENU=Delete the record.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
                       Image=Delete;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF CONFIRM(STRSUBSTNO(DeleteQst,Code)) THEN
                                    DELETE(TRUE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -194,11 +194,11 @@
     { 3   ;   ;Language Code       ;Code10        ;TableRelation=Language;
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5   ;   ;Attachment No.      ;Integer       ;CaptionML=[DEU=Dateianhangsnr.;
                                                               ENU=Attachment No.] }
-    { 6   ;   ;Subject             ;Text50        ;OnValidate=VAR
+    { 6   ;   ;Subject             ;Text100       ;OnValidate=VAR
                                                                 SegHeader@1000 : Record 5076;
                                                                 SegLine@1001 : Record 5077;
                                                                 UpdateLines@1002 : Boolean;
@@ -251,12 +251,13 @@
       Text004@1001 : TextConst 'DEU=Einmalig;ENU=Unique';
       Text005@1005 : TextConst 'DEU=Sie haben das Feld %1 geändert.\\Möchten Sie die Segmentszeilen mit demselben Aktivitätenvorlagencode und Sprachencode aktualisieren?;ENU=You have modified %1.\\Do you want to update the segment lines with the same Interaction Template Code and Language Code?';
 
+    [Internal]
     PROCEDURE CreateAttachment@1();
     VAR
       SegInteractLanguage@1000 : Record 5104;
       Attachment@1001 : Record 5062;
       WordManagement@1002 : Codeunit 5054;
-      ClientTypeManagement@1004 : Codeunit 4;
+      ClientTypeManagement@1004 : Codeunit 4030;
       NewAttachmentNo@1003 : Integer;
     BEGIN
       IF "Attachment No." <> 0 THEN BEGIN
@@ -282,6 +283,7 @@
         ERROR(Text000);
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1000 : Record 5062;
@@ -292,6 +294,7 @@
       Attachment.OpenAttachment("Segment No." + ' ' + Description,FALSE,"Language Code");
     END;
 
+    [Internal]
     PROCEDURE CopyFromAttachment@3();
     VAR
       SegInteractLanguage@1004 : Record 5104;
@@ -317,6 +320,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@4();
     VAR
       Attachment@1003 : Record 5062;
@@ -335,6 +339,7 @@
         ERROR(Text002);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -347,6 +352,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@6(Prompt@1000 : Boolean);
     VAR
       Attachment@1002 : Record 5062;

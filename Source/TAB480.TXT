@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -94,6 +94,8 @@
       DimSetTreeNode@1002 : Record 481;
       Found@1003 : Boolean;
     BEGIN
+      OnBeforeGetDimensionSetID(DimSetEntry);
+
       DimSetEntry2.COPY(DimSetEntry);
       IF DimSetEntry."Dimension Set ID" > 0 THEN
         DimSetEntry.SETRANGE("Dimension Set ID",DimSetEntry."Dimension Set ID");
@@ -149,6 +151,11 @@
           DimSetEntry2."Dimension Set ID" := NewID;
           DimSetEntry2.INSERT;
         UNTIL DimSetEntry.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDimensionSetID@1(VAR DimensionSetEntry@1000 : Record 480);
+    BEGIN
     END;
 
     BEGIN

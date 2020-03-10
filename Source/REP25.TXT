@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,8 @@
 
     PreviewMode=PrintLayout;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Finanzberichte,GuV,Bilanzabschluss;
+                             ENU=financial reporting,income statement,balance sheet];
   }
   DATASET
   {
@@ -72,6 +74,9 @@
                                  UNTIL (ColumnLayout.NEXT = 0) OR (i = ARRAYLEN(ColumnHeaderArrayText));
                              END;
                               }
+
+    { 113 ;2   ;Column  ;TodayFormatted      ;
+               SourceExpr=TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('d') }
 
     { 70  ;2   ;Column  ;ColumnLayoutName    ;
                SourceExpr=ColumnLayoutName }
@@ -152,17 +157,25 @@
                DataItemTable=Table85;
                DataItemTableView=SORTING(Schedule Name,Line No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               DimensionMgt@1000 : Codeunit 408;
+                             BEGIN
                                PageGroupNo := NextPageGroupNo;
 
                                SETFILTER("Date Filter",DateFilter);
                                SETFILTER("G/L Budget Filter",GLBudgetFilter);
                                SETFILTER("Cost Budget Filter",CostBudgetFilter);
                                SETFILTER("Business Unit Filter",BusinessUnitFilter);
+
+                               DimensionMgt.ResolveDimValueFilter(Dim1Filter,AnalysisView."Dimension 1 Code");
+                               DimensionMgt.ResolveDimValueFilter(Dim2Filter,AnalysisView."Dimension 2 Code");
+                               DimensionMgt.ResolveDimValueFilter(Dim3Filter,AnalysisView."Dimension 3 Code");
+                               DimensionMgt.ResolveDimValueFilter(Dim4Filter,AnalysisView."Dimension 4 Code");
                                SETFILTER("Dimension 1 Filter",Dim1Filter);
                                SETFILTER("Dimension 2 Filter",Dim2Filter);
                                SETFILTER("Dimension 3 Filter",Dim3Filter);
                                SETFILTER("Dimension 4 Filter",Dim4Filter);
+
                                SETFILTER("Cost Center Filter",CostCenterFilter);
                                SETFILTER("Cost Object Filter",CostObjectFilter);
                                SETFILTER("Cash Flow Forecast Filter",CashFlowFilter);
@@ -652,6 +665,7 @@
       AnalysisView@1005 : Record 363;
       GLSetup@1006 : Record 98;
       AccSchedManagement@1007 : Codeunit 8;
+      TypeHelper@1090 : Codeunit 10;
       AccSchedName@1028 : Code[10];
       AccSchedNameHidden@1038 : Code[10];
       ColumnLayoutName@1008 : Code[10];
@@ -761,6 +775,7 @@
       EXIT(ColumnValuesAsText);
     END;
 
+    [External]
     PROCEDURE InitAccSched@10();
     VAR
       ColumnLayout@1000 : Record 334;
@@ -801,23 +816,27 @@
       ShowRoundingHeader := NOT ColumnLayout.ISEMPTY;
     END;
 
+    [External]
     PROCEDURE SetAccSchedName@6(NewAccSchedName@1000 : Code[10]);
     BEGIN
       AccSchedNameHidden := NewAccSchedName;
       AccSchedNameEditable := TRUE;
     END;
 
+    [External]
     PROCEDURE SetAccSchedNameNonEditable@16(NewAccSchedName@1000 : Code[10]);
     BEGIN
       SetAccSchedName(NewAccSchedName);
       AccSchedNameEditable := FALSE;
     END;
 
+    [External]
     PROCEDURE SetColumnLayoutName@1(ColLayoutName@1000 : Code[10]);
     BEGIN
       ColumnLayoutNameHidden := ColLayoutName;
     END;
 
+    [External]
     PROCEDURE SetFilters@4(NewDateFilter@1000 : Text;NewBudgetFilter@1001 : Text;NewCostBudgetFilter@1007 : Text;NewBusUnitFilter@1002 : Text;NewDim1Filter@1003 : Text;NewDim2Filter@1004 : Text;NewDim3Filter@1005 : Text;NewDim4Filter@1006 : Text);
     BEGIN
       DateFilterHidden := NewDateFilter;
@@ -831,6 +850,7 @@
       UseHiddenFilters := TRUE;
     END;
 
+    [External]
     PROCEDURE ShowLine@3(Bold@1000 : Boolean;Italic@1001 : Boolean) : Boolean;
     BEGIN
       IF "Acc. Schedule Line"."Totaling Type" = "Acc. Schedule Line"."Totaling Type"::"Set Base For Percent" THEN
@@ -1053,6 +1073,9 @@
       <Fields>
         <Field Name="AccScheduleName_Name">
           <DataField>AccScheduleName_Name</DataField>
+        </Field>
+        <Field Name="TodayFormatted">
+          <DataField>TodayFormatted</DataField>
         </Field>
         <Field Name="ColumnLayoutName">
           <DataField>ColumnLayoutName</DataField>
@@ -2587,7 +2610,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
+                      <Value EvaluationMode="Auto">=First(Fields!TodayFormatted.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>

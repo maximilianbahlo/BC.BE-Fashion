@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,8 +59,8 @@
                                                    CaptionML=[DEU=Arbeitsplannummern;
                                                               ENU=Routing Nos.] }
     { 35  ;   ;Current Production Forecast;Code10 ;TableRelation="Production Forecast Name".Name;
-                                                   CaptionML=[DEU=Aktuelle Absatzplanung;
-                                                              ENU=Current Production Forecast] }
+                                                   CaptionML=[DEU=Aktuelle Bedarfsplanung;
+                                                              ENU=Current Demand Forecast] }
     { 37  ;   ;Use Forecast on Locations;Boolean  ;CaptionML=[DEU=Absatzpl. pro Lagerort verw.;
                                                               ENU=Use Forecast on Locations] }
     { 38  ;   ;Combined MPS/MRP Calculation;Boolean;

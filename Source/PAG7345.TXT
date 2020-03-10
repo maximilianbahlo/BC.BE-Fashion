@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Artikel;
+                                ENU=New,Process,Report,Line,Item];
     OnOpenPage=VAR
                  WhseWkshSelected@1000 : Boolean;
                BEGIN
@@ -69,7 +71,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SourceDocLine;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WMSMgt.ShowSourceDocLine(
                                    "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
@@ -81,7 +83,9 @@
                       ToolTipML=[DEU=Zeigt die Zeile für einen anderen Logistikbeleg an, dem die Lageraktivität zugeordnet ist.;
                                  ENU=View the line on another warehouse document that the warehouse activity is for.];
                       ApplicationArea=#Warehouse;
+                      Promoted=Yes;
                       Image=Line;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WMSMgt.ShowWhseDocLine(
                                    "Whse. Document Type","Whse. Document No.","Whse. Document Line No.");
@@ -94,7 +98,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -112,7 +118,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category5 }
       { 4       ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Lagerplatzposten;
@@ -141,7 +149,7 @@
                                   Location Code=FIELD(Location Code);
                       Promoted=Yes;
                       Image=CustomerLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
@@ -155,7 +163,7 @@
                                   Variant Code=FIELD(Variant Code);
                       Promoted=Yes;
                       Image=BinContent;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 32      ;1   ;ActionGroup;
@@ -384,7 +392,7 @@
                            ENU=Specifies the quantity on the pick worksheet line that is available to pick. This quantity includes released warehouse shipment lines.];
                 ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
-                SourceExpr=AvailableQtyToPick;
+                SourceExpr=AvailableQtyToPickExcludingQCBins;
                 Editable=FALSE }
 
     { 33  ;2   ;Field     ;
@@ -511,11 +519,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -530,7 +540,7 @@
       CurrentWkshName@1005 : Code[10];
       CurrentLocationCode@1003 : Code[10];
       CurrentSortingMethod@1000 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To';
-      ItemDescription@1004 : Text[50];
+      ItemDescription@1004 : Text[100];
       QtyCrossDockedUOM@1008 : Decimal;
       QtyCrossDockedAllUOMBase@1007 : Decimal;
       QtyCrossDockedUOMBase@1006 : Decimal;

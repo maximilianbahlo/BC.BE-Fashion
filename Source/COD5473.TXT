@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE ProcessComplexTypes@8(VAR CompanyInformation@1000 : Record 79;PostalAddressJSON@1002 : Text);
     BEGIN
       UpdatePostalAddress(PostalAddressJSON,CompanyInformation);
     END;
 
+    [External]
     PROCEDURE PostalAddressToJSON@5(CompanyInformation@1000 : Record 79) JSON : Text;
     VAR
       GraphMgtComplexTypes@1001 : Codeunit 5468;
@@ -28,6 +30,7 @@
         GraphMgtComplexTypes.GetPostalAddressJSON(Address,"Address 2",City,County,"Country/Region Code","Post Code",JSON);
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@11(IsCompanyIdFound@1000 : Boolean);
     VAR
       DummyCompanyInfo@1002 : Record 79;
@@ -54,6 +57,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddEmailAddress@1(VAR JSONManagement@1004 : Codeunit 5459;Name@1000 : Text;Type@1003 : Text;Address@1001 : Text);
     VAR
       JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -68,7 +72,8 @@
       JSONManagement.AddJObjectToCollection(JObject);
     END;
 
-    PROCEDURE GetPostalAddress@39(PostalAddressesString@1005 : Text;AddressType@1011 : Text;VAR Address@1007 : Text[50];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
+    [External]
+    PROCEDURE GetPostalAddress@39(PostalAddressesString@1005 : Text;AddressType@1011 : Text;VAR Address@1007 : Text[100];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
     VAR
       JSONManagement@1008 : Codeunit 5459;
       GraphCollectionMgtContact@1010 : Codeunit 5458;
@@ -91,6 +96,7 @@
       PostCode := COPYSTR(Value,1,MAXSTRLEN(PostCode));
     END;
 
+    [External]
     PROCEDURE GetEmailAddress@14(EmailAddressesString@1002 : Text;AddressType@1001 : Text;VAR Address@1003 : Text);
     VAR
       JSONManagement@1000 : Codeunit 5459;
@@ -103,6 +109,7 @@
       JSONManagement.GetStringPropertyValueFromJObjectByName(JObject,'address',Address);
     END;
 
+    [External]
     PROCEDURE GetPhone@73(PhonesString@1001 : Text;PhoneType@1004 : Text;VAR Number@1000 : Text);
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -115,6 +122,7 @@
       JSONManagement.GetStringPropertyValueFromJObjectByName(JObject,'number',Number);
     END;
 
+    [External]
     PROCEDURE GetWebsite@10(WebsiteString@1000 : Text;VAR Website@1001 : Text);
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -125,6 +133,7 @@
       JSONManagement.GetStringPropertyValueFromJObjectByName(JObject,'address',Website);
     END;
 
+    [External]
     PROCEDURE GetSocialNetworksJSON@7(VAR O365SocialNetwork@1000 : Record 2122;VAR SocialNetworks@1001 : Text);
     VAR
       JSONMgt@1002 : Codeunit 5459;
@@ -143,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HasPostalAddress@2(AddressString@1000 : Text;AddressType@1003 : Text) : Boolean;
     VAR
       JSONManagement@1001 : Codeunit 5459;
@@ -152,6 +162,7 @@
       EXIT(JSONManagement.GetJObjectFromCollectionByPropertyValue(JObject,'type',AddressType));
     END;
 
+    [External]
     PROCEDURE HasEmailAddress@6(EmailAddressString@1000 : Text;AddressType@1003 : Text) : Boolean;
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -161,6 +172,7 @@
       EXIT(JSONManagement.GetJObjectFromCollectionByPropertyValue(JObject,'type',AddressType));
     END;
 
+    [External]
     PROCEDURE HasPhoneNumber@3(PhoneNumberString@1000 : Text;PhoneType@1003 : Text) : Boolean;
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -206,7 +218,7 @@
     END;
 
     [External]
-    PROCEDURE UpdatePostalAddressJson@61(PostalAddressesString@1000 : Text;AddressType@1010 : Text;Address@1007 : Text[50];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
+    PROCEDURE UpdatePostalAddressJson@61(PostalAddressesString@1000 : Text;AddressType@1010 : Text;Address@1007 : Text[100];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
     VAR
       JSONManagement@1006 : Codeunit 5459;
       GraphCollectionMgtContact@1009 : Codeunit 5458;
@@ -300,25 +312,6 @@
       IF NOT JSONManagement.GetPropertyValueFromJObjectByName(JObject,'type',Type) THEN
         JSONManagement.ReplaceOrAddJPropertyInJObject(JObject,'type',WebsiteType);
       EXIT(JSONManagement.WriteObjectToString);
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnItem@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
-    VAR
-      DummyCompanyInfo@1004 : Record 79;
-      GraphMgtGeneralTools@1006 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
-        RecRef,NewId,Handled,DATABASE::"Company Information",DummyCompanyInfo.FIELDNO(Id));
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    VAR
-      DummyCompanyInfo@1004 : Record 79;
-      GraphMgtGeneralTools@1007 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,DATABASE::"Company Information",DummyCompanyInfo.FIELDNO(Id));
     END;
 
     [EventSubscriber(Codeunit,5465,ApiSetup)]

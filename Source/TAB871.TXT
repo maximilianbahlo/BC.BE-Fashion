@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
       Cust@1000 : Record 18;
       Item@1001 : Record 27;
       Vend@1002 : Record 23;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       IF "Source No." = '' THEN
         EXIT;

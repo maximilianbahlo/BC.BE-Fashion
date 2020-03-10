@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -318,6 +318,7 @@
         UNTIL ItemJnlLine2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetStdCostWksh@1(NewStdCostWkshName@1000 : Code[10]);
     BEGIN
       StdCostWkshName := NewStdCostWkshName;
@@ -374,6 +375,7 @@
           END;
     END;
 
+    [External]
     PROCEDURE Initialize@3();
     VAR
       DocNo2@1001 : Code[20];

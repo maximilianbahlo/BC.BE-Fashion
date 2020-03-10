@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -121,7 +121,7 @@
                                  SETFILTER("Expiration Date",'%1 | %2..',0D,WORKDATE);
                                END;
 
-                               CurrReport.CREATETOTALS(Amount);
+                               CLEAR(Amount);
                              END;
 
                OnAfterGetRecord=BEGIN

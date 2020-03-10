@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
       Field@1000 : Record 2000000041;
       LimitExceededErr@1001 : TextConst 'DEU=Sie können nicht mehr als drei Zeilen für benutzerdefinierte Adressformate erstellen.;ENU=You cannot create more than three Custom Address Format Lines.';
 
+    [External]
     PROCEDURE MoveLine@1(MoveBy@1000 : Integer);
     VAR
       CustomAddressFormatLine@1001 : Record 726;
@@ -77,6 +78,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupField@2();
     VAR
       CompanyInformation@1002 : Record 79;

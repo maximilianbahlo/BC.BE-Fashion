@@ -1,15 +1,15 @@
-﻿OBJECT Page 9180 System Information
+﻿OBJECT Page 9180 Latest Error
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Systeminformationen;
-               ENU=System Information];
+    CaptionML=[DEU=Letzter Fehler;
+               ENU=Latest Error];
     ApplicationArea=#All;
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -29,90 +29,66 @@
                 Name=Fields;
                 ContainerType=ContentArea }
 
-    { 3   ;1   ;Field     ;
-                Name=Version;
-                CaptionML=[DEU=Version;
-                           ENU=Version];
-                ApplicationArea=#All;
-                SourceExpr=GetVersion }
-
-    { 2   ;1   ;Field     ;
-                Name=CreatedDateTime;
-                CaptionML=[DEU=Erstellt;
-                           ENU=Created];
-                ApplicationArea=#All;
-                SourceExpr=GetCreatedDateTime }
-
-    { 11  ;1   ;Group     ;
-                Name=ErrorGroup;
-                Visible=ErrorOccurred;
+    { 2   ;1   ;Group     ;
                 GroupType=Group }
 
     { 5   ;2   ;Group     ;
                 CaptionML=[DEU=Fehlerdetails;
                            ENU=Error Details];
+                Visible=ErrorOccurred;
                 GroupType=Group }
 
     { 7   ;3   ;Field     ;
                 Name=ErrorText;
                 CaptionML=[DEU=Fehlertext;
                            ENU=Error Text];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr=GETLASTERRORTEXT }
 
     { 6   ;3   ;Field     ;
                 Name=ErrorCode;
                 CaptionML=[DEU=Fehlercode;
                            ENU=Error Code];
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr=GETLASTERRORCODE }
 
-    { 10  ;3   ;Field     ;
+    { 10  ;3   ;Group     ;
                 Name=ErrorCallStackLabel;
                 CaptionML=[DEU=Fehler-Aufrufliste;
                            ENU=Error Callstack];
-                ApplicationArea=#Advanced }
+                GroupType=Group }
 
-    { 4   ;3   ;Field     ;
+    { 4   ;4   ;Field     ;
                 Name=ErrorCallStack;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr=GETLASTERRORCALLSTACK;
                 MultiLine=Yes;
                 ShowCaption=No }
 
-    { 9   ;3   ;Field     ;
+    { 9   ;3   ;Group     ;
                 Name=ErrorObjectLabel;
                 CaptionML=[DEU=Fehlerobjekt;
                            ENU=Error Object];
-                ApplicationArea=#Advanced }
+                GroupType=Group }
 
-    { 8   ;3   ;Field     ;
+    { 8   ;4   ;Field     ;
                 Name=ErrorObject;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#All;
                 SourceExpr=GetErrorObject;
                 MultiLine=Yes;
                 ShowCaption=No }
+
+    { 12  ;2   ;Group     ;
+                Visible=NOT ErrorOccurred;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Es sind seit der letzten Anmeldung keine Fehler aufgetreten.;
+                                     ENU=No errors have occurred since you last logged in] }
 
   }
   CODE
   {
     VAR
-      ApplicationSystemConstants@1000 : Codeunit 9015;
       ErrorOccurred@1001 : Boolean;
-
-    LOCAL PROCEDURE GetVersion@3() : Text;
-    BEGIN
-      EXIT(STRSUBSTNO('%1 (%2)',ApplicationSystemConstants.ApplicationVersion,ApplicationSystemConstants.ApplicationBuild));
-    END;
-
-    LOCAL PROCEDURE GetCreatedDateTime@4() : DateTime;
-    VAR
-      CompanyInformation@1000 : Record 79;
-    BEGIN
-      CompanyInformation.GET;
-
-      EXIT(CompanyInformation."Created DateTime");
-    END;
 
     LOCAL PROCEDURE GetErrorObject@1() : Text;
     BEGIN

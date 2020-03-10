@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -341,7 +341,7 @@
 
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 32  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 32  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 33  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -507,6 +507,8 @@
         IF NotEnough THEN
           MESSAGE(Text011);
       END;
+
+      OnAfterAutofillQtyToHandle(WhseWkshLine);
     END;
 
     [External]
@@ -597,6 +599,7 @@
       AvailableQty := AvailQtyBase - QtyAssgndOnWkshBase + AssignedQtyOnReservedLines;
     END;
 
+    [External]
     PROCEDURE CalcReservedNotFromILEQty@41(QtyBaseAvailToPick@1002 : Decimal;VAR QtyToPick@1001 : Decimal;VAR QtyToPickBase@1000 : Decimal);
     BEGIN
       CreatePick.CheckReservation(
@@ -631,6 +634,7 @@
           WhseWkshLine.SETRANGE("Location Code","Location Code");
           WhseWkshLine.SETRANGE("Variant Code","Variant Code");
           WhseWkshLine.SETRANGE("From Unit of Measure Code","From Unit of Measure Code");
+          OnCalcAvailQtyToMoveOnAfterSetFilters(WhseWkshLine,Rec);
           WhseWkshLine.CALCSUMS("Qty. to Handle (Base)");
           QtyAvailToMoveBase := QtyAvailToMoveBase - WhseWkshLine."Qty. to Handle (Base)";
         END;
@@ -693,7 +697,7 @@
     END;
 
     [External]
-    PROCEDURE GetItem@13(ItemNo@1000 : Code[20];VAR ItemDescription@1001 : Text[50]);
+    PROCEDURE GetItem@13(ItemNo@1000 : Code[20];VAR ItemDescription@1001 : Text[100]);
     BEGIN
       IF ItemNo = '' THEN
         ItemDescription := ''
@@ -735,7 +739,13 @@
       WMSMgt@1003 : Codeunit 7302;
       Cubage@1004 : Decimal;
       Weight@1005 : Decimal;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckBin(Rec,LocationCode,BinCode,Inbound,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       GetLocation(LocationCode);
       IF NOT Location."Directed Put-away and Pick" THEN
         EXIT;
@@ -940,10 +950,8 @@
          ((USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode))
       THEN BEGIN
         IF USERID <> '' THEN BEGIN
-          IF WmsMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-            CurrentLocationCode := WmsMgt.GetDefaultLocation;
-            WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
-          END;  // Fashion  BEDAV CLI 07.04.16
+          CurrentLocationCode := WmsMgt.GetDefaultLocation;
+          WhseWkshName.SETRANGE("Location Code",CurrentLocationCode);
         END;
         IF NOT WhseWkshName.FINDFIRST THEN BEGIN
           IF USERID <> '' THEN BEGIN
@@ -978,29 +986,22 @@
     VAR
       WhseWkshName@1002 : Record 7327;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
       WhseWkshName.GET(
         WhseWkshLine.GETRANGEMAX("Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text009,CurrentLocationCode,WhseWkshName.TABLECAPTION,CurrentWkshName,USERID);
     END;
 
     LOCAL PROCEDURE CheckWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text007,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text007,USERID);
+      END;
     END;
 
     [External]
@@ -1094,6 +1095,33 @@
       IF "Qty. per Unit of Measure" <> 0 THEN
         EXIT(ROUND(CalcAvailableQtyBase / "Qty. per Unit of Measure",0.00001));
       EXIT(0);
+    END;
+
+    [External]
+    PROCEDURE AvailableQtyToPickExcludingQCBins@46() : Decimal;
+    VAR
+      UnitOfMeasureManagement@1000 : Codeunit 5402;
+    BEGIN
+      IF "Qty. per Unit of Measure" <> 0 THEN
+        EXIT(UnitOfMeasureManagement.CalcQtyFromBase(CalcAvailableQtyBase - QtyOnQCBins,"Qty. per Unit of Measure"));
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE QtyOnQCBins@27() : Decimal;
+    VAR
+      AvailQtyBaseInQCBins@1000 : Query 7345;
+      ReturnedQty@1005 : Decimal;
+    BEGIN
+      AvailQtyBaseInQCBins.SETRANGE(Location_Code,"Location Code");
+      AvailQtyBaseInQCBins.SETRANGE(Item_No,"Item No.");
+      AvailQtyBaseInQCBins.SETRANGE(Variant_Code,"Variant Code");
+      IF NOT AvailQtyBaseInQCBins.OPEN THEN
+        EXIT(0);
+      IF NOT AvailQtyBaseInQCBins.READ THEN
+        EXIT(0);
+      ReturnedQty := AvailQtyBaseInQCBins.Sum_Qty_Base;
+      AvailQtyBaseInQCBins.CLOSE;
+      EXIT(ReturnedQty);
     END;
 
     [External]
@@ -1288,11 +1316,22 @@
         SETRANGE("Source Line No.",SourceLineNo);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutofillQtyToHandle@2(VAR WhseWorksheetLine@1000 : Record 7326);
     BEGIN
-    {
-      Fashion
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBin@43(WhseWorksheetLine@1000 : Record 7326;LocationCode@1003 : Code[10];BinCode@1002 : Code[20];Inbound@1001 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcAvailQtyToMoveOnAfterSetFilters@6(VAR NewWhseWorksheetLine@1000 : Record 7326;VAR WhseWorksheetLine@1001 : Record 7326);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

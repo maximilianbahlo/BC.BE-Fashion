@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     OnOpenPage=VAR
                  UserSecurityStatus@1000 : Record 9062;
                  DataSensitivity@1003 : Record 2000000159;
+                 CRMConnectionSetup@1005 : Record 5330;
+                 IntegrationSynchJobErrors@1006 : Record 5339;
                  PermissionManager@1001 : Codeunit 9002;
                  RoleCenterNotificationMgt@1002 : Codeunit 1430;
                  ConfPersonalizationMgt@1004 : Codeunit 9170;
@@ -36,8 +38,10 @@
                  UnclassifiedFields := DataSensitivity.COUNT;
 
                  RoleCenterNotificationMgt.ShowNotifications;
-                 ConfPersonalizationMgt.OnRoleCenterOpen;
+                 ConfPersonalizationMgt.RaiseOnOpenRoleCenterEvent;
                  ShowIntelligentCloud := NOT SoftwareAsAService;
+                 IntegrationSynchJobErrors.SetDataIntegrationUIElementsVisible(ShowDataIntegrationCues);
+                 ShowD365SIntegrationCues := CRMConnectionSetup.IsEnabled;
 
                  IF PageNotifier.IsAvailable THEN BEGIN
                    PageNotifier := PageNotifier.Create;
@@ -67,16 +71,22 @@
                 ActionList=ACTIONS
                 {
                   { 8       ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 10      ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -85,17 +95,16 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
                  }
 
     { 2   ;1   ;Group     ;
-                GroupType=CueGroup;
-                Layout=Wide }
+                GroupType=CueGroup }
 
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Benutzer - Zum Überprüfen;
@@ -169,15 +178,43 @@
                             END;
                              }
 
+    { 14  ;1   ;Group     ;
+                CaptionML=[DEU=Datenintegration;
+                           ENU=Data Integration];
+                Visible=ShowDataIntegrationCues;
+                GroupType=CueGroup }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Integrationsfehler;
+                           ENU=Integration Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler in Verbindung mit der Datenintegration an.;
+                           ENU=Specifies the number of errors related to data integration.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="CDS Integration Errors";
+                Visible=ShowDataIntegrationCues;
+                DrillDownPageID=Integration Synch. Error List }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                           ENU=Coupled Data Synchronization Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler an, die bei der letzten Synchronisierung gekoppelter Daten zwischen Business Central und Dynamics 365 for Sales aufgetreten sind.;
+                           ENU=Specifies the number of errors that occurred in the latest synchronization of coupled data between Business Central and Dynamics 365 for Sales.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Coupled Data Synch Errors";
+                Visible=ShowD365SIntegrationCues;
+                DrillDownPageID=CRM Skipped Records }
+
   }
   CODE
   {
     VAR
-      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       SoftwareAsAService@1000 : Boolean;
       NumberOfPlans@1001 : Integer;
       UnclassifiedFields@1003 : Integer;
       ShowIntelligentCloud@1004 : Boolean;
+      ShowD365SIntegrationCues@1005 : Boolean;
+      ShowDataIntegrationCues@1006 : Boolean;
 
     LOCAL PROCEDURE GetNumberOfPlans@9() : Integer;
     VAR

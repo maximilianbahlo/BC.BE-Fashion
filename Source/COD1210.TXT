@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -226,6 +226,7 @@
       EXIT(FORMAT(DataExchDef.Type));
     END;
 
+    [Internal]
     PROCEDURE ExportToFile@5(EntryNo@1000 : Integer);
     VAR
       DataExch@1003 : Record 1220;

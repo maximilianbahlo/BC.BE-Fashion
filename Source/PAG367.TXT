@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,11 +52,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -65,33 +67,7 @@
   CODE
   {
 
-    PROCEDURE GetSelectionFilterPostCode_FN@5079201() : Text;
-    VAR
-      PostCode_LT@5079201 : Record 225;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
-      // BEDAV CLI 17.12.15..
-      CurrPage.SETSELECTIONFILTER(PostCode_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
-      // ..BEDAV CLI 17.12.15
-    END;
-
-    PROCEDURE GetSelectionFilterCity_FN@5079200() : Text;
-    VAR
-      PostCode_LT@5079201 : Record 225;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
-    BEGIN
-      // BEDAV CLI 17.12.15..
-      CurrPage.SETSELECTIONFILTER(PostCode_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
-      // ..BEDAV CLI 17.12.15
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -50,6 +52,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Sales Shipment Header");
+                              END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
 
@@ -693,9 +699,9 @@
       FormatDocument@1043 : Codeunit 368;
       SegManagement@1010 : Codeunit 5051;
       ItemTrackingDocMgt@1036 : Codeunit 6503;
-      CustAddr@1012 : ARRAY [8] OF Text[50];
-      ShipToAddr@1013 : ARRAY [8] OF Text[50];
-      CompanyAddr@1014 : ARRAY [8] OF Text[50];
+      CustAddr@1012 : ARRAY [8] OF Text[100];
+      ShipToAddr@1013 : ARRAY [8] OF Text[100];
+      CompanyAddr@1014 : ARRAY [8] OF Text[100];
       SalesPersonText@1015 : Text[20];
       ReferenceText@1016 : Text[80];
       MoreLines@1017 : Boolean;
@@ -742,11 +748,13 @@
       NoCaptionLbl@6828 : TextConst 'DEU=Nr.;ENU=No.';
       PageCaptionCap@1003 : TextConst 'DEU=Seite %1 von %2;ENU=Page %1 of %2';
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(5) <> '';
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewNoOfCopies@1000 : Integer;NewShowInternalInfo@1001 : Boolean;NewLogInteraction@1002 : Boolean;NewShowCorrectionLines@1003 : Boolean;NewShowLotSN@1004 : Boolean;DisplayAsmInfo@1005 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -788,9 +796,20 @@
       EXIT(UnitOfMeasure.Description);
     END;
 
+    [External]
     PROCEDURE BlanksForIndent@4() : Text[10];
     BEGIN
       EXIT(PADSTR('',2,' '));
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@9();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@6(VAR SalesShipmentHeader@1000 : Record 110);
+    BEGIN
     END;
 
     BEGIN

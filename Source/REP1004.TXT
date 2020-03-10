@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -249,7 +249,7 @@
       Item2@1011 : Record 27;
       TempItemErrorBuffer@1012 : TEMPORARY Record 5890;
       TempItemErrorBufferBookmark@1015 : TEMPORARY Record 5890;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       PeriodErrorText@1020 : Text[250];
       NoteText@1000 : Text[250];
       ItemHyperlink@1017 : Text;

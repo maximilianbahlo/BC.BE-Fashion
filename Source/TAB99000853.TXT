@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -786,7 +786,8 @@
       OnAfterTransferFromJobPlanningLine(Rec,JobPlanningLine);
     END;
 
-    LOCAL PROCEDURE TransferBindings@10(VAR ReservEntry@1000 : Record 337;VAR TrackingEntry@1004 : Record 337) : Decimal;
+    [External]
+    PROCEDURE TransferBindings@10(VAR ReservEntry@1000 : Record 337;VAR TrackingEntry@1004 : Record 337) : Decimal;
     VAR
       OppositeReservEntry@1001 : Record 337;
       AutoReservedQty@1002 : Decimal;
@@ -997,6 +998,8 @@
           TrkgReservEntry."Expected Receipt Date" := GetExpectedReceiptDate
         ELSE
           TrkgReservEntry."Shipment Date" := "Due Date";
+
+      OnAfterTransferToTrackingEntry(TrkgReservEntry,Rec,UseSecondaryFields);
     END;
 
     [External]
@@ -1114,6 +1117,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFromJobPlanningLine@41(VAR InventoryProfile@1000 : Record 99000853;JobPlanningLine@1001 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferToTrackingEntry@26(VAR ReservationEntry@1000 : Record 337;InventoryProfile@1001 : Record 99000853;UseSecondaryFields@1002 : Boolean);
     BEGIN
     END;
 

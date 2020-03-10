@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,8 @@
                DataItemTableView=SORTING(No.)
                                  WHERE(Type=CONST(Inventory));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(InvtValue,TotalInvtValue_Item);
+                               CLEAR(InvtValue);
+                               CLEAR(TotalInvtValue_Item);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -359,6 +360,7 @@
       UnitCost := UnitCost + CostAmount / ABS(Quantity);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewEndingDate@1000 : Date;NewPeriodLength@1001 : DateFormula);
     BEGIN
       PeriodStartDate[5] := NewEndingDate;

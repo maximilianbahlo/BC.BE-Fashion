@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     SourceTable=Table5992;
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,In Rechnung stellen,Drucken/Senden;
+                                ENU=New,Process,Report,Invoice,Print/Send];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
 
@@ -57,8 +59,9 @@
                       RunObject=Page 6033;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 57      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -69,7 +72,9 @@
                       RunPageLink=Type=CONST(General),
                                   Table Name=CONST(Service Invoice Header),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 89      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -78,7 +83,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -90,7 +98,9 @@
                       ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
                                  ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=Log;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  TempServDocLog@1000 : TEMPORARY Record 5912;
                                BEGIN
@@ -120,7 +130,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SendToMultiple;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ServiceInvHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(ServiceInvHeader);
@@ -136,7 +146,7 @@
                       ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ServiceInvHeader);
                                  ServiceInvHeader.PrintRecords(TRUE);
@@ -150,7 +160,7 @@
                       ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -162,7 +172,9 @@
                       ToolTipML=[DEU=Zeigen Sie den Status sowie alle auftretenden Fehler an, wenn der Beleg als elektronisches Dokument oder OCR-Datei über den Belegaustauschdienst gesendet wurde.;
                                  ENU=View the status and any errors if the document was sent as an electronic document or OCR file through the document exchange service.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=Log;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowActivityLog;
                                END;
@@ -251,6 +263,8 @@
                 Editable=FALSE }
 
     { 15  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Service;
                 SourceExpr="Country/Region Code" }
 
@@ -581,11 +595,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

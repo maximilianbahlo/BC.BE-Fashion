@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,NAVDE11.00;
+    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,51 @@
     { 2   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
-    { 3   ;   ;Modify Submitted Reports;Boolean   ;CaptionML=[DEU=Übermittelte Berichte ändern;
-                                                              ENU=Modify Submitted Reports] }
+    { 3   ;   ;Modify Submitted Reports;Boolean   ;CaptionML=[DEU=Bearbeitung zulassen;
+                                                              ENU=Allow Modification] }
+    { 20  ;   ;VAT Return Period No. Series;Code20;TableRelation="No. Series";
+                                                   CaptionML=[DEU=MwSt.-Rückgabezeitraums-Nummernserie;
+                                                              ENU=VAT Return Period No. Series] }
+    { 21  ;   ;Report Version      ;Code10        ;CaptionML=[DEU=Berichtsversion;
+                                                              ENU=Report Version] }
+    { 22  ;   ;Period Reminder Time;Integer       ;CaptionML=[DEU=Zeit für den Mahnungszeitraum;
+                                                              ENU=Period Reminder Time];
+                                                   MinValue=0 }
+    { 23  ;   ;Update Period Job Frequency;Option ;CaptionML=[DEU=Zeitraum der Auftragshäufigkeit aktualisieren;
+                                                              ENU=Update Period Job Frequency];
+                                                   OptionCaptionML=[DEU=Nie,Täglich,Wöchentlich;
+                                                                    ENU=Never,Daily,Weekly];
+                                                   OptionString=Never,Daily,Weekly }
+    { 24  ;   ;Manual Receive Period CU ID;Integer;TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=[DEU=Zeitraums-CU-ID manuell empfangen;
+                                                              ENU=Manual Receive Period CU ID] }
+    { 25  ;   ;Manual Receive Period CU Cap;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Manual Receive Period CU ID)));
+                                                   CaptionML=[DEU=Zeitraums-CU-Obergrenze manuell empfangen;
+                                                              ENU=Manual Receive Period CU Cap];
+                                                   Editable=No }
+    { 26  ;   ;Auto Receive Period CU ID;Integer  ;TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=[DEU=Zeitraums-CU-ID automatisch empfangen;
+                                                              ENU=Auto Receive Period CU ID] }
+    { 27  ;   ;Auto Receive Period CU Cap;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Auto Receive Period CU ID)));
+                                                   CaptionML=[DEU=Zeitraums-CU-Obergrenze automatisch empfangen;
+                                                              ENU=Auto Receive Period CU Cap];
+                                                   Editable=No }
+    { 28  ;   ;Receive Submitted Return CU ID;Integer;
+                                                   TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=[DEU=Übermittelte Rückgabe-CU-ID empfangen;
+                                                              ENU=Receive Submitted Return CU ID] }
+    { 29  ;   ;Receive Submitted Return CUCap;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Receive Submitted Return CU ID)));
+                                                   CaptionML=[DEU=Übermittelte Rückgabe-CU-Obergrenze empfangen;
+                                                              ENU=Receive Submitted Return CUCap];
+                                                   Editable=No }
     { 11000;  ;Source Identifier   ;Text11        ;CaptionML=[DEU=Quellenbezeichner;
                                                               ENU=Source Identifier] }
     { 11001;  ;Transmission Process ID;Text3      ;CaptionML=[DEU=Übertragungsprozess-ID;

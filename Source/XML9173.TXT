@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,12 @@
                                                   SourceTableView=SORTING(Field1,Field3,Field4);
                                                   LinkFields=Field1=FIELD(Field3);
                                                   LinkTable=Aggregate Permission Set;
-                                                  MinOccurs=Zero }
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             IF "Aggregate Permission Set".Scope <> "Aggregate Permission Set".Scope::System THEN
+                                                                               currXMLport.SKIP;
+                                                                           END;
+                                                                            }
 
     { [{9528B63D-77D5-4532-AB26-A792C010542A}];3 ;ObjectType          ;Element ;Field   ;
                                                   DataType=Option;
@@ -122,7 +127,12 @@
                                                   LinkFields=Field1=FIELD(Field2),
                                                              Field2=FIELD(Field3);
                                                   LinkTable=Aggregate Permission Set;
-                                                  MinOccurs=Zero }
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             IF "Aggregate Permission Set".Scope <> "Aggregate Permission Set".Scope::Tenant THEN
+                                                                               currXMLport.SKIP;
+                                                                           END;
+                                                                            }
 
     { [{9322E1A6-EC35-4155-869C-ADBB1AC0267A}];3 ;ObjectType          ;Element ;Field   ;
                                                   DataType=Option;
@@ -210,6 +220,7 @@
     VAR
       ExportInExtensionSchema@1000 : Boolean;
 
+    [External]
     PROCEDURE SetExportToExtensionSchema@1(ExtensionSchema@1000 : Boolean);
     BEGIN
       ExportInExtensionSchema := ExtensionSchema;

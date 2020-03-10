@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,11 @@
                     ORDER(Descending);
     PageType=List;
     UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 SetDataIntegrationUIElementsVisible(ShowDataIntegrationActions);
+                 ShowD365SIntegrationActions := CRMConnectionSetup.IsEnabled;
+               END;
+
     OnAfterGetRecord=VAR
                        RecID@1002 : RecordID;
                      BEGIN
@@ -29,7 +34,7 @@
                        RecID := "Destination Record ID";
                        OpenDestinationPageTxt := GetPageLink(RecID);
 
-                       HasRecords := NOT ISEMPTY;
+                       HasRecords := TRUE;
                      END;
 
     ActionList=ACTIONS
@@ -67,27 +72,29 @@
                                END;
                                 }
       { 17      ;1   ;ActionGroup;
-                      Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics 365 for Sales;
-                                 ENU=Dynamics 365 for Sales] }
+                      Name=ActionGroupDataIntegration;
+                      CaptionML=[DEU=Datenintegration;
+                                 ENU=Data Integration];
+                      Visible=ShowDataIntegrationActions }
       { 15      ;2   ;Action    ;
-                      Name=CRMSynchronizeNow;
+                      Name=DataIntegrationSynchronizeNow;
                       CaptionML=[DEU=Synchronisieren;
                                  ENU=Synchronize];
-                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
-                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ToolTipML=[DEU=Aktualisierte Daten aus integrierten Produkten oder Diensten senden oder abrufen.;
+                                 ENU=Send or get updated data from integrated products or services.];
                       ApplicationArea=#Suite;
+                      Visible=ShowDataIntegrationActions;
                       Enabled=HasRecords;
                       Image=Refresh;
                       OnAction=VAR
-                                 CRMIntegrationManagement@1001 : Codeunit 5330;
                                  LocalRecordID@1000 : RecordID;
+                                 SynchronizeHandled@1002 : Boolean;
                                BEGIN
                                  IF ISEMPTY THEN
                                    EXIT;
 
                                  GetRecordID(LocalRecordID);
-                                 CRMIntegrationManagement.UpdateOneNow(LocalRecordID);
+                                 ForceSynchronizeDataIntegration(LocalRecordID,SynchronizeHandled);
                                END;
                                 }
       { 14      ;2   ;ActionGroup;
@@ -97,6 +104,7 @@
                                  ENU=Coupling];
                       ToolTipML=[DEU=Eine Kopplung zwischen dem Dynamics 365-Datensatz und einem Dynamics 365 for Sales-Datensatz erstellen, ändern oder löschen.;
                                  ENU=Create, change, or delete a coupling between the Dynamics 365 record and a Dynamics 365 for Sales record.];
+                      Visible=ShowD365SIntegrationActions;
                       Image=LinkAccount }
       { 13      ;3   ;Action    ;
                       Name=ManageCRMCoupling;
@@ -105,6 +113,7 @@
                       ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Dynamics 365 for Sales-Entität.;
                                  ENU=Create or modify the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
+                      Visible=ShowD365SIntegrationActions;
                       Enabled=HasRecords;
                       Image=LinkAccount;
                       OnAction=VAR
@@ -125,6 +134,7 @@
                       ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Entität.;
                                  ENU=Delete the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
+                      Visible=ShowD365SIntegrationActions;
                       Enabled=HasRecords;
                       Image=UnLinkAccount;
                       OnAction=VAR
@@ -210,10 +220,13 @@
     VAR
       InvalidOrMissingSourceErr@1003 : TextConst 'DEU=Der Quelldatensatz wurde nicht gefunden.;ENU=The source record was not found.';
       InvalidOrMissingDestinationErr@1004 : TextConst 'DEU=Der Zieldatensatz wurde nicht gefunden.;ENU=The destination record was not found.';
+      CRMConnectionSetup@1009 : Record 5330;
       OpenSourcePageTxt@1005 : Text;
       OpenDestinationPageTxt@1006 : Text;
       OpenPageTok@1007 : TextConst 'DEU=Anzeigen;ENU=View';
       HasRecords@1000 : Boolean;
+      ShowDataIntegrationActions@1001 : Boolean;
+      ShowD365SIntegrationActions@1002 : Boolean;
 
     LOCAL PROCEDURE GetRecordID@8(VAR LocalRecordID@1001 : RecordID);
     VAR
@@ -237,12 +250,16 @@
     LOCAL PROCEDURE GetPageLink@7(VAR RecID@1000 : RecordID) : Text;
     VAR
       TableMetadata@1002 : Record 2000000136;
+      CRMConnectionSetup@1001 : Record 5330;
       ReferenceRecordRef@1003 : RecordRef;
     BEGIN
       TableMetadata.SETRANGE(ID,RecID.TABLENO);
-      IF TableMetadata.FINDFIRST THEN
+      IF TableMetadata.FINDFIRST THEN BEGIN
         IF TableMetadata.TableType = TableMetadata.TableType::MicrosoftGraph THEN
           EXIT('');
+        IF (TableMetadata.TableType = TableMetadata.TableType::CRM) AND NOT CRMConnectionSetup.IsEnabled THEN
+          EXIT('');
+      END;
 
       IF NOT ReferenceRecordRef.GET(RecID) THEN
         EXIT('');

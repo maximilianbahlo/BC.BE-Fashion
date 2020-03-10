@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN11.00,IC;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -45,15 +45,17 @@
       SalesPostViaJobQueue@1000 : Codeunit 88;
       HideDialog@1003 : Boolean;
       IsHandled@1004 : Boolean;
+      DefaultOption@1006 : Integer;
     BEGIN
       HideDialog := FALSE;
       IsHandled := FALSE;
-      OnBeforeConfirmSalesPost(SalesHeader,HideDialog,IsHandled);
+      DefaultOption := 3;
+      OnBeforeConfirmSalesPost(SalesHeader,HideDialog,IsHandled,DefaultOption,PostAndSend);
       IF IsHandled THEN
         EXIT;
 
       IF NOT HideDialog THEN
-        IF NOT ConfirmPost(SalesHeader) THEN
+        IF NOT ConfirmPost(SalesHeader,DefaultOption) THEN
           EXIT;
 
       OnAfterConfirmPost(SalesHeader);
@@ -67,47 +69,38 @@
       OnAfterPost(SalesHeader);
     END;
 
-    LOCAL PROCEDURE ConfirmPost@4(VAR SalesHeader@1000 : Record 36) : Boolean;
+    LOCAL PROCEDURE ConfirmPost@4(VAR SalesHeader@1000 : Record 36;DefaultOption@1003 : Integer) : Boolean;
     VAR
+      ConfirmManagement@1002 : Codeunit 27;
       Selection@1001 : Integer;
-      Text001_L@5079200 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
     BEGIN
+      IF DefaultOption > 3 THEN
+        DefaultOption := 3;
+      IF DefaultOption <= 0 THEN
+        DefaultOption := 1;
+
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              // Fashion...
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ShipInvoiceQst,3);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-              END;  // Fashion
+              Selection := STRMENU(ShipInvoiceQst,DefaultOption);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+              IF Selection = 0 THEN
+                EXIT(FALSE);
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion...
-              TESTFIELD("IC Source Company",'');  // IC
-
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...Fashion
-                Selection := STRMENU(ReceiveInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Receive := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;  // Fashion
+              Selection := STRMENU(ReceiveInvoiceQst,DefaultOption);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END
           ELSE
-            IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
+            IF NOT ConfirmManagement.ConfirmProcess(
+                 STRSUBSTNO(PostConfirmQst,FORMAT("Document Type")),TRUE)
+            THEN
               EXIT(FALSE);
         END;
         "Print Posted Documents" := FALSE;
@@ -115,6 +108,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Preview@2(VAR SalesHeader@1000 : Record 36);
     VAR
       SalesPostYesNo@1001 : Codeunit 81;
@@ -130,7 +124,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterConfirmPost@7(SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE OnAfterConfirmPost@7(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
@@ -151,14 +145,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmSalesPost@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmSalesPost@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean;VAR DefaultOption@1003 : Integer;VAR PostAndSend@1004 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      BE-Fashion
-    }
     END.
   }
 }

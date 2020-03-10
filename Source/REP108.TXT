@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer - Order Detail];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   SalesLineFilter := "Sales Line".GETFILTERS;
                   PeriodText := "Sales Line".GETFILTER("Shipment Date");
                 END;
@@ -30,7 +30,7 @@
                OnPreDataItem=BEGIN
                                PageGroupNo := 1;
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS(SalesOrderAmountLCY);
+                               CLEAR(SalesOrderAmountLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -97,7 +97,8 @@
                ReqFilterHeadingML=[DEU=Verkaufszeile;
                                    ENU=Sales Order Line];
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(SalesOrderAmountLCY,SalesOrderAmount);
+                               CLEAR(SalesOrderAmountLCY);
+                               CLEAR(SalesOrderAmount);
                              END;
 
                OnAfterGetRecord=BEGIN

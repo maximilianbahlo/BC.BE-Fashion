@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,12 @@
                DimMgt@1000 : Codeunit 408;
              BEGIN
                DimMgt.DeleteDefaultDim(DATABASE::"Service Order Type",Code);
+             END;
+
+    OnRename=VAR
+               DimMgt@1000 : Codeunit 408;
+             BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Service Order Type",xRec.Code,Code);
              END;
 
     CaptionML=[DEU=Serviceauftragsart;
@@ -23,7 +29,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

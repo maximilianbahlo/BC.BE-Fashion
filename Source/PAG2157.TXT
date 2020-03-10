@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -301,7 +301,6 @@
                 ToolTipML=[DEU=Gibt den MwSt.-Prozentsatz an, der in den Verkaufs- oder Einkaufszeilen mit diesem MwSt.-Kennzeichen verwendet wurde.;
                            ENU=Specifies the VAT % that was used on the sales or purchase lines with this VAT Identifier.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                DecimalPlaces=0:3;
                 SourceExpr=TaxRateText;
                 Enabled=TaxRateEditable;
                 OnValidate=BEGIN
@@ -403,7 +402,7 @@
       InvoiceDiscountNotification@1019 : Notification;
       CurrencyFormat@1001 : Text;
       TaxRateText@1018 : Text;
-      VATProductPostingGroupDescription@1027 : Text[50];
+      VATProductPostingGroupDescription@1027 : Text[100];
       VATAmount@1002 : Decimal;
       TaxRate@1009 : Decimal;
       LineQuantity@1003 : Decimal;

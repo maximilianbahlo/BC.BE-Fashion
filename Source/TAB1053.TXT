@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -121,6 +121,7 @@
         UNTIL ReminderTermsTranslation.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Save@36(CustLedgerEntry@1003 : Record 21);
     VAR
       Customer@1004 : Record 18;

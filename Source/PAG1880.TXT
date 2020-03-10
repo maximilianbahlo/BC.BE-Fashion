@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       VATProdPostingVisible@1000 : Boolean;
       VATBusPostingVisible@1001 : Boolean;
 
+    [External]
     PROCEDURE ShowCustomerTemplate@2();
     BEGIN
       ResetVisibility;
@@ -65,6 +66,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE ShowVendorTemplate@3();
     BEGIN
       ResetVisibility;
@@ -73,6 +75,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE ShowItemTemplate@4();
     BEGIN
       ResetVisibility;

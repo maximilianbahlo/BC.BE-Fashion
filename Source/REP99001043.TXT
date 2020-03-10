@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -138,6 +138,7 @@
                                               IF CopyRoutingLink THEN
                                                 ProdBOMLine2.VALIDATE("Routing Link Code",ProdBOMLine3."Routing Link Code");
                                               ProdBOMLine2."Ending Date" := 0D;
+                                              OnBeforeInsertNewProdBOMLine(ProdBOMLine2,ProdBOMLine3);
                                               ProdBOMLine2.INSERT;
                                             UNTIL ProdBOMLine3.NEXT = 0;
                                         END ELSE BEGIN
@@ -469,6 +470,11 @@
           ProductionBOMVersion.SETRANGE("Version Code",Result);
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewProdBOMLine@2(VAR ProductionBOMLine@1000 : Record 99000772;FromProductionBOMLine@1001 : Record 99000772);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -92,6 +92,7 @@
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
+    {    ;Enabled                                  }
   }
   FIELDGROUPS
   {
@@ -344,7 +345,8 @@
       WorkflowStep@1000 : Record 1502;
     BEGIN
       WorkflowStep.SETRANGE("Workflow Code",Code);
-      WorkflowStep.DELETEALL(TRUE);
+      IF NOT WorkflowStep.ISEMPTY THEN
+        WorkflowStep.DELETEALL(TRUE);
     END;
 
     LOCAL PROCEDURE SetEntryPoint@2();
@@ -352,7 +354,8 @@
       WorkflowStep@1000 : Record 1502;
     BEGIN
       WorkflowStep.SETRANGE("Workflow Code",Code);
-      WorkflowStep.MODIFYALL("Entry Point",FALSE,TRUE);
+      IF NOT WorkflowStep.ISEMPTY THEN
+        WorkflowStep.MODIFYALL("Entry Point",FALSE,TRUE);
 
       WorkflowStep.SETRANGE("Previous Workflow Step ID",0);
       IF WorkflowStep.FINDFIRST THEN BEGIN
@@ -366,7 +369,8 @@
       WorkflowStep@1000 : Record 1502;
     BEGIN
       WorkflowStep.SETRANGE("Workflow Code",Code);
-      WorkflowStep.MODIFYALL("Entry Point",FALSE,FALSE);
+      IF NOT WorkflowStep.ISEMPTY THEN
+        WorkflowStep.MODIFYALL("Entry Point",FALSE,FALSE);
     END;
 
     LOCAL PROCEDURE CheckEntryPointsAreEvents@4();
@@ -710,6 +714,7 @@
       ImportExportWorkflow.IMPORT;
     END;
 
+    [External]
     PROCEDURE CanDelete@33(ThrowErrors@1000 : Boolean) : Boolean;
     VAR
       WorkflowStepInstance@1001 : Record 1504;

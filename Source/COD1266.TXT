@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
       EXIT(DECRYPT(Text))
     END;
 
+    [Internal]
     PROCEDURE ExportKey@4();
     VAR
       StdPasswordDialog@1000 : Page 9815;
@@ -66,6 +67,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportKey@3();
     VAR
       FileManagement@1003 : Codeunit 419;
@@ -92,6 +94,7 @@
       FileManagement.DeleteServerFile(TempKeyFilePath);
     END;
 
+    [Internal]
     PROCEDURE ChangeKey@15();
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -119,17 +122,33 @@
       FileManagement.DeleteServerFile(TempKeyFilePath);
     END;
 
+    [Internal]
     PROCEDURE EnableEncryption@2();
+    VAR
+      StdPasswordDialog@1002 : Page 9815;
+      ExportKey@1001 : Boolean;
+      ServerFilename@1000 : Text;
     BEGIN
-      IF CONFIRM(EnableEncryptionConfirmTxt,TRUE) THEN
+      IF CONFIRM(EnableEncryptionConfirmTxt,TRUE) THEN BEGIN
+        IF CONFIRM(ExportEncryptionKeyConfirmQst,TRUE) THEN BEGIN
+          StdPasswordDialog.EnableBlankPassword(FALSE);
+          IF StdPasswordDialog.RUNMODAL <> ACTION::OK THEN
+            ExportKey := TRUE;
+        END;
+
         EnableEncryptionSilently;
+        IF ExportKey THEN BEGIN
+          ServerFilename := EXPORTENCRYPTIONKEY(StdPasswordDialog.GetPasswordValue);
+          DownloadFile(ServerFilename);
+        END;
+      END;
     END;
 
+    [Internal]
     PROCEDURE EnableEncryptionSilently@28();
     BEGIN
       // no user interaction on webservices
       CREATEENCRYPTIONKEY;
-      ExportKey;
       EncryptDataInAllCompanies;
     END;
 
@@ -185,7 +204,11 @@
     PROCEDURE EncryptDataInAllCompanies@11();
     VAR
       Company@1000 : Record 2000000006;
+      PermissionManager@1001 : Codeunit 9002;
     BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        OnBeforeEncryptDataInAllCompaniesOnPrem;
+
       Company.FINDSET;
       REPEAT
         EncryptServicePasswordData(Company.Name);
@@ -196,7 +219,11 @@
     LOCAL PROCEDURE DecryptDataInAllCompanies@12();
     VAR
       Company@1000 : Record 2000000006;
+      PermissionManager@1001 : Codeunit 9002;
     BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        OnBeforeDecryptDataInAllCompaniesOnPrem;
+
       Company.FINDSET;
       REPEAT
         DecryptServicePasswordData(Company.Name);
@@ -354,6 +381,7 @@
       MESSAGE(EncryptionKeyImportedMsg);
     END;
 
+    [External]
     PROCEDURE GetEncryptionIsNotActivatedQst@24() : Text;
     BEGIN
       EXIT(EncryptionIsNotActivatedQst);
@@ -488,6 +516,16 @@
       IF NOT TryGenerateHash(HashBytes,MemoryStream.ToArray,FORMAT(HashAlgorithmType)) THEN
         ERROR(GETLASTERRORTEXT);
       EXIT(ConvertByteHashToString(HashBytes));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeEncryptDataInAllCompaniesOnPrem@37();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDecryptDataInAllCompaniesOnPrem@38();
+    BEGIN
     END;
 
     BEGIN

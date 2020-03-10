@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,10 @@
                  TESTFIELD("Recording No.",0);
              END;
 
+    ObsoleteState=Pending;
+    ObsoleteReason=Merged to W1;
     CaptionML=[DEU=Inventurbemerkungszeile;
                ENU=Phys. Inventory Comment Line];
-    LookupPageID=Page5005367;
-    DrillDownPageID=Page5005367;
   }
   FIELDS
   {

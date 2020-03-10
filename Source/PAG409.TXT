@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,10 +51,11 @@
                       PromotedCategory=Process;
                       OnAction=VAR
                                  SMTPMail@1000 : Codeunit 400;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
                                  IF CurrPage.EDITABLE THEN BEGIN
                                    IF NOT ("SMTP Server" = '') THEN
-                                     IF NOT DIALOG.CONFIRM(ConfirmApplyO365Qst) THEN
+                                     IF NOT ConfirmManagement.ConfirmProcess(ConfirmApplyO365Qst,TRUE) THEN
                                        EXIT;
                                    SMTPMail.ApplyOffice365Smtp(Rec);
                                    AuthenticationOnAfterValidate;
@@ -106,9 +107,7 @@
                 ToolTipML=[DEU=Legt den Port des SMTP-Servers fest. Die Standardeinstellung lautet 25.;
                            ENU=Specifies the port of the SMTP server. The default setting is 25.];
                 ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=0:0;
                 NotBlank=Yes;
-                Numeric=Yes;
                 SourceExpr="SMTP Server Port";
                 MinValue=1;
                 OnValidate=BEGIN
@@ -159,11 +158,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     DelayedInsert=Yes;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Zugriffsberechtigungen;
+                             ENU=access rights privilege];
     SourceTableTemporary=Yes;
     OnInit=BEGIN
              CanManageUsersOnTenant := PermissionManager.CanManageUsersOnTenant(USERSECURITYID);
@@ -85,6 +87,7 @@
     OnDeleteRecord=VAR
                      PermissionSetLink@1002 : Record 9802;
                      TenantPermissionSet@1000 : Record 2000000165;
+                     UserGroupPermissionSet@1003 : Record 9003;
                      PermissionPagesMgt@1001 : Codeunit 9001;
                    BEGIN
                      PermissionPagesMgt.DisallowEditingPermissionSetsForNonAdminUsers;
@@ -94,6 +97,9 @@
 
                      PermissionSetLink.SETRANGE("Linked Permission Set ID","Role ID");
                      PermissionSetLink.DELETEALL;
+
+                     UserGroupPermissionSet.SETRANGE("Role ID","Role ID");
+                     UserGroupPermissionSet.DELETEALL;
 
                      TenantPermissionSet.GET("App ID","Role ID");
                      TenantPermissionSet.DELETE;
@@ -261,19 +267,16 @@
                                  FileManagement@1005 : Codeunit 419;
                                  ExportPermissionSets@1001 : XMLport 9173;
                                  OutStr@1004 : OutStream;
-                                 Filter@1006 : Text;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Rec);
-                                 IF FINDSET THEN BEGIN
-                                   Filter := "Role ID";
-                                   IF NEXT <> 0 THEN
-                                     REPEAT
-                                       Filter += '|' + "Role ID";
-                                     UNTIL NEXT = 0
-                                 END;
+                                 IF FINDSET THEN
+                                   REPEAT
+                                     IF AggregatePermissionSet.GET(Scope,"App ID","Role ID") THEN
+                                       AggregatePermissionSet.MARK(TRUE);
+                                   UNTIL NEXT = 0;
                                  RESET;
 
-                                 AggregatePermissionSet.SETFILTER("Role ID",Filter);
+                                 AggregatePermissionSet.MARKEDONLY(TRUE);
                                  IF PermissionManager.IsSandboxConfiguration THEN
                                    IF CONFIRM(ExportExtensionSchemaQst) THEN BEGIN
                                      TempBlob.INIT;

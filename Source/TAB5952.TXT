@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
 
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 2   ;   ;Location Name       ;Text50        ;FieldClass=FlowField;
+    { 2   ;   ;Location Name       ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Location.Name WHERE (Code=FIELD(Location Code)));
                                                    CaptionML=[DEU=Lagerortname;
                                                               ENU=Location Name];
@@ -34,7 +34,7 @@
 
                                                    CaptionML=[DEU=Ressourcennr.;
                                                               ENU=Resource No.] }
-    { 4   ;   ;Resource Name       ;Text50        ;FieldClass=FlowField;
+    { 4   ;   ;Resource Name       ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Resource No.)));
                                                    CaptionML=[DEU=Ressourcenname;
                                                               ENU=Resource Name];

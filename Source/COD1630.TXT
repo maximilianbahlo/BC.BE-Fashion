@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,17 +16,18 @@
   {
     VAR
       AddinDeploymentHelper@1001 : Codeunit 1640;
-      OfficeHostType@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
+      OfficeHostType@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
       UploadSuccessMsg@1000 : TextConst '@@@="%1=number of documents";DEU=%1 Beleg(e) wurde(n) erfolgreich an den OCR-Dienst gesendet.;ENU=Sent %1 document(s) to the OCR service successfully.';
       CodeUnitNotFoundErr@1002 : TextConst 'DEU=Das Objekt, das die Integration in Office abwickelt, wird nicht gefunden.;ENU=Cannot find the object that handles integration with Office.';
 
-    PROCEDURE InitializeHost@1003(NewOfficeHost@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1003 : Text);
+    PROCEDURE InitializeHost@1003(NewOfficeHost@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1003 : Text);
     VAR
       OfficeHostManagement@1002 : Codeunit 1631;
     BEGIN
       OfficeHostManagement.InitializeHost(NewOfficeHost,NewHostType);
     END;
 
+    [External]
     PROCEDURE InitializeContext@1006(TempNewOfficeAddinContext@1000 : TEMPORARY Record 1600);
     VAR
       OfficeHostManagement@1002 : Codeunit 1631;
@@ -46,7 +47,7 @@
     END;
 
     [External]
-    PROCEDURE AddRecipient@1005(Name@1000 : Text[50];Email@1001 : Text[80]);
+    PROCEDURE AddRecipient@1005(Name@1000 : Text[100];Email@1001 : Text[80]);
     BEGIN
       InvokeExtension('addRecipient',Name,Email,'','');
     END;
@@ -115,6 +116,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CloseEnginePage@1020();
     VAR
       OfficeHostManagement@1000 : Codeunit 1631;
@@ -122,6 +124,7 @@
       OfficeHostManagement.CloseCurrentPage;
     END;
 
+    [External]
     PROCEDURE DisplayOCRUploadSuccessMessage@1012(UploadedDocumentCount@1000 : Integer);
     BEGIN
       MESSAGE(STRSUBSTNO(UploadSuccessMsg,UploadedDocumentCount));
@@ -156,6 +159,7 @@
       OfficeHostManagement.GetTempOfficeAddinContext(TempOfficeAddinContext);
     END;
 
+    [External]
     PROCEDURE GetEmailBody@2(OfficeAddinContext@1001 : Record 1600) : Text;
     VAR
       OfficeHostManagement@1000 : Codeunit 1631;
@@ -164,6 +168,7 @@
         EXIT(OfficeHostManagement.GetEmailBody(OfficeAddinContext));
     END;
 
+    [External]
     PROCEDURE GetFinancialsDocument@10() DocumentJSON : Text;
     VAR
       TempOfficeAddinContext@1001 : TEMPORARY Record 1600;
@@ -282,6 +287,7 @@
                                   OfficeHostType.OutlookMobileApp]));
     END;
 
+    [Internal]
     PROCEDURE SendApprovalRequest@1022(VAR IncomingDocument@1000 : Record 130);
     VAR
       ApprovalsMgmt@1006 : Codeunit 1535;
@@ -291,6 +297,7 @@
         ApprovalsMgmt.OnSendIncomingDocForApproval(IncomingDocument);
     END;
 
+    [Internal]
     PROCEDURE SendToIncomingDocument@1018(VAR TempExchangeObject@1000 : TEMPORARY Record 1602;VAR IncomingDocument@1007 : Record 130;VAR IncomingDocAttachment@1006 : Record 133) : Boolean;
     VAR
       Vendor@1005 : Record 23;
@@ -331,6 +338,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SendToOCR@1008(VAR IncomingDocument@1000 : Record 130);
     VAR
       OfficeHostManagement@1005 : Codeunit 1631;
@@ -338,6 +346,7 @@
       OfficeHostManagement.SendToOCR(IncomingDocument);
     END;
 
+    [External]
     PROCEDURE TraceCategory@3() : Text;
     BEGIN
       EXIT('AL Office Add-in');

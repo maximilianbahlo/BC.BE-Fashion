@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,10 +66,12 @@
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
                       ApplicationArea=#Reservation;
                       Image=Cancel;
-                      OnAction=BEGIN
+                      OnAction=VAR
+                                 ConfirmManagement@1000 : Codeunit 27;
+                               BEGIN
                                  IF NOT EnableReservations THEN
                                    EXIT;
-                                 IF NOT CONFIRM(Text001,FALSE) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                    EXIT;
                                  ReservEngineMgt.CancelReservation(Rec);
                                  UpdateReservFrom;
@@ -188,11 +190,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

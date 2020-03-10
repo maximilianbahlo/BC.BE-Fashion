@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -86,8 +86,11 @@
                                                               ENU=Operation No.];
                                                    NotBlank=Yes }
     { 5   ;   ;Next Operation No.  ;Code30        ;OnValidate=BEGIN
-                                                                SetRecalcStatus;
                                                                 GetLine;
+                                                                IF (xRec."Next Operation No." = '') AND ("Next Operation No." <> '') AND NoTerminationProcessesExist THEN
+                                                                  ERROR(NoTerminationProcessesErr);
+
+                                                                SetRecalcStatus;
                                                               END;
 
                                                    CaptionML=[DEU=Nächste Arbeitsgangnr.;
@@ -158,7 +161,7 @@
                                                    CaptionML=[DEU=Abteilungscode;
                                                               ENU=Work Center Group Code];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Setup Time          ;Decimal       ;OnValidate=BEGIN
                                                                 CalcStartingEndingDates(Direction::Forward);
@@ -554,9 +557,10 @@
                                                    MaintainSIFTIndex=No }
     {    ;Status,Work Center No.                   }
     {    ;Prod. Order No.,Status,Flushing Method   }
-    {    ;Starting Date,Starting Time             ;MaintainSQLIndex=No;
+    {    ;Starting Date,Starting Time,Routing Status;
+                                                   MaintainSQLIndex=No;
                                                    MaintainSIFTIndex=No }
-    {    ;Ending Date,Ending Time                 ;MaintainSQLIndex=No;
+    {    ;Ending Date,Ending Time,Routing Status  ;MaintainSQLIndex=No;
                                                    MaintainSIFTIndex=No }
   }
   FIELDGROUPS
@@ -580,6 +584,7 @@
       GLSetup@1005 : Record 98;
       ProdOrderCapNeed@1014 : Record 5410;
       PurchLine@1021 : Record 39;
+      TempErrorMessage@1026 : TEMPORARY Record 700;
       CalcProdOrder@1015 : Codeunit 99000773;
       ProdOrderRouteMgt@1016 : Codeunit 99000772;
       Text004@1019 : TextConst 'DEU=Einige Arbeitsgänge beziehen sich auf den soeben gelöschten Arbeitsgang. Die Referenzen sind\in den Feldern %1 und %2.\\Dies muss korrigiert werden, da ein Arbeitsgang, der auf einen nicht vorhandenen\Arbeitsgang verweist, ernsthafte Fehler in der Kapazitätsplanung verursacht.\\Möchten Sie die fraglichen Zeilen sehen?\(Beachten Sie die Spalten Nächste Arbeitsgangnr. und Vorherige Arbeitsgangnr.);ENU=Some routing lines are referring to the operation just deleted. The references are\in the fields %1 and %2.\\This may have to be corrected as a routing line referring to a non-existent\operation will lead to serious errors in capacity planning.\\Do you want to see a list of the lines in question?\(Access the columns Next Operation No. and Previous Operation No.)';
@@ -590,6 +595,8 @@
       Text008@1023 : TextConst 'DEU=''%1'' kann nicht von ''%2'' in ''%3'' geändert werden.;ENU=You cannot change the %1 from %2 to %3.';
       Text009@1024 : TextConst 'DEU=Wenn Sie ''%1'' in ''%2'' ändern, wird die gesamte zugewiesene Kapazität gelöscht, und ''%1'' kann für den Arbeitsgang nicht mehr geändert werden.\\Möchten Sie den Vorgang wirklich fortsetzen?;ENU=If you change the %1 to %2, then all related allocated capacity will be deleted, and you will not be able to change the %1 of the operation again.\\Are you sure that you want to continue?';
       SkipUpdateOfCompBinCodes@1017 : Boolean;
+      TimeShiftedOnParentLineMsg@1025 : TextConst 'DEU=Startdatum/-zeit der Produktion des Endartikels wurde nach vorne verschoben, da eine Unterkomponente länger dauert als geplant.;ENU=The production starting date-time of the end item has been moved forward because a subassembly is taking longer than planned.';
+      NoTerminationProcessesErr@1028 : TextConst 'DEU=Beim letzten Arbeitsgang muss das Feld "Nächste Arbeitsgangnr." leer sein.;ENU=On the last operation, the Next Operation No. field must be empty.';
 
     [External]
     PROCEDURE Caption@12() : Text[100];
@@ -614,6 +621,92 @@
       ProdOrderLine.SETRANGE("Routing No.","Routing No.");
       ProdOrderLine.SETRANGE("Routing Reference No.","Routing Reference No.");
       ProdOrderLine.FIND('-');
+    END;
+
+    PROCEDURE CopyFromPlanningRoutingLine@30(PlanningRoutingLine@1000 : Record 99000830);
+    BEGIN
+      "Operation No." := PlanningRoutingLine."Operation No.";
+      "Next Operation No." := PlanningRoutingLine."Next Operation No.";
+      "Previous Operation No." := PlanningRoutingLine."Previous Operation No.";
+      Type := PlanningRoutingLine.Type;
+      "No." := PlanningRoutingLine."No.";
+      "Work Center No." := PlanningRoutingLine."Work Center No.";
+      "Work Center Group Code" := PlanningRoutingLine."Work Center Group Code";
+      Description := PlanningRoutingLine.Description;
+      "Setup Time" := PlanningRoutingLine."Setup Time";
+      "Run Time" := PlanningRoutingLine."Run Time";
+      "Wait Time" := PlanningRoutingLine."Wait Time";
+      "Move Time" := PlanningRoutingLine."Move Time";
+      "Fixed Scrap Quantity" := PlanningRoutingLine."Fixed Scrap Quantity";
+      "Lot Size" := PlanningRoutingLine."Lot Size";
+      "Scrap Factor %" := PlanningRoutingLine."Scrap Factor %";
+      "Setup Time Unit of Meas. Code" := PlanningRoutingLine."Setup Time Unit of Meas. Code";
+      "Run Time Unit of Meas. Code" := PlanningRoutingLine."Run Time Unit of Meas. Code";
+      "Wait Time Unit of Meas. Code" := PlanningRoutingLine."Wait Time Unit of Meas. Code";
+      "Move Time Unit of Meas. Code" := PlanningRoutingLine."Move Time Unit of Meas. Code";
+      "Minimum Process Time" := PlanningRoutingLine."Minimum Process Time";
+      "Maximum Process Time" := PlanningRoutingLine."Maximum Process Time";
+      "Concurrent Capacities" := PlanningRoutingLine."Concurrent Capacities";
+      "Send-Ahead Quantity" := PlanningRoutingLine."Send-Ahead Quantity";
+      "Routing Link Code" := PlanningRoutingLine."Routing Link Code";
+      "Standard Task Code" := PlanningRoutingLine."Standard Task Code";
+      "Unit Cost per" := PlanningRoutingLine."Unit Cost per";
+      Recalculate := PlanningRoutingLine.Recalculate;
+      "Sequence No. (Forward)" := PlanningRoutingLine."Sequence No.(Forward)";
+      "Sequence No. (Backward)" := PlanningRoutingLine."Sequence No.(Backward)";
+      "Fixed Scrap Qty. (Accum.)" := PlanningRoutingLine."Fixed Scrap Qty. (Accum.)";
+      "Scrap Factor % (Accumulated)" := PlanningRoutingLine."Scrap Factor % (Accumulated)";
+      "Sequence No. (Actual)" := PlanningRoutingLine."Sequence No. (Actual)";
+      "Starting Time" := PlanningRoutingLine."Starting Time";
+      "Starting Date" := PlanningRoutingLine."Starting Date";
+      "Ending Time" := PlanningRoutingLine."Ending Time";
+      "Ending Date" := PlanningRoutingLine."Ending Date";
+      "Unit Cost Calculation" := PlanningRoutingLine."Unit Cost Calculation";
+      "Input Quantity" := PlanningRoutingLine."Input Quantity";
+      "Critical Path" := PlanningRoutingLine."Critical Path";
+      "Direct Unit Cost" := PlanningRoutingLine."Direct Unit Cost";
+      "Indirect Cost %" := PlanningRoutingLine."Indirect Cost %";
+      "Overhead Rate" := PlanningRoutingLine."Overhead Rate";
+      "Expected Operation Cost Amt." := PlanningRoutingLine."Expected Operation Cost Amt.";
+      "Expected Capacity Ovhd. Cost" := PlanningRoutingLine."Expected Capacity Ovhd. Cost";
+      "Expected Capacity Need" := PlanningRoutingLine."Expected Capacity Need";
+    END;
+
+    PROCEDURE CopyFromRoutingLine@31(RoutingLine@1000 : Record 99000764);
+    BEGIN
+      "Operation No." := RoutingLine."Operation No.";
+      "Next Operation No." := RoutingLine."Next Operation No.";
+      "Previous Operation No." := RoutingLine."Previous Operation No.";
+      Type := RoutingLine.Type;
+      "No." := RoutingLine."No.";
+      "Work Center No." := RoutingLine."Work Center No.";
+      "Work Center Group Code" := RoutingLine."Work Center Group Code";
+      Description := RoutingLine.Description;
+      "Setup Time" := RoutingLine."Setup Time";
+      "Run Time" := RoutingLine."Run Time";
+      "Wait Time" := RoutingLine."Wait Time";
+      "Move Time" := RoutingLine."Move Time";
+      "Fixed Scrap Quantity" := RoutingLine."Fixed Scrap Quantity";
+      "Lot Size" := RoutingLine."Lot Size";
+      "Scrap Factor %" := RoutingLine."Scrap Factor %";
+      "Minimum Process Time" := RoutingLine."Minimum Process Time";
+      "Maximum Process Time" := RoutingLine."Maximum Process Time";
+      "Concurrent Capacities" := RoutingLine."Concurrent Capacities";
+      IF "Concurrent Capacities" = 0 THEN
+        "Concurrent Capacities" := 1;
+      "Send-Ahead Quantity" := RoutingLine."Send-Ahead Quantity";
+      "Setup Time Unit of Meas. Code" := RoutingLine."Setup Time Unit of Meas. Code";
+      "Run Time Unit of Meas. Code" := RoutingLine."Run Time Unit of Meas. Code";
+      "Wait Time Unit of Meas. Code" := RoutingLine."Wait Time Unit of Meas. Code";
+      "Move Time Unit of Meas. Code" := RoutingLine."Move Time Unit of Meas. Code";
+      "Routing Link Code" := RoutingLine."Routing Link Code";
+      "Standard Task Code" := RoutingLine."Standard Task Code";
+      "Sequence No. (Forward)" := RoutingLine."Sequence No. (Forward)";
+      "Sequence No. (Backward)" := RoutingLine."Sequence No. (Backward)";
+      "Fixed Scrap Qty. (Accum.)" := RoutingLine."Fixed Scrap Qty. (Accum.)";
+      "Scrap Factor % (Accumulated)" := RoutingLine."Scrap Factor % (Accumulated)";
+      "Unit Cost per" := RoutingLine."Unit Cost per";
+      FillDefaultLocationAndBins;
     END;
 
     LOCAL PROCEDURE DeleteRelations@3();
@@ -746,6 +839,8 @@
     VAR
       ReservationCheckDateConfl@1001 : Codeunit 99000815;
     BEGIN
+      OnBeforeCalcStartingEndingDates(Rec,Direction1);
+
       IF "Routing Status" = "Routing Status"::Finished THEN
         FIELDERROR("Routing Status");
 
@@ -764,6 +859,10 @@
 
       GET(Status,"Prod. Order No.","Routing Reference No.","Routing No.","Operation No.");
       GetLine;
+
+      IF Direction1 = Direction1::Forward THEN
+        ShiftTimeForwardOnParentProdOrderLines(ProdOrderLine);
+
       ReservationCheckDateConfl.ProdOrderLineCheck(ProdOrderLine,TRUE);
     END;
 
@@ -771,6 +870,8 @@
     PROCEDURE SetRecalcStatus@5();
     BEGIN
       Recalculate := TRUE;
+
+      OnAfterSetRecalcStatus(Rec,ProdOrderLine);
     END;
 
     [External]
@@ -953,50 +1054,68 @@
       ErrorOnNext@1004 : Boolean;
       ErrorOnPrevious@1005 : Boolean;
     BEGIN
-      TempDeletedProdOrderRtngLine := Rec;
-      TempDeletedProdOrderRtngLine.INSERT;
+      IF IsSerial THEN
+        SetPreviousAndNext
+      ELSE BEGIN
+        TempDeletedProdOrderRtngLine := Rec;
+        TempDeletedProdOrderRtngLine.INSERT;
 
-      ProdOrderRtngLine.SETRANGE(Status,Status);
-      ProdOrderRtngLine.SETRANGE("Prod. Order No.","Prod. Order No.");
-      ProdOrderRtngLine.SETRANGE("Routing Reference No.","Routing Reference No.");
-      ProdOrderRtngLine.SETRANGE("Routing No.","Routing No.");
-      ProdOrderRtngLine.SETFILTER("Operation No.",'<>%1',"Operation No.");
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
+        ProdOrderRtngLine.SETRANGE(Status,Status);
+        ProdOrderRtngLine.SETRANGE("Prod. Order No.","Prod. Order No.");
+        ProdOrderRtngLine.SETRANGE("Routing Reference No.","Routing Reference No.");
+        ProdOrderRtngLine.SETRANGE("Routing No.","Routing No.");
+        ProdOrderRtngLine.SETFILTER("Operation No.",'<>%1',"Operation No.");
+        ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
-      IF ProdOrderRtngLine.FIND('-') THEN
-        REPEAT
-          IF ProdOrderRtngLine."Next Operation No." <> '' THEN BEGIN
-            TempDeletedProdOrderRtngLine.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
-            ErrorOnNext := TempDeletedProdOrderRtngLine.FINDFIRST;
-          END ELSE
-            ErrorOnNext := FALSE;
+        IF ProdOrderRtngLine.FIND('-') THEN
+          REPEAT
+            IF ProdOrderRtngLine."Next Operation No." <> '' THEN BEGIN
+              TempDeletedProdOrderRtngLine.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
+              ErrorOnNext := TempDeletedProdOrderRtngLine.FINDFIRST;
+            END ELSE
+              ErrorOnNext := FALSE;
 
-          IF ProdOrderRtngLine."Previous Operation No." <> '' THEN BEGIN
-            TempDeletedProdOrderRtngLine.SETFILTER("Operation No.",ProdOrderRtngLine."Previous Operation No.");
-            ErrorOnPrevious := TempDeletedProdOrderRtngLine.FINDFIRST;
-          END ELSE
-            ErrorOnPrevious := FALSE;
+            IF ProdOrderRtngLine."Previous Operation No." <> '' THEN BEGIN
+              TempDeletedProdOrderRtngLine.SETFILTER("Operation No.",ProdOrderRtngLine."Previous Operation No.");
+              ErrorOnPrevious := TempDeletedProdOrderRtngLine.FINDFIRST;
+            END ELSE
+              ErrorOnPrevious := FALSE;
 
-          IF ErrorOnNext OR ErrorOnPrevious THEN BEGIN
-            TempRemainingProdOrderRtngLine := ProdOrderRtngLine;
-            TempRemainingProdOrderRtngLine.INSERT;
-          END
-        UNTIL ProdOrderRtngLine.NEXT = 0;
+            IF ErrorOnNext OR ErrorOnPrevious THEN BEGIN
+              TempRemainingProdOrderRtngLine := ProdOrderRtngLine;
+              TempRemainingProdOrderRtngLine.INSERT;
+            END
+          UNTIL ProdOrderRtngLine.NEXT = 0;
 
-      IF TempRemainingProdOrderRtngLine.FIND('-') THEN BEGIN
-        COMMIT;
-        IF NOT CONFIRM(
-             STRSUBSTNO(Text004,FIELDCAPTION("Next Operation No."),FIELDCAPTION("Previous Operation No.")),
-             TRUE)
-        THEN
-          EXIT;
-        ProdOrderRoutingForm.Initialize(STRSUBSTNO(Text005,"Operation No."));
-        REPEAT
-          TempRemainingProdOrderRtngLine.MARK(TRUE);
-        UNTIL TempRemainingProdOrderRtngLine.NEXT = 0;
-        TempRemainingProdOrderRtngLine.MARKEDONLY(TRUE);
-        ProdOrderRoutingForm.SETTABLEVIEW(TempRemainingProdOrderRtngLine);
-        ProdOrderRoutingForm.RUNMODAL;
+        IF TempRemainingProdOrderRtngLine.FIND('-') THEN BEGIN
+          COMMIT;
+          IF NOT CONFIRM(
+               STRSUBSTNO(Text004,FIELDCAPTION("Next Operation No."),FIELDCAPTION("Previous Operation No.")),
+               TRUE)
+          THEN
+            EXIT;
+          ProdOrderRoutingForm.Initialize(STRSUBSTNO(Text005,"Operation No."));
+          REPEAT
+            TempRemainingProdOrderRtngLine.MARK(TRUE);
+          UNTIL TempRemainingProdOrderRtngLine.NEXT = 0;
+          TempRemainingProdOrderRtngLine.MARKEDONLY(TRUE);
+          ProdOrderRoutingForm.SETTABLEVIEW(TempRemainingProdOrderRtngLine);
+          ProdOrderRoutingForm.RUNMODAL;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetPreviousAndNext@34();
+    VAR
+      ProdOrderRtngLine@1001 : Record 5409;
+    BEGIN
+      IF ProdOrderRtngLine.GET(Status,"Prod. Order No.","Routing Reference No.","Routing No.","Previous Operation No.") THEN BEGIN
+        ProdOrderRtngLine."Next Operation No." := "Next Operation No.";
+        ProdOrderRtngLine.MODIFY;
+      END;
+      IF ProdOrderRtngLine.GET(Status,"Prod. Order No.","Routing Reference No.","Routing No.","Next Operation No.") THEN BEGIN
+        ProdOrderRtngLine."Previous Operation No." := "Previous Operation No.";
+        ProdOrderRtngLine.MODIFY;
       END;
     END;
 
@@ -1118,6 +1237,61 @@
       SkipUpdateOfCompBinCodes := Setting;
     END;
 
+    LOCAL PROCEDURE ShiftTimeForwardOnParentProdOrderLines@29(VAR ChildProdOrderLine@1000 : Record 5406);
+    VAR
+      ParentProdOrderLine@1001 : Record 5406;
+      ProdOrderComponent@1003 : Record 5407;
+    BEGIN
+      ParentProdOrderLine.SETRANGE(Status,ChildProdOrderLine.Status);
+      ParentProdOrderLine.SETRANGE("Prod. Order No.",ChildProdOrderLine."Prod. Order No.");
+      ParentProdOrderLine.SETRANGE("Planning Level Code",ChildProdOrderLine."Planning Level Code" - 1);
+      ParentProdOrderLine.SETFILTER("Starting Date-Time",'<%1',ChildProdOrderLine."Ending Date-Time");
+      IF ParentProdOrderLine.FINDSET THEN
+        REPEAT
+          ProdOrderComponent.SETRANGE(Status,ParentProdOrderLine.Status);
+          ProdOrderComponent.SETRANGE("Prod. Order No.",ParentProdOrderLine."Prod. Order No.");
+          ProdOrderComponent.SETRANGE("Prod. Order Line No.",ParentProdOrderLine."Line No.");
+          ProdOrderComponent.SETRANGE("Supplied-by Line No.",ChildProdOrderLine."Line No.");
+          IF NOT ProdOrderComponent.ISEMPTY THEN BEGIN
+            IF GUIALLOWED THEN
+              ShowMessage(TimeShiftedOnParentLineMsg);
+            ParentProdOrderLine.VALIDATE("Starting Date-Time",ChildProdOrderLine."Ending Date-Time");
+            IF ParentProdOrderLine."Ending Date-Time" < ParentProdOrderLine."Starting Date-Time" THEN
+              ParentProdOrderLine."Ending Date-Time" := ParentProdOrderLine."Starting Date-Time";
+            ParentProdOrderLine.MODIFY(TRUE);
+            ShiftTimeForwardOnParentProdOrderLines(ParentProdOrderLine);
+          END;
+        UNTIL ParentProdOrderLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ShowMessage@28(MessageText@1000 : Text);
+    BEGIN
+      TempErrorMessage.SetContext(Rec);
+      IF TempErrorMessage.FindRecord(RECORDID,0,TempErrorMessage."Message Type"::Warning,MessageText) = 0 THEN BEGIN
+        TempErrorMessage.LogMessage(Rec,0,TempErrorMessage."Message Type"::Warning,MessageText);
+        MESSAGE(MessageText);
+      END;
+    END;
+
+    LOCAL PROCEDURE NoTerminationProcessesExist@32() : Boolean;
+    VAR
+      ProdOrderRoutingLine@1000 : Record 5409;
+    BEGIN
+      ProdOrderRoutingLine.SETRANGE(Status,Status);
+      ProdOrderRoutingLine.SETRANGE("Prod. Order No.","Prod. Order No.");
+      ProdOrderRoutingLine.SETRANGE("Routing Reference No.","Routing Reference No.");
+      ProdOrderRoutingLine.SETRANGE("Routing No.","Routing No.");
+      ProdOrderRoutingLine.SETRANGE("Next Operation No.",'');
+      ProdOrderRoutingLine.SETFILTER("Operation No.",'<>%1',"Operation No.");
+      EXIT(ProdOrderRoutingLine.ISEMPTY);
+    END;
+
+    PROCEDURE IsSerial@33() : Boolean;
+    BEGIN
+      GetLine;
+      EXIT(ProdOrderLine."Routing Type" = ProdOrderLine."Routing Type"::Serial)
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterWorkCenterTransferFields@22(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754);
     BEGIN
@@ -1125,6 +1299,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterMachineCtrTransferFields@23(VAR ProdOrderRoutingLine@1000 : Record 5409;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetRecalcStatus@36(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR ProdOrderLine@1001 : Record 5406);
     BEGIN
     END;
 
@@ -1145,6 +1324,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFromStdTaskComment@27(VAR ProdOrderRtngCommentLine@1000 : Record 5415;StandardTaskDescription@1001 : Record 99000783);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcStartingEndingDates@35(VAR ProdOrderRoutingLine@1000 : Record 5409;Direction@1001 : 'Forward,Backward');
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -272,11 +272,6 @@
                            END;
                             }
 
-    { 30  ;3   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Logo Position on Documents";
-                Editable=LogoPositionOnDocumentsShown }
-
     { 45  ;1   ;Group     ;
                 Visible=CommunicationDetailsVisible;
                 GroupType=Group }
@@ -427,7 +422,7 @@
                 CaptionML=[DEU=Geben Sie das Startdatum des Geschäftsjahres des Unternehmens an.;
                            ENU=Specify the start date of the company's fiscal year.];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Legen Sie den Beginn des Geschäftsjahres des Unternehmens fest, oder aktivieren Sie das Feld "Vorerst überspringen", wenn Sie die Buchhaltungsperioden zu einem späteren Zeitpunkt definieren möchten.;
+                InstructionalTextML=[DEU=Legen Sie den Beginn des Geschäftsjahrs des Unternehmens fest, oder aktivieren Sie das Feld "Vorerst überspringen", wenn Sie die Buchhaltungsperioden zu einem späteren Zeitpunkt definieren möchten.;
                                      ENU=Specify the start of the company's fiscal year, or select the Skip for Now field if you want to define accounting periods later.] }
 
     { 7   ;3   ;Field     ;
@@ -520,7 +515,6 @@
                                      ENU=Choose Finish to prepare the application for first use. This will take a few moments.] }
 
     { 21  ;3   ;Field     ;
-                ExtendedDatatype=URL;
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=HelpLbl;
                 Editable=FALSE;
@@ -543,7 +537,7 @@
       MediaResourcesDone@1057 : Record 2000000182;
       InventorySetup@1060 : Record 313;
       AssistedCompanySetup@1045 : Codeunit 1800;
-      ClientTypeManagement@1014 : Codeunit 4;
+      ClientTypeManagement@1014 : Codeunit 4030;
       AccountingPeriodStartDate@1000 : Date;
       UserAccountingPeriodStartDate@1021 : Date;
       CompanyData@1046 : 'Evaluation Data,Standard Data,None,Extended Data,Full No Data';

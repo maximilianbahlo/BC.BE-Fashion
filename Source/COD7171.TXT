@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
     END;
 
     [External]
-    PROCEDURE CalcAvailabilityDate@27(SalesLine@1000 : Record 37) : Date;
+    PROCEDURE CalcAvailabilityDate@27(VAR SalesLine@1000 : Record 37) : Date;
     BEGIN
       IF SalesLine."Shipment Date" <> 0D THEN
         EXIT(SalesLine."Shipment Date");
@@ -55,7 +55,7 @@
     END;
 
     [External]
-    PROCEDURE CalcAvailableInventory@9(SalesLine@1000 : Record 37) : Decimal;
+    PROCEDURE CalcAvailableInventory@9(VAR SalesLine@1000 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         SetItemFilter(Item,SalesLine);
@@ -68,7 +68,7 @@
     END;
 
     [External]
-    PROCEDURE CalcScheduledReceipt@21(SalesLine@1001 : Record 37) : Decimal;
+    PROCEDURE CalcScheduledReceipt@21(VAR SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         SetItemFilter(Item,SalesLine);
@@ -81,7 +81,7 @@
     END;
 
     [External]
-    PROCEDURE CalcGrossRequirements@23(SalesLine@1001 : Record 37) : Decimal;
+    PROCEDURE CalcGrossRequirements@23(VAR SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         SetItemFilter(Item,SalesLine);
@@ -94,7 +94,7 @@
     END;
 
     [External]
-    PROCEDURE CalcReservedRequirements@25(SalesLine@1001 : Record 37) : Decimal;
+    PROCEDURE CalcReservedRequirements@25(VAR SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         SetItemFilter(Item,SalesLine);
@@ -120,7 +120,7 @@
     END;
 
     [External]
-    PROCEDURE CalcNoOfSubstitutions@20(SalesLine@1000 : Record 37) : Integer;
+    PROCEDURE CalcNoOfSubstitutions@20(VAR SalesLine@1000 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         Item.CALCFIELDS("No. of Substitutes");
@@ -129,7 +129,7 @@
     END;
 
     [External]
-    PROCEDURE CalcNoOfSalesPrices@19(SalesLine@1000 : Record 37) : Integer;
+    PROCEDURE CalcNoOfSalesPrices@19(VAR SalesLine@1000 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         GetSalesHeader(SalesLine);
@@ -138,7 +138,7 @@
     END;
 
     [External]
-    PROCEDURE CalcNoOfSalesLineDisc@22(SalesLine@1001 : Record 37) : Integer;
+    PROCEDURE CalcNoOfSalesLineDisc@22(VAR SalesLine@1001 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
         GetSalesHeader(SalesLine);
@@ -154,13 +154,12 @@
     END;
 
     [External]
-    PROCEDURE LookupItem@7(SalesLine@1000 : Record 37);
+    PROCEDURE LookupItem@7(VAR SalesLine@1000 : Record 37);
     BEGIN
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
       SalesLine.TESTFIELD("No.");
       GetItem(SalesLine);
-      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
-      Item.OpenItemDetailsPage_FN(Item);  // Fashion
+      PAGE.RUNMODAL(PAGE::"Item Card",Item);
     END;
 
     LOCAL PROCEDURE GetItem@24(VAR SalesLine@1000 : Record 37) : Boolean;
@@ -175,7 +174,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetSalesHeader@13(SalesLine@1000 : Record 37);
+    LOCAL PROCEDURE GetSalesHeader@13(VAR SalesLine@1000 : Record 37);
     BEGIN
       IF (SalesLine."Document Type" <> SalesHeader."Document Type") OR
          (SalesLine."Document No." <> SalesHeader."No.")
@@ -183,7 +182,7 @@
         SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
     END;
 
-    LOCAL PROCEDURE SetItemFilter@4(VAR Item@1000 : Record 27;SalesLine@1001 : Record 37);
+    LOCAL PROCEDURE SetItemFilter@4(VAR Item@1000 : Record 27;VAR SalesLine@1001 : Record 37);
     BEGIN
       Item.RESET;
       Item.SETRANGE("Date Filter",0D,CalcAvailabilityDate(SalesLine));

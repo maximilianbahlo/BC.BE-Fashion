@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -101,7 +101,7 @@
       ItemJnlBatch@1006 : Record 233;
       StdItemJnl@1010 : Record 752;
       Code@1005 : Code[10];
-      Description@1004 : Text[50];
+      Description@1004 : Text[100];
       SaveUnitAmount@1003 : Boolean;
       SaveQuantity@1008 : Boolean;
       StdJournalCreated@1002 : Boolean;

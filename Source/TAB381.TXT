@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,12 +48,18 @@
       CompanyInfo@1005 : Record 79;
       Check@1004 : Boolean;
       Finish@1007 : Boolean;
-      t@1006 : Text;
+      TextString@1006 : Text;
+      IsHandled@1008 : Boolean;
     BEGIN
       VATRegNo := UPPERCASE(VATRegNo);
       IF VATRegNo = '' THEN
         EXIT;
+
       Check := TRUE;
+      IsHandled := FALSE;
+      OnBeforeTest(VATRegNo,CountryCode,Number,TableID,Check,IsHandled);
+      IF IsHandled THEN
+        EXIT(TRUE);
 
       IF CountryCode = '' THEN BEGIN
         IF NOT CompanyInfo.GET THEN
@@ -64,14 +70,14 @@
       SETFILTER(Format,'<> %1','');
       IF FINDSET THEN
         REPEAT
-          AppendString(t,Finish,Format);
+          AppendString(TextString,Finish,Format);
           Check := Compare(VATRegNo,Format);
         UNTIL Check OR (NEXT = 0);
 
       IF NOT Check THEN BEGIN
         IF IdentityManagement.IsInvAppId THEN
           ERROR(InvalidVatNumberErr);
-        ERROR(STRSUBSTNO('%1%2',STRSUBSTNO(Text000,"Country/Region Code"),STRSUBSTNO(Text001,t)));
+        ERROR(STRSUBSTNO('%1%2',STRSUBSTNO(Text000,"Country/Region Code"),STRSUBSTNO(Text001,TextString)));
       END;
 
       CASE TableID OF
@@ -90,8 +96,8 @@
       Cust@1003 : Record 18;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text;
-      CustomerIdentification@1006 : Text[50];
+      TextString@1005 : Text;
+      CustomerIdentification@1006 : Text[100];
       IsHandled@1007 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -100,7 +106,7 @@
         EXIT;
 
       Check := TRUE;
-      t := '';
+      TextString := '';
       Cust.SETCURRENTKEY("VAT Registration No.");
       Cust.SETRANGE("VAT Registration No.",VATRegNo);
       Cust.SETFILTER("No.",'<>%1',Number);
@@ -113,11 +119,11 @@
           ELSE
             CustomerIdentification := Cust."No.";
 
-          AppendString(t,Finish,CustomerIdentification);
+          AppendString(TextString,Finish,CustomerIdentification);
         UNTIL (Cust.NEXT = 0) OR Finish;
       END;
       IF NOT Check THEN
-        MESSAGE(STRSUBSTNO(Text002,t));
+        MESSAGE(STRSUBSTNO(Text002,TextString));
     END;
 
     LOCAL PROCEDURE CheckVendor@4(VATRegNo@1000 : Text[20];Number@1002 : Code[20]);
@@ -125,7 +131,7 @@
       Vend@1003 : Record 23;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text;
+      TextString@1005 : Text;
       IsHandled@1006 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -134,7 +140,7 @@
         EXIT;
 
       Check := TRUE;
-      t := '';
+      TextString := '';
       Vend.SETCURRENTKEY("VAT Registration No.");
       Vend.SETRANGE("VAT Registration No.",VATRegNo);
       Vend.SETFILTER("No.",'<>%1',Number);
@@ -142,11 +148,11 @@
         Check := FALSE;
         Finish := FALSE;
         REPEAT
-          AppendString(t,Finish,Vend."No.");
+          AppendString(TextString,Finish,Vend."No.");
         UNTIL (Vend.NEXT = 0) OR Finish;
       END;
       IF NOT Check THEN
-        MESSAGE(STRSUBSTNO(Text003,t));
+        MESSAGE(STRSUBSTNO(Text003,TextString));
     END;
 
     LOCAL PROCEDURE CheckContact@5(VATRegNo@1000 : Text[20];Number@1002 : Code[20]);
@@ -154,7 +160,7 @@
       Cont@1003 : Record 5050;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text;
+      TextString@1005 : Text;
       IsHandled@1006 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -163,7 +169,7 @@
         EXIT;
 
       Check := TRUE;
-      t := '';
+      TextString := '';
       Cont.SETCURRENTKEY("VAT Registration No.");
       Cont.SETRANGE("VAT Registration No.",VATRegNo);
       Cont.SETFILTER("No.",'<>%1',Number);
@@ -171,11 +177,11 @@
         Check := FALSE;
         Finish := FALSE;
         REPEAT
-          AppendString(t,Finish,Cont."No.");
+          AppendString(TextString,Finish,Cont."No.");
         UNTIL (Cont.NEXT = 0) OR Finish;
       END;
       IF NOT Check THEN
-        MESSAGE(STRSUBSTNO(Text004,t));
+        MESSAGE(STRSUBSTNO(Text004,TextString));
     END;
 
     [External]
@@ -236,6 +242,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckContact@9(VATRegNo@1001 : Text[20];Number@1000 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTest@10(VATRegNo@1003 : Text[20];CountryCode@1002 : Code[10];Number@1001 : Code[20];TableID@1000 : Option;Check@1005 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                   SelectedDim@1000 : Record 369;
                   GLSetup@1001 : Record 98;
                   GLBudgetName@1002 : Record 95;
+                  ConfirmManagement@1004 : Codeunit 27;
                   Continue@1003 : Boolean;
                 BEGIN
                   IF NOT NoMessage THEN
@@ -41,9 +42,7 @@
                   GLBudgetName.SETRANGE(Name,ToGLBudgetName);
                   IF NOT GLBudgetName.FINDFIRST THEN BEGIN
                     IF NOT NoMessage THEN
-                      IF NOT CONFIRM(
-                           Text005,FALSE,ToGLBudgetName)
-                      THEN
+                      IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text005,ToGLBudgetName),TRUE) THEN
                         Continue := FALSE;
                     IF Continue THEN BEGIN
                       GLBudgetName.INIT;
@@ -59,9 +58,7 @@
                   END;
 
                   IF (NOT NoMessage) AND Continue THEN
-                    IF NOT CONFIRM(
-                         Text006,FALSE)
-                    THEN
+                    IF NOT ConfirmManagement.ConfirmProcess(Text006,TRUE) THEN
                       Continue := FALSE;
 
                   IF Continue THEN BEGIN
@@ -363,11 +360,11 @@
       PrevCalculatedPostingDate@1042 : Date;
       OldGLAccountNo@1053 : Code[20];
       OldPostingDate@1052 : Date;
-      OldPostingDescription@1011 : Text[50];
+      OldPostingDescription@1011 : Text[100];
       OldBUCode@1050 : Code[20];
       WindowUpdateDateTime@1048 : DateTime;
 
-    LOCAL PROCEDURE ProcessRecord@3(GLAccNo@1000 : Code[20];BUCode@1001 : Code[20];PostingDate@1002 : Date;PostingDescription@1003 : Text[50];DimSetID@1004 : Integer;Amount@1007 : Decimal);
+    LOCAL PROCEDURE ProcessRecord@3(GLAccNo@1000 : Code[20];BUCode@1001 : Code[20];PostingDate@1002 : Date;PostingDescription@1003 : Text[100];DimSetID@1004 : Integer;Amount@1007 : Decimal);
     VAR
       NewDate@1008 : Date;
       NewDimSetID@1006 : Integer;
@@ -413,7 +410,7 @@
       UpdateTempGLBudgetEntry(GLAccNo,NewDate,Amount,PostingDescription,BUCode,NewDimSetID);
     END;
 
-    LOCAL PROCEDURE UpdateTempGLBudgetEntry@6(GLAccNo@1000 : Code[20];PostingDate@1001 : Date;Amount@1002 : Decimal;Description@1003 : Text[50];BUCode@1004 : Code[20];DimSetID@1007 : Integer);
+    LOCAL PROCEDURE UpdateTempGLBudgetEntry@6(GLAccNo@1000 : Code[20];PostingDate@1001 : Date;Amount@1002 : Decimal;Description@1003 : Text[100];BUCode@1004 : Code[20];DimSetID@1007 : Integer);
     BEGIN
       TempGLBudgetEntry.SETRANGE("G/L Account No.",GLAccNo);
       TempGLBudgetEntry.SETRANGE(Date,PostingDate);

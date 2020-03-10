@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     UsageCategory=History;
     CardPageID=Posted Purchase Invoice;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Korrigieren,Rechnung;
-                                ENU=New,Process,Report,Correct,Invoice];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Korrigieren,In Rechnung stellen,Drucken,Drucken/Senden,Navigieren;
+                                ENU=New,Process,Report,Correct,Invoice,Print,Print/Send,Navigate];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                  HasFilters@1001 : Boolean;
@@ -55,8 +55,9 @@
                       RunObject=Page 400;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 30      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -66,7 +67,9 @@
                       RunObject=Page 66;
                       RunPageLink=Document Type=CONST(Posted Invoice),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 1102601000;2 ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -75,7 +78,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -107,7 +113,7 @@
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  PurchInvHeader@1102 : Record 122;
                                BEGIN
@@ -122,9 +128,10 @@
                       ToolTipML=[DEU=Suchen Sie alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten gebuchten Einkaufsbeleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected posted purchase document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  Navigate;
@@ -146,10 +153,8 @@
                       RunObject=Page 26;
                       RunPageLink=No.=FIELD(Buy-from Vendor No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Vendor;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category8;
                       Scope=Repeater }
       { 16      ;1   ;ActionGroup;
                       CaptionML=[DEU=Korrigieren;
@@ -166,6 +171,7 @@
                       PromotedIsBig=Yes;
                       Image=Undo;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Correct PstdPurchInv (Yes/No)",Rec);
@@ -183,6 +189,7 @@
                       PromotedIsBig=Yes;
                       Image=Cancel;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Cancel PstdPurchInv (Yes/No)",Rec);
@@ -195,14 +202,17 @@
                       ToolTipML=[DEU=Erstellen Sie eine Gutschrift für diese gebuchte Rechnung, die Sie abschließen und manuell buchen, um die gebuchte Rechnung zu stornieren.;
                                  ENU=Create a credit memo for this posted invoice that you complete and post manually to reverse the posted invoice.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=CreateCreditMemo;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=VAR
                                  PurchaseHeader@1001 : Record 38;
                                  CorrectPostedPurchInvoice@1000 : Codeunit 1313;
                                BEGIN
-                                 CorrectPostedPurchInvoice.CreateCreditMemoCopyDocument(Rec,PurchaseHeader);
-                                 PAGE.RUN(PAGE::"Purchase Credit Memo",PurchaseHeader);
+                                 IF CorrectPostedPurchInvoice.CreateCreditMemoCopyDocument(Rec,PurchaseHeader) THEN
+                                   PAGE.RUN(PAGE::"Purchase Credit Memo",PurchaseHeader);
                                END;
                                 }
       { 20      ;2   ;Action    ;
@@ -210,17 +220,20 @@
                       CaptionML=[DEU=Stornierte Gutschrift/Korrekturgutschrift anzeigen;
                                  ENU=Show Canceled/Corrective Credit Memo];
                       ToolTipML=[DEU=Öffnet die gebuchte Einkaufsgutschrift, die erstellt wurde, als Sie die gebuchte Einkaufsrechnung stornierten. Falls die gebuchte Einkaufsrechnung das Ergebnis einer stornierten Einkaufsgutschrift ist, wird die stornierte Einkaufsgutschrift geöffnet.;
-                                 ENU=Open the posted purchase credit memo that was created when you canceled the posted purchase invoice. If the posted purchase invoice is the result of a canceled purchase credit memo, then canceled purchase credit memo will open.];
+                                 ENU=Open the posted purchase credit memo that was created when you canceled the posted purchase invoice. If the posted purchase invoice is the result of a canceled purchase credit memo, then the canceled purchase credit memo will open.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Enabled=Cancelled OR Corrective;
                       Image=CreditMemo;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ShowCanceledOrCorrCrMemo;
                                END;
                                 }
     }
+    QueryCategory=Posted Purchase Invoices;
   }
   CONTROLS
   {
@@ -279,26 +292,18 @@
                 SourceExpr="Currency Code" }
 
     { 13  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag aller Rechnungszeilen in der Währung der Rechnung an.;
                            ENU=Specifies the total, in the currency of the invoice, of the amounts on all the invoice lines.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount;
-                OnDrillDown=BEGIN
-                              SETRANGE("No.");
-                              PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",Rec)
-                            END;
-                             }
+                SourceExpr=Amount }
 
     { 17  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
                            ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT";
-                OnDrillDown=BEGIN
-                              SETRANGE("No.");
-                              PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",Rec)
-                            END;
-                             }
+                SourceExpr="Amount Including VAT" }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
@@ -445,9 +450,6 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Rechnung an. Die Anwendung berechnet das Datum unter Verwendung der Felder "Zlg.-Bedingungscode" und "Belegdatum".;
                            ENU=Specifies when the invoice is due. The program calculates the date using the Payment Terms Code and Document Date fields on the purchase header.];
@@ -468,9 +470,6 @@
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
@@ -479,12 +478,14 @@
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Betrag an, der noch für die gebuchte Einkaufsrechnung gezahlt werden muss.;
                            ENU=Specifies the amount that remains to be paid for the posted purchase invoice.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 9   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt an, ob die gebuchte Einkaufsrechnung bezahlt ist. Das Kontrollkästchen wird auch aktiviert, wenn eine Gutschrift für den Restbetrag ausgeglichen wurde.;
                            ENU=Specifies if the posted purchase invoice is paid. The check box will also be selected if a credit memo for the remaining amount has been applied.];
                 ApplicationArea=#Basic,#Suite;
@@ -495,7 +496,6 @@
                            ENU=Specifies if the posted purchase invoice has been either corrected or canceled.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cancelled;
-                Importance=Additional;
                 Visible=IsFoundationEnabled;
                 HideValue=NOT Cancelled;
                 Style=Unfavorable;
@@ -510,7 +510,6 @@
                            ENU=Specifies if the posted purchase invoice is a corrective document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Corrective;
-                Importance=Additional;
                 HideValue=NOT Corrective;
                 Style=Unfavorable;
                 StyleExpr=Corrective;
@@ -531,11 +530,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -545,15 +546,9 @@
     VAR
       ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
       IsOfficeAddin@1000 : Boolean;
-      PurchInvHeaderExtended_GT@5079200 : Record 5232547;
       IsFoundationEnabled@1002 : Boolean;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchInvHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

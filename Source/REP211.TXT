@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -352,8 +352,8 @@
       FormatAddr@1006 : Codeunit 365;
       ReportTitle@1007 : Text[30];
       PaymentDiscountTitle@1020 : Text[30];
-      CompanyAddr@1010 : ARRAY [8] OF Text[50];
-      CustAddr@1011 : ARRAY [8] OF Text[50];
+      CompanyAddr@1010 : ARRAY [8] OF Text[100];
+      CustAddr@1011 : ARRAY [8] OF Text[100];
       RemainingAmount@1016 : Decimal;
       AppliedAmount@1017 : Decimal;
       PmtDiscInvCurr@1014 : Decimal;

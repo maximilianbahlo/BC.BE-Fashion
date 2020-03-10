@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
   {
     VAR
       PermissionManager@1001 : Codeunit 9002;
-      ClientTypeManagement@1006 : Codeunit 4;
+      ClientTypeManagement@1006 : Codeunit 4030;
       Graph@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
       IsInitialized@1003 : Boolean;
       UserDoesNotObjectIdSetErr@1004 : TextConst '@@@="%1 =  The specified User Security ID";DEU=Der Benutzer mit der Sicherheits-ID %1 weist keine gültige Objekt-ID in Azure Active Directory auf.;ENU=The user with the security ID %1 does not have a valid object ID in Azure Active Directory.';
@@ -35,14 +35,17 @@
       MixedSKUsWithoutBasicErr@1010 : TextConst 'DEU=Pläne vom Typ "Essential" und "Premium" können nicht vermischt werden. Wenden Sie sich an den Systemadministrator oder Microsoft Partner, um Unterstützung zu erhalten.\\Sie werden abgemeldet, wenn Sie die Schaltfläche "OK" auswählen.;ENU=You cannot mix plans of type Essential and Premium. Contact your system administrator or Microsoft partner for assistance.\\You will be logged out when you choose the OK button.';
       MixedSKUsWithBasicErr@1012 : TextConst 'DEU=Pläne vom Typ "Basic", "Essential" und "Premium" können nicht vermischt werden. Wenden Sie sich an den Systemadministrator oder Microsoft Partner, um Unterstützung zu erhalten.\\Sie werden abgemeldet, wenn Sie die Schaltfläche "OK" auswählen.;ENU=You cannot mix plans of type Basic, Essential, and Premium. Contact your system administrator or Microsoft partner for assistance.\\You will be logged out when you choose the OK button.';
       ChangesInPlansDetectedMsg@1011 : TextConst 'DEU=Es wurden Benutzerplanänderungen erkannt. Wählen Sie im Fenster "Benutzer" die Aktion "Alle Benutzergruppen aktualisieren".;ENU=Changes in users plans were detected. Choose the Refresh all User Groups action in the Users window.';
-      ProgressDlgMsg@1007 : TextConst '@@@=%1 Integer number, %2 a user name;DEU=Anzahl der abgerufenen Benutzer: ''#1#################################\Name des aktuellen Benutzers: ''#2#################################\;ENU=No. of users retrieved: ''#1#################################\Current user name: ''#2#################################\';
-      NoOfUsersRetrievedMsg@1008 : TextConst '@@@="%1=integer number";DEU=Anzahl der abgerufenen Benutzer: %1.;ENU=No. of users retrieved: %1.';
+      ProgressDlgMsg@1007 : TextConst '@@@=%1 Integer number, %2 a user name;DEU=Anzahl der abgerufenen Benutzer: ''#1#################################\Name des aktuellen Benutzers: ''#2#################################\;ENU=Number of users retrieved: ''#1#################################\Current user name: ''#2#################################\';
+      NoOfUsersRetrievedMsg@1008 : TextConst '@@@="%1=integer number";DEU=Anzahl der abgerufenen Benutzer: %1.;ENU=Number of users retrieved: %1.';
+      MoreThan100UsersMsg@1018 : TextConst '@@@=%1 and %2 are numbers, e.g. 100;DEU=Anzahl der abgerufenen Benutzer: %1.\Beachten Sie, dass möglicherweise mehr als %2 Benutzer in Office 365 definiert sind.;ENU=Number of users retrieved: %1.\Note that there might be more than %2 users defined in Office 365.';
       UserCategoryTxt@1013 : TextConst '@@@={Locked};DEU=AL User;ENU=AL User';
       CouldNotGetUserErr@1014 : TextConst '@@@={Locked};DEU=Could not get a user.;ENU=Could not get a user.';
       UserTenantAdminMsg@1015 : TextConst '@@@={Locked};DEU=User is a tenant admin.;ENU=User is a tenant admin.';
       UserNotTenantAdminMsg@1016 : TextConst '@@@={Locked};DEU=User is not a tenant admin.;ENU=User is not a tenant admin.';
       CompanyAdminRoleTemplateIdTok@1009 : TextConst '@@@={Locked};DEU=62e90394-69f5-4237-9190-012177145e10;ENU=62e90394-69f5-4237-9190-012177145e10';
+      NoMixPlans@1017 : ARRAY [5] OF GUID;
 
+    [Internal]
     PROCEDURE Run@3(ForUserSecurityId@1000 : GUID);
     VAR
       UserProperty@1002 : Record 2000000121;
@@ -64,6 +67,7 @@
       RefreshUserPlanAssignments(ForUserSecurityId);
     END;
 
+    [Internal]
     PROCEDURE RefreshUserPlanAssignments@8(ForUserSecurityId@1000 : GUID);
     VAR
       User@1002 : Record 2000000120;
@@ -82,6 +86,7 @@
       UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
     END;
 
+    [Internal]
     PROCEDURE GetUserPlans@2(VAR TempPlan@1003 : TEMPORARY Record 9004;ForUserSecurityId@1000 : GUID;IncludePlansWithoutEntitlement@1001 : Boolean);
     VAR
       GraphUser@1004 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
@@ -93,19 +98,22 @@
         GetGraphUserPlans(TempPlan,GraphUser,IncludePlansWithoutEntitlement);
     END;
 
+    [Internal]
     PROCEDURE CreateNewUsersFromAzureAD@11();
     VAR
       User@1013 : Record 2000000120;
       GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
       Window@1000 : Dialog;
       i@1002 : Integer;
+      MaxNoToRetrieve@1003 : Integer;
     BEGIN
       IF NOT Initialize THEN
         EXIT;
       IF GUIALLOWED THEN
         Window.OPEN(ProgressDlgMsg);
 
-      FOREACH GraphUser IN Graph.GetUsers(5000) DO BEGIN
+      MaxNoToRetrieve := 100; // due to a limitation in AAD
+      FOREACH GraphUser IN Graph.GetUsers(MaxNoToRetrieve) DO BEGIN
         i += 1;
         IF GUIALLOWED THEN BEGIN
           Window.UPDATE(1,i);
@@ -119,10 +127,14 @@
       END;
       IF GUIALLOWED THEN BEGIN
         Window.CLOSE;
-        MESSAGE(NoOfUsersRetrievedMsg,i);
+        IF i < MaxNoToRetrieve THEN
+          MESSAGE(NoOfUsersRetrievedMsg,i)
+        ELSE
+          MESSAGE(MoreThan100UsersMsg,MaxNoToRetrieve,MaxNoToRetrieve);
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateNewUserFromGraphUser@47(GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
     VAR
       UserAccountHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
@@ -175,6 +187,7 @@
         UNTIL TempNavUserPlan.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE GetCurrentUserTokenClaim@27(ClaimName@1001 : Text) : Text;
     VAR
       UserAccountHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
@@ -292,6 +305,7 @@
       EXIT(Plan.GET(ServicePlanId.ToString('D')));
     END;
 
+    [Internal]
     PROCEDURE GetUserObjectId@20(ForUserSecurityId@1002 : GUID) : Text[250];
     VAR
       User@1001 : Record 2000000120;
@@ -383,9 +397,43 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE TryGetAzureUserPlanRoleCenterId@4(VAR RoleCenterID@1001 : Integer;ForUserSecurityId@1000 : GUID);
     BEGIN
       RoleCenterID := GetAzureUserPlanRoleCenterId(ForUserSecurityId);
+    END;
+
+    LOCAL PROCEDURE CheckUpdateUserRequired@44(VAR User@1001 : Record 2000000120;VAR GraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
+    VAR
+      TempString@1004 : Text;
+    BEGIN
+      IF NOT User.GET(User."User Security ID") THEN
+        EXIT(FALSE);
+
+      IF (UPPERCASE(FORMAT(GraphUser.AccountEnabled)) = 'TRUE') AND (User.State = User.State::Disabled) THEN
+        EXIT(TRUE);
+
+      IF (UPPERCASE(FORMAT(GraphUser.AccountEnabled)) = 'FALSE') AND (User.State = User.State::Enabled) THEN
+        EXIT(TRUE);
+
+      TempString := GraphUser.GivenName;
+      IF GraphUser.Surname <> '' THEN
+        TempString := TempString + ' ';
+      TempString := TempString + GraphUser.Surname;
+      TempString := COPYSTR(TempString,1,MAXSTRLEN(User."Full Name"));
+      IF LOWERCASE(User."Full Name") <> LOWERCASE(TempString) THEN
+        EXIT(TRUE);
+
+      TempString := FORMAT(GraphUser.Mail);
+      TempString := COPYSTR(TempString,1,MAXSTRLEN(User."Contact Email"));
+      IF LOWERCASE(User."Contact Email") <> LOWERCASE(TempString) THEN
+        EXIT(TRUE);
+
+      TempString := COPYSTR(GraphUser.UserPrincipalName,1,MAXSTRLEN(User."Authentication Email"));
+      IF LOWERCASE(User."Authentication Email") <> LOWERCASE(TempString) THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE UpdateUserFromAzureGraph@15(VAR User@1001 : Record 2000000120;VAR GraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
@@ -393,9 +441,14 @@
       ModifyUser@1003 : Boolean;
       TempString@1004 : Text;
     BEGIN
-      User.LOCKTABLE;
-      IF NOT User.GET(User."User Security ID") THEN
+      IF NOT CheckUpdateUserRequired(User,GraphUser) THEN
         EXIT;
+
+      User.LOCKTABLE;
+      IF NOT User.GET(User."User Security ID") THEN BEGIN
+        COMMIT;
+        EXIT;
+      END;
 
       IF (UPPERCASE(FORMAT(GraphUser.AccountEnabled)) = 'TRUE') AND (User.State = User.State::Disabled) THEN BEGIN
         User.State := User.State::Enabled;
@@ -439,7 +492,7 @@
         User.MODIFY;
 
       SetUserLanguage(GraphUser.PreferredLanguage);
-
+      COMMIT;
       EXIT(ModifyUser);
     END;
 
@@ -456,6 +509,7 @@
       AddNewlyAssignedUserPlans(TempO365Plan,ForUserSecurityId);
     END;
 
+    [Internal]
     PROCEDURE UpdateUserPlansFromAzureGraphAllUsers@22();
     VAR
       User@1000 : Record 2000000120;
@@ -643,6 +697,7 @@
     BEGIN
     END;
 
+    [Internal]
     PROCEDURE GetTenantDetail@14(VAR TenantDetail@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.TenantInfo") : Boolean;
     BEGIN
       IF NOT Initialize THEN
@@ -658,6 +713,7 @@
       IsTest := EnableTestability;
     END;
 
+    [External]
     PROCEDURE CheckMixedPlans@28();
     VAR
       Plan@1000 : Record 9004;
@@ -681,6 +737,8 @@
       IF UserPlan.ISEMPTY THEN
         EXIT;
 
+      FillNoMixPlans;
+
       IF NOT MixedPlansExist THEN
         EXIT;
 
@@ -692,31 +750,54 @@
       MESSAGE(ChangesInPlansDetectedMsg);
     END;
 
-    PROCEDURE MixedPlansExist@29() : Boolean;
+    LOCAL PROCEDURE FillNoMixPlans@50();
     VAR
       Plan@1000 : Record 9004;
-      BasicPlanUserExists@1005 : Boolean;
-      EssentialPlanUserExists@1006 : Boolean;
-      PremiumPlanUserExists@1007 : Boolean;
     BEGIN
-      BasicPlanUserExists := PlansExist(Plan.GetBasicPlanId);
-      EssentialPlanUserExists := PlansExist(Plan.GetEssentialPlanId);
-      PremiumPlanUserExists := PlansExist(Plan.GetPremiumPlanId);
-
-      IF (BasicPlanUserExists AND EssentialPlanUserExists) OR (BasicPlanUserExists AND PremiumPlanUserExists) OR
-         (EssentialPlanUserExists AND PremiumPlanUserExists)
-      THEN
-        EXIT(TRUE)
+      NoMixPlans[1] := Plan.GetBasicPlanId;
+      NoMixPlans[2] := Plan.GetEssentialPlanId;
+      NoMixPlans[3] := Plan.GetPremiumPlanId;
+      NoMixPlans[4] := Plan.GetEssentialISVPlanId;
+      NoMixPlans[5] := Plan.GetPremiumISVPlanId;
     END;
 
+    [External]
+    PROCEDURE MixedPlansExist@29() : Boolean;
+    VAR
+      i@1001 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(NoMixPlans) DO BEGIN
+        IF IsMixedPlan(NoMixPlans[i]) THEN
+          EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsMixedPlan@36(PlanId@1000 : GUID) : Boolean;
+    BEGIN
+      EXIT(PlansExist(PlanId) AND PlansApartFromExist(PlanId));
+    END;
+
+    [External]
     PROCEDURE PlansExist@31(PlanId@1003 : GUID) : Boolean;
     VAR
       UsersInPlans@1002 : Query 774;
     BEGIN
       UsersInPlans.SETRANGE(User_State,UsersInPlans.User_State::Enabled);
       UsersInPlans.SETRANGE(Plan_ID,PlanId);
+
       IF UsersInPlans.OPEN THEN
         EXIT(UsersInPlans.READ);
+    END;
+
+    [External]
+    PROCEDURE PlansApartFromExist@35(PlanId@1003 : GUID) : Boolean;
+    VAR
+      i@1002 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(NoMixPlans) DO BEGIN
+        IF (NoMixPlans[i] <> PlanId) AND PlansExist(NoMixPlans[i]) THEN
+          EXIT(TRUE);
+      END;
     END;
 
     [EventSubscriber(Codeunit,40,OnAfterCompanyOpen)]

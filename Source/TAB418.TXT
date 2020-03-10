@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -61,9 +61,9 @@
                                                    Editable=No }
     { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation,Geb. Lieferung,Geb. Rücklieferung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order];
                                                    Editable=No }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
@@ -101,44 +101,12 @@
                                                               ENU=IC Partner G/L Acc. No.] }
     { 13  ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
                                                               ENU=Source Line No.] }
-    { 5232600;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Error];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232601;;Error Date          ;Date          ;CaptionML=[DEU=Fehlerdatum;
-                                                              ENU=Error Date];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232602;;Error Time          ;Time          ;CaptionML=[DEU=Fehlerzeit;
-                                                              ENU=Error Time];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232603;;Whse. Receipt No.   ;Code20        ;TableRelation="Warehouse Receipt Header";
-                                                   CaptionML=[DEU=Wareneingangsbelegnr.;
-                                                              ENU=Whse. Receipt No.];
-                                                   Description=FN IC }
-    { 5232604;;Delete Sales Order No.;Code20      ;CaptionML=[DEU=Lösche Verkaufsauftragsnr.;
-                                                              ENU=Delete Sales Order No.];
-                                                   Description=FN IC }
-    { 5232605;;Undo Return Shipment No.;Code20    ;CaptionML=[DEU=Storniere Rücklieferungsnr.;
-                                                              ENU=Undo Return Shipment No.];
-                                                   Description=FN IC }
-    { 5232606;;Park                ;Boolean       ;CaptionML=[DEU=Parken;
-                                                              ENU=Park];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232607;;Delete Purch. Order No.;Code20     ;CaptionML=[DEU=Lösche Einkaufsbestellungsnr.;
-                                                              ENU=Delete Purch. Order No.];
-                                                   Description=FN IC }
   }
   KEYS
   {
     {    ;Transaction No.,IC Partner Code,Transaction Source,Document Type;
                                                    Clustered=Yes }
     {    ;IC Partner Code                          }
-    {    ;Document No.,Document Type,IC Partner Code;
-                                                   KeyGroups=IC }
-    {    ;Whse. Receipt No.                       ;KeyGroups=IC }
   }
   FIELDGROUPS
   {
@@ -200,13 +168,14 @@
       PurchInvHeader@1006 : Record 122;
       Text003@1007 : TextConst 'DEU=Für Transaktion %1 ist bereits eine Bestellung vorhanden. Wenn Sie diesen Beleg annehmen und buchen, sollten Sie die ursprüngliche Bestellung %2 löschen, um doppelte Buchungen zu vermeiden.;ENU=A purchase order already exists for transaction %1. If you accept and post this document, you should delete the original purchase order %2 to avoid duplicate postings.';
       Text004@1008 : TextConst 'DEU=Die Einkaufsrechnung %1 wurde bereits für Transaktion %2 gebucht. Wenn Sie diesen Beleg akzeptieren und buchen, liegt eine doppelte Buchung vor.\Möchten Sie die Transaktion wirklich annehmen?;ENU=Purchase invoice %1 has already been posted for transaction %2. If you accept and post this document, you will have duplicate postings.\Are you sure you want to accept the transaction?';
+      ConfirmManagement@1009 : Codeunit 27;
     BEGIN
       HandledICInboxTrans.SETRANGE("IC Partner Code","IC Partner Code");
       HandledICInboxTrans.SETRANGE("Document Type","Document Type");
       HandledICInboxTrans.SETRANGE("Source Type","Source Type");
       HandledICInboxTrans.SETRANGE("Document No.","Document No.");
       IF HandledICInboxTrans.FINDFIRST THEN
-        IF NOT CONFIRM(STRSUBSTNO(Text002,"Transaction No."),FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,"Transaction No."),TRUE) THEN
           ERROR('');
 
       ICInboxTransaction2.SETRANGE("IC Partner Code","IC Partner Code");
@@ -218,7 +187,9 @@
       ICInboxTransaction2.SETRANGE("Source Line No.","Source Line No.");
       ICInboxTransaction2.SETRANGE("Line Action","Line Action"::Accept);
       IF ICInboxTransaction2.FINDFIRST THEN
-        IF NOT CONFIRM(STRSUBSTNO(Text001,ICInboxTransaction2."Transaction No.","Transaction No."),FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text001,ICInboxTransaction2."Transaction No.","Transaction No."),TRUE)
+        THEN
           ERROR('');
       IF ("Source Type" = "Source Type"::"Purchase Document") AND
          ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
@@ -231,7 +202,11 @@
           ELSE BEGIN
             PurchInvHeader.SETRANGE("Your Reference",ICInboxPurchHeader."Your Reference");
             IF PurchInvHeader.FINDFIRST THEN
-              IF NOT CONFIRM(Text004,TRUE,ICInboxPurchHeader."Your Reference",ICInboxPurchHeader."IC Transaction No.") THEN
+              IF NOT ConfirmManagement.ConfirmProcess(
+                   STRSUBSTNO(
+                     Text004,ICInboxPurchHeader."Your Reference",
+                     ICInboxPurchHeader."IC Transaction No."),TRUE)
+              THEN
                 "Line Action" := xRec."Line Action";
           END;
         END;
@@ -239,13 +214,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Document No.,Document Type,IC Partner Code  => IC
-                     Whse. Receipt No.  => IC
-      Fashion IC
-
-      BEDAV HW 27.10.15 ID(343) Anp. FN Felder Editable = No 5232600..5232602, 5232606
-    }
     END.
   }
 }

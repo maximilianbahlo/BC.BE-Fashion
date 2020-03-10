@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertAttachment@1(EmailItemId@1002 : GUID;NewNumber@1004 : Integer;FilePath@1000 : Text[250];NewName@1003 : Text[50]);
     VAR
       EmailAttachment@1001 : Record 9501;

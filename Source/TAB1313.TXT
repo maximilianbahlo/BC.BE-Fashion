@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -129,18 +129,22 @@
                                                    CalcFormula=Count("IC Outbox Transaction");
                                                    CaptionML=[DEU=IC-Ausgangstransaktionen;
                                                               ENU=IC Outbox Transactions] }
-    { 30  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
-                                                                                        Percent Complete=FILTER(<>100)));
-                                                   CaptionML=[DEU=Ausstehende Aufgaben;
-                                                              ENU=Pending Tasks] }
     { 31  ;   ;Outstanding Vendor Invoices;Integer;FieldClass=FlowField;
                                                    CalcFormula=Count("Vendor Ledger Entry" WHERE (Document Type=FILTER(Invoice),
-                                                                                                  Remaining Amount=FILTER(<0),
-                                                                                                  Applies-to ID=FILTER('')));
+                                                                                                  Open=CONST(Yes)));
                                                    CaptionML=[DEU=Ausstehende Kreditorenrechnungen;
                                                               ENU=Outstanding Vendor Invoices];
                                                    Editable=No }
+    { 32  ;   ;Coupled Data Synch Errors;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CRM Integration Record" WHERE (Skipped=CONST(Yes)));
+                                                   CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                                                              ENU=Coupled Data Synch Errors] }
+    { 33  ;   ;CDS Integration Errors;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Integration Synch. Job Errors");
+                                                   CaptionML=[DEU=CDS-Integrationsfehler;
+                                                              ENU=CDS Integration Errors] }
+    { 110 ;   ;Last Date/Time Modified;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Date/Time Modified] }
   }
   KEYS
   {
@@ -152,6 +156,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetAmountFormat@1() : Text;
     VAR
       GeneralLedgerSetup@1000 : Record 98;

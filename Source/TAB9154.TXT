@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                                                    NotBlank=Yes }
     { 3   ;   ;Exclude from Business Chart;Boolean;CaptionML=[DEU=Vom Geschäftsdiagramm ausschließen;
                                                               ENU=Exclude from Business Chart] }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5   ;   ;Status              ;Option        ;InitValue=Open;
                                                    CaptionML=[DEU=Status;
@@ -33,7 +33,7 @@
                                                    OptionCaptionML=[DEU=Planung,Angebot,Offen,Abgeschlossen;
                                                                     ENU=Planning,Quote,Open,Completed];
                                                    OptionString=Planning,Quote,Open,Completed }
-    { 6   ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+    { 6   ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name] }
     { 7   ;   ;Percent Completed   ;Decimal       ;CaptionML=[DEU=Prozent abgeschlossen;
                                                               ENU=Percent Completed] }

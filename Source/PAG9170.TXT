@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,11 +18,12 @@
     OnOpenPage=VAR
                  FileManagement@1000 : Codeunit 419;
                  PermissionManager@1001 : Codeunit 9002;
+                 ClientTypeManagement@1002 : Codeunit 4030;
                BEGIN
                  RoleCenterSubtype := RoleCenterTxt;
                  CanRunDotNetOnClient := FileManagement.CanRunDotNetOnClient;
                  IsSaaS := PermissionManager.SoftwareAsAService;
-                 IsWindowsClient := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+                 IsWindowsClient := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
                  IF "Profile ID" = '' THEN
                    IsNewProfile := TRUE;
                END;
@@ -30,6 +31,8 @@
     OnNewRecord=BEGIN
                   IF IsSaaS THEN
                     Scope := Scope::Tenant;
+
+                  "Role Center ID" := ConfPersonalizationMgt.DefaultRoleCenterID;
                 END;
 
     OnInsertRecord=BEGIN
@@ -269,6 +272,7 @@
                 ToolTipML=[DEU=Gibt die ID des Rollencenters an, das mit dem Profil verknüpft ist.;
                            ENU=Specifies the ID of the Role Center associated with the profile.];
                 ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
                 BlankZero=Yes;
                 SourceExpr="Role Center ID";
                 OnValidate=VAR
@@ -298,7 +302,8 @@
                              VALIDATE("Role Center ID",AllObjWithCaption."Object ID");
                            END;
                          END;
-                          }
+
+                ShowMandatory=TRUE }
 
     { 4   ;3   ;Field     ;
                 CaptionML=[DEU=Standardrollencenter;
@@ -357,11 +362,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,9 +55,9 @@
                                                    OptionCaptionML=[DEU=Einfügen,Bearbeiten,Löschen;
                                                                     ENU=Insertion,Modification,Deletion];
                                                    OptionString=Insertion,Modification,Deletion }
-    { 10  ;   ;Old Value           ;Text250       ;CaptionML=[DEU=Alter Wert;
+    { 10  ;   ;Old Value           ;Text2048      ;CaptionML=[DEU=Alter Wert;
                                                               ENU=Old Value] }
-    { 11  ;   ;New Value           ;Text250       ;CaptionML=[DEU=Neuer Wert;
+    { 11  ;   ;New Value           ;Text2048      ;CaptionML=[DEU=Neuer Wert;
                                                               ENU=New Value] }
     { 12  ;   ;Primary Key         ;Text250       ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
@@ -107,6 +107,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetPrimaryKeyFriendlyName@1() : Text[250];
     VAR
       RecRef@1000 : RecordRef;
@@ -134,11 +135,13 @@
       EXIT(FriendlyName);
     END;
 
+    [External]
     PROCEDURE GetLocalOldValue@3() : Text;
     BEGIN
       EXIT(GetLocalValue("Old Value"));
     END;
 
+    [External]
     PROCEDURE GetLocalNewValue@4() : Text;
     BEGIN
       EXIT(GetLocalValue("New Value"));
@@ -146,7 +149,7 @@
 
     LOCAL PROCEDURE GetLocalValue@5(Value@1000 : Text) : Text;
     VAR
-      Object@1005 : Record 2000000001;
+      AllObj@1005 : Record 2000000038;
       ChangeLogManagement@1001 : Codeunit 423;
       RecordRef@1002 : RecordRef;
       FieldRef@1003 : FieldRef;
@@ -154,10 +157,10 @@
     BEGIN
       // The culture neutral storage format was added simultaneously with the Record ID field
       HasCultureNeutralValues := FORMAT("Record ID") <> '';
-      Object.SETRANGE(Type,Object.Type::Table);
-      Object.SETRANGE(ID,"Table No.");
+      AllObj.SETRANGE("Object Type",AllObj."Object Type"::Table);
+      AllObj.SETRANGE("Object ID","Table No.");
 
-      IF NOT Object.ISEMPTY AND (Value <> '') AND HasCultureNeutralValues THEN BEGIN
+      IF NOT AllObj.ISEMPTY AND (Value <> '') AND HasCultureNeutralValues THEN BEGIN
         RecordRef.OPEN("Table No.");
         IF RecordRef.FIELDEXIST("Field No.") THEN BEGIN
           FieldRef := RecordRef.FIELD("Field No.");

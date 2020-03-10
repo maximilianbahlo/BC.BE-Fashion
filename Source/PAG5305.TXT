@@ -2,18 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Outlook-Synch.-Benutzereinrichtung;
                ENU=Outlook Synch. User Setup];
-    ApplicationArea=#Basic,#Suite;
     SourceTable=Table5305;
     PageType=List;
-    UsageCategory=Administration;
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  OutlookSynchSetupDefaults@1000 : Codeunit 5312;
@@ -115,11 +113,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

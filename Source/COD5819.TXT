@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
                 TableData 5991=imd,
                 TableData 6507=ri;
     OnRun=VAR
+            ConfirmManagement@1001 : Codeunit 27;
             IsHandled@1000 : Boolean;
           BEGIN
             IsHandled := FALSE;
@@ -28,7 +29,7 @@
               EXIT;
 
             IF NOT HideDialog THEN
-              IF NOT CONFIRM(Text000) THEN
+              IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                 EXIT;
 
             LOCKTABLE;

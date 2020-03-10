@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,8 +20,8 @@
                END;
              END;
 
-    CaptionML=[DEU=Absatzplanungsname;
-               ENU=Production Forecast Name];
+    CaptionML=[DEU=Bedarfsplanungsname;
+               ENU=Demand Forecast Name];
     LookupPageID=Page99000921;
     DrillDownPageID=Page99000921;
   }
@@ -30,7 +30,7 @@
     { 1   ;   ;Name                ;Code10        ;CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS
@@ -43,7 +43,7 @@
   CODE
   {
     VAR
-      Confirm001Qst@1000 : TextConst 'DEU=Die Absatzplanung %1 enthält Einträge. Möchten Sie sie dennoch löschen?;ENU=The Production Forecast %1 has entries. Do you want to delete it anyway?';
+      Confirm001Qst@1000 : TextConst '@@@="%1 = forecast name";DEU=Bedarfsplanung %1 enthält Posten. Möchten Sie sie dennoch löschen?;ENU=Demand forecast %1 has entries. Do you want to delete it anyway?';
 
     BEGIN
     END.

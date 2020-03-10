@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -114,17 +114,13 @@
     {
       SaveValues=Yes;
       OnInit=BEGIN
-               TransNameEnable := TRUE;
-               TransTempEnable := TRUE;
-               ReqNameEnable := TRUE;
-               ReqTempEnable := TRUE;
+               PurchOrderCopyToReqWksh := FALSE;
+               TransOrderCopyToReqWksh := FALSE;
              END;
 
       OnOpenPage=BEGIN
-                   ReqTempEnable := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
-                   ReqNameEnable := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
-                   TransTempEnable := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
-                   TransNameEnable := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
+                   PurchOrderCopyToReqWksh := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
+                   TransOrderCopyToReqWksh := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
                  END;
 
     }
@@ -137,7 +133,12 @@
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
-      { 1   ;2   ;Field     ;
+      { 13  ;2   ;Group     ;
+                  CaptionML=[DEU=Fertigungsauftrag;
+                             ENU=Production Order];
+                  GroupType=Group }
+
+      { 1   ;3   ;Field     ;
                   Name=ProductionOrder;
                   CaptionML=[DEU=Fertigungsauftrag;
                              ENU=Production Order];
@@ -148,7 +149,12 @@
                   ApplicationArea=#Planning;
                   SourceExpr=ProdOrderChoice }
 
-      { 14  ;2   ;Field     ;
+      { 17  ;2   ;Group     ;
+                  CaptionML=[DEU=Montageauftrag;
+                             ENU=Assembly Order];
+                  GroupType=Group }
+
+      { 14  ;3   ;Field     ;
                   CaptionML=[DEU=Montageauftrag;
                              ENU=Assembly Order];
                   ToolTipML=[DEU=Gibt die Montageaufträge an, die für Artikel mit der Beschaffungsmethode "Montage " erstellt werden.;
@@ -158,7 +164,12 @@
                   ApplicationArea=#Assembly;
                   SourceExpr=AsmOrderChoice }
 
-      { 2   ;2   ;Field     ;
+      { 19  ;2   ;Group     ;
+                  CaptionML=[DEU=Einkaufsbestellung;
+                             ENU=Purchase Order];
+                  GroupType=Group }
+
+      { 2   ;3   ;Field     ;
                   Name=PurchaseOrder;
                   CaptionML=[DEU=Einkaufsbestellung;
                              ENU=Purchase Order];
@@ -169,22 +180,12 @@
                   ApplicationArea=#Planning;
                   SourceExpr=PurchOrderChoice;
                   OnValidate=BEGIN
-                               ReqTempEnable := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
-                               ReqNameEnable := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
+                               PurchOrderCopyToReqWksh := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
                              END;
                               }
 
-      { 9   ;2   ;Group     ;
-                  GroupType=GridLayout;
-                  Layout=Rows }
-
-      { 13  ;3   ;Field     ;
-                  ApplicationArea=#Planning;
-                  Visible=FALSE }
-
       { 10  ;3   ;Group     ;
-                  CaptionML=[DEU=Bestellvorschlag;
-                             ENU=Req. Worksheet];
+                  Visible=PurchOrderCopyToReqWksh;
                   GroupType=Group }
 
       { 11  ;4   ;Field     ;
@@ -196,7 +197,7 @@
                   ApplicationArea=#Planning;
                   SourceExpr=ReqWkshTemp;
                   TableRelation="Req. Wksh. Template";
-                  Enabled=ReqTempEnable;
+                  Enabled=True;
                   OnValidate=BEGIN
                                ReqWksh := '';
                              END;
@@ -219,7 +220,7 @@
                   ApplicationArea=#Planning;
                   SourceExpr=ReqWksh;
                   TableRelation="Requisition Wksh. Name".Name;
-                  Enabled=ReqNameEnable;
+                  Enabled=True;
                   OnLookup=BEGIN
                              ReqWkshName.SETFILTER("Worksheet Template Name",ReqWkshTemp);
                              IF PAGE.RUNMODAL(PAGE::"Req. Wksh. Names",ReqWkshName) = ACTION::LookupOK THEN BEGIN
@@ -230,7 +231,12 @@
                            END;
                             }
 
-      { 6   ;2   ;Field     ;
+      { 20  ;2   ;Group     ;
+                  CaptionML=[DEU=Umlagerungsauftrag;
+                             ENU=Transfer Order];
+                  GroupType=Group }
+
+      { 6   ;3   ;Field     ;
                   Name=TransOrderChoice;
                   CaptionML=[DEU=Umlagerungsauftrag;
                              ENU=Transfer Order];
@@ -241,22 +247,12 @@
                   ApplicationArea=#Location;
                   SourceExpr=TransOrderChoice;
                   OnValidate=BEGIN
-                               TransTempEnable := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
-                               TransNameEnable := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
+                               TransOrderCopyToReqWksh := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
                              END;
                               }
 
-      { 7   ;2   ;Group     ;
-                  GroupType=GridLayout;
-                  Layout=Rows }
-
-      { 8   ;3   ;Field     ;
-                  ApplicationArea=#Planning;
-                  Visible=FALSE }
-
       { 3   ;3   ;Group     ;
-                  CaptionML=[DEU=Bestellvorschlag;
-                             ENU=Req. Worksheet];
+                  Visible=TransOrderCopyToReqWksh;
                   GroupType=Group }
 
       { 15  ;4   ;Field     ;
@@ -268,7 +264,7 @@
                   ApplicationArea=#Planning;
                   SourceExpr=TransWkshTemp;
                   TableRelation="Req. Wksh. Template";
-                  Enabled=TransTempEnable;
+                  Enabled=true;
                   OnValidate=BEGIN
                                TransWkshName := '';
                              END;
@@ -291,7 +287,7 @@
                   ApplicationArea=#Planning;
                   SourceExpr=TransWkshName;
                   TableRelation="Requisition Wksh. Name".Name;
-                  Enabled=TransNameEnable;
+                  Enabled=TRUE;
                   OnLookup=BEGIN
                              ReqWkshName.SETFILTER("Worksheet Template Name",TransWkshTemp);
                              IF PAGE.RUNMODAL(PAGE::"Req. Wksh. Names",ReqWkshName) = ACTION::LookupOK THEN BEGIN
@@ -302,22 +298,16 @@
                            END;
                             }
 
-      { 5   ;2   ;Group     ;
-                  GroupType=GridLayout;
-                  Layout=Rows }
-
-      { 18  ;3   ;Group     ;
+      { 8   ;2   ;Field     ;
+                  Name=CombineTransferOrders;
                   CaptionML=[DEU=Umlagerungsaufträge kombinieren;
                              ENU=Combine Transfer Orders];
-                  GroupType=Group }
-
-      { 4   ;4   ;Field     ;
-                  Name=CombineTransferOrders;
+                  ToolTipML=[DEU=Gibt an, ob der Vorgang beendet werden soll, sobald die Stapelverarbeitung einen Fehler feststellt.;
+                             ENU=Specifies whether to stop as soon as the batch job encounters an error.];
                   ApplicationArea=#Location;
-                  SourceExpr=CombineTransferOrders;
-                  ShowCaption=No }
+                  SourceExpr=CombineTransferOrders }
 
-      { 17  ;2   ;Field     ;
+      { 4   ;1   ;Field     ;
                   CaptionML=[DEU=Abbrechen und ersten Fehler anzeigen;
                              ENU=Stop and Show First Error];
                   ToolTipML=[DEU=Gibt an, ob der Vorgang beendet werden soll, sobald die Stapelverarbeitung einen Fehler feststellt.;
@@ -369,10 +359,8 @@
       CounterFailed@1038 : Integer;
       Text013@1039 : TextConst 'DEU=Es wurden nicht alle Bestellvorschlagszeilen ausgeführt.\Insgesamt %1 Zeilen wurden aufgrund von Fehlern nicht ausgeführt.;ENU=Not all Requisition Lines were carried out.\A total of %1 lines were not carried out because of errors encountered.';
       EndOrderDate@1022 : Date;
-      ReqTempEnable@19040225 : Boolean INDATASET;
-      ReqNameEnable@19051726 : Boolean INDATASET;
-      TransTempEnable@19079481 : Boolean INDATASET;
-      TransNameEnable@19074510 : Boolean INDATASET;
+      PurchOrderCopyToReqWksh@1021 : Boolean INDATASET;
+      TransOrderCopyToReqWksh@1023 : Boolean INDATASET;
 
     LOCAL PROCEDURE CarryOutActions@20(SourceType@1004 : 'Purchase,Transfer,Production,Assembly';Choice@1002 : Option;WkshTempl@1001 : Code[10];WkshName@1000 : Code[10]);
     BEGIN
@@ -384,6 +372,7 @@
           CounterFailed := CounterFailed + 1;
     END;
 
+    [External]
     PROCEDURE SetCreatedDocumentBuffer@12(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
     BEGIN
       TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
@@ -460,7 +449,6 @@
       TransWkshName := NewTransWkshName;
     END;
 
-    [External]
     LOCAL PROCEDURE SetReqLineFilters@5();
     BEGIN
       WITH "Requisition Line" DO BEGIN

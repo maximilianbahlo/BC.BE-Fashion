@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -376,7 +376,7 @@
       CompanyInfo@1003 : Record 79;
       FormatAddr@1006 : Codeunit 365;
       VATEntriesBaseAmtSum@1031 : Query 19;
-      CompanyAddr@1007 : ARRAY [8] OF Text[50];
+      CompanyAddr@1007 : ARRAY [8] OF Text[100];
       StartDate@1019 : Date;
       EndDate@1020 : Date;
       EU3PartyItemTradeAmt@1009 : Decimal;
@@ -391,6 +391,7 @@
       Text002@1021 : TextConst 'DEU=Das Start- und Enddatum muss angegeben werden.;ENU=Start and end date must be filled in.';
       VATRegistrationNoFilter@1005 : Text[250];
 
+    [External]
     PROCEDURE InitializeRequest@1(NewUseAmtsInAddCurr@1000 : Boolean;NewStartDate@1001 : Date;NedEndDate@1002 : Date;SetVATRegistrationNoFilter@1003 : Text[250]);
     BEGIN
       UseAmtsInAddCurr := NewUseAmtsInAddCurr;

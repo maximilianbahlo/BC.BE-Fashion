@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -346,6 +346,7 @@
       WorkTypeCodeAllowEdit@1006 : Boolean;
       ChargeableAllowEdit@1005 : Boolean;
 
+    [External]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

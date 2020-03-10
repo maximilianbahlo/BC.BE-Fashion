@@ -1,0 +1,197 @@
+﻿OBJECT Page 9633 Page Inspection Extensions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Seitenüberprüfungserweiterungen;
+               ENU=Page Inspection Extensions];
+    SourceTable=Table2000000153;
+    PageType=ListPart;
+    OnAfterGetRecord=VAR
+                       NavAppObjectMetadata@1000 : Record 2000000150;
+                     BEGIN
+                       Version := STRSUBSTNO('%1.%2.%3',"Version Major","Version Minor","Version Build");
+                       PublishedBy := STRSUBSTNO('by %1',Publisher);
+
+                       TypeOfExtension := '';
+
+                       IF NavAppObjectMetadata.READPERMISSION THEN BEGIN
+                         NavAppObjectMetadata.RESET;
+                         NavAppObjectMetadata.SETFILTER("App Package ID",'%1',"Package ID");
+                         // page added by extension
+                         NavAppObjectMetadata.SETFILTER("Object ID",'%1',CurrentPageId);
+                         NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::Page);
+                         IF NavAppObjectMetadata.FINDFIRST THEN
+                           TypeOfExtension := TypeOfExtension + ', ' + NewPageLbl;
+
+                         // table added by extension
+                         NavAppObjectMetadata.SETFILTER("Object ID",'%1',CurrentTableId);
+                         NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::Table);
+                         IF NavAppObjectMetadata.FINDFIRST THEN
+                           TypeOfExtension := TypeOfExtension + ', ' + NewTableLbl;
+
+                         NavAppObjectMetadata.RESET;
+                         NavAppObjectMetadata.SETFILTER("App Package ID",'%1',"Package ID");
+                         // page extended by extension
+                         NavAppObjectMetadata.SETFILTER("Object Subtype",'%1',STRSUBSTNO('%1',CurrentPageId));
+                         NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::PageExtension);
+                         IF NavAppObjectMetadata.FINDFIRST THEN
+                           TypeOfExtension := TypeOfExtension + ', ' + ExtPageLbl;
+
+                         // table extended by extension
+                         NavAppObjectMetadata.SETFILTER("Object Subtype",'%1',STRSUBSTNO('%1',CurrentTableId));
+                         NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::TableExtension);
+                         IF NavAppObjectMetadata.FINDFIRST THEN
+                           TypeOfExtension := TypeOfExtension + ', ' + ExtTableLbl;
+
+                         TypeOfExtension := DELCHR(TypeOfExtension,'<',',');
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                Visible=IsExtensionListVisible;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Paket-ID;
+                           ENU=Package ID];
+                ToolTipML=[DEU=Gibt die ID des Pakets an.;
+                           ENU=Specifies the ID of the package.];
+                ApplicationArea=#All;
+                SourceExpr="Package ID";
+                ShowCaption=No }
+
+    { 3   ;2   ;Field     ;
+                DrillDown=Yes;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
+                           ENU=Specifies the name of the extension.];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                ShowCaption=No }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Version;
+                           ENU=Version];
+                ToolTipML=[DEU=Gibt die Version der Erweiterung an.;
+                           ENU=Specifies the version of extension.];
+                ApplicationArea=#All;
+                SourceExpr=Version;
+                ShowCaption=No }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Veröffentlicht von;
+                           ENU=Published by];
+                ToolTipML=[DEU=Gibt an, wer die Erweiterung veröffentlicht hat.;
+                           ENU=Specifies who published the extension.];
+                ApplicationArea=#All;
+                SourceExpr=PublishedBy;
+                ShowCaption=No }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Typ der Erweiterung.;
+                           ENU=Type of extension.];
+                ToolTipML=[DEU=Gibt den Typ der Erweiterung an.;
+                           ENU=Specifies extension type.];
+                ApplicationArea=#All;
+                SourceExpr=TypeOfExtension;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      Version@1002 : Text;
+      PublishedBy@1003 : Text;
+      IsExtensionListVisible@1000 : Boolean;
+      TypeOfExtension@1004 : Text;
+      CurrentPageId@1006 : Integer;
+      CurrentTableId@1007 : Integer;
+      FilterConditions@1008 : Text;
+      NewPageLbl@1009 : TextConst 'DEU=Fügt Seite hinzu;ENU=Adds page';
+      NewTableLbl@1010 : TextConst 'DEU=Fügt Tabelle hinzu;ENU=Adds table';
+      ExtPageLbl@1011 : TextConst 'DEU=Erweitert Seite;ENU=Extends page';
+      ExtTableLbl@1012 : TextConst 'DEU=Erweitert Tabelle;ENU=Extends table';
+
+    PROCEDURE FilterForExtAffectingPage@1(PageId@1000 : Integer;TableId@1003 : Integer);
+    VAR
+      NavAppObjectMetadata@1001 : Record 2000000150;
+      TempGuid@1004 : GUID;
+    BEGIN
+      CurrentPageId := PageId;
+      CurrentTableId := TableId;
+      FilterConditions := '';
+
+      IF NavAppObjectMetadata.READPERMISSION THEN BEGIN
+        // check if this page was added by extension
+        NavAppObjectMetadata.RESET;
+        NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::Page);
+        NavAppObjectMetadata.SETFILTER("Object ID",'%1',PageId);
+        IF NavAppObjectMetadata.FIND('-') THEN
+          REPEAT
+            FilterConditions := FilterConditions + STRSUBSTNO('%1|',NavAppObjectMetadata."App Package ID");
+          UNTIL NavAppObjectMetadata.NEXT = 0;
+
+        // check if page was extended
+        NavAppObjectMetadata.RESET;
+        NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::PageExtension);
+        NavAppObjectMetadata.SETFILTER("Object Subtype",'%1',STRSUBSTNO('%1',PageId));
+        IF NavAppObjectMetadata.FIND('-') THEN
+          REPEAT
+            FilterConditions := FilterConditions + STRSUBSTNO('%1|',NavAppObjectMetadata."App Package ID");
+          UNTIL NavAppObjectMetadata.NEXT = 0;
+
+        // check if source table was added by extension
+        NavAppObjectMetadata.RESET;
+        NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::Table);
+        NavAppObjectMetadata.SETFILTER("Object ID",'%1',TableId);
+        IF NavAppObjectMetadata.FIND('-') THEN
+          REPEAT
+            FilterConditions := FilterConditions + STRSUBSTNO('%1|',NavAppObjectMetadata."App Package ID");
+          UNTIL NavAppObjectMetadata.NEXT = 0;
+
+        // check if source table was extended by extension
+        NavAppObjectMetadata.RESET;
+        NavAppObjectMetadata.SETFILTER("Object Type",'%1',NavAppObjectMetadata."Object Type"::TableExtension);
+        NavAppObjectMetadata.SETFILTER("Object Subtype",'%1',STRSUBSTNO('%1',TableId));
+        IF NavAppObjectMetadata.FIND('-') THEN
+          REPEAT
+            FilterConditions := FilterConditions + STRSUBSTNO('%1|',NavAppObjectMetadata."App Package ID");
+          UNTIL NavAppObjectMetadata.NEXT = 0;
+      END;
+
+      RESET;
+      IF FilterConditions <> '' THEN BEGIN
+        FilterConditions := DELCHR(FilterConditions,'>','|');
+        SETFILTER("Package ID",FilterConditions);
+      END ELSE BEGIN
+        TempGuid := CREATEGUID;
+        CLEAR(TempGuid);
+        SETFILTER("Package ID",'%1',TempGuid);
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE SetExtensionListVisbility@2(NewVisibilityValue@1000 : Boolean);
+    BEGIN
+      IsExtensionListVisible := NewVisibilityValue;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

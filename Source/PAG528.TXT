@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,9 @@
                       ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
                                  ENU=Open the document that the selected line exists on.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PurchRcptHeader.GET("Document No.");
                                  PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader);
@@ -42,7 +44,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -54,7 +58,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowItemTrackingLines;
                                END;
@@ -183,11 +189,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

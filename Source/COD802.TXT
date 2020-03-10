@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
     [External]
     PROCEDURE MakeSelection@1(TableID@1008 : Integer;Position@1009 : Text[1000]);
     VAR
-      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
+      LocationProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" RUNONCLIENT;
       MainMenu@1002 : Text;
       Selection@1001 : Integer;
     BEGIN
@@ -157,7 +157,7 @@
         Parameters[9] := SELECTSTR(Route + 1,OnlineMapParameterSetup."Quickest/Shortest Option List");
     END;
 
-    LOCAL PROCEDURE GetAddress@12(TableID@1001 : Integer;RecPosition@1002 : Text[1000];VAR Parameters@1000 : ARRAY [12] OF Text[50]);
+    LOCAL PROCEDURE GetAddress@12(TableID@1001 : Integer;RecPosition@1002 : Text[1000];VAR Parameters@1000 : ARRAY [12] OF Text[100]);
     VAR
       Geolocation@1003 : Record 806;
       Location@1004 : Record 14;
@@ -426,7 +426,7 @@
       OnlineMapParameterSetup.GET(OnlineMapSetup."Map Parameter Setup Code");
     END;
 
-    LOCAL PROCEDURE SetParameters@20(VAR RecordRef@1001 : RecordRef;VAR Parameters@1000 : ARRAY [12] OF Text[50];AddressFieldNo@1003 : Integer;CityFieldNo@1004 : Integer;CountyFieldNo@1005 : Integer;PostCodeFieldNo@1006 : Integer;CountryCodeFieldNo@1007 : Integer);
+    LOCAL PROCEDURE SetParameters@20(VAR RecordRef@1001 : RecordRef;VAR Parameters@1000 : ARRAY [12] OF Text[100];AddressFieldNo@1003 : Integer;CityFieldNo@1004 : Integer;CountyFieldNo@1005 : Integer;PostCodeFieldNo@1006 : Integer;CountryCodeFieldNo@1007 : Integer);
     VAR
       FieldRef@1002 : FieldRef;
     BEGIN
@@ -443,7 +443,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetAddress@15(TableID@1002 : Integer;RecPosition@1001 : Text;VAR Parameters@1000 : ARRAY [12] OF Text[50];VAR RecordRef@1003 : RecordRef);
+    LOCAL PROCEDURE OnAfterGetAddress@15(TableID@1002 : Integer;RecPosition@1001 : Text;VAR Parameters@1000 : ARRAY [12] OF Text[100];VAR RecordRef@1003 : RecordRef);
     BEGIN
     END;
 
@@ -453,7 +453,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGetAddress@14(TableID@1000 : Integer;RecPosition@1001 : Text;VAR Parameters@1002 : ARRAY [12] OF Text[50];VAR IsHandled@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeGetAddress@14(TableID@1000 : Integer;RecPosition@1001 : Text;VAR Parameters@1002 : ARRAY [12] OF Text[100];VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

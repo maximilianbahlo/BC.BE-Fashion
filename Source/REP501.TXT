@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDE13.01;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -49,10 +49,6 @@
     { 9905;1   ;DataItem;                    ;
                DataItemTable=Table263;
                DataItemTableView=SORTING(Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statistical Value",Quantity);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   Country.GET("Country/Region Code");
                                   IF ("Tariff No." = '') AND

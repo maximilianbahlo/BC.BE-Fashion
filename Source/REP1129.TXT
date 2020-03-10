@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -183,6 +183,7 @@
       SourceCaptionLbl@2564 : TextConst 'DEU=Herkunft;ENU=Source';
       BlockedCaptionLbl@3267 : TextConst 'DEU=Gesperrt;ENU=Blocked';
 
+    [External]
     PROCEDURE InitializeRequest@1(VAR CostAllocationSource@1000 : Record 1106;VAR CostAllocationTarget@1001 : Record 1107;PrintOnlyIfDetailNew@1002 : Boolean);
     BEGIN
       "Cost Allocation Source".COPYFILTERS(CostAllocationSource);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
                                                               ENU=Entry No.] }
     { 2   ;   ;Segment No.         ;Code20        ;CaptionML=[DEU=Segmentnr.;
                                                               ENU=Segment No.] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;No. of Interactions ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Interaction Log Entry" WHERE (Logged Segment Entry No.=FIELD(Entry No.),

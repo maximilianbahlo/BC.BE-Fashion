@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       EXIT(CheckXmlSignature(XmlDocument,PublicKey));
     END;
 
+    [Internal]
     PROCEDURE CheckXmlSignature@3(XmlDocument@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";PublicKey@1005 : Text) : Boolean;
     VAR
       Convert@1001 : DotNet "'mscorlib'.System.Convert";
@@ -77,6 +78,7 @@
       EXIT(StringWiter.ToString);
     END;
 
+    [Internal]
     PROCEDURE SignXmlDocument@5(XmlDocument@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";PrivateKey@1000 : Text);
     VAR
       Convert@1004 : DotNet "'mscorlib'.System.Convert";

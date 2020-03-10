@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -86,8 +86,9 @@
     VAR
       ServHour@1000 : Record 5910;
       ServHour2@1001 : Record 5910;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
-      IF NOT CONFIRM(Text003) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
         EXIT;
 
       ServHour.RESET;

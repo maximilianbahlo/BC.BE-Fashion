@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
 
     [External]
     PROCEDURE GetNotificationUrl@3() NotificationUrl : Text[250];
@@ -30,6 +30,7 @@
       EXIT(NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Management,CLIENTTYPE::NAS]));
     END;
 
+    [External]
     PROCEDURE IsSyncAllowed@5() : Boolean;
     VAR
       CompanyInformation@1003 : Record 79;
@@ -48,6 +49,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FindMatchingWebhookSubscription@8(VAR WebhookSubscription@1000 : Record 2000000199;SubscriptionEndpoint@1006 : Text) : Boolean;
     BEGIN
       WebhookSubscription.SETRANGE("Company Name",COMPANYNAME);
@@ -94,6 +96,7 @@
         UNTIL WebhookSubscription.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FindWebhookSubscriptionMatchingEndPointUri@7(VAR WebhookSubscription@1000 : Record 2000000199;EndpointUriTxt@1001 : Text;StartIndex@1003 : Integer;PathLength@1006 : Integer) : Boolean;
     VAR
       EndpointUri@1007 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
@@ -122,6 +125,7 @@
         UNTIL WebhookSubscription.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE IsValidNotificationRunAsUser@2(UserSecurityId@1001 : GUID) : Boolean;
     VAR
       User@1000 : Record 2000000120;

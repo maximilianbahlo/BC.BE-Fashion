@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -168,7 +168,6 @@
                                  ENU=View the actual analysis report according to the selected filters and options.];
                       ApplicationArea=#SalesAnalysis;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
                       PromotedOnly=Yes;
@@ -205,7 +204,6 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#SalesAnalysis;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
                       PromotedOnly=Yes;

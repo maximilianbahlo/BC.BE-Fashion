@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -282,7 +282,7 @@
       AssistedSetup@1005 : Record 1803;
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
-      ClientTypeManagement@1016 : Codeunit 4;
+      ClientTypeManagement@1016 : Codeunit 4030;
       WizardNotification@1021 : Notification;
       Step@1012 : 'Start,VATBusPostingGroup,VATProdPostingRates,VATProdPostingAccounts,VATProdPostingClauses,CustomerTemplates,VendorTemplates,ItemTemplates,Finish';
       TopBannerVisible@1042 : Boolean;
@@ -499,7 +499,7 @@
       VATPostingSetup.DELETEALL;
     END;
 
-    LOCAL PROCEDURE AddVATProdPostingGroups@5(GroupCode@1001 : Code[20];GroupDesc@1000 : Text[50]);
+    LOCAL PROCEDURE AddVATProdPostingGroups@5(GroupCode@1001 : Code[20];GroupDesc@1000 : Text[100]);
     VAR
       VATProductPostingGroup@1002 : Record 324;
     BEGIN
@@ -511,7 +511,7 @@
       VATProductPostingGroup.INSERT(TRUE);
     END;
 
-    LOCAL PROCEDURE AddVATBusPostingGrp@16(VATBusPostingCode@1000 : Code[20];VATBusPostingDesc@1001 : Text[50]);
+    LOCAL PROCEDURE AddVATBusPostingGrp@16(VATBusPostingCode@1000 : Code[20];VATBusPostingDesc@1001 : Text[100]);
     VAR
       VATBusinessPostingGroup@1002 : Record 323;
     BEGIN

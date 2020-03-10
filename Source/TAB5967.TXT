@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -46,11 +46,11 @@
                                                    OptionCaptionML=[DEU=Kopf,Zeile,Rabatt;
                                                                     ENU=Header,Line,Discount];
                                                    OptionString=Header,Line,Discount }
-    { 8   ;   ;Field Description   ;Text80        ;CaptionML=[DEU=Feldbeschreibung;
+    { 8   ;   ;Field Description   ;Text100       ;CaptionML=[DEU=Feldbeschreibung;
                                                               ENU=Field Description] }
-    { 9   ;   ;Old Value           ;Text80        ;CaptionML=[DEU=Alter Wert;
+    { 9   ;   ;Old Value           ;Text100       ;CaptionML=[DEU=Alter Wert;
                                                               ENU=Old Value] }
-    { 10  ;   ;New Value           ;Text80        ;CaptionML=[DEU=Neuer Wert;
+    { 10  ;   ;New Value           ;Text100       ;CaptionML=[DEU=Neuer Wert;
                                                               ENU=New Value] }
     { 12  ;   ;Type of Change      ;Option        ;CaptionML=[DEU=Änderungsart;
                                                               ENU=Type of Change];
@@ -77,7 +77,7 @@
       NextChangeNo@1001 : Integer;
 
     [External]
-    PROCEDURE LogContractChange@1(ContractNo@1000 : Code[20];ContractPart@1001 : 'Header,Line,Discount';FieldName@1002 : Text[80];ChangeType@1003 : Integer;OldValue@1004 : Text[80];NewValue@1005 : Text[80];ServItemNo@1006 : Code[20];ServContractLineNo@1007 : Integer);
+    PROCEDURE LogContractChange@1(ContractNo@1000 : Code[20];ContractPart@1001 : 'Header,Line,Discount';FieldName@1002 : Text[100];ChangeType@1003 : Integer;OldValue@1004 : Text[100];NewValue@1005 : Text[100];ServItemNo@1006 : Code[20];ServContractLineNo@1007 : Integer);
     BEGIN
       ContractChangeLog.RESET;
       ContractChangeLog.LOCKTABLE;

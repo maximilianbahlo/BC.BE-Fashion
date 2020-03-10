@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
     { 3   ;   ;Lot No.             ;Code50        ;CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.];
                                                    NotBlank=Yes }
-    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 10  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Test Quality        ;Option        ;CaptionML=[DEU=Qualität;
                                                               ENU=Test Quality];
@@ -100,9 +100,6 @@
       ItemTrackingComment@1000 : Record 6506;
 
     BEGIN
-    {
-      BEDAV DAN 07.10.16 Schlüssel "Lot No." eingeschaltet
-    }
     END.
   }
 }

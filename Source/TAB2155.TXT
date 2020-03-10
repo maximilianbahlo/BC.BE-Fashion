@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                DeleteTranslationsForRecord;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=O365-Zahlungsanweisungen;
                ENU=O365 Payment Instructions];
   }
@@ -68,6 +69,7 @@
       LanguageManagement@1003 : Codeunit 43;
       DoYouWantToDeleteQst@1004 : TextConst 'DEU=Möchten Sie die Zahlungsanweisungen wirklich löschen?;ENU=Are you sure you want to delete the payment instructions?';
 
+    [External]
     PROCEDURE GetPaymentInstructions@14() : Text;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -81,6 +83,7 @@
       EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
     END;
 
+    [External]
     PROCEDURE SetPaymentInstructions@15(NewInstructions@1001 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -96,6 +99,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE FindDraftsUsingInstructions@1() DocumentDescription : Text;
     VAR
       SalesHeader@1000 : Record 36;
@@ -107,6 +111,7 @@
         DocumentDescription := STRSUBSTNO(DocumentDescriptionTxt,SalesHeader.GetDocTypeTxt,SalesHeader."No.");
     END;
 
+    [External]
     PROCEDURE GetNameInCurrentLanguage@2() : Text[20];
     VAR
       O365PaymentInstrTransl@1000 : Record 2156;
@@ -120,6 +125,7 @@
       EXIT(O365PaymentInstrTransl."Transl. Name");
     END;
 
+    [External]
     PROCEDURE GetPaymentInstructionsInCurrentLanguage@3() : Text;
     VAR
       O365PaymentInstrTransl@1000 : Record 2156;
@@ -133,6 +139,7 @@
       EXIT(O365PaymentInstrTransl.GetTransPaymentInstructions);
     END;
 
+    [External]
     PROCEDURE DeleteTranslationsForRecord@4();
     VAR
       O365PaymentInstrTransl@1000 : Record 2156;
@@ -141,6 +148,7 @@
       O365PaymentInstrTransl.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE CopyInstructionsInCurrentLanguageToBlob@5(VAR TempBlob@1000 : Record 99008535);
     BEGIN
       TempBlob.WriteAsText(GetPaymentInstructionsInCurrentLanguage,TEXTENCODING::Windows);

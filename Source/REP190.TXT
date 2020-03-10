@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -69,6 +69,8 @@
 
                OnPostDataItem=VAR
                                 IssuedReminderHeaderPrint@1000 : Record 297;
+                                ConfirmManagement@1001 : Codeunit 27;
+                                IsHandled@1002 : Boolean;
                               BEGIN
                                 Window.CLOSE;
                                 COMMIT;
@@ -76,12 +78,16 @@
                                   IF TempIssuedReminderHeader.FINDSET THEN
                                     REPEAT
                                       IssuedReminderHeaderPrint := TempIssuedReminderHeader;
-                                      IssuedReminderHeaderPrint.SETRECFILTER;
-                                      IssuedReminderHeaderPrint.PrintRecords(FALSE,PrintDoc = PrintDoc::Email,HideDialog);
+                                      IsHandled := FALSE;
+                                      OnBeforePrintIssuedReminderHeader(IssuedReminderHeaderPrint,IsHandled);
+                                      IF NOT IsHandled THEN BEGIN
+                                        IssuedReminderHeaderPrint.SETRECFILTER;
+                                        IssuedReminderHeaderPrint.PrintRecords(FALSE,PrintDoc = PrintDoc::Email,HideDialog);
+                                      END;
                                     UNTIL TempIssuedReminderHeader.NEXT = 0;
                                 MARKEDONLY := TRUE;
-                                IF FIND('-') THEN
-                                  IF CONFIRM(Text003,TRUE) THEN
+                                IF FINDFIRST THEN
+                                  IF ConfirmManagement.ConfirmProcessUI(Text003,TRUE) THEN
                                     PAGE.RUNMODAL(0,"Reminder Header");
                               END;
 
@@ -165,6 +171,11 @@
       PrintDoc@1016 : ' ,Print,Email';
       HideDialog@1004 : Boolean;
       IsOfficeAddin@1018 : Boolean INDATASET;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintIssuedReminderHeader@1(VAR IssuedReminderHeader@1000 : Record 297;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -220,10 +220,11 @@
                                FoundLast := FALSE;
                                TotalLineAmount := 0;
                                TotalLineDiscount := 0;
+                               AddedRemainingAmount := TRUE;
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF FoundLast THEN
+                                  IF FoundLast AND AddedRemainingAmount THEN
                                     CurrReport.BREAK;
 
                                   UseCheckNo := INCSTR(UseCheckNo);
@@ -403,8 +404,10 @@
 
                OnAfterGetRecord=BEGIN
                                   IF NOT TestPrint THEN BEGIN
-                                    IF FoundLast THEN BEGIN
+                                    IF FoundLast OR NOT AddedRemainingAmount THEN BEGIN
                                       IF RemainingAmount <> 0 THEN BEGIN
+                                        AddedRemainingAmount := TRUE;
+                                        FoundLast := TRUE;
                                         DocNo := '';
                                         ExtDocNo := '';
                                         DocDate := 0D;
@@ -438,6 +441,7 @@
                                                 BEGIN
                                                   CustUpdateAmounts(CustLedgEntry,RemainingAmount);
                                                   FoundLast := (CustLedgEntry.NEXT = 0) OR (RemainingAmount <= 0);
+                                                  AddedRemainingAmount := NOT (FoundLast AND (RemainingAmount > 0));
                                                   IF FoundLast AND NOT FoundNegative THEN BEGIN
                                                     CustLedgEntry.SETRANGE(Positive,FALSE);
                                                     FoundLast := NOT CustLedgEntry.FIND('-');
@@ -448,6 +452,7 @@
                                                 BEGIN
                                                   VendUpdateAmounts(VendLedgEntry,RemainingAmount);
                                                   FoundLast := (VendLedgEntry.NEXT = 0) OR (RemainingAmount <= 0);
+                                                  AddedRemainingAmount := NOT (FoundLast AND (RemainingAmount > 0));
                                                   IF FoundLast AND NOT FoundNegative THEN BEGIN
                                                     VendLedgEntry.SETRANGE(Positive,FALSE);
                                                     FoundLast := NOT VendLedgEntry.FIND('-');
@@ -457,6 +462,7 @@
                                             END;
                                             RemainingAmount := RemainingAmount - LineAmount2;
                                             CurrentLineAmount := LineAmount2;
+                                            AddedRemainingAmount := NOT (FoundLast AND (RemainingAmount > 0));
                                           END;
                                         ApplyMethod::MoreLinesOneEntry:
                                           BEGIN
@@ -648,7 +654,7 @@
                                       CheckLedgEntry."Bank Payment Type" := "Bank Payment Type";
                                       CheckLedgEntry."Bal. Account Type" := BalancingType;
                                       CheckLedgEntry."Bal. Account No." := BalancingNo;
-                                      IF FoundLast THEN BEGIN
+                                      IF FoundLast AND AddedRemainingAmount THEN BEGIN
                                         IF TotalLineAmount <= 0 THEN
                                           ERROR(
                                             Text020,
@@ -663,7 +669,7 @@
                                       CheckLedgEntry."Check No." := UseCheckNo;
                                       CheckManagement.InsertCheck(CheckLedgEntry,RECORDID);
 
-                                      IF FoundLast THEN BEGIN
+                                      IF FoundLast AND AddedRemainingAmount THEN BEGIN
                                         IF BankAcc2."Currency Code" <> '' THEN
                                           Currency.GET(BankAcc2."Currency Code")
                                         ELSE
@@ -945,8 +951,8 @@
       EmployeeLedgerEntry@1017 : Record 5222;
       FormatAddr@1074 : Codeunit 365;
       CheckManagement@1075 : Codeunit 367;
-      CompanyAddr@1076 : ARRAY [8] OF Text[50];
-      CheckToAddr@1077 : ARRAY [8] OF Text[50];
+      CompanyAddr@1076 : ARRAY [8] OF Text[100];
+      CheckToAddr@1077 : ARRAY [8] OF Text[100];
       OnesText@1078 : ARRAY [20] OF Text[30];
       TensText@1079 : ARRAY [10] OF Text[30];
       ExponentText@1080 : ARRAY [5] OF Text[30];
@@ -972,6 +978,7 @@
       FirstPage@1101 : Boolean;
       OneCheckPrVendor@1102 : Boolean;
       FoundNegative@1103 : Boolean;
+      AddedRemainingAmount@1083 : Boolean;
       ApplyMethod@1104 : 'Payment,OneLineOneEntry,OneLineID,MoreLinesOneEntry';
       ChecksPrinted@1105 : Integer;
       HighestLineNo@1106 : Integer;

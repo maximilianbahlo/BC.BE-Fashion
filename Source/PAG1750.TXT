@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,8 @@
                 SourceExpr=TableNo }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an.;
+                           ENU=Specifies the number.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
@@ -52,6 +54,8 @@
                 SourceExpr=Class }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Datentyp an.;
+                           ENU=Specifies the type of data.];
                 ApplicationArea=#All;
                 SourceExpr="Type Name" }
 

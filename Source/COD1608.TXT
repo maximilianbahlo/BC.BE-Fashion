@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,28 +24,18 @@
   }
   CODE
   {
-    VAR
-      ExportPathGreaterThan250Err@1000 : TextConst 'DEU=Der Exportpfad darf maximal 250 Zeichen lang sein.;ENU=The export path is longer than 250 characters.';
 
+    [Internal]
     PROCEDURE GenerateXMLFile@19(VariantRec@1000 : Variant) : Text[250];
     VAR
-      FileManagement@1002 : Codeunit 419;
+      PEPPOLManagement@1002 : Codeunit 1605;
       SalesCreditMemoPEPPOL@1005 : XMLport 1601;
       OutFile@1003 : File;
       OutStream@1004 : OutStream;
       XmlServerPath@1001 : Text;
     BEGIN
-      XmlServerPath := FileManagement.ServerTempFileName('xml');
+      PEPPOLManagement.InitializeXMLExport(OutFile,XmlServerPath);
 
-      IF STRLEN(XmlServerPath) > 250 THEN
-        ERROR(ExportPathGreaterThan250Err);
-
-      IF NOT EXISTS(XmlServerPath) THEN
-        OutFile.CREATE(XmlServerPath)
-      ELSE
-        OutFile.OPEN(XmlServerPath);
-
-      // Generate XML
       OutFile.CREATEOUTSTREAM(OutStream);
       SalesCreditMemoPEPPOL.Initialize(VariantRec);
       SalesCreditMemoPEPPOL.SETDESTINATION(OutStream);

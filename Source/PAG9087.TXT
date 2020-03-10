@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -137,8 +137,8 @@
                 Name=Gross Requirements;
                 CaptionML=[DEU=Bruttobedarf;
                            ENU=Gross Requirements];
-                ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Absatzplanung.;
-                           ENU=Specifies, for the item on the sales line, dependent demand plus independent demand. Dependent demand comes production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and production forecasts.];
+                ToolTipML=[DEU=Gibt für den Artikel in der Verkaufszeile den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Bedarfsplanung.;
+                           ENU=Specifies, for the item on the sales line, dependent demand plus independent demand. Dependent demand comes production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and demand forecasts.];
                 ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=SalesInfoPaneMgt.CalcGrossRequirements(Rec) }

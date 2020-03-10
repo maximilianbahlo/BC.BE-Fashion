@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Account No.         ;Code20        ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
@@ -72,7 +72,7 @@
                                                    OptionCaptionML=[DEU=Anschaffungskosten,Normal-AfA,Erhöhte AfA,Zuschreibung,Sonder-AfA,Benutzerdef. AfA,Verkauf,Wartung,Gewinn,Verlust,Buchwert (Gewinn),Buchwert (Verlust);
                                                                     ENU=Acquisition,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,Disposal,Maintenance,Gain,Loss,Book Value (Gain),Book Value (Loss)];
                                                    OptionString=Acquisition,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,Disposal,Maintenance,Gain,Loss,Book Value (Gain),Book Value (Loss) }
-    { 9   ;   ;Account Name        ;Text50        ;FieldClass=FlowField;
+    { 9   ;   ;Account Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("G/L Account".Name WHERE (No.=FIELD(Account No.)));
                                                    CaptionML=[DEU=Kontoname;
                                                               ENU=Account Name];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,6 +65,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ChangeLogSetupTable."Log Insertion";
                 OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
                              NewValue@1001 : Option;
                            BEGIN
                              IF ChangeLogSetupTable."Table No." <> "Object ID" THEN
@@ -79,8 +80,8 @@
                                IF (xChangeLogSetupTable."Log Insertion" = xChangeLogSetupTable."Log Insertion"::"Some Fields") AND
                                   (xChangeLogSetupTable."Log Insertion" <> ChangeLogSetupTable."Log Insertion")
                                THEN
-                                 IF CONFIRM(
-                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Insertion"),xChangeLogSetupTable."Log Insertion"),FALSE)
+                                 IF ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Insertion"),xChangeLogSetupTable."Log Insertion"),TRUE)
                                  THEN
                                    ChangeLogSetupTable.DelChangeLogFields(0);
                              END;
@@ -105,6 +106,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ChangeLogSetupTable."Log Modification";
                 OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
                              NewValue@1001 : Option;
                            BEGIN
                              IF ChangeLogSetupTable."Table No." <> "Object ID" THEN
@@ -119,8 +121,8 @@
                                IF (xChangeLogSetupTable."Log Modification" = xChangeLogSetupTable."Log Modification"::"Some Fields") AND
                                   (xChangeLogSetupTable."Log Modification" <> ChangeLogSetupTable."Log Modification")
                                THEN
-                                 IF CONFIRM(
-                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Modification"),xChangeLogSetupTable."Log Modification"),FALSE)
+                                 IF ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Modification"),xChangeLogSetupTable."Log Modification"),TRUE)
                                  THEN
                                    ChangeLogSetupTable.DelChangeLogFields(1);
                              END;
@@ -145,6 +147,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ChangeLogSetupTable."Log Deletion";
                 OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
                              NewValue@1001 : Option;
                            BEGIN
                              IF ChangeLogSetupTable."Table No." <> "Object ID" THEN
@@ -159,8 +162,8 @@
                                IF (xChangeLogSetupTable."Log Deletion" = xChangeLogSetupTable."Log Deletion"::"Some Fields") AND
                                   (xChangeLogSetupTable."Log Deletion" <> ChangeLogSetupTable."Log Deletion")
                                THEN
-                                 IF CONFIRM(
-                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Deletion"),xChangeLogSetupTable."Log Deletion"),FALSE)
+                                 IF ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text002,xChangeLogSetupTable.FIELDCAPTION("Log Deletion"),xChangeLogSetupTable."Log Deletion"),TRUE)
                                  THEN
                                    ChangeLogSetupTable.DelChangeLogFields(2);
                              END;

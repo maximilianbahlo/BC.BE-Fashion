@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -144,9 +144,9 @@
                                    IF (CumAmt > ABlimit) AND (AminAmt = 0) THEN
                                      AminAmt := Buffer.Amount;
                                  UNTIL Buffer.NEXT = 0;
-
-                               CurrReport.CREATETOTALS(Col1Value,Col2Value,Pct);
-
+                               CLEAR(Col1Value);
+                               CLEAR(Col2Value);
+                               CLEAR(Pct);
                                NoOfRecs := 0;
                              END;
 

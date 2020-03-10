@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
       EstimateAcceptedMsg@1002 : TextConst '@@@="%1=The estimate number";DEU=Voranschlag %1 wurde akzeptiert.;ENU=Estimate %1 was accepted.';
       EstimateExpiringMsg@1003 : TextConst 'DEU=Es sind ablaufende Voranschläge vorhanden.;ENU=There are expiring estimates.';
       UnsupportedTypeErr@1001 : TextConst 'DEU=Dieser Ereignistyp wird nicht unterstützt.;ENU=This event type is not supported.';
-      NotInvoicingErr@1006 : TextConst 'DEU=Dieses Ereignis wird nur für die Fakturierung verwendet.;ENU=This event is only handled for Invoicing.';
+      NotInvoicingErr@1006 : TextConst 'DEU=Dieses Ereignis wird nur für Invoicing verwendet.;ENU=This event is only handled for Invoicing.';
 
     LOCAL PROCEDURE ParseEvent@1(CalendarEvent@1000 : Record 2160);
     VAR

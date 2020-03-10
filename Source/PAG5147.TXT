@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
            END;
 
     OnOpenPage=VAR
-                 ClientTypeManagement@1000 : Codeunit 4;
+                 ClientTypeManagement@1000 : Codeunit 4030;
                BEGIN
                  CampaignDescriptionEditable := FALSE;
                  OpportunityDescriptionEditable := FALSE;
@@ -33,7 +33,7 @@
                    CampaignResponseEditable := FALSE;
                    CampaignTargetEditable := FALSE;
                  END;
-                 IsOnMobile := ClientTypeManagement.IsClientType(CLIENTTYPE::Phone);
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                END;
 
     OnQueryClosePage=BEGIN

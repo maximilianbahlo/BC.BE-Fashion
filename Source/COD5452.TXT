@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -143,6 +143,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE SyncFromGraphSynchronously@9(CodeunitId@1005 : Integer;TimeoutInSeconds@1006 : Integer);
     VAR
       SessionId@1004 : Integer;
@@ -173,6 +174,7 @@
       OnSyncSynchronouslyTimeout('Codeunit: ' + FORMAT(CodeunitId));
     END;
 
+    [External]
     PROCEDURE GetDefaultSyncSynchronouslyTimeoutInSeconds@12() : Integer;
     BEGIN
       // User is waiting for the sync to complete

@@ -1,0 +1,49 @@
+﻿OBJECT Table 5387 CRM Post Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CRM-Buchungspuffer;
+               ENU=CRM Post Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Table ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID] }
+    { 3   ;   ;RecId               ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=RecId] }
+    { 4   ;   ;ChangeType          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Änderungstyp;
+                                                              ENU=ChangeType];
+                                                   OptionCaptionML=[DEU=,SalesDocReleased,SalesShptHeaderCreated,SalesInvHeaderCreated;
+                                                                    ENU=,SalesDocReleased,SalesShptHeaderCreated,SalesInvHeaderCreated];
+                                                   OptionString=,SalesDocReleased,SalesShptHeaderCreated,SalesInvHeaderCreated }
+    { 5   ;   ;ChangeDateTime      ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum und Uhrzeit der Änderung;
+                                                              ENU=ChangeDateTime] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

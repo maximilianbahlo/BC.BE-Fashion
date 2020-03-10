@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
       OnAfterReopen(TransHeader);
     END;
 
+    [External]
     PROCEDURE InitializeWhseRequest@7(VAR WarehouseRequest@1001 : Record 5765;TransferHeader@1000 : Record 5740;DocumentStatus@1002 : Option);
     BEGIN
       WITH WarehouseRequest DO BEGIN
@@ -72,6 +73,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateInboundWhseRequest@9(VAR WarehouseRequest@1001 : Record 5765;TransferHeader@1000 : Record 5740);
     BEGIN
       WITH WarehouseRequest DO BEGIN
@@ -95,8 +97,11 @@
           IF NOT INSERT THEN
             MODIFY;
       END;
+
+      OnAfterCreateInboundWhseRequest(WarehouseRequest,TransferHeader);
     END;
 
+    [External]
     PROCEDURE CreateOutboundWhseRequest@11(VAR WarehouseRequest@1001 : Record 5765;TransferHeader@1000 : Record 5740);
     BEGIN
       WITH WarehouseRequest DO BEGIN
@@ -118,6 +123,8 @@
         IF NOT INSERT THEN
           MODIFY;
       END;
+
+      OnAfterCreateOutboundWhseRequest(WarehouseRequest,TransferHeader);
     END;
 
     LOCAL PROCEDURE DeleteOpenWhseRequest@13(TransferOrderNo@1000 : Code[20]);
@@ -149,6 +156,16 @@
       TransLine.SETFILTER("Item No.",'<>%1','');
       IF TransLine.FINDFIRST THEN
         TransLine.TESTFIELD("Unit of Measure Code");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInboundWhseRequest@14(VAR WarehouseRequest@1001 : Record 5765;VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateOutboundWhseRequest@15(VAR WarehouseRequest@1001 : Record 5765;VAR TransferHeader@1000 : Record 5740);
+    BEGIN
     END;
 
     [Integration]

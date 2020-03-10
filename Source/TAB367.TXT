@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Code;
                                                               ENU=Code] }
-    { 2   ;   ;Name                ;Text50        ;DataClassification=SystemMetadata;
+    { 2   ;   ;Name                ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 3   ;   ;Totaling            ;Text250       ;DataClassification=SystemMetadata;

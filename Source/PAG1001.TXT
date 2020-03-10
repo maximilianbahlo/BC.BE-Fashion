@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -507,7 +507,7 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              ApplyPurchaseLineFilters(PurchLine);
+                              ApplyPurchaseLineFilters(PurchLine,"Job No.","Job Task No.");
                               PurchLine.SETFILTER("Outstanding Amount (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;
@@ -523,7 +523,7 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              ApplyPurchaseLineFilters(PurchLine);
+                              ApplyPurchaseLineFilters(PurchLine,"Job No.","Job Task No.");
                               PurchLine.SETFILTER("Amt. Rcd. Not Invoiced (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;

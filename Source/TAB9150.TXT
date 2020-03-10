@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    Editable=No }
     { 4   ;   ;Phone No.           ;Text30        ;CaptionML=[DEU=Telefonnummer;

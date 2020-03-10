@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,10 +23,6 @@
     { 8129;    ;DataItem;                    ;
                DataItemTable=Table27;
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Purchase Line"."Outstanding Amount");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   ItemDescription := Description;
                                 END;
@@ -107,10 +103,6 @@
                                        Outstanding Quantity=FILTER(<>0));
                ReqFilterHeadingML=[DEU=Bestellzeile;
                                    ENU=Purchase Order Line];
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Outstanding Amount",BackOrderQty,"Outstanding Quantity");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   PurchHeader.GET("Document Type","Document No.");
                                   IF PurchHeader."Currency Factor" <> 0 THEN
@@ -193,7 +185,7 @@
       ItemFilter@1003 : Text;
       PurchLineFilter@1004 : Text;
       BackOrderQty@1005 : Decimal;
-      ItemDescription@1006 : Text[50];
+      ItemDescription@1006 : Text[100];
       InventoryPurchaseOrdersCaptionLbl@7497 : TextConst 'DEU=Lager - Bestellungen;ENU=Inventory Purchase Orders';
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
       PurchHeaderPaytoNameCaptionLbl@8572 : TextConst 'DEU=Kreditor;ENU=Vendor';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     SourceTable=Table5222;
     DataCaptionFields=Employee No.;
     PageType=Worksheet;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     OnInit=BEGIN
              AppliesToIDVisible := TRUE;
            END;
@@ -96,7 +98,9 @@
                       ApplicationArea=#BasicHR;
                       RunObject=Page 63;
                       RunPageOnRec=Yes;
-                      Image=Approve }
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Category4 }
       { 57      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -105,7 +109,9 @@
                       ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Verkaufs- oder Einkaufsbelegen zugewiesen werden können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -120,7 +126,9 @@
                       RunObject=Page 5238;
                       RunPageView=SORTING(Employee Ledger Entry No.,Posting Date);
                       RunPageLink=Employee Ledger Entry No.=FIELD(Entry No.);
-                      Image=View }
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category4 }
       { 17      ;2   ;Action    ;
                       Name=Navigate;
                       CaptionML=[DEU=&Navigieren;
@@ -128,8 +136,10 @@
                       ToolTipML=[DEU=Suchen Sie alle Einträge und Belege, die für die Belegnummer und das Buchungsdatum in dem ausgewählten Eintrag oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#BasicHR;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -149,7 +159,9 @@
                       ToolTipML=[DEU=Legen Sie im gebuchten Posten das Feld "Ausgleichs-ID" so fest, dass die Belegnummer des Postens im Buch.-Blatt automatisch ausgefüllt wird.;
                                  ENU=Set the Applies-to ID field on the posted entry to automatically be filled in with the document number of the entry in the journal.];
                       ApplicationArea=#BasicHR;
+                      Promoted=Yes;
                       Image=SelectLineToApply;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
@@ -166,7 +178,9 @@
                       ToolTipML=[DEU=Definieren Sie die Belegnummer des Postens, mit dem der Ausgleich vorgenommen wird. Geben Sie außerdem das Buchungsdatum für den Ausgleich an.;
                                  ENU=Define the document number of the ledger entry to use to perform the application. In addition, you specify the Posting Date for the application.];
                       ApplicationArea=#BasicHR;
+                      Promoted=Yes;
                       Image=PostApplication;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PostDirectApplication(FALSE);
                                END;
@@ -178,7 +192,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#BasicHR;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PostDirectApplication(TRUE);
                                END;
@@ -192,7 +208,9 @@
                       ToolTipML=[DEU=Zeigen Sie die ausgewählten Posten an, mit dem der festgelegte Datensatz ausgeglichen werden soll.;
                                  ENU=View the selected ledger entries that will be applied to the specified record.];
                       ApplicationArea=#BasicHR;
+                      Promoted=Yes;
                       Image=ShowSelected;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowAppliedEntries := NOT ShowAppliedEntries;
                                  IF ShowAppliedEntries THEN
@@ -623,6 +641,7 @@
       Rec := NewEmplLedgEntry;
     END;
 
+    [External]
     PROCEDURE SetApplyingEmplLedgEntry@9();
     VAR
       Employee@1001 : Record 5200;
@@ -671,6 +690,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetEmplApplId@10();
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (TempApplyingEmplLedgEntry."Posting Date" < "Posting Date") THEN

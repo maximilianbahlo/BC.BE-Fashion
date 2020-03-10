@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -696,6 +696,7 @@
       ContProfileAnswer.INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateRating@4(UpdateContNo@1012 : Code[20]);
     VAR
       ProfileQuestnLine@1000 : Record 5088;

@@ -1,0 +1,85 @@
+﻿OBJECT Table 5884 Pstd. Phys. Invt. Tracking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gebuchte Inventurverfolgung;
+               ENU=Pstd. Phys. Invt. Tracking];
+    LookupPageID=Page5894;
+    DrillDownPageID=Page5894;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item Tracking No.   ;Integer       ;CaptionML=[DEU=Artikelverfolgungsnr.;
+                                                              ENU=Item Tracking No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.] }
+    { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.];
+                                                   Editable=No }
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 13  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Editable=No }
+    { 14  ;   ;Quantity            ;Decimal       ;InitValue=1;
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 15  ;   ;Serial No.          ;Code50        ;TableRelation="Serial No. Information"."Serial No." WHERE (Item No.=FIELD(Item No.),
+                                                                                                              Variant Code=FIELD(Variant Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Seriennummer;
+                                                              ENU=Serial No.] }
+    { 18  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive];
+                                                   Editable=No }
+    { 19  ;   ;Warranty Date       ;Date          ;CaptionML=[DEU=Garantiedatum;
+                                                              ENU=Warranty Date] }
+    { 20  ;   ;Expiration Date     ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiration Date] }
+    { 5400;   ;Lot No.             ;Code50        ;TableRelation="Lot No. Information"."Lot No." WHERE (Item No.=FIELD(Item No.),
+                                                                                                        Variant Code=FIELD(Variant Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.] }
+    { 5401;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code];
+                                                   Editable=No }
+    { 5402;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code];
+                                                   Editable=No }
+    { 5403;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Zugang,Abgang";
+                                                                    ENU=" ,Positive Adjmt.,Negative Adjmt."];
+                                                   OptionString=[ ,Positive Adjmt.,Negative Adjmt.] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Item Tracking No.,Line No. ;SumIndexFields=Quantity;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

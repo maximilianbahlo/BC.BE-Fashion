@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -454,6 +454,8 @@
                                                                 ERROR(ObsoleteErr);
                                                               END;
 
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=This field is obsolete, it has been replaced by Table 248 VAT Reg. No. Srv Config.;
                                                    CaptionML=[DEU=USt-IdNr. Validierungs-URL;
                                                               ENU=VAT Reg. No. Validation URL] }
     { 162 ;   ;Local Currency Symbol;Text10       ;CaptionML=[DEU=Symbol der Landeswährung;
@@ -469,6 +471,8 @@
                                                               ENU=Currency Code For EURO] }
     { 11011;  ;Sales VAT Advance Notif. Nos.;Code20;
                                                    TableRelation="No. Series";
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Moved to Elster extension, new field Sales VAT Adv. Notif. Nos.;
                                                    CaptionML=[DEU=USt.-Voranmeldungsnummern;
                                                               ENU=Sales VAT Advance Notif. Nos.] }
   }
@@ -512,6 +516,7 @@
       DependentFieldActivatedErr@1009 : TextConst 'DEU=Sie können %1 nicht ändern, da %2 bereits ausgewählt ist.;ENU=You cannot change %1 because %2 is selected.';
       Text025@1016 : TextConst 'DEU=Das Feld ''%1'' darf nicht auf ''%2'' festgelegt werden, wenn das Feld ''%3'' in der Tabelle ''%4'' auf ''%5'' festgelegt ist, da dies einen Deadlock zur Folge haben kann.;ENU=The field %1 should not be set to %2 if field %3 in %4 table is set to %5 because deadlocks can occur.';
       ObsoleteErr@1617 : TextConst 'DEU=Dieses Feld ist veraltet. Es wurde durch Tabelle 248 "USt-IdNr.-Dienstkonfiguration" ersetzt.;ENU=This field is obsolete, it has been replaced by Table 248 VAT Reg. No. Srv Config.';
+      RecordHasBeenRead@1006 : Boolean;
 
     [External]
     PROCEDURE CheckDecimalPlacesFormat@1(VAR DecimalPlaces@1000 : Text[5]);
@@ -580,6 +585,15 @@
         EXIT("Local Currency Symbol");
 
       EXIT("LCY Code");
+    END;
+
+    [External]
+    PROCEDURE GetRecordOnce@11();
+    BEGIN
+      IF RecordHasBeenRead THEN
+        EXIT;
+      GET;
+      RecordHasBeenRead := TRUE;
     END;
 
     LOCAL PROCEDURE RoundingErrorCheck@2(NameOfField@1000 : Text[100]);
@@ -694,6 +708,7 @@
       EXIT((CurrFieldNo = 0) OR NOT GUIALLOWED);
     END;
 
+    [External]
     PROCEDURE UseVat@9() : Boolean;
     VAR
       GeneralLedgerSetupRecordRef@1000 : RecordRef;

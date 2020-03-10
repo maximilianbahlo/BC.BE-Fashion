@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,8 +20,8 @@
       WarnUnpostedDocumentsDescriptionTxt@1005 : TextConst 'DEU=Zeigt eine Warnung an, wenn Sie einen Beleg schließen, den Sie nicht gebucht haben.;ENU=Show warning when you close a document that you have not posted.';
       ConfirmAfterPostingDocumentsTxt@1004 : TextConst 'DEU=Nach dem Buchen von Belegen bestätigen.;ENU=Confirm after posting documents.';
       ConfirmAfterPostingDocumentsDescriptionTxt@1003 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen Beleg buchen, in dem Sie wählen können, ob der gebuchte Beleg angezeigt werden soll.;ENU=Show warning when you post a document where you can choose to view the posted document.';
-      ConfirmPostingAfterCurrentFiscalYearTxt@1002 : TextConst 'DEU=Bestätigen Sie die Buchung nach dem aktuellen Geschäftsjahr.;ENU=Confirm posting after the current fiscal year.';
-      ConfirmPostingAfterCurrentFiscalYearDescriptionTxt@1001 : TextConst 'DEU=Warnung anzeigen, wenn Posten gebucht werden, bei denen das Buchungsdatum nach dem aktuellen Geschäftsjahr liegt.;ENU=Show warning when you post entries where the posting date is after the current fiscal year.';
+      ConfirmPostingAfterCurrentCalendarDateTxt@1002 : TextConst 'DEU=Bestätigen Sie die Buchung nach dem aktuellen Kalenderdatum.;ENU=Confirm posting after the current calendar date.';
+      ConfirmPostingAfterCurrentCalendarDateDescriptionTxt@1001 : TextConst 'DEU=Warnung anzeigen, wenn Posten gebucht werden, bei denen das Buchungsdatum nach dem aktuellen Kalenderdatum liegt.;ENU=Show warning when you post entries where the posting date is after the current calendar date.';
       MarkBookingAsInvoicedWarningTxt@1007 : TextConst 'DEU=Bestätigen Sie die Kennzeichnung der Buchung als fakturiert.;ENU=Confirm marking booking as invoiced.';
       MarkBookingAsInvoicedWarningDescriptionTxt@1008 : TextConst 'DEU=Zeigt eine Warnung, wenn Sie einen Buchungstermin als fakturiert kennzeichnen.;ENU=Show warning when you mark a Booking appointment as invoiced.';
       OfficeUpdateNotificationTxt@1009 : TextConst 'DEU=Benachrichtigt Benutzer bei Outlook-Add-In-Update.;ENU=Notify user of Outlook add-in update.';
@@ -35,8 +35,10 @@
     [External]
     PROCEDURE ShowConfirm@8(ConfirmQst@1000 : Text;InstructionType@1001 : Code[50]) : Boolean;
     BEGIN
-      IF GUIALLOWED AND IsEnabled(InstructionType) THEN
+      IF GUIALLOWED AND IsEnabled(InstructionType) THEN BEGIN
+        COMMIT;
         EXIT(CONFIRM(ConfirmQst));
+      END;
 
       EXIT(TRUE);
     END;
@@ -109,9 +111,9 @@
     END;
 
     [External]
-    PROCEDURE PostingAfterCurrentFiscalYearNotAllowedCode@5() : Code[50];
+    PROCEDURE PostingAfterCurrentCalendarDateNotAllowedCode@5() : Code[50];
     BEGIN
-      EXIT(UPPERCASE('PostingAfterCurrentFiscalYearNotAllowed'));
+      EXIT(UPPERCASE('PostingAfterCurrentCalendarDateNotAllowed'));
     END;
 
     [External]
@@ -166,7 +168,7 @@
     END;
 
     [External]
-    PROCEDURE GetPostingAfterCurrentFiscalYeartNotificationId@14() : GUID;
+    PROCEDURE GetPostingAfterCurrentCalendarDateNotificationId@14() : GUID;
     BEGIN
       EXIT('F76D6004-5EC5-4DEA-B14D-71B2AEB53ACF');
     END;
@@ -205,10 +207,10 @@
         ConfirmAfterPostingDocumentsTxt,
         ConfirmAfterPostingDocumentsDescriptionTxt,
         IsEnabled(ShowPostedConfirmationMessageCode));
-      MyNotifications.InsertDefault(GetPostingAfterCurrentFiscalYeartNotificationId,
-        ConfirmPostingAfterCurrentFiscalYearTxt,
-        ConfirmPostingAfterCurrentFiscalYearDescriptionTxt,
-        IsEnabled(PostingAfterCurrentFiscalYearNotAllowedCode));
+      MyNotifications.InsertDefault(GetPostingAfterCurrentCalendarDateNotificationId,
+        ConfirmPostingAfterCurrentCalendarDateTxt,
+        ConfirmPostingAfterCurrentCalendarDateDescriptionTxt,
+        IsEnabled(PostingAfterCurrentCalendarDateNotAllowedCode));
       MyNotifications.InsertDefault(GetMarkBookingAsInvoicedWarningNotificationId,
         MarkBookingAsInvoicedWarningTxt,
         MarkBookingAsInvoicedWarningDescriptionTxt,
@@ -246,11 +248,11 @@
             EnableMessageForCurrentUser(AutomaticLineItemsDialogCode)
           ELSE
             DisableMessageForCurrentUser(AutomaticLineItemsDialogCode);
-        GetPostingAfterCurrentFiscalYeartNotificationId:
+        GetPostingAfterCurrentCalendarDateNotificationId:
           IF NewEnabledState THEN
-            EnableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode)
+            EnableMessageForCurrentUser(PostingAfterCurrentCalendarDateNotAllowedCode)
           ELSE
-            DisableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode);
+            DisableMessageForCurrentUser(PostingAfterCurrentCalendarDateNotAllowedCode);
         GetClosingUnreleasedOrdersNotificationId:
           IF NewEnabledState THEN
             EnableMessageForCurrentUser(ClosingUnreleasedOrdersCode)

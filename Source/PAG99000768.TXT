@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -71,8 +71,8 @@
                 SourceExpr="Doc. No. Is Prod. Order No." }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob sofort Stücklistenebenen für jede Komponente in der Produktstruktur zugewiesen und berechnet werden sollen.;
-                           ENU=Specifies whether to immediately assign and calculate low-level codes for each component in the product structure.];
+                ToolTipML=[DEU=Gibt die Stücklistenebene für jede Komponente in einer Produktstruktur dynamisch zugewiesen werden. Beachten Sie, dass dies die Leistung beeinträchtigen kann. Die oberste Montageebene wird als Ebene 0, der Endartikel gekennzeichnet. Je höher die Stücklistenebene Zahl, desto niedriger ist der Artikel in der Hierarchie. Die Codes werden in die Planung von verwendet. Wenn Sie einen Plan berechnen, wird die Stückliste im Planungsvorschlag entfaltet und der Bruttobedarf für die Ebene 0 werden als Bruttobedarf für die nächste Planungsebene Planungszeilen Ebenen nach unten übergeben.;
+                           ENU=Specifies low-level codes are dynamically assigned to each component in a product structure. Note that this may affect performance. The top final assembly level is denoted as level 0, the end item. The higher the low-level code number, the lower the item is in the hierarchy. The codes are used in the planning of component parts. When you calculate a plan, the BOM is exploded in the planning worksheet, and the gross requirements for level 0 are passed down the planning levels as gross requirements for the next planning level.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Dynamic Low-Level Code" }
 
@@ -139,14 +139,14 @@
                            ENU=Planning] }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der relevanten Absatzplanung an, die verwendet werden soll, um einen Plan zu berechnen.;
-                           ENU=Specifies the name of the relevant production forecast to use to calculate a plan.];
+                ToolTipML=[DEU=Gibt den Namen der relevanten Bedarfsplanung an, die verwendet werden soll, um einen Plan zu berechnen.;
+                           ENU=Specifies the name of the relevant demand forecast to use to calculate a plan.];
                 ApplicationArea=#Planning;
                 SourceExpr="Current Production Forecast" }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob nach dem Ort gefiltert wird, wenn ein Plan berechnet wird.;
-                           ENU=Specifies whether to filter according to location when calculating a plan.];
+                ToolTipML=[DEU=Gibt an, dass der tatsächliche Bedarf für die ausgewählte Bedarfsplanung nur für den angegebenen Lagerort gegengerechnet wird. Wenn Sie das Feld deaktiviert lassen, berücksichtigt das Programm die Bedarfsplanung als für alle Lagerorte gültig an.;
+                           ENU=Specifies that actual demand for the selected demand forecast is nettet for the specified location only. If you leave the check box empty, the program regards the demand forecast as valid for all locations.];
                 ApplicationArea=#Planning;
                 SourceExpr="Use Forecast on Locations" }
 
@@ -163,8 +163,8 @@
                 SourceExpr="Blank Overflow Level" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Produktprogrammplanung und der Nettobedarf in einem Schritt berechnet werden, wenn Sie den Planungsvorschlag ausführen.;
-                           ENU=Specifies whether MPS and MRP are calculated in one step when you run the planning worksheet.];
+                ToolTipML=[DEU=Gibt an, ob ein Masterproduktionsplan und ein Materialbedarfsplan ausgeführt werden, wenn Sie die Aktion "Neuplanung berechnen" im Planungsvorschlag auswählen.;
+                           ENU=Specifies if both master production schedule and material requirements plan are run when you choose the Calc. Regenerative Plan action in the planning worksheet.];
                 ApplicationArea=#Planning;
                 SourceExpr="Combined MPS/MRP Calculation" }
 
@@ -190,11 +190,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

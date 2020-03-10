@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -245,7 +245,6 @@
                DataItemTable=Table274;
                DataItemTableView=SORTING(Bank Account No.,Statement No.,Statement Line No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statement Amount","Applied Amount",Difference);
                                TotalAmount := 0;
                                TotalAppliedAmount := 0;
                                TotalDiff := 0;

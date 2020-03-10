@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -349,10 +349,10 @@
       RespCenter@1002 : Record 5714;
       ShiptoAddrRec@1008 : Record 222;
       FormatAddr@1003 : Codeunit 365;
-      CustAddr@1004 : ARRAY [8] OF Text[50];
-      CompanyAddr@1005 : ARRAY [8] OF Text[50];
+      CustAddr@1004 : ARRAY [8] OF Text[100];
+      CompanyAddr@1005 : ARRAY [8] OF Text[100];
       ShowShippingAddr@1006 : Boolean;
-      ShipToAddr@1007 : ARRAY [8] OF Text[90];
+      ShipToAddr@1007 : ARRAY [8] OF Text[100];
       ShipToPhone@1009 : Text[30];
       ShowComments@1010 : Boolean;
       OrderDateCaptionLbl@6003 : TextConst 'DEU=Auftragsdatum;ENU=Order Date';
@@ -365,6 +365,7 @@
       ServiceLinesCaptionLbl@5492 : TextConst 'DEU=Servicezeilen;ENU=Service Lines';
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowCommentsFrom@1000 : Boolean);
     BEGIN
       ShowComments := ShowCommentsFrom;

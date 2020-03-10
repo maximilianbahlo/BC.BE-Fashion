@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -148,7 +148,7 @@
     VAR
       Item@1000 : Record 27;
       WhseRegFilter@1001 : Text;
-      ItemDescription@1002 : Text[50];
+      ItemDescription@1002 : Text[100];
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
       WarehouseRegisterQuantityCaptionLbl@1656 : TextConst 'DEU=Lagerplatzjournal - Menge;ENU=Warehouse Register - Quantity';
       WarehouseEntryRegisteringDateCaptionLbl@4410 : TextConst 'DEU=Registriert am;ENU=Registering Date';

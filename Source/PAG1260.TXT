@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTable=Table1260;
     PageType=Card;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Bankdateiimport,Bankdateiexport,Überweisung,AMC,Einrichtung des Bankdatenkonvertierungsservice;
+                             ENU=bank file import,bank file export,bank transfer,amc,bank data conversion service setup];
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Bankname,Verschlüsselung;
                                 ENU=New,Process,Page,Bank Name,Encryption];
     OnOpenPage=BEGIN

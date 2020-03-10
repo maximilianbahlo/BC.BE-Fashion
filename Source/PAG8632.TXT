@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,12 +16,18 @@
     SourceTableView=SORTING(Vertical Sorting);
     PageType=List;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Schnellstartimplementierung - Migrationseinrichtungstabelle;
+                             ENU=rapid start implementation migrate setup worksheet];
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel,Anzeigen;
                                 ENU=New,Process,Report,Excel,Show];
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 ConfigPackageManagement@1000 : Codeunit 8611;
+               BEGIN
                  FILTERGROUP := 2;
                  SETRANGE("Company Filter",COMPANYNAME);
                  FILTERGROUP := 0;
+                 ConfigPackageManagement.RemoveRecordsWithObsoleteTableID(
+                   DATABASE::"Config. Line",FIELDNO("Table ID"));
                END;
 
     OnClosePage=VAR
@@ -201,7 +207,9 @@
                       ToolTipML=[DEU=Zeigt die Felder an, die im Unternehmenskonfigurationsprozess verwendet werden. Für jede Tabelle, die in der Liste der Konfigurationstabellen vorhanden ist, wird im Fenster "Paketfelder konfigurieren" eine Liste mit allen Feldern in der Tabelle an und angegeben, in welcher Reihenfolge die Daten in einem Feld verarbeitet werden sollen.;
                                  ENU=View the fields that are used in the company configuration process. For each table in the list of configuration tables, the Config. Package Fields window displays a list of all the fields in the table and indicates the order in which the data in a field is to be processed.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=CheckList;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  GetConfigPackageTable(ConfigPackageTable);
                                  ConfigPackageTable.ShowPackageFields;
@@ -213,7 +221,9 @@
                       ToolTipML=[DEU=Zeigt Feldfilterwerte für einen Konfigurationspaketfilter an oder legt diese fest. Durch das Setzen eines Werts legen Sie fest, dass nur Datensätze mit diesem Wert in das Konfigurationspaket aufgenommen werden.;
                                  ENU=View or set field filter values for a configuration package filter. By setting a value, you specify that only records with that value are included in the configuration package.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=FilterLines;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  GetConfigPackageTable(ConfigPackageTable);
                                  ConfigPackageTable.ShowFilters;
@@ -300,10 +310,13 @@
                       Name=MoveUp;
                       CaptionML=[DEU=Nach oben;
                                  ENU=Move Up];
-                      ToolTipML=[DEU=Ändert die Sortierreihenfolge der Zeilen.;
-                                 ENU=Change the sorting order of the lines.];
+                      ToolTipML=[DEU=Verschiebt die ausgewählte Zeile in der Liste nach oben.;
+                                 ENU=Move the selected line up in the list.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=MoveUp;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ConfigLine@1000 : Record 8622;
                                BEGIN
@@ -320,10 +333,13 @@
                       Name=MoveDown;
                       CaptionML=[DEU=Nach unten;
                                  ENU=Move Down];
-                      ToolTipML=[DEU=Ändert die Sortierreihenfolge der Zeilen.;
-                                 ENU=Change the sorting order of the lines.];
+                      ToolTipML=[DEU=Verschiebt die ausgewählte Zeile in der Liste nach unten.;
+                                 ENU=Move the selected line down in the list.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=MoveDown;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ConfigLine@1000 : Record 8622;
                                BEGIN
@@ -343,6 +359,7 @@
                       ToolTipML=[DEU=Weist die Tabellen zu, die Sie als Teil Ihrer Konfiguration wie ein Konfigurationspaket behandeln möchten.;
                                  ENU=Assign the tables that you want to treat as part of your configuration to a configuration package.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Migration;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -363,7 +380,9 @@
                       ToolTipML=[DEU=Kopiert häufig verwendete Werte aus einem vorhandenen Mandanten in einen neuen. Wenn Sie beispielsweise über eine Standardliste von Symptomcodes verfügen, die allen Ihren Servicemanagementimplementierungen gemein ist, können Sie die Codes problemlos aus einem Mandanten in einen anderen kopieren.;
                                  ENU=Copy commonly used values from an existing company to a new one. For example, if you have a standard list of symptom codes that is common to all your service management implementations, you can copy the codes easily from one company to another.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Copy;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PAGE.RUNMODAL(PAGE::"Copy Company Data");
                                END;
@@ -611,6 +630,7 @@
     { 25  ;1   ;Part      ;
                 CaptionML=[DEU=Notizen;
                            ENU=Notes];
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -618,7 +638,7 @@
     { 41  ;1   ;Part      ;
                 CaptionML=[DEU=Links;
                            ENU=Links];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }

@@ -2,22 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=412;
-    OnRun=BEGIN
-            IF NOT
-               CONFIRM(
-                 STRSUBSTNO(
-                   Text000 +
-                   Text001 +
-                   Text002 +
-                   Text003,"Dimension Code"),TRUE)
-            THEN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(ICDimValueIndentQst,"Dimension Code"),TRUE) THEN
               EXIT;
             ICDimVal.SETRANGE("Dimension Code","Dimension Code");
             Indent;
@@ -27,15 +22,12 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU="Diese Funktion aktualisert die Einrückung aller IC-Dimensionswerte für IC-Dimension %1. ";ENU="This function updates the indentation of all the IC dimension values for IC dimension %1. "';
-      Text001@1001 : TextConst 'DEU="Alle IC-Dimensionswerte zwischen einer Von-Summe und der zugehörigen Bis-Summe werden einen Schritt eingerückt. ";ENU="All IC dimension values between a Begin-Total and the matching End-Total are indented by one level. "';
-      Text002@1002 : TextConst 'DEU=Die Zusammenzählung für Bis-Summen ist ebenfalls aktualisiert.\\;ENU=The Totaling field for each End-Total is also updated.\\';
-      Text003@1003 : TextConst 'DEU=Sollen die IC-Dimensionswerte eingerückt werden?;ENU=Do you want to indent the IC dimension values?';
       Text004@1004 : TextConst 'DEU=IC-Dimensionswerte werden eingerückt: @1@@@@@@@@@@@@@@@@@@;ENU=Indenting IC Dimension Values @1@@@@@@@@@@@@@@@@@@';
       ICDimVal@1006 : Record 412;
       Window@1007 : Dialog;
       i@1009 : Integer;
       Text005@1005 : TextConst 'DEU=Bis-Summe %1 hat keine passende Von-Summe.;ENU=End-Total %1 is missing a matching Begin-Total.';
+      ICDimValueIndentQst@1008 : TextConst '@@@=%1 - field value;DEU=Diese Funktion aktualisiert die Einrückung aller IC-Dimensionswerte für IC-Dimension %1. Alle IC-Dimensionswerte zwischen einer Von-Summe und der passenden Bis-Summe werden um eine Stufe eingerückt. Das Feld "Zusammenzählung" für die jeweiligen Bis-Summen wird ebenfalls aktualisiert.\\Möchten Sie die IC-Dimensionswerte einrücken?;ENU=This function updates the indentation of all the IC dimension values for IC dimension %1. All IC dimension values between a Begin-Total and the matching End-Total are indented by one level. The Totaling field for each End-Total is also updated.\\Do you want to indent the IC dimension values?';
 
     LOCAL PROCEDURE Indent@1();
     VAR

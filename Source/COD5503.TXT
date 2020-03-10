@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       DocumentTypeErr@1000 : TextConst '@@@={Locked};DEU=Only Sales Invoices and Sales Quotes can have attachments.;ENU=Only Sales Invoices and Sales Quotes can have attachments.';
       CannotFindRelatedDocumentErr@1003 : TextConst '@@@={Locked};DEU=Cannot find a document which the attachment is linked to.;ENU=Cannot find a document which the attachment is linked to.';
 
+    [Internal]
     PROCEDURE LoadAttachments@80(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509;DocumentIdFilter@1007 : Text;AttachmentIdFilter@1005 : Text);
     VAR
       IncomingDocument@1001 : Record 130;
@@ -62,6 +63,7 @@
         UNTIL TempAttachmentEntityBuffer.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE PropagateInsertAttachment@34(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
     VAR
       ErrorMsg@1001 : Text;
@@ -72,6 +74,7 @@
       PropagateInsertUnlinkedAttachment(TempAttachmentEntityBuffer,TempFieldBuffer);
     END;
 
+    [Internal]
     PROCEDURE PropagateInsertAttachmentSafe@81(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
     VAR
       ErrorMsg@1001 : Text;
@@ -187,6 +190,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE PropagateModifyAttachment@82(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       IncomingDocument@1003 : Record 130;
@@ -219,7 +223,7 @@
         ShouldBeUnlinked := ISNULLGUID(TempAttachmentEntityBuffer."Document Id") AND (TempAttachmentEntityBuffer."G/L Entry No." = 0);
         IF ShouldBeUnlinked THEN BEGIN
           IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.");
-          IncomingDocument.GetNAVRecord(DocumentRecord);
+          IncomingDocument.GetRecord(DocumentRecord);
           DocumentRecordRef := DocumentRecord;
           VerifyCRUDIsPossible(DocumentRecordRef);
           TransferToIncomingDocumentAttachment(TempAttachmentEntityBuffer,IncomingDocumentAttachment,TempFieldBuffer,FALSE);
@@ -243,6 +247,7 @@
       ERROR(CannotModifyAnAttachmentThatDoesntExistErr);
     END;
 
+    [External]
     PROCEDURE PropagateDeleteAttachment@83(VAR TempAttachmentEntityBuffer@1000 : TEMPORARY Record 5509);
     VAR
       IncomingDocument@1001 : Record 130;
@@ -274,6 +279,7 @@
       DeleteLinkedAttachment(IncomingDocumentAttachment,IncomingDocument);
     END;
 
+    [External]
     PROCEDURE DeleteLinkedAttachment@50(VAR IncomingDocumentAttachment@1000 : Record 133;VAR IncomingDocument@1001 : Record 130);
     VAR
       AdditionalIncomingDocumentAttachment@1004 : Record 133;
@@ -321,6 +327,7 @@
       IncomingDocument.DELETE(TRUE);
     END;
 
+    [Internal]
     PROCEDURE UpdateAttachments@91(VAR TempOldAttachmentEntityBuffer@1001 : TEMPORARY Record 5509;VAR TempNewAttachmentEntityBuffer@1009 : TEMPORARY Record 5509;DocumentId@1000 : GUID);
     BEGIN
       DeleteUnusedAttachments(TempOldAttachmentEntityBuffer,TempNewAttachmentEntityBuffer);
@@ -412,6 +419,7 @@
       PropagateInsertUnlinkedAttachment(TempAttachmentEntityBuffer,TempFieldBuffer);
     END;
 
+    [External]
     PROCEDURE CopyAttachment@22(VAR TempAttachmentEntityBuffer@1001 : TEMPORARY Record 5509;VAR UnlinkedAttachment@1000 : Record 138;GenerateNewId@1002 : Boolean);
     BEGIN
       UnlinkedAttachment.TRANSFERFIELDS(TempAttachmentEntityBuffer);
@@ -420,6 +428,7 @@
       UnlinkedAttachment.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE RegisterFieldSet@13(FieldNo@1000 : Integer;VAR TempFieldBuffer@1002 : TEMPORARY Record 8450);
     VAR
       LastOrderNo@1001 : Integer;
@@ -582,6 +591,7 @@
       EXIT(EntryNo);
     END;
 
+    [External]
     PROCEDURE GetDocumentIdFromAttachmentId@6(AttachmentId@1000 : GUID) : GUID;
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -595,7 +605,7 @@
 
       IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.");
 
-      IF NOT IncomingDocument.GetNAVRecord(DocumentVariant) THEN
+      IF NOT IncomingDocument.GetRecord(DocumentVariant) THEN
         ERROR(CannotFindRelatedDocumentErr);
 
       DocumentRecordRef.GETTABLE(DocumentVariant);
@@ -930,6 +940,7 @@
       AttachmentRecordRef.SETTABLE(UnlinkedAttachment);
     END;
 
+    [External]
     PROCEDURE TransferFromIncomingDocumentAttachment@90(VAR TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;VAR IncomingDocumentAttachment@1001 : Record 133);
     BEGIN
       CLEAR(TempAttachmentEntityBuffer);
@@ -949,6 +960,7 @@
       TempAttachmentEntityBuffer.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromUnlinkedAttachment@31(VAR TempAttachmentEntityBuffer@1002 : TEMPORARY Record 5509;VAR UnlinkedAttachment@1001 : Record 138);
     BEGIN
       CLEAR(TempAttachmentEntityBuffer);
@@ -1002,6 +1014,7 @@
       IntegrationManagement.InsertUpdateIntegrationRecord(RecordRef,CURRENTDATETIME);
     END;
 
+    [Internal]
     PROCEDURE GetContentLength@46(VAR TempBlob@1001 : Record 99008535) : Integer;
     VAR
       InStream@1000 : InStream;

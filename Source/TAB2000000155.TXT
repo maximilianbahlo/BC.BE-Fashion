@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -10,11 +10,15 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
+    CaptionML=[DEU=NAV-App-Veröffentlichungsref.;
+               ENU=NAV App Publish Reference];
   }
   FIELDS
   {
-    { 1   ;   ;Tenant ID           ;Text128        }
-    { 2   ;   ;App Package ID      ;GUID           }
+    { 1   ;   ;Tenant ID           ;Text128       ;CaptionML=[DEU=Tenant-ID;
+                                                              ENU=Tenant ID] }
+    { 2   ;   ;App Package ID      ;GUID          ;CaptionML=[DEU=App-Paket-ID;
+                                                              ENU=App Package ID] }
   }
   KEYS
   {

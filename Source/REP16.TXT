@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -40,10 +40,6 @@
     { 6710;    ;DataItem;                    ;
                DataItemTable=Table15;
                DataItemTableView=SORTING(No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Gen. Journal Line".Amount);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   FirstLine := TRUE;
                                   EliminationAmount := 0;
@@ -158,7 +154,6 @@
                                SETFILTER(Amount,'<>0');
 
                                TotalAmountLCY := ConsolidAmount + BusUnitAmount;
-                               CurrReport.CREATETOTALS(Amount);
                              END;
 
                OnAfterGetRecord=BEGIN

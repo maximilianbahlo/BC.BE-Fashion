@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 2   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 UpdateSegLinesByFieldNo(FIELDNO(Description),CurrFieldNo <> 0);
                                                               END;
 
@@ -252,7 +252,7 @@
                                                               ENU=Send Word Docs. as Attmt.] }
     { 23  ;   ;Ignore Contact Corres. Type;Boolean;CaptionML=[DEU=Kontakt Korrespond.-Art ignor.;
                                                               ENU=Ignore Contact Corres. Type] }
-    { 24  ;   ;Subject (Default)   ;Text50        ;OnValidate=VAR
+    { 24  ;   ;Subject (Default)   ;Text100       ;OnValidate=VAR
                                                                 SegInteractLanguage@1000 : Record 5104;
                                                                 UpdateLines@1001 : Boolean;
                                                               BEGIN
@@ -277,7 +277,7 @@
 
                                                    CaptionML=[DEU=Betreff (Standard);
                                                               ENU=Subject (Default)] }
-    { 25  ;   ;Campaign Description;Text50        ;FieldClass=FlowField;
+    { 25  ;   ;Campaign Description;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Campaign.Description WHERE (No.=FIELD(Campaign No.)));
                                                    CaptionML=[DEU=Kampagnenbeschreibung;
                                                               ENU=Campaign Description];
@@ -368,7 +368,6 @@
         UNTIL InteractionTmplLanguage.NEXT = 0;
     END;
 
-    [External]
     LOCAL PROCEDURE CopyFromTemplate@16(InteractionTemplate@1000 : Record 5064);
     BEGIN
       "Language Code (Default)" := InteractionTemplate."Language Code (Default)";
@@ -418,16 +417,12 @@
         END;
       END;
 
-      IF ChangedFieldNo = FIELDNO("Interaction Template Code") THEN
-        UpdateSegHeader("Interaction Template Code",TRUE);
-
-      SegLine.LOCKTABLE;
       SegLine.RESET;
       SegLine.SETRANGE("Segment No.","No.");
       IF ChangedFieldNo <> FIELDNO("Interaction Template Code") THEN
         SegLine.SETRANGE("Interaction Template Code","Interaction Template Code");
 
-      IF SegLine.FIND('-') THEN
+      IF NOT SegLine.ISEMPTY THEN
         CASE ChangedFieldNo OF
           FIELDNO(Description):
             SegLine.MODIFYALL(Description,Description);
@@ -438,7 +433,10 @@
           FIELDNO("Correspondence Type (Default)"):
             SegLine.MODIFYALL("Correspondence Type","Correspondence Type (Default)");
           FIELDNO("Interaction Template Code"):
-            SegLine.MODIFYALL("Interaction Template Code","Interaction Template Code");
+            BEGIN
+              SegLine.MODIFYALL("Interaction Template Code","Interaction Template Code");
+              UpdateSegHeader("Interaction Template Code",TRUE);
+            END;
           FIELDNO("Unit Cost (LCY)"):
             SegLine.MODIFYALL("Cost (LCY)","Unit Cost (LCY)");
           FIELDNO("Unit Duration (Min.)"):
@@ -460,6 +458,8 @@
           FIELDNO("Attachment No."):
             SegLine.MODIFYALL("Attachment No.","Attachment No.");
         END;
+
+      OnAfterUpdateSegLinesByFieldNo(Rec,ChangedFieldNo);
     END;
 
     [External]
@@ -676,6 +676,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE MaintainAttachment@13();
     BEGIN
       IF "Interaction Template Code" = '' THEN
@@ -689,6 +690,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateAttachment@12();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -704,6 +706,7 @@
       SegInteractLanguage.CreateAttachment;
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@6();
     VAR
       SegInteractLanguage@1001 : Record 5104;
@@ -713,6 +716,7 @@
           SegInteractLanguage.OpenAttachment;
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@10();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -729,6 +733,7 @@
       SegInteractLanguage.ImportAttachment;
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@9();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -738,6 +743,7 @@
           SegInteractLanguage.ExportAttachment;
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@8(Prompt@1000 : Boolean);
     VAR
       SegInteractLanguage@1001 : Record 5104;
@@ -783,6 +789,11 @@
 
       IF UserSetup."Salespers./Purch. Code" <> '' THEN
         VALIDATE("Salesperson Code",UserSetup."Salespers./Purch. Code");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateSegLinesByFieldNo@15(VAR SegmentHeader@1000 : Record 5076;CalledByFieldNo@1001 : Integer);
+    BEGIN
     END;
 
     BEGIN

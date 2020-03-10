@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -271,7 +271,7 @@
       SegHeader@1009 : Record 5076;
       Activity@1001 : Record 5081;
       Text005@1013 : TextConst 'DEU=(Mehrere);ENU=(Multiple)';
-      ClientTypeManagement@1003 : Codeunit 4;
+      ClientTypeManagement@1003 : Codeunit 4030;
       TeamMeetingOrganizerEditable@19012630 : Boolean INDATASET;
       WizardContactNameEditable@19024232 : Boolean INDATASET;
       SalespersonCodeEditable@19071610 : Boolean INDATASET;

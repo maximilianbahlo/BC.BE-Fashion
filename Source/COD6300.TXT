@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       O365ResourceNameTxt@1010 : TextConst '@@@={Locked};DEU=Office 365 Services;ENU=Office 365 Services';
       OAuthLandingPageTxt@1007 : TextConst '@@@={Locked};DEU=OAuthLanding.htm;ENU=OAuthLanding.htm';
 
+    [Internal]
     PROCEDURE GetAuthCodeUrl@1(ResourceName@1002 : Text) AuthCodeUrl : Text;
     BEGIN
       // Pass ResourceName as empty string if you want to authorize all azure resources.
@@ -56,6 +57,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetAccessToken@5(ResourceUrl@1001 : Text;ResourceName@1004 : Text;ShowDialog@1003 : Boolean) AccessToken : Text;
     VAR
       AzureADAccessDialog@1005 : Page 6302;
@@ -81,6 +83,7 @@
         AccessToken := AcquireTokenByAuthorizationCode(AuthorizationCode,ResourceUrl);
     END;
 
+    [Internal]
     PROCEDURE GetGuestAccessToken@13(ResourceUrl@1000 : Text;GuestTenantId@1002 : Text) AccessToken : Text;
     BEGIN
       // Gets an access token for a guest user on a different tenant
@@ -90,6 +93,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetOnBehalfAccessToken@12(ResourceUrl@1001 : Text) : Text;
     VAR
       AzureADAuthFlow@1002 : Codeunit 6303;
@@ -98,20 +102,21 @@
       EXIT(AzureADAuthFlow.AcquireOnBehalfOfToken(ResourceUrl));
     END;
 
-    PROCEDURE GetOnBehalfAccessTokenAndRefreshToken@20(ResourceUrl@1001 : Text;VAR RefreshToken@1000 : Text) : Text;
+    [Internal]
+    PROCEDURE GetOnBehalfAccessTokenAndTokenCacheState@20(ResourceUrl@1001 : Text;VAR TokenCacheState@1000 : Text) : Text;
     VAR
       AzureADAuthFlow@1002 : Codeunit 6303;
     BEGIN
       AzureADAuthFlow.Initialize(GetRedirectUrl);
-      EXIT(AzureADAuthFlow.AcquireOnBehalfOfTokenAndRefreshToken(ResourceUrl,RefreshToken));
+      EXIT(AzureADAuthFlow.AcquireOnBehalfOfTokenAndTokenCacheState(ResourceUrl,TokenCacheState));
     END;
 
-    PROCEDURE GetTokenFromRefreshToken@21(RefreshToken@1001 : Text;VAR NewRefreshToken@1000 : Text) : Text;
+    PROCEDURE GetTokenFromTokenCacheState@21(ResourceId@1001 : Text;AadUserId@1000 : Text;TokenCacheState@1003 : Text;VAR NewTokenCacheState@1004 : Text) : Text;
     VAR
       AzureADAuthFlow@1002 : Codeunit 6303;
     BEGIN
       AzureADAuthFlow.Initialize(GetRedirectUrl);
-      EXIT(AzureADAuthFlow.AcquireTokenFromRefreshToken(RefreshToken,NewRefreshToken));
+      EXIT(AzureADAuthFlow.AcquireTokenFromCacheState(ResourceId,AadUserId,TokenCacheState,NewTokenCacheState));
     END;
 
     LOCAL PROCEDURE UrlEncode@7(UrlComponent@1000 : Text) : Text;
@@ -204,6 +209,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetInitialTenantDomainName@22() InitialTenantDomainName : Text;
     VAR
       AzureADAuthFlow@1000 : Codeunit 6303;
@@ -253,7 +259,8 @@
       AssistedSetup.INSERT(TRUE);
     END;
 
-    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
+    [Internal]
+    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
     VAR
       AzureADAuthFlow@1001 : Codeunit 6303;
     BEGIN

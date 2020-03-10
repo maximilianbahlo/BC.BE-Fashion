@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,7 @@
                                                    CaptionML=[DEU=Datenexport - Datensatz-Typcode;
                                                               ENU=Data Export Record Type Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+    { 3   ;   ;Table No.           ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                                                    OnValidate=BEGIN
                                                                 TESTFIELD("Table No.");
                                                                 IF (xRec."Table No." <> 0) AND (xRec."Table No." <> "Table No.") THEN
@@ -106,7 +106,7 @@
                                                    CaptionML=[DEU=Felder ausgewählt;
                                                               ENU=Fields Selected];
                                                    Editable=No }
-    { 7   ;   ;Relation To Table No.;Integer      ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+    { 7   ;   ;Relation To Table No.;Integer      ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Relation zu Tabellennr.;
                                                               ENU=Relation To Table No.];
                                                    BlankZero=Yes }

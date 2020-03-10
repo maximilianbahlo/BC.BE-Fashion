@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
                            ENU=Specifies the number of the table that you selected for the record source.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table No.";
-                TableRelation=Object.ID WHERE (Type=CONST(Table));
+                TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                 Editable=FALSE;
                 LookupPageID=Objects }
 

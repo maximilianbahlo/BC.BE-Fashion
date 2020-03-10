@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     OnOpenPage=VAR
                  NetPromoterScoreMgt@1000 : Codeunit 1432;
                BEGIN
+                 GetActualParameters;
                  GetActualApiUrl;
                  Puid := NetPromoterScoreMgt.GetPuid;
                END;
@@ -108,11 +109,6 @@
                       PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
-                                 GetActualApiUrl;
-                                 IF NOT IsActualUrlNotEmpty THEN
-                                   IF NOT CONFIRM(EmptyCachedUrlQst) THEN
-                                     EXIT;
-
                                  "Expire Time" := CURRENTDATETIME;
                                  MODIFY;
 
@@ -127,7 +123,7 @@
                       Name=Test Actual Inv URL;
                       CaptionML=[DEU=Test Actual Inv URL;
                                  ENU=Test Actual Inv URL];
-                      ToolTipML=[DEU=Verify the actual API URL.;
+                      ToolTipML=[DEU=Überprüfen der effektiven API-URL.;
                                  ENU=Verify the actual API URL.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
@@ -141,11 +137,11 @@
                                  TestInvApiUrl(O365NetPromoterScoreMgt.GetInvTestUrl(ActualApiUrl));
                                END;
                                 }
-      { 14      ;1   ;Action    ;
+      { 5       ;1   ;Action    ;
                       Name=Test Cached Inv URL;
                       CaptionML=[DEU=Test Cached Inv URL;
                                  ENU=Test Cached Inv URL];
-                      ToolTipML=[DEU=Verify the cached API URL.;
+                      ToolTipML=[DEU=Überprüfen der zwischengespeicherten API-URL.;
                                  ENU=Verify the cached API URL.];
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
@@ -175,6 +171,15 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Puid }
 
+    { 16  ;1   ;Field     ;
+                Name=Actual Parameters;
+                CaptionML=[DEU=Tatsächliche Parameter;
+                           ENU=Actual Parameters];
+                ToolTipML=[DEU=Gibt die tatsächlichen NPS-Parameter an.;
+                           ENU=Specifies the actual NPS parameters.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=ActualParameters }
+
     { 8   ;1   ;Field     ;
                 Name=Actual API URL;
                 CaptionML=[DEU=Effektive API-URL;
@@ -194,6 +199,15 @@
                 SourceExpr=CachedApiUrl;
                 Editable=FALSE }
 
+    { 14  ;1   ;Field     ;
+                Name=Cached Request Timeout;
+                CaptionML=[DEU=Zwischengespeichertes Anforderungstimeout;
+                           ENU=Cached Request Timeout];
+                ToolTipML=[DEU=Gibt das Anforderungstimeout an.;
+                           ENU=Specifies the request timeout.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Request Timeout" }
+
     { 4   ;1   ;Field     ;
                 Name=Cache Expire Time;
                 CaptionML=[DEU=Ablaufzeit für Zwischenspeicherung;
@@ -202,14 +216,6 @@
                            ENU=Specifies the cache expiration time.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Expire Time" }
-
-    { 5   ;1   ;Field     ;
-                CaptionML=[DEU=Zeit zwischen Anforderungen;
-                           ENU=Time Between Requests];
-                ToolTipML=[DEU=Gibt das minimale Zeitintervall zwischen Anforderungen an die NPS-API-URL an.;
-                           ENU=Specifies the minimum time between requests to the NPS API URL.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Time Between Requests" }
 
   }
   CODE
@@ -222,17 +228,27 @@
       SuccessfulSynchronizationMsg@1003 : TextConst 'DEU=Die zwischengespeicherte URL wurde erfolgreich mit der effektiven URL synchronisiert.;ENU=The cached URL was successfuly synchronized with the actual URL.';
       FailedSynchronizationMsg@1004 : TextConst 'DEU=Die effektive URL kann nicht abgerufen werden.;ENU=Cannot get the actual URL.';
       ActualApiUrl@1005 : Text;
+      ActualParameters@1011 : Text;
       NpsApiUrlTxt@1006 : TextConst '@@@={Locked};DEU=NpsApiUrl;ENU=NpsApiUrl';
+      NpsParametersTxt@1013 : TextConst '@@@={Locked};DEU=NpsParameters;ENU=NpsParameters';
       Puid@1010 : Text;
       IsCachedUrlNotEmpty@1007 : Boolean;
       IsActualUrlNotEmpty@1008 : Boolean;
-      EmptyCachedUrlQst@1009 : TextConst 'DEU=Die effektive API-URL ist leer. Möchten Sie die zwischengespeicherte API-URL ebenfalls löschen?;ENU=The actual API URL is empty. Do you want to empty the cached API URL as well?';
+
+    LOCAL PROCEDURE GetActualParameters@1();
+    VAR
+      AzureKeyVaultManagement@1000 : Codeunit 2200;
+    BEGIN
+      IF AzureKeyVaultManagement.IsEnabled THEN
+        IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ActualParameters,NpsParametersTxt) THEN
+          ActualParameters := '';
+    END;
 
     LOCAL PROCEDURE GetActualApiUrl@4();
     VAR
       AzureKeyVaultManagement@1000 : Codeunit 2200;
     BEGIN
-      IF AzureKeyVaultManagement.IsEnable THEN
+      IF AzureKeyVaultManagement.IsEnabled THEN
         IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ActualApiUrl,NpsApiUrlTxt) THEN
           ActualApiUrl := '';
       ActualApiUrl := DELCHR(ActualApiUrl,'<>',' ');

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
                        GraphMgtSalesQuoteBuffer@1000 : Codeunit 5506;
                      BEGIN
                        SetCalculatedFields;
-                       GraphMgtSalesQuoteBuffer.RedistributeInvoiceDiscounts(Rec);
+                       IF HasWritePermission THEN
+                         GraphMgtSalesQuoteBuffer.RedistributeInvoiceDiscounts(Rec);
                      END;
 
     OnNewRecord=BEGIN
@@ -535,6 +536,7 @@
       CannotFindQuoteErr@1037 : TextConst '@@@={Locked};DEU=The quote cannot be found.;ENU=The quote cannot be found.';
       EmptyEmailErr@1036 : TextConst '@@@={Locked};DEU=The send-to email is empty. Specify email either for the customer or for the quote in email preview.;ENU=The send-to email is empty. Specify email either for the customer or for the quote in email preview.';
       MailNotConfiguredErr@1035 : TextConst '@@@={Locked};DEU=An email account must be configured to send emails.;ENU=An email account must be configured to send emails.';
+      HasWritePermission@1015 : Boolean;
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -634,6 +636,8 @@
       SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Quote);
       IF NOT SalesHeader.READPERMISSION THEN
         ERROR(SalesQuotePermissionsErr);
+
+      HasWritePermission := SalesHeader.WRITEPERMISSION;
     END;
 
     LOCAL PROCEDURE UpdateDiscount@3();
@@ -740,7 +744,7 @@
       SalesHeader.EmailRecords(FALSE);
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";VAR SalesHeader@1000 : Record 36);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -753,7 +757,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE MakeInvoice@15(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1001 : Record 36;
       SalesQuoteToInvoice@1005 : Codeunit 1305;
@@ -767,7 +771,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1005 : Record 36;
     BEGIN

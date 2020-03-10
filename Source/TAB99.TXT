@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               xRec.INIT;
-               UpdateItemCrossReference;
+               InsertItemCrossReference;
              END;
 
     OnModify=BEGIN
@@ -50,13 +49,8 @@
 
                                                    CaptionML=[DEU=Beschaffungszeit;
                                                               ENU=Lead Time Calculation] }
-    { 7   ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 7   ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 5700;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
@@ -78,6 +72,13 @@
       DistIntegration@1001 : Codeunit 5702;
       LeadTimeMgt@1003 : Codeunit 5404;
 
+    LOCAL PROCEDURE InsertItemCrossReference@1();
+    BEGIN
+      IF ItemCrossReference.WRITEPERMISSION THEN
+        IF ("Vendor No." <> '') AND ("Item No." <> '') THEN
+          DistIntegration.InsertItemCrossReference(Rec);
+    END;
+
     LOCAL PROCEDURE DeleteItemCrossReference@2();
     BEGIN
       IF ItemCrossReference.WRITEPERMISSION THEN
@@ -89,7 +90,10 @@
     BEGIN
       IF ItemCrossReference.WRITEPERMISSION THEN
         IF ("Vendor No." <> '') AND ("Item No." <> '') THEN
-          DistIntegration.UpdateItemCrossReference(Rec,xRec);
+          IF ("Vendor No." <> xRec."Vendor No.") OR ("Item No." <> xRec."Item No.") OR
+             ("Variant Code" <> xRec."Variant Code") OR ("Vendor Item No." <> xRec."Vendor Item No.")
+          THEN
+            DistIntegration.UpdateItemCrossReference(Rec,xRec);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -377,6 +377,7 @@
       StartingDocumentNoErr@1012 : TextConst 'DEU=Erste Belegnummer;ENU=Starting Document No.';
       UnsupportedCurrencyErr@1007 : TextConst 'DEU=Das Gegenkonto muss die Landeswährung haben.;ENU=The balancing bank account must have local currency.';
 
+    [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81);
     BEGIN
       GenJnlLine := NewGenJnlLine;
@@ -393,6 +394,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewAvailableAmount@1002 : Decimal;NewSkipExportedPayments@1009 : Boolean;NewPostingDate@1003 : Date;NewStartDocNo@1004 : Code[20];NewSummarizePerEmpl@1005 : Boolean;BalAccType@1006 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';BalAccNo@1007 : Code[20];BankPmtType@1008 : Option);
     BEGIN
       AmountAvailable := NewAvailableAmount;

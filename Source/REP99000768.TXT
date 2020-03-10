@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -69,10 +69,6 @@
     { 4877;2   ;DataItem;                    ;
                DataItemTable=Table5409;
                DataItemTableView=SORTING(Status,Prod. Order No.,Routing Reference No.,Routing No.,Operation No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Expected Operation Cost Amt.");
-                             END;
-
                DataItemLink=Status=FIELD(Status),
                             Prod. Order No.=FIELD(Prod. Order No.),
                             Routing Reference No.=FIELD(Line No.) }
@@ -110,10 +106,6 @@
     { 7771;2   ;DataItem;                    ;
                DataItemTable=Table5407;
                DataItemTableView=SORTING(Status,Prod. Order No.,Prod. Order Line No.,Line No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Cost Amount");
-                             END;
-
                DataItemLink=Status=FIELD(Status),
                             Prod. Order No.=FIELD(Prod. Order No.),
                             Prod. Order Line No.=FIELD(Line No.) }

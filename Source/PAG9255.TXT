@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -720,27 +720,27 @@
       END;
     END;
 
-    LOCAL PROCEDURE CopyCampaignToBuf@1104(VAR TheCampaign@1000 : Record 5071;VAR RMMatrixMgt@1001 : Record 5102);
+    LOCAL PROCEDURE CopyCampaignToBuf@1104(VAR Campaign@1000 : Record 5071;VAR RMMatrixMgt@1001 : Record 5102);
     BEGIN
       WITH RMMatrixMgt DO BEGIN
         INIT;
-        "Company Name" := TheCampaign."No.";
+        "Company Name" := Campaign."No.";
         Type := Type::Person;
-        Name := TheCampaign.Description;
-        "No." := TheCampaign."No.";
+        Name := COPYSTR(Campaign.Description,1,MAXSTRLEN(Name));
+        "No." := Campaign."No.";
         "Company No." := '';
       END;
     END;
 
-    LOCAL PROCEDURE CopyContactToBuf@1105(VAR TheCont@1000 : Record 5050;VAR RMMatrixMgt@1001 : Record 5102);
+    LOCAL PROCEDURE CopyContactToBuf@1105(VAR Cont@1000 : Record 5050;VAR RMMatrixMgt@1001 : Record 5102);
     BEGIN
       WITH RMMatrixMgt DO BEGIN
         INIT;
-        "Company Name" := TheCont."Company Name";
-        Type := TheCont.Type;
-        Name := TheCont.Name;
-        "No." := TheCont."No.";
-        "Company No." := TheCont."Company No.";
+        "Company Name" := COPYSTR(Cont."Company Name",1,MAXSTRLEN("Company Name"));
+        Type := Cont.Type;
+        Name := COPYSTR(Cont.Name,1,MAXSTRLEN(Name));
+        "No." := Cont."No.";
+        "Company No." := Cont."Company No.";
       END;
     END;
 
@@ -859,6 +859,7 @@
       Team.SETRANGE("Task Entry Exists",TRUE);
     END;
 
+    [External]
     PROCEDURE Load@1122(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 2000000007;TableOptionLocal@1001 : 'Salesperson,Team,Campaign,Contact';ColumnDateFilter@1000 : ARRAY [32] OF Text[50];OutputOptionLocal@1011 : 'No. of Tasks,Contact No.';FilterSalesPersonLocal@1007 : Code[250];FilterTeamLocal@1004 : Code[250];FilterCampaignLocal@1003 : Code[250];FilterContactLocal@1002 : Code[250];StatusFilterLocal@1010 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';IncludeClosedLocal@1008 : Boolean;PriorityFilterLocal@1009 : ' ,Low,Normal,High');
     VAR
       i@1013 : Integer;

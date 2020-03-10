@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -582,6 +582,7 @@
         UNTIL CustLedgEntry2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetCheckingMode@18(DoChecking@1000 : Boolean);
     BEGIN
       Checking := DoChecking;
@@ -689,6 +690,7 @@
         CumAmount := 0;
     END;
 
+    [External]
     PROCEDURE LookupDocNo@14();
     BEGIN
       IF Type <> Type::"Customer Ledger Entry" THEN

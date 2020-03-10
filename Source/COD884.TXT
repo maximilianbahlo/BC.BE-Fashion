@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -220,6 +220,7 @@
       FOR PortionNumber := 1 TO PortionCount DO BEGIN
         UpdateWindow;
         Data := GetMasterDataEntitiesXml(TempBlob,RootNodeName,PortionSize,LastPortion);
+        OnBeforeSendRequest(Data);
         IF NOT OCRServiceMgt.RsoRequest(RequestUri,RequestAction,Data,ResponseStream) THEN BEGIN
           OCRServiceMgt.LogActivityFailed(OCRServiceSetup.RECORDID,ActivityDescription,SyncFailedSimpleMsg);
           EXIT(FALSE);
@@ -327,17 +328,38 @@
       DotNetXmlDocument@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
       XmlNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       XmlNodeChild@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Result@1009 : Text;
     BEGIN
-      DotNetXmlDocument := DotNetXmlDocument.XmlDocument;
-      XMLDOMManagement.AddRootElement(DotNetXmlDocument,'SupplierBankAccount',XmlNode);
+      IF (OCRVendorBankAccounts.Bank_Account_No = '') AND
+         (OCRVendorBankAccounts.IBAN = '')
+      THEN
+        EXIT('');
 
       // when using XML as the input for API, the element order needs to match exactly
-      XMLDOMManagement.AddElement(XmlNode,'BankName',OCRVendorBankAccounts.Name,'',XmlNodeChild);
-      XMLDOMManagement.AddElement(XmlNode,'SupplierNumber',OCRVendorBankAccounts.No,'',XmlNodeChild);
-      XMLDOMManagement.AddElement(XmlNode,'BankNumber',OCRVendorBankAccounts.Bank_Branch_No,'',XmlNodeChild);
-      XMLDOMManagement.AddElement(XmlNode,'AccountNumber',OCRVendorBankAccounts.Bank_Account_No,'',XmlNodeChild);
 
-      EXIT(DotNetXmlDocument.OuterXml);
+      IF OCRVendorBankAccounts.Bank_Account_No <> '' THEN BEGIN
+        DotNetXmlDocument := DotNetXmlDocument.XmlDocument;
+        XMLDOMManagement.AddRootElement(DotNetXmlDocument,'SupplierBankAccount',XmlNode);
+        XMLDOMManagement.AddElement(XmlNode,'BankName',OCRVendorBankAccounts.Name,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'SupplierNumber',OCRVendorBankAccounts.No,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'BankNumber',OCRVendorBankAccounts.Bank_Branch_No,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'AccountNumber',OCRVendorBankAccounts.Bank_Account_No,'',XmlNodeChild);
+        Result += DotNetXmlDocument.OuterXml;
+      END;
+
+      IF OCRVendorBankAccounts.IBAN <> '' THEN BEGIN
+        DotNetXmlDocument := DotNetXmlDocument.XmlDocument;
+        XMLDOMManagement.AddRootElement(DotNetXmlDocument,'SupplierBankAccount',XmlNode);
+        XMLDOMManagement.AddElement(XmlNode,'BankName',OCRVendorBankAccounts.Name,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'SupplierNumber',OCRVendorBankAccounts.No,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'BankNumberType','bic','',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'BankNumber',OCRVendorBankAccounts.SWIFT_Code,'',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'AccountNumberType','iban','',XmlNodeChild);
+        XMLDOMManagement.AddElement(XmlNode,'AccountNumber',OCRVendorBankAccounts.IBAN,'',XmlNodeChild);
+        Result += DotNetXmlDocument.OuterXml;
+      END;
+
+      EXIT(Result);
     END;
 
     LOCAL PROCEDURE PutToBuffer@101(VAR TempBlob@1000 : Record 99008535;Index@1003 : Integer;Data@1001 : Text);
@@ -412,6 +434,11 @@
     LOCAL PROCEDURE CloseWindow@112();
     BEGIN
       Window.CLOSE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendRequest@4(Body@1000 : Text);
+    BEGIN
     END;
 
     BEGIN

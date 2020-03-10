@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Warenkorbposten;
                ENU=O365 Item Basket Entry];
   }
@@ -30,7 +31,7 @@
                                                    DecimalPlaces=2:5 }
     { 5   ;   ;Line Total          ;Decimal       ;CaptionML=[DEU=Zeilensumme;
                                                               ENU=Line Total] }
-    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 6   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8   ;   ;Base Unit of Measure;Code10        ;TableRelation="Unit of Measure";
                                                    ValidateTableRelation=No;

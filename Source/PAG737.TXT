@@ -1,0 +1,161 @@
+﻿OBJECT Page 737 VAT Return Period List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00,NAVDE14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Rückgabezeiträume;
+               ENU=VAT Return Periods];
+    ApplicationArea=#Basic,#Suite;
+    SourceTable=Table737;
+    PageType=List;
+    UsageCategory=ReportsAndAnalysis;
+    CardPageID=VAT Return Period Card;
+    OnOpenPage=BEGIN
+                 VATReportSetup.GET;
+                 IsEditable := VATReportSetup."Manual Receive Period CU ID" = 0;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       InitPageControllers;
+                     END;
+
+    OnInsertRecord=BEGIN
+                     IF NOT IsEditable THEN
+                       ERROR('');
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           InitPageControllers;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;Action    ;
+                      Name=Get VAT Return Periods;
+                      CaptionML=[DEU=MwSt.-Rückgabezeiträume abrufen;
+                                 ENU=Get VAT Return Periods];
+                      ToolTipML=[DEU=Lädt die MwSt.-Rückgabezeiträume, die im System eingerichtet sind.;
+                                 ENU=Load the VAT return periods that are set up in the system.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=NOT IsEditable;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 12      ;1   ;Action    ;
+                      Name=Create VAT Return;
+                      CaptionML=[DEU=MwSt.-Rückgabe erstellen;
+                                 ENU=Create VAT Return];
+                      ToolTipML=[DEU=Erstellt eine neue MwSt.-Rückgabe aus dem ausgewählten MwSt.-Rückgabezeitraum.;
+                                 ENU=Create a new VAT return from the selected VAT return period.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=CreateVATReturnEnabled;
+                      PromotedIsBig=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 13      ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 14      ;1   ;Action    ;
+                      Name=Open VAT Return Card;
+                      CaptionML=[DEU=MwSt.-Rückgabekarte öffnen;
+                                 ENU=Open VAT Return Card];
+                      ToolTipML=[DEU=Öffnet die MwSt.-Rückgabekarte für den ausgewählten MwSt.-Rückgabezeitraum.;
+                                 ENU=Open the VAT return card for the selected VAT return period.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=OpenVATReturnEnabled;
+                      Image=ShowList }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Editable=IsEditable;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum für den MwSt.-Rückgabezeitraum an.;
+                           ENU=Specifies the start date of the VAT return period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Start Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum für den MwSt.-Rückgabezeitraum an.;
+                           ENU=Specifies the end date of the VAT return period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="End Date" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fälligkeitsdatum für den MwSt.-Rückgabezeitraum an.;
+                           ENU=Specifies the due date for the VAT return period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Due Date";
+                StyleExpr=WarningStyleExpr }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status für den MwSt.-Rückgabezeitraum an.;
+                           ENU=Specifies the status of the VAT return period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status;
+                StyleExpr=WarningStyleExpr }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Empfangsdatum für den MwSt.-Rückgabezeitraum an.;
+                           ENU=Specifies the VAT return period received date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Received Date" }
+
+    { 8   ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 9   ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page736;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      VATReportSetup@1000 : Record 743;
+      WarningStyleExpr@1001 : Text;
+      CreateVATReturnEnabled@1002 : Boolean;
+      OpenVATReturnEnabled@1005 : Boolean;
+      IsEditable@1003 : Boolean;
+
+    LOCAL PROCEDURE InitPageControllers@2();
+    BEGIN
+      CreateVATReturnEnabled := Status = Status::Open;
+      OpenVATReturnEnabled := TRUE;
+      CheckOpenOrOverdue;
+    END;
+
+    LOCAL PROCEDURE CheckOpenOrOverdue@1();
+    BEGIN
+      IF (Status = Status::Open) AND ("Due Date" <> 0D) AND
+         (("Due Date" < WORKDATE) OR
+          ("Due Date" >= WORKDATE) AND ("Due Date" <= WORKDATE + VATReportSetup."Period Reminder Time"))
+      THEN
+        WarningStyleExpr := 'Unfavorable'
+      ELSE
+        WarningStyleExpr := '';
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

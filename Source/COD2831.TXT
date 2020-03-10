@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       AppliesToInvoiceIDFilterDoesNotMatchInvoiceErr@1002 : TextConst '@@@={Locked};DEU=The "appliesToInvoiceId" filter does not match to a posted sales invoice.;ENU=The "appliesToInvoiceId" filter does not match to a posted sales invoice.';
       NoDetailedCustomerLedgerEntryForPaymentErr@1000 : TextConst 'DEU=Für die Zahlung der Rechnung wurde kein detaillierter Debitorenposten gefunden.;ENU=No Detailed Customer Ledger Entry could be found for the payment of the invoice.';
 
+    [External]
     PROCEDURE InsertJournalLine@2(NativePayment@1001 : Record 2831;VAR GenJournalLine@1000 : Record 81);
     VAR
       PaymentRegistrationSetup@1006 : Record 980;
@@ -57,11 +58,13 @@
       GenJournalLine.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE PostJournal@3(GenJournalLine@1001 : Record 81);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJournalLine);
     END;
 
+    [External]
     PROCEDURE LoadAllPayments@1(VAR NativePayment@1000 : Record 2831);
     VAR
       SalesInvoiceHeader@1001 : Record 112;
@@ -73,6 +76,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LoadPayments@7(VAR NativePayment@1001 : Record 2831;AppliesToInvoiceIdFilter@1000 : Text);
     VAR
       SalesInvoiceHeader@1002 : Record 112;
@@ -129,6 +133,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CancelCustLedgerEntry@15(CustomerLedgerEntry@1004 : Integer);
     VAR
       PaymentCustLedgerEntry@1003 : Record 21;

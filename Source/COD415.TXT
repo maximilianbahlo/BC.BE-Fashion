@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN11.01,DISTR,EDI,FK,IC,KONSI;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,11 +27,6 @@
       Text002@1005 : TextConst 'DEU=Dieses Dokument kann nur freigegeben werden, wenn der Genehmigungsprozess abgeschlossen ist.;ENU=This document can only be released when the approval process is complete.';
       Text003@1006 : TextConst 'DEU=Zum erneuten Öffnen dieses Dokuments muss der Genehmigungsprozess abgebrochen oder abgeschlossen werden.;ENU=The approval process must be cancelled or completed to reopen this document.';
       Text005@1001 : TextConst 'DEU=Für den Beleg vom Typ ''%1'' mit der Nummer %2 sind unbezahlte Vorauszahlungsrechnungen vorhanden.;ENU=There are unpaid prepayment invoices that are related to the document of type %1 with the number %2.';
-      IsManualRelease_G@5079201 : Boolean;
-      IsCalledByICUpdate_G@5079200 : Boolean;
-      IsCalledFromDistr_G@5079202 : Boolean;
-      SkipCheckOpenItemDistribution_G@5079203 : Boolean;
-      SkipSendAsEdi_G@5079204 : Boolean;
       UnpostedPrepaymentAmountsErr@1003 : TextConst '@@@="%1 - Document Type; %2 - Document No.";DEU=Für den Beleg vom Typ ''%1'' mit der Nummer %2 sind ungebuchte Vorauszahlungsbeträge vorhanden.;ENU=There are unposted prepayment amounts on the document of type %1 with the number %2.';
       PreviewMode@1008 : Boolean;
       SkipCheckReleaseRestrictions@1009 : Boolean;
@@ -43,11 +38,6 @@
       NotOnlyDropShipment@1002 : Boolean;
       PostingDate@1001 : Date;
       PrintPostedDocuments@1000 : Boolean;
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
-      ConsignmentMgt_LC@5079202 : Codeunit 5407705;
-      EDIExportHandler_LT@5079204 : Record 5407710;
-      EDIMgt_LC@5079205 : Codeunit 5079459;
-      EDIExportMgt_LC@5079203 : Codeunit 5407707;
       IsHandled@1004 : Boolean;
     BEGIN
       WITH PurchaseHeader DO BEGIN
@@ -60,54 +50,20 @@
 
         TESTFIELD("Buy-from Vendor No.");
 
-        PurchLine.SETCURRENTKEY("Document No.","Line No.","Document Type");  // Fashion
         PurchLine.SETRANGE("Document Type","Document Type");
         PurchLine.SETRANGE("Document No.","No.");
         PurchLine.SETFILTER(Type,'>0');
         PurchLine.SETFILTER(Quantity,'<>0');
-        IF NOT PurchLine.FIND('-')
-          AND IsManualRelease_G   // Fashion
-        THEN
+        IF NOT PurchLine.FIND('-') THEN
           ERROR(Text001,"Document Type","No.");
-        // Fashion..
-        // IC...
-        IF ("Document Type" = "Document Type"::Order) AND ("Buy-from IC Partner Code" <> '') THEN
-        ICPostingMgt_LC.CheckPurchHeaderOrderType(PurchaseHeader);
-        IF NOT IsCalledByICUpdate_G THEN
-        CheckICDoc_FN(PurchaseHeader);
-        // ...IC
-
-        // KONSI...
-        // !! BEDAV CZ 12.02.16
-        // In EK-RG / EK-GS Beleg darf es keine Zeilen mit KONSI Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
-        ConsignmentMgt_LC.CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader);
-        // Zur Sicherheit --> Prüfung, dass für Konsi ARtikel die Buchungsgruppen im Beleg gleich zum Artikel --> gleich zur Vorgabe in der Artikelkategorie sind
-        ConsignmentMgt_LC.CheckPurchLineConsignementDiffPostingGroups(PurchaseHeader,TRUE);
-        // ...BEDAV CZ 12.02.16
-        // ...KONSI
-
-        CreateFreightChargeLine_FN(PurchaseHeader,"Freight Charge",2);  // FK BEDAV CZ 24.02.16 --> Frachkostenzeile hinzufügen nach Betrag
-        // ...Fashion
-
         InvtSetup.GET;
-        InvtSetup.TESTFIELD("Location Mandatory",TRUE);  // Fashion
         IF InvtSetup."Location Mandatory" THEN BEGIN
           PurchLine.SETRANGE(Type,PurchLine.Type::Item);
-          // Fashion...
-          // statt:
-          // IF PurchLine.FIND('-') THEN
-            // REPEAT
-              // IF PurchLine.IsInventoriableItem THEN
-                // PurchLine.TESTFIELD("Location Code");
-            // UNTIL PurchLine.NEXT = 0;
-            PurchLine.SETRANGE("Location Code",'');
-            IF PurchLine.FINDSET THEN
-              REPEAT
-                IF PurchLine.IsInventoriableItem THEN
-                  PurchLine.TESTFIELD("Location Code");
-              UNTIL PurchLine.NEXT = 0;
-            PurchLine.SETRANGE("Location Code");
-            // ...Fashion
+          IF PurchLine.FIND('-') THEN
+            REPEAT
+              IF PurchLine.IsInventoriableItem THEN
+                PurchLine.TESTFIELD("Location Code");
+            UNTIL PurchLine.NEXT = 0;
           PurchLine.SETFILTER(Type,'>0');
         END;
 
@@ -146,45 +102,13 @@
 
         LinesWereModified := LinesWereModified OR CalcAndUpdateVATOnLines(PurchaseHeader,PurchLine);
 
-        // Fashion...
-        SetIsCalledByICUpdate_FN(IsCalledByICUpdate_G);  // IC
+        OnCodeOnBeforeModifyHeader(PurchaseHeader,PurchLine,PreviewMode,LinesWereModified);
 
-        // BEDAV CZ 24.02.16 ...
-        "Invoice Amount Difference" := 0;
-        "Released User" := '';
-        "Released Date" := 0D;
-        "Released Time" := 0T;
-        IF ("Document Type" = "Document Type"::Invoice) OR
-           ("Document Type" = "Document Type"::"Credit Memo")
-        THEN BEGIN
-          CalcInvoiceDifference_FN(PurchaseHeader);
-          "Released User" := USERID;
-          "Released Date" := TODAY;
-          "Released Time" := TIME;
-        END;
-        // ...BEDAV CZ 24.02.16
-        // ...Fashion
         MODIFY(TRUE);
-
-        UpdateStatusLine_FN(PurchaseHeader);  // Fashion
-        LinesWereModified := TRUE;            // Fashion BEDAV DAN 18.10.16
 
         IF NotOnlyDropShipment THEN
           IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
             WhsePurchRelease.Release(PurchaseHeader);
-
-        // IC...
-        IF IsManualRelease_G THEN
-          ICPostingMgt_LC.SendICPurchOrder(PurchaseHeader,FALSE);
-        // ...IC
-
-        // BEDAV CZ 16.03.16 ...
-        IF IsManualRelease_G  AND
-          (NOT SkipSendAsEdi_G)
-        THEN
-          EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
-        // ... BEDAV CZ 16.03.16
-        // ...Fashion
 
         OnAfterReleasePurchaseDoc(PurchaseHeader,PreviewMode,LinesWereModified);
       END;
@@ -192,36 +116,17 @@
 
     [External]
     PROCEDURE Reopen@1(VAR PurchHeader@1000 : Record 38);
-    VAR
-      ICPostingMgt_LC@5079200 : Codeunit 5232605;
     BEGIN
       OnBeforeReopenPurchaseDoc(PurchHeader,PreviewMode);
 
       WITH PurchHeader DO BEGIN
         IF Status = Status::Open THEN
           EXIT;
-
-        // Fashion...
-        // IC...
-        IF NOT IsCalledByICUpdate_G THEN
-          ICPostingMgt_LC.CheckBeforePurchHeaderReopen(PurchHeader);
-
-        SetIsCalledByICUpdate_FN(IsCalledByICUpdate_G);
-        // ...IC
-
-        IF NOT SkipCheckOpenItemDistribution_G THEN
-          CheckOpenItemDistribution_FN(PurchHeader);   // BEDAV MTH 13.07.15
-        // ...Fashion
-
         IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
           WhsePurchRelease.Reopen(PurchHeader);
         Status := Status::Open;
 
         MODIFY(TRUE);
-
-        // Fashion...
-        UpdateStatusLine_FN(PurchHeader);
-        // ...Fashion
       END;
 
       OnAfterReopenPurchaseDoc(PurchHeader,PreviewMode);
@@ -231,7 +136,6 @@
     PROCEDURE PerformManualRelease@2(VAR PurchHeader@1002 : Record 38);
     VAR
       PrepaymentMgt@1001 : Codeunit 441;
-      ReleasePurchDocument_LC@5079200 : Codeunit 415;
     BEGIN
       IF PrepaymentMgt.TestPurchasePrepayment(PurchHeader) THEN
         ERROR(UnpostedPrepaymentAmountsErr,PurchHeader."Document Type",PurchHeader."No.");
@@ -246,7 +150,6 @@
     VAR
       PrepaymentMgt@1001 : Codeunit 441;
       ApprovalsMgmt@1000 : Codeunit 1535;
-      ReleasePurchDocument_LC@1117300000 : Codeunit 415;
       IsHandled@1003 : Boolean;
     BEGIN
       WITH PurchHeader DO
@@ -266,12 +169,8 @@
       OnBeforePerformManualRelease(PurchHeader,PreviewMode,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // Fashion IC...
-      // statt: CODEUNIT.RUN(CODEUNIT::"Release Purchase Document",PurchHeader);
-      ReleasePurchDocument_LC.SetManualRelease_FN(TRUE);
-      ReleasePurchDocument_LC.SetSkipSendAsEDI_FN(SkipSendAsEdi_G);  // BEDAV CZ 17.02.16
-      ReleasePurchDocument_LC.RUN(PurchHeader);
-      // ...Fashion IC
+
+      CODEUNIT.RUN(CODEUNIT::"Release Purchase Document",PurchHeader);
     END;
 
     [External]
@@ -308,6 +207,7 @@
         PurchLine.UpdateVATOnLines(1,PurchaseHeader,PurchLine,TempVATAmountLine1);
     END;
 
+    [External]
     PROCEDURE SetSkipCheckReleaseRestrictions@17();
     BEGIN
       SkipCheckReleaseRestrictions := TRUE;
@@ -363,101 +263,6 @@
     BEGIN
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE UpdateStatusLine_FN@5079201(PurchHeader_PT@5079200 : Record 38);
-    VAR
-      PurchLine_LT@5079201 : Record 39;
-    BEGIN
-      // Fashion...
-      PurchLine_LT.RESET;
-      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
-      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
-      PurchLine_LT.MODIFYALL(Status,PurchHeader_PT.Status);
-      // ...Fashion
-    END;
-
-    PROCEDURE SetManualRelease_FN@5079202(IsManualRelease_P@5079201 : Boolean);
-    BEGIN
-      // Fashion...
-      IsManualRelease_G := IsManualRelease_P;
-      // ...Fashion
-    END;
-
-    PROCEDURE SetIsCalledByICUpdate_FN@5079204(IsCalledByICUpdate_P@5079200 : Boolean);
-    BEGIN
-      // Fashion IC
-      IsCalledByICUpdate_G := IsCalledByICUpdate_P;
-    END;
-
-    PROCEDURE CheckICDoc_FN@5079205(PurchHeader_PT@5079200 : Record 38);
-    VAR
-      PurchLine_LT@5079201 : Record 39;
-      Text001_L@5079202 : TextConst 'DEU=Es können nur Artikel Intercompany übertragen werden.;ENU=Only Items can be transfered intercompany.';
-      Text002_L@5079203 : TextConst 'DEU=Es können nur die Belegarten %1 oder %2 Intercompany übertragen werden.;ENU=Only Document Types %1 or %2 can be transfered intercompany.';
-      PurchHeaderOrder_LT@5079204 : Record 38;
-      PurchHeaderRetOrder_LT@5079205 : Record 38;
-    BEGIN
-      // Fashion IC...
-      IF (PurchHeader_PT."Pay-to IC Partner Code" = '') OR PurchHeader_PT."Created from IC Inbox Trans." THEN
-        EXIT;
-
-      IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::Order,
-         PurchHeader_PT."Document Type"::"Return Order"]) THEN BEGIN
-        PurchHeaderOrder_LT."Document Type" := PurchHeaderOrder_LT."Document Type"::Order;
-        PurchHeaderRetOrder_LT."Document Type" := PurchHeaderRetOrder_LT."Document Type"::"Return Order";
-        ERROR(Text002_L,PurchHeaderOrder_LT."Document Type",PurchHeaderRetOrder_LT."Document Type");
-      END;
-
-      PurchLine_LT.RESET;
-      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
-      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
-      PurchLine_LT.SETFILTER(Type,'<>%1',PurchLine_LT.Type::Item);
-      IF NOT PurchLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-      // ...Fashion IC
-    END;
-
-    LOCAL PROCEDURE CheckOpenItemDistribution_FN@5079203(PurchHeader_PT@5079200 : Record 38);
-    VAR
-      DistributionHeaderPurchase_LT@5079201 : Record 5079311;
-      Text001_L@5079202 : TextConst 'DEU=Es existiert zu Bestellung %1 mindestens ein zugehöriger %2!;ENU=It exists to order %1 at least one associated %2!';
-    BEGIN
-      // Fashion BEDAV MTH 13.07.15...
-      IF PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order THEN
-        EXIT;
-
-      IF IsCalledFromDistr_G THEN
-        EXIT;
-
-      DistributionHeaderPurchase_LT.RESET;
-      DistributionHeaderPurchase_LT.SETRANGE("Allocation Type",DistributionHeaderPurchase_LT."Allocation Type"::Purchase);
-      DistributionHeaderPurchase_LT.SETRANGE("Source Document No.",PurchHeader_PT."No.");
-      IF NOT DistributionHeaderPurchase_LT.ISEMPTY THEN
-        ERROR(Text001_L,PurchHeader_PT."No.",DistributionHeaderPurchase_LT.TABLECAPTION);
-      /// ...Fashion
-    END;
-
-    PROCEDURE IsCalledFromDistribution_FN@5079206(IsCalledFromDistr_P@5079200 : Boolean);
-    BEGIN
-      // Fashion BEDAV MTH 13.07.15
-      IsCalledFromDistr_G := IsCalledFromDistr_P;
-    END;
-
-    PROCEDURE SetSkipCheckOpenItemDistribution_FN@5079207(SkipCheckOpenItemDistribution_P@5079200 : Boolean);
-    BEGIN
-      SkipCheckOpenItemDistribution_G := SkipCheckOpenItemDistribution_P;  // Fashion
-    END;
-
-    PROCEDURE SetSkipSendAsEDI_FN@5079208(SkipSendAsEdi_P@72300 : Boolean);
-    BEGIN
-      SkipSendAsEdi_G := SkipSendAsEdi_P;  // Fashion
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterManualReopenPurchaseDoc@15(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
     BEGIN
@@ -468,17 +273,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnBeforeModifyHeader@20(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;PreviewMode@1002 : Boolean;VAR LinesWereModified@1003 : Boolean);
     BEGIN
-    {
-      Fashion DISTR,EDI,FK,IC,KONSI,PROV
+    END;
 
-      BEDAV LT 30.04.15 TestPrepayment Key
-      BEDAV MTH 13.07.15 Kein Öffnen der Bestellung, wenn Verteiler existiert
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV CZ 24.02.16 Frachkostenzeile
-      BEDAV DAN 18.10.16 Rückgabewert LinesWereModified in Funktion Code füllen
-      beterna MTH 08.03.18 Provision als Event ausgelagert
-    }
+    BEGIN
     END.
   }
 }

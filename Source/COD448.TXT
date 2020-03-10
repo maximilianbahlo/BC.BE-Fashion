@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,9 @@
         // Codeunit.Run is limited during write transactions because one or more tables will be locked.
         // To avoid NavCSideException we have either to add the COMMIT before the call or do not use a returned value.
         COMMIT;
+        OnBeforeExecuteJob(JobQueueEntry);
         WasSuccess := CODEUNIT.RUN(CODEUNIT::"Job Queue Start Codeunit",JobQueueEntry);
+        OnAfterExecuteJob(JobQueueEntry,WasSuccess);
         PrevStatus := Status;
 
         // user may have deleted it in the meantime
@@ -111,7 +113,16 @@
     PROCEDURE CalcNextRunTimeForRecurringJob@1(VAR JobQueueEntry@1000 : Record 472;StartingDateTime@1008 : DateTime) : DateTime;
     VAR
       NewRunDateTime@1002 : DateTime;
+      NewRunDate@1001 : Date;
     BEGIN
+      IF IsNextRecurringRunTimeCalculated(JobQueueEntry,StartingDateTime,NewRunDateTime) THEN
+        EXIT(NewRunDateTime);
+
+      IF JobQueueEntry.IsNextRunDateFormulaSet THEN BEGIN
+        NewRunDate := CALCDATE(JobQueueEntry."Next Run Date Formula",DT2DATE(StartingDateTime));
+        EXIT(CREATEDATETIME(NewRunDate,JobQueueEntry."Starting Time"));
+      END;
+
       IF JobQueueEntry."No. of Minutes between Runs" > 0 THEN
         NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
       ELSE BEGIN
@@ -142,7 +153,7 @@
       ELSE
         EarliestPossibleRunTime := StartingDateTime;
 
-      IF JobQueueEntry."Recurring Job" THEN
+      IF JobQueueEntry."Recurring Job" AND NOT JobQueueEntry.IsNextRunDateFormulaSet THEN
         EXIT(CalcRunTimeForRecurringJob(JobQueueEntry,EarliestPossibleRunTime));
 
       EXIT(EarliestPossibleRunTime);
@@ -197,6 +208,16 @@
       EXIT(NewRunDateTime);
     END;
 
+    LOCAL PROCEDURE IsNextRecurringRunTimeCalculated@7(JobQueueEntry@1000 : Record 472;StartingDateTime@1001 : DateTime;VAR NewRunDateTime@1002 : DateTime) IsHandled : Boolean;
+    BEGIN
+      OnBeforeCalcNextRunTimeForRecurringJob(JobQueueEntry,StartingDateTime,NewRunDateTime,IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcNextRunTimeForRecurringJob@12(JobQueueEntry@1000 : Record 472;StartingDateTime@1001 : DateTime;VAR NewRunDateTime@1002 : DateTime;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterHandleRequest@2(VAR JobQueueEntry@1000 : Record 472;WasSuccess@1001 : Boolean);
     BEGIN
@@ -204,6 +225,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeHandleRequest@8(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeExecuteJob@10(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterExecuteJob@13(VAR JobQueueEntry@1000 : Record 472;WasSuccess@1001 : Boolean);
     BEGIN
     END;
 

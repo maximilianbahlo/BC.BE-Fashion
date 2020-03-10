@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,107 +18,97 @@
     [External]
     PROCEDURE PrintPickHeader@1(WhseActivHeader@1000 : Record 5766);
     VAR
-      WhsePick@1001 : Report 5752;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::Pick);
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      WhsePick.SETTABLEVIEW(WhseActivHeader);
-      WhsePick.SetBreakbulkFilter(WhseActivHeader."Breakbulk Filter");
-      WhsePick.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::Pick,TRUE);
     END;
 
     [External]
     PROCEDURE PrintPutAwayHeader@2(WhseActivHeader@1000 : Record 5766);
     VAR
-      WhsePutAway@1001 : Report 5751;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Put-away");
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      WhsePutAway.SETTABLEVIEW(WhseActivHeader);
-      WhsePutAway.SetBreakbulkFilter(WhseActivHeader."Breakbulk Filter");
-      WhsePutAway.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Put-away",TRUE);
     END;
 
     [External]
     PROCEDURE PrintMovementHeader@4(WhseActivHeader@1000 : Record 5766);
     VAR
-      MovementList@1001 : Report 7301;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::Movement);
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      MovementList.SETTABLEVIEW(WhseActivHeader);
-      MovementList.SetBreakbulkFilter(WhseActivHeader."Breakbulk Filter");
-      MovementList.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::Movement,TRUE);
     END;
 
     [External]
     PROCEDURE PrintInvtPickHeader@9(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
-      WhsePick@1001 : Report 5752;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Pick");
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      WhsePick.SETTABLEVIEW(WhseActivHeader);
-      WhsePick.SetInventory(TRUE);
-      WhsePick.SetBreakbulkFilter(FALSE);
-      WhsePick.USEREQUESTPAGE(NOT HideDialog);
-      WhsePick.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Pick",NOT HideDialog);
     END;
 
     [External]
     PROCEDURE PrintInvtPutAwayHeader@8(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
-      WhsePutAway@1001 : Report 5751;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Put-away");
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      WhsePutAway.SETTABLEVIEW(WhseActivHeader);
-      WhsePutAway.SetInventory(TRUE);
-      WhsePutAway.SetBreakbulkFilter(FALSE);
-      WhsePutAway.USEREQUESTPAGE(NOT HideDialog);
-      WhsePutAway.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Pick",NOT HideDialog);
     END;
 
     [External]
     PROCEDURE PrintInvtMovementHeader@10(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
-      MovementList@1001 : Report 7301;
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Movement");
       WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
-      MovementList.SETTABLEVIEW(WhseActivHeader);
-      MovementList.SetInventory(TRUE);
-      MovementList.SetBreakbulkFilter(FALSE);
-      MovementList.USEREQUESTPAGE(NOT HideDialog);
-      MovementList.RUNMODAL;
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Movement",NOT HideDialog);
     END;
 
     [External]
-    PROCEDURE PrintRcptHeader@6(RcptHeader@1000 : Record 7316);
+    PROCEDURE PrintRcptHeader@6(WarehouseReceiptHeader@1000 : Record 7316);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
-      RcptHeader.SETRANGE("No.",RcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Receipt",TRUE,FALSE,RcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Receipt FN",TRUE,FALSE,RcptHeader); // FN TB 16.07.14
+      WarehouseReceiptHeader.SETRANGE("No.",WarehouseReceiptHeader."No.");
+      ReportSelectionWhse.PrintWhseReceiptHeader(WarehouseReceiptHeader,FALSE);
     END;
 
     [External]
-    PROCEDURE PrintPostedRcptHeader@3(PostedRcptHeader@1000 : Record 7318);
+    PROCEDURE PrintPostedRcptHeader@3(PostedWhseReceiptHeader@1000 : Record 7318);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
-      PostedRcptHeader.SETRANGE("No.",PostedRcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Posted Receipt",TRUE,FALSE,PostedRcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Receipt FN",TRUE,FALSE,PostedRcptHeader); // FN TB 16.07.14
+      PostedWhseReceiptHeader.SETRANGE("No.",PostedWhseReceiptHeader."No.");
+      ReportSelectionWhse.PrintPostedWhseReceiptHeader(PostedWhseReceiptHeader,FALSE);
     END;
 
     [External]
-    PROCEDURE PrintShptHeader@7(ShptHeader@1000 : Record 7320);
+    PROCEDURE PrintShptHeader@7(WarehouseShipmentHeader@1000 : Record 7320);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
-      ShptHeader.SETRANGE("No.",ShptHeader."No.");
-      REPORT.RUN(REPORT::"Whse. - Shipment",TRUE,FALSE,ShptHeader);
+      WarehouseShipmentHeader.SETRANGE("No.",WarehouseShipmentHeader."No.");
+      ReportSelectionWhse.PrintWhseShipmentHeader(WarehouseShipmentHeader,FALSE);
     END;
 
     [External]
-    PROCEDURE PrintPostedShptHeader@5(PostedShptHeader@1000 : Record 7322);
+    PROCEDURE PrintPostedShptHeader@5(PostedWhseShipmentHeader@1000 : Record 7322);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
     BEGIN
-      PostedShptHeader.SETRANGE("No.",PostedShptHeader."No.");
-
-      // Fashion...
-      // statt:REPORT.RUN(REPORT::"Whse. - Posted Shipment",TRUE,FALSE,PostedShptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Shipment FN",TRUE,FALSE,PostedShptHeader);
-      // ...Fashion
+      PostedWhseShipmentHeader.SETRANGE("No.",PostedWhseShipmentHeader."No.");
+      ReportSelectionWhse.PrintPostedWhseShipmentHeader(PostedWhseShipmentHeader,FALSE);
     END;
 
     BEGIN

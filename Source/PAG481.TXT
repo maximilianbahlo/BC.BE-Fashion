@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -172,11 +172,13 @@
         UNTIL TempDimensionSetIDFilterLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTempDimensionSetIDFilterLine@9(VAR NewTempDimensionSetIDFilterLine@1000 : TEMPORARY Record 355);
     BEGIN
       NewTempDimensionSetIDFilterLine.COPY(TempDimensionSetIDFilterLine,TRUE)
     END;
 
+    [External]
     PROCEDURE SetTempDimensionSetIDFilterLine@10(VAR NewTempDimensionSetIDFilterLine@1001 : TEMPORARY Record 355);
     BEGIN
       TempDimensionSetIDFilterLine.COPY(NewTempDimensionSetIDFilterLine,TRUE);

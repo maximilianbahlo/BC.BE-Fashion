@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,10 +23,6 @@
                DataItemTable=Table241;
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Job Ledger Entry"."Total Cost (LCY)","Job Ledger Entry"."Line Amount (LCY)");
-                             END;
-
                ReqFilterFields=No. }
 
     { 1   ;1   ;Column  ;COMPANYNAME         ;
@@ -106,7 +102,6 @@
                DataItemTableView=SORTING(Entry No.);
                OnPreDataItem=BEGIN
                                SETRANGE("Entry No.","Job Register"."From Entry No.","Job Register"."To Entry No.");
-                               CurrReport.CREATETOTALS("Total Cost (LCY)","Line Amount (LCY)");
                              END;
                               }
 

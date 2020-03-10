@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
       DownloadCountMsg@1000 : TextConst '@@@="%1 = a number, e.g. 0, 1, 4.";DEU=%1 Belege wurden empfangen.;ENU=%1 documents have been received.';
       AwaitingCountMsg@1001 : TextConst '@@@="%1 = a number, e.g. 0, 1, 4.";DEU=Sie haben %1 Belege, die eine manuelle Verifizierung der OCR-Werte erfordern, bevor die Belege empfangen werden können.;ENU=You have %1 documents that require you to manually verify the OCR values before the documents can be received.';
 
+    [Internal]
     PROCEDURE GetDocuments@1();
     VAR
       IncomingDocument@1003 : Record 130;

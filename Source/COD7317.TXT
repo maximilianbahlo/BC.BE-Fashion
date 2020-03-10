@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,16 +95,20 @@
         DATABASE::"Service Line":
           IF AdditionalIdentifier = ServiceLine."Document Type"::Invoice THEN
             BinType.TESTFIELD(Pick,TRUE);
+        ELSE
+          OnCheckBinTypeCode(Location,Bin,BinType,SourceTable,BinCodeFieldCaption,AdditionalIdentifier);
       END;
     END;
 
-    LOCAL PROCEDURE AllowPutawayOrQCBinsOnly@65(VAR BinType@1000 : Record 7303);
+    [External]
+    PROCEDURE AllowPutawayOrQCBinsOnly@65(VAR BinType@1000 : Record 7303);
     BEGIN
       IF BinType.Receive OR BinType.Ship OR BinType.Pick THEN
         ERROR(Text004,BinType.FIELDCAPTION(Receive),BinType.FIELDCAPTION(Ship),BinType.FIELDCAPTION(Pick));
     END;
 
-    LOCAL PROCEDURE AllowPutawayPickOrQCBinsOnly@66(VAR BinType@1000 : Record 7303);
+    [External]
+    PROCEDURE AllowPutawayPickOrQCBinsOnly@66(VAR BinType@1000 : Record 7303);
     BEGIN
       IF BinType.Receive OR BinType.Ship THEN
         ERROR(Text005,BinType.FIELDCAPTION(Receive),BinType.FIELDCAPTION(Ship));
@@ -202,6 +206,11 @@
         REPEAT
           CheckLocationCode(Location,DATABASE::"Work Center",WorkCenter."No.");
         UNTIL WorkCenter.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckBinTypeCode@1(Location@1000 : Record 14;Bin@1001 : Record 7354;BinType@1002 : Record 7303;SourceTable@1007 : Integer;BinCodeFieldCaption@1006 : Text[30];AdditionalIdentifier@1003 : Option);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -103,15 +103,15 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE PostItemJnlLine@10(VAR ServiceLine@1000 : Record 5902;QtyToBeShipped@1001 : Decimal;QtyToBeShippedBase@1002 : Decimal;QtyToBeConsumed@1016 : Decimal;QtyToBeConsumedBase@1017 : Decimal;QtyToBeInvoiced@1003 : Decimal;QtyToBeInvoicedBase@1004 : Decimal;ItemLedgShptEntryNo@1005 : Integer;VAR TrackingSpecification@1009 : Record 336;VAR TempTrackingSpecificationInv@1024 : Record 336;VAR TempHandlingSpecification@1023 : Record 336;VAR TempTrackingSpecification@1008 : TEMPORARY Record 336;VAR ServShptHeader@1006 : Record 5990;ServShptLineDocNo@1022 : Code[20]) : Integer;
     VAR
       ItemJnlLine@1014 : Record 83;
       Location@1013 : Record 14;
       TempWhseJnlLine@1012 : TEMPORARY Record 7311;
-      TempWhseJnlLine2@1011 : TEMPORARY Record 7311;
       RemAmt@1021 : Decimal;
       RemDiscAmt@1019 : Decimal;
-      PostWhseJnlLine@1010 : Boolean;
+      WhsePosting@1010 : Boolean;
       CheckApplFromItemEntry@1020 : Boolean;
     BEGIN
       CLEAR(ItemJnlPostLine);
@@ -241,7 +241,7 @@
              (Location."Bin Mandatory" AND NOT IsWarehouseShipment(ServiceLine))
           THEN BEGIN
             CreateWhseJnlLine(ItemJnlLine,ServiceLine,TempWhseJnlLine,Location);
-            PostWhseJnlLine := TRUE;
+            WhsePosting := TRUE;
           END;
         END;
 
@@ -255,6 +255,10 @@
         IF CheckApplFromItemEntry THEN
           ServiceLine.TESTFIELD("Appl.-from Item Entry");
 
+        OnBeforePostItemJnlLine(
+          ItemJnlLine,ServShptHeader,ServiceLine,GenJnlLineDocNo,
+          QtyToBeShipped,QtyToBeShippedBase,QtyToBeInvoiced,QtyToBeInvoicedBase);
+
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
 
         ItemJnlPostLine.CollectValueEntryRelation(TempValueEntryRelation,'');
@@ -265,13 +269,9 @@
             TempTrackingSpecification,TempTrackingSpecificationInv,
             QtyToBeInvoiced <> 0);
 
-        IF PostWhseJnlLine THEN BEGIN
-          ServITRMgt.SplitWhseJnlLine(TempWhseJnlLine,TempWhseJnlLine2,TempTrackingSpecification,FALSE);
-          IF TempWhseJnlLine2.FIND('-') THEN
-            REPEAT
-              WhseJnlRegisterLine.RegisterWhseJnlLine(TempWhseJnlLine2);
-            UNTIL TempWhseJnlLine2.NEXT = 0;
-        END;
+        IF WhsePosting THEN
+          PostWhseJnlLines(TempWhseJnlLine,TempTrackingSpecification);
+
         EXIT("Item Shpt. Entry No.");
       END;
     END;
@@ -305,6 +305,18 @@
       END;
     END;
 
+    LOCAL PROCEDURE PostWhseJnlLines@32(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
+    VAR
+      TempWhseJnlLine2@1001 : TEMPORARY Record 7311;
+    BEGIN
+      ServITRMgt.SplitWhseJnlLine(TempWhseJnlLine,TempWhseJnlLine2,TempTrackingSpecification,FALSE);
+      IF TempWhseJnlLine2.FIND('-') THEN
+        REPEAT
+          WhseJnlRegisterLine.RegisterWhseJnlLine(TempWhseJnlLine2);
+        UNTIL TempWhseJnlLine2.NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE PostInvoicePostBufferLine@2(VAR InvoicePostBuffer@1002 : Record 49;DocType@1003 : Integer;DocNo@1004 : Code[20];ExtDocNo@1005 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
@@ -328,6 +340,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostCustomerEntry@3(VAR TotalServiceLine@1004 : Record 5902;VAR TotalServiceLineLCY@1005 : Record 5902;DocType@1003 : Integer;DocNo@1002 : Code[20];ExtDocNo@1001 : Code[20]);
     VAR
       GenJnlLine@1000 : Record 81;
@@ -356,10 +369,13 @@
         "Inv. Discount (LCY)" := -TotalServiceLineLCY."Inv. Discount Amount";
         "System-Created Entry" := TRUE;
 
+        OnBeforePostCustomerEntry(GenJnlLine,ServiceHeader);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
+        OnAfterPostCustomerEntry(GenJnlLine,ServiceHeader);
       END;
     END;
 
+    [External]
     PROCEDURE PostBalancingEntry@11(VAR TotalServiceLine@1002 : Record 5902;VAR TotalServiceLineLCY@1006 : Record 5902;DocType@1005 : Integer;DocNo@1004 : Code[20];ExtDocNo@1003 : Code[20]);
     VAR
       CustLedgEntry@1000 : Record 21;
@@ -394,7 +410,9 @@
             TotalServiceLineLCY."Amount Including VAT" +
             ROUND(CustLedgEntry."Remaining Pmt. Disc. Possible" / CustLedgEntry."Adjusted Currency Factor");
 
+        OnBeforePostBalancingEntry(GenJnlLine,ServiceHeader);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
+        OnAfterPostBalancingEntry(GenJnlLine,ServiceHeader);
       END;
     END;
 
@@ -498,23 +516,27 @@
       ServLedgEntryPostSale.FinishServiceRegister(nextServEntryNo,nextWarrantyEntryNo);
     END;
 
+    [External]
     PROCEDURE InsertServLedgerEntry@6(VAR NextEntryNo@1002 : Integer;VAR ServiceHeader@1006 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1001 : Decimal;DocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
         ServLedgEntryPostSale.InsertServLedgerEntry(NextEntryNo,ServiceHeader,ServiceLine,ServItemLine,Qty,DocNo));
     END;
 
+    [External]
     PROCEDURE InsertServLedgerEntrySale@16(VAR passedNextEntryNo@1005 : Integer;VAR ServHeader@1004 : Record 5900;VAR ServLine@1003 : Record 5902;VAR ServItemLine@1006 : Record 5901;Qty@1002 : Decimal;QtyToCharge@1001 : Decimal;GenJnlLineDocNo@1000 : Code[20];DocLineNo@1007 : Integer);
     BEGIN
       ServLedgEntryPostSale.InsertServLedgerEntrySale(
         passedNextEntryNo,ServHeader,ServLine,ServItemLine,Qty,QtyToCharge,GenJnlLineDocNo,DocLineNo);
     END;
 
+    [External]
     PROCEDURE CreateCreditEntry@20(VAR passedNextEntryNo@1003 : Integer;VAR ServHeader@1002 : Record 5900;VAR ServLine@1001 : Record 5902;GenJnlLineDocNo@1000 : Code[20]);
     BEGIN
       ServLedgEntryPostSale.CreateCreditEntry(passedNextEntryNo,ServHeader,ServLine,GenJnlLineDocNo);
     END;
 
+    [External]
     PROCEDURE InsertWarrantyLedgerEntry@1(VAR NextWarrantyEntryNo@1001 : Integer;VAR ServiceHeader@1002 : Record 5900;VAR ServiceLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1006 : Decimal;GenJnlLineDocNo@1005 : Code[20]) : Integer;
     BEGIN
       EXIT(
@@ -564,6 +586,7 @@
       TempValueEntryRelation.DELETEALL;
     END;
 
+    [External]
     PROCEDURE PostJobJnlLine@38(VAR ServHeader@1004 : Record 5900;ServLine@1012 : Record 5902;QtyToBeConsumed@1018 : Decimal) : Boolean;
     VAR
       JobJnlLine@1000 : Record 210;
@@ -672,6 +695,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostCustomerEntry@30(VAR GenJournalLine@1000 : Record 81;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostBalancingEntry@35(VAR GenJournalLine@1000 : Record 81;VAR ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostInvoicePostBuffer@26(VAR GenJournalLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;ServiceHeader@1002 : Record 5900;GLEntryNo@1003 : Integer;VAR GenJnlPostLine@1004 : Codeunit 12);
     BEGIN
     END;
@@ -682,7 +715,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostCustomerEntry@34(VAR GenJournalLine@1000 : Record 81;ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostBalancingEntry@33(VAR GenJournalLine@1000 : Record 81;VAR ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostInvoicePostBuffer@25(VAR GenJournalLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;ServiceHeader@1002 : Record 5900;VAR GenJnlPostLine@1003 : Codeunit 12);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@28(VAR ItemJournalLine@1000 : Record 83;ServiceShipmentHeader@1001 : Record 5990;ServiceLine@1002 : Record 5902;GenJnlLineDocNo@1003 : Code[20];QtyToBeShipped@1004 : Decimal;QtyToBeShippedBase@1005 : Decimal;QtyToBeInvoiced@1006 : Decimal;QtyToBeInvoicedBase@1007 : Decimal);
     BEGIN
     END;
 

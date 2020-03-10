@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Verkaufsereignis;
                ENU=O365 Sales Event];
   }
@@ -34,6 +35,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE IsEventTypeEnabled@12(EventType@1000 : Integer) : Boolean;
     VAR
       O365C2GraphEventSettings@1001 : Record 2162;

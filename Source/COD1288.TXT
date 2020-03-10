@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       AddnlInfoTxt@1002 : TextConst 'DEU=Weitere Informationen finden Sie unter %1.;ENU=For more information, go to %1.';
       BankDataConvServMgt@1001 : Codeunit 1265;
 
+    [Internal]
     PROCEDURE ConvertBankStatementToFormat@2(VAR TempBankStatementTempBlob@1000 : TEMPORARY Record 99008535;VAR DataExch@1002 : Record 1220);
     VAR
       TempResultTempBlob@1001 : TEMPORARY Record 99008535;

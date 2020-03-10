@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -186,10 +186,10 @@
       AnalysisViewsKeywordsTxt@1165 : TextConst 'DEU=Dimensionen,Berichte,Analyseansichten;ENU=Dimensions,Reporting,Analysis Views';
       VATReportConfigTxt@1174 : TextConst 'DEU=MwSt.-Berichtskonfiguration;ENU=VAT Report Configuration';
       VATReportConfigDescriptionTxt@1173 : TextConst 'DEU=Richten Sie die Konfiguration für MwSt.-Berichte ein.;ENU=Set up configuration for VAT reports.';
-      VATReportConfigKeywordsTxt@1172 : TextConst 'DEU=MwSt.-Bericht;ENU=VAT Report, Return, EC Sales List';
+      VATReportConfigKeywordsTxt@1172 : TextConst 'DEU=MwSt.-Bericht, Rückgabe, Zusammenfassende Meldung;ENU=VAT Report, Return, EC Sales List';
       VATReportTxt@1171 : TextConst 'DEU=MwSt.-Berichtseinrichtung;ENU=VAT Report Setup';
       VATReportDescriptionTxt@1170 : TextConst 'DEU=Richten Sie die MwSt.-Berichte ein.;ENU=Set up VAT reports.';
-      VATReportKeywordsTxt@1166 : TextConst 'DEU=MwSt.-Bericht;ENU=VAT Report, Suggest, Validate, Submission,VAT Return, EC Sales List';
+      VATReportKeywordsTxt@1166 : TextConst 'DEU=MwSt.-Bericht, Vorschlagen, Überprüfen, Übermittlung, MwSt.-Rückgabe, Zusammenfassende Meldung;ENU=VAT Report, Suggest, Validate, Submission,VAT Return, EC Sales List';
       EnvironmentTxt@1175 : TextConst 'DEU=Umgebungen;ENU=Environments';
       EnvironmentDescriptionTxt@1176 : TextConst 'DEU=Sandkastenumgebung einrichten.;ENU=Set up sandbox environment.';
       EnvironmentKeywordsTxt@1177 : TextConst 'DEU=System, Umgebung, Sandkasten;ENU=System, Environment, Sandbox';

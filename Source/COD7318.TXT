@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,9 +39,9 @@
         MESSAGE(Text001);
     END;
 
-    LOCAL PROCEDURE BinCreate@2(BinCreateLine2@1000 : Record 7338);
+    LOCAL PROCEDURE BinCreate@2(BinCreationWorksheetLine@1000 : Record 7338);
     BEGIN
-      WITH BinCreateLine2 DO BEGIN
+      WITH BinCreationWorksheetLine DO BEGIN
         IF EmptyLine THEN
           EXIT;
 
@@ -62,7 +62,9 @@
           Bin."Maximum Weight" := "Maximum Weight";
           Bin."Cross-Dock Bin" := "Cross-Dock Bin";
         END;
+        OnBeforeBinInsert(Bin,BinCreationWorksheetLine);
         Bin.INSERT(TRUE);
+        OnAfterBinInsert(Bin,BinCreationWorksheetLine);
       END;
     END;
 
@@ -70,6 +72,16 @@
     BEGIN
       IF LocationCode <> Location.Code THEN
         Location.GET(LocationCode);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterBinInsert@4(VAR Bin@1000 : Record 7354;VAR BinCreationWorksheetLine@1001 : Record 7338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBinInsert@6(VAR Bin@1001 : Record 7354;BinCreationWorksheetLine@1000 : Record 7338);
+    BEGIN
     END;
 
     BEGIN

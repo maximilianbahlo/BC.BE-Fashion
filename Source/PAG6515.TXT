@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -94,7 +94,7 @@
       InitVariantCode@1007 : Code[10];
       InitQtyToCreate@1008 : Integer;
       InitCreateNewLotNo@1009 : Boolean;
-      CustomizedSN@1010 : Code[20];
+      CustomizedSN@1010 : Code[50];
       Increment@1011 : Integer;
 
     [External]
@@ -107,7 +107,7 @@
     END;
 
     [External]
-    PROCEDURE GetFields@2(VAR GetQtyToCreate@1000 : Integer;VAR GetCreateNewLotNo@1001 : Boolean;VAR GetCustomizedSN@1002 : Code[20];VAR GetIncrement@1003 : Integer);
+    PROCEDURE GetFields@2(VAR GetQtyToCreate@1000 : Integer;VAR GetCreateNewLotNo@1001 : Boolean;VAR GetCustomizedSN@1002 : Code[50];VAR GetIncrement@1003 : Integer);
     BEGIN
       GetQtyToCreate := QtyToCreate;
       GetCreateNewLotNo := CreateNewLotNo;

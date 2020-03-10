@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
       SetFromQtyPerUOM@1020 : Decimal;
 
     [External]
-    PROCEDURE CreateReservation@1(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
+    PROCEDURE CreateReservation@1(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       PlanningDate@1007 : Date;
       SignFactor@1006 : Integer;
@@ -80,7 +80,7 @@
       SetFromType := 0;
     END;
 
-    LOCAL PROCEDURE CreateBindingReservation@10(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
+    LOCAL PROCEDURE CreateBindingReservation@10(JobPlanningLine@1000 : Record 1003;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
     BEGIN
       CreateReservation(JobPlanningLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
     END;

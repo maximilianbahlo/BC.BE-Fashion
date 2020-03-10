@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -107,7 +107,7 @@
                                                                  ELSE IF (Source Type=CONST(Item)) Item;
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.] }
-    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 9   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];

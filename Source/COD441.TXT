@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -203,6 +203,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdatePendingPrepaymentSales@4();
     VAR
       SalesHeader@1000 : Record 36;
@@ -222,6 +223,7 @@
         UNTIL SalesHeader.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdatePendingPrepaymentPurchase@10();
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -241,18 +243,21 @@
         UNTIL PurchaseHeader.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CreateAndStartJobQueueEntrySales@11(UpdateFrequency@1002 : 'Never,Daily,Weekly');
     BEGIN
       CreateAndStartJobQueueEntry(
         CODEUNIT::"Upd. Pending Prepmt. Sales",UpdateFrequency,UpdateSalesOrderStatusTxt);
     END;
 
+    [External]
     PROCEDURE CreateAndStartJobQueueEntryPurchase@12(UpdateFrequency@1002 : 'Never,Daily,Weekly');
     BEGIN
       CreateAndStartJobQueueEntry(
         CODEUNIT::"Upd. Pending Prepmt. Purchase",UpdateFrequency,UpdatePurchaseOrderStatusTxt);
     END;
 
+    [External]
     PROCEDURE CreateAndStartJobQueueEntry@5(CodeunitID@1001 : Integer;UpdateFrequency@1002 : 'Never,Daily,Weekly';Category@1004 : Text);
     VAR
       JobQueueEntry@1000 : Record 472;

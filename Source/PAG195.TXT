@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,10 @@
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table135;
-    PageType=Worksheet;
+    PageType=List;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Einrichtung von Finanzberichten,Business Intelligence-Einrichtung,BI-Einrichtung,OData-Einrichtung;
+                             ENU=financial report setup,business intelligence setup,bi setup,odata setup];
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN
@@ -58,6 +60,30 @@
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  DeleteWebService;
+                               END;
+                                }
+      { 20      ;1   ;Action    ;
+                      Name=RefreshBufferData;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Daten aktualisieren;
+                                 ENU=Refresh Data];
+                      ToolTipML=[DEU=Aktualisieren Sie die gepufferten Daten. Alle Positionen werden neu berechnet. Dies kann ungefähr eine Minute dauern.;
+                                 ENU=Refresh the buffered data. All the lines will be recalculated. This may take a minute or so.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(ResetQst) THEN
+                                   EXIT;
+                                 LOCKTABLE;
+                                 FIND;
+                                 "Data Last Updated" := 0DT;
+                                 "Last G/L Entry Included" := 0;
+                                 MODIFY;
+                                 CODEUNIT.RUN(CODEUNIT::"Update Acc. Sched. KPI Data");
                                END;
                                 }
       { 10      ;0   ;ActionContainer;
@@ -128,6 +154,18 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Published }
 
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeitpunkt der letzten Aktualisierung durch den Webdienst an.;
+                           ENU="Specifies the last time data was refreshed through the web service. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Last Updated" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie lange Daten in Business Central gespeichert werden, bevor sie vom Dienst aktualisiert werden. Je länger die Speicherdauer ist, desto geringer sind die Leistungsauswirkungen.;
+                           ENU=Specifies how long data is stored in Business Central before being refreshed from the service. The longer the duration is the smaller the performance impact.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Time To Live (hours)" }
+
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Letzte Sperrung des Buchungsdatums;
                            ENU=Last Locked Posting Date];
@@ -155,6 +193,8 @@
   }
   CODE
   {
+    VAR
+      ResetQst@1000 : TextConst 'DEU=Möchten Sie die gepufferten Daten aktualisieren?;ENU=Do you want to refresh the buffered data?';
 
     BEGIN
     END.

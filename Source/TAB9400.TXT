@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       FileManagement@1000 : Codeunit 419;
       FileDoesNotExistErr@1001 : TextConst '@@@="%1 = File Path";DEU=Die Datei %1 ist nicht vorhanden. Fehler beim Importieren.;ENU=The file %1 does not exist. Import failed.';
 
+    [Internal]
     PROCEDURE ImportMedia@1(FilePath@1000 : Text;DisplayTarget@1001 : Code[50]);
     VAR
       MediaResourcesMgt@1003 : Codeunit 9755;

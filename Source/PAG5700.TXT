@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Stockkeeping Unit Card];
     SourceTable=Table5700;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Navigieren;
+                                ENU=New,Process,Report,Item,Navigate];
     OnInit=BEGIN
              UnitCostEnable := TRUE;
              StandardCostEnable := TRUE;
@@ -77,8 +79,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Planning;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ItemStatistics@1001 : Page 5827;
                                BEGIN
@@ -95,7 +98,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Item),
                                   No.=FIELD(Item No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 101     ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -106,7 +111,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(27),
                                   No.=FIELD(Item No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 102     ;2   ;Action    ;
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
@@ -121,7 +129,9 @@
                                   Location Filter=FIELD(Location Code),
                                   Drop Shipment Filter=FIELD(Drop Shipment Filter),
                                   Variant Filter=FIELD(Variant Code);
-                      Image=Picture }
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Category5 }
       { 103     ;2   ;Separator  }
       { 104     ;2   ;Action    ;
                       CaptionML=[DEU=Ein&heiten;
@@ -275,7 +285,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Location Code=FIELD(Location Code);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 49      ;1   ;ActionGroup;
                       CaptionML=[DEU=Historie;
                                  ENU=History];
@@ -296,9 +308,10 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Location Code=FIELD(Location Code),
                                   Variant Code=FIELD(Variant Code);
-                      Promoted=No;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ItemLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 60      ;3   ;Action    ;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
@@ -478,7 +491,7 @@
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels für die Fertigung benötigt werden, das heißt, wie viele Einheiten in den ausstehenden Komponenten für Fertigungsaufträge verbleiben.;
                            ENU=Specifies how many item units are needed for production, which is how many units remain on outstanding production order component lists.];
-                ApplicationArea=#Planning;
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Qty. on Component Lines" }
 
     { 22  ;2   ;Field     ;
@@ -490,7 +503,7 @@
     { 87  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten für Serviceaufträge reserviert sind, d. h. wie viele Einheiten in ausstehenden Serviceauftragszeilen aufgelistet sind.;
                            ENU=Specifies how many item units are reserved for service orders, which is how many units are listed on outstanding service order lines.];
-                ApplicationArea=#Reservation;
+                ApplicationArea=#Service;
                 SourceExpr="Qty. on Service Order" }
 
     { 7   ;2   ;Field     ;
@@ -523,8 +536,8 @@
                            ENU=Invoicing] }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Schätzung verwendet und zu einem späteren Zeitpunkt mit Abweichung angepasst wird. Er wird in der Regel in Montage oder Fertigung verwendet, wenn Kosten abweichen können.;
-                           ENU=Specifies the unit cost that is used as an estimation to be adjusted with variances later. It is typically used in assembly and production where costs can vary.];
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Schätzung verwendet wird, um zu einem späteren Zeitpunkt Unterschiede anzupassen. Dies wird normalerweise bei der Montage oder Fertigung genutzt, wenn Kosten variieren können. Warnung: Wenn die Lagerhaltungsdaten über die Produktion übermittelt werden, wird dieses Feld nicht zum Fakturieren und Anpassen der tatsächlichen Kosten des gefertigten Artikels verwendet. In diesem Fall wird das Feld "Einstandspreis (fest)" auf der zugrunde liegenden Artikelkarte verwendet, und alle Unterschiede werden anhand der Kostenanteile des jeweiligen Artikels berechnet.;
+                           ENU=Specifies the unit cost that is used as an estimation to be adjusted with variances later. It is typically used in assembly and production where costs can vary. Warning: If the SKU is supplied through production, then this field is not used when invoicing and adjusting the actual cost of the produced item. Instead, the Standard Cost field on the underlying item card is used, and any variances are calculated against the cost shares of that item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Standard Cost";
                 Enabled=StandardCostEnable;
@@ -857,11 +870,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,7 @@
       REPORT.RUN(ItemJnlTemplate."Test Report ID",TRUE,FALSE,ItemJnlLine);
     END;
 
+    [Internal]
     PROCEDURE PrintIntrastatJnlLine@16(VAR NewIntrastatJnlLine@1000 : Record 263);
     BEGIN
       IntrastatJnlLine.COPY(NewIntrastatJnlLine);
@@ -259,7 +260,7 @@
       InvtPeriod := NewInvtPeriod;
       InvtPeriod.SETRECFILTER;
 
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"Invt. Period Test",InvtPeriod,0);
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"Invt.Period Test",InvtPeriod,0);
     END;
 
     [External]

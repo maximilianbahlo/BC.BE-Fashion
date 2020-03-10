@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
       { 1140036 ;2   ;Action    ;
                       CaptionML=[DEU=Kreditor;
                                  ENU=Vendor];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Kreditor auf der Mahnung an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit detailed information about the vendor on the reminder.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 27;
                       RunPageLink=No.=FIELD(Vendor No.);
@@ -32,6 +34,8 @@
       { 1140037 ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Kommentare zum Datensatz an, oder fügen Sie sie hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5005277;
                       RunPageView=SORTING(Document Type,No.,Line No.)
@@ -61,6 +65,8 @@
                       Name=Navigate;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Alle Posten und Belege suchen, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
@@ -182,6 +188,7 @@
                 ContainerType=FactBoxArea }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

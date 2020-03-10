@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00,NAVDE13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Liste - AT;
                ENU=List AT];
+    ApplicationArea=#FixedAssets;
     OnPreReport=BEGIN
                   NumberOfTypes := 6;
                   FABook.GET(DeprBookCode);
@@ -32,6 +33,7 @@
                   GroupTotalsType := GroupTotals;
                 END;
 
+    UsageCategory=ReportsAndAnalysis;
   }
   DATASET
   {
@@ -505,7 +507,7 @@
       GroupCodeName@1160020 : Text[50];
       GroupHeadLine@1160021 : Text[50];
       FANumber@1160022 : Text[50];
-      FADescription@1160023 : Text[50];
+      FADescription@1160023 : Text[100];
       GroupTotals@1160024 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
       Header@1160025 : ARRAY [10] OF Text[50];
       StartAmounts@1160026 : ARRAY [6] OF Decimal;

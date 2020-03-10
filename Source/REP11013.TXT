@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01,FN7.05;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,6 @@
                DataItemTable=Table263;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method,Area,Transaction Specification,Country/Region of Origin Code);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statistical Value",Quantity,"Total Weight");
                                CLEAR(IntrastatJnlLine1);
                              END;
 
@@ -424,7 +423,7 @@
       PrintJnlLines@1140008 : Boolean;
       Heading@1140009 : Boolean;
       HeaderText@1140010 : Text[30];
-      OldTariffNo@1140011 : Code[20];
+      OldTariffNo@1140011 : Code[10];
       VATIDNo@1140012 : Code[11];
       OriginCountryIntrastatCode@1140016 : Code[10];
       SumTotalWeight@1140013 : Decimal;
@@ -449,9 +448,6 @@
       NoOfRecords_Control1140075CaptionLbl@1147523 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
-    {
-      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
-    }
     END.
   }
   RDLDATA

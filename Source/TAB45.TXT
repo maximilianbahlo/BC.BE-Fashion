@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 45=rimd;
     CaptionML=[DEU=Fibujournal;
                ENU=G/L Register];
     LookupPageID=Page116;
@@ -52,6 +53,8 @@
                                                               ENU=To VAT Entry No.] }
     { 10  ;   ;Reversed            ;Boolean       ;CaptionML=[DEU=Storniert;
                                                               ENU=Reversed] }
+    { 11  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
   }
   KEYS
   {
@@ -65,6 +68,21 @@
   }
   CODE
   {
+
+    [External]
+    PROCEDURE Initialize@11(NextRegNo@1001 : Integer;FromEntryNo@1003 : Integer;FromVATEntryNo@1004 : Integer;SourceCode@1002 : Code[10];BatchName@1000 : Code[10];TemplateName@1005 : Code[10]);
+    BEGIN
+      INIT;
+      "No." := NextRegNo;
+      "Creation Date" := TODAY;
+      "Creation Time" := TIME;
+      "Source Code" := SourceCode;
+      "User ID" := USERID;
+      "From Entry No." := FromEntryNo;
+      "From VAT Entry No." := FromVATEntryNo;
+      "Journal Batch Name" := BatchName;
+      CLEAR(TemplateName);
+    END;
 
     BEGIN
     END.

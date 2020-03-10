@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,13 +14,9 @@
     SourceTable=Table5606;
     PageType=List;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Anlagenbuchungsgruppen;
+                             ENU=fixed asset posting groups];
     CardPageID=FA Posting Group Card;
-    OnOpenPage=BEGIN
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPVisible := OPplusLicInfo.IsFA;
-                 // gbedv FA -------------------------------------------------- END#
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -32,17 +28,6 @@
       { 78      ;2   ;ActionGroup;
                       CaptionML=[DEU=Verteilungen;
                                  ENU=Allocations];
-                      Image=Allocate }
-      { 73      ;3   ;Action    ;
-                      Name=Acquisition;
-                      CaptionML=[DEU=&Anschaffung;
-                                 ENU=&Acquisition];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf Anschaffungen zutrifft.;
-                                 ENU=View or edit the FA allocation that apply to acquisitions.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5623;
-                      RunPageLink=Code=FIELD(Code),
-                                  Allocation Type=CONST(Acquisition);
                       Image=Allocate }
       { 79      ;3   ;Action    ;
                       Name=Depreciation;
@@ -99,17 +84,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST(Custom 2);
                       Image=Allocate }
-      { 83      ;3   ;Action    ;
-                      Name=Disposal;
-                      CaptionML=[DEU=&Verkauf;
-                                 ENU=Disp&osal];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf Abgänge zutrifft.;
-                                 ENU=View or edit the FA allocation that apply to disposals.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5623;
-                      RunPageLink=Code=FIELD(Code),
-                                  Allocation Type=CONST(Disposal);
-                      Image=Allocate }
       { 96      ;3   ;Action    ;
                       Name=Maintenance;
                       CaptionML=[DEU=Wartung;
@@ -143,37 +117,6 @@
                       RunPageLink=Code=FIELD(Code),
                                   Allocation Type=CONST(Loss);
                       Image=Allocate }
-      { 99      ;3   ;Action    ;
-                      Name=BookValueGain;
-                      CaptionML=[DEU=Buchwert (Gewinn);
-                                 ENU=Book Value (Gain)];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Buchwertgewinne zutreffen.;
-                                 ENU=View or edit the FA allocations that apply to book value gains.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5623;
-                      RunPageLink=Code=FIELD(Code),
-                                  Allocation Type=CONST("Book Value (Gain)");
-                      Image=Allocate }
-      { 100     ;3   ;Action    ;
-                      Name=BookValueLoss;
-                      CaptionML=[DEU=Bu&chwert (Verlust);
-                                 ENU=Book &Value (Loss)];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Buchwertverluste zutreffen.;
-                                 ENU=View or edit the FA allocations that apply to book value losses.];
-                      ApplicationArea=#FixedAssets;
-                      RunObject=Page 5623;
-                      RunPageLink=Code=FIELD(Code),
-                                  Allocation Type=CONST("Book Value (Loss)");
-                      Image=Allocate }
-      { 5483222 ;1   ;Action    ;
-                      CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung;
-                                 ENU=FA Posting Setup];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483228;
-                      RunPageView=SORTING(FA Posting Group,Gen. Bus. Posting Group);
-                      RunPageLink=FA Posting Group=FIELD(Code);
-                      Visible=OPPVisible;
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -282,11 +225,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
 
-    { 5483221;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Losses Acc. on Scrapping";
-                Visible=OPPVisible }
-
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sachkontonummer an, unter die Anwendung den Buchwert von Anlagen beim Verkauf von Anlagen als Gewinn auf den Buchwert buchen soll.;
                            ENU=Specifies the G/L account number you want the program to post assets' book value to when you dispose of fixed assets at a gain on book value.];
@@ -299,11 +237,6 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)";
-                Visible=FALSE }
-
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Book Val. Acc. on Scrap (Loss)";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
@@ -464,24 +397,17 @@
                 SourceExpr="Allocated Maintenance %";
                 Visible=FALSE }
 
-    { 5483223;2;Field     ;
-                Lookup=No;
-                DrillDown=No;
-                AssistEdit=No;
-                ApplicationArea=#All;
-                SourceExpr="FA Posting Group Setup Exists";
-                Visible=OPPVisible;
-                Editable=FALSE }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -489,21 +415,8 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusLicInfo@5483221 : Codeunit 5158000;
-      OPPVisible@5483222 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

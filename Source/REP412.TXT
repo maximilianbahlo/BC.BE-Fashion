@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
                OnAfterGetRecord=VAR
                                   VendLedgEntry@1001 : Record 25;
                                   FormatAddr@1000 : Codeunit 365;
+                                  VendorMgt@1004 : Codeunit 1312;
                                   TableID@1003 : ARRAY [10] OF Integer;
                                   No@1002 : ARRAY [10] OF Code[20];
                                 BEGIN
@@ -79,10 +80,9 @@
                                           AddError(STRSUBSTNO(Text006,FIELDCAPTION("Vendor Invoice No.")));
                                         IF ("Prepayment No." = '') AND ("Prepayment No. Series" = '') THEN
                                           AddError(STRSUBSTNO(Text012,FIELDCAPTION("Prepayment No. Series")));
-                                        IF "Vendor Invoice No." <> '' THEN BEGIN
-                                          VendLedgEntry.SETRANGE("Document Type","Document Type"::Invoice);
-                                          VendLedgEntry.SETRANGE("External Document No.","Vendor Invoice No.");
-                                        END;
+                                        IF "Vendor Invoice No." <> '' THEN
+                                          VendorMgt.SetFilterForExternalDocNo(
+                                            VendLedgEntry,VendLedgEntry."Document Type"::Invoice,"Vendor Invoice No.","Pay-to Vendor No.","Document Date");
                                       END;
                                     DocumentType::"Credit Memo":
                                       BEGIN
@@ -90,10 +90,9 @@
                                           AddError(STRSUBSTNO(Text006,FIELDCAPTION("Vendor Cr. Memo No.")));
                                         IF ("Prepmt. Cr. Memo No." = '') AND ("Prepmt. Cr. Memo No. Series" = '') THEN
                                           AddError(STRSUBSTNO(Text012,FIELDCAPTION("Prepmt. Cr. Memo No.")));
-                                        IF "Vendor Cr. Memo No." <> '' THEN BEGIN
-                                          VendLedgEntry.SETRANGE("Document Type","Document Type"::"Credit Memo");
-                                          VendLedgEntry.SETRANGE("External Document No.","Vendor Cr. Memo No.");
-                                        END;
+                                        IF "Vendor Cr. Memo No." <> '' THEN
+                                          VendorMgt.SetFilterForExternalDocNo(
+                                            VendLedgEntry,VendLedgEntry."Document Type"::"Credit Memo","Vendor Cr. Memo No.","Pay-to Vendor No.","Posting Date");
                                       END;
                                   END;
 
@@ -629,8 +628,6 @@
                                  WHERE(Number=FILTER(1..));
                OnPreDataItem=BEGIN
                                SumPrepaymInvLineBufferAmount := 0;
-
-                               CurrReport.CREATETOTALS("Prepayment Inv. Line Buffer".Amount);
                              END;
 
                OnAfterGetRecord=VAR
@@ -821,9 +818,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,TempVATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 TempVATAmountLine."VAT Base",TempVATAmountLine."VAT Amount",TempVATAmountLine."Amount Including VAT",
-                                 TempVATAmountLine."Line Amount",TempVATAmountLine."Invoice Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -973,9 +967,9 @@
       ErrorText@1012 : ARRAY [99] OF Text[250];
       PurchHeaderFilter@1027 : Text;
       DimText@1034 : Text[120];
-      PayToAddr@1002 : ARRAY [8] OF Text[50];
-      BuyFromAddr@1001 : ARRAY [8] OF Text[50];
-      ShipToAddr@1000 : ARRAY [8] OF Text[50];
+      PayToAddr@1002 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1001 : ARRAY [8] OF Text[100];
+      ShipToAddr@1000 : ARRAY [8] OF Text[100];
       PrepmtDocText@1029 : Text[50];
       TotalText@1007 : Text[50];
       TotalInclVATText@1005 : Text[50];
@@ -1068,6 +1062,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewDocumentType@1001 : Option;NewShowDim@1003 : Boolean);
     BEGIN
       DocumentType := NewDocumentType;

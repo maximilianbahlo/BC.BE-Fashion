@@ -17,7 +17,7 @@
   {
     { 1   ;   ;Name                ;Text30        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 2   ;   ;Evaluation Company  ;Boolean       ;CaptionML=[DEU=Bewertungsunternehmen;
+    { 2   ;   ;Evaluation Company  ;Boolean       ;CaptionML=[DEU=Testfirma;
                                                               ENU=Evaluation Company] }
     { 3   ;   ;Display Name        ;Text250       ;CaptionML=[DEU=Anzeigename;
                                                               ENU=Display Name] }

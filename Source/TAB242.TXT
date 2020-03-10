@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -215,6 +215,9 @@
     { 5801;   ;Adjust Cost         ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Einstandspreisregulierung;
                                                               ENU=Adjust Cost] }
+    { 5875;   ;Phys. Invt. Orders  ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Inventuraufträge;
+                                                              ENU=Phys. Invt. Orders] }
     { 5900;   ;Service Management  ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Service;
                                                               ENU=Service Management] }
@@ -247,6 +250,8 @@
                                                    CaptionML=[DEU=Lieferanmahnung;
                                                               ENU=Delivery Reminder] }
     { 5005350;;Phys. Invt. Order   ;Code10        ;TableRelation="Source Code";
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Inventurauftrag;
                                                               ENU=Phys. Invt. Order] }
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -489,7 +489,6 @@
                DataItemTable=Table21;
                DataItemTableView=SORTING(Customer No.,Open,Positive,Due Date);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Remaining Amount");
                                IF NOT IncludeAgingBand THEN
                                  SETRANGE("Due Date",0D,EndDate - 1);
                                SETRANGE("Currency Code",Currency2.Code);
@@ -890,9 +889,9 @@
       StartDate@1014 : Date;
       EndDate@1015 : Date;
       DueDate@1030 : Date;
-      CustAddr@1016 : ARRAY [8] OF Text[50];
-      CompanyAddr@1017 : ARRAY [8] OF Text[50];
-      Description@1026 : Text[50];
+      CustAddr@1016 : ARRAY [8] OF Text[100];
+      CompanyAddr@1017 : ARRAY [8] OF Text[100];
+      Description@1026 : Text[100];
       StartBalance@1018 : Decimal;
       CustBalance@1019 : Decimal;
       RemainingAmount@1031 : Decimal;
@@ -1015,6 +1014,7 @@
       AgingBandBuf.MODIFY;
     END;
 
+    [External]
     PROCEDURE SkipReversedUnapplied@4(VAR DtldCustLedgEntries@1000 : Record 379) : Boolean;
     VAR
       CustLedgEntry@1001 : Record 21;
@@ -1057,6 +1057,7 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
+    [External]
     PROCEDURE InitRequestPageDataInternal@1091();
     BEGIN
       IF isInitialized THEN

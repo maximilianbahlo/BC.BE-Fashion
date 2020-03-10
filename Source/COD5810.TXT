@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,7 @@
       Text001@1009 : TextConst 'DEU=Artikelnr.       #1######\;ENU=Item No.       #1######\';
       Text002@1008 : TextConst 'DEU=Bewertungsdatum  #2######;ENU=Valuation Date #2######';
 
+    [External]
     PROCEDURE UpdateAvgCostFromAccPeriodChg@1(AccPeriod@1004 : Record 50);
     VAR
       StartingValuationDate@1002 : Date;

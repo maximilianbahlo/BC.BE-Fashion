@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,8 @@
     DataCaptionFields=Time Sheet No.;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Anzeigen;
-                                ENU=New,Process,Report,Navigate,Show];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Anzeigen,Zeile;
+                                ENU=New,Process,Report,Navigate,Show,Line];
     OnOpenPage=BEGIN
                  IF "Time Sheet No." <> '' THEN
                    CurrTimeSheetNo := "Time Sheet No."
@@ -57,6 +57,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  FindTimeSheet(SetWanted::Previous);
                                END;
@@ -70,9 +71,9 @@
                                  ENU=View information for the next period.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  FindTimeSheet(SetWanted::Next);
                                END;
@@ -90,7 +91,7 @@
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       Image=PostingEntries;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  TimeSheetMgt.ShowPostingEntries("Time Sheet No.","Line No.");
                                END;
@@ -105,7 +106,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=View;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ShowLineDetails(TRUE);
                                END;
@@ -482,6 +483,7 @@
       WorkTypeCodeAllowEdit@1012 : Boolean;
       ChargeableAllowEdit@1011 : Boolean;
 
+    [External]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

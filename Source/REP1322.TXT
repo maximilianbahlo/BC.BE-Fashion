@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,FN10.05;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -55,9 +55,7 @@
                                   IF NOT IsReportInPreviewMode THEN BEGIN
                                     CODEUNIT.RUN(CODEUNIT::"Purch.Header-Printed","Purchase Header");
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
-                                                                           ,FALSE   // Fashion beterna USC 01.06.2017
-                                                                           );
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
                                   END;
                                 END;
 
@@ -668,9 +666,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,TempVATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 TempVATAmountLine."Line Amount",TempVATAmountLine."Inv. Disc. Base Amount",
-                                 TempVATAmountLine."Invoice Discount Amount",TempVATAmountLine."VAT Base",TempVATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -987,10 +982,10 @@
       SegManagement@1083 : Codeunit 5051;
       PurchasePostPrepayments@1028 : Codeunit 444;
       ArchiveManagement@1065 : Codeunit 5063;
-      VendAddr@1081 : ARRAY [8] OF Text[90];
-      ShipToAddr@1080 : ARRAY [8] OF Text[90];
-      CompanyAddr@1079 : ARRAY [8] OF Text[90];
-      BuyFromAddr@1078 : ARRAY [8] OF Text[90];
+      VendAddr@1081 : ARRAY [8] OF Text[100];
+      ShipToAddr@1080 : ARRAY [8] OF Text[100];
+      CompanyAddr@1079 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1078 : ARRAY [8] OF Text[100];
       PurchaserText@1077 : Text[30];
       VATNoText@1076 : Text[80];
       ReferenceText@1075 : Text[80];
@@ -1051,6 +1046,7 @@
       JobNoLbl@1140001 : TextConst 'DEU=Projektnr.;ENU=Job No.';
       JobTaskNoLbl@1140000 : TextConst 'DEU=Projektaufgabennr.;ENU=Job Task No.';
 
+    [External]
     PROCEDURE InitializeRequest@4(LogInteractionParam@1003 : Boolean);
     BEGIN
       LogInteraction := LogInteractionParam;
@@ -1092,11 +1088,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      beterna USC 01.06.2017 Parameter in Funktionsaufruf ergänzt
-    }
     END.
   }
   RDLDATA

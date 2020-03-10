@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -74,17 +74,20 @@
       TempJnlBatchName@1014 : Code[10];
       HideDialog@1017 : Boolean;
 
+    [External]
     PROCEDURE SetReqWkshLine@1(VAR NewReqLine@1000 : Record 246);
     BEGIN
       ReqLine.COPY(NewReqLine);
       ReqWkshTmpl.GET(NewReqLine."Worksheet Template Name");
     END;
 
+    [External]
     PROCEDURE GetReqWkshLine@6(VAR NewReqLine@1000 : Record 246);
     BEGIN
       NewReqLine.COPY(ReqLine);
     END;
 
+    [External]
     PROCEDURE SetReqWkshName@2(VAR NewReqWkshName@1000 : Record 245);
     BEGIN
       ReqWkshName.COPY(NewReqWkshName);
@@ -121,6 +124,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(ExpirationDate@1000 : Date;OrderDate@1001 : Date;PostingDate@1002 : Date;ExpectedReceiptDate@1003 : Date;YourRef@1004 : Text[50]);
     BEGIN
       EndOrderDate := ExpirationDate;
@@ -130,6 +134,7 @@
       PurchOrderHeader."Your Reference" := YourRef;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@7(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

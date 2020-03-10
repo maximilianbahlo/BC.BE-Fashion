@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,18 +60,18 @@
 
     LOCAL PROCEDURE ParseFilter@2(FieldRef@1003 : FieldRef);
     VAR
-      FilterPrefixDotNet_RegEx@1002 : Codeunit 3001;
-      SingleQuoteDotNet_RegEx@1001 : Codeunit 3001;
-      EscapedEqualityDotNet_RegEx@1004 : Codeunit 3001;
+      FilterPrefixDotNet_Regex@1002 : Codeunit 3001;
+      SingleQuoteDotNet_Regex@1001 : Codeunit 3001;
+      EscapedEqualityDotNet_Regex@1004 : Codeunit 3001;
       Filter@1000 : Text;
     BEGIN
-      FilterPrefixDotNet_RegEx.Regex('^@\*([^\\]+)\*$');
-      SingleQuoteDotNet_RegEx.Regex('^''([^\\]+)''$');
-      EscapedEqualityDotNet_RegEx.Regex('~');
+      FilterPrefixDotNet_Regex.Regex('^@\*([^\\]+)\*$');
+      SingleQuoteDotNet_Regex.Regex('^''([^\\]+)''$');
+      EscapedEqualityDotNet_Regex.Regex('~');
       Filter := FieldRef.GETFILTER;
-      Filter := FilterPrefixDotNet_RegEx.Replace(Filter,'$1');
-      Filter := SingleQuoteDotNet_RegEx.Replace(Filter,'$1');
-      Filter := EscapedEqualityDotNet_RegEx.Replace(Filter,'=');
+      Filter := FilterPrefixDotNet_Regex.Replace(Filter,'$1');
+      Filter := SingleQuoteDotNet_Regex.Replace(Filter,'$1');
+      Filter := EscapedEqualityDotNet_Regex.Replace(Filter,'=');
 
       IF Filter <> '' THEN
         FieldRef.VALUE(Filter);

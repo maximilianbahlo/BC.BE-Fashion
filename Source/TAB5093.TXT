@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -166,7 +166,7 @@
                                                    OptionCaptionML=[DEU=,Erster,Nächster,Vorheriger,Überspringen,Aktualisieren,Springen;
                                                                     ENU=" ,First,Next,Previous,Skip,Update,Jump"];
                                                    OptionString=[ ,First,Next,Previous,Skip,Update,Jump] }
-    { 9504;   ;Sales Cycle Stage Description;Text50;
+    { 9504;   ;Sales Cycle Stage Description;Text100;
                                                    CaptionML=[DEU=Beschreibung Verkaufsprozessstufen;
                                                               ENU=Sales Cycle Stage Description] }
   }
@@ -180,9 +180,6 @@
                                                    SumIndexFields=Estimated Value (LCY),Calcd. Current Value (LCY),Days Open }
     {    ;Active,Opportunity No.                  ;SumIndexFields=Estimated Value (LCY),Calcd. Current Value (LCY),Days Open }
     {    ;Active,Salesperson Code,Date of Change  ;SumIndexFields=Estimated Value (LCY),Calcd. Current Value (LCY) }
-    {    ;Active,Salesperson Code,Estimated Close Date,Action Taken,Sales Cycle Code,Sales Cycle Stage,Completed %,Probability %,Contact No.,Contact Company No.,Campaign No.,Chances of Success %,Estimated Value (LCY),Calcd. Current Value (LCY),Close Opportunity Code;
-                                                   SumIndexFields=Estimated Value (LCY),Calcd. Current Value (LCY);
-                                                   MaintainSIFTIndex=No }
     {    ;Close Opportunity Code                   }
   }
   FIELDGROUPS
@@ -213,6 +210,7 @@
       Text012@1022 : TextConst 'DEU=Verkauf (MW) muss größer als 0 sein;ENU=Sales (LCY) must be greater than 0.';
       Text013@1021 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
 
+    [Internal]
     PROCEDURE InsertEntry@1(VAR OppEntry@1000 : Record 5093;CancelOldTask@1001 : Boolean;CreateNewTask@1002 : Boolean);
     VAR
       OppEntry2@1003 : Record 5093;
@@ -240,6 +238,7 @@
       OppEntry := OppEntry2;
     END;
 
+    [External]
     PROCEDURE UpdateEstimates@2();
     VAR
       SalesCycle@1000 : Record 5090;
@@ -289,6 +288,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE CreateTask@3(CancelOldTask@1000 : Boolean;CreateNewTask@1001 : Boolean);
     VAR
       SalesCycleStage@1002 : Record 5091;
@@ -405,6 +405,7 @@
           ERROR(Text012);
     END;
 
+    [Internal]
     PROCEDURE FinishWizard@18();
     VAR
       OppEntry@1000 : Record 5093;
@@ -468,6 +469,7 @@
         ERROR(Text009);
     END;
 
+    [Internal]
     PROCEDURE FinishWizard2@8();
     VAR
       CreateNewTask@1000 : Boolean;

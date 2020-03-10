@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,11 +64,11 @@
     [External]
     PROCEDURE GetSetup@41() : Boolean;
     VAR
-      AzureKeyVaultManagement@1000 : Codeunit 2200;
+      MailManagement@1000 : Codeunit 9520;
     BEGIN
       IF NOT GET THEN BEGIN
         IF NOT WRITEPERMISSION THEN BEGIN
-          AzureKeyVaultManagement.GetSMTPCredentials(Rec);
+          MailManagement.GetSMTPCredentials(Rec);
           EXIT("SMTP Server" <> '');
         END;
         INIT;
@@ -76,7 +76,7 @@
       END;
 
       IF "SMTP Server" = '' THEN
-        AzureKeyVaultManagement.GetSMTPCredentials(Rec);
+        MailManagement.GetSMTPCredentials(Rec);
 
       EXIT("SMTP Server" <> '');
     END;
@@ -113,6 +113,7 @@
       EXIT(GetPassword <> '');
     END;
 
+    [External]
     PROCEDURE RemovePassword@4();
     VAR
       ServicePassword@1020 : Record 1261;
@@ -125,6 +126,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetSender@5() : Text[250];
     BEGIN
       IF "Send As" = '' THEN
@@ -133,6 +135,7 @@
       EXIT("Send As");
     END;
 
+    [External]
     PROCEDURE GetConnectionString@6() : Text[250];
     BEGIN
       IF GetSender = "User ID" THEN
@@ -141,6 +144,7 @@
       EXIT(COPYSTR(STRSUBSTNO('%1\%2',"User ID","Send As"),1,MAXSTRLEN("User ID")));
     END;
 
+    [External]
     PROCEDURE SplitUserIdAndSendAs@7(ConnectionString@1001 : Text[250]);
     VAR
       MailManagement@1000 : Codeunit 9520;

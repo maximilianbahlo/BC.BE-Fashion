@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Campaign Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Kampagne;
+                                ENU=New,Process,Report,Campaign];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -45,7 +47,9 @@
                       RunPageLink=Table Name=CONST(Campaign),
                                   No.=FIELD(No.),
                                   Sub No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 26      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -56,8 +60,9 @@
                       RunObject=Page 5088;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 17      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -72,7 +77,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5071),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 18      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -80,13 +87,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  Campaign@1001 : Record 5071;
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Campaign);
-                                 DefaultDimMultiple.SetMultiCampaign(Campaign);
+                                 DefaultDimMultiple.SetMultiRecord(Campaign,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -240,11 +249,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

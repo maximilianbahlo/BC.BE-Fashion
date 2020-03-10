@@ -2,20 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    OnRun=BEGIN
-            IF NOT
-               CONFIRM(
-                 Text000 +
-                 Text001 +
-                 Text002 +
-                 Text003,TRUE)
-            THEN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF NOT ConfirmManagement.ConfirmProcess(GLAccIndentQst,TRUE) THEN
               EXIT;
 
             Indent;
@@ -25,16 +21,15 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU="Diese Funktion aktualisiert die Einrückung aller Sachkonten im Kontenplan. ";ENU="This function updates the indentation of all the G/L accounts in the chart of accounts. "';
-      Text001@1001 : TextConst 'DEU="Alle Konten zwischen Von-Summe und Bis-Summe werden um eine Stufe eingerückt. ";ENU="All accounts between a Begin-Total and the matching End-Total are indented one level. "';
-      Text002@1002 : TextConst 'DEU=Die Zusammenzählung für Bis-Summen ist ebenfalls aktualisiert.;ENU=The Totaling for each End-total is also updated.';
-      Text003@1003 : TextConst 'DEU=\\Möchten Sie den Kontenplan einrücken?;ENU=\\Do you want to indent the chart of accounts?';
+      GLAccIndentQst@1011 : TextConst 'DEU=Diese Funktion aktualisiert die Einrückung aller Cashflowkonten im Cashflow-Kontenplan. Alle Konten zwischen Von-Summe und Bis-Summe werden um eine Stufe eingerückt. Die Zusammenzählung für Bis-Summen wird ebenfalls aktualisiert.\\Diese Funktion aktualisiert die Einrückung aller Sachkonten im Kontenplan. Alle Konten zwischen einer Von-Summe und der passenden Bis-Summe werden um eine Stufe eingerückt.\\Möchten Sie den Kontenplan einrücken?;ENU=This function updates the indentation of all the G/L accounts in the chart of accounts. All accounts between a Begin-Total and the matching End-Total are indented one level. The Totaling for each End-total is also updated.\\Do you want to indent the chart of accounts?';
+      ICAccIndentQst@1012 : TextConst 'DEU=Diese Funktion aktualisiert die Einrückung aller Sachkonten im Kontenplan. Alle Konten zwischen einer Von-Summe und der passenden Bis-Summe werden um eine Stufe eingerückt. \\Möchten Sie den Kontenplan einrücken?;ENU=This function updates the indentation of all the G/L accounts in the chart of accounts. All accounts between a Begin-Total and the matching End-Total are indented one level. \\Do you want to indent the chart of accounts?';
       Text004@1004 : TextConst 'DEU=Kontenplan wird eingerückt      #1##########;ENU=Indenting the Chart of Accounts #1##########';
       Text005@1005 : TextConst 'DEU=Bis-Summe %1 hat keine passende Von-Summe.;ENU=End-Total %1 is missing a matching Begin-Total.';
-      GLAcc@1006 : Record 15;
-      Window@1007 : Dialog;
-      AccNo@1008 : ARRAY [10] OF Code[20];
-      i@1009 : Integer;
+      ArrayExceededErr@1006 : TextConst '@@@="%1 = A number bigger than 1";DEU=Sie können nur %1 Ebenen für Konten des Typs "Von-Summe" einrücken.;ENU=You can only indent %1 levels for accounts of the type Begin-Total.';
+      GLAcc@1007 : Record 15;
+      Window@1008 : Dialog;
+      AccNo@1009 : ARRAY [10] OF Code[20];
+      i@1010 : Integer;
 
     [External]
     PROCEDURE Indent@1();
@@ -56,27 +51,28 @@
               i := i - 1;
             END;
 
-            Indentation := i;
+            VALIDATE(Indentation,i);
             MODIFY;
 
             IF "Account Type" = "Account Type"::"Begin-Total" THEN BEGIN
               i := i + 1;
+              IF i > ARRAYLEN(AccNo) THEN
+                ERROR(ArrayExceededErr,ARRAYLEN(AccNo));
               AccNo[i] := "No.";
             END;
           UNTIL NEXT = 0;
 
       Window.CLOSE;
+
+      OnAfterIndent;
     END;
 
     [External]
     PROCEDURE RunICAccountIndent@4();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
-      IF NOT
-         CONFIRM(
-           Text000 +
-           Text001 +
-           Text003,TRUE)
-      THEN
+      IF NOT ConfirmManagement.ConfirmProcess(ICAccIndentQst,TRUE) THEN
         EXIT;
 
       IndentICAccount;
@@ -100,7 +96,7 @@
               i := i - 1;
             END;
 
-            Indentation := i;
+            VALIDATE(Indentation,i);
             MODIFY;
 
             IF "Account Type" = "Account Type"::"Begin-Total" THEN BEGIN
@@ -109,6 +105,11 @@
             END;
           UNTIL NEXT = 0;
       Window.CLOSE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIndent@3();
+    BEGIN
     END;
 
     BEGIN

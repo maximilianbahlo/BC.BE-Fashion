@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1609,6 +1609,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetMandatoryFields@2(DepreciationBookCodeFrom@1000 : Code[10];StartingDateFrom@1002 : Date;EndingDateFrom@1001 : Date);
     BEGIN
       DeprBookCode := DepreciationBookCodeFrom;
@@ -1616,6 +1617,7 @@
       EndingDate := EndingDateFrom;
     END;
 
+    [External]
     PROCEDURE SetTotalFields@19(GroupTotalsFrom@1000 : Option;PrintDetailsFrom@1003 : Boolean;BudgetReportFrom@1002 : Boolean;ReclassifyFrom@1001 : Boolean);
     BEGIN
       GroupTotals := GroupTotalsFrom;
@@ -1624,6 +1626,7 @@
       Reclassify := ReclassifyFrom;
     END;
 
+    [External]
     PROCEDURE GetDepreciationBookCode@3();
     BEGIN
       IF DeprBookCode = '' THEN BEGIN

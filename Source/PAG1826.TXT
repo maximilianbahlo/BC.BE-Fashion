@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -492,7 +492,7 @@
       Company@1018 : Record 2000000006;
       ConsolidationTest@1028 : Report 1826;
       AssistedCompanySetup@1022 : Codeunit 1800;
-      ClientTypeManagement@1074 : Codeunit 4;
+      ClientTypeManagement@1074 : Codeunit 4030;
       Step@1002 : 'Start,Consolidated,Select,Creation,Business Units Setup,Business Units,Business Units 2,Finish';
       ConsolidatedCompany@1060 : Text[50];
       BusinessUnitCode@1037 : Code[20];
@@ -930,6 +930,7 @@
       ConsolidationTest.RUN;
     END;
 
+    [External]
     PROCEDURE RemoveCompanyRecord@10(VAR Company@1000 : Record 2000000006;FakeCompanyName@1003 : Text[30];FakeCompanyCreated@1002 : Boolean;FakeCompanySet@1001 : Boolean);
     BEGIN
       IF FakeCompanyCreated THEN BEGIN

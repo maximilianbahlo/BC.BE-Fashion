@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,14 @@
     OnOpenPage=BEGIN
                  SETRANGE("User ID",USERID);
                END;
+
+    OnAfterGetRecord=BEGIN
+                       SyncFieldsWithVendor
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(Vendor)
+                END;
 
     ActionList=ACTIONS
     {
@@ -46,7 +54,11 @@
                 ToolTipML=[DEU=Gibt die Kreditorennummern an, die im Rollencenter im Stapel "Mein Kreditor" angezeigt werden.;
                            ENU=Specifies the vendor numbers that are displayed in the My Vendor Cue on the Role Center.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Vendor No." }
+                SourceExpr="Vendor No.";
+                OnValidate=BEGIN
+                             SyncFieldsWithVendor
+                           END;
+                            }
 
     { 11  ;2   ;Field     ;
                 ExtendedDatatype=Phone No.;
@@ -78,17 +90,31 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Balance (LCY)";
                 Visible=FALSE;
-                OnDrillDown=VAR
-                              Vend@1000 : Record 23;
-                            BEGIN
-                              IF Vend.GET("Vendor No.") THEN
-                                Vend.OpenVendorLedgerEntries(FALSE);
+                OnDrillDown=BEGIN
+                              Vendor.OpenVendorLedgerEntries(FALSE);
                             END;
                              }
 
   }
   CODE
   {
+    VAR
+      Vendor@1000 : Record 23;
+
+    LOCAL PROCEDURE SyncFieldsWithVendor@2();
+    VAR
+      MyVendor@1000 : Record 9151;
+    BEGIN
+      CLEAR(Vendor);
+
+      IF Vendor.GET("Vendor No.") THEN
+        IF (Name <> Vendor.Name) OR ("Phone No." <> Vendor."Phone No.") THEN BEGIN
+          Name := Vendor.Name;
+          "Phone No." := Vendor."Phone No.";
+          IF MyVendor.GET("User ID","Vendor No.") THEN
+            MODIFY;
+        END;
+    END;
 
     BEGIN
     END.

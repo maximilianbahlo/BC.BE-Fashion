@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -290,6 +290,11 @@
     { [{C573D44C-8C62-4879-AEB6-C4738F547087}];4 ;Justification       ;Attribute;Field  ;
                                                   DataType=Option;
                                                   SourceField=Data Exch. Column Def::Justification;
+                                                  Occurrence=Optional }
+
+    { [{C158D38E-6B23-488B-8B41-3642AAA1CB7E}];4 ;UseNodeNameAsValue  ;Attribute;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=Data Exch. Column Def::Use Node Name as Value;
                                                   Occurrence=Optional }
 
     { [{0FE1DDC2-10CA-4742-A643-FAD91987CB44}];3 ;DataExchMapping     ;Element ;Table   ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.00,EDI;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     SourceTable=Table156;
     PageType=Card;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ressource,Navigieren,Preise,Planung;
+                                ENU=New,Process,Report,Resource,Navigate,Prices,Planning];
     OnOpenPage=BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                  SetNoFieldVisible;
@@ -50,8 +52,9 @@
                                   Unit of Measure Filter=FIELD(Unit of Measure Filter),
                                   Chargeable Filter=FIELD(Chargeable Filter);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 84      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -62,7 +65,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(156),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 73      ;2   ;Action    ;
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
@@ -71,7 +77,9 @@
                       ApplicationArea=#Jobs;
                       RunObject=Page 407;
                       RunPageLink=No.=FIELD(No.);
-                      Image=Picture }
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Category5 }
       { 70      ;2   ;Action    ;
                       CaptionML=[DEU=&Textbausteine;
                                  ENU=E&xtended Texts];
@@ -101,7 +109,9 @@
                       RunObject=Page 6019;
                       RunPageLink=Type=CONST(Resource),
                                   No.=FIELD(No.);
-                      Image=Skills }
+                      Promoted=Yes;
+                      Image=Skills;
+                      PromotedCategory=Category5 }
       { 34      ;2   ;Separator ;
                       CaptionML=[DEU="";
                                  ENU=""] }
@@ -114,7 +124,9 @@
                       RunObject=Page 6015;
                       RunPageView=SORTING(Resource No.);
                       RunPageLink=Resource No.=FIELD(No.);
-                      Image=Resource }
+                      Promoted=Yes;
+                      Image=Resource;
+                      PromotedCategory=Category5 }
       { 59      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -124,7 +136,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Resource),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 1901458458;2 ;Action    ;
                       Name=Attachments;
                       CaptionML=[DEU=Anhänge;
@@ -134,8 +148,7 @@
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=Attach;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1000 : Page 1173;
                                  RecRef@1001 : RecordRef;
@@ -259,7 +272,7 @@
                                   Code=FIELD(No.);
                       Promoted=Yes;
                       Image=ResourceCosts;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 62      ;2   ;Action    ;
                       CaptionML=[DEU=VK-Preise;
                                  ENU=Prices];
@@ -271,7 +284,7 @@
                                   Code=FIELD(No.);
                       Promoted=Yes;
                       Image=Price;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 50      ;1   ;ActionGroup;
                       CaptionML=[DEU=P&lanung;
                                  ENU=Plan&ning];
@@ -284,7 +297,9 @@
                       ApplicationArea=#Jobs;
                       RunObject=Page 213;
                       RunPageOnRec=Yes;
-                      Image=Capacity }
+                      Promoted=Yes;
+                      Image=Capacity;
+                      PromotedCategory=Category7 }
       { 64      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcen pro &Projekt;
                                  ENU=Resource &Allocated per Job];
@@ -313,7 +328,9 @@
                       RunPageLink=No.=FIELD(No.),
                                   Base Unit of Measure=FIELD(Base Unit of Measure),
                                   Chargeable Filter=FIELD(Chargeable Filter);
-                      Image=Calendar }
+                      Promoted=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Category7 }
       { 19      ;1   ;ActionGroup;
                       CaptionML=[DEU=Service;
                                  ENU=Service];
@@ -343,8 +360,9 @@
                                   ORDER(Descending);
                       RunPageLink=Resource No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ResourceLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1901205806;1 ;Action    ;
@@ -391,7 +409,9 @@
                       ToolTipML=[DEU=Erstellt neue Arbeitszeitnachweise für die Ressource.;
                                  ENU=Create new time sheets for the resource.];
                       ApplicationArea=#Jobs;
+                      Promoted=Yes;
                       Image=NewTimesheet;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CreateTimeSheets;
                                END;
@@ -412,7 +432,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -489,10 +509,6 @@
                            ENU=Specifies the ID of the approver of the time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Approver User ID" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EDI Charge Sign Code";
-                Importance=Additional }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;
@@ -614,6 +630,8 @@
                 SourceExpr="Post Code" }
 
     { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Country/Region Code";
                 OnValidate=BEGIN
@@ -675,11 +693,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -703,11 +723,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI
-
-      BEDAV BL 09.05.2016 EDI Zu-/Abschlagskennzeichen
-    }
     END.
   }
 }

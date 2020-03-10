@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -66,8 +66,6 @@
                DataItemTable=Table5407;
                DataItemTableView=SORTING(Item No.,Variant Code,Location Code,Status,Due Date);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Remaining Quantity");
-
                                SETFILTER("Remaining Quantity",'<>0');
                              END;
 

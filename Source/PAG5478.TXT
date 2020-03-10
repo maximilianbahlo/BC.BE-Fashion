@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,9 @@
                ENU=journalLines];
     SourceTable=Table81;
     DelayedInsert=Yes;
-    PageType=ListPart;
+    PageType=API;
+    EntitySetName=journalLines;
+    EntityName=journalLine;
     OnOpenPage=BEGIN
                  GraphMgtJournalLines.SetJournalLineFilters(Rec);
                END;

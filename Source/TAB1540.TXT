@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,8 @@
                WorkflowUserGroupMember@1000 : Record 1541;
              BEGIN
                WorkflowUserGroupMember.SETRANGE("Workflow User Group Code",Code);
-               WorkflowUserGroupMember.DELETEALL(TRUE);
+               IF NOT WorkflowUserGroupMember.ISEMPTY THEN
+                 WorkflowUserGroupMember.DELETEALL(TRUE);
              END;
 
     ReplicateData=No;
@@ -26,7 +27,7 @@
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

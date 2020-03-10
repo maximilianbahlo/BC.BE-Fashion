@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -33,8 +33,8 @@
                                  "Vendor Ledger Entry".SETCURRENTKEY("Entry No.");
 
                                GlSetup.GET;
-
-                               CurrReport.CREATETOTALS("Amount (LCY)",PmtDiscLCY,PaymentLCY);
+                               CLEAR(PmtDiscLCY);
+                               CLEAR(PaymentLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -140,7 +140,6 @@
                SourceExpr=AccName }
 
     { 18  ;1   ;Column  ;TempVendorLedgerEntry__Document_Type_;
-               OptionString=,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund;
                SourceExpr=COPYSTR(FORMAT(TempVendorLedgerEntry."Document Type"),1,1) }
 
     { 37  ;1   ;Column  ;TempVendorLedgerEntry__Document_No__;
@@ -451,7 +450,7 @@
       LinesPerGrp@1150003 : Integer;
       NoOfPmts@1150004 : Integer;
       AccNo@1150009 : Text[20];
-      AccName@1150010 : Text[50];
+      AccName@1150010 : Text[100];
       Status@1150011 : Text[8];
       Exrate@1150012 : Decimal;
       Text006@1150019 : TextConst 'DEU=Standard,FW-Beträge,Buchungsdaten;ENU=Standard,FCY Amounts,Posting Info';

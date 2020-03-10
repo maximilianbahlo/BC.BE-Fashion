@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    AccessByPermission=TableData 130401=RIMD;
     CaptionML=[DEU=Test Tool;
                ENU=Test Tool];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#All;
     SaveValues=Yes;
     DeleteAllowed=Yes;
     ModifyAllowed=Yes;
@@ -109,6 +110,8 @@
                                  CALTestLine@1002 : Record 130401;
                                  CALTestMgt@1001 : Codeunit 130401;
                                BEGIN
+                                 WarnNonEnglishLanguage;
+
                                  CALTestLine := Rec;
                                  CALTestMgt.RunSuiteYesNo(Rec);
                                  Rec := CALTestLine;
@@ -128,6 +131,8 @@
                                  SelectedCALTestLine@1000 : Record 130401;
                                  CALTestMgt@1001 : Codeunit 130401;
                                BEGIN
+                                 WarnNonEnglishLanguage;
+
                                  CurrPage.SETSELECTIONFILTER(SelectedCALTestLine);
                                  SelectedCALTestLine.SETRANGE("Test Suite","Test Suite");
                                  CALTestMgt.RunSelected(SelectedCALTestLine);
@@ -398,6 +403,7 @@
   {
     VAR
       CALTestSuite@1001 : Record 130400;
+      LanguageWarningNotification@1013 : Notification;
       CurrentSuiteName@1000 : Code[10];
       Skipped@1002 : Integer;
       Success@1003 : Integer;
@@ -408,6 +414,8 @@
       NameEmphasize@1012 : Boolean;
       TestCodeunitEmphasize@1009 : Boolean INDATASET;
       ResultEmphasize@1011 : Boolean INDATASET;
+      LanguageWarningShown@1005 : Boolean;
+      LanguageWarningMsg@1010 : TextConst 'DEU=Warning: The current language is not set to English (US). The tests may only contain captions in English (US), which will cause the tests to fail. Resolve the issue by switching the language or introducing translations in the test.;ENU=Warning: The current language is not set to English (US). The tests may only contain captions in English (US), which will cause the tests to fail. Resolve the issue by switching the language or introducing translations in the test.';
 
     LOCAL PROCEDURE ClearResults@3(CALTestSuite@1002 : Record 130400);
     VAR
@@ -450,6 +458,19 @@
       FILTERGROUP(0);
 
       CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE WarnNonEnglishLanguage@1();
+    BEGIN
+      IF LanguageWarningShown THEN
+        EXIT;
+
+      IF GLOBALLANGUAGE <> 1033 THEN BEGIN
+        LanguageWarningNotification.MESSAGE := LanguageWarningMsg;
+        LanguageWarningNotification.SEND;
+      END;
+
+      LanguageWarningShown := TRUE;
     END;
 
     BEGIN

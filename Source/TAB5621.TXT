@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -99,7 +99,7 @@
                                                               ENU=Document No.] }
     { 12  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
-    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 13  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 14  ;   ;Amount              ;Decimal       ;OnValidate=BEGIN
                                                                 IF ((Amount > 0) AND (NOT Correction)) OR
@@ -250,10 +250,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483220;;Scrapping           ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verschrottung;
-                                                              ENU=Scrapping];
-                                                   Description=FA }
   }
   KEYS
   {
@@ -395,7 +391,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR FAJournalLine@1000 : Record 5621;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR FAJournalLine@1000 : Record 5621;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 
@@ -405,17 +401,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Assets
-                      - New Field Scrapping added
-                      - Set "Depr. until FA Posting Date" and "Depr. Acquisition Cost"
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -124,6 +124,7 @@
     [External]
     PROCEDURE InsertPackageRecord@3(ConfigPackageRecord@1001 : Record 8614);
     VAR
+      ConfigPackageTable@1003 : Record 8613;
       RecRef@1000 : RecordRef;
       DelayedInsert@1002 : Boolean;
     BEGIN
@@ -137,6 +138,8 @@
       IF ApplyMode <> ApplyMode::NonKeyFields THEN
         RecRef.INIT;
 
+      ConfigPackageTable.GET(ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID");
+      DelayedInsert := ConfigPackageTable."Delayed Insert";
       InsertPrimaryKeyFields(RecRef,ConfigPackageRecord,TRUE,DelayedInsert);
 
       IF ApplyMode = ApplyMode::PrimaryKey THEN
@@ -258,6 +261,9 @@
         THEN
           EXIT;
 
+      IF DelayedInsert THEN
+        EXIT;
+
       IF DoInsert THEN BEGIN
         DelayedInsert := InsertRecord(RecRef,ConfigPackageRecord);
         RecordsInsertedCount += 1;
@@ -278,7 +284,7 @@
 
         ConfigPackageData.GET(
           ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",ConfigPackageRecord."No.",FieldRef.NUMBER);
-        ConfigPackageData.Value := FieldRef.VALUE;
+        ConfigPackageData.Value := FORMAT(FieldRef.VALUE);
         ConfigPackageData.MODIFY;
       END;
     END;
@@ -400,6 +406,25 @@
         IF Field.FINDFIRST THEN
           ConfigQuestionnaireMgt.ModifyConfigQuestionAnswer(ConfigQuestion,Field);
       END;
+    END;
+
+    [External]
+    PROCEDURE RemoveRecordsWithObsoleteTableID@93(TableID@1000 : Integer;TableIDFieldNo@1001 : Integer);
+    VAR
+      TableMetadata@1004 : Record 2000000136;
+      RecRef@1002 : RecordRef;
+      FieldRef@1003 : FieldRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      FieldRef := RecRef.FIELD(TableIDFieldNo);
+      TableMetadata.SETRANGE(ObsoleteState,TableMetadata.ObsoleteState::Removed);
+      IF TableMetadata.FINDSET THEN
+        REPEAT
+          FieldRef.SETRANGE(TableMetadata.ID);
+          IF NOT RecRef.ISEMPTY THEN
+            RecRef.DELETEALL(TRUE);
+        UNTIL TableMetadata.NEXT = 0;
+      RecRef.CLOSE;
     END;
 
     LOCAL PROCEDURE ApplyTemplate@68(ConfigPackageTable@1002 : Record 8613;VAR RecRef@1000 : RecordRef);
@@ -747,28 +772,21 @@
     VAR
       ConfigPackageError@1001 : Record 8617;
       ConfigPackageRecord@1002 : Record 8614;
+      HasError@1003 : Boolean;
     BEGIN
-      ConfigPackageError.SETRANGE("Package Code",ConfigPackageData."Package Code");
-      ConfigPackageError.SETRANGE("Table ID",ConfigPackageData."Table ID");
-      ConfigPackageError.SETRANGE("Record No.",ConfigPackageData."No.");
-      ConfigPackageError.SETRANGE("Field ID",ConfigPackageData."Field ID");
-      ConfigPackageError.DELETEALL;
+      WITH ConfigPackageData DO
+        IF ConfigPackageError.GET("Package Code","Table ID","No.","Field ID") THEN BEGIN
+          ConfigPackageError.DELETE;
+          Invalid := FALSE;
+          MODIFY;
 
-      ConfigPackageData.Invalid := FALSE;
-      ConfigPackageData.MODIFY;
-
-      ConfigPackageRecord.GET(ConfigPackageData."Package Code",ConfigPackageData."Table ID",ConfigPackageData."No.");
-
-      ConfigPackageError.RESET;
-      ConfigPackageError.SETRANGE("Package Code",ConfigPackageData."Package Code");
-      ConfigPackageError.SETRANGE("Table ID",ConfigPackageData."Table ID");
-      ConfigPackageError.SETRANGE("Record No.",ConfigPackageData."No.");
-      IF ConfigPackageError.FINDFIRST THEN
-        ConfigPackageRecord.Invalid := TRUE
-      ELSE
-        ConfigPackageRecord.Invalid := FALSE;
-
-      ConfigPackageRecord.MODIFY;
+          ConfigPackageRecord.GET("Package Code","Table ID","No.");
+          HasError := IsRecordErrorsExists(ConfigPackageRecord);
+          IF ConfigPackageRecord.Invalid <> HasError THEN BEGIN
+            ConfigPackageRecord.Invalid := HasError;
+            ConfigPackageRecord.MODIFY;
+          END;
+        END;
     END;
 
     [External]
@@ -804,6 +822,7 @@
       EXIT(ValidationFieldID);
     END;
 
+    [External]
     PROCEDURE ApplyConfigLines@17(VAR ConfigLine@1003 : Record 8622);
     VAR
       ConfigPackage@1000 : Record 8623;
@@ -828,12 +847,12 @@
     VAR
       DimSetEntry@1006 : Record 480;
       ConfigPackageTableParent@1050 : Record 8613;
-      ConfigManagement@1002 : Codeunit 8616;
+      IntegrationService@1002 : Codeunit 5151;
       IntegrationManagement@1005 : Codeunit 5150;
       TableCount@1001 : Integer;
       DimSetIDUsed@1007 : Boolean;
     BEGIN
-      BINDSUBSCRIPTION(ConfigManagement);
+      BINDSUBSCRIPTION(IntegrationService);
       IntegrationManagement.ResetIntegrationActivated;
 
       ConfigPackage.CALCFIELDS("No. of Records","No. of Errors");
@@ -913,8 +932,6 @@
 
       IF NOT HideDialog THEN
         MESSAGE(NoTablesAndErrorsMsg,TableCount,ErrorCount,RecordsInsertedCount,RecordsModifiedCount);
-
-      FixIntegrationRecordIds;
     END;
 
     LOCAL PROCEDURE ApplyPackageTables@24(ConfigPackage@1002 : Record 8623;VAR ConfigPackageTable@1000 : Record 8613;ApplyMode@1003 : ',PrimaryKey,NonKeyFields');
@@ -942,6 +959,7 @@
         ConfigProgressBar.Close;
     END;
 
+    [External]
     PROCEDURE ApplySelectedPackageRecords@14(VAR ConfigPackageRecord@1000 : Record 8614;PackageCode@1002 : Code[20];TableNo@1006 : Integer);
     BEGIN
       TempAppliedConfigPackageRecord.DELETEALL;
@@ -1042,6 +1060,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE ApplyConfigTables@47(ConfigPackage@1002 : Record 8623);
     VAR
       ConfigPackageTable@1000 : Record 8613;
@@ -1086,6 +1105,7 @@
       ApplyMode := NewApplyMode;
     END;
 
+    [External]
     PROCEDURE SetFieldFilter@4(VAR Field@1000 : Record 2000000041;TableID@1001 : Integer;FieldID@1002 : Integer);
     BEGIN
       Field.RESET;
@@ -1117,6 +1137,7 @@
       ConfigPackageField.SETRANGE("Primary Key");
     END;
 
+    [External]
     PROCEDURE SetupProcessingOrder@53(VAR ConfigPackageTable@1000 : Record 8613);
     VAR
       ConfigPackageTableLoop@1001 : Record 8613;
@@ -1256,6 +1277,7 @@
       EXIT(DimMgt.GetDimensionSetID(TempDimSetEntry));
     END;
 
+    [External]
     PROCEDURE GetDimSetIDForRecord@1(ConfigPackageRecord@1000 : Record 8614) : Integer;
     VAR
       ConfigPackageData@1001 : Record 8615;
@@ -1339,6 +1361,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateDefaultDimValues@30(ConfigPackageRecord@1001 : Record 8614;MasterNo@1007 : Code[20]);
     VAR
       ConfigPackageTableDim@1000 : Record 8613;
@@ -1621,6 +1644,7 @@
         UNTIL ConfigLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetRelatedTables@22(VAR ConfigPackageTable@1000 : Record 8613);
     VAR
       TempConfigPackageTable@1001 : TEMPORARY Record 8613;
@@ -1775,6 +1799,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HandlePackageDataDimSetIDForRecord@51(ConfigPackageRecord@1004 : Record 8614);
     VAR
       ConfigPackageData@1003 : Record 8615;
@@ -2103,14 +2128,7 @@
       END
     END;
 
-    LOCAL PROCEDURE FixIntegrationRecordIds@69();
-    VAR
-      GraphMgtGeneralTools@1000 : Codeunit 5465;
-    BEGIN
-      COMMIT;
-      GraphMgtGeneralTools.APISetupIfEnabled;
-    END;
-
+    [External]
     PROCEDURE IsFieldMultiRelation@90(TableID@1000 : Integer;FieldID@1001 : Integer) : Boolean;
     VAR
       TableRelationsMetadata@1002 : Record 2000000141;

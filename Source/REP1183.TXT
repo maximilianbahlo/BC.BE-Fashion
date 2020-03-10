@@ -1,15 +1,15 @@
-﻿OBJECT Report 1183 Shortcut Register Customer Pay
+﻿OBJECT Report 1183 Shortcut Payment Registration
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Debitorenzahlungen registrieren;
-               ENU=Register Customer Payments];
+    CaptionML=[DEU=Zahlungsregistrierung;
+               ENU=Payment Registration];
     ApplicationArea=#Basic,#Suite;
     OnInitReport=BEGIN
                    PAGE.RUN(PAGE::"Payment Registration");

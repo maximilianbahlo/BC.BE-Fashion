@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,8 @@
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Sales Credit Memo;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Abbrechen;
-                                ENU=New,Process,Report,Credit Memo,Cancel];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Abbrechen,Navigieren,Drucken/Senden;
+                                ENU=New,Process,Report,Credit Memo,Cancel,Navigate,Print/Send];
     OnOpenPage=VAR
                  SalesCrMemoHeader@1002 : Record 114;
                  OfficeMgt@1000 : Codeunit 1630;
@@ -92,7 +92,6 @@
                       RunPageLink=Document Type=CONST(Posted Credit Memo),
                                   No.=FIELD(No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category4 }
       { 1102601000;2 ;Action    ;
@@ -138,9 +137,8 @@
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Customer;
-                      PromotedCategory=Category4;
+                      PromotedCategory=Category6;
                       Scope=Repeater }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=&Navigate;
@@ -227,8 +225,10 @@
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
+                      PromotedCategory=Category7;
                       Scope=Repeater;
                       OnAction=VAR
                                  SalesCrMemoHeader@1102 : Record 114;
@@ -268,6 +268,7 @@
                                END;
                                 }
     }
+    QueryCategory=Posted Sales Credit Memos;
   }
   CONTROLS
   {
@@ -514,27 +515,6 @@
                 SourceExpr="Applies-to Doc. Type";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="External Document No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Belegs an, wenn Sie einen Belegaustauschdienst verwenden, um den Beleg als elektronischen Beleg zu senden. Die Statuswerte werden vom Belegaustauschdienst gemeldet.;
                            ENU=Specifies the status of the document if you are using a document exchange service to send it as an electronic document. The status values are reported by the document exchange service.];
@@ -561,11 +541,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -578,7 +560,6 @@
       DocExchStatusStyle@1111 : Text;
       DocExchStatusVisible@1000 : Boolean;
       IsOfficeAddin@1001 : Boolean;
-      SalesCrMemoHeaderExtended_GT@5079200 : Record 5232543;
       IsFoundationEnabled@1003 : Boolean;
 
     [Integration]
@@ -587,10 +568,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesCrMemoHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

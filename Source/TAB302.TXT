@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,9 @@
                    VALIDATE("Customer No.",GETRANGEMIN("Customer No."));
              END;
 
-    OnDelete=BEGIN
+    OnDelete=VAR
+               ConfirmManagement@1000 : Codeunit 27;
+             BEGIN
                FinChrgMemoIssue.DeleteHeader(Rec,IssuedFinChrgMemoHdr);
 
                FinChrgMemoLine.SETRANGE("Finance Charge Memo No.","No.");
@@ -46,9 +48,8 @@
 
                IF IssuedFinChrgMemoHdr."No." <> '' THEN BEGIN
                  COMMIT;
-                 IF CONFIRM(
-                      Text001,TRUE,
-                      IssuedFinChrgMemoHdr."No.")
+                 IF ConfirmManagement.ConfirmProcessUI(
+                      STRSUBSTNO(Text001,IssuedFinChrgMemoHdr."No."),TRUE)
                  THEN BEGIN
                    IssuedFinChrgMemoHdr.SETRECFILTER;
                    IssuedFinChrgMemoHdr.PrintRecords(TRUE,FALSE,FALSE)
@@ -111,11 +112,11 @@
 
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.] }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -124,6 +125,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -135,6 +140,10 @@
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
@@ -143,6 +152,10 @@
                                                               ENU=County];
                                                    CaptionClass='5,1,' + "Country/Region Code" }
     { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 11  ;   ;Language Code       ;Code10        ;TableRelation=Language;
@@ -159,7 +172,7 @@
 
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -235,7 +248,7 @@
                                                               ENU=Post Interest] }
     { 27  ;   ;Post Additional Fee ;Boolean       ;CaptionML=[DEU=Zusätzliche Gebühren buchen;
                                                               ENU=Post Additional Fee] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Fin. Charge Comment Line" WHERE (Type=CONST(Finance Charge Memo),
@@ -411,9 +424,10 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertLines@3();
     VAR
-      CaptionManagement@1000 : Codeunit 42;
+      LanguageManagement@1000 : Codeunit 43;
     BEGIN
       TESTFIELD("Fin. Charge Terms Code");
       FinChrgTerms.GET("Fin. Charge Terms Code");
@@ -440,7 +454,7 @@
         FinChrgMemoLine.VALIDATE("No.",CustPostingGr.GetAdditionalFeeAccount);
         FinChrgMemoLine.Description :=
           COPYSTR(
-            CaptionManagement.GetTranslatedFieldCaption(
+            LanguageManagement.GetTranslatedFieldCaption(
               "Language Code",DATABASE::"Currency for Fin. Charge Terms",
               CurrForFinChrgTerms.FIELDNO("Additional Fee")),1,100);
         IF "Currency Code" = '' THEN
@@ -760,7 +774,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR FinanceChargeMemoHeader@1000 : Record 302;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR FinanceChargeMemoHeader@1000 : Record 302;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

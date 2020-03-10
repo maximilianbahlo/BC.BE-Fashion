@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,10 @@
     SourceTable=Table1270;
     PageType=Card;
     UsageCategory=Administration;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Verschlüsselung;
-                                ENU=New,Process,Page,Encryption];
+    AdditionalSearchTermsML=[DEU=Elektronischer Beleg,E-Rechnung,Eingehender Beleg,Belegaustausch,Rechnungsimport,Lexmark,Optische Zeichenerkennung;
+                             ENU=electronic document,e-invoice,incoming document,document exchange,import invoice,lexmark,optical character recognition];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verschlüsselung,Navigieren;
+                                ENU=New,Process,Report,Encryption,Navigate];
     ShowFilter=No;
     OnOpenPage=BEGIN
                  RESET;
@@ -125,7 +127,7 @@
                       Promoted=Yes;
                       Enabled=Enabled;
                       Image=JobListSetup;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowJobQueueEntry;
                                END;
@@ -153,7 +155,9 @@
                       ToolTipML=[DEU=Zeigen Sie den Status sowie alle auftretenden Fehler für den elektronischen Beleg oder die OCR-Datei an, die Sie über den Belegaustauschdienst senden.;
                                  ENU=See the status and any errors for the electronic document or OCR file that you send through the document exchange service.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Log;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ActivityLog@1002 : Record 710;
                                BEGIN

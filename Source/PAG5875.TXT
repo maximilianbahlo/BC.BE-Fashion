@@ -1,0 +1,395 @@
+﻿OBJECT Page 5875 Physical Inventory Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurauftrag;
+               ENU=Physical Inventory Order];
+    SourceTable=Table5875;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=A&uftrag;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 26      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Inventurauftrag an.;
+                                 ENU=View statistical information for the physical inventory order.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 5897;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Kommentare für den Inventurauftrag.;
+                                 ENU=View or edit comments for the physical inventory order.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 5891;
+                      RunPageLink=Document Type=CONST(Order),
+                                  Order No.=FIELD(No.),
+                                  Recording No.=CONST(0);
+                      Image=ViewComments }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=E&rfassungen;
+                                 ENU=&Recordings];
+                      ToolTipML=[DEU=Öffnet beliebige zugehörige Inventurerfassungen sowie die Belege, die zum Erfassen der tatsächlichen Zählung verwendet werden.;
+                                 ENU=Open any related physical inventory recordings, the documents that are used to record the actual counting.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 5880;
+                      RunPageView=SORTING(Order No.,Recording No.);
+                      RunPageLink=Order No.=FIELD(No.);
+                      Image=Document }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Dimensionen wie z. B. Projekte oder Abteilungen, die für die Finanzanalyse einem Inventurauftrag zugeordnet sind.;
+                                 ENU=View or edit dimensions, such as a project or department, that are assigned to the physical inventory order for financial analysis.];
+                      ApplicationArea=#Warehouse;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDocDim;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=&Doppelte Zeilen anzeigen;
+                                 ENU=Show &Duplicate Lines];
+                      ToolTipML=[DEU=Zeigt Zeilen an, die in den Feldern "Artikelnr.", "Variantencode", "Lagerortcode" und "Lagerplatzcode" denselben Wert aufweisen.;
+                                 ENU=Show lines that have the same value in the Item No., Variant Code, Location Code, and Bin Code fields.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5886;
+                      Image=CheckDuplicates }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 32      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 33      ;2   ;Action    ;
+                      Name=CalculateLines;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zeilen bere&chnen;
+                                 ENU=&Calculate Lines];
+                      ToolTipML=[DEU=Fügt Inventurauftragszeilen für Artikel hinzu, die derzeit im Lager erfasst sind.;
+                                 ENU=Add physical inventory lines for items that are currently recorded in inventory.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalcPhysInvtOrderLines@1000 : Report 5880;
+                               BEGIN
+                                 CalcPhysInvtOrderLines.SetPhysInvtOrderHeader(Rec);
+                                 CalcPhysInvtOrderLines.RUNMODAL;
+                                 CLEAR(CalcPhysInvtOrderLines);
+                               END;
+                                }
+      { 34      ;2   ;Action    ;
+                      Name=CalculateCountingPeriod;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Inventur&häufigkeit berechnen;
+                                 ENU=Calculate Counting &Period];
+                      ToolTipML=[DEU=Fügt Inventurauftragszeilen für Artikel und Lagerhaltungsdaten hinzu, die mit Buchhaltungsperioden eingerichtet sind. Weitere Informationen finden Sie auf der Artikelkarte oder der Lagerhaltungsdatenkarte im Feld "Inventurhäufigkeitscode".;
+                                 ENU=Add physical inventory order lines for items and SKUs that are set up with counting periods. See the Phys Invt Counting Period Code field on the item card or SKU card.];
+                      ApplicationArea=#Warehouse;
+                      Image=CalculateCalendar;
+                      OnAction=VAR
+                                 PhysInvtCountMgt@1000 : Codeunit 7380;
+                               BEGIN
+                                 PhysInvtCountMgt.InitFromPhysInvtOrder(Rec);
+                                 PhysInvtCountMgt.RUN;
+                                 CLEAR(PhysInvtCountMgt);
+                               END;
+                                }
+      { 35      ;2   ;Action    ;
+                      Name=CalculateLinesBins;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zeilen berechnen (Lager&plätze);
+                                 ENU=Calculate Lines (&Bins)];
+                      ToolTipML=[DEU=Fügt Inventurauftragszeilen für Artikel hinzu, die derzeit in Lagerplätzen im Lager erfasst sind.;
+                                 ENU=Add physical inventory lines for items that are currently recorded in bins in the warehouse.];
+                      ApplicationArea=#Warehouse;
+                      Image=CalculateBinReplenishment;
+                      OnAction=VAR
+                                 CalcPhysInvtOrderBins@1000 : Report 5885;
+                               BEGIN
+                                 CalcPhysInvtOrderBins.SetPhysInvtOrderHeader(Rec);
+                                 CalcPhysInvtOrderBins.RUNMODAL;
+                                 CLEAR(CalcPhysInvtOrderBins);
+                               END;
+                                }
+      { 36      ;2   ;Action    ;
+                      Name=CopyDocument;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Beleg &kopieren;
+                                 ENU=Copy &Document];
+                      ToolTipML=[DEU=Beleg kopieren.;
+                                 ENU=Copy Document.];
+                      ApplicationArea=#Warehouse;
+                      Image=CopyDocument;
+                      OnAction=VAR
+                                 CopyPhysInvtOrder@1000 : Report 5882;
+                               BEGIN
+                                 CopyPhysInvtOrder.SetPhysInvtOrderHeader(Rec);
+                                 CopyPhysInvtOrder.RUNMODAL;
+                                 CLEAR(CopyPhysInvtOrder);
+                               END;
+                                }
+      { 39      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erwartete &Menge berechnen;
+                                 ENU=Calc. &Qty. Expected];
+                      ToolTipML=[DEU=Aktualisiert den Wert im Feld "Erwartete Menge (Basis)" in den Zeilen mit sämtlichen vorgenommenen Lagerbestandsänderungen seit der Erstellung des Auftrags. Wenn Sie diese Funktion verwendet haben, wird das Kontrollkästchen "Berechnete erw. Menge" aktiviert.;
+                                 ENU=Update the value in the Qty. Expected (Base) field on the lines with any inventory changes made since you created the order. When you have used this function, the Qty. Exp. Calculated check box is selected.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5887;
+                      Image=AllLines }
+      { 41      ;2   ;Action    ;
+                      Name=MakeNewRecording;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Neue Erfassung e&rstellen;
+                                 ENU=Make New &Recording];
+                      ToolTipML=[DEU=Erstellt einen Inventurerfassungsbeleg für die Zeilen im Auftrag. Auf der angezeigten Anforderungsseite können Sie auswählen, dass nur Inventurerfassungszeilen für Artikel erstellt werden, die nicht bereits in anderen Erfassungen für den Auftrag enthalten sind.;
+                                 ENU=Create a physical inventory recording document for the lines on the order. On the request page that appears, you can select to only create recording lines for items that are not already on other recordings for the order.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PhysInvtOrderHeader := Rec;
+                                 PhysInvtOrderHeader.SETRECFILTER;
+                                 REPORT.RUNMODAL(REPORT::"Make Phys. Invt. Recording",TRUE,FALSE,PhysInvtOrderHeader);
+                               END;
+                                }
+      { 43      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bee&nden;
+                                 ENU=Fi&nish];
+                      ToolTipML=[DEU=Gibt an, dass die Zählung abgeschlossen ist. Dies ist nur möglich, wenn alle zugehörigen Erfassungen auf "Fertig" gesetzt werden.;
+                                 ENU=Indicate that the counting is completed. This is only possible if all related recordings are set to Finished.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5879;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process }
+      { 44      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erneut ö&ffnen;
+                                 ENU=Reo&pen];
+                      ToolTipML=[DEU=Ändert den Status des Inventurauftrags von "Fertig" zu "Offen".;
+                                 ENU=Change the status of the physical inventory order from Finished to Open.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5881;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process }
+      { 45      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 46      ;2   ;Action    ;
+                      Name=TestReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ToolTipML=[DEU=Zeigt eine Vorschau der Inventur an, die aufgezeichnet wird, wenn Sie die Aktion "Buchen" auswählen.;
+                                 ENU=Preview the inventory counting that will be recorded when you choose the Post action.];
+                      ApplicationArea=#Warehouse;
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 DocPrint.PrintInvtOrderTest(Rec,TRUE);
+                               END;
+                                }
+      { 47      ;2   ;Action    ;
+                      Name=Post;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ToolTipML=[DEU=Aktualisiert die beteiligten Artikelposten mit den gezählten Lagermengen.;
+                                 ENU=Update the involved item ledger entries with the counted inventory quantities.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Post;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Order-Post (Y/N)",Rec);
+                               END;
+                                }
+      { 48      ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      ToolTipML=[DEU=Aktualisiert die beteiligten Artikelposten mit dem gezählten Lagerbestand und druckt den Bericht "Inventurauftragsdifferenz - Übersicht" mit den erfassten Mengen im Vergleich zu den erwarteten negativen oder positiven Abweichungen.;
+                                 ENU=Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Order-Post + Print",Rec);
+                               END;
+                                }
+      { 49      ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dr&ucken;
+                                 ENU=&Print];
+                      ToolTipML=[DEU=Druckt den Bericht "Inventurauftragsdifferenz - Übersicht" mit den erfassten Mengen im Vergleich zu den erwarteten negativen oder positiven Abweichungen.;
+                                 ENU=Print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DocPrint.PrintInvtOrder(Rec,TRUE);
+                               END;
+                                }
+      { 1900000005;0 ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 1905313305;1 ;Action    ;
+                      CaptionML=[DEU=Neue Inventurerfassung;
+                                 ENU=New Phys. Inventory Recording];
+                      ToolTipML=[DEU=Erstellt die neue Inventurerfassung.;
+                                 ENU=Create new physical inventory recording.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 5879;
+                      Promoted=Yes;
+                      Image=PhysicalInventory;
+                      PromotedCategory=New }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902275906;1 ;Action    ;
+                      CaptionML=[DEU=Inventurerfassung;
+                                 ENU=Physical Inventory Recording];
+                      ToolTipML=[DEU=Druckt die erste Inventurerfassung, die für den Auftrag vorhanden ist. Der gedruckte Beleg weist eine leere Spalte auf, in die die gezählten Mengen eingetragen werden.;
+                                 ENU=Print the first physical inventory recording that exists for the order. The printed document has an empty column in which to write the counted quantities.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Report 5878;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 40  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer für den Inventurauftrag an.;
+                           ENU=Specifies the number for the physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Kurzbeschreibung für den Inventurauftrag an.;
+                           ENU=Specifies a short description of the physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Description }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Artikel in dieser Zeile gezählt werden sollen.;
+                           ENU=Specifies the code of the location where items on this line should be counted.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Location Code";
+                Importance=Promoted }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung des Inventurauftrags verantwortlich ist.;
+                           ENU=Specifies the code of the person who is responsible for performing this physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Person Responsible" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der eingegebenen Inventurerfassungsbelege an, deren Status "Erledigt" lautet.;
+                           ENU=Specifies the number of entered physical inventory recording documents that have the status set to Finished.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="No. Finished Recordings" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Bestelldatum für den Inventurauftrag an.;
+                           ENU=Specifies the order date for the physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Order Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Inventurauftrags an.;
+                           ENU=Specifies the posting date of the physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Inventurauftrag offen oder erledigt ist.;
+                           ENU=Specifies if the physical inventory order is open or finished.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Status;
+                Importance=Promoted }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster 'Finanzbuchhaltung Einrichtung' eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster 'Finanzbuchhaltung Einrichtung' eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 50  ;1   ;Part      ;
+                Name=OrderLines;
+                ApplicationArea=#Warehouse;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5877 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PhysInvtOrderHeader@1000 : Record 5875;
+      DocPrint@1004 : Codeunit 229;
+
+    BEGIN
+    END.
+  }
+}
+

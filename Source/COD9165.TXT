@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 9165 Help & Support Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 9165=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,2000000006,GetSupportInformation,"",Skip,Skip)]
+    PROCEDURE GetSupportInformation@1(VAR Name@1000 : Text;VAR Email@1001 : Text;VAR Url@1003 : Text);
+    VAR
+      SupportContactInformation@1002 : Record 9165;
+    BEGIN
+      OnBeforeGetSupportInformation(Name,Email,Url);
+
+      IF (Name <> '') OR (Email <> '') OR (Url <> '') THEN
+        EXIT;
+
+      IF NOT SupportContactInformation.READPERMISSION THEN
+        EXIT;
+
+      IF NOT SupportContactInformation.GET THEN
+        EXIT;
+
+      Name := SupportContactInformation.Name;
+      Email := SupportContactInformation.Email;
+      Url := SupportContactInformation.URL;
+    END;
+
+    [EventSubscriber(Codeunit,2000000006,OpenLastErrorPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OpenLastError@2();
+    BEGIN
+      PAGE.RUN(PAGE::"Latest Error");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSupportInformation@3(VAR SupportName@1001 : Text;VAR SupportEmail@1000 : Text;VAR SupportUrl@1002 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

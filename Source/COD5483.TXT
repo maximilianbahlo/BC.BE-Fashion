@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE ProcessComplexTypes@8(VAR Employee@1000 : Record 5200;PostalAddressJSON@1002 : Text);
     BEGIN
       UpdatePostalAddress(PostalAddressJSON,Employee);
     END;
 
+    [External]
     PROCEDURE PostalAddressToJSON@5(Employee@1000 : Record 5200) JSON : Text;
     VAR
       GraphMgtComplexTypes@1001 : Codeunit 5468;
@@ -28,6 +30,7 @@
         GraphMgtComplexTypes.GetPostalAddressJSON(Address,"Address 2",City,County,"Country/Region Code","Post Code",JSON);
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@11(OnlyEmployeesWithoutId@1000 : Boolean);
     VAR
       DummyEmployee@1002 : Record 5200;
@@ -52,26 +55,6 @@
           FIELDNO(Address),FIELDNO("Address 2"),FIELDNO(City),FIELDNO(County),FIELDNO("Country/Region Code"),FIELDNO("Post Code"));
         RecRef.SETTABLE(Employee);
       END;
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnItem@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
-    VAR
-      DummyEmployee@1004 : Record 5200;
-      GraphMgtGeneralTools@1006 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(RecRef,NewId,Handled,
-        DATABASE::Employee,DummyEmployee.FIELDNO(Id));
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    VAR
-      DummyEmployee@1004 : Record 5200;
-      GraphMgtGeneralTools@1007 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,
-        DATABASE::Employee,DummyEmployee.FIELDNO(Id));
     END;
 
     [EventSubscriber(Codeunit,5465,ApiSetup)]

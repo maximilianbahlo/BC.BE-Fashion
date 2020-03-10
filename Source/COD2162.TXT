@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
       InvoiceDraftMsg@1003 : TextConst 'DEU=Es sind nicht gesendete Rechnungen vorhanden.;ENU=There are unsent invoices.';
       InvoiceInactivityMsg@1004 : TextConst 'DEU=Zuletzt wurden keine Rechnungen gesendet.;ENU=No invoices have been sent recently.';
       UnsupportedTypeErr@1001 : TextConst 'DEU=Dieser Ereignistyp wird nicht unterstützt.;ENU=This event type is not supported.';
-      NotInvoicingErr@1006 : TextConst 'DEU=Dieses Ereignis wird nur für die Fakturierung verwendet.;ENU=This event is only handled for Invoicing.';
+      NotInvoicingErr@1006 : TextConst 'DEU=Dieses Ereignis wird nur für Invoicing verwendet.;ENU=This event is only handled for Invoicing.';
       InvoiceEmailFailedMsg@1007 : TextConst '@@@="%1=The invoice number";DEU=Die Rechnung %1 konnte nicht gesendet werden.;ENU=Invoice %1 could not be sent.';
       EstimateEmailFailedMsg@1008 : TextConst '@@@="%1=The estimate number";DEU=Die Schätzung %1 konnte nicht gesendet werden.;ENU=Estimate %1 could not be sent.';
 

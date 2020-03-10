@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,11;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -182,7 +182,9 @@
                                                                     ENU=Quote,Order,Invoice,Credit Memo];
                                                    OptionString=Quote,Order,Invoice,Credit Memo }
     { 2   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF ("Customer No." <> xRec."Customer No.") AND (xRec."Customer No." <> '') THEN BEGIN
                                                                   IF "Contract No." <> '' THEN
                                                                     ERROR(
@@ -195,17 +197,17 @@
                                                                   ELSE
                                                                     IF ServItemLineExists THEN
                                                                       Confirmed :=
-                                                                        CONFIRM(
-                                                                          Text004,
-                                                                          FALSE,FIELDCAPTION("Customer No."))
+                                                                        ConfirmManagement.ConfirmProcess(
+                                                                          STRSUBSTNO(Text004,FIELDCAPTION("Customer No.")),TRUE)
                                                                     ELSE
                                                                       IF ServLineExists THEN
                                                                         Confirmed :=
-                                                                          CONFIRM(
-                                                                            Text057,
-                                                                            FALSE,FIELDCAPTION("Customer No."))
+                                                                          ConfirmManagement.ConfirmProcess(
+                                                                            STRSUBSTNO(Text057,FIELDCAPTION("Customer No.")),TRUE)
                                                                       ELSE
-                                                                        Confirmed := CONFIRM(Text005,FALSE,FIELDCAPTION("Customer No."));
+                                                                        Confirmed :=
+                                                                          ConfirmManagement.ConfirmProcess(
+                                                                            STRSUBSTNO(Text005,FIELDCAPTION("Customer No.")),TRUE);
                                                                   IF Confirmed THEN BEGIN
                                                                     ServLine.SETRANGE("Document Type","Document Type");
                                                                     ServLine.SETRANGE("Document No.","No.");
@@ -325,14 +327,17 @@
                                                    OnValidate=VAR
                                                                 PaymentTerms@1001 : Record 3;
                                                                 CustCheckCrLimit@1000 : Codeunit 312;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF (xRec."Bill-to Customer No." <> "Bill-to Customer No.") AND
                                                                    (xRec."Bill-to Customer No." <> '')
                                                                 THEN BEGIN
-                                                                  IF HideValidationDialog OR NOT GUIALLOWED THEN
+                                                                  IF HideValidationDialog THEN
                                                                     Confirmed := TRUE
                                                                   ELSE
-                                                                    Confirmed := CONFIRM(Text005,FALSE,FIELDCAPTION("Bill-to Customer No."));
+                                                                    Confirmed :=
+                                                                      ConfirmManagement.ConfirmProcess(
+                                                                        STRSUBSTNO(Text005,FIELDCAPTION("Bill-to Customer No.")),TRUE);
                                                                   IF Confirmed THEN BEGIN
                                                                     ServLine.SETRANGE("Document Type","Document Type");
                                                                     ServLine.SETRANGE("Document No.","No.");
@@ -428,11 +433,11 @@
                                                    CaptionML=[DEU=Rech. an Deb.-Nr.;
                                                               ENU=Bill-to Customer No.];
                                                    NotBlank=Yes }
-    { 5   ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+    { 5   ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name] }
     { 6   ;   ;Bill-to Name 2      ;Text50        ;CaptionML=[DEU=Rech. an Name 2;
                                                               ENU=Bill-to Name 2] }
-    { 7   ;   ;Bill-to Address     ;Text50        ;CaptionML=[DEU=Rech. an Adresse;
+    { 7   ;   ;Bill-to Address     ;Text100       ;CaptionML=[DEU=Rech. an Adresse;
                                                               ENU=Bill-to Address] }
     { 8   ;   ;Bill-to Address 2   ;Text50        ;CaptionML=[DEU=Rech. an Adresse 2;
                                                               ENU=Bill-to Address 2] }
@@ -443,17 +448,22 @@
                                                                   "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Rech. an Ort;
                                                               ENU=Bill-to City] }
-    { 10  ;   ;Bill-to Contact     ;Text50        ;CaptionML=[DEU=Rech. an Kontakt;
+    { 10  ;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
                                                               ENU=Bill-to Contact] }
     { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
     { 12  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
                                                    OnValidate=VAR
                                                                 ShipToAddr@1000 : Record 222;
+                                                                ConfirmManagement@1001 : Codeunit 27;
                                                               BEGIN
                                                                 IF ("Ship-to Code" <> xRec."Ship-to Code") AND
                                                                    ("Customer No." = xRec."Customer No.")
@@ -465,20 +475,16 @@
                                                                       "Document Type",FIELDCAPTION("No."),"No.",
                                                                       FIELDCAPTION("Contract No."),"Contract No.");
                                                                   IF ServItemLineExists THEN BEGIN
-                                                                    IF NOT
-                                                                       CONFIRM(
-                                                                         Text004,
-                                                                         FALSE,FIELDCAPTION("Ship-to Code"))
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text004,FIELDCAPTION("Ship-to Code")),TRUE)
                                                                     THEN BEGIN
                                                                       "Ship-to Code" := xRec."Ship-to Code";
                                                                       EXIT;
                                                                     END;
                                                                   END ELSE
                                                                     IF ServLineExists THEN
-                                                                      IF NOT
-                                                                         CONFIRM(
-                                                                           Text057,
-                                                                           FALSE,FIELDCAPTION("Ship-to Code"))
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
+                                                                           STRSUBSTNO(Text057,FIELDCAPTION("Ship-to Code")),TRUE)
                                                                       THEN BEGIN
                                                                         "Ship-to Code" := xRec."Ship-to Code";
                                                                         EXIT;
@@ -555,11 +561,11 @@
 
                                                    CaptionML=[DEU=Lief. an Code;
                                                               ENU=Ship-to Code] }
-    { 13  ;   ;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+    { 13  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name] }
     { 14  ;   ;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
                                                               ENU=Ship-to Name 2] }
-    { 15  ;   ;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+    { 15  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
                                                               ENU=Ship-to Address] }
     { 16  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
                                                               ENU=Ship-to Address 2] }
@@ -570,11 +576,15 @@
                                                                   "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Lief. an Ort;
                                                               ENU=Ship-to City] }
-    { 18  ;   ;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+    { 18  ;   ;Ship-to Contact     ;Text100       ;CaptionML=[DEU=Lief. an Kontakt;
                                                               ENU=Ship-to Contact] }
     { 19  ;   ;Order Date          ;Date          ;OnValidate=BEGIN
                                                                 IF "Order Date" <> xRec."Order Date" THEN BEGIN
@@ -661,7 +671,7 @@
 
                                                    CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 22  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 22  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
                                                    OnValidate=VAR
@@ -793,6 +803,7 @@
     { 35  ;   ;Prices Including VAT;Boolean       ;OnValidate=VAR
                                                                 ServLine@1002 : Record 5902;
                                                                 Currency@1001 : Record 4;
+                                                                ConfirmManagement@1003 : Codeunit 27;
                                                                 RecalculatePrice@1000 : Boolean;
                                                               BEGIN
                                                                 IF "Prices Including VAT" <> xRec."Prices Including VAT" THEN BEGIN
@@ -816,7 +827,7 @@
                                                                   ServLine.SETFILTER("VAT %",'<>%1',0);
                                                                   IF ServLine.FIND('-') THEN BEGIN
                                                                     RecalculatePrice :=
-                                                                      CONFIRM(
+                                                                      ConfirmManagement.ConfirmProcess(
                                                                         STRSUBSTNO(
                                                                           Text055,
                                                                           FIELDCAPTION("Prices Including VAT"),ServLine.FIELDCAPTION("Unit Price")),
@@ -1041,11 +1052,11 @@
     { 78  ;   ;VAT Country/Region Code;Code10     ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=MwSt.-Länder-/Regionscode;
                                                               ENU=VAT Country/Region Code] }
-    { 79  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 79  ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 80  ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 81  ;   ;Address             ;Text50        ;OnValidate=BEGIN
+    { 81  ;   ;Address             ;Text100       ;OnValidate=BEGIN
                                                                 UpdateShipToAddressFromGeneralAddress(FIELDNO("Ship-to Address"));
                                                               END;
 
@@ -1064,11 +1075,15 @@
                                                                 UpdateShipToAddressFromGeneralAddress(FIELDNO("Ship-to City"));
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
-    { 84  ;   ;Contact Name        ;Text50        ;CaptionML=[DEU=Kontaktname;
+    { 84  ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
     { 85  ;   ;Bill-to Post Code   ;Code20        ;TableRelation=IF (Bill-to Country/Region Code=CONST()) "Post Code"
                                                                  ELSE IF (Bill-to Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Bill-to Country/Region Code));
@@ -1076,6 +1091,10 @@
                                                                 PostCode.ValidatePostCode(
                                                                   "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -1093,6 +1112,10 @@
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                                 UpdateShipToAddressFromGeneralAddress(FIELDNO("Ship-to Post Code"));
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -1120,6 +1143,10 @@
                                                                 PostCode.ValidatePostCode(
                                                                   "Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -1447,6 +1474,7 @@
                                                    OnValidate=VAR
                                                                 Cont@1000 : Record 5050;
                                                                 ContBusinessRelation@1001 : Record 5054;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF ("Contact No." <> xRec."Contact No.") AND
                                                                    (xRec."Contact No." <> '')
@@ -1454,7 +1482,9 @@
                                                                   IF HideValidationDialog THEN
                                                                     Confirmed := TRUE
                                                                   ELSE
-                                                                    Confirmed := CONFIRM(Text005,FALSE,FIELDCAPTION("Contact No."));
+                                                                    Confirmed :=
+                                                                      ConfirmManagement.ConfirmProcess(
+                                                                        STRSUBSTNO(Text005,FIELDCAPTION("Contact No.")),TRUE);
                                                                   IF Confirmed THEN BEGIN
                                                                     ServLine.RESET;
                                                                     ServLine.SETRANGE("Document Type","Document Type");
@@ -1509,6 +1539,7 @@
                                                    OnValidate=VAR
                                                                 Cont@1001 : Record 5050;
                                                                 ContBusinessRelation@1000 : Record 5054;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF ("Bill-to Contact No." <> xRec."Bill-to Contact No.") AND
                                                                    (xRec."Bill-to Contact No." <> '')
@@ -1516,7 +1547,9 @@
                                                                   IF HideValidationDialog THEN
                                                                     Confirmed := TRUE
                                                                   ELSE
-                                                                    Confirmed := CONFIRM(Text005,FALSE,FIELDCAPTION("Bill-to Contact No."));
+                                                                    Confirmed :=
+                                                                      ConfirmManagement.ConfirmProcess(
+                                                                        STRSUBSTNO(Text005,FIELDCAPTION("Bill-to Contact No.")),TRUE);
                                                                   IF Confirmed THEN BEGIN
                                                                     ServLine.RESET;
                                                                     ServLine.SETRANGE("Document Type","Document Type");
@@ -1652,7 +1685,7 @@
     { 5796;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 5902;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5902;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5904;   ;Service Order Type  ;Code10        ;TableRelation="Service Order Type";
                                                    OnValidate=BEGIN
@@ -1980,7 +2013,6 @@
                                                                                                                  Bill-to Customer No.=FIELD(Bill-to Customer No.));
                                                    OnValidate=VAR
                                                                 ServContractHeader@1001 : Record 5965;
-                                                                ServContractLine@1000 : Record 5964;
                                                               BEGIN
                                                                 IF "Contract No." <> xRec."Contract No." THEN BEGIN
                                                                   IF "Contract No." <> '' THEN BEGIN
@@ -2001,13 +2033,8 @@
                                                                   IF ServItemLine.FIND('-') THEN
                                                                     ERROR(Text028,
                                                                       FIELDCAPTION("Contract No."),ServItemLine.TABLECAPTION);
-                                                                  IF NOT
-                                                                     CONFIRM(
-                                                                       Text029,
-                                                                       FALSE,ServContractLine.FIELDCAPTION("Next Planned Service Date"),
-                                                                       ServContractLine.TABLECAPTION,
-                                                                       FIELDCAPTION("Contract No."))
-                                                                  THEN BEGIN
+
+                                                                  IF NOT ConfirmChangeContractNo THEN BEGIN
                                                                     "Contract No." := xRec."Contract No.";
                                                                     EXIT;
                                                                   END;
@@ -2142,31 +2169,6 @@
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                PmtTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                PmtTools.ValidateMandate("Mandate ID","Posting Date",0,"Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2174,7 +2176,7 @@
     {    ;No.,Document Type                        }
     {    ;Customer No.,Order Date                  }
     {    ;Contract No.,Status,Posting Date         }
-    {    ;Status,Response Date,Response Time,Priority }
+    {    ;Status,Response Date,Response Time,Priority,Responsibility Center }
     {    ;Status,Priority,Response Date,Response Time }
     {    ;Document Type,Customer No.,Order Date   ;MaintainSQLIndex=No }
   }
@@ -2264,9 +2266,10 @@
       Text065@1106 : TextConst 'DEU=%1 kann aufgrund eines offenen Warenausgangs für %3 nicht in %2 geändert werden.;ENU=You cannot change %1  to %2 because an open warehouse shipment exists for the %3.';
       Text066@1017 : TextConst 'DEU=Sie können die Dimension nicht ändern, da Serviceposten mit dieser Position verbunden sind.;ENU=You cannot change the dimension because there are service entries connected to this line.';
       PostedDocsToPrintCreatedMsg@1022 : TextConst 'DEU=Mindestens ein entsprechender gebuchter Beleg wurde während des Löschens generiert, um die Lücken in der Buchungsnr.-Serie zu füllen. Sie können die Belege über das entsprechende Belegarchiv anzeigen oder drucken.;ENU=One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.';
-      DocumentNotPostedClosePageQst@1020 : TextConst 'DEU=Der Beleg wurde nicht gebucht.\Möchten Sie den Assistenten wirklich beenden?;ENU=The document has not been posted.\Are you sure you want to exit?';
+      DocumentNotPostedClosePageQst@1020 : TextConst 'DEU=Das Dokument wurde gespeichert, aber es ist noch nicht gebucht.\\Möchten Sie den Vorgang wirklich beenden?;ENU=The document has been saved but is not yet posted.\\Are you sure you want to exit?';
       MissingExchangeRatesQst@1006 : TextConst '@@@=%1 - currency code, %2 - posting date;DEU=Es sind keine Wechselkurse für Währung %1 und Datum %2 vorhanden. Möchten Sie sie jetzt hinzufügen? Andernfalls werden die zuletzt vorgenommenen Änderungen verworfen.;ENU=There are no exchange rates for currency %1 and date %2. Do you want to add them now? Otherwise, the last change you made will be reverted.';
 
+    [Internal]
     PROCEDURE AssistEdit@1(OldServHeader@1000 : Record 5900) : Boolean;
     VAR
       ServHeader2@1001 : Record 5900;
@@ -2335,12 +2338,13 @@
     [External]
     PROCEDURE UpdateAllLineDim@41(NewParentDimSetID@1000 : Integer;OldParentDimSetID@1001 : Integer);
     VAR
+      ConfirmManagement@1003 : Codeunit 27;
       NewDimSetID@1002 : Integer;
     BEGIN
       // Update all lines with changed dimensions.
       IF NewParentDimSetID = OldParentDimSetID THEN
         EXIT;
-      IF NOT CONFIRM(Text061) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text061,TRUE) THEN
         EXIT;
 
       ServLine.RESET;
@@ -2384,11 +2388,14 @@
 
       IF ServItemLineExists OR ServLineExists THEN
         UpdateAllLineDim("Dimension Set ID",OldDimSetID);
+
+      OnAfterValidateShortcutDimCode(Rec,xRec,FieldNumber,ShortcutDimCode);
     END;
 
     LOCAL PROCEDURE UpdateCurrencyFactor@12();
     VAR
       UpdateCurrencyExchangeRates@1000 : Codeunit 1281;
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       IF "Currency Code" <> '' THEN BEGIN
         CurrencyDate := "Posting Date";
@@ -2397,7 +2404,9 @@
           IF "Currency Code" <> xRec."Currency Code" THEN
             RecreateServLines(FIELDCAPTION("Currency Code"));
         END ELSE BEGIN
-          IF CONFIRM(STRSUBSTNO(MissingExchangeRatesQst,"Currency Code",CurrencyDate)) THEN BEGIN
+          IF ConfirmManagement.ConfirmProcess(
+               STRSUBSTNO(MissingExchangeRatesQst,"Currency Code",CurrencyDate),TRUE)
+          THEN BEGIN
             UpdateCurrencyExchangeRates.OpenExchangeRatesPage("Currency Code");
             UpdateCurrencyFactor;
           END ELSE
@@ -2412,16 +2421,15 @@
       TempServLine@1002 : TEMPORARY Record 5902;
       ServDocReg@1005 : Record 5936;
       TempServDocReg@1004 : TEMPORARY Record 5936;
+      ConfirmManagement@1001 : Codeunit 27;
       ExtendedTextAdded@1003 : Boolean;
     BEGIN
       IF ServLineExists THEN BEGIN
-        IF HideValidationDialog OR NOT GUIALLOWED THEN
+        IF HideValidationDialog THEN
           Confirmed := TRUE
         ELSE
           Confirmed :=
-            CONFIRM(
-              Text012,
-              FALSE,ChangedFieldName);
+            ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text012,ChangedFieldName),TRUE);
         IF Confirmed THEN BEGIN
           ServLine.LOCKTABLE;
           ReservEntry.LOCKTABLE;
@@ -2478,8 +2486,10 @@
     END;
 
     LOCAL PROCEDURE ConfirmUpdateCurrencyFactor@13();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
-      IF CONFIRM(Text015,FALSE) THEN
+      IF ConfirmManagement.ConfirmProcess(Text015,TRUE) THEN
         VALIDATE("Currency Factor")
       ELSE
         "Currency Factor" := xRec."Currency Factor";
@@ -2488,6 +2498,7 @@
     LOCAL PROCEDURE UpdateServLinesByFieldNo@15(ChangedFieldNo@1000 : Integer;AskQuestion@1001 : Boolean);
     VAR
       Field@1003 : Record 2000000041;
+      ConfirmManagement@1004 : Codeunit 27;
       Question@1002 : Text[250];
     BEGIN
       Field.GET(DATABASE::"Service Header",ChangedFieldNo);
@@ -2496,9 +2507,8 @@
         Question := STRSUBSTNO(
             Text016,
             Field."Field Caption");
-        IF GUIALLOWED THEN
-          IF NOT CONFIRM(Question,TRUE) THEN
-            EXIT
+        IF NOT ConfirmManagement.ConfirmProcess(Question,TRUE) THEN
+          EXIT
       END;
 
       IF ServLineExists THEN BEGIN
@@ -2593,6 +2603,8 @@
     [External]
     PROCEDURE TestMandatoryFields@9(VAR PassedServLine@1002 : Record 5902);
     BEGIN
+      OnBeforeTestMandatoryFields(Rec,PassedServLine);
+
       ServSetup.GET;
       CheckMandSalesPersonOrderData(ServSetup);
       PassedServLine.RESET;
@@ -2742,7 +2754,8 @@
       EXIT(NOT ServItemLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE ServLineExists@11() : Boolean;
+    [External]
+    PROCEDURE ServLineExists@11() : Boolean;
     BEGIN
       ServLine.RESET;
       ServLine.SETRANGE("Document Type","Document Type");
@@ -2787,7 +2800,14 @@
     END;
 
     LOCAL PROCEDURE TestNoSeries@21();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestNoSeries(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE "Document Type" OF
         "Document Type"::Quote:
           ServSetup.TESTFIELD("Service Quote Nos.");
@@ -2797,7 +2817,15 @@
     END;
 
     LOCAL PROCEDURE GetNoSeriesCode@20() : Code[20];
+    VAR
+      NoSeriesCode@1001 : Code[20];
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetNoSeries(Rec,NoSeriesCode,IsHandled);
+      IF IsHandled THEN
+        EXIT(NoSeriesCode);
+
       CASE "Document Type" OF
         "Document Type"::Quote:
           EXIT(ServSetup."Service Quote Nos.");
@@ -2811,7 +2839,14 @@
     END;
 
     LOCAL PROCEDURE TestNoSeriesManual@33();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestNoSeriesManual(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE "Document Type" OF
         "Document Type"::Quote:
           NoSeriesMgt.TestManual(ServSetup."Service Quote Nos.");
@@ -2955,6 +2990,7 @@
         ERROR(Text039,Cont."No.",Cont.Name);
     END;
 
+    [Internal]
     PROCEDURE CheckCreditMaxBeforeInsert@28(HideCreditCheckDialogue@1004 : Boolean);
     VAR
       ServHeader@1001 : Record 5900;
@@ -3130,41 +3166,37 @@
     END;
 
     [External]
-    PROCEDURE SetShipToAddress@117(ShipToName@1000 : Text[50];ShipToName2@1001 : Text[50];ShipToAddress@1002 : Text[50];ShipToAddress2@1003 : Text[50];ShipToCity@1004 : Text[30];ShipToPostCode@1005 : Code[20];ShipToCounty@1006 : Text[30];ShipToCountryRegionCode@1007 : Code[10]);
+    PROCEDURE SetShipToAddress@117(ShipToName@1000 : Text[100];ShipToName2@1001 : Text[50];ShipToAddress@1002 : Text[100];ShipToAddress2@1003 : Text[50];ShipToCity@1004 : Text[30];ShipToPostCode@1005 : Code[20];ShipToCounty@1006 : Text[30];ShipToCountryRegionCode@1007 : Code[10]);
     BEGIN
       "Ship-to Name" := ShipToName;
       "Ship-to Name 2" := ShipToName2;
       "Ship-to Address" := ShipToAddress;
       "Ship-to Address 2" := ShipToAddress2;
+      VALIDATE("Ship-to Country/Region Code",ShipToCountryRegionCode);
       "Ship-to City" := ShipToCity;
       "Ship-to Post Code" := ShipToPostCode;
       "Ship-to County" := ShipToCounty;
-      VALIDATE("Ship-to Country/Region Code",ShipToCountryRegionCode);
     END;
 
     [External]
     PROCEDURE ConfirmDeletion@36() : Boolean;
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       ServPost.TestDeleteHeader(Rec,ServShptHeader,ServInvHeader,ServCrMemoHeader);
       IF ServShptHeader."No." <> '' THEN
-        IF NOT
-           CONFIRM(
-             Text053,
-             TRUE,ServShptHeader."No.")
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text053,ServShptHeader."No."),TRUE)
         THEN
           EXIT;
       IF ServInvHeader."No." <> '' THEN
-        IF NOT
-           CONFIRM(
-             Text054,
-             TRUE,ServInvHeader."No.")
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text054,ServInvHeader."No."),TRUE)
         THEN
           EXIT;
       IF ServCrMemoHeader."No." <> '' THEN
-        IF NOT
-           CONFIRM(
-             Text013,
-             TRUE,ServCrMemoHeader."No.")
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text013,ServCrMemoHeader."No."),TRUE)
         THEN
           EXIT;
       EXIT(TRUE);
@@ -3274,6 +3306,7 @@
         UNTIL ValueEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CalcInvDiscForHeader@45();
     VAR
       ServiceInvDisc@1000 : Codeunit 5950;
@@ -3567,6 +3600,27 @@
       EXIT(TRUE)
     END;
 
+    LOCAL PROCEDURE ConfirmChangeContractNo@59() : Boolean;
+    VAR
+      ServContractLine@1001 : Record 5964;
+      ConfirmManagement@1003 : Codeunit 27;
+      Confirmed@1000 : Boolean;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeConfirmUpdateContractNo(Rec,IsHandled,Confirmed,HideValidationDialog);
+      IF IsHandled THEN
+        EXIT(Confirmed);
+
+      Confirmed :=
+        ConfirmManagement.ConfirmProcess(
+          STRSUBSTNO(
+            Text029,ServContractLine.FIELDCAPTION("Next Planned Service Date"),
+            ServContractLine.TABLECAPTION,FIELDCAPTION("Contract No.")),TRUE);
+
+      EXIT(Confirmed);
+    END;
+
     LOCAL PROCEDURE SetDefaultSalesperson@18();
     VAR
       UserSetup@1000 : Record 91;
@@ -3578,6 +3632,7 @@
         VALIDATE("Salesperson Code",UserSetup."Salespers./Purch. Code");
     END;
 
+    [External]
     PROCEDURE ValidateSalesPersonOnServiceHeader@433(ServiceHeader2@1000 : Record 5900;IsTransaction@1001 : Boolean;IsPostAction@1002 : Boolean);
     BEGIN
       IF ServiceHeader2."Salesperson Code" <> '' THEN
@@ -3623,7 +3678,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceHeader@1000 : Record 5900;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceHeader@1000 : Record 5900;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateShortcutDimCode@176(VAR ServiceHeader@1000 : Record 5900;xServiceHeader@1001 : Record 5900;FieldNumber@1003 : Integer;VAR ShortcutDimCode@1002 : Code[20]);
     BEGIN
     END;
 
@@ -3638,21 +3698,36 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmUpdateContractNo@63(VAR ServiceHeader@1000 : Record 5900;Confirmed@1001 : Boolean;HideValidationDialog@1002 : Boolean;IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetNoSeries@60(VAR ServiceHeader@1000 : Record 5900;VAR NoSeriesCode@1001 : Code[20];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertServLineOnServLineRecreation@35(VAR ServiceLine@1000 : Record 5902);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestMandatoryFields@57(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestNoSeries@58(VAR ServiceHeader@1000 : Record 5900;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestNoSeriesManual@62(VAR ServiceHeader@1001 : Record 5900;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

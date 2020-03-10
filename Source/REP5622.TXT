@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -96,8 +96,7 @@
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.);
                OnPreDataItem=BEGIN
                                InsuranceJnlTempl.GET("Insurance Journal Batch"."Journal Template Name");
-
-                               CurrReport.CREATETOTALS(Amount);
+                               CLEAR(Amount);
                              END;
 
                OnAfterGetRecord=BEGIN

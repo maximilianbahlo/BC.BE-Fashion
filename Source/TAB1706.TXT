@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,13 +84,13 @@
                                                    CaptionML=[DEU=Code der globalen Dimension 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 19  ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 19  ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 20  ;   ;Deferral Account    ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Abgrenzungskonto;
                                                               ENU=Deferral Account] }
-    { 21  ;   ;Period Description  ;Text50        ;DataClassification=SystemMetadata;
+    { 21  ;   ;Period Description  ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Periodenbeschreibung;
                                                               ENU=Period Description] }
     { 22  ;   ;Deferral Doc. Type  ;Option        ;DataClassification=SystemMetadata;
@@ -133,7 +133,6 @@
   KEYS
   {
     {    ;Entry No.                               ;Clustered=Yes }
-    {    ;Type,G/L Account,Gen. Bus. Posting Group,Gen. Prod. Posting Group,VAT Bus. Posting Group,VAT Prod. Posting Group,Tax Area Code,Tax Group Code,Tax Liable,Use Tax,Dimension Set ID,Job No.,Deferral Code,Posting Date,Partial Deferral }
     {    ;Deferral Doc. Type,Document No.,Deferral Line No. }
   }
   FIELDGROUPS
@@ -252,6 +251,7 @@
       Amount := NewAmount;
     END;
 
+    [External]
     PROCEDURE InitFromDeferralLine@6(DeferralLine@1000 : Record 1702);
     BEGIN
       "Amount (LCY)" := DeferralLine."Amount (LCY)";
@@ -262,14 +262,10 @@
       Description := DeferralLine.Description;
     END;
 
+    [External]
     PROCEDURE Update@124(DeferralPostBuffer@1001 : Record 1706;InvoicePostBuffer@1000 : Record 49);
     BEGIN
       Rec := DeferralPostBuffer;
-      SETCURRENTKEY(
-        Type,"G/L Account","Gen. Bus. Posting Group","Gen. Prod. Posting Group",
-        "VAT Bus. Posting Group","VAT Prod. Posting Group",
-        "Tax Area Code","Tax Group Code","Tax Liable","Use Tax",
-        "Dimension Set ID","Job No.","Deferral Code","Posting Date","Partial Deferral");
       SETRANGE(Type,DeferralPostBuffer.Type);
       SETRANGE("G/L Account",DeferralPostBuffer."G/L Account");
       SETRANGE("Gen. Bus. Posting Group",DeferralPostBuffer."Gen. Bus. Posting Group");
@@ -286,7 +282,6 @@
       SETRANGE("Posting Date",DeferralPostBuffer."Posting Date");
       SETRANGE("Partial Deferral",DeferralPostBuffer."Partial Deferral");
       SETRANGE("Deferral Line No.",DeferralPostBuffer."Deferral Line No.");
-
       IF FINDFIRST THEN BEGIN
         Amount += DeferralPostBuffer.Amount;
         "Amount (LCY)" += DeferralPostBuffer."Amount (LCY)";

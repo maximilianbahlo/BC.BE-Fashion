@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -120,6 +120,8 @@
     END;
 
     LOCAL PROCEDURE InsertReqWkshLine@3();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
       ProdOrderLine.CALCFIELDS("Total Exp. Oper. Output (Qty.)");
 
@@ -135,24 +137,27 @@
         VALIDATE("Unit of Measure Code",ProdOrderLine."Unit of Measure Code");
         VALIDATE(Quantity,QtyToPurch);
         GetGLSetup;
-        IF Quantity <> 0 THEN BEGIN
-          IF "Work Center"."Unit Cost Calculation" = "Work Center"."Unit Cost Calculation"::Units THEN
-            VALIDATE(
-              "Direct Unit Cost",
-              ROUND(
-                "Prod. Order Routing Line"."Direct Unit Cost" *
-                ProdOrderLine."Qty. per Unit of Measure",
-                GLSetup."Unit-Amount Rounding Precision"))
-          ELSE
-            VALIDATE(
-              "Direct Unit Cost",
-              ROUND(
-                ("Prod. Order Routing Line"."Expected Operation Cost Amt." -
-                 "Prod. Order Routing Line"."Expected Capacity Ovhd. Cost") /
-                ProdOrderLine."Total Exp. Oper. Output (Qty.)",
-                GLSetup."Unit-Amount Rounding Precision"));
-        END ELSE
-          VALIDATE("Direct Unit Cost",0);
+        IsHandled := FALSE;
+        OnBeforeValidateUnitCost(ReqLine,"Work Center",IsHandled);
+        IF NOT IsHandled THEN
+          IF Quantity <> 0 THEN BEGIN
+            IF "Work Center"."Unit Cost Calculation" = "Work Center"."Unit Cost Calculation"::Units THEN
+              VALIDATE(
+                "Direct Unit Cost",
+                ROUND(
+                  "Prod. Order Routing Line"."Direct Unit Cost" *
+                  ProdOrderLine."Qty. per Unit of Measure",
+                  GLSetup."Unit-Amount Rounding Precision"))
+            ELSE
+              VALIDATE(
+                "Direct Unit Cost",
+                ROUND(
+                  ("Prod. Order Routing Line"."Expected Operation Cost Amt." -
+                   "Prod. Order Routing Line"."Expected Capacity Ovhd. Cost") /
+                  ProdOrderLine."Total Exp. Oper. Output (Qty.)",
+                  GLSetup."Unit-Amount Rounding Precision"));
+          END ELSE
+            VALIDATE("Direct Unit Cost",0);
         "Qty. per Unit of Measure" := 0;
         "Quantity (Base)" := 0;
         "Prod. Order No." := ProdOrderLine."Prod. Order No.";
@@ -167,6 +172,7 @@
         "Work Center No." := "Prod. Order Routing Line"."Work Center No.";
         VALIDATE("Vendor No.","Work Center"."Subcontractor No.");
         Description := "Prod. Order Routing Line".Description;
+        OnAfterTransferProdOrderRoutingLine(ReqLine,"Prod. Order Routing Line");
 
         // If purchase order already exist we will change this if possible
         PurchLine.RESET;
@@ -226,6 +232,16 @@
         SETRANGE("Operation No.","Prod. Order Routing Line"."Operation No.");
         DELETEALL(TRUE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferProdOrderRoutingLine@5(VAR RequisitionLine@1000 : Record 246;ProdOrderRoutingLine@1001 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateUnitCost@4(VAR RequisitionLine@1000 : Record 246;VAR WorkCenter@1001 : Record 99000754;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

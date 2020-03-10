@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.01,BC,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -41,11 +41,11 @@
     { 2   ;   ;Transfer-from Code  ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    CaptionML=[DEU=Umlag. von Code;
                                                               ENU=Transfer-from Code] }
-    { 3   ;   ;Transfer-from Name  ;Text50        ;CaptionML=[DEU=Umlag. von Name;
+    { 3   ;   ;Transfer-from Name  ;Text100       ;CaptionML=[DEU=Umlag. von Name;
                                                               ENU=Transfer-from Name] }
     { 4   ;   ;Transfer-from Name 2;Text50        ;CaptionML=[DEU=Umlag. von Name 2;
                                                               ENU=Transfer-from Name 2] }
-    { 5   ;   ;Transfer-from Address;Text50       ;CaptionML=[DEU=Umlag. von Adresse;
+    { 5   ;   ;Transfer-from Address;Text100      ;CaptionML=[DEU=Umlag. von Adresse;
                                                               ENU=Transfer-from Address] }
     { 6   ;   ;Transfer-from Address 2;Text50     ;CaptionML=[DEU=Umlag. von Adresse 2;
                                                               ENU=Transfer-from Address 2] }
@@ -69,11 +69,11 @@
     { 11  ;   ;Transfer-to Code    ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    CaptionML=[DEU=Umlag. nach Code;
                                                               ENU=Transfer-to Code] }
-    { 12  ;   ;Transfer-to Name    ;Text50        ;CaptionML=[DEU=Umlag. nach Name;
+    { 12  ;   ;Transfer-to Name    ;Text100       ;CaptionML=[DEU=Umlag. nach Name;
                                                               ENU=Transfer-to Name] }
     { 13  ;   ;Transfer-to Name 2  ;Text50        ;CaptionML=[DEU=Umlag. nach Name 2;
                                                               ENU=Transfer-to Name 2] }
-    { 14  ;   ;Transfer-to Address ;Text50        ;CaptionML=[DEU=Umlag. nach Adresse;
+    { 14  ;   ;Transfer-to Address ;Text100       ;CaptionML=[DEU=Umlag. nach Adresse;
                                                               ENU=Transfer-to Address] }
     { 15  ;   ;Transfer-to Address 2;Text50       ;CaptionML=[DEU=Umlag. nach Adresse 2;
                                                               ENU=Transfer-to Address 2] }
@@ -126,9 +126,9 @@
     { 29  ;   ;In-Transit Code     ;Code10        ;TableRelation=Location.Code WHERE (Use As In-Transit=CONST(Yes));
                                                    CaptionML=[DEU=In Transit Code;
                                                               ENU=In-Transit Code] }
-    { 30  ;   ;Transfer-from Contact;Text50       ;CaptionML=[DEU=Umlag. von Kontakt;
+    { 30  ;   ;Transfer-from Contact;Text100      ;CaptionML=[DEU=Umlag. von Kontakt;
                                                               ENU=Transfer-from Contact] }
-    { 31  ;   ;Transfer-to Contact ;Text50        ;CaptionML=[DEU=Umlag. nach Kontakt;
+    { 31  ;   ;Transfer-to Contact ;Text100       ;CaptionML=[DEU=Umlag. nach Kontakt;
                                                               ENU=Transfer-to Contact] }
     { 32  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
@@ -167,45 +167,11 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5232651;;Creation From User  ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer;
-                                                              ENU=Created From User];
-                                                   Description=FN WHS, USC Code20 => Code50 }
-    { 5232652;;Creation Date       ;Date          ;CaptionML=[DEU=Errichtet am;
-                                                              ENU=Creation Date];
-                                                   Description=FN WHS }
-    { 5232653;;Creation Time       ;Time          ;CaptionML=[DEU=Errichtet um;
-                                                              ENU=Creation Time];
-                                                   Description=FN WHS }
-    { 5232663;;Transfer-from Zone Code;Code10     ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-from Code));
-                                                   CaptionML=[DEU=Umlag. von Zonencode;
-                                                              ENU=Transfer-from Zone Code];
-                                                   Description=FN WHS }
-    { 5232664;;Transfer-to Zone Code;Code10       ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-to Code));
-                                                   CaptionML=[DEU=Umlag. an Zonencode;
-                                                              ENU=Transfer-to Zone Code];
-                                                   Description=FN WHS }
-    { 5232667;;Gen. Bus. Posting Group;Code20     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
-                                                              ENU=Gen. Bus. Posting Group];
-                                                   Description=FN BEDAV CZ 22.04.15, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5407541;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407542;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407543;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
+    {    ;Posting Date                             }
   }
   FIELDGROUPS
   {
@@ -296,14 +262,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BC (neue Felder 5407541..5407543)
-      Fashion WHS
-
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe
-      BEDAV SF 30.05.16 Source Felder auf Köpfe
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
     END.
   }
 }

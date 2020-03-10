@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
                                                    CaptionML=[DEU=Menge (Basis);
                                                               ENU=Quantity (Base)];
                                                    DecimalPlaces=0:5 }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type] }
@@ -214,6 +214,8 @@
     BEGIN
       "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
       "Qty. to Handle" := CalcQty("Qty. to Handle (Base)");
+
+      OnAfterInitQtyToHandle(Rec,xRec,CurrFieldNo);
     END;
 
     [External]
@@ -267,7 +269,13 @@
       InternalMovementLine@1011 : Record 7347;
       ItemTrackingDataCollection@1008 : Codeunit 6501;
       BinCode@1009 : Code[20];
+      IsHandled@1012 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeLookUpTrackingSummary(WhseItemTrackingLine,TrackingType,MaxQuantity,SignFactor,TRUE,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseItemTrackingLine DO BEGIN
         CASE "Source Type" OF
           DATABASE::"Warehouse Journal Line":
@@ -315,6 +323,8 @@
               VALIDATE("Lot No.",TempTrackingSpecification."Lot No.");
         END;
       END;
+
+      OnAfterLookUpTrackingSummary(WhseItemTrackingLine,TrackingType,TempTrackingSpecification);
     END;
 
     [External]
@@ -430,6 +440,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCopyTrackingFromReservEntry@12(VAR WhseItemTrackingLine@1000 : Record 6550;ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitQtyToHandle@16(VAR WhseItemTrackingLine@1000 : Record 6550;xWhseItemTrackingLine@1001 : Record 6550;CallingFieldNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLookUpTrackingSummary@17(VAR WhseItemTrackingLine@1000 : Record 6550;TrackingType@1001 : 'SerialNo,LotNo';VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookUpTrackingSummary@13(VAR WhseItemTrackingLine@1004 : Record 6550;TrackingType@1003 : 'SerialNo,LotNo';MaxQuantity@1002 : Decimal;SignFactor@1001 : Integer;SearchForSupply@1000 : Boolean;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -269,22 +269,21 @@
             JobJnlLine2.SETFILTER("No.",'<>%1','');
             IF JobJnlLine2.FIND THEN; // Remember the last line
             JobJnlLine3.COPY(JobJnlLine);
-            IF JobJnlLine3.FIND('-') THEN
-              REPEAT
-                JobJnlLine3.DELETE;
-              UNTIL JobJnlLine3.NEXT = 0;
+            JobJnlLine3.DELETEALL;
             JobJnlLine3.RESET;
             JobJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
             JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF NOT JobJnlLine3.FIND('+') THEN
-              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-                JobJnlBatch.DELETE;
-                JobJnlBatch.Name := INCSTR("Journal Batch Name");
-                IF JobJnlBatch.INSERT THEN;
-                "Journal Batch Name" := JobJnlBatch.Name;
-              END;
+            IF JobJnlTemplate."Increment Batch Name" THEN
+              IF NOT JobJnlLine3.FINDLAST THEN
+                IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                  JobJnlBatch.DELETE;
+                  JobJnlBatch.Name := INCSTR("Journal Batch Name");
+                  IF JobJnlBatch.INSERT THEN;
+                  "Journal Batch Name" := JobJnlBatch.Name;
+                END;
+
             JobJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-            IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FIND('+') THEN BEGIN
+            IF (JobJnlBatch."No. Series" = '') AND NOT JobJnlLine3.FINDLAST THEN BEGIN
               JobJnlLine3.INIT;
               JobJnlLine3."Journal Template Name" := "Journal Template Name";
               JobJnlLine3."Journal Batch Name" := "Journal Batch Name";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,7 @@
       REPORT.RUN(REPORT::"Create Conts. from Vendors");
     END;
 
+    [External]
     PROCEDURE RemoveCustomerContactNotification@9(ListEmptyNotification@1000 : Notification);
     VAR
       MyNotifications@1001 : Record 1518;
@@ -89,6 +90,7 @@
         DataMigrationMgt.InsertDefaultCustomerContactNotification(FALSE);
     END;
 
+    [External]
     PROCEDURE RemoveVendorContactNotification@16(ListEmptyNotification@1000 : Notification);
     VAR
       MyNotifications@1001 : Record 1518;
@@ -145,6 +147,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckCustVendNotificationIdEnabled@20(SourceTableID@1000 : Integer) NotificationID : GUID;
     VAR
       MyNotifications@1001 : Record 1518;
@@ -169,6 +172,7 @@
       IF Notification.RECALL THEN;
     END;
 
+    [External]
     PROCEDURE ShowContactNotificationIfCustWithoutContExist@49();
     VAR
       Customer@1000 : Record 18;
@@ -184,6 +188,7 @@
           UNTIL Customer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ShowContactNotificationIfVendWithoutContExist@33();
     VAR
       Vendor@1002 : Record 23;

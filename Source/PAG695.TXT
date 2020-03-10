@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     OnOpenPage=BEGIN
                  WITH CheckLedgerEntry DO BEGIN
                    VoidDate := "Check Date";
-                   IF "Bal. Account Type" IN ["Bal. Account Type"::Vendor,"Bal. Account Type"::Customer] THEN
+                   IF "Bal. Account Type" IN ["Bal. Account Type"::Vendor,"Bal. Account Type"::Customer,"Bal. Account Type"::Employee] THEN
                      VoidType := VoidType::"Unapply and void check"
                    ELSE
                      VoidType := VoidType::"Void check only";

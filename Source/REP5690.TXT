@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -301,7 +301,7 @@
       DocumentNo3@1024 : Code[20];
       NoSeries2@1025 : Code[20];
       Noseries3@1026 : Code[20];
-      PostingDescription@1027 : Text[50];
+      PostingDescription@1027 : Text[100];
       DeprBookCode@1028 : Code[10];
       BalAccount@1029 : Boolean;
       FAJnlNextLineNo@1030 : Integer;
@@ -388,7 +388,8 @@
       END;
     END;
 
-    PROCEDURE InitializeRequest@1(DeprBookCodeFrom@1000 : Code[10];IndexFigureFrom@1001 : Decimal;FAPostingDateFrom@1002 : Date;PostingDateFrom@1003 : Date;DocumentNoFrom@1004 : Code[20];PostingDescriptionFrom@1005 : Text[50];BalAccountFrom@1006 : Boolean);
+    [External]
+    PROCEDURE InitializeRequest@1(DeprBookCodeFrom@1000 : Code[10];IndexFigureFrom@1001 : Decimal;FAPostingDateFrom@1002 : Date;PostingDateFrom@1003 : Date;DocumentNoFrom@1004 : Code[20];PostingDescriptionFrom@1005 : Text[100];BalAccountFrom@1006 : Boolean);
     BEGIN
       DeprBookCode := DeprBookCodeFrom;
       IndexFigure := IndexFigureFrom;
@@ -399,11 +400,13 @@
       BalAccount := BalAccountFrom;
     END;
 
+    [External]
     PROCEDURE SetIndexAcquisitionCost@4(IndexChoice@1000 : Boolean);
     BEGIN
       IndexChoices[1] := IndexChoice;
     END;
 
+    [External]
     PROCEDURE SetIndexDepreciation@5(IndexChoice@1000 : Boolean);
     BEGIN
       IndexChoices[2] := IndexChoice;

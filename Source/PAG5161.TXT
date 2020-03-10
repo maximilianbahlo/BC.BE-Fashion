@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,9 +29,7 @@
                       ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
                                  ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Suite;
-                      Promoted=Yes;
-                      Image=ViewPage;
-                      PromotedCategory=Process;
+                      Image=EditLines;
                       OnAction=VAR
                                  PageManagement@1000 : Codeunit 700;
                                BEGIN
@@ -83,9 +81,6 @@
                            ENU=Specifies that the archived document is linked to an interaction log entry.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interaction Exist" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Deleted manually" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -211,11 +206,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

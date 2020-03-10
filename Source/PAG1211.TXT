@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTable=Table1222;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Dateiimport,Dateiexport,Datenimport,Datenexport,Datenstrom,Übertragung,eCommerce;
+                             ENU=file import,file export,data import,data export,data stream,transfer,ecommerce];
     CardPageID=Data Exch Def Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Import/Export;
                                 ENU=New,Process,Report,Import/Export];
@@ -141,11 +143,13 @@
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Spalten in der Datei getrennt werden, wenn der Dateityp "Variabler Text" lautet.;
-                           ENU=Specifies how columns in the file are separated, if the file is of type Variable Text.];
+                           ENU=Specifies how columns in the file are separated if the file is of type Variable Text.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Column Separator" }
 
     { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Spalten in der Datei getrennt werden, wenn es ein benutzerdefinierter Dateityp ist.;
+                           ENU=Specifies how columns in the file are separated if the file is of a custom type.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Custom Column Separator" }
 

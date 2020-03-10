@@ -2,17 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=472;
     OnRun=VAR
             MarketingSetup@1003 : Record 5079;
-            StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
-            QueueFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
+            StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
+            QueueFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
             WebCredentials@1002 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials";
           BEGIN
             IF ISNULLGUID(ID) THEN
@@ -75,13 +75,15 @@
       MarketingSetup.TESTFIELD("Autodiscovery E-Mail Address");
     END;
 
-    PROCEDURE RunEMailBatch@2(BatchSize@1000 : Integer;VAR QueueFolder@1009 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR StorageFolder@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
+    [Internal]
+    PROCEDURE RunEMailBatch@2(BatchSize@1000 : Integer;VAR QueueFolder@1009 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR StorageFolder@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
     VAR
-      QueueFindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
+      QueueFindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
+      QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       QueueEnumerator@1003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       EmailsLeftInBatch@1005 : Integer;
       PageSize@1001 : Integer;
+      RescanQueueFolder@1006 : Boolean;
     BEGIN
       EmailsLeftInBatch := BatchSize;
       REPEAT
@@ -90,18 +92,23 @@
         PageSize := 50;
         IF (BatchSize <> 0) AND (EmailsLeftInBatch < PageSize) THEN
           PageSize := EmailsLeftInBatch;
-
         // Keep using zero offset, since all processed messages are deleted from the queue folder
         QueueFindResults := QueueFolder.FindEmailMessages(PageSize,0);
         QueueEnumerator := QueueFindResults.GetEnumerator;
         WHILE QueueEnumerator.MoveNext DO BEGIN
           QueueMessage := QueueEnumerator.Current;
-          ProcessMessage(QueueMessage,StorageFolder);
+          RescanQueueFolder := ProcessMessage(QueueMessage,QueueFolder,StorageFolder);
           SetErrorContext(Text108);
           QueueMessage.Delete;
+          IF RescanQueueFolder THEN BEGIN
+            QueueFolder.UpdateFolder;
+            QueueFindResults := QueueFolder.FindEmailMessages(PageSize,0);
+            QueueEnumerator := QueueFindResults.GetEnumerator;
+          END;
+          RescanQueueFolder := FALSE;
         END;
-
         EmailsLeftInBatch := EmailsLeftInBatch - PageSize;
+        QueueFolder.UpdateFolder;
       UNTIL (NOT QueueFindResults.MoreAvailable) OR ((BatchSize <> 0) AND (EmailsLeftInBatch <= 0));
     END;
 
@@ -121,7 +128,6 @@
     PROCEDURE ItemLinkedFromAttachment@10(MessageId@1002 : Text;VAR Attachment@1000 : Record 5062) : Boolean;
     BEGIN
       Attachment.SETRANGE("Email Message Checksum",Attachment.Checksum(MessageId));
-
       IF NOT Attachment.FINDSET THEN
         EXIT(FALSE);
       REPEAT
@@ -141,10 +147,10 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE SalespersonRecipients@12(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
+    LOCAL PROCEDURE SalespersonRecipients@12(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
     VAR
       RecepientEnumerator@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      Recepient@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      Recepient@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
       RecepientAddress@1007 : Text;
     BEGIN
       RecepientEnumerator := Message.Recipients.GetEnumerator;
@@ -159,10 +165,10 @@
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE ContactRecipients@11(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
+    LOCAL PROCEDURE ContactRecipients@11(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
     VAR
       RecepientEnumerator@1004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      RecepientAddress@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      RecepientAddress@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
     BEGIN
       RecepientEnumerator := Message.Recipients.GetEnumerator;
       WHILE RecepientEnumerator.MoveNext DO BEGIN
@@ -175,12 +181,9 @@
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE IsMessageToLog@3(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1003 : Record 5077;VAR Attachment@1008 : Record 5062) : Boolean;
+    LOCAL PROCEDURE IsMessageToLog@3(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1003 : Record 5077;VAR Attachment@1001 : Record 5062) : Boolean;
     VAR
-      StorageMessage@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
-      Sender@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
-      SenderAddress@1001 : Text;
-      MessageId@1006 : Text;
+      Sender@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
     BEGIN
       IF QueueMessage.IsSensitive THEN
         EXIT(FALSE);
@@ -189,35 +192,15 @@
       IF Sender.IsEmpty OR (QueueMessage.RecipientsCount = 0) THEN
         EXIT(FALSE);
 
-      IF ExchangeWebServicesServer.IdenticalMailExists(QueueMessage,StorageFolder,StorageMessage) THEN BEGIN
-        MessageId := StorageMessage.Id;
-        StorageMessage.Delete;
-        IF ItemLinkedFromAttachment(MessageId,Attachment) THEN
-          EXIT(TRUE);
-      END;
-
       IF AttachmentRecordAlreadyExists(QueueMessage.NavAttachmentNo,Attachment) THEN
         EXIT(TRUE);
 
-      // Check if in- or out-bound and store sender and recipients in segment line(s)
-      SenderAddress := Sender.Address;
-      IF IsSalesperson(SenderAddress,SegLine."Salesperson Code") THEN BEGIN
-        SegLine."Information Flow" := SegLine."Information Flow"::Outbound;
-        IF NOT ContactRecipients(QueueMessage,SegLine) THEN
-          EXIT(FALSE);
-      END ELSE BEGIN
-        IF IsContact(SenderAddress,SegLine) THEN BEGIN
-          SegLine."Information Flow" := SegLine."Information Flow"::Inbound;
-          IF NOT SalespersonRecipients(QueueMessage,SegLine) THEN
-            EXIT(FALSE);
-        END ELSE
-          EXIT(FALSE);
-      END;
+      IF NOT GetInboundOutboundInteraction(Sender.Address,SegLine,QueueMessage) THEN
+        EXIT(FALSE);
 
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
-    [External]
     PROCEDURE UpdateSegLine@15(VAR SegLine@1000 : Record 5077;Emails@1001 : Code[10];Subject@1002 : Text;DateSent@1005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";DateReceived@1006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";AttachmentNo@1003 : Integer);
     VAR
       LineDate@1007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
@@ -249,11 +232,10 @@
       SegLine.MODIFY;
     END;
 
-    LOCAL PROCEDURE LogMessageAsInteraction@4(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1002 : Record 5077;VAR Attachment@1006 : Record 5062);
+    LOCAL PROCEDURE LogMessageAsInteraction@4(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1002 : Record 5077;VAR Attachment@1006 : Record 5062;VAR StorageMessage@1010 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage");
     VAR
       InteractLogEntry@1009 : Record 5065;
       InteractionTemplateSetup@1011 : Record 5122;
-      StorageMessage@1012 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       OStream@1004 : OutStream;
       Subject@1003 : Text;
       EMailMessageUrl@1007 : Text;
@@ -296,7 +278,6 @@
       IF Attachment."No." <> 0 THEN BEGIN
         StorageMessage := QueueMessage.CopyToFolder(StorageFolder);
         Attachment.LinkToMessage(StorageMessage.Id,StorageMessage.EntryId,TRUE);
-
         StorageMessage.NavAttachmentNo := FORMAT(Attachment."No.");
         StorageMessage.Update;
 
@@ -380,21 +361,23 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE ProcessMessage@20(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
+    LOCAL PROCEDURE ProcessMessage@20(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";QueueFolder@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder") SimilarEmailsFound : Boolean;
     VAR
       TempSegLine@1001 : TEMPORARY Record 5077;
       Attachment@1003 : Record 5062;
+      StorageMessage@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
     BEGIN
       TempSegLine.DELETEALL;
       TempSegLine.INIT;
 
       Attachment.INIT;
       Attachment.RESET;
-
+      SimilarEmailsFound := FALSE;
       SetErrorContext(Text106);
-      IF IsMessageToLog(QueueMessage,StorageFolder,TempSegLine,Attachment) THEN BEGIN
+      IF IsMessageToLog(QueueMessage,TempSegLine,Attachment) THEN BEGIN
         SetErrorContext(Text107);
-        LogMessageAsInteraction(QueueMessage,StorageFolder,TempSegLine,Attachment);
+        LogMessageAsInteraction(QueueMessage,StorageFolder,TempSegLine,Attachment,StorageMessage);
+        SimilarEmailsFound := ProcessSimilarMessages(StorageMessage,QueueFolder,StorageFolder,QueueMessage.Id);
       END;
     END;
 
@@ -418,6 +401,83 @@
         EXIT(FALSE);
       END;
 
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ProcessSimilarMessages@8(VAR PrimaryStorageMessage@1018 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR QueueFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR StorageFolder@1003 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";PrimaryQueueMessageId@1008 : Text) FolderUpdateNeeded : Boolean;
+    VAR
+      TempSegLine@1004 : TEMPORARY Record 5077;
+      Attachment@1001 : Record 5062;
+      FindResults@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
+      Enumerator@1006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
+      TargetMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      Sender@1011 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      StorageMessage2@1012 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      MessageId@1015 : Text;
+      FolderOffset@1005 : Integer;
+      EmailLogged@1010 : Boolean;
+    BEGIN
+      QueueFolder.UseSampleEmailAsFilter(PrimaryStorageMessage);
+      FolderOffset := 0;
+      REPEAT
+        FindResults := QueueFolder.FindEmailMessages(50,FolderOffset);
+        IF FindResults.TotalCount > 0 THEN BEGIN
+          Enumerator := FindResults.GetEnumerator;
+          WHILE Enumerator.MoveNext DO BEGIN
+            TempSegLine.DELETEALL;
+            TempSegLine.INIT;
+            TargetMessage := Enumerator.Current;
+            EmailLogged := FALSE;
+            IF TargetMessage.Id <> PrimaryQueueMessageId THEN BEGIN
+              Sender := TargetMessage.SenderAddress;
+              IF (PrimaryStorageMessage.Subject = TargetMessage.Subject) AND
+                 (PrimaryStorageMessage.Body = TargetMessage.Body)
+              THEN BEGIN
+                IF ExchangeWebServicesServer.CompareEmailAttachments(PrimaryStorageMessage,TargetMessage) THEN BEGIN
+                  MessageId := PrimaryStorageMessage.Id;
+                  IF ItemLinkedFromAttachment(MessageId,Attachment) THEN BEGIN
+                    PrimaryStorageMessage.Delete;
+                    LogMessageAsInteraction(TargetMessage,StorageFolder,TempSegLine,Attachment,StorageMessage2);
+                    PrimaryStorageMessage := StorageMessage2;
+                    TargetMessage.Delete;
+                    EmailLogged := TRUE;
+                  END;
+                END
+              END;
+              IF NOT EmailLogged THEN
+                IF AttachmentRecordAlreadyExists(TargetMessage.NavAttachmentNo,Attachment) THEN BEGIN
+                  LogMessageAsInteraction(TargetMessage,StorageFolder,TempSegLine,Attachment,StorageMessage2);
+                  PrimaryStorageMessage := StorageMessage2;
+                  TargetMessage.Delete;
+                  EmailLogged := TRUE;
+                END;
+              IF EmailLogged THEN
+                FolderUpdateNeeded := TRUE;
+            END;
+          END;
+          IF FolderUpdateNeeded THEN
+            FolderOffset := 0
+          ELSE
+            FolderOffset := FindResults.NextPageOffset;
+        END;
+      UNTIL NOT FindResults.MoreAvailable;
+    END;
+
+    LOCAL PROCEDURE GetInboundOutboundInteraction@26(SenderAddress@1000 : Text;VAR SegLine@1001 : Record 5077;VAR QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
+    BEGIN
+      // Check if in- or out-bound and store sender and recipients in segment line(s)
+      IF IsSalesperson(SenderAddress,SegLine."Salesperson Code") THEN BEGIN
+        SegLine."Information Flow" := SegLine."Information Flow"::Outbound;
+        IF NOT ContactRecipients(QueueMessage,SegLine) THEN
+          EXIT(FALSE);
+      END ELSE BEGIN
+        IF IsContact(SenderAddress,SegLine) THEN BEGIN
+          SegLine."Information Flow" := SegLine."Information Flow"::Inbound;
+          IF NOT SalespersonRecipients(QueueMessage,SegLine) THEN
+            EXIT(FALSE);
+        END ELSE
+          EXIT(FALSE);
+      END;
       EXIT(TRUE);
     END;
 

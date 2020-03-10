@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -168,7 +168,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Aufgabenwarteschlangenkategorie an, zu der der Aufgabenwarteschlangenposten gehört. Wählen Sie das Feld aus, um einen Code in der Liste auszuwählen.;
                            ENU=Specifies the code of the job queue category to which the job queue entry belongs. Choose the field to select a code from the list.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Job Queue Category Code";
                 Visible=false }
 

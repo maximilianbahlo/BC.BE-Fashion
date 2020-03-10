@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -98,6 +98,7 @@
       CurrencyForReminderLevel@1002 : Record 329;
       AdditionalFeeSetup@1003 : Record 1050;
 
+    [External]
     PROCEDURE CalculateAdditionalFixedFee@1002(CurrencyCode@1000 : Code[10];ChargePerLine@1001 : Boolean;PostingDate@1004 : Date) : Decimal;
     VAR
       CurrExchRate@1003 : Record 330;

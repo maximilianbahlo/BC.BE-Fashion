@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Cash Flow Forecast Card];
     SourceTable=Table840;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Cashflowplanung;
+                                ENU=New,Process,Report,Cash Flow Forecast];
     OnInit=BEGIN
              ConsiderPmtDiscTolDateEnable := TRUE;
            END;
@@ -52,8 +54,9 @@
                       RunObject=Page 868;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1036    ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -63,7 +66,9 @@
                       RunObject=Page 848;
                       RunPageLink=Table Name=CONST(Cash Flow Forecast),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 1037    ;2   ;Separator ;
                       CaptionML=[DEU="";
                                  ENU=""] }
@@ -258,6 +263,7 @@
                 PartType=Page }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

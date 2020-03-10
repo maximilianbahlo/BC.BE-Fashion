@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,12 +51,12 @@
                                                    CaptionML=[DEU=Branchencode;
                                                               ENU=Industry Group Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Industry Group Description;Text50  ;FieldClass=FlowField;
+    { 3   ;   ;Industry Group Description;Text100 ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Industry Group".Description WHERE (Code=FIELD(Industry Group Code)));
                                                    CaptionML=[DEU=Branchenbeschreibung;
                                                               ENU=Industry Group Description];
                                                    Editable=No }
-    { 4   ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 4   ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];

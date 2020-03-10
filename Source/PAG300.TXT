@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.00,EDI,KS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,10 +20,10 @@
                     VALIDATE(Name,Customer.Name);
                     VALIDATE(Address,Customer.Address);
                     VALIDATE("Address 2",Customer."Address 2");
-                    VALIDATE(City,Customer.City);
-                    VALIDATE(County,Customer.County);
-                    VALIDATE("Post Code",Customer."Post Code");
-                    VALIDATE("Country/Region Code",Customer."Country/Region Code");
+                    "Country/Region Code" := Customer."Country/Region Code";
+                    City := Customer.City;
+                    County := Customer.County;
+                    "Post Code" := Customer."Post Code";
                     VALIDATE(Contact,Customer.Contact);
                   END;
                 END;
@@ -62,8 +62,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
-    { 5079203;3;Field     ;
-                SourceExpr="Name 2" }
+    { 7   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den GLN-Code des Empfängers an.;
+                           ENU=Specifies the recipient's GLN code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GLN }
 
     { 6   ;3   ;Field     ;
                 ToolTipML=[DEU=Legt die Lieferadresse fest.;
@@ -186,17 +189,6 @@
                 SourceExpr="Last Date Modified";
                 Importance=Additional }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Distribution Center" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Source Ship-to-Addr. Cust. No.";
-                Editable=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Source Ship-to Code";
-                Editable=FALSE }
-
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
                            ENU=Specifies the customer number.];
@@ -204,23 +196,17 @@
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 
-    { 5079200;1;Group     ;
-                CaptionML=[DEU=EDI;
-                           ENU=EDI];
-                GroupType=Group }
-
-    { 5079201;2;Field     ;
-                SourceExpr="No. of GLN" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -232,12 +218,6 @@
       ShowMapLbl@1000 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 14.03.16 Struktur
-      BEDAV BL 27.05.2016 EDI alternative Consignee entfernt
-    }
     END.
   }
 }

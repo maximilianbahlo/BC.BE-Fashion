@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -91,8 +91,9 @@
     PROCEDURE GetSingleInstance@9(ServiceOption@1008 : Option) : Boolean;
     VAR
       ImageAnalysisSetup@1010 : Record 2020;
-      AzureKeyVaultManagement@1000 : Codeunit 2200;
+      ImageAnalysisManagement@1000 : Codeunit 2020;
       PermissionManager@1007 : Codeunit 9002;
+      MLPredictionManagement@1011 : Codeunit 2003;
       ApiUri@1001 : Text[250];
       ApiKey@1002 : Text[200];
       LimitType@1005 : Option;
@@ -129,14 +130,14 @@
                (ImageAnalysisSetup.GetApiKey = '') AND (ImageAnalysisSetup."Api Uri" = '') AND
                PermissionManager.SoftwareAsAService
             THEN
-              IF AzureKeyVaultManagement.GetImageAnalysisCredentials(ApiKey,ApiUri,LimitType,LimitValueInt) THEN BEGIN
+              IF ImageAnalysisManagement.GetImageAnalysisCredentials(ApiKey,ApiUri,LimitType,LimitValueInt) THEN BEGIN
                 "Original Resource Limit" := LimitValueInt;
                 "Limit Period" := LimitType;
                 CallModify := TRUE;
               END;
           END;
         Service::"Machine Learning":
-          IF AzureKeyVaultManagement.GetMachineLearningCredentials(ApiUri,ApiKey,LimitType,LimitValue) THEN BEGIN
+          IF MLPredictionManagement.GetMachineLearningCredentials(ApiUri,ApiKey,LimitType,LimitValue) THEN BEGIN
             "Original Resource Limit" := LimitValue;
             "Limit Period" := LimitType;
             CallModify := TRUE;
@@ -163,6 +164,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetTestMode@1(InputTestDate@1000 : Date;InputTestTime@1001 : Time);
     BEGIN
       TestMode := TRUE;
@@ -183,16 +185,19 @@
       EXIT(DT2DATE(GetCurrentDateTime));
     END;
 
+    [External]
     PROCEDURE HasChangedYear@21(PreviousDateTime@1000 : DateTime) : Boolean;
     BEGIN
       EXIT(HasChangedPeriod(PreviousDateTime,3));
     END;
 
+    [External]
     PROCEDURE HasChangedMonth@20(PreviousDateTime@1000 : DateTime) : Boolean;
     BEGIN
       EXIT(HasChangedPeriod(PreviousDateTime,2) OR HasChangedYear(PreviousDateTime));
     END;
 
+    [External]
     PROCEDURE HasChangedDay@16(PreviousDateTime@1000 : DateTime) : Boolean;
     BEGIN
       EXIT(HasChangedPeriod(PreviousDateTime,1) OR HasChangedMonth(PreviousDateTime));
@@ -203,6 +208,7 @@
       EXIT(DATE2DMY(GetCurentDate,What) <> DATE2DMY(DT2DATE(PreviousDateTime),What));
     END;
 
+    [External]
     PROCEDURE HasChangedHour@10(PreviousDateTime@1000 : DateTime) : Boolean;
     VAR
       PreviousRounded@1002 : DateTime;
@@ -213,6 +219,7 @@
       EXIT(CurrentRounded <> PreviousRounded);
     END;
 
+    [External]
     PROCEDURE SetImageAnalysisIsSetup@11(NewValue@1000 : Boolean);
     BEGIN
       ImageAnalysisIsSetup := NewValue;

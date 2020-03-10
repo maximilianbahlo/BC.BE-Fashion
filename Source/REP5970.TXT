@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -466,9 +466,9 @@
       FormatAddr@1005 : Codeunit 365;
       FormatDocument@1023 : Codeunit 368;
       SegManagement@1015 : Codeunit 5051;
-      CustAddr@1006 : ARRAY [8] OF Text[50];
-      ShipToAddr@1011 : ARRAY [8] OF Text[50];
-      CompanyAddr@1007 : ARRAY [8] OF Text[50];
+      CustAddr@1006 : ARRAY [8] OF Text[100];
+      ShipToAddr@1011 : ARRAY [8] OF Text[100];
+      CompanyAddr@1007 : ARRAY [8] OF Text[100];
       SalesPersonText@1020 : Text[20];
       ShowShippingAddr@1013 : Boolean;
       ShowComments@1012 : Boolean;
@@ -491,6 +491,7 @@
       CommentsCaptionLbl@7447 : TextConst 'DEU=Bemerkungen;ENU=Comments';
       Date_servcommentline2CaptionLbl@6349 : TextConst 'DEU=Datum;ENU=Date';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowCommentsFrom@1000 : Boolean);
     BEGIN
       ShowComments := ShowCommentsFrom;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,7 @@
       RecHasBeenApprovedMsg@1008 : TextConst '@@@="%1 = Record Id";DEU=%1 wurde genehmigt.;ENU=%1 has been approved.';
       NoPermissionToDelegateErr@1014 : TextConst 'DEU=Sie haben keine Berechtigung zum Delegieren von einem oder mehreren der ausgewählten Genehmigungsanfragen.;ENU=You do not have permission to delegate one or more of the selected approval requests.';
       NothingToApproveErr@1021 : TextConst 'DEU=Es gibt nichts zu genehmigen.;ENU=There is nothing to approve.';
+      ApproverChainErr@1023 : TextConst 'DEU=Es wurde kein ausreichender Genehmiger in der Genehmigerkette gefunden.;ENU=No sufficient approver was found in the approver chain.';
 
     [Integration]
     [External]
@@ -565,6 +566,7 @@
         InformUserOnStatusChange(RecRef,WorkflowStepInstance.ID);
     END;
 
+    [External]
     PROCEDURE CreateAndAutomaticallyApproveRequest@44(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntryArgument@1002 : Record 454;
@@ -673,6 +675,8 @@
       UserSetup@1007 : Record 91;
       ApproverId@1002 : Code[50];
       SequenceNo@1006 : Integer;
+      MaxCount@1004 : Integer;
+      i@1005 : Integer;
     BEGIN
       ApproverId := USERID;
 
@@ -693,11 +697,17 @@
           END;
       END;
 
+      UserSetup.RESET;
+      MaxCount := UserSetup.COUNT;
+
       IF NOT UserSetup.GET(ApproverId) THEN
         ERROR(ApproverUserIdNotInSetupErr,ApprovalEntry."Sender ID");
 
       IF NOT IsSufficientApprover(UserSetup,ApprovalEntryArgument) THEN
         REPEAT
+          i += 1;
+          IF i > MaxCount THEN
+            ERROR(ApproverChainErr);
           ApproverId := UserSetup."Approver ID";
 
           IF ApproverId = '' THEN
@@ -757,7 +767,8 @@
         MakeApprovalEntry(ApprovalEntryArgument,SequenceNo,UserSetup."User ID",WorkflowStepArgument);
     END;
 
-    LOCAL PROCEDURE CreateApprovalRequestForUser@22(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
+    [External]
+    PROCEDURE CreateApprovalRequestForUser@22(WorkflowStepArgument@1001 : Record 1523;ApprovalEntryArgument@1000 : Record 454);
     VAR
       SequenceNo@1002 : Integer;
     BEGIN
@@ -784,7 +795,8 @@
       MakeApprovalEntry(ApprovalEntryArgument,SequenceNo,UsrId,WorkflowStepArgument);
     END;
 
-    LOCAL PROCEDURE MakeApprovalEntry@23(ApprovalEntryArgument@1007 : Record 454;SequenceNo@1001 : Integer;ApproverId@1003 : Code[50];WorkflowStepArgument@1005 : Record 1523);
+    [External]
+    PROCEDURE MakeApprovalEntry@23(ApprovalEntryArgument@1007 : Record 454;SequenceNo@1001 : Integer;ApproverId@1003 : Code[50];WorkflowStepArgument@1005 : Record 1523);
     VAR
       ApprovalEntry@1002 : Record 454;
     BEGIN
@@ -826,6 +838,7 @@
         SetLimitType(WorkflowStepArgument,ApprovalEntry);
         "Record ID to Approve" := ApprovalEntryArgument."Record ID to Approve";
         "Approval Code" := ApprovalEntryArgument."Approval Code";
+        OnBeforeApprovalEntryInsert(ApprovalEntry,ApprovalEntryArgument);
         INSERT(TRUE);
       END;
     END;
@@ -958,9 +971,9 @@
       END;
 
       ApprovalEntry.RESET;
-      NotificationEntry.CreateNew(
+      NotificationEntry.CreateNewEntry(
         NotificationEntry.Type::Approval,WorkflowStepArgument."Notification User ID",
-        ApprovalEntry,WorkflowStepArgument."Link Target Page",WorkflowStepArgument."Custom Link");
+        ApprovalEntry,WorkflowStepArgument."Link Target Page",WorkflowStepArgument."Custom Link",ApprovalEntry."Sender ID");
     END;
 
     LOCAL PROCEDURE SetApproverType@71(WorkflowStepArgument@1001 : Record 1523;VAR ApprovalEntry@1000 : Record 454);
@@ -1178,6 +1191,8 @@
       IF NOT SalesHeader.SalesLinesExist THEN
         ERROR(NothingToApproveErr);
 
+      OnAfterCheckSalesApprovalPossible(SalesHeader);
+
       EXIT(TRUE);
     END;
 
@@ -1371,7 +1386,8 @@
     BEGIN
       PostedApprovalEntry.SETRANGE("Table ID",PostedRecordID.TABLENO);
       PostedApprovalEntry.SETRANGE("Posted Record ID",PostedRecordID);
-      PostedApprovalEntry.DELETEALL;
+      IF NOT PostedApprovalEntry.ISEMPTY THEN
+        PostedApprovalEntry.DELETEALL;
       DeletePostedApprovalCommentLines(PostedRecordID);
     END;
 
@@ -1381,7 +1397,8 @@
     BEGIN
       PostedApprovalCommentLine.SETRANGE("Table ID",PostedRecordID.TABLENO);
       PostedApprovalCommentLine.SETRANGE("Posted Record ID",PostedRecordID);
-      PostedApprovalCommentLine.DELETEALL;
+      IF NOT PostedApprovalCommentLine.ISEMPTY THEN
+        PostedApprovalCommentLine.DELETEALL;
     END;
 
     [External]
@@ -1688,7 +1705,7 @@
       ApprovalEntry@1002 : Record 454;
     BEGIN
       ApprovalEntry.SETRANGE("Record ID to Approve",OldRecordId);
-      IF ApprovalEntry.FINDFIRST THEN
+      IF NOT ApprovalEntry.ISEMPTY THEN
         ApprovalEntry.MODIFYALL("Record ID to Approve",NewRecordId,TRUE);
       ChangeApprovalComments(OldRecordId,NewRecordId);
     END;
@@ -1698,7 +1715,8 @@
       ApprovalCommentLine@1002 : Record 455;
     BEGIN
       ApprovalCommentLine.SETRANGE("Record ID to Approve",OldRecordId);
-      ApprovalCommentLine.MODIFYALL("Record ID to Approve",NewRecordId,TRUE);
+      IF NOT ApprovalCommentLine.ISEMPTY THEN
+        ApprovalCommentLine.MODIFYALL("Record ID to Approve",NewRecordId,TRUE);
     END;
 
     [EventSubscriber(Codeunit,1535,OnDeleteRecordInApprovalRequest)]
@@ -1709,17 +1727,20 @@
     BEGIN
       ApprovalEntry.SETRANGE("Table ID",RecordIDToApprove.TABLENO);
       ApprovalEntry.SETRANGE("Record ID to Approve",RecordIDToApprove);
-      ApprovalEntry.DELETEALL(TRUE);
+      IF NOT ApprovalEntry.ISEMPTY THEN
+        ApprovalEntry.DELETEALL(TRUE) ;
       DeleteApprovalCommentLines(RecordIDToApprove);
     END;
 
+    [External]
     PROCEDURE DeleteApprovalCommentLines@92(RecordIDToApprove@1000 : RecordID);
     VAR
       ApprovalCommentLine@1001 : Record 455;
     BEGIN
       ApprovalCommentLine.SETRANGE("Table ID",RecordIDToApprove.TABLENO);
       ApprovalCommentLine.SETRANGE("Record ID to Approve",RecordIDToApprove);
-      ApprovalCommentLine.DELETEALL(TRUE);
+      IF NOT ApprovalCommentLine.ISEMPTY THEN
+        ApprovalCommentLine.DELETEALL(TRUE);
     END;
 
     [External]
@@ -1764,7 +1785,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetLastSequenceNo@16(ApprovalEntryArgument@1000 : Record 454) : Integer;
+    [External]
+    PROCEDURE GetLastSequenceNo@16(ApprovalEntryArgument@1000 : Record 454) : Integer;
     VAR
       ApprovalEntry@1001 : Record 454;
     BEGIN
@@ -1836,20 +1858,19 @@
       WorkflowResponseHandling@1003 : Codeunit 1521;
       WorkflowInstance@1004 : Query 1501;
     BEGIN
-      WorkflowInstance.SETRANGE(Function_Name,WorkflowResponseHandling.CreateApprovalRequestsCode);
-      WorkflowInstance.SETRANGE(Record_ID,WorkflowStepInstance."Record ID");
-      WorkflowInstance.SETRANGE(Code,WorkflowStepInstance."Workflow Code");
-      WorkflowInstance.SETRANGE(Type,WorkflowInstance.Type::Response);
-      WorkflowInstance.SETRANGE(Status,WorkflowInstance.Status::Completed);
-      WorkflowInstance.OPEN;
-      WHILE WorkflowInstance.READ DO
-        IF WorkflowStepInstance.GET(WorkflowInstance.Instance_ID,WorkflowInstance.Code,WorkflowInstance.Step_ID) THEN
+      WorkflowStepInstance.SETRANGE("Function Name",WorkflowResponseHandling.CreateApprovalRequestsCode);
+      WorkflowStepInstance.SETRANGE("Record ID",WorkflowStepInstance."Record ID");
+      WorkflowStepInstance.SETRANGE("Workflow Code",WorkflowStepInstance."Workflow Code");
+      WorkflowStepInstance.SETRANGE(Type,WorkflowInstance.Type::Response);
+      WorkflowStepInstance.SETRANGE(Status,WorkflowInstance.Status::Completed);
+      IF WorkflowStepInstance.FINDSET THEN
+        REPEAT
           IF WorkflowStepArgument.GET(WorkflowStepInstance.Argument) THEN
             IF WorkflowStepArgument."Approver Type" = WorkflowStepArgument."Approver Type"::"Workflow User Group" THEN BEGIN
               ApprovalEntry.SETRANGE(Status,ApprovalEntry.Status::Approved);
               EXIT(ApprovalEntry.FINDLAST);
             END;
-
+        UNTIL WorkflowStepInstance.NEXT = 0;
       EXIT(FALSE);
     END;
 
@@ -1861,6 +1882,11 @@
       ApprovalEntry2.SETRANGE(Status,ApprovalEntry2.Status::Open);
       ApprovalEntry2.SETRANGE("Workflow Step Instance ID",ApprovalEntry."Workflow Step Instance ID");
       EXIT(NOT ApprovalEntry2.ISEMPTY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckSalesApprovalPossible@127(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     [Integration]
@@ -1880,6 +1906,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterIsSufficientApprover@124(UserSetup@1001 : Record 91;ApprovalEntryArgument@1000 : Record 454;VAR IsSufficient@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApprovalEntryInsert@125(VAR ApprovalEntry@1000 : Record 454;ApprovalEntryArgument@1001 : Record 454);
     BEGIN
     END;
 

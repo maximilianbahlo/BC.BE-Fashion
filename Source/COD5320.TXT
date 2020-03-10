@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,12 +16,13 @@
   {
     VAR
       TempExchangeFolder@1002 : TEMPORARY Record 5320;
-      ServiceOnClient@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper" RUNONCLIENT;
+      ServiceOnClient@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper" RUNONCLIENT;
       Text001@1003 : TextConst 'DEU=Fehler bei der Verbindung mit dem Exchange-Server.;ENU=Connection to the Exchange server failed.';
       Text002@1004 : TextConst 'DEU=Ordner, deren Pfad 250 Zeichen überschreitet, wurden ausgelassen.;ENU=Folders with a path that exceeds 250 characters have been omitted.';
-      ServiceOnServer@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
+      ServiceOnServer@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
       LongPathsDetected@1001 : Boolean;
 
+    [Internal]
     PROCEDURE GetPublicFolders@2(VAR ExchangeFolder@1000 : Record 5320) : Boolean;
     BEGIN
       IF NOT IsServiceValid THEN
@@ -34,8 +35,8 @@
 
     LOCAL PROCEDURE GetPublicFoldersOnClient@10(VAR ExchangeFolder@1000 : Record 5320) FoundAny : Boolean;
     VAR
-      ParentInfo@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfo" RUNONCLIENT;
-      SubFolders@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfoEnumerator" RUNONCLIENT;
+      ParentInfo@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfo" RUNONCLIENT;
+      SubFolders@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfoEnumerator" RUNONCLIENT;
     BEGIN
       IF ExchangeFolder.Cached THEN
         EXIT;
@@ -87,8 +88,8 @@
 
     LOCAL PROCEDURE GetPublicFoldersOnServer@11(VAR ExchangeFolder@1000 : Record 5320) FoundAny : Boolean;
     VAR
-      ParentInfo@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfo";
-      SubFolders@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfoEnumerator";
+      ParentInfo@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfo";
+      SubFolders@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.FolderInfoEnumerator";
     BEGIN
       IF ExchangeFolder.Cached THEN
         EXIT;
@@ -138,12 +139,13 @@
       EXIT(FoundAny);
     END;
 
+    [Internal]
     PROCEDURE InitializeOnClient@3(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1001 : Text) : Boolean;
     VAR
-      ClientTypeManagement@1003 : Codeunit 4;
-      ServiceFactoryOnClient@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory" RUNONCLIENT;
+      ClientTypeManagement@1003 : Codeunit 4030;
+      ServiceFactoryOnClient@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory" RUNONCLIENT;
     BEGIN
-      IF NOT ClientTypeManagement.IsWindowsClientType THEN
+      IF ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Windows THEN
         EXIT(FALSE);
       IF ISNULL(ServiceOnClient) THEN BEGIN
         InvalidateService;
@@ -158,9 +160,10 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE InitializeOnServer@8(AutodiscoveryEmail@1002 : Text[250];ServiceUri@1001 : Text;Credentials@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential") : Boolean;
     VAR
-      ServiceFactoryOnServer@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
+      ServiceFactoryOnServer@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
       IF ISNULL(ServiceOnServer) THEN BEGIN
         InvalidateService;
@@ -175,6 +178,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE FolderExists@1(UniqueID@1000 : Text) : Boolean;
     BEGIN
       IF NOT IsServiceValid THEN
@@ -229,11 +233,13 @@
       CLEAR(ServiceOnServer);
     END;
 
+    [Internal]
     PROCEDURE ValidateCredentialsOnServer@9() : Boolean;
     BEGIN
       EXIT(ServiceOnServer.ValidateCredentials);
     END;
 
+    [Internal]
     PROCEDURE ValidateCredentialsOnClient@12() : Boolean;
     BEGIN
       EXIT(ServiceOnClient.ValidateCredentials);

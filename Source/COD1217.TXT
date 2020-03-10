@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1236,6 +1236,7 @@
         DocumentType);
     END;
 
+    [External]
     PROCEDURE GetDocumentTypeOptionString@37(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1247,6 +1248,7 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONSTRING)));
     END;
 
+    [External]
     PROCEDURE GetDocumentTypeOptionCaption@27(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1258,6 +1260,7 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONCAPTION)));
     END;
 
+    [External]
     PROCEDURE ConstructDocumenttypeUnknownErr@13() : Text;
     VAR
       PurchaseHeader@1002 : Record 38;

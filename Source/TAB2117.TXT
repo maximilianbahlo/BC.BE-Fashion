@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Gebuchte O365-Coupon-Einlösung;
                ENU=O365 Posted Coupon Claim];
   }
@@ -49,7 +50,8 @@
     { 19  ;   ;Sales Invoice No.   ;Code20        ;TableRelation="Sales Invoice Header".No.;
                                                    CaptionML=[DEU=Verkaufsrechnungsnummer;
                                                               ENU=Sales Invoice No.] }
-    { 8002;   ;Customer Id         ;GUID          ;CaptionML=[DEU=Debitoren-ID;
+    { 8002;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
+                                                   CaptionML=[DEU=Debitoren-ID;
                                                               ENU=Customer Id] }
   }
   KEYS
@@ -62,6 +64,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetAppliedClaimsForSalesInvoice@6(SalesInvoiceHeader@1000 : Record 112) CouponCodes : Text;
     BEGIN
       SETRANGE("Sales Invoice No.",SalesInvoiceHeader."No.");

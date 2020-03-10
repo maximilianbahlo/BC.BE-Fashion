@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                                   ProdOrderStatusMgt@1003 : Codeunit 5407;
                                   RoutingNo@1006 : Code[20];
                                   ErrorOccured@1007 : Boolean;
+                                  IsHandled@1009 : Boolean;
                                 BEGIN
                                   IF Status = Status::Finished THEN
                                     CurrReport.SKIP;
@@ -67,12 +68,14 @@
                                   END;
 
                                   ProdOrderLine.LOCKTABLE;
-
+                                  OnBeforeCalcProdOrder("Production Order");
                                   CheckReservationExist;
 
                                   IF CalcLines THEN BEGIN
-                                    IF NOT CreateProdOrderLines.Copy("Production Order",Direction,'',FALSE) THEN
-                                      ErrorOccured := TRUE;
+                                    OnBeforeCalcProdOrderLines("Production Order",Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled);
+                                    IF NOT IsHandled THEN
+                                      IF NOT CreateProdOrderLines.Copy("Production Order",Direction,'',FALSE) THEN
+                                        ErrorOccured := TRUE;
                                   END ELSE BEGIN
                                     ProdOrderLine.SETRANGE(Status,Status);
                                     ProdOrderLine.SETRANGE("Prod. Order No.","No.");
@@ -104,8 +107,11 @@
                                           IF CalcRoutings THEN
                                             CheckRoutingStatus(ProdOrderLine."Routing No.",ProdOrderLine."Routing Version Code");
                                           ProdOrderLine."Due Date" := "Due Date";
-                                          IF NOT CalcProdOrder.Calculate(ProdOrderLine,Direction,CalcRoutings,CalcComponents,FALSE,FALSE) THEN
-                                            ErrorOccured := TRUE;
+                                          IsHandled := FALSE;
+                                          OnBeforeCalcProdOrderLine(ProdOrderLine,Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled);
+                                          IF NOT IsHandled THEN
+                                            IF NOT CalcProdOrder.Calculate(ProdOrderLine,Direction,CalcRoutings,CalcComponents,FALSE,FALSE) THEN
+                                              ErrorOccured := TRUE;
                                         UNTIL ProdOrderLine.NEXT = 0;
                                     END;
                                   END;
@@ -294,15 +300,9 @@
       ReservEntry@1007 : Record 337;
     BEGIN
       WITH ReservEntry DO BEGIN
-        SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name");
-        SETRANGE("Source Batch Name",'');
+        SetSourceFilter(SourceType,Status,ProdOrderNo,LineNo,TRUE);
+        SetSourceFilter2('',ProdOrderLineNo);
         SETRANGE("Reservation Status","Reservation Status"::Reservation);
-        SETRANGE("Source ID",ProdOrderNo);
-        SETRANGE("Source Ref. No.",LineNo);
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",Status);
-        SETRANGE("Source Prod. Order Line",ProdOrderLineNo);
-
         IF FINDFIRST THEN BEGIN
           GET("Entry No.",NOT Positive);
           EXIT(
@@ -370,6 +370,21 @@
 
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterRefreshProdOrder@6(VAR ProductionOrder@1000 : Record 5405;ErrorOccured@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrder@7(VAR ProductionOrder@1000 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrderLine@9(VAR ProdOrderLine@1000 : Record 5406;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrderLines@8(VAR ProductionOrder@1000 : Record 5405;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 

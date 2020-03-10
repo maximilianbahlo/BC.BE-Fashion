@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,NAVDE13.01;
+    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -59,6 +61,10 @@
 
                                   OnAfterGetRecordSalesCrMemoHeader("Sales Cr.Memo Header");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Sales Cr.Memo Header");
+                              END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
 
@@ -334,7 +340,6 @@
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS(Amount,"Amount Including VAT","Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -539,9 +544,6 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -614,7 +616,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -661,7 +662,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text008 + Text009
@@ -833,9 +835,9 @@
       FormatAddr@1016 : Codeunit 365;
       FormatDocument@1061 : Codeunit 368;
       SegManagement@1017 : Codeunit 5051;
-      CustAddr@1019 : ARRAY [8] OF Text[50];
-      ShipToAddr@1020 : ARRAY [8] OF Text[50];
-      CompanyAddr@1021 : ARRAY [8] OF Text[50];
+      CustAddr@1019 : ARRAY [8] OF Text[100];
+      ShipToAddr@1020 : ARRAY [8] OF Text[100];
+      CompanyAddr@1021 : ARRAY [8] OF Text[100];
       ReturnOrderNoText@1039 : Text[80];
       SalesPersonText@1022 : Text[30];
       VATNoText@1023 : Text[80];
@@ -906,6 +908,7 @@
       HomePageCaptionLbl@1149328 : TextConst 'DEU=Homepage;ENU=Home Page';
       DocumentDateCaptionLbl@1147925 : TextConst 'DEU=Belegdatum;ENU=Document Date';
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
@@ -929,6 +932,7 @@
       EXIT(STRSUBSTNO(Caption,CopyText));
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewNoOfCopies@1002 : Integer;NewShowInternalInfo@1000 : Boolean;NewLogInteraction@1001 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -974,6 +978,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterGetRecordSalesCrMemoHeader@2(VAR SalesCrMemoHeader@1000 : Record 114);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@6();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@3(VAR SalesCrMemoHeader@1000 : Record 114);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -141,13 +141,18 @@
 
     [External]
     PROCEDURE ShowDocument@2();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       COMMIT;
       IF ToPurchHeader.FIND THEN
-        IF CONFIRM(Text001,TRUE,ToPurchHeader."Document Type",ToPurchHeader."No.") THEN
+        IF ConfirmManagement.ConfirmProcessUI(
+             STRSUBSTNO(Text001,ToPurchHeader."Document Type",ToPurchHeader."No."),TRUE)
+        THEN
           CopyDocMgt.ShowPurchDoc(ToPurchHeader);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewFromDocType@1002 : Option;NewToDocType@1000 : Option;NewToDocType2@1001 : Option);
     BEGIN
       FromDocType := NewFromDocType;

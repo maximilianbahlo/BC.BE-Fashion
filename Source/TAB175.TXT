@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                                    CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 15  ;   ;Insert Rec. Lines On Quotes;Option ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Wiederkehrende Einkaufszeilen in Angebote einfügen;
@@ -191,6 +191,7 @@
       EXIT(10000);
     END;
 
+    [External]
     PROCEDURE SetFilterByAutomaticAndAlwaysAskCodes@8(PurchaseHeader@1000 : Record 38);
     BEGIN
       CASE PurchaseHeader."Document Type" OF
@@ -205,6 +206,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsInsertRecurringLinesOnDocumentAutomatic@9(PurchaseHeader@1000 : Record 38) : Boolean;
     BEGIN
       CASE PurchaseHeader."Document Type" OF
@@ -221,6 +223,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShouldAutoInsertRecurringLinesOnDocument@12(PurchaseHeader@1000 : Record 38) : Boolean;
     BEGIN
       CASE PurchaseHeader."Document Type" OF

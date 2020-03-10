@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,11 @@
       IntelligentCloudTok@1007 : TextConst '@@@={Locked};DEU=INTELLIGENT CLOUD;ENU=INTELLIGENT CLOUD';
       TestabilityIntelligentCloud@1008 : Boolean;
       LocalTok@1009 : TextConst '@@@={Locked};DEU=LOCAL;ENU=LOCAL';
+      TestabilitySandbox@1014 : Boolean;
+      IsSaas@1010 : Boolean;
+      IsSaasInitialized@1011 : Boolean;
+      IsSandbox@1012 : Boolean;
+      IsSandboxInitialized@1013 : Boolean;
 
     [External]
     PROCEDURE AddUserToUserGroup@77(UserSecurityID@1001 : GUID;UserGroupCode@1000 : Code[20];Company@1002 : Text[30]);
@@ -50,6 +55,7 @@
       EXIT(AddUserToDefaultUserGroupsForCompany(UserSecurityID,COMPANYNAME));
     END;
 
+    [External]
     PROCEDURE AddUserToDefaultUserGroupsForCompany@29(UserSecurityID@1001 : GUID;Company@1002 : Text[30]) UserGroupsAdded : Boolean;
     VAR
       UserPlan@1000 : Record 9005;
@@ -122,6 +128,7 @@
       EXIT(OfficePortalUserAdministrationUrlTxt);
     END;
 
+    [External]
     PROCEDURE SetTestabilityPreview@21(EnablePreviewForTest@1000 : Boolean);
     BEGIN
       TestabilityPreview := EnablePreviewForTest;
@@ -141,13 +148,24 @@
     PROCEDURE IsSandboxConfiguration@19() : Boolean;
     VAR
       TenantManagementHelper@1002 : Codeunit 417;
-      IsSandbox@1001 : Boolean;
     BEGIN
-      IsSandbox := TenantManagementHelper.IsSandbox;
+      IF TestabilitySandbox THEN
+        EXIT(TRUE);
+
+      IF NOT IsSandboxInitialized THEN BEGIN
+        IsSandbox := TenantManagementHelper.IsSandbox;
+        IsSandboxInitialized := TRUE;
+      END;
       EXIT(IsSandbox);
     END;
 
-    [Internal]
+    [External]
+    PROCEDURE SetTestabilitySandbox@41(EnableSandboxForTest@1000 : Boolean);
+    BEGIN
+      TestabilitySandbox := EnableSandboxForTest;
+    END;
+
+    [External]
     PROCEDURE SetTestabilitySoftwareAsAService@18(EnableSoftwareAsAServiceForTest@1000 : Boolean);
     BEGIN
       TestabilitySoftwareAsAService := EnableSoftwareAsAServiceForTest;
@@ -161,7 +179,12 @@
       IF TestabilitySoftwareAsAService THEN
         EXIT(TRUE);
 
-      EXIT(NOT MembershipEntitlement.ISEMPTY);
+      IF NOT IsSaasInitialized THEN BEGIN
+        IsSaas := NOT MembershipEntitlement.ISEMPTY;
+        IsSaasInitialized := TRUE;
+      END;
+
+      EXIT(IsSaas);
     END;
 
     [External]
@@ -262,6 +285,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsSuper@20(UserSID@1000 : GUID) : Boolean;
     VAR
       AccessControl@1001 : Record 2000000053;
@@ -389,19 +413,26 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetDefaultProfileID@6(UserSecurityID@1000 : GUID;VAR Profile@1002 : Record 2000000178);
     VAR
       UserPlan@1001 : Record 9005;
       Plan@1003 : Record 9004;
       ConfPersonalizationMgt@1005 : Codeunit 9170;
+      IdentityManagement@1007 : Codeunit 9801;
     BEGIN
       UserPlan.SETRANGE("User Security ID",UserSecurityID);
-      IF UserPlan.FINDFIRST THEN
-        IF Plan.GET(UserPlan."Plan ID") THEN BEGIN
-          Profile.SETRANGE("Role Center ID",Plan."Role Center ID");
-          IF Profile.FINDFIRST THEN
-            EXIT;
-        END;
+      IF UserPlan.FINDSET THEN
+        REPEAT
+          IF Plan.GET(UserPlan."Plan ID") THEN
+            // Get profile only if (it's invoice client and plan is invoice) or (NOT invoice client and plan NOT plan is invoice)
+            // That's because there can be 2 plans; One Invoice-plan only to be used by Invoice-app, and One BC-plan only for BC-client.
+            IF NOT (IdentityManagement.IsInvAppId XOR (STRPOS(Plan.Name,'INVOIC') > 0)) THEN BEGIN
+              Profile.SETRANGE("Role Center ID",Plan."Role Center ID");
+              IF Profile.FINDFIRST THEN
+                EXIT;
+            END;
+        UNTIL UserPlan.NEXT = 0;
 
       Profile.RESET;
       Profile.SETRANGE("Default Role Center",TRUE);
@@ -418,6 +449,7 @@
         EXIT;
     END;
 
+    [External]
     PROCEDURE CanCurrentUserManagePlansAndGroups@30() : Boolean;
     VAR
       UserPlan@1000 : Record 9005;
@@ -496,6 +528,7 @@
       ERROR(SUPERPermissionErr);
     END;
 
+    [External]
     PROCEDURE CanManageUsersOnTenant@31(UserSID@1000 : GUID) : Boolean;
     VAR
       AccessControl@1001 : Record 2000000053;
@@ -519,8 +552,8 @@
       UserPlan@1001 : Record 9005;
     BEGIN
       UserPlan.SETRANGE("User Security ID",SecurityID);
-      IF UserPlan.FINDFIRST THEN
-        EXIT((UserPlan."Plan ID" = Plan.GetInternalAdminPlanId) OR (UserPlan."Plan ID" = Plan.GetDelegatedAdminPlanId));
+      UserPlan.SETFILTER("Plan ID",'%1|%2',Plan.GetInternalAdminPlanId,Plan.GetDelegatedAdminPlanId);
+      EXIT(NOT UserPlan.ISEMPTY);
     END;
 
     [External]
@@ -657,7 +690,7 @@
         AddPermissionSetToUser(UserSecurityID,IntelligentCloudTok,CompanyName);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetTestabilityIntelligentCloud@37(EnableIntelligentCloudForTest@1000 : Boolean);
     BEGIN
       TestabilityIntelligentCloud := EnableIntelligentCloudForTest;

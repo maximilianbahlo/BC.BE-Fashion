@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -206,6 +206,7 @@
 
     LOCAL PROCEDURE HandleDocument@6();
     VAR
+      ConfirmManagement@1007 : Codeunit 27;
       TaxonomyNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       TaxonomyNodeList@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       NoOfNodes@1004 : Integer;
@@ -224,7 +225,7 @@
         XBRLTaxonomy.MODIFY;
       END ELSE
         IF XBRLTaxonomy."xmlns:xbrli" <> XBRLSchema."xmlns:xbrli" THEN
-          IF NOT CONFIRM(
+          IF NOT ConfirmManagement.ConfirmProcess(
                STRSUBSTNO(
                  Text017,XBRLSchema.TABLECAPTION,XBRLSchema.Description,
                  XBRLTaxonomy.TABLECAPTION,XBRLSchema."XBRL Taxonomy Name"),FALSE)
@@ -505,6 +506,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE ImportLabels@2(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -624,6 +626,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE ImportPresentation@4(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -774,6 +777,7 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ImportCalculation@5(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -923,6 +927,7 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ImportReference@8(VAR XBRLLinkbase@1000 : Record 400);
     VAR
       XBRLTaxonomyLine@1003 : Record 395;
@@ -1156,6 +1161,7 @@
       EXIT(Prefix);
     END;
 
+    [Internal]
     PROCEDURE ReadNamespaceFromSchema@13(VAR SchemaLocation@1003 : Text) : Text[1024];
     VAR
       TempBlob@1006 : Record 99008535;

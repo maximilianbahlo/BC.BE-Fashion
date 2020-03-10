@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,14 +19,10 @@
              EnableReceiveFromOCR := WaitingToReceiveFromOCR;
            END;
 
-    OnOpenPage=VAR
-                 FileManagement@1000 : Codeunit 419;
-               BEGIN
-                 IF FileManagement.CanRunDotNetOnClient THEN BEGIN
-                   HasCamera := CameraProvider.IsAvailable;
-                   IF HasCamera THEN
-                     CameraProvider := CameraProvider.Create;
-                 END;
+    OnOpenPage=BEGIN
+                 HasCamera := CameraProvider.IsAvailable;
+                 IF HasCamera THEN
+                   CameraProvider := CameraProvider.Create;
 
                  UpdateOCRSetupVisibility;
                END;
@@ -253,7 +249,7 @@
                       PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
                                  IF NOT HasCamera THEN
                                    EXIT;
@@ -507,7 +503,7 @@
                       PromotedCategory=Category6;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
-                                 ShowNAVRecord;
+                                 ShowRecord;
                                END;
                                 }
       { 5       ;2   ;Action    ;
@@ -789,7 +785,7 @@
                 SourceExpr=RecordLinkTxt;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
-                              ShowNAVRecord;
+                              ShowRecord;
                               CurrPage.UPDATE;
                             END;
                              }
@@ -1082,10 +1078,12 @@
                 ShowFilter=No }
 
     { 38  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 39  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -1095,8 +1093,8 @@
     VAR
       IncomingDocumentsSetup@1000 : Record 131;
       AutomaticProcessingQst@1004 : TextConst '@@@=%1 is Data Exchange Type;DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Dokumente wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
-      ClientTypeManagement@1025 : Codeunit 4;
-      CameraProvider@1005 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      ClientTypeManagement@1025 : Codeunit 4030;
+      CameraProvider@1005 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1001 : Boolean;
       URL@1003 : Text;
       AttachmentFileName@1008 : Text;
@@ -1167,7 +1165,7 @@
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
       UpdateOCRSetupVisibility;
       AutomaticCreationActionsAreEnabled := "Data Exchange Type" <> '';
-      RecordLinkExists := GetNAVRecord(RelatedRecord);
+      RecordLinkExists := GetRecord(RelatedRecord);
       CanBeSentToOCR := VerifyCanBeSentToOCR;
       ReplaceMainAttachmentEnabled := CanReplaceMainAttachment;
     END;

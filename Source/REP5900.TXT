@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -377,7 +377,8 @@
                DataItemTable=Table5902;
                DataItemTableView=SORTING(Document Type,Document No.,Line No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Amt,GrossAmt);
+                               CLEAR(Amt);
+                               CLEAR(GrossAmt);
 
                                TotalAmt := 0;
                                TotalGrossAmt := 0;
@@ -640,9 +641,9 @@
       ShowInternalInfo@1013 : Boolean;
       Continue@1012 : Boolean;
       ShowShippingAddr@1018 : Boolean;
-      CustAddr@1007 : ARRAY [8] OF Text[50];
-      ShipToAddr@1019 : ARRAY [8] OF Text[50];
-      CompanyAddr@1006 : ARRAY [8] OF Text[50];
+      CustAddr@1007 : ARRAY [8] OF Text[100];
+      ShipToAddr@1019 : ARRAY [8] OF Text[100];
+      CompanyAddr@1006 : ARRAY [8] OF Text[100];
       CopyText@1010 : Text[30];
       DimText@1017 : Text[120];
       OldDimText@1016 : Text[120];
@@ -672,6 +673,7 @@
       LineDimensionsCaptionLbl@3801 : TextConst 'DEU=Zeilendimensionen;ENU=Line Dimensions';
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowInternalInfoFrom@1000 : Boolean;ShowQtyFrom@1001 : Option);
     BEGIN
       ShowInternalInfo := ShowInternalInfoFrom;

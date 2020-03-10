@@ -1,15 +1,15 @@
-﻿OBJECT Report 11 Sales VAT Adv. Not. Acc. Proof
+﻿OBJECT Report 11 G/L - VAT Reconciliation
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=USt.-Kontennachweis;
-               ENU=Sales VAT Adv. Not. Acc. Proof];
+    CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+               ENU=G/L - VAT Reconciliation];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
                   IF EndDateReq = 0D THEN
@@ -172,8 +172,8 @@
     { 1030;2   ;Column  ;CurrReport_PAGENOCaption;
                SourceExpr=CurrReport_PAGENOCaptionLbl }
 
-    { 1031;2   ;Column  ;Sales_VAT_Adv__Not__Acc__ProofCaption;
-               SourceExpr=Sales_VAT_Adv__Not__Acc__ProofCaptionLbl }
+    { 1031;2   ;Column  ;GL_VAT_ReconciliationCaption;
+               SourceExpr=GL_VAT_ReconciliationCaptionLbl }
 
     { 1032;2   ;Column  ;AmountCaption       ;
                SourceExpr=AmountCaptionLbl }
@@ -240,18 +240,27 @@
                                  END;
                                  VATEntry.SETRANGE("VAT Bus. Posting Group","VAT Statement Line"."VAT Bus. Posting Group");
                                  VATEntry.SETRANGE("VAT Prod. Posting Group","VAT Statement Line"."VAT Prod. Posting Group");
+                                 GLEntry.SETRANGE("VAT Bus. Posting Group","VAT Statement Line"."VAT Bus. Posting Group");
+                                 GLEntry.SETRANGE("VAT Prod. Posting Group","VAT Statement Line"."VAT Prod. Posting Group");
                                  IF (EndDateReq <> 0D) OR (StartDate <> 0D) THEN
-                                   IF PeriodSelection = PeriodSelection::"Before and Within Period" THEN
-                                     VATEntry.SETRANGE("Posting Date",0D,EndDate)
-                                   ELSE
+                                   IF PeriodSelection = PeriodSelection::"Before and Within Period" THEN BEGIN
+                                     VATEntry.SETRANGE("Posting Date",0D,EndDate);
+                                     GLEntry.SETRANGE("Posting Date",0D,EndDate);
+                                   END ELSE BEGIN
                                      VATEntry.SETRANGE("Posting Date",StartDate,EndDate);
+                                     GLEntry.SETRANGE("Posting Date",StartDate,EndDate);
+                                   END;
                                  VATEntry.SETRANGE(Reversed,FALSE);
+                                 GLEntry.SETRANGE(Reversed,FALSE);
                                END;
 
                                Identifier := Identifier + 1;
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  TempVATEntryTable@1000 : TEMPORARY Record 254;
+                                BEGIN
+                                  CLEAR(TempVATEntryTable);
                                   IF "VAT Statement Line".Type = "VAT Statement Line".Type::"Account Totaling" THEN BEGIN
                                     CALCFIELDS("Net Change","Additional-Currency Net Change","VAT Amt.");
                                     Amount1 := ConditionalAdd("Net Change","Additional-Currency Net Change");
@@ -262,30 +271,34 @@
                                       CurrReport.SKIP;
                                     REPEAT
                                       GLEntryVATEntryLink.SETRANGE("G/L Entry No.",GLEntry."Entry No.");
-                                      IF NOT GLEntryVATEntryLink.FINDSET THEN
-                                        CurrReport.SKIP;
-                                      REPEAT
-                                        VATEntry.SETRANGE("Entry No.",GLEntryVATEntryLink."VAT Entry No.");
-                                        IF VATEntry.ISEMPTY THEN
-                                          CurrReport.SKIP;
-
-                                        CASE "VAT Statement Line"."Amount Type" OF
-                                          "VAT Statement Line"."Amount Type"::Amount,"VAT Statement Line"."Amount Type"::Base:
-                                            BEGIN
-                                              VATEntry.CALCSUMS(Base,"Additional-Currency Base",Amount,"Additional-Currency Amount");
-                                              Amount1 := ConditionalAdd(VATEntry.Base,VATEntry."Additional-Currency Base");
-                                              VAT := ConditionalAdd(VATEntry.Amount,VATEntry."Additional-Currency Amount");
-                                            END;
-                                          "VAT Statement Line"."Amount Type"::"Unrealized Amount","VAT Statement Line"."Amount Type"::"Unrealized Base":
-                                            BEGIN
-                                              VATEntry.CALCSUMS(
-                                                "Unrealized Base","Add.-Currency Unrealized Base","Unrealized Amount","Add.-Currency Unrealized Amt.");
-                                              Amount1 := ConditionalAdd(VATEntry."Unrealized Base",VATEntry."Add.-Currency Unrealized Base");
-                                              VAT := ConditionalAdd(VATEntry."Unrealized Amount",VATEntry."Add.-Currency Unrealized Amt.");
-                                            END;
-                                        END;
-                                      UNTIL GLEntryVATEntryLink.NEXT = 0;
+                                      IF GLEntryVATEntryLink.FINDSET THEN
+                                        REPEAT
+                                          VATEntry.SETRANGE("Entry No.",GLEntryVATEntryLink."VAT Entry No.");
+                                          IF VATEntry.FINDFIRST THEN BEGIN
+                                            TempVATEntryTable.TRANSFERFIELDS(VATEntry);
+                                            TempVATEntryTable.INSERT;
+                                          END;
+                                        UNTIL GLEntryVATEntryLink.NEXT = 0;
                                     UNTIL GLEntry.NEXT = 0;
+
+                                    IF TempVATEntryTable.ISEMPTY THEN
+                                      CurrReport.SKIP;
+
+                                    CASE "VAT Statement Line"."Amount Type" OF
+                                      "VAT Statement Line"."Amount Type"::Amount,"VAT Statement Line"."Amount Type"::Base:
+                                        BEGIN
+                                          TempVATEntryTable.CALCSUMS(Base,"Additional-Currency Base",Amount,"Additional-Currency Amount");
+                                          Amount1 := ConditionalAdd(TempVATEntryTable.Base,TempVATEntryTable."Additional-Currency Base");
+                                          VAT := ConditionalAdd(TempVATEntryTable.Amount,TempVATEntryTable."Additional-Currency Amount");
+                                        END;
+                                      "VAT Statement Line"."Amount Type"::"Unrealized Amount","VAT Statement Line"."Amount Type"::"Unrealized Base":
+                                        BEGIN
+                                          TempVATEntryTable.CALCSUMS(
+                                            "Unrealized Base","Add.-Currency Unrealized Base","Unrealized Amount","Add.-Currency Unrealized Amt.");
+                                          Amount1 := ConditionalAdd(TempVATEntryTable."Unrealized Base",TempVATEntryTable."Add.-Currency Unrealized Base");
+                                          VAT := ConditionalAdd(TempVATEntryTable."Unrealized Amount",TempVATEntryTable."Add.-Currency Unrealized Amt.");
+                                        END;
+                                    END;
                                   END;
 
                                   TotalAmount := TotalAmount + Amount1;
@@ -483,7 +496,7 @@
       VAT_Statement_Name__NameCaptionLbl@1108 : TextConst 'DEU=MwSt.-Abrechnungsname;ENU=VAT Statement Name';
       VAT_Statement_Name___Statement_Template_Name_CaptionLbl@1109 : TextConst 'DEU=MwSt.-Abrechnungsvorlage;ENU=VAT Statement Template';
       CurrReport_PAGENOCaptionLbl@1110 : TextConst 'DEU=Seite;ENU=Page';
-      Sales_VAT_Adv__Not__Acc__ProofCaptionLbl@1111 : TextConst 'DEU=USt.-Kontennachweis;ENU=Sales VAT Adv. Not. Acc. Proof';
+      GL_VAT_ReconciliationCaptionLbl@1111 : TextConst 'DEU=FIBU - MwSt.-Abstimmung;ENU=G/L - VAT Reconciliation';
       AmountCaptionLbl@1112 : TextConst 'DEU=Betrag;ENU=Amount';
       VATCaptionLbl@1113 : TextConst 'DEU=MwSt.;ENU=VAT';
       Account_No_CaptionLbl@1114 : TextConst 'DEU=Kontonummer;ENU=Account No.';
@@ -492,6 +505,7 @@
       Grand_TotalCaptionLbl@1117 : TextConst 'DEU=Gesamtsumme;ENU=Grand Total';
       TotalCaptionLbl@1118 : TextConst 'DEU=Gesamtbetrag;ENU=Total';
 
+    [External]
     PROCEDURE ConditionalAdd@1119(AmountToAdd@1120 : Decimal;AddCurrAmountToAdd@1121 : Decimal) : Decimal;
     BEGIN
       IF UseAmtsInAddCurr THEN
@@ -500,6 +514,7 @@
       EXIT(AmountToAdd);
     END;
 
+    [External]
     PROCEDURE ExchangeAmtLCYtoFCY@1122(Amount@1123 : Decimal) : Decimal;
     BEGIN
       IF NOT UseAmtsInAddCurr THEN
@@ -630,8 +645,8 @@
         <Field Name="CurrReport_PAGENOCaption">
           <DataField>CurrReport_PAGENOCaption</DataField>
         </Field>
-        <Field Name="Sales_VAT_Adv__Not__Acc__ProofCaption">
-          <DataField>Sales_VAT_Adv__Not__Acc__ProofCaption</DataField>
+        <Field Name="GL_VAT_ReconciliationCaption">
+          <DataField>GL_VAT_ReconciliationCaption</DataField>
         </Field>
         <Field Name="AmountCaption">
           <DataField>AmountCaption</DataField>
@@ -1089,13 +1104,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Sales_VAT_Adv__Not__Acc__ProofCaption">
+                        <Textbox Name="GL_VAT_ReconciliationCaption">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Sales_VAT_Adv__Not__Acc__ProofCaption.Value</Value>
+                                  <Value>=Fields!GL_VAT_ReconciliationCaption.Value</Value>
                                   <Style>
                                     <Color>#ff0000</Color>
                                   </Style>
@@ -3644,13 +3659,13 @@
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="Sales_VAT_Adv__Not__Acc__ProofCaption1">
+            <Textbox Name="GL_VAT_ReconciliationCaption1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=ReportItems!Sales_VAT_Adv__Not__Acc__ProofCaption.Value</Value>
+                      <Value>=ReportItems!GL_VAT_ReconciliationCaption.Value</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <FontWeight>Bold</FontWeight>

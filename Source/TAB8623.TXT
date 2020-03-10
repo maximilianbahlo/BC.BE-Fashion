@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,10 @@
                ConfigMediaBuffer@1002 : Record 8630;
                TenantConfigPackageFile@1003 : Record 5433;
              BEGIN
+               ConfigPackageTable.DeletePackageDataForPackage(Code,0);
+               ConfigPackageTable.DeleteRelatedTables(Code,0);
                ConfigPackageTable.SETRANGE("Package Code",Code);
-               ConfigPackageTable.DELETEALL(TRUE);
+               ConfigPackageTable.DELETEALL;
 
                ConfigMediaBuffer.SETRANGE("Package Code",Code);
                ConfigMediaBuffer.DELETEALL;
@@ -24,10 +26,9 @@
                ConfigLine.MODIFYALL("Package Code",'');
 
                TenantConfigPackageFile.SETRANGE(Code,Code);
-               TenantConfigPackageFile.DELETEALL(TRUE);
+               TenantConfigPackageFile.DELETEALL;
              END;
 
-    ReplicateData=No;
     CaptionML=[DEU=Paket konfigurieren;
                ENU=Config. Package];
     LookupPageID=Page8615;
@@ -97,6 +98,17 @@
   }
   CODE
   {
+
+    PROCEDURE ShowErrors@1();
+    VAR
+      ConfigPackageError@1000 : Record 8617;
+    BEGIN
+      ConfigPackageError.FILTERGROUP(2);
+      ConfigPackageError.SETRANGE("Package Code",Code);
+      ConfigPackageError.FILTERGROUP(0);
+      IF NOT ConfigPackageError.ISEMPTY THEN
+        PAGE.RUN(PAGE::"Config. Package Errors",ConfigPackageError);
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,8 +34,9 @@
                                  WHERE(Open=CONST(No));
                OnPreDataItem=VAR
                                GLSetup@1000 : Record 98;
+                               ConfirmManagement@1001 : Codeunit 27;
                              BEGIN
-                               IF NOT CONFIRM(Text000,FALSE) THEN
+                               IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
@@ -298,13 +299,7 @@
       NextRegNo@1000 : Integer;
     BEGIN
       IF GLReg.FIND('+') THEN;
-      GLReg.INIT;
-      GLReg."No." := GLReg."No." + 1;
-      GLReg."Creation Date" := TODAY;
-      GLReg."Source Code" := SourceCodeSetup."Compress Vend. Ledger";
-      GLReg."User ID" := USERID;
-      GLReg."From Entry No." := LastEntryNo + 1;
-
+      GLReg.Initialize(GLReg."No." + 1,LastEntryNo + 1,0,SourceCodeSetup."Compress Vend. Ledger",'','');
       IF DateComprReg.FINDLAST THEN
         NextRegNo := DateComprReg."No." + 1;
 
@@ -443,6 +438,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewVendLedgEntry@1000 : Record 25);
     BEGIN
       LastEntryNo := LastEntryNo + 1;
@@ -619,6 +615,7 @@
       RetainDimText := DimSelectionBuf.GetDimSelectionText(3,REPORT::"Date Compress Vendor Ledger",'');
     END;
 
+    [External]
     PROCEDURE InitializeRequest@15(StartingDate@1000 : Date;EndingDate@1001 : Date;PeriodLength@1002 : Option;Description@1004 : Text[50];RetainDocumentNo@1005 : Boolean;RetainBuyfromVendorNo@1006 : Boolean;RetainPurchaserCode@1007 : Boolean;RetainDimensionText@1003 : Text[250]);
     BEGIN
       InitializeParameter;

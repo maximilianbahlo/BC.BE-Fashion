@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                    CaptionML=[DEU=Datenexport - Datens.-Typcode;
                                                               ENU=Data Exp. Rec. Type Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;From Table No.      ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+    { 3   ;   ;From Table No.      ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Von Tabellennr.;
                                                               ENU=From Table No.];
                                                    NotBlank=Yes;
@@ -81,7 +81,7 @@
                                                    CaptionML=[DEU=Von Feldname;
                                                               ENU=From Field Name];
                                                    Editable=No }
-    { 7   ;   ;To Table No.        ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+    { 7   ;   ;To Table No.        ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Zu Tabellennr.;
                                                               ENU=To Table No.];
                                                    NotBlank=Yes;

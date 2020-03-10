@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -25,10 +25,6 @@
     { 8129;    ;DataItem;                    ;
                DataItemTable=Table27;
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(JobBuffer."Amount 2",JobBuffer."Amount 3");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   JobBuffer2.ReportItemJob(Item,Job,JobBuffer);
                                 END;
@@ -99,10 +95,6 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(JobBuffer."Amount 2",JobBuffer."Amount 3");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN BEGIN
                                     IF NOT JobBuffer.FIND('-') THEN

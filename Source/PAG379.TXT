@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,8 @@
     SourceTable=Table273;
     SourceTableView=WHERE(Statement Type=CONST(Bank Reconciliation));
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Abgleich;
-                                ENU=New,Process,Report,Bank,Matching];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Abgleich,Buchen;
+                                ENU=New,Process,Report,Bank,Matching,Posting];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -43,7 +43,7 @@
       { 16      ;2   ;Action    ;
                       Name=SuggestLines;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Vorschlagszeilen;
+                      CaptionML=[DEU=Zeilen vorschlagen;
                                  ENU=Suggest Lines];
                       ToolTipML=[DEU=Erstellen Sie Vorschläge für Bankposten und geben Sie sie automatisch ein.;
                                  ENU=Create bank account ledger entries suggestions and enter them automatically.];
@@ -211,7 +211,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 9       ;2   ;Action    ;
                       Name=PostAndPrint;
                       ShortCutKey=Shift+F9;
@@ -224,7 +224,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
     }
   }
   CONTROLS
@@ -310,11 +310,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

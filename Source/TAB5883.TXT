@@ -1,0 +1,74 @@
+﻿OBJECT Table 5883 Phys. Invt. Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Posted Order"] THEN
+                 TESTFIELD("Recording No.",0);
+             END;
+
+    CaptionML=[DEU=Inventurbemerkungszeile;
+               ENU=Phys. Invt. Comment Line];
+    LookupPageID=Page5892;
+    DrillDownPageID=Page5892;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegtyp;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Auftrag,Erfassung,Geb. Auftrag,Geb. Erfassung;
+                                                                    ENU=Order,Recording,Posted Order,Posted Recording];
+                                                   OptionString=Order,Recording,Posted Order,Posted Recording }
+    { 2   ;   ;Order No.           ;Code20        ;TableRelation=IF (Document Type=CONST(Order)) "Phys. Invt. Order Header"
+                                                                 ELSE IF (Document Type=CONST(Recording)) "Phys. Invt. Record Header"."Order No."
+                                                                 ELSE IF (Document Type=CONST(Posted Order)) "Pstd. Phys. Invt. Order Hdr"
+                                                                 ELSE IF (Document Type=CONST(Posted Recording)) "Pstd. Phys. Invt. Record Hdr"."Order No.";
+                                                   CaptionML=[DEU=Auftrags-/Bestellnr.;
+                                                              ENU=Order No.] }
+    { 3   ;   ;Recording No.       ;Integer       ;TableRelation=IF (Document Type=CONST(Recording)) "Phys. Invt. Record Header"."Recording No." WHERE (Order No.=FIELD(Order No.))
+                                                                 ELSE IF (Document Type=CONST(Posted Recording)) "Pstd. Phys. Invt. Record Hdr"."Recording No." WHERE (Order No.=FIELD(Order No.));
+                                                   CaptionML=[DEU=Erfassungsnr.;
+                                                              ENU=Recording No.] }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Line No.] }
+    { 10  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 11  ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 12  ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;Document Type,Order No.,Recording No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE SetUpNewLine@1();
+    VAR
+      PhysInvtCommentLine@1000 : Record 5883;
+    BEGIN
+      PhysInvtCommentLine.SETRANGE("Document Type","Document Type");
+      PhysInvtCommentLine.SETRANGE("Order No.","Order No.");
+      PhysInvtCommentLine.SETRANGE("Recording No.","Recording No.");
+      IF NOT PhysInvtCommentLine.FINDFIRST THEN
+        Date := WORKDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

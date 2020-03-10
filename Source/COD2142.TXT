@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetDefaultVATBusinessPostingGroup@5() : Code[20];
     VAR
       O365SalesInitialSetup@1001 : Record 2110;
@@ -36,6 +37,7 @@
       EXIT(VATBusinessPostingGroup.Code);
     END;
 
+    [External]
     PROCEDURE GetDefaultVATProdPostingGroup@4() : Code[20];
     VAR
       O365SalesInitialSetup@1001 : Record 2110;
@@ -57,6 +59,7 @@
       EXIT(VATProductPostingGroup.Code);
     END;
 
+    [External]
     PROCEDURE SetDefaultVATProdPostingGroup@45(VATProdPostingGroupCode@1005 : Code[20]);
     VAR
       O365SalesInitialSetup@1001 : Record 2110;
@@ -70,6 +73,7 @@
         DATABASE::Item,DummyItem.FIELDNO("VAT Prod. Posting Group"),VATProdPostingGroupCode);
     END;
 
+    [External]
     PROCEDURE GetDefaultBaseUnitOfMeasure@3() : Code[10];
     VAR
       O365SalesInitialSetup@1001 : Record 2110;

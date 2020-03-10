@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -116,18 +116,19 @@
   CODE
   {
     VAR
-      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       CameraAvailable@1002 : Boolean;
       OverrideImageQst@1007 : TextConst 'DEU=Das vorhandene Bild wird ersetzt. Möchten Sie fortfahren?;ENU=The existing picture will be replaced. Do you want to continue?';
       DeleteImageQst@1003 : TextConst 'DEU=Möchten Sie das Bild wirklich löschen?;ENU=Are you sure you want to delete the picture?';
       SelectPictureTxt@1001 : TextConst 'DEU=Ein Bild zum Hochladen auswählen;ENU=Select a picture to upload';
       DeleteExportEnabled@1005 : Boolean;
       HideActions@1008 : Boolean;
+      MustSpecifyDescriptionErr@1004 : TextConst 'DEU=Sie müssen dem Artikel eine Beschreibung hinzufügen, bevor Sie ein Bild importieren können.;ENU=You must add a description to the item before you can import a picture.';
 
     [External]
     PROCEDURE TakeNewPicture@2();
     VAR
-      CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+      CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
     BEGIN
       FIND;
       TESTFIELD("No.");
@@ -141,6 +142,7 @@
       CameraProvider.RequestPictureAsync(CameraOptions);
     END;
 
+    [Internal]
     PROCEDURE ImportFromDevice@4();
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -149,7 +151,8 @@
     BEGIN
       FIND;
       TESTFIELD("No.");
-      TESTFIELD(Description);
+      IF Description = '' THEN
+        ERROR(MustSpecifyDescriptionErr);
 
       IF Picture.COUNT > 0 THEN
         IF NOT CONFIRM(OverrideImageQst) THEN
@@ -185,6 +188,7 @@
       HideActions := TRUE;
     END;
 
+    [External]
     PROCEDURE DeleteItemPicture@5();
     BEGIN
       TESTFIELD("No.");

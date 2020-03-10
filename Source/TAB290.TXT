@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -172,6 +172,7 @@
         "VAT Difference" += VATAmountLine."VAT Difference";
         "VAT Amount" := "Amount Including VAT" - "VAT Base";
         "Calculated VAT Amount" += VATAmountLine."Calculated VAT Amount";
+        OnInsertLineOnBeforeModify(Rec,VATAmountLine);
         MODIFY;
       END ELSE BEGIN
         "VAT Amount" := "Amount Including VAT" - "VAT Base";
@@ -412,6 +413,7 @@
           Currency."Amount Rounding Precision",Currency.VATRoundingDirection));
     END;
 
+    [External]
     PROCEDURE CalcLineAmount@156() : Decimal;
     BEGIN
       EXIT("Line Amount" - "Invoice Discount Amount");
@@ -637,6 +639,8 @@
       "Calculated VAT Amount" :=
         PurchInvLine."Amount Including VAT" - PurchInvLine.Amount - PurchInvLine."VAT Difference";
       "VAT Difference" := PurchInvLine."VAT Difference";
+
+      OnAfterCopyFromPurchInvLine(Rec,PurchInvLine);
     END;
 
     [External]
@@ -658,6 +662,8 @@
       "Calculated VAT Amount" :=
         PurchCrMemoLine."Amount Including VAT" - PurchCrMemoLine.Amount - PurchCrMemoLine."VAT Difference";
       "VAT Difference" := PurchCrMemoLine."VAT Difference";
+
+      OnAfterCopyFromPurchCrMemoLine(Rec,PurchCrMemoLine);
     END;
 
     [External]
@@ -678,6 +684,8 @@
       "Calculated VAT Amount" :=
         SalesInvLine."Amount Including VAT" - SalesInvLine.Amount - SalesInvLine."VAT Difference";
       "VAT Difference" := SalesInvLine."VAT Difference";
+
+      OnAfterCopyFromSalesInvLine(Rec,SalesInvLine);
     END;
 
     [External]
@@ -697,6 +705,8 @@
       Quantity := SalesCrMemoLine."Quantity (Base)";
       "Calculated VAT Amount" := SalesCrMemoLine."Amount Including VAT" - SalesCrMemoLine.Amount - SalesCrMemoLine."VAT Difference";
       "VAT Difference" := SalesCrMemoLine."VAT Difference";
+
+      OnAfterCopyFromSalesCrMemoLine(Rec,SalesCrMemoLine);
     END;
 
     [External]
@@ -717,6 +727,8 @@
       "Calculated VAT Amount" :=
         ServInvLine."Amount Including VAT" - ServInvLine.Amount - ServInvLine."VAT Difference";
       "VAT Difference" := ServInvLine."VAT Difference";
+
+      OnAfterCopyFromServInvLine(Rec,ServInvLine);
     END;
 
     [External]
@@ -737,6 +749,43 @@
       "Calculated VAT Amount" :=
         ServCrMemoLine."Amount Including VAT" - ServCrMemoLine.Amount - ServCrMemoLine."VAT Difference";
       "VAT Difference" := ServCrMemoLine."VAT Difference";
+
+      OnAfterCopyFromServCrMemoLine(Rec,ServCrMemoLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromPurchInvLine@15(VAR VATAmountLine@1000 : Record 290;PurchInvLine@1001 : Record 123);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromPurchCrMemoLine@31(VAR VATAmountLine@1000 : Record 290;PurchCrMemoLine@1001 : Record 125);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromSalesInvLine@32(VAR VATAmountLine@1000 : Record 290;SalesInvoiceLine@1001 : Record 113);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromSalesCrMemoLine@33(VAR VATAmountLine@1000 : Record 290;SalesCrMemoLine@1001 : Record 115);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromServInvLine@34(VAR VATAmountLine@1000 : Record 290;ServiceInvoiceLine@1001 : Record 5993);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromServCrMemoLine@35(VAR VATAmountLine@1000 : Record 290;ServiceCrMemoLine@1001 : Record 5995);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertLineOnBeforeModify@36(VAR VATAmountLine@1000 : Record 290;FromVATAmountLine@1001 : Record 290);
+    BEGIN
     END;
 
     BEGIN

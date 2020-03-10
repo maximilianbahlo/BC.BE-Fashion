@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -108,7 +108,7 @@
                                                    CaptionML=[DEU=Abteilungscode;
                                                               ENU=Work Center Group Code];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Setup Time          ;Decimal       ;CaptionML=[DEU=Rüstzeit;
                                                               ENU=Setup Time];
@@ -308,6 +308,8 @@
       RtngHeader@1000 : Record 99000763;
       RtngVersion@1001 : Record 99000786;
     BEGIN
+      IF ISTEMPORARY THEN
+        EXIT;
       IF "Version Code" = '' THEN BEGIN
         RtngHeader.GET("Routing No.");
         IF RtngHeader.Status = RtngHeader.Status::Certified THEN

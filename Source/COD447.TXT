@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    OnRun=BEGIN
-            IF CONFIRM(Text001,FALSE) THEN BEGIN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN BEGIN
               RemoveOrphanedLink;
               MESSAGE(Text004,NoOfRemoved);
             END;
@@ -91,6 +93,12 @@
       RecRefTo.GETTABLE(ToRecord);
       RecRefTo.COPYLINKS(FromRecord);
       ResetNotifyOnLinks(RecRefTo);
+      OnAfterCopyLinks(FromRecord,ToRecord);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyLinks@1(FromRecord@1001 : Variant;ToRecord@1000 : Variant);
+    BEGIN
     END;
 
     BEGIN

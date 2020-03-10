@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,OPP12.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -76,6 +76,7 @@
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::"Fixed Asset",xRec."No.","No.");
                PurchaseLine.RenameNo(PurchaseLine.Type::"Fixed Asset",xRec."No.","No.");
+               DimMgt.RenameDefaultDim(DATABASE::"Fixed Asset",xRec."No.","No.");
 
                "Last Date Modified" := TODAY;
              END;
@@ -98,7 +99,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Description         ;Text50        ;OnValidate=VAR
+    { 2   ;   ;Description         ;Text100       ;OnValidate=VAR
                                                                 FADeprBook@1000 : Record 5612;
                                                               BEGIN
                                                                 IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
@@ -112,7 +113,7 @@
 
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 3   ;   ;Search Description  ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Description] }
     { 4   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -215,7 +216,9 @@
                                                    Editable=No }
     { 21  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
-    { 22  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 22  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 23  ;   ;Maintenance Vendor No.;Code20      ;TableRelation=Vendor;
@@ -253,14 +256,6 @@
     { 11103;  ;Prem. Depr. Amount  ;Decimal       ;CaptionML=[DEU=Vorz.-Abschr.-Betrag;
                                                               ENU=Prem. Depr. Amount];
                                                    Editable=No }
-    { 5483220;;With Quantity       ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bestandsführung;
-                                                              ENU=With Quantity];
-                                                   Description=FA }
-    { 5483221;;Inserted by FAT     ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Eingefügt durch Anlagenvorlage;
-                                                              ENU=Inserted by FA Template];
-                                                   Description=FA }
   }
   KEYS
   {
@@ -296,8 +291,8 @@
       DimMgt@1011 : Codeunit 408;
       UnexpctedSubclassErr@1006 : TextConst 'DEU=Diese Anlagensachgruppe gehört zu einer anderen Anlagenklasse.;ENU=This fixed asset subclass belongs to a different fixed asset class.';
       DontAskAgainActionTxt@1018 : TextConst 'DEU=Meldung nicht mehr anzeigen;ENU=Don''t ask again';
-      NotificationNameTxt@1016 : TextConst '@@@={Locked};DEU=Fixed Asset Acquisition Wizard;ENU=Fixed Asset Acquisition Wizard';
-      NotificationDescriptionTxt@1015 : TextConst '@@@={Locked};DEU=Notify when ready to acquire the fixed asset.;ENU=Notify when ready to acquire the fixed asset.';
+      NotificationNameTxt@1016 : TextConst 'DEU=Anlagenanschaffungs-Assistent;ENU=Fixed Asset Acquisition Wizard';
+      NotificationDescriptionTxt@1015 : TextConst 'DEU=Benachrichtigen, wenn neue Anlage erworben werden kann.;ENU=Notify when ready to acquire the fixed asset.';
       ReadyToAcquireMsg@1014 : TextConst 'DEU=Sie können die Anlage nun erwerben.;ENU=You are ready to acquire the fixed asset.';
       AcquireActionTxt@1013 : TextConst 'DEU=Erwerben;ENU=Acquire';
 
@@ -350,11 +345,13 @@
       END
     END;
 
+    [External]
     PROCEDURE GetNotificationID@4() : GUID;
     BEGIN
       EXIT('3d5c2f86-cfb9-4407-97c3-9df74c7696c9');
     END;
 
+    [External]
     PROCEDURE SetNotificationDefaultState@10();
     VAR
       MyNotifications@1000 : Record 1518;
@@ -369,6 +366,7 @@
       EXIT(MyNotifications.IsEnabled(GetNotificationID));
     END;
 
+    [External]
     PROCEDURE DontNotifyCurrentUserAgain@6();
     VAR
       MyNotifications@1000 : Record 1518;
@@ -377,6 +375,7 @@
         MyNotifications.InsertDefault(GetNotificationID,NotificationNameTxt,NotificationDescriptionTxt,FALSE);
     END;
 
+    [External]
     PROCEDURE RecallNotificationForCurrentUser@9();
     VAR
       NotificationLifecycleMgt@1000 : Codeunit 1511;
@@ -385,16 +384,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

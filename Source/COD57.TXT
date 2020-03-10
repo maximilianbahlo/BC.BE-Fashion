@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,26 +20,95 @@
       TotalAmountExclVATLbl@1000 : TextConst 'DEU=Gesamtbetrag ohne MwSt.;ENU=Total Excl. VAT';
       InvoiceDiscountAmountLbl@1004 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       RefreshMsgTxt@1005 : TextConst 'DEU=Summen oder Rabatte sind möglicherweise nicht auf dem aktuellen Stand. Klicken Sie zum Aktualisieren auf den Link.;ENU=Totals or discounts may not be up-to-date. Choose the link to update.';
+      SalesSetup@1014 : Record 311;
+      PurchasesPayablesSetup@1003 : Record 312;
       PreviousTotalSalesHeader@1006 : Record 36;
       PreviousTotalPurchaseHeader@1007 : Record 38;
+      SalesCalcDiscount@1012 : Codeunit 60;
+      PurchCalcDiscount@1015 : Codeunit 70;
       ForceTotalsRecalculation@1008 : Boolean;
       PreviousTotalSalesVATDifference@1009 : Decimal;
       PreviousTotalPurchVATDifference@1010 : Decimal;
       TotalLineAmountLbl@1011 : TextConst 'DEU=Zwischensumme;ENU=Subtotal';
+      SalesLinesExist@1013 : Boolean;
+      PurchaseLinesExist@1016 : Boolean;
+      TotalsUpToDate@1017 : Boolean;
+      NeedRefreshSalesLine@1018 : Boolean;
+      NeedRefreshPurchaseLine@1019 : Boolean;
 
     [External]
     PROCEDURE CalculateSalesPageTotals@51(VAR TotalSalesLine@1000 : Record 37;VAR VATAmount@1001 : Decimal;VAR SalesLine@1002 : Record 37);
     VAR
-      SalesHeader@1003 : Record 36;
+      TotalSalesLine2@1006 : Record 37;
     BEGIN
-      IF SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.") THEN
-        CalculateTotalSalesLineAndVATAmount(SalesHeader,VATAmount,TotalSalesLine);
+      TotalSalesLine2 := TotalSalesLine;
+      TotalSalesLine2.SETRANGE("Document Type",SalesLine."Document Type");
+      TotalSalesLine2.SETRANGE("Document No.",SalesLine."Document No.");
+      OnAfterSalesLineSetFilters(TotalSalesLine2,SalesLine);
+      TotalSalesLine2.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
+      VATAmount := TotalSalesLine2."Amount Including VAT" - TotalSalesLine2.Amount;
+      TotalSalesLine := TotalSalesLine2;
     END;
 
     [External]
     PROCEDURE CalculateSalesTotals@11(VAR TotalSalesLine@1000 : Record 37;VAR VATAmount@1001 : Decimal;VAR SalesLine@1002 : Record 37);
     BEGIN
       CalculateSalesPageTotals(TotalSalesLine,VATAmount,SalesLine);
+    END;
+
+    [External]
+    PROCEDURE CalculateSalesSubPageTotals@135(VAR TotalSalesHeader@1001 : Record 36;VAR TotalSalesLine@1000 : Record 37;VAR VATAmount@1003 : Decimal;VAR InvoiceDiscountAmount@1004 : Decimal;VAR InvoiceDiscountPct@1002 : Decimal);
+    VAR
+      SalesLine2@1005 : Record 37;
+      TotalSalesLine2@1006 : Record 37;
+    BEGIN
+      IF TotalsUpToDate THEN
+        EXIT;
+      TotalsUpToDate := TRUE;
+      NeedRefreshSalesLine := FALSE;
+
+      SalesSetup.GetRecordOnce;
+      TotalSalesLine2.COPY(TotalSalesLine);
+      TotalSalesLine2.RESET;
+      TotalSalesLine2.SETRANGE("Document Type",TotalSalesHeader."Document Type");
+      TotalSalesLine2.SETRANGE("Document No.",TotalSalesHeader."No.");
+
+      IF SalesSetup."Calc. Inv. Discount" AND (TotalSalesHeader."No." <> '') AND
+         (TotalSalesHeader."Customer Posting Group" <> '')
+      THEN BEGIN
+        TotalSalesHeader.CALCFIELDS("Recalculate Invoice Disc.");
+        IF TotalSalesHeader."Recalculate Invoice Disc." THEN
+          IF TotalSalesLine2.FINDFIRST THEN BEGIN
+            SalesCalcDiscount.CalculateInvoiceDiscountOnLine(TotalSalesLine2);
+            NeedRefreshSalesLine := TRUE;
+          END;
+      END;
+
+      TotalSalesLine2.CALCSUMS(Amount,"Amount Including VAT","Line Amount","Inv. Discount Amount");
+      VATAmount := TotalSalesLine2."Amount Including VAT" - TotalSalesLine2.Amount;
+      InvoiceDiscountAmount := TotalSalesLine2."Inv. Discount Amount";
+
+      IF (InvoiceDiscountAmount = 0) OR (TotalSalesLine2."Line Amount" = 0) THEN
+        InvoiceDiscountPct := 0
+      ELSE
+        WITH TotalSalesHeader DO
+          CASE "Invoice Discount Calculation" OF
+            "Invoice Discount Calculation"::"%":
+              InvoiceDiscountPct := "Invoice Discount Value";
+            "Invoice Discount Calculation"::None,
+            "Invoice Discount Calculation"::Amount:
+              BEGIN
+                SalesLine2.COPYFILTERS(TotalSalesLine2);
+                SalesLine2.SETRANGE("Allow Invoice Disc.",TRUE);
+                SalesLine2.CALCSUMS("Line Amount");
+                InvoiceDiscountPct := ROUND(InvoiceDiscountAmount / SalesLine2."Line Amount" * 100,0.00001);
+              END;
+          END;
+
+      OnAfterCalculateSalesSubPageTotals(
+        TotalSalesHeader,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct,TotalSalesLine2);
+
+      TotalSalesLine := TotalSalesLine2;
     END;
 
     [External]
@@ -143,6 +212,18 @@
         PurchaseHeader,TempPurchaseLine,0,TempTotalPurchaseLine,TempTotalPurchaseLineLCY,VATAmount,VATAmountText);
     END;
 
+    PROCEDURE RefreshSalesLine@64(VAR SalesLine@1000 : Record 37);
+    BEGIN
+      IF NeedRefreshSalesLine AND (SalesLine."Line No." <> 0) THEN
+        IF SalesLine.FIND THEN;
+    END;
+
+    PROCEDURE RefreshPurchaseLine@65(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+      IF NeedRefreshPurchaseLine AND (PurchaseLine."Line No." <> 0) THEN
+        IF PurchaseLine.FIND THEN;
+    END;
+
     [External]
     PROCEDURE SalesUpdateTotalsControls@12(CurrentSalesLine@1007 : Record 37;VAR TotalSalesHeader@1009 : Record 36;VAR TotalsSalesLine@1003 : Record 37;VAR RefreshMessageEnabled@1000 : Boolean;VAR ControlStyle@1001 : Text;VAR RefreshMessageText@1002 : Text;VAR InvDiscAmountEditable@1005 : Boolean;CurrPageEditable@1004 : Boolean;VAR VATAmount@1008 : Decimal);
     VAR
@@ -228,6 +309,8 @@
 
           SalesCalculateTotalsWithInvoiceRounding(TempSalesLine,VATAmount,TempTotalSalesLine);
         END;
+
+      OnAfterSalesRedistributeInvoiceDiscountAmounts(TempSalesLine,TempTotalSalesLine,VATAmount);
     END;
 
     [External]
@@ -242,6 +325,60 @@
       SalesRedistributeInvoiceDiscountAmounts(TempSalesLine,VATAmount,TempSalesLineTotal);
     END;
 
+    PROCEDURE SalesDocTotalsNotUpToDate@53();
+    BEGIN
+      TotalsUpToDate := FALSE;
+    END;
+
+    PROCEDURE SalesCheckIfDocumentChanged@50(VAR SalesLine@1001 : Record 37;VAR xSalesLine@1000 : Record 37);
+    BEGIN
+      IF (SalesLine."Document No." <> xSalesLine."Document No.") OR
+         (SalesLine."Sell-to Customer No." <> xSalesLine."Sell-to Customer No.") OR
+         (SalesLine."Bill-to Customer No." <> xSalesLine."Bill-to Customer No.") OR
+         (SalesLine.Amount <> xSalesLine.Amount) OR
+         (SalesLine."Amount Including VAT" <> xSalesLine."Amount Including VAT") OR
+         (SalesLine."Inv. Discount Amount" <> xSalesLine."Inv. Discount Amount") OR
+         (SalesLine."Currency Code" <> xSalesLine."Currency Code")
+      THEN
+        TotalsUpToDate := FALSE;
+    END;
+
+    PROCEDURE SalesCheckAndClearTotals@49(VAR SalesLine@1005 : Record 37;VAR xSalesLine@1006 : Record 37;VAR TotalSalesLine@1003 : Record 37;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1001 : Decimal;VAR InvoiceDiscountPct@1000 : Decimal);
+    BEGIN
+      SalesLine.FILTERGROUP(4);
+      IF SalesLine.GETFILTER("Document No.") <> '' THEN
+        IF SalesLine.GETRANGEMIN("Document No.") <> xSalesLine."Document No." THEN BEGIN
+          TotalsUpToDate := FALSE;
+          CLEAR(TotalSalesLine);
+          VATAmount := 0;
+          InvoiceDiscountAmount := 0;
+          InvoiceDiscountPct := 0;
+        END;
+      SalesLine.FILTERGROUP(0);
+    END;
+
+    PROCEDURE SalesDeltaUpdateTotals@54(VAR SalesLine@1007 : Record 37;VAR xSalesLine@1006 : Record 37;VAR TotalSalesLine@1004 : Record 37;VAR VATAmount@1003 : Decimal;VAR InvoiceDiscountAmount@1002 : Decimal;VAR InvoiceDiscountPct@1001 : Decimal);
+    VAR
+      InvDiscountBaseAmount@1000 : Decimal;
+    BEGIN
+      TotalSalesLine."Line Amount" += SalesLine."Line Amount" - xSalesLine."Line Amount";
+      TotalSalesLine."Amount Including VAT" += SalesLine."Amount Including VAT" - xSalesLine."Amount Including VAT";
+      TotalSalesLine.Amount += SalesLine.Amount - xSalesLine.Amount;
+      VATAmount := TotalSalesLine."Amount Including VAT" - TotalSalesLine.Amount;
+      IF SalesLine."Inv. Discount Amount" <> xSalesLine."Inv. Discount Amount" THEN BEGIN
+        IF (InvoiceDiscountPct > -0.01) AND (InvoiceDiscountPct < 0.01) THEN // To avoid decimal overflow later
+          InvDiscountBaseAmount := 0
+        ELSE
+          InvDiscountBaseAmount := InvoiceDiscountAmount / InvoiceDiscountPct * 100;
+        InvoiceDiscountAmount += SalesLine."Inv. Discount Amount" - xSalesLine."Inv. Discount Amount";
+        IF (InvoiceDiscountAmount = 0) OR (InvDiscountBaseAmount = 0) THEN
+          InvoiceDiscountPct := 0
+        ELSE
+          InvoiceDiscountPct := ROUND(100 * InvoiceDiscountAmount / InvDiscountBaseAmount,0.00001);
+      END;
+    END;
+
+    [External]
     PROCEDURE PurchaseUpdateTotalsControls@25(CurrentPurchaseLine@1007 : Record 39;VAR TotalPurchaseHeader@1009 : Record 38;VAR TotalsPurchaseLine@1003 : Record 39;VAR RefreshMessageEnabled@1000 : Boolean;VAR ControlStyle@1001 : Text;VAR RefreshMessageText@1002 : Text;VAR InvDiscAmountEditable@1005 : Boolean;VAR VATAmount@1008 : Decimal);
     BEGIN
       PurchaseUpdateTotalsControlsForceable(
@@ -249,6 +386,7 @@
         InvDiscAmountEditable,VATAmount,FALSE);
     END;
 
+    [External]
     PROCEDURE PurchaseUpdateTotalsControlsForceable@37(CurrentPurchaseLine@1007 : Record 39;VAR TotalPurchaseHeader@1009 : Record 38;VAR TotalsPurchaseLine@1003 : Record 39;VAR RefreshMessageEnabled@1000 : Boolean;VAR ControlStyle@1001 : Text;VAR RefreshMessageText@1002 : Text;VAR InvDiscAmountEditable@1005 : Boolean;VAR VATAmount@1008 : Decimal;Force@1004 : Boolean);
     VAR
       PurchCalcDiscByType@1006 : Codeunit 66;
@@ -329,8 +467,11 @@
 
           PurchaseCalculateTotalsWithInvoiceRounding(TempPurchaseLine,VATAmount,TempTotalPurchaseLine);
         END;
+
+      OnAfterPurchaseRedistributeInvoiceDiscountAmounts(TempPurchaseLine,TempTotalPurchaseLine,VATAmount);
     END;
 
+    [External]
     PROCEDURE PurchaseRedistributeInvoiceDiscountAmountsOnDocument@38(PurchaseHeader@1000 : Record 38);
     VAR
       TempPurchaseLine@1006 : TEMPORARY Record 39;
@@ -342,19 +483,132 @@
       PurchaseRedistributeInvoiceDiscountAmounts(TempPurchaseLine,VATAmount,TempPurchaseLineTotal);
     END;
 
+    PROCEDURE PurchaseDocTotalsNotUpToDate@58();
+    BEGIN
+      TotalsUpToDate := FALSE;
+    END;
+
+    PROCEDURE PurchaseCheckIfDocumentChanged@57(VAR PurchaseLine@1001 : Record 39;VAR xPurchaseLine@1000 : Record 39);
+    BEGIN
+      IF (PurchaseLine."Document No." <> xPurchaseLine."Document No.") OR
+         (PurchaseLine."Buy-from Vendor No." <> xPurchaseLine."Buy-from Vendor No.") OR
+         (PurchaseLine."Pay-to Vendor No." <> xPurchaseLine."Pay-to Vendor No.") OR
+         (PurchaseLine.Amount <> xPurchaseLine.Amount) OR
+         (PurchaseLine."Amount Including VAT" <> xPurchaseLine."Amount Including VAT") OR
+         (PurchaseLine."Inv. Discount Amount" <> xPurchaseLine."Inv. Discount Amount") OR
+         (PurchaseLine."Currency Code" <> xPurchaseLine."Currency Code")
+      THEN
+        TotalsUpToDate := FALSE;
+    END;
+
+    PROCEDURE PurchaseCheckAndClearTotals@56(VAR PurchaseLine@1005 : Record 39;VAR xPurchaseLine@1006 : Record 39;VAR TotalPurchaseLine@1003 : Record 39;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1001 : Decimal;VAR InvoiceDiscountPct@1000 : Decimal);
+    BEGIN
+      PurchaseLine.FILTERGROUP(4);
+      IF PurchaseLine.GETFILTER("Document No.") <> '' THEN
+        IF PurchaseLine.GETRANGEMIN("Document No.") <> xPurchaseLine."Document No." THEN BEGIN
+          TotalsUpToDate := FALSE;
+          CLEAR(TotalPurchaseLine);
+          VATAmount := 0;
+          InvoiceDiscountAmount := 0;
+          InvoiceDiscountPct := 0;
+        END;
+      PurchaseLine.FILTERGROUP(0);
+    END;
+
+    PROCEDURE PurchaseDeltaUpdateTotals@55(VAR PurchaseLine@1007 : Record 39;VAR xPurchaseLine@1006 : Record 39;VAR TotalPurchaseLine@1004 : Record 39;VAR VATAmount@1003 : Decimal;VAR InvoiceDiscountAmount@1002 : Decimal;VAR InvoiceDiscountPct@1001 : Decimal);
+    VAR
+      InvDiscountBaseAmount@1000 : Decimal;
+    BEGIN
+      TotalPurchaseLine."Line Amount" += PurchaseLine."Line Amount" - xPurchaseLine."Line Amount";
+      TotalPurchaseLine."Amount Including VAT" += PurchaseLine."Amount Including VAT" - xPurchaseLine."Amount Including VAT";
+      TotalPurchaseLine.Amount += PurchaseLine.Amount - xPurchaseLine.Amount;
+      VATAmount := TotalPurchaseLine."Amount Including VAT" - TotalPurchaseLine.Amount;
+      IF PurchaseLine."Inv. Discount Amount" <> xPurchaseLine."Inv. Discount Amount" THEN BEGIN
+        IF (InvoiceDiscountPct > -0.01) AND (InvoiceDiscountPct < 0.01) THEN // To avoid decimal overflow later
+          InvDiscountBaseAmount := 0
+        ELSE
+          InvDiscountBaseAmount := InvoiceDiscountAmount / InvoiceDiscountPct * 100;
+        InvoiceDiscountAmount += PurchaseLine."Inv. Discount Amount" - xPurchaseLine."Inv. Discount Amount";
+        IF (InvoiceDiscountAmount = 0) OR (InvDiscountBaseAmount = 0) THEN
+          InvoiceDiscountPct := 0
+        ELSE
+          InvoiceDiscountPct := ROUND(100 * InvoiceDiscountAmount / InvDiscountBaseAmount,0.00001);
+      END;
+    END;
+
     [External]
     PROCEDURE CalculatePurchasePageTotals@52(VAR TotalPurchaseLine@1000 : Record 39;VAR VATAmount@1001 : Decimal;VAR PurchaseLine@1002 : Record 39);
     VAR
-      PurchaseHeader@1003 : Record 38;
+      TotalPurchaseLine2@1003 : Record 39;
     BEGIN
-      IF PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.") THEN
-        CalculateTotalPurchaseLineAndVATAmount(PurchaseHeader,VATAmount,TotalPurchaseLine);
+      TotalPurchaseLine2 := TotalPurchaseLine;
+      TotalPurchaseLine2.SETRANGE("Document Type",PurchaseLine."Document Type");
+      TotalPurchaseLine2.SETRANGE("Document No.",PurchaseLine."Document No.");
+      OnAfterPurchaseLineSetFilters(TotalPurchaseLine2,PurchaseLine);
+      TotalPurchaseLine2.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
+      VATAmount := TotalPurchaseLine2."Amount Including VAT" - TotalPurchaseLine2.Amount;
+      TotalPurchaseLine := TotalPurchaseLine2;
     END;
 
     [External]
     PROCEDURE CalculatePurchaseTotals@27(VAR TotalPurchaseLine@1000 : Record 39;VAR VATAmount@1001 : Decimal;VAR PurchaseLine@1002 : Record 39);
     BEGIN
       CalculatePurchasePageTotals(TotalPurchaseLine,VATAmount,PurchaseLine);
+    END;
+
+    [External]
+    PROCEDURE CalculatePurchaseSubPageTotals@42(VAR TotalPurchaseHeader@1001 : Record 38;VAR TotalPurchaseLine@1000 : Record 39;VAR VATAmount@1003 : Decimal;VAR InvoiceDiscountAmount@1004 : Decimal;VAR InvoiceDiscountPct@1002 : Decimal);
+    VAR
+      PurchaseLine2@1005 : Record 39;
+      TotalPurchaseLine2@1006 : Record 39;
+    BEGIN
+      IF TotalsUpToDate THEN
+        EXIT;
+      TotalsUpToDate := TRUE;
+      NeedRefreshPurchaseLine := FALSE;
+
+      PurchasesPayablesSetup.GetRecordOnce;
+      TotalPurchaseLine2.COPY(TotalPurchaseLine);
+      TotalPurchaseLine2.RESET;
+      TotalPurchaseLine2.SETRANGE("Document Type",TotalPurchaseHeader."Document Type");
+      TotalPurchaseLine2.SETRANGE("Document No.",TotalPurchaseHeader."No.");
+
+      IF PurchasesPayablesSetup."Calc. Inv. Discount" AND (TotalPurchaseHeader."No." <> '') AND
+         (TotalPurchaseHeader."Vendor Posting Group" <> '')
+      THEN BEGIN
+        TotalPurchaseHeader.CALCFIELDS("Recalculate Invoice Disc.");
+        IF TotalPurchaseHeader."Recalculate Invoice Disc." THEN
+          IF TotalPurchaseLine2.FINDFIRST THEN BEGIN
+            PurchCalcDiscount.CalculateInvoiceDiscountOnLine(TotalPurchaseLine2);
+            NeedRefreshPurchaseLine := TRUE;
+          END;
+      END;
+
+      TotalPurchaseLine2.CALCSUMS(Amount,"Amount Including VAT","Line Amount","Inv. Discount Amount");
+      VATAmount := TotalPurchaseLine2."Amount Including VAT" - TotalPurchaseLine2.Amount;
+      InvoiceDiscountAmount := TotalPurchaseLine2."Inv. Discount Amount";
+
+      IF (InvoiceDiscountAmount = 0) OR (TotalPurchaseLine2."Line Amount" = 0) THEN
+        InvoiceDiscountPct := 0
+      ELSE
+        WITH TotalPurchaseHeader DO
+          CASE "Invoice Discount Calculation" OF
+            "Invoice Discount Calculation"::"%":
+              InvoiceDiscountPct := "Invoice Discount Value";
+            "Invoice Discount Calculation"::None,
+            "Invoice Discount Calculation"::Amount:
+              BEGIN
+                PurchaseLine2.COPYFILTERS(TotalPurchaseLine2);
+                PurchaseLine2.SETRANGE("Allow Invoice Disc.",TRUE);
+                PurchaseLine2.CALCSUMS("Line Amount");
+                InvoiceDiscountPct := ROUND(InvoiceDiscountAmount / PurchaseLine2."Line Amount" * 100,0.00001);
+              END;
+          END;
+
+      OnAfterCalculatePurchaseSubPageTotals(
+        TotalPurchaseHeader,TotalPurchaseLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct,TotalPurchaseLine2);
+
+      TotalPurchaseLine := TotalPurchaseLine2;
     END;
 
     [External]
@@ -449,6 +703,47 @@
     END;
 
     [External]
+    PROCEDURE GetTotalSalesHeaderAndCurrency@138(VAR SalesLine@1000 : Record 37;VAR TotalSalesHeader@1001 : Record 36;VAR Currency@1002 : Record 4);
+    BEGIN
+      IF NOT SalesLinesExist THEN
+        SalesLinesExist := NOT SalesLine.ISEMPTY;
+      IF NOT SalesLinesExist OR
+         (TotalSalesHeader."Document Type" <> SalesLine."Document Type") OR (TotalSalesHeader."No." <> SalesLine."Document No.") OR
+         (TotalSalesHeader."Sell-to Customer No." <> SalesLine."Sell-to Customer No.") OR
+         (TotalSalesHeader."Currency Code" <> SalesLine."Currency Code")
+      THEN BEGIN
+        CLEAR(TotalSalesHeader);
+        IF SalesLine."Document No." <> '' THEN
+          IF TotalSalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.") THEN;
+      END;
+      IF Currency.Code <> TotalSalesHeader."Currency Code" THEN BEGIN
+        CLEAR(Currency);
+        Currency.Initialize(TotalSalesHeader."Currency Code");
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetTotalPurchaseHeaderAndCurrency@46(VAR PurchaseLine@1000 : Record 39;VAR TotalPurchaseHeader@1001 : Record 38;VAR Currency@1002 : Record 4);
+    BEGIN
+      IF NOT PurchaseLinesExist THEN
+        PurchaseLinesExist := NOT PurchaseLine.ISEMPTY;
+      IF NOT PurchaseLinesExist OR
+         (TotalPurchaseHeader."Document Type" <> PurchaseLine."Document Type") OR
+         (TotalPurchaseHeader."No." <> PurchaseLine."Document No.") OR
+         (TotalPurchaseHeader."Buy-from Vendor No." <> PurchaseLine."Buy-from Vendor No.") OR
+         (TotalPurchaseHeader."Currency Code" <> PurchaseLine."Currency Code")
+      THEN BEGIN
+        CLEAR(TotalPurchaseHeader);
+        IF PurchaseLine."Document No." <> '' THEN
+          IF TotalPurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.") THEN;
+      END;
+      IF Currency.Code <> TotalPurchaseHeader."Currency Code" THEN BEGIN
+        CLEAR(Currency);
+        Currency.Initialize(TotalPurchaseHeader."Currency Code");
+      END;
+    END;
+
+    [External]
     PROCEDURE GetInvoiceDiscAmountWithVATCaption@8(IncludesVAT@1000 : Boolean) : Text;
     BEGIN
       EXIT(GetCaptionWithVATInfo(InvoiceDiscountAmountLbl,IncludesVAT));
@@ -527,6 +822,36 @@
 
       TempTotalPurchaseLine."Amount Including VAT" := TempTotalPurchaseLine."Line Amount" -
         TempTotalPurchaseLine."Inv. Discount Amount" + TotalVATAmount;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateSalesSubPageTotals@47(VAR TotalSalesHeader@1000 : Record 36;VAR TotalSalesLine@1001 : Record 37;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1003 : Decimal;VAR InvoiceDiscountPct@1004 : Decimal;VAR TotalSalesLine2@1005 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculatePurchaseSubPageTotals@48(VAR TotalPurchHeader@1000 : Record 38;VAR TotalPurchLine@1001 : Record 39;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1003 : Decimal;VAR InvoiceDiscountPct@1004 : Decimal;VAR TotalPurchaseLine2@1005 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesLineSetFilters@41(VAR TotalSalesLine@1000 : Record 37;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesRedistributeInvoiceDiscountAmounts@45(VAR TempSalesLine@1000 : TEMPORARY Record 37;VAR TempTotalSalesLine@1001 : TEMPORARY Record 37;VAR VATAmount@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchaseLineSetFilters@44(VAR TotalPurchaseLine@1000 : Record 39;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchaseRedistributeInvoiceDiscountAmounts@43(VAR TempPurchaseLine@1000 : TEMPORARY Record 39;VAR TempTotalPurchaseLine@1001 : TEMPORARY Record 39;VAR VATAmount@1002 : Decimal);
+    BEGIN
     END;
 
     [Integration]

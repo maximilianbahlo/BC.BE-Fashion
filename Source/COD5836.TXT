@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -247,6 +247,8 @@
       NeededTime@1005 : Decimal;
       ExpectedCapNeed@1006 : Decimal;
     BEGIN
+      OnBeforeCalcProdOrderExpCapNeed(ProdOrder,ProdOrderCapNeed,ProdOrderRtngLine);
+
       WITH ProdOrder DO
         IF Status <> Status::Finished THEN BEGIN
           ProdOrderCapNeed.SETRANGE(Status,Status);
@@ -306,6 +308,8 @@
       CalendarMgt@1005 : Codeunit 99000755;
       Qty@1000 : Decimal;
     BEGIN
+      OnBeforeCalcProdOrderActTimeUsed(ProdOrder,CapLedgEntry);
+
       WITH CapLedgEntry DO BEGIN
         IF ProdOrder.Status < ProdOrder.Status::Released THEN
           EXIT(0);
@@ -389,14 +393,32 @@
 
         SETCURRENTKEY(
           "Order Type","Order No.","Order Line No.","Routing No.","Routing Reference No.","Operation No.");
-        SETRANGE("Order Type","Order Type"::Production);
-        SETRANGE("Order No.",ProdOrderLine."Prod. Order No.");
-        SETRANGE("Order Line No.",ProdOrderLine."Line No.");
-        SETRANGE("Routing No.",ProdOrderRtngLine."Routing No.");
-        SETRANGE("Routing Reference No.",ProdOrderRtngLine."Routing Reference No.");
+        SetFilterByProdOrderRoutingLine(
+          ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",
+          ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
         SETRANGE("Operation No.",ProdOrderRtngLine."Operation No.");
         CALCSUMS("Output Quantity");
         EXIT("Output Quantity");
+      END;
+    END;
+
+    [External]
+    PROCEDURE CalcActQtyBase@145(ProdOrderLine@1002 : Record 5406;ProdOrderRtngLine@1001 : Record 5409) : Decimal;
+    VAR
+      CapLedgEntry@1000 : Record 5832;
+    BEGIN
+      WITH CapLedgEntry DO BEGIN
+        IF ProdOrderLine.Status < ProdOrderLine.Status::Released THEN
+          EXIT(0);
+
+        SETCURRENTKEY(
+          "Order Type","Order No.","Order Line No.","Routing No.","Routing Reference No.","Operation No.","Last Output Line");
+        SetFilterByProdOrderRoutingLine(
+          ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",
+          ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
+        SETRANGE("Last Output Line",TRUE);
+        CALCSUMS(Quantity);
+        EXIT(Quantity / ProdOrderLine."Qty. per Unit of Measure");
       END;
     END;
 
@@ -411,16 +433,12 @@
 
         SETCURRENTKEY(
           "Order Type","Order No.","Order Line No.","Routing No.","Routing Reference No.","Operation No.","Last Output Line");
-        SETRANGE("Order Type","Order Type"::Production);
-        SETRANGE("Order No.",ProdOrderLine."Prod. Order No.");
-        SETRANGE("Order Line No.",ProdOrderLine."Line No.");
-        SETRANGE("Routing No.",ProdOrderRtngLine."Routing No.");
-        SETRANGE("Routing Reference No.",ProdOrderRtngLine."Routing Reference No.");
+        SetFilterByProdOrderRoutingLine(
+          ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",
+          ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
         SETRANGE("Last Output Line",TRUE);
-        IF FIND('-') THEN
-          REPEAT
-            OutputQtyBase += "Output Quantity" + "Scrap Quantity";
-          UNTIL NEXT = 0;
+        CALCSUMS("Output Quantity","Scrap Quantity");
+        OutputQtyBase := "Output Quantity" + "Scrap Quantity";
 
         EXIT(OutputQtyBase);
       END;
@@ -445,11 +463,9 @@
           "Order Type","Order No.","Order Line No.","Routing No.","Routing Reference No.",
           "Operation No.","Last Output Line");
 
-        SETRANGE("Order Type","Order Type"::Production);
-        SETRANGE("Order No.",ProdOrderLine."Prod. Order No.");
-        SETRANGE("Order Line No.",ProdOrderLine."Line No.");
-        SETRANGE("Routing No.",ProdOrderLine."Routing No.");
-        SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
+        SetFilterByProdOrderRoutingLine(
+          ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",
+          ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
         SETRANGE("Operation No.",OperationNo);
         IF FIND('-') THEN
           REPEAT
@@ -870,6 +886,20 @@
     END;
 
     [External]
+    PROCEDURE CalcSalesInvLineNonInvtblCostAmt@48(SalesInvoiceLine@1000 : Record 113) : Decimal;
+    VAR
+      ValueEntry@1001 : Record 5802;
+    BEGIN
+      WITH ValueEntry DO BEGIN
+        SETRANGE("Document No.",SalesInvoiceLine."Document No.");
+        SETRANGE("Document Type","Document Type"::"Sales Invoice");
+        SETRANGE("Document Line No.",SalesInvoiceLine."Line No.");
+        CALCSUMS("Cost Amount (Non-Invtbl.)");
+        EXIT(-"Cost Amount (Non-Invtbl.)");
+      END;
+    END;
+
+    [External]
     PROCEDURE CalcSalesCrMemoLineCostLCY@81(SalesCrMemoLine@1002 : Record 115) AdjCostLCY : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -883,6 +913,20 @@
           AdjCostLCY := SumValueEntriesCostAmt(ValueEntry);
         END ELSE
           AdjCostLCY := Quantity * "Unit Cost (LCY)";
+      END;
+    END;
+
+    [External]
+    PROCEDURE CalcSalesCrMemoLineNonInvtblCostAmt@49(SalesCrMemoLine@1000 : Record 115) : Decimal;
+    VAR
+      ValueEntry@1001 : Record 5802;
+    BEGIN
+      WITH ValueEntry DO BEGIN
+        SETRANGE("Document No.",SalesCrMemoLine."Document No.");
+        SETRANGE("Document Type","Document Type"::"Sales Credit Memo");
+        SETRANGE("Document Line No.",SalesCrMemoLine."Line No.");
+        CALCSUMS("Cost Amount (Non-Invtbl.)");
+        EXIT("Cost Amount (Non-Invtbl.)");
       END;
     END;
 
@@ -1203,7 +1247,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrderActTimeUsed@54(ProductionOrder@1000 : Record 5405;VAR CapacityLedgerEntry@1001 : Record 5832);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcProdOrderLineStdCost@45(VAR ProdOrderLine@1007 : Record 5406;QtyBase@1008 : Decimal;CurrencyFactor@1006 : Decimal;RndgPrec@1005 : Decimal;VAR StdMatCost@1004 : Decimal;VAR StdCapDirCost@1003 : Decimal;VAR StdSubDirCost@1002 : Decimal;VAR StdCapOvhdCost@1001 : Decimal;VAR StdMfgOvhdCost@1000 : Decimal;VAR IsHandled@1009 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcProdOrderExpCapNeed@51(ProductionOrder@1000 : Record 5405;VAR ProdOrderCapacityNeed@1001 : Record 5410;VAR ProdOrderRoutingLine@1002 : Record 5409);
     BEGIN
     END;
 

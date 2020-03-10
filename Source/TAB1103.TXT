@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,13 +67,13 @@
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.];
                                                    NotBlank=Yes }
-    { 2   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+    { 2   ;   ;Name                ;Text100       ;OnValidate=BEGIN
                                                                 "Search Name" := Name;
                                                               END;
 
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 3   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 4   ;   ;Type                ;Option        ;OnValidate=VAR
                                                                 CostEntry@1000 : Record 1104;
@@ -325,6 +325,7 @@
       "Modified By" := USERID;
     END;
 
+    [External]
     PROCEDURE LookupGLAccFilter@2(VAR Text@1000 : Text) : Boolean;
     VAR
       GLAccList@1001 : Page 18;
@@ -337,6 +338,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE LookupCostTypeFilter@3(VAR Text@1000 : Text) : Boolean;
     VAR
       CostTypeList@1001 : Page 1124;

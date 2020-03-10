@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -355,6 +355,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItemJnlLine@1(VAR NewItemJnlLine@1000 : Record 83);
     BEGIN
       ItemJnlLine := NewItemJnlLine;
@@ -513,10 +514,7 @@
         VALIDATE("Document No.",NextDocNo);
         VALIDATE("Item No.",ItemNo2);
         "Reason Code" := ItemJnlBatch."Reason Code";
-        // FN BSF 27.01.2015 ...
-        // statt: "Variant Code" := VariantCode2;
-        VALIDATE("Variant Code",VariantCode2);
-        // ... FN BSF 27.01.2015
+        "Variant Code" := VariantCode2;
         "Location Code" := LocationCode2;
         "Source Code" := SourceCodeSetup."Revaluation Journal";
         VALIDATE("Unit Amount",0);
@@ -580,6 +578,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewPostingDate@1000 : Date;NewDocNo@1004 : Code[20];NewHideDuplWarning@1008 : Boolean;NewCalculatePer@1001 : Option;NewByLocation@1002 : Boolean;NewByVariant@1003 : Boolean;NewUpdStdCost@1005 : Boolean;NewCalcBase@1006 : Option;NewShowDialog@1007 : Boolean);
     BEGIN
       PostingDate := NewPostingDate;

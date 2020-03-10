@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       VendorList_PurchaseInvoiceList_KeyTxt@1040 : TextConst '@@@={Locked};DEU=VendorList_PurchaseInvoiceList;ENU=VendorList_PurchaseInvoiceList';
       VendorList_PurchaseInvoiceList_ValueTxt@1041 : TextConst 'DEU=Belegnummer;ENU=Document Number';
 
+    [External]
     PROCEDURE GetReportLabels@1(VAR TempPowerBIReportLabels@1000 : TEMPORARY Record 6306);
     BEGIN
       // Fills the given temp table with all the default key-value pairs hardcoded into this codeunit.

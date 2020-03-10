@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,11 +43,11 @@
     { 8   ;   ;Posting Group       ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+    { 13  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Einheit;
                                                               ENU=Unit of Measure] }
     { 15  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -255,7 +255,7 @@
                                                    Editable=No }
     { 5905;   ;Service Item Serial No.;Code50     ;CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
-    { 5906;   ;Service Item Line Description;Text50;
+    { 5906;   ;Service Item Line Description;Text100;
                                                    CaptionML=[DEU=Beschreibung Serviceartikelzeile;
                                                               ENU=Service Item Line Description];
                                                    Editable=No }
@@ -409,6 +409,12 @@
       ItemTrackingDocMgt@1000 : Codeunit 6503;
     BEGIN
       ItemTrackingDocMgt.ShowItemTrackingForInvoiceLine(RowID1);
+    END;
+
+    [External]
+    PROCEDURE ShowShortcutDimCode@27(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
+    BEGIN
+      DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
     [External]

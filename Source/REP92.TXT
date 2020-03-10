@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
                   BusUnit2@1006 : Record 220;
                   GLSetup@1007 : Record 98;
                   FileManagement@1000 : Codeunit 419;
+                  ConfirmManagement@1001 : Codeunit 27;
                 BEGIN
                   IF NOT WebClientEnabled THEN BEGIN
                     IF FileName = '' THEN
@@ -51,10 +52,8 @@
                   IF (BusUnit."Company Name" = '') OR (ConsolidStartDate = 0D) OR (ConsolidEndDate = 0D) THEN
                     ERROR(Text001);
 
-                  IF NOT
-                     CONFIRM(
-                       Text023,
-                       FALSE,ConsolidStartDate,ConsolidEndDate)
+                  IF NOT ConfirmManagement.ConfirmProcess(
+                       STRSUBSTNO(Text023,ConsolidStartDate,ConsolidEndDate),TRUE)
                   THEN
                     CurrReport.QUIT;
 
@@ -70,9 +69,10 @@
 
                   BusUnit2."File Format" := FileFormat;
                   IF BusUnit."File Format" <> FileFormat THEN
-                    IF NOT CONFIRM(
-                         Text037 + Text038,FALSE,
-                         BusUnit.FIELDCAPTION("File Format"),BusUnit2."File Format",BusUnit.TABLECAPTION,BusUnit."File Format")
+                    IF NOT ConfirmManagement.ConfirmProcess(
+                         STRSUBSTNO(
+                           FileFormatQst,BusUnit.FIELDCAPTION("File Format"),BusUnit2."File Format",
+                           BusUnit.TABLECAPTION,BusUnit."File Format"),TRUE)
                     THEN
                       CurrReport.QUIT;
 
@@ -272,10 +272,9 @@
       ProductVersion@1068 : Code[10];
       FormatVersion@1069 : Code[10];
       Text036@1074 : TextConst 'DEU=Importierte Prüfsumme (%1) stimmt nicht mit der berechneten Prüfsumme (%2) überein. Die Datei ist möglicherweise beschädigt.;ENU=Imported checksum (%1) does not equal the calculated checksum (%2). The file may be corrupt.';
-      Text037@1005 : TextConst 'DEU=Der eingegebene %1, %2 stimmt nicht mit dem %1 in diesem %3, %4 überein.;ENU=The entered %1, %2, does not equal the %1 on this %3, %4.';
-      Text038@1002 : TextConst 'DEU=\Möchten Sie fortfahren?;ENU=\Do you want to continue?';
       ServerFileName@1006 : Text;
       WebClientEnabled@1008 : Boolean INDATASET;
+      FileFormatQst@1009 : TextConst '@@@=%1 - field caption, %2 - field value, %3 - table captoin, %4 - field value;DEU=Die eingegebene %1, %2 stimmt nicht mit der %1 dieser %3, %4 überein.\Möchten Sie fortfahren?;ENU=The entered %1, %2, does not equal the %1 on this %3, %4.\Do you want to continue?';
 
     [External]
     PROCEDURE InitializeRequest@3(NewFileFormat@1002 : Option;NewFilePath@1000 : Text;NewGLDocNo@1001 : Code[20]);

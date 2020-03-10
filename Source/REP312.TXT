@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Purchase Statistics];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   FOR i := 2 TO 4 DO
                     PeriodStartDate[i + 1] := CALCDATE(PeriodLength,PeriodStartDate[i]);
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
@@ -27,10 +27,6 @@
   {
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(VendPurchLCY,VendInvDiscAmountLCY,VendPaymentDiscLCY,VendPaymentDiscTolLcy,VendPaymentTolLcy);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   PrintVend := FALSE;
                                   FOR i := 1 TO 5 DO BEGIN
@@ -331,6 +327,7 @@
       VendPaymentDiscTolLcy_1__Control77CaptionLbl@5524 : TextConst 'DEU=Skontotoleranz (MW);ENU=Pmt. Disc. Tolerance (LCY)';
       VendPaymentTolLcy_1__Control78CaptionLbl@1268 : TextConst 'DEU=Zahlungstoleranz (MW);ENU=Payment Tolerance (LCY)';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPeriodLength@1001 : DateFormula;NewPeriodStartDate@1000 : Date);
     BEGIN
       PeriodLength := NewPeriodLength;

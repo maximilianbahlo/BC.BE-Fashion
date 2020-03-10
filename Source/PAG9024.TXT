@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -111,103 +111,6 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 710;
                       RunPageView=WHERE(Table No Filter=FILTER(9062)) }
-      { 24      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Self-Service;
-                                 ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
-                                 ENU=Manage your time sheets and assignments.];
-                      Image=HumanResources }
-      { 21      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeitnachweise;
-                                 ENU=Time Sheets];
-                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
-                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      Gesture=None }
-      { 25      ;2   ;Action    ;
-                      Name=Page Time Sheet List Open;
-                      CaptionML=[DEU=Öffnen;
-                                 ENU=Open];
-                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
-                                 ENU=Open the card for the selected record.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
-      { 23      ;2   ;Action    ;
-                      Name=Page Time Sheet List Submitted;
-                      CaptionML=[DEU=Übermittelt;
-                                 ENU=Submitted];
-                      ToolTipML=[DEU=Öffnet die Liste der übermittelten Arbeitszeitnachweise.;
-                                 ENU=Open the list of submitted time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
-      { 22      ;2   ;Action    ;
-                      Name=Page Time Sheet List Rejected;
-                      CaptionML=[DEU=Abgelehnt;
-                                 ENU=Rejected];
-                      ToolTipML=[DEU=Öffnet die Liste der abgelehnten Arbeitszeitnachweise.;
-                                 ENU=Open the list of rejected time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
-      { 20      ;2   ;Action    ;
-                      Name=Page Time Sheet List Approved;
-                      CaptionML=[DEU=Genehmigt;
-                                 ENU=Approved];
-                      ToolTipML=[DEU=Öffnet die Liste der genehmigten Arbeitszeitnachweise.;
-                                 ENU=Open the list of approved time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
-      { 36      ;1   ;ActionGroup;
-                      Name=SetupAndExtensions;
-                      CaptionML=[DEU=Einrichtung und Erweiterungen;
-                                 ENU=Setup & Extensions];
-                      ToolTipML=[DEU=Übersicht über und Änderung von System- und Anwendungseinstellungen sowie Verwaltung von Erweiterungen und Diensten;
-                                 ENU=Overview and change system and application settings, and manage extensions and services];
-                      Image=Setup }
-      { 35      ;2   ;Action    ;
-                      CaptionML=[DEU=Unterstütztes Setup;
-                                 ENU=Assisted Setup];
-                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
-                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1801;
-                      Promoted=Yes;
-                      Image=QuestionaireSetup;
-                      PromotedCategory=Process }
-      { 34      ;2   ;Action    ;
-                      Name=Manual Setup;
-                      CaptionML=[DEU=Manuelle Einrichtung;
-                                 ENU=Manual Setup];
-                      ToolTipML=[DEU=Definieren Sie Ihre Unternehmensrichtlinien für Unternehmensabteilungen und für allgemeine Aktivitäten, indem Sie die Einrichtungsfenster manuell ausfüllen.;
-                                 ENU=Define your company policies for business departments and for general activities by filling setup windows manually.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1875;
-                      Promoted=Yes;
-                      PromotedCategory=Process }
-      { 33      ;2   ;Action    ;
-                      CaptionML=[DEU=Dienstverbindungen;
-                                 ENU=Service Connections];
-                      ToolTipML=[DEU=Aktiviert und konfiguriert externe Dienste, wie Wechselkursaktualisierungen, Microsoft Social Engagement und elektronische Bankintegration.;
-                                 ENU=Enable and configure external services, such as exchange rate updates, Microsoft Social Engagement, and electronic bank integration.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1279;
-                      Promoted=Yes;
-                      Image=ServiceTasks;
-                      PromotedCategory=Process }
-      { 32      ;2   ;Action    ;
-                      CaptionML=[DEU=Erweiterungen;
-                                 ENU=Extensions];
-                      ToolTipML=[DEU=Installiert Erweiterungen für eine umfangreichere Systemfunktionalität.;
-                                 ENU=Install extensions for greater functionality of the system.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 2500;
-                      Promoted=Yes;
-                      Image=NonStockItemSetup;
-                      PromotedCategory=Process }
       { 54      ;1   ;ActionGroup;
                       CaptionML=[DEU=Datenschutz;
                                  ENU=Data Privacy];
@@ -256,6 +159,62 @@
                                  ENU=View the log with all the changes in your system];
                       ApplicationArea=#All;
                       RunObject=Page 595 }
+      { 36      ;1   ;ActionGroup;
+                      Name=SetupAndExtensions;
+                      CaptionML=[DEU=Einrichtung und Erweiterungen;
+                                 ENU=Setup & Extensions];
+                      ToolTipML=[DEU=Übersicht über und Änderung von System- und Anwendungseinstellungen sowie Verwaltung von Erweiterungen und Diensten;
+                                 ENU=Overview and change system and application settings, and manage extensions and services];
+                      Image=Setup }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Unterstütztes Setup;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
+                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1801;
+                      Promoted=Yes;
+                      Image=QuestionaireSetup;
+                      PromotedCategory=Process }
+      { 34      ;2   ;Action    ;
+                      Name=Manual Setup;
+                      CaptionML=[DEU=Manuelle Einrichtung;
+                                 ENU=Manual Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre Unternehmensrichtlinien für Unternehmensabteilungen und für allgemeine Aktivitäten, indem Sie die Einrichtungsfenster manuell ausfüllen.;
+                                 ENU=Define your company policies for business departments and for general activities by filling setup windows manually.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Dienstverbindungen;
+                                 ENU=Service Connections];
+                      ToolTipML=[DEU=Aktiviert und konfiguriert externe Dienste, wie Wechselkursaktualisierungen, Microsoft Social Engagement und elektronische Bankintegration.;
+                                 ENU=Enable and configure external services, such as exchange rate updates, Microsoft Social Engagement, and electronic bank integration.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1279;
+                      Promoted=Yes;
+                      Image=ServiceTasks;
+                      PromotedCategory=Process }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Erweiterungen;
+                                 ENU=Extensions];
+                      ToolTipML=[DEU=Installiert Erweiterungen für eine umfangreichere Systemfunktionalität.;
+                                 ENU=Install extensions for greater functionality of the system.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 2500;
+                      Promoted=Yes;
+                      Image=NonStockItemSetup;
+                      PromotedCategory=Process }
+      { 8       ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte entweder vor oder nach Benutzeraufgaben in Workflows eingefügt werden. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 16      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 19      ;1   ;ActionGroup;
@@ -277,14 +236,14 @@
     { 1   ;0   ;Container ;
                 ContainerType=RoleCenterArea }
 
+    { 6   ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1449;
+                PartType=Page }
+
     { 7   ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9062;
-                PartType=Page }
-
-    { 15  ;1   ;Part      ;
-                ApplicationArea=#Suite;
-                PagePartID=Page9042;
                 PartType=Page }
 
     { 12  ;1   ;Part      ;
@@ -314,6 +273,11 @@
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9844;
                 Editable=FALSE;
+                PartType=Page }
+
+    { 15  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
                 PartType=Page }
 
     { 37  ;1   ;Part      ;

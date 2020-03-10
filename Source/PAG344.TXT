@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,8 @@
     DataCaptionExpr=GetCaptionText;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Finden,Suchen,Analysieren;
+                             ENU=find,search,analyze];
     SourceTableTemporary=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen nach;
                                 ENU=New,Process,Report,Find By];
@@ -58,6 +60,7 @@
                       PromotedIsBig=Yes;
                       Image=ViewDocumentLine;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowRecords;
                                END;
@@ -73,6 +76,7 @@
                       PromotedIsBig=Yes;
                       Image=Find;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  FindPush;
                                  FilterSelectionChangedTxtVisible := FALSE;
@@ -91,6 +95,7 @@
                       PromotedIsBig=Yes;
                       Image=Print;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ItemTrackingNavigate@1002 : Report 6529;
                                  DocumentEntries@1001 : Report 35;
@@ -119,10 +124,7 @@
                       ToolTipML=[DEU=Zeigt Posten auf Grundlage der angegebenen Belegnummer an.;
                                  ENU=View entries based on the specified document number.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Documents;
-                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  FindBasedOn := FindBasedOn::Document;
                                  UpdateFindByGroupsVisibility;
@@ -135,10 +137,7 @@
                       ToolTipML=[DEU=Filtern Sie Posten auf Grundlage des angegebenen Kontakts oder Kontakttyps.;
                                  ENU=Filter entries based on the specified contact or contact type.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ContactPerson;
-                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  FindBasedOn := FindBasedOn::"Business Contact";
                                  UpdateFindByGroupsVisibility;
@@ -151,10 +150,7 @@
                       ToolTipML=[DEU=Filtern Sie Posten auf Grundlage der angegebenen Seriennummer oder Chargennummer;
                                  ENU=Filter entries based on the specified serial number or lot number.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ItemTracking;
-                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  FindBasedOn := FindBasedOn::"Item Reference";
                                  UpdateFindByGroupsVisibility;
@@ -503,6 +499,7 @@
       TransRcptHeader@1038 : Record 5746 SECURITYFILTERING(Filtered);
       PostedWhseRcptLine@1087 : Record 7319 SECURITYFILTERING(Filtered);
       PostedWhseShptLine@1088 : Record 7323 SECURITYFILTERING(Filtered);
+      PstdPhysInvtOrderHdr@1161 : Record 5879 SECURITYFILTERING(Filtered);
       GLEntry@1039 : Record 17 SECURITYFILTERING(Filtered);
       VATEntry@1040 : Record 254 SECURITYFILTERING(Filtered);
       CustLedgEntry@1041 : Record 21 SECURITYFILTERING(Filtered);
@@ -540,10 +537,10 @@
       ContactNo@1071 : Code[250];
       ExtDocNo@1072 : Code[250];
       NewPostingDate@1073 : Date;
-      DocType@1074 : Text[50];
+      DocType@1074 : Text[100];
       SourceType@1075 : Text[30];
       SourceNo@1076 : Code[20];
-      SourceName@1077 : Text[50];
+      SourceName@1077 : Text[100];
       ContactType@1078 : ' ,Vendor,Customer';
       DocExists@1079 : Boolean;
       NewSerialNo@1136 : Code[50];
@@ -552,7 +549,6 @@
       LotNoFilter@1158 : Text;
       IssuedDeliveryReminderHeader@1140000 : Record 5005272 SECURITYFILTERING(Filtered);
       DelivReminLedgerEntries@1140001 : Record 5005274 SECURITYFILTERING(Filtered);
-      PostedPhysInvtOrderHeader@1140002 : Record 5005354 SECURITYFILTERING(Filtered);
       ShowEnable@19017131 : Boolean INDATASET;
       PrintEnable@19037407 : Boolean INDATASET;
       DocTypeEnable@19044345 : Boolean INDATASET;
@@ -687,24 +683,9 @@
       FindIncomingDocumentRecords;
       FindEmployeeRecords;
       FindSalesShipmentHeader;
-      IF SalesInvHeader.READPERMISSION THEN BEGIN
-        SalesInvHeader.RESET;
-        SalesInvHeader.SETFILTER("No.",DocNoFilter);
-        SalesInvHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(Rec,DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
-      END;
-      IF ReturnRcptHeader.READPERMISSION THEN BEGIN
-        ReturnRcptHeader.RESET;
-        ReturnRcptHeader.SETFILTER("No.",DocNoFilter);
-        ReturnRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(Rec,DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
-      END;
-      IF SalesCrMemoHeader.READPERMISSION THEN BEGIN
-        SalesCrMemoHeader.RESET;
-        SalesCrMemoHeader.SETFILTER("No.",DocNoFilter);
-        SalesCrMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(Rec,DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
-      END;
+      FindSalesInvoiceHeader;
+      FindReturnShipmentHeader;
+      FindSalesCrMemoHeader;
       IF ServShptHeader.READPERMISSION THEN BEGIN
         ServShptHeader.RESET;
         ServShptHeader.SETFILTER("No.",DocNoFilter);
@@ -786,19 +767,19 @@
         TransRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
         InsertIntoDocEntry(Rec,DATABASE::"Transfer Receipt Header",0,Text020,TransRcptHeader.COUNT);
       END;
+      IF PstdPhysInvtOrderHdr.READPERMISSION THEN BEGIN
+        PstdPhysInvtOrderHdr.RESET;
+        PstdPhysInvtOrderHdr.SETFILTER("No.",DocNoFilter);
+        PstdPhysInvtOrderHdr.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(Rec,
+          DATABASE::"Pstd. Phys. Invt. Order Hdr",0,PstdPhysInvtOrderHdr.TABLECAPTION,PstdPhysInvtOrderHdr.COUNT);
+      END;
       IF IssuedDeliveryReminderHeader.READPERMISSION THEN BEGIN
         IssuedDeliveryReminderHeader.RESET;
         IssuedDeliveryReminderHeader.SETFILTER("No.",DocNoFilter);
         IssuedDeliveryReminderHeader.SETFILTER("Posting Date",PostingDateFilter);
         InsertIntoDocEntry(Rec,
           DATABASE::"Issued Deliv. Reminder Header",0,IssuedDeliveryReminderHeader.TABLECAPTION,IssuedDeliveryReminderHeader.COUNT);
-      END;
-      IF PostedPhysInvtOrderHeader.READPERMISSION THEN BEGIN
-        PostedPhysInvtOrderHeader.RESET;
-        PostedPhysInvtOrderHeader.SETFILTER("No.",DocNoFilter);
-        PostedPhysInvtOrderHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(Rec,
-          DATABASE::"Post. Phys. Invt. Order Header",0,PostedPhysInvtOrderHeader.TABLECAPTION,PostedPhysInvtOrderHeader.COUNT);
       END;
       IF PostedWhseShptLine.READPERMISSION THEN BEGIN
         PostedWhseShptLine.RESET;
@@ -981,14 +962,7 @@
       SetSource(0D,'','',0,'');
       IF DocExists THEN BEGIN
         IF (NoOfRecords(DATABASE::"Cust. Ledger Entry") + NoOfRecords(DATABASE::"Vendor Ledger Entry") <= 1) AND
-           (NoOfRecords(DATABASE::"Sales Invoice Header") + NoOfRecords(DATABASE::"Sales Cr.Memo Header") +
-            NoOfRecords(DATABASE::"Sales Shipment Header") + NoOfRecords(DATABASE::"Issued Reminder Header") +
-            NoOfRecords(DATABASE::"Issued Fin. Charge Memo Header") + NoOfRecords(DATABASE::"Purch. Inv. Header") +
-            NoOfRecords(DATABASE::"Return Shipment Header") + NoOfRecords(DATABASE::"Return Receipt Header") +
-            NoOfRecords(DATABASE::"Purch. Cr. Memo Hdr.") + NoOfRecords(DATABASE::"Purch. Rcpt. Header") +
-            NoOfRecords(DATABASE::"Service Invoice Header") + NoOfRecords(DATABASE::"Service Cr.Memo Header") +
-            NoOfRecords(DATABASE::"Service Shipment Header") +
-            NoOfRecords(DATABASE::"Transfer Shipment Header") + NoOfRecords(DATABASE::"Transfer Receipt Header") <= 1)
+           (GetDocumentCount <= 1)
         THEN BEGIN
           // Service Management
           IF NoOfRecords(DATABASE::"Service Ledger Entry") = 1 THEN BEGIN
@@ -1049,7 +1023,7 @@
           IF NoOfRecords(DATABASE::"Posted Whse. Shipment Line") = 1 THEN BEGIN
             PostedWhseShptLine.FINDFIRST;
             SetSource(
-              PostedWhseShptLine."Posting Date",FORMAT("Table Name"),PostedWhseShptLine."No.",
+              PostedWhseShptLine."Posting Date",FORMAT("Table Name"),PostedWhseShptLine."Posted Source No.",
               1,PostedWhseShptLine."Destination No.");
           END;
           IF NoOfRecords(DATABASE::"Issued Reminder Header") = 1 THEN BEGIN
@@ -1124,20 +1098,20 @@
           IF NoOfRecords(DATABASE::"Posted Whse. Receipt Line") = 1 THEN BEGIN
             PostedWhseRcptLine.FINDFIRST;
             SetSource(
-              PostedWhseRcptLine."Posting Date",FORMAT("Table Name"),PostedWhseRcptLine."No.",
+              PostedWhseRcptLine."Posting Date",FORMAT("Table Name"),PostedWhseRcptLine."Posted Source No.",
               2,'');
+          END;
+          IF NoOfRecords(DATABASE::"Pstd. Phys. Invt. Order Hdr") = 1 THEN BEGIN
+            PstdPhysInvtOrderHdr.FINDFIRST;
+            SetSource(
+              PstdPhysInvtOrderHdr."Posting Date",FORMAT("Table Name"),PstdPhysInvtOrderHdr."No.",
+              3,'');
           END;
           IF NoOfRecords(DATABASE::"Issued Deliv. Reminder Header") = 1 THEN BEGIN
             IssuedDeliveryReminderHeader.FINDFIRST;
             SetSource(
               IssuedDeliveryReminderHeader."Posting Date",FORMAT("Table Name"),IssuedDeliveryReminderHeader."No.",
               2,IssuedDeliveryReminderHeader."Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Post. Phys. Invt. Order Header") = 1 THEN BEGIN
-            PostedPhysInvtOrderHeader.FINDFIRST;
-            SetSource(
-              PostedPhysInvtOrderHeader."Posting Date",FORMAT("Table Name"),PostedPhysInvtOrderHeader."No.",
-              3,'');
           END;
         END ELSE BEGIN
           IF DocNoFilter <> '' THEN
@@ -1201,6 +1175,36 @@
       END;
     END;
 
+    LOCAL PROCEDURE FindSalesInvoiceHeader@67();
+    BEGIN
+      IF SalesInvHeader.READPERMISSION THEN BEGIN
+        SalesInvHeader.RESET;
+        SalesInvHeader.SETFILTER("No.",DocNoFilter);
+        SalesInvHeader.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Invoice Header",0,Text003,SalesInvHeader.COUNT);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindSalesCrMemoHeader@68();
+    BEGIN
+      IF SalesCrMemoHeader.READPERMISSION THEN BEGIN
+        SalesCrMemoHeader.RESET;
+        SalesCrMemoHeader.SETFILTER("No.",DocNoFilter);
+        SalesCrMemoHeader.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(Rec,DATABASE::"Sales Cr.Memo Header",0,Text004,SalesCrMemoHeader.COUNT);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindReturnShipmentHeader@69();
+    BEGIN
+      IF ReturnRcptHeader.READPERMISSION THEN BEGIN
+        ReturnRcptHeader.RESET;
+        ReturnRcptHeader.SETFILTER("No.",DocNoFilter);
+        ReturnRcptHeader.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(Rec,DATABASE::"Return Receipt Header",0,Text017,ReturnRcptHeader.COUNT);
+      END;
+    END;
+
     LOCAL PROCEDURE FindEmployeeRecords@29();
     BEGIN
       IF EmplLedgEntry.READPERMISSION THEN BEGIN
@@ -1221,6 +1225,8 @@
 
     LOCAL PROCEDURE UpdateFormAfterFindRecords@15();
     BEGIN
+      OnBeforeUpdateFormAfterFindRecords;
+
       ShowEnable := DocExists;
       PrintEnable := DocExists;
       CurrPage.UPDATE(FALSE);
@@ -1254,7 +1260,7 @@
       EXIT("No. of Records");
     END;
 
-    LOCAL PROCEDURE SetSource@5(PostingDate@1000 : Date;DocType2@1001 : Text[50];DocNo@1002 : Text[50];SourceType2@1003 : Integer;SourceNo2@1004 : Code[20]);
+    LOCAL PROCEDURE SetSource@5(PostingDate@1000 : Date;DocType2@1001 : Text[100];DocNo@1002 : Text[50];SourceType2@1003 : Integer;SourceNo2@1004 : Code[20]);
     BEGIN
       IF SourceType2 = 0 THEN BEGIN
         DocType := '';
@@ -1448,12 +1454,12 @@
             PAGE.RUN(0,WarrantyLedgerEntry);
           DATABASE::"Cost Entry":
             PAGE.RUN(0,CostEntry);
+          DATABASE::"Pstd. Phys. Invt. Order Hdr":
+            PAGE.RUN(0,PstdPhysInvtOrderHdr);
           DATABASE::"Issued Deliv. Reminder Header":
             PAGE.RUN(0,IssuedDeliveryReminderHeader);
           DATABASE::"Delivery Reminder Ledger Entry":
             PAGE.RUN(0,DelivReminLedgerEntries);
-          DATABASE::"Post. Phys. Invt. Order Header":
-            PAGE.RUN(0,PostedPhysInvtOrderHeader);
         END;
 
       OnAfterNavigateShowRecords("Table ID",DocNoFilter,PostingDateFilter,ItemTrackingSearch,Rec);
@@ -1656,6 +1662,21 @@
       Window.CLOSE;
     END;
 
+    LOCAL PROCEDURE GetDocumentCount@71() DocCount : Integer;
+    BEGIN
+      DocCount :=
+        NoOfRecords(DATABASE::"Sales Invoice Header") + NoOfRecords(DATABASE::"Sales Cr.Memo Header") +
+        NoOfRecords(DATABASE::"Sales Shipment Header") + NoOfRecords(DATABASE::"Issued Reminder Header") +
+        NoOfRecords(DATABASE::"Issued Fin. Charge Memo Header") + NoOfRecords(DATABASE::"Purch. Inv. Header") +
+        NoOfRecords(DATABASE::"Return Shipment Header") + NoOfRecords(DATABASE::"Return Receipt Header") +
+        NoOfRecords(DATABASE::"Purch. Cr. Memo Hdr.") + NoOfRecords(DATABASE::"Purch. Rcpt. Header") +
+        NoOfRecords(DATABASE::"Service Invoice Header") + NoOfRecords(DATABASE::"Service Cr.Memo Header") +
+        NoOfRecords(DATABASE::"Service Shipment Header") +
+        NoOfRecords(DATABASE::"Transfer Shipment Header") + NoOfRecords(DATABASE::"Transfer Receipt Header");
+
+      OnAfterGetDocumentCount(DocCount);
+    END;
+
     [External]
     PROCEDURE SetTracking@20(SerialNo@1000 : Code[50];LotNo@1001 : Code[50]);
     BEGIN
@@ -1718,6 +1739,7 @@
       ClearSourceInfo;
     END;
 
+    [External]
     PROCEDURE FindRecordsOnOpen@21();
     BEGIN
       IF (NewDocNo = '') AND (NewPostingDate = 0D) AND (NewSerialNo = '') AND (NewLotNo = '') THEN BEGIN
@@ -1796,6 +1818,11 @@
       EXIT('');
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetDocumentCount@72(VAR DocCount@1000 : Integer);
+    BEGIN
+    END;
+
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterNavigateFindRecords@31(VAR DocumentEntry@1000 : Record 265;DocNoFilter@1001 : Text;PostingDateFilter@1002 : Text);
     BEGIN
@@ -1813,6 +1840,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeNavigateShowRecords@30(TableID@1003 : Integer;DocNoFilter@1002 : Text;PostingDateFilter@1001 : Text;ItemTrackingSearch@1000 : Boolean;VAR TempDocumentEntry@1004 : TEMPORARY Record 265;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforeUpdateFormAfterFindRecords@77();
     BEGIN
     END;
 

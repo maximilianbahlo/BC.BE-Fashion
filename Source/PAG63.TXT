@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,13 @@
     SourceTable=Table5222;
     DataCaptionExpr=Heading;
     PageType=List;
+    OnInit=BEGIN
+             AmountVisible := TRUE;
+           END;
+
     OnOpenPage=BEGIN
                  RESET;
+                 SetControlVisibility;
 
                  IF "Entry No." <> 0 THEN BEGIN
                    CreateEmplLedgEntry := Rec;
@@ -136,14 +141,14 @@
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
-                Visible=FALSE }
+                Visible=DimVisible1 }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
                            ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
-                Visible=FALSE }
+                Visible=DimVisible2 }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Mitarbeiter zugewiesen ist.;
@@ -168,21 +173,22 @@
                 ToolTipML=[DEU=Gibt den Betrag des Postens an.;
                            ENU=Specifies the amount of the entry.];
                 ApplicationArea=#BasicHR;
-                SourceExpr=Amount }
+                SourceExpr=Amount;
+                Visible=AmountVisible }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
                            ENU=Specifies the total of the ledger entries that represent debits.];
                 ApplicationArea=#BasicHR;
                 SourceExpr="Debit Amount";
-                Visible=FALSE }
+                Visible=DebitCreditVisible }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
                            ENU=Specifies the total of the ledger entries that represent credits.];
                 ApplicationArea=#BasicHR;
                 SourceExpr="Credit Amount";
-                Visible=FALSE }
+                Visible=DebitCreditVisible }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, mit dem der Posten endgültig ausgeglichen (d. h. geschlossen) wurde.;
@@ -207,11 +213,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -224,6 +232,10 @@
       CreateEmplLedgEntry@1001 : Record 5222;
       Navigate@1002 : Page 344;
       Heading@1003 : Text[50];
+      AmountVisible@1007 : Boolean;
+      DebitCreditVisible@1006 : Boolean;
+      DimVisible1@1004 : Boolean;
+      DimVisible2@1005 : Boolean;
 
     LOCAL PROCEDURE FindApplnEntriesDtldtLedgEntry@1();
     VAR
@@ -262,6 +274,17 @@
               MARK(TRUE);
           END;
         UNTIL DtldEmplLedgEntry1.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetControlVisibility@2();
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
+      DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
+      DimVisible1 := GLSetup."Global Dimension 1 Code" <> '';
+      DimVisible2 := GLSetup."Global Dimension 2 Code" <> '';
     END;
 
     BEGIN

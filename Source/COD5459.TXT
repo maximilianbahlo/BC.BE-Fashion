@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       JsonArray@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
       JsonObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      IEnumerator@1002 : DotNet "'mscorlib'.System.Collections.Generic.IEnumerator`1";
 
     [External]
     PROCEDURE InitializeCollection@25(JSONString@1000 : Text);
@@ -70,6 +71,17 @@
         InitializeEmptyObject;
     END;
 
+    [External]
+    PROCEDURE InitializeFromString@49(JSONString@1000 : Text) : Boolean;
+    BEGIN
+      CLEAR(JsonObject);
+      IF JSONString <> '' THEN
+        EXIT(TryParseJObjectFromString(JsonObject,JSONString));
+
+      InitializeEmptyObject;
+      EXIT(TRUE);
+    END;
+
     PROCEDURE GetJSONObject@1(VAR JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject");
     BEGIN
       JObject := JsonObject;
@@ -92,6 +104,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetJObjectFromCollectionByIndex@13(VAR JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Index@1002 : Integer) : Boolean;
     BEGIN
       IF (GetCollectionCount = 0) OR (GetCollectionCount <= Index) THEN
@@ -129,16 +142,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPropertyValueByName@45(propertyName@1000 : Text;VAR value@1003 : Variant) : Boolean;
     BEGIN
       EXIT(GetPropertyValueFromJObjectByName(JsonObject,propertyName,value));
     END;
 
+    [Internal]
     PROCEDURE GetPropertyValueFromJObjectByPathSetToFieldRef@28(JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";propertyPath@1001 : Text;VAR FieldRef@1000 : FieldRef) : Boolean;
     VAR
       TempBlob@1015 : Record 99008535;
       OutlookSynchTypeConv@1011 : Codeunit 5302;
       JProperty@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
+      RecID@1012 : RecordID;
       Value@1005 : Variant;
       DecimalVal@1004 : Decimal;
       BoolVal@1007 : Boolean;
@@ -197,11 +213,17 @@
             FieldRef.VALUE := TempBlob.Blob;
             Success := TRUE;
           END;
+        'RecordID':
+          BEGIN
+            Success := EVALUATE(RecID,Value);
+            FieldRef.VALUE(RecID);
+          END;
       END;
 
       EXIT(Success);
     END;
 
+    [External]
     PROCEDURE GetPropertyValueFromJObjectByPath@6(JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";fullyQualifiedPropertyName@1000 : Text;VAR value@1003 : Variant) : Boolean;
     VAR
       containerJObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -326,12 +348,12 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE GetValueFromJObject@19(JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR value@1000 : Variant);
+    LOCAL PROCEDURE GetValueFromJObject@19(JToken@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";VAR value@1000 : Variant);
     VAR
       JValue@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JValue";
     BEGIN
       CLEAR(value);
-      JValue := JObject;
+      JValue := JToken;
       value := JValue.Value;
     END;
 
@@ -374,20 +396,29 @@
 
     PROCEDURE AddJPropertyToJObject@3(VAR JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";propertyName@1000 : Text;value@1003 : Variant);
     VAR
+      JObject2@1005 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       JProperty@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
       ValueText@1004 : Text;
     BEGIN
       CASE TRUE OF
+        value.ISDOTNET:
+          BEGIN
+            JObject2 := value;
+            JObject.Add(propertyName,JObject2);
+          END;
         value.ISINTEGER,
-        value.ISDECIMAL:
-          JProperty := JProperty.JProperty(propertyName,value);
+        value.ISDECIMAL,
+        value.ISBOOLEAN:
+          BEGIN
+            JProperty := JProperty.JProperty(propertyName,value);
+            JObject.Add(JProperty);
+          END;
         ELSE BEGIN
           ValueText := FORMAT(value,0,9);
           JProperty := JProperty.JProperty(propertyName,ValueText);
+          JObject.Add(JProperty);
         END;
       END;
-
-      JObject.Add(JProperty);
     END;
 
     PROCEDURE AddNullJPropertyToJObject@38(VAR JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";propertyName@1000 : Text);
@@ -397,7 +428,7 @@
       JObject.Add(propertyName,JValue.CreateNull);
     END;
 
-    PROCEDURE AddJValueToJObject@22(VAR JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";value@1003 : Variant);
+    PROCEDURE AddJValueToJObject@22(VAR JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";value@1003 : Variant);
     VAR
       JValue@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JValue";
     BEGIN
@@ -456,7 +487,8 @@
     [External]
     PROCEDURE WriteObjectToString@63() : Text;
     BEGIN
-      EXIT(JsonObject.ToString);
+      IF NOT ISNULL(JsonObject) THEN
+        EXIT(JsonObject.ToString);
     END;
 
     [External]
@@ -500,8 +532,11 @@
 
       containingPath := GetSubstringToLastPeriod(fullyQualifiedPropertyName);
       containerJToken := JObject.SelectToken(containingPath);
-      IF ISNULL(containerJToken) THEN
-        EXIT;
+      IF ISNULL(containerJToken) THEN BEGIN
+        DecomposeQualifiedPathToContainerObjectAndPropertyName(JObject,containingPath,containerJObject,propertyName);
+        containerJObject.Add(propertyName,JObject.JObject);
+        containerJToken := JObject.SelectToken(containingPath);
+      END;
 
       containerJObject := containerJToken;
       IF containingPath <> '' THEN
@@ -533,16 +568,172 @@
     END;
 
     [TryFunction]
-    [External]
     PROCEDURE TryParseJObjectFromString@39(VAR JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";StringToParse@1000 : Variant);
     BEGIN
       JObject := JObject.Parse(FORMAT(StringToParse));
     END;
 
     [TryFunction]
+    PROCEDURE TryParseJArrayFromString@57(VAR JsonArray@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";StringToParse@1000 : Variant);
+    BEGIN
+      JsonArray := JsonArray.Parse(FORMAT(StringToParse));
+    END;
+
+    [TryFunction]
     LOCAL PROCEDURE TryReadAsBase64@48(VAR TempBlob@1000 : Record 99008535;Value@1001 : Text);
     BEGIN
       TempBlob.FromBase64String(Value);
+    END;
+
+    [External]
+    PROCEDURE SetValue@47(Path@1001 : Text;Value@1002 : Variant);
+    BEGIN
+      IF ISNULL(JsonObject) THEN
+        InitializeEmptyObject;
+      ReplaceOrAddDescendantJPropertyInJObject(JsonObject,Path,Value);
+    END;
+
+    [External]
+    PROCEDURE GetValue@146(Path@1001 : Text) : Text;
+    VAR
+      SelectedJToken@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
+    BEGIN
+      IF ISNULL(JsonObject) THEN
+        EXIT('');
+
+      SelectedJToken := JsonObject.SelectToken(Path);
+      IF NOT ISNULL(SelectedJToken) THEN
+        EXIT(SelectedJToken.ToString);
+    END;
+
+    [External]
+    PROCEDURE GetValueAndSetToRecFieldNo@155(RecordRef@1003 : RecordRef;PropertyPath@1001 : Text;FieldNo@1004 : Integer) : Boolean;
+    VAR
+      FieldRef@1000 : FieldRef;
+    BEGIN
+      IF ISNULL(JsonObject) THEN
+        EXIT(FALSE);
+
+      FieldRef := RecordRef.FIELD(FieldNo);
+      EXIT(GetPropertyValueFromJObjectByPathSetToFieldRef(JsonObject,PropertyPath,FieldRef));
+    END;
+
+    [External]
+    PROCEDURE HasValue@145(Name@1000 : Text;Value@1001 : Text) : Boolean;
+    BEGIN
+      IF NOT ISNULL(JsonObject) THEN
+        EXIT(STRPOS(GetValue(Name),Value) = 1);
+    END;
+
+    [External]
+    PROCEDURE AddArrayValue@60(Value@1000 : Variant);
+    BEGIN
+      IF ISNULL(JsonArray) THEN
+        InitializeEmptyCollection;
+      JsonArray.Add(Value);
+    END;
+
+    [External]
+    PROCEDURE AddJson@50(Path@1000 : Text;JsonString@1001 : Text);
+    VAR
+      JObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+    BEGIN
+      IF JsonString <> '' THEN
+        IF TryParseJObjectFromString(JObject,JsonString) THEN
+          SetValue(Path,JObject);
+    END;
+
+    [External]
+    PROCEDURE AddJsonArray@54(Path@1000 : Text;JsonArrayString@1001 : Text);
+    VAR
+      JsonArrayLocal@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
+    BEGIN
+      IF JsonArrayString <> '' THEN
+        IF TryParseJArrayFromString(JsonArrayLocal,JsonArrayString) THEN
+          SetValue(Path,JsonArrayLocal);
+    END;
+
+    [External]
+    PROCEDURE SelectTokenFromRoot@52(Path@1000 : Text) : Boolean;
+    BEGIN
+      IF ISNULL(JsonObject) THEN
+        EXIT(FALSE);
+
+      JsonObject := JsonObject.Root;
+      JsonObject := JsonObject.SelectToken(Path);
+      EXIT(NOT ISNULL(JsonObject));
+    END;
+
+    [External]
+    PROCEDURE ReadProperties@55() : Boolean;
+    VAR
+      IEnumerable@1000 : DotNet "'mscorlib'.System.Collections.Generic.IEnumerable`1";
+    BEGIN
+      IF NOT JsonObject.HasValues THEN
+        EXIT(FALSE);
+
+      IEnumerable := JsonObject.Properties;
+      IEnumerator := IEnumerable.GetEnumerator;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE GetNextProperty@58(VAR Name@1001 : Text;VAR Value@1002 : Text) : Boolean;
+    VAR
+      JProperty@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JProperty";
+    BEGIN
+      Name := '';
+      Value := '';
+
+      IF NOT IEnumerator.MoveNext THEN
+        EXIT(FALSE);
+
+      JProperty := IEnumerator.Current;
+      IF ISNULL(JProperty) THEN
+        EXIT(FALSE);
+
+      Name := JProperty.Name;
+      Value := FORMAT(JProperty.Value);
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE SelectItemFromRoot@53(Path@1001 : Text;Index@1000 : Integer) : Boolean;
+    BEGIN
+      IF SelectTokenFromRoot(Path) THEN
+        JsonObject := JsonObject.Item(Index);
+      EXIT(NOT ISNULL(JsonObject));
+    END;
+
+    [External]
+    PROCEDURE GetCount@59() : Integer;
+    BEGIN
+      IF NOT ISNULL(JsonObject) THEN
+        EXIT(JsonObject.Count);
+    END;
+
+    [External]
+    PROCEDURE SetJsonWebResponseError@56(VAR JsonString@1000 : Text;code@1002 : Text;name@1003 : Text;description@1004 : Text);
+    BEGIN
+      IF InitializeFromString(JsonString) THEN BEGIN
+        SetValue('Error.code',code);
+        SetValue('Error.name',name);
+        SetValue('Error.description',description);
+        JsonString := WriteObjectToString;
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetJsonWebResponseError@41(JsonString@1000 : Text;VAR code@1002 : Text;VAR name@1003 : Text;VAR description@1004 : Text) : Boolean;
+    BEGIN
+      IF InitializeFromString(JsonString) THEN BEGIN
+        code := GetValue('Error.code');
+        name := GetValue('Error.name');
+        description := GetValue('Error.description');
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
     END;
 
     BEGIN

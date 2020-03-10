@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,13 +13,11 @@
                ENU=Approval Entries];
     ApplicationArea=#Suite;
     SourceTable=Table454;
-    SourceTableView=SORTING(Record ID to Approve,Workflow Step Instance ID,Sequence No.)
+    SourceTableView=SORTING(Table ID,Document Type,Document No.,Date-Time Sent for Approval)
                     ORDER(Ascending);
     PageType=List;
     UsageCategory=Lists;
     OnOpenPage=BEGIN
-                 IF Usersetup.GET(USERID) THEN
-                   SETCURRENTKEY("Table ID","Document Type","Document No.");
                  MarkAllWhereUserisApproverOrSender;
                END;
 
@@ -289,11 +287,13 @@
                 UpdatePropagation=SubPart }
 
     { 5   ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 4   ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -302,7 +302,6 @@
   CODE
   {
     VAR
-      Usersetup@1000 : Record 91;
       Overdue@1005 : 'Yes, ';
       RecordIDText@1001 : Text;
       ShowChangeFactBox@1002 : Boolean;
@@ -314,7 +313,7 @@
     BEGIN
       IF TableId <> 0 THEN BEGIN
         FILTERGROUP(2);
-        SETCURRENTKEY("Table ID","Document Type","Document No.");
+        SETCURRENTKEY("Table ID","Document Type","Document No.","Date-Time Sent for Approval");
         SETRANGE("Table ID",TableId);
         SETRANGE("Document Type",DocumentType);
         IF DocumentNo <> '' THEN

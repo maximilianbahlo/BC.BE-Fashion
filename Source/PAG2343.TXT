@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -97,6 +97,7 @@
       SetAsDefaultTelemetryTxt@1010 : TextConst '@@@={LOCKED};DEU=Default payment instructions changed.;ENU=Default payment instructions changed.';
       NewRecordTelemetryTxt@1011 : TextConst '@@@={LOCKED};DEU=New payment instructions inserted.;ENU=New payment instructions inserted.';
 
+    [External]
     PROCEDURE SetPaymentInstructionsOnPage@1(NewO365PaymentInstructions@1000 : Record 2155);
     BEGIN
       O365PaymentInstructions := NewO365PaymentInstructions;
@@ -125,6 +126,7 @@
         DefaultTxt := SetAsDefaultLbl;
     END;
 
+    [External]
     PROCEDURE GetIsDefault@3() : Boolean;
     BEGIN
       EXIT(IsDefault);

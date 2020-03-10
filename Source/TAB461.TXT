@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=2 }
-    { 4   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 4   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
@@ -130,16 +130,6 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 5079200;;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079201;;Source Document Line No.;Integer   ;CaptionML=[DEU=Herkunftsbelegzeilennr.;
-                                                              ENU=Source Document Line No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079202;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -352,11 +342,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 new fields 5079200..5079202
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -281,6 +281,7 @@
       InsuranceReg.INIT;
       InsuranceReg."No." := InsuranceReg."No." + 1;
       InsuranceReg."Creation Date" := TODAY;
+      InsuranceReg."Creation Time" := TIME;
       InsuranceReg."Source Code" := SourceCodeSetup."Compress Insurance Ledger";
       InsuranceReg."User ID" := USERID;
       InsuranceReg."From Entry No." := LastEntryNo + 1;
@@ -386,6 +387,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewInsCoverageLedgEntry@1000 : Record 5629);
     BEGIN
       LastEntryNo := LastEntryNo + 1;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,8 @@
              END;
 
     OnRename=BEGIN
-               ERROR(Text000,TABLECAPTION);
+               IF ("Table ID" <> xRec."Table ID") OR ("Dimension Code" <> xRec."Dimension Code") THEN
+                 ERROR(Text000,TABLECAPTION);
              END;
 
     CaptionML=[DEU=Vorgabedimension;
@@ -71,35 +72,26 @@
                                                    CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID];
                                                    NotBlank=Yes }
-    { 2   ;   ;No.                 ;Code20        ;TableRelation=IF (Table ID=CONST(13)) Salesperson/Purchaser
-                                                                 ELSE IF (Table ID=CONST(15)) "G/L Account"
-                                                                 ELSE IF (Table ID=CONST(18)) Customer
-                                                                 ELSE IF (Table ID=CONST(23)) Vendor
-                                                                 ELSE IF (Table ID=CONST(27)) Item
-                                                                 ELSE IF (Table ID=CONST(152)) "Resource Group"
-                                                                 ELSE IF (Table ID=CONST(156)) Resource
-                                                                 ELSE IF (Table ID=CONST(167)) Job
-                                                                 ELSE IF (Table ID=CONST(270)) "Bank Account"
-                                                                 ELSE IF (Table ID=CONST(413)) "IC Partner"
-                                                                 ELSE IF (Table ID=CONST(5071)) Campaign
-                                                                 ELSE IF (Table ID=CONST(5200)) Employee
-                                                                 ELSE IF (Table ID=CONST(5600)) "Fixed Asset"
-                                                                 ELSE IF (Table ID=CONST(5628)) Insurance
-                                                                 ELSE IF (Table ID=CONST(5903)) "Service Order Type"
-                                                                 ELSE IF (Table ID=CONST(5904)) "Service Item Group"
-                                                                 ELSE IF (Table ID=CONST(5940)) "Service Item"
-                                                                 ELSE IF (Table ID=CONST(5714)) "Responsibility Center"
-                                                                 ELSE IF (Table ID=CONST(5800)) "Item Charge"
-                                                                 ELSE IF (Table ID=CONST(99000754)) "Work Center"
-                                                                 ELSE IF (Table ID=CONST(5105)) "Customer Template"
-                                                                 ELSE IF (Table ID=CONST(849)) "Cash Flow Manual Revenue"
-                                                                 ELSE IF (Table ID=CONST(850)) "Cash Flow Manual Expense";
+    { 2   ;   ;No.                 ;Code20        ;OnValidate=VAR
+                                                                RecRef@1002 : RecordRef;
+                                                              BEGIN
+                                                                IF "No." = '' THEN
+                                                                  EXIT;
+                                                                RecRef.OPEN("Table ID");
+                                                                SetRangeToLastFieldInPrimaryKey(RecRef,"No.");
+                                                                IF RecRef.ISEMPTY THEN
+                                                                  ERROR(NoValidateErr,"No.",RecRef.CAPTION);
+                                                                RecRef.CLOSE;
+                                                              END;
+
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 3   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension;
                                                    OnValidate=BEGIN
                                                                 CheckDimension("Dimension Code");
                                                                 UpdateDimensionId;
+                                                                IF "Dimension Code" <> xRec."Dimension Code" THEN
+                                                                  VALIDATE("Dimension Value Code",'');
                                                               END;
 
                                                    CaptionML=[DEU=Dimensionscode;
@@ -134,14 +126,19 @@
                                                    OptionCaptionML=[DEU=" ,Ändern,Löschen";
                                                                     ENU=" ,Change,Delete"];
                                                    OptionString=[ ,Change,Delete] }
-    { 8000;   ;ParentId            ;GUID          ;OnValidate=BEGIN
+    { 8000;   ;ParentId            ;GUID          ;TableRelation=IF (Table ID=CONST(15)) "G/L Account".Id
+                                                                 ELSE IF (Table ID=CONST(18)) Customer.Id
+                                                                 ELSE IF (Table ID=CONST(23)) Vendor.Id
+                                                                 ELSE IF (Table ID=CONST(5200)) Employee.Id;
+                                                   OnValidate=BEGIN
                                                                 UpdateTableIdAndNo(ParentId);
                                                               END;
 
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ParentId;
                                                               ENU=ParentId] }
-    { 8001;   ;DimensionId         ;GUID          ;OnValidate=VAR
+    { 8001;   ;DimensionId         ;GUID          ;TableRelation=Dimension.Id;
+                                                   OnValidate=VAR
                                                                 Dimension@1000 : Record 348;
                                                               BEGIN
                                                                 Dimension.SETRANGE(Id,DimensionId);
@@ -155,7 +152,8 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=DimensionId;
                                                               ENU=DimensionId] }
-    { 8002;   ;DimensionValueId    ;GUID          ;OnValidate=VAR
+    { 8002;   ;DimensionValueId    ;GUID          ;TableRelation="Dimension Value".Id;
+                                                   OnValidate=VAR
                                                                 DimensionValue@1000 : Record 349;
                                                               BEGIN
                                                                 IF ISNULLGUID(DimensionValueId) THEN BEGIN
@@ -199,6 +197,7 @@
       DimensionIdMismatchErr@1006 : TextConst '@@@={Locked};DEU=The "dimensionId" and "dimensionValueId" match to different Dimension records.;ENU=The "dimensionId" and "dimensionValueId" match to different Dimension records.';
       ParentIdDoesNotMatchAnIntegrationRecordErr@1007 : TextConst '@@@={Locked};DEU=The "parenteId" does not match to any entity.;ENU=The "parenteId" does not match to any entity.';
       RequestedRecordIsNotSupportedErr@1008 : TextConst '@@@={Locked};DEU=Images are not supported for requested entity - %1.;ENU=Images are not supported for requested entity - %1.';
+      NoValidateErr@1004 : TextConst '@@@="%1 - a master table record key value; %2 - table caption. ";DEU="Die Feldnummer der Tabelle ""Vorgabedimension"" enthält einen Wert (%1), der in der zugehörigen Tabelle (%2) nicht gefunden wurde. ";ENU=The field No. of table Default Dimension contains a value (%1) that cannot be found in the related table (%2).';
 
     [External]
     PROCEDURE GetCaption@3() : Text[250];
@@ -567,6 +566,16 @@
         TESTFIELD("Dimension Value Code",'');
     END;
 
+    LOCAL PROCEDURE SetRangeToLastFieldInPrimaryKey@7(RecRef@1000 : RecordRef;Value@1001 : Code[20]);
+    VAR
+      FieldRef@1002 : FieldRef;
+      KeyRef@1003 : KeyRef;
+    BEGIN
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(KeyRef.FIELDCOUNT);
+      FieldRef.SETRANGE(Value);
+    END;
+
     LOCAL PROCEDURE UpdateTableIdAndNo@11(Id@1002 : GUID);
     VAR
       IntegrationRecord@1001 : Record 5151;
@@ -651,8 +660,11 @@
     BEGIN
       IF DimensionValue.GET("Dimension Code","Dimension Value Code") THEN
         DimensionValueId := DimensionValue.Id;
+      IF "Dimension Value Code" = '' THEN
+        CLEAR(DimensionValueId);
     END;
 
+    [External]
     PROCEDURE UpdateReferencedIds@13();
     BEGIN
       UpdateParentId;

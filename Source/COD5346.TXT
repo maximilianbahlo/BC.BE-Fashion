@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -150,6 +150,77 @@
       END;
 
       EXIT(FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterReleaseSalesDoc)]
+    LOCAL PROCEDURE CreateCRMPostOnAfterReleaseSalesDoc@26(VAR SalesHeader@1000 : Record 36);
+    VAR
+      CRMPostBuffer@1003 : Record 5387;
+    BEGIN
+      IF NOT (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) THEN
+        EXIT;
+
+      IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
+        EXIT;
+
+      CreateCRMPostBufferEntry(SalesHeader.RECORDID,CRMPostBuffer.ChangeType::SalesDocReleased);
+    END;
+
+    [EventSubscriber(Codeunit,414,OnAfterReleaseSalesDoc)]
+    LOCAL PROCEDURE CreateACRMPostOnAfterReleaseSalesDoc@35(VAR SalesHeader@1000 : Record 36;PreviewMode@1001 : Boolean;VAR LinesWereModified@1002 : Boolean);
+    VAR
+      CRMPostBuffer@1003 : Record 5387;
+    BEGIN
+      IF PreviewMode THEN
+        EXIT;
+
+      IF NOT (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) THEN
+        EXIT;
+
+      IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
+        EXIT;
+
+      CreateCRMPostBufferEntry(SalesHeader.RECORDID,CRMPostBuffer.ChangeType::SalesDocReleased);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterSalesShptHeaderInsert)]
+    LOCAL PROCEDURE CreateACRMPostOnAfterSalesShptHeaderInsert@9(VAR SalesShipmentHeader@1000 : Record 110;SalesHeader@1001 : Record 36;SuppressCommit@1002 : Boolean);
+    VAR
+      CRMPostBuffer@1003 : Record 5387;
+    BEGIN
+      IF NOT (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) THEN
+        EXIT;
+
+      IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
+        EXIT;
+
+      CreateCRMPostBufferEntry(SalesHeader.RECORDID,CRMPostBuffer.ChangeType::SalesShptHeaderCreated);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterSalesInvHeaderInsert)]
+    LOCAL PROCEDURE CreateACRMPostOnAfterSalesInvHeaderInsert@10(VAR SalesInvHeader@1000 : Record 112;SalesHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    VAR
+      CRMPostBuffer@1003 : Record 5387;
+    BEGIN
+      IF NOT (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) THEN
+        EXIT;
+
+      IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
+        EXIT;
+
+      CreateCRMPostBufferEntry(SalesHeader.RECORDID,CRMPostBuffer.ChangeType::SalesInvHeaderCreated);
+    END;
+
+    LOCAL PROCEDURE CreateCRMPostBufferEntry@8(RecId@1000 : RecordID;ChangeType@1001 : Option);
+    VAR
+      CRMPostBuffer@1002 : Record 5387;
+    BEGIN
+      CRMPostBuffer.ID := CREATEGUID;
+      CRMPostBuffer."Table ID" := DATABASE::"Sales Header";
+      CRMPostBuffer.RecId := RecId;
+      CRMPostBuffer.ChangeType := ChangeType;
+      CRMPostBuffer.ChangeDateTime := CURRENTDATETIME;
+      CRMPostBuffer.INSERT;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       Tags@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
       Color@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       DominantColors@1005 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
-      Faces@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      Faces@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JArray";
       LastAnalysisType@1006 : 'Tags,Faces,Color';
 
     [External]
@@ -29,7 +29,7 @@
       Tags := Tags.JArray;
       Color := Color.JObject;
       DominantColors := DominantColors.JArray;
-      Faces := Faces.JObject;
+      Faces := Faces.JArray;
 
       LastAnalysisType := AnalysisType;
 
@@ -42,8 +42,8 @@
           IF NOT JSONManagement.GetArrayPropertyValueFromJObjectByName(Result,'predictions',Tags) THEN
             Tags := Tags.JArray;
 
-      IF NOT JSONManagement.GetObjectPropertyValueFromJObjectByName(Result,'faces',Faces) THEN
-        Faces := Faces.JObject;
+      IF NOT JSONManagement.GetArrayPropertyValueFromJObjectByName(Result,'faces',Faces) THEN
+        Faces := Faces.JArray;
 
       Color := Color.JObject;
       DominantColors := DominantColors.JArray;
@@ -174,58 +174,6 @@
     PROCEDURE GetLatestAnalysisType@11(VAR AnalysisType@1000 : 'Tags,Faces,Color');
     BEGIN
       AnalysisType := LastAnalysisType;
-    END;
-
-    EVENT Color@1003::PropertyChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT Color@1003::PropertyChanging@118(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangingEventArgs");
-    BEGIN
-    END;
-
-    EVENT Color@1003::ListChanged@119(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.ListChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT Color@1003::AddingNew@120(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.AddingNewEventArgs");
-    BEGIN
-    END;
-
-    EVENT Color@1003::CollectionChanged@121(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT Faces@1004::PropertyChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT Faces@1004::PropertyChanging@118(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangingEventArgs");
-    BEGIN
-    END;
-
-    EVENT Faces@1004::ListChanged@119(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.ListChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT Faces@1004::AddingNew@120(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.AddingNewEventArgs");
-    BEGIN
-    END;
-
-    EVENT Faces@1004::CollectionChanged@121(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT DominantColors@1005::ListChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.ListChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT DominantColors@1005::AddingNew@118(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.AddingNewEventArgs");
-    BEGIN
-    END;
-
-    EVENT DominantColors@1005::CollectionChanged@119(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
-    BEGIN
     END;
 
     BEGIN

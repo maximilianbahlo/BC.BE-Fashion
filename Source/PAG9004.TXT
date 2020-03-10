@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -159,8 +159,8 @@
                       RunObject=Report 11005;
                       Image=Report }
       { 150     ;1   ;Action    ;
-                      CaptionML=[DEU=MwSt.-Abstimmung;
-                                 ENU=VAT Reconciliation];
+                      CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+                                 ENU=G/L - VAT Reconciliation];
                       ToolTipML=[DEU=Überprüfen Sie, dass die MwSt.-Beträge in den MwSt.-Abrechnungen mit den Beträgen aus den Hauptbucheinträgen übereinstimmen.;
                                  ENU=Verify that the VAT amounts on the VAT statements match the amounts from the G/L entries.];
                       ApplicationArea=#Basic,#Suite;
@@ -183,7 +183,7 @@
                       RunObject=Report 88;
                       Image=Report }
       { 59      ;1   ;Action    ;
-                      CaptionML=[DEU=EU-&Verkaufsübersicht;
+                      CaptionML=[DEU=Zusammen&fassende Meldung;
                                  ENU=EC &Sales List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln.;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
@@ -454,9 +454,7 @@
                                  ENU=View the approval requests that you have sent.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 658;
-                      RunPageView=SORTING(Record ID to Approve,Workflow Step Instance ID,Sequence No.)
-                                  ORDER(Ascending)
-                                  WHERE(Status=FILTER(Open));
+                      RunPageView=WHERE(Status=FILTER(Open));
                       Image=Approvals }
       { 23      ;2   ;Action    ;
                       Name=RequestsToApprove;

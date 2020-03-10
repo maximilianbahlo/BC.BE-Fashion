@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1272,14 +1272,6 @@
                            ENU=Tax Area ID];
                 ApplicationArea=#All;
                 SourceExpr="Tax Area ID" }
-
-    { 159 ;2   ;Field     ;
-                Name=taxAreaDisplayName;
-                CaptionML=[@@@={Locked};
-                           DEU=Tax Area Display Name;
-                           ENU=Tax Area Display Name];
-                ApplicationArea=#All;
-                SourceExpr="Tax Area Display Name" }
 
     { 160 ;2   ;Field     ;
                 Name=contactId;

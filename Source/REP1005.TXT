@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -123,8 +123,6 @@
                                  SETFILTER("Expiration Date",'%1 | %2..',0D,WORKDATE);
                                END;
 
-                               CurrReport.CREATETOTALS("Total Cost","Total Price");
-
                                IF "Job Journal Batch"."No. Series" <> '' THEN
                                  NoSeries.GET("Job Journal Batch"."No. Series");
                                LastPostingDate := 0D;
@@ -134,6 +132,7 @@
                OnAfterGetRecord=VAR
                                   UserSetupManagement@1001 : Codeunit 5700;
                                   InvtPeriodEndDate@1000 : Date;
+                                  TempErrorText@1002 : Text[250];
                                 BEGIN
                                   IF EmptyLine THEN
                                     EXIT;
@@ -206,7 +205,8 @@
                                         AddError(Text010);
                                     LastPostingDate := "Posting Date";
 
-                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                    IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                      AddError(TempErrorText);
 
                                     IF Type = Type::Item THEN BEGIN
                                       InvtPeriodEndDate := "Posting Date";
@@ -480,6 +480,7 @@
       ErrorText[ErrorCounter] := Text;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewShowDim@1001 : Boolean);
     BEGIN
       ShowDim := NewShowDim;

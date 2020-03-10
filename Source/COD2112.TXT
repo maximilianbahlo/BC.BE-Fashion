@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
       PhotoLbl@1001 : TextConst '@@@="%1 = a number, e.g. 1, 2, 3,...";DEU=Foto %1;ENU=Photo %1';
       MovieLbl@1000 : TextConst '@@@="%1 = a number, e.g. 1, 2, 3,...";DEU=Film %1;ENU=Movie %1';
       MegaBytesLbl@1004 : TextConst '@@@="%1=the number of megabytes";DEU=%1 MB;ENU=%1 MB';
+      AttachmentNameToBeTruncatedMsg@1005 : TextConst '@@@="%1=the allowed size of the file name";DEU=Namen von Anlagen dürfen bis zu %1 Zeichen enthalten. Wir kürzen längere Namen auf diese Länge.;ENU=Names of attachments can contain up to %1 characters. We will shorten longer names to that length.';
+      AttachmentNameSizeNotificationGuidTok@1006 : TextConst '@@@={Locked};DEU=9784860c-a89d-439e-b845-424206790b9e;ENU=9784860c-a89d-439e-b845-424206790b9e';
 
     [External]
     PROCEDURE GetNoOfAttachments@124(RecordVariant@1002 : Variant) : Integer;
@@ -102,6 +104,7 @@
       NoOfAttachments := GetNoOfAttachments(RecordVariant);
     END;
 
+    [External]
     PROCEDURE ImportAttachmentFromFileSystem@5(VAR IncomingDocumentAttachmentOrig@1001 : Record 133);
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -123,6 +126,7 @@
       IncomingDocumentAttachment.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE OpenAttachmentPreviewIfSupported@1(IncomingDocumentAttachment@1000 : Record 133);
     BEGIN
       WITH IncomingDocumentAttachment DO BEGIN
@@ -145,6 +149,22 @@
     BEGIN
       IF GetSizeOfAttachments(IncomingDocumentAttachment) > GetMaxEmailAttachmentsSize THEN
         MESSAGE(STRSUBSTNO(EmailSizeAboveMaxTxt,GetMaxEmailAttachmentsSizeAsText));
+    END;
+
+    PROCEDURE NotifyIfFileNameIsTruncated@7(VAR IncomingDocumentAttachment@1000 : Record 133);
+    VAR
+      AttachmentNameSizeNotification@1003 : Notification;
+      AttachmentNameSize@1001 : Integer;
+      AllowedAttachmentNameSize@1002 : Integer;
+    BEGIN
+      AttachmentNameSize := STRLEN(STRSUBSTNO('%1.%2',IncomingDocumentAttachment.Name,IncomingDocumentAttachment."File Extension"));
+      AllowedAttachmentNameSize := GetMaxAllowedFileNameSize;
+      IF AttachmentNameSize > AllowedAttachmentNameSize THEN BEGIN
+        AttachmentNameSizeNotification.ID := AttachmentNameSizeNotificationGuidTok;
+        AttachmentNameSizeNotification.MESSAGE(STRSUBSTNO(AttachmentNameToBeTruncatedMsg,AllowedAttachmentNameSize));
+        AttachmentNameSizeNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+        AttachmentNameSizeNotification.SEND;
+      END;
     END;
 
     PROCEDURE AssertIncomingDocumentSizeBelowMax@6(VAR IncomingDocumentAttachment@1000 : Record 133);
@@ -180,6 +200,13 @@
       Bytes := GetMaxEmailAttachmentsSize;
       MegaBytes := Bytes DIV (1024 * 1024);
       EXIT(STRSUBSTNO(MegaBytesLbl,MegaBytes));
+    END;
+
+    PROCEDURE GetMaxAllowedFileNameSize@10() : Integer;
+    VAR
+      EmailItem@1001 : Record 9500;
+    BEGIN
+      EXIT(MAXSTRLEN(EmailItem."Attachment Name 2"));
     END;
 
     BEGIN

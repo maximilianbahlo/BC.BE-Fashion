@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -107,13 +107,6 @@
       COMMIT;
     END;
 
-    PROCEDURE RunReportManually@5079200(ReportID_P@5079200 : Integer;VAR JobQueueEntry_PT@5079201 : Record 472);
-    BEGIN
-      // Fashion FN TB 13.07.16 ...
-      RunReport(ReportID_P,JobQueueEntry_PT);
-      // ... Fashion FN TB 13.07.16
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnAfterRun@2(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
@@ -125,9 +118,6 @@
     END;
 
     BEGIN
-    {
-      Fashion TB 13.07.16 #703 neue Fkt. RunReportManually zum manuellen Aufruf von Reports in Job Queues
-    }
     END.
   }
 }

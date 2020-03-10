@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     SourceTable=Table21;
     SourceTableView=SORTING(Entry No.)
                     ORDER(Descending);
-    PageType=CardPart;
+    PageType=ListPart;
     OnOpenPage=BEGIN
                  SETRANGE("Document Type","Document Type"::Invoice);
                  SETRANGE(Open,TRUE);
@@ -107,9 +107,10 @@
   {
     VAR
       StyleTxt@1000 : Text;
-      CustomerName@1001 : Text[250];
+      CustomerName@1001 : Text[100];
       FilterForRemAmtDrillDwnTxt@1002 : TextConst '@@@="%1 - Entry No. for Vendor ledger entry. ";DEU="&filter=''Detailed Cust. Ledg. Entry''.''Cust. Ledger Entry No.'' IS ''%1''";ENU="&filter=''Detailed Cust. Ledg. Entry''.''Cust. Ledger Entry No.'' IS ''%1''"';
 
+    [External]
     PROCEDURE SetFilterForOverdueSalesInvoiceAmount@1();
     BEGIN
       RESET;
@@ -122,6 +123,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE SetFilterForSalesDocsDueToday@2();
     BEGIN
       RESET;
@@ -132,6 +134,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE SetFilterForSalesDocsDueNextWeek@3();
     BEGIN
       RESET;

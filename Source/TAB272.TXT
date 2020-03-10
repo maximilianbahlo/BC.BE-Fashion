@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
@@ -65,9 +65,9 @@
                                                    OptionString=[ ,Printed,Voided,Posted,Financially Voided] }
     { 15  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 16  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Bal. Account Type=CONST(Customer)) Customer
                                                                  ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
@@ -122,7 +122,7 @@
   {
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Bank Account No.,Check Date              }
-    {    ;Bank Account No.,Entry Status,Check No.  }
+    {    ;Bank Account No.,Entry Status,Check No.,Statement Status }
     {    ;Bank Account Ledger Entry No.            }
     {    ;Bank Account No.,Open                    }
     {    ;Document No.,Posting Date                }
@@ -189,7 +189,7 @@
     END;
 
     [External]
-    PROCEDURE GetPayee@4() Payee : Text[50];
+    PROCEDURE GetPayee@4() Payee : Text[100];
     VAR
       Vendor@1003 : Record 23;
       Customer@1002 : Record 18;

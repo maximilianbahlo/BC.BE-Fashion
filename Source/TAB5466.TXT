@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
     VAR
       DefaultCustomerPaymentsBatchNameTxt@1001 : TextConst '@@@=It should be translated the same way as Default Journal Batch Name;DEU=FIBU;ENU=GENERAL';
 
+    [External]
     PROCEDURE SafeGet@2();
     BEGIN
       IF NOT GET THEN

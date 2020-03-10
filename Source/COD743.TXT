@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Text001@1001 : TextConst 'DEU=Mit dieser Aktion wird der Bericht auch als freigegeben gekennzeichnet. Sind Sie sicher, dass Sie fortfahren möchten?;ENU=This action will also mark the report as released. Are you sure you want to continue?';
       Text002@1140000 : TextConst 'DEU=Sie können den bereits übermittelten Bericht nicht exportieren. Öffnen Sie den Bericht erst neu.;ENU=You cannot export already submitted report. Reopen report first.';
 
+    [External]
     PROCEDURE Export@2(VATReportHeader@1000 : Record 740);
     BEGIN
       CASE VATReportHeader.Status OF

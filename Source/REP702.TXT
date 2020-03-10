@@ -2,58 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lager Buch.-Blatt - Test;
                ENU=Inventory Posting - Test];
-    OnInitReport=BEGIN
-                   // Fashion ...
-                   InvtSetup.GET;
-                   ShowPrintCompanyLogo_G := NOT (InvtSetup."Logo Position on Documents" = InvtSetup."Logo Position on Documents"::"No Logo");
-                   IF NOT ShowPrintCompanyLogo_G THEN
-                     PrintCompanyLogo_G := FALSE;
-                   // ...Fashion
-                 END;
-
     OnPreReport=BEGIN
                   ItemJnlLineFilter := "Item Journal Line".GETFILTERS;
                   GLSetup.GET;
                   InvtSetup.GET;
-
-                  // Fashion ...
-                  ShowP1_G := FALSE;
-                  ShowP2_G := FALSE;
-                  ShowP3_G := FALSE;
-                  IF PrintCompanyLogo_G THEN BEGIN
-                    CASE InvtSetup."Logo Position on Documents" OF
-                      InvtSetup."Logo Position on Documents"::Center:
-                        BEGIN
-                          CompanyInfo1.GET;
-                          ShowP1_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Right:
-                        BEGIN
-                          CompanyInfo2.GET;
-                          ShowP2_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Left:
-                        BEGIN
-                          CompanyInfo3.GET;
-                          ShowP3_G := TRUE;
-                        END;
-                    END;
-                  END;
-                  CompanyInfo1.CALCFIELDS(Picture);
-                  CompanyInfo2.CALCFIELDS(Picture);
-                  CompanyInfo3.CALCFIELDS(Picture);
-                  // ... Fashion
                 END;
 
-    PreviewMode=PrintLayout;
   }
   DATASET
   {
@@ -79,32 +41,6 @@
     { 149 ;1   ;Column  ;Item_Journal_Batch_Name;
                SourceExpr=Name }
 
-    { 5079203;1;DataItem;SendHeaderFields    ;
-               DataItemTable=Table2000000026;
-               DataItemTableView=SORTING(Number)
-                                 WHERE(Number=CONST(1)) }
-
-    { 5079204;2;Column  ;IsHeaderInfo        ;
-               SourceExpr=TRUE }
-
-    { 5079205;2;Column  ;ShowP1              ;
-               SourceExpr=ShowP1_G }
-
-    { 5079206;2;Column  ;ShowP2              ;
-               SourceExpr=ShowP2_G }
-
-    { 5079207;2;Column  ;ShowP3              ;
-               SourceExpr=ShowP3_G }
-
-    { 5079202;2;Column  ;CompanyInfoPictureRight;
-               SourceExpr=CompanyInfo2.Picture }
-
-    { 5079201;2;Column  ;CompanyInfoPictureCenter;
-               SourceExpr=CompanyInfo1.Picture }
-
-    { 5079200;2;Column  ;CompanyInfoPictureLeft;
-               SourceExpr=CompanyInfo3.Picture }
-
     { 8280;1   ;DataItem;                    ;
                DataItemTable=Table83;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.);
@@ -121,7 +57,8 @@
                                        FIELDCAPTION("Expiration Date")));
                                  SETFILTER("Expiration Date",'%1 | %2..',0D,WORKDATE);
                                END;
-                               CurrReport.CREATETOTALS(NoOfEntries,TotalCostAmounts);
+                               CLEAR(NoOfEntries);
+                               CLEAR(TotalCostAmounts);
                                IF "Item Journal Batch"."No. Series" <> '' THEN
                                  NoSeries.GET("Item Journal Batch"."No. Series");
                                LastPostingDate := 0D;
@@ -135,6 +72,7 @@
                                   UserSetupManagement@1005 : Codeunit 5700;
                                   InvtPeriodEndDate@1002 : Date;
                                   QtyToPostBase@1004 : Decimal;
+                                  TempErrorText@1006 : Text[250];
                                 BEGIN
                                   NoOfEntries["Entry Type" + 1] := 1;
 
@@ -148,11 +86,9 @@
                                   THEN BEGIN
                                     TotalAmount := TotalAmount + Amount;
                                     TotalCostAmount := TotalCostAmount + CostAmount;
-                                    TotalQty := TotalQty + Quantity;  // Fashion
                                   END ELSE BEGIN
                                     TotalAmount := TotalAmount - Amount;
                                     TotalCostAmount := TotalCostAmount - CostAmount;
-                                    TotalQty := TotalQty - Quantity;  // Fashion
                                   END;
 
                                   IF ("Item No." = '') AND (Quantity = 0) THEN
@@ -192,7 +128,8 @@
                                         AddError(Text006);
                                     LastPostingDate := "Posting Date";
 
-                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                    IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                      AddError(TempErrorText);
 
                                     InvtPeriodEndDate := "Posting Date";
                                     IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
@@ -438,31 +375,26 @@
                                       BEGIN
                                         TotalAm1 := TotalAm1 + Amount;
                                         TotalCostAm1 := TotalCostAm1 + CostAmount;
-                                        TotalQty1 := TotalQty1 + Quantity;  // Fashion
                                       END;
                                     2:
                                       BEGIN
                                         TotalAm2 := TotalAm2 + Amount;
                                         TotalCostAm2 := TotalCostAm2 + CostAmount;
-                                        TotalQty2 := TotalQty2 + Quantity;  // Fashion
                                       END;
                                     3:
                                       BEGIN
                                         TotalAm3 := TotalAm3 + Amount;
                                         TotalCostAm3 := TotalCostAm3 + CostAmount;
-                                        TotalQty3 := TotalQty3 + Quantity;  // Fashion
                                       END;
                                     4:
                                       BEGIN
                                         TotalAm4 := TotalAm4 + Amount;
                                         TotalCostAm4 := TotalCostAm4 + CostAmount;
-                                        TotalQty4 := TotalQty4 + Quantity;  // Fashion
                                       END;
                                     5:
                                       BEGIN
                                         TotalAm5 := TotalAm5 + Amount;
                                         TotalCostAm5 := TotalCostAm5 + CostAmount;
-                                        TotalQty5 := TotalQty5 + Quantity;  // Fashion
                                       END;
                                   END;
                                 END;
@@ -528,26 +460,6 @@
     { 240 ;2   ;Column  ;TotalAm5            ;
                SourceExpr=TotalAm5 }
 
-    { 5079220;2;Column  ;TotalQty1           ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty1 }
-
-    { 5079219;2;Column  ;TotalQty2           ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty2 }
-
-    { 5079218;2;Column  ;TotalQty3           ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty3 }
-
-    { 5079217;2;Column  ;TotalQty4           ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty4 }
-
-    { 5079216;2;Column  ;TotalQty5           ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty5 }
-
     { 23  ;2   ;Column  ;Item_Journal_Line__Posting_Date_;
                SourceExpr=FORMAT("Posting Date") }
 
@@ -557,38 +469,11 @@
     { 25  ;2   ;Column  ;Item_Journal_Line__Item_No__;
                SourceExpr="Item No." }
 
-    { 5079208;2;Column  ;Item_Journal_Line__Item_No2;
-               SourceExpr="Item No. 2" }
-
     { 26  ;2   ;Column  ;Item_Journal_Line_Description;
                SourceExpr=Description }
 
-    { 5079210;2;Column  ;SizeRun_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Size Run" }
-
-    { 5079211;2;Column  ;Size_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr=Size }
-
-    { 5079212;2;Column  ;Colour_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr=Colour }
-
-    { 5079213;2;Column  ;ColourDescription_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Colour Description" }
-
     { 27  ;2   ;Column  ;Item_Journal_Line_Quantity;
                SourceExpr=Quantity }
-
-    { 5079215;2;Column  ;GrossSalesPriceLCY_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Item Journal Line"."Gross Sales Price (LCY)" }
-
-    { 5079214;2;Column  ;LocationCode_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Item Journal Line"."Location Code" }
 
     { 28  ;2   ;Column  ;Item_Journal_Line__Invoiced_Quantity_;
                SourceExpr="Invoiced Quantity" }
@@ -715,10 +600,6 @@
                SourceExpr=TotalCostAmount;
                AutoFormatType=1 }
 
-    { 5079221;2;Column  ;TotalQty            ;
-               DecimalPlaces=0:2;
-               SourceExpr=TotalQty }
-
     { 1   ;2   ;Column  ;Inventory_Posting___TestCaption;
                SourceExpr=Inventory_Posting___TestCaptionLbl }
 
@@ -739,9 +620,6 @@
 
     { 13  ;2   ;Column  ;Item_Journal_Line__Item_No__Caption;
                SourceExpr=FIELDCAPTION("Item No.") }
-
-    { 5079209;2;Column  ;ItemJournalLine_ItemNo2_Caption;
-               SourceExpr=FIELDCAPTION("Item No. 2") }
 
     { 14  ;2   ;Column  ;Item_Journal_Line_DescriptionCaption;
                SourceExpr=FIELDCAPTION(Description) }
@@ -906,36 +784,10 @@
                   ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
-      { 5079200;2;Field     ;
-                  Name=PrintCompanyLogo;
-                  CaptionML=[DEU=Drucke Firmenlogo;
-                             ENU=Print Company Logo];
-                  SourceExpr=PrintCompanyLogo_G;
-                  Visible=ShowPrintCompanyLogo_G }
-
     }
   }
   LABELS
   {
-    { 5079229;PurchaseAmount_lbl;
-                                CaptionML=[DEU=Einstands- betrag;
-                                           ENU=Purchase Amount] }
-    { 5079228;SalesAmount_lbl  ;CaptionML=[DEU=Verkaufs- betrag;
-                                           ENU=Sales Amount] }
-    { 5079227;PurchaseCost_lbl ;CaptionML=[DEU=Einstands- preis;
-                                           ENU=Purchase Cost] }
-    { 5079226;SalesPrice_lbl   ;CaptionML=[DEU=Verkaufs- preis;
-                                           ENU=Sales Price] }
-    { 5079225;SizeRun_lbl      ;CaptionML=[DEU=Größen- gang;
-                                           ENU=Size Run] }
-    { 5079224;Location_lbl     ;CaptionML=[DEU=Lager;
-                                           ENU=Location] }
-    { 5079223;PostDat_lbl      ;CaptionML=[DEU=Buchungs- datum;
-                                           ENU=Posting Date] }
-    { 5079222;Colour_lbl       ;CaptionML=[DEU=Farbe Code;
-                                           ENU=Colour Code] }
-    { 5079230;ColourDescr_lbl  ;CaptionML=[DEU=Farb- beschr.;
-                                           ENU=Colour Description] }
   }
   CODE
   {
@@ -975,7 +827,6 @@
       TotalCostAmounts@1057 : ARRAY [7] OF Decimal;
       TotalAmount@1034 : Decimal;
       TotalCostAmount@1058 : Decimal;
-      TotalQty@5079213 : Decimal;
       Day@1035 : Integer;
       Week@1036 : Integer;
       Month@1037 : Integer;
@@ -1015,19 +866,6 @@
       TotalAmountCaptionLbl@6778 : TextConst 'DEU=Gesamt;ENU=Total';
       DimensionsCaptionLbl@2995 : TextConst 'DEU=Dimensionen;ENU=Dimensions';
       ErrorText_Number_CaptionLbl@5070 : TextConst 'DEU=Warnung!;ENU=Warning!';
-      PrintCompanyLogo_G@5079200 : Boolean;
-      ShowPrintCompanyLogo_G@5079204 : Boolean INDATASET;
-      CompanyInfo1@5079203 : Record 79;
-      CompanyInfo2@5079202 : Record 79;
-      CompanyInfo3@5079201 : Record 79;
-      ShowP1_G@5079205 : Boolean;
-      ShowP2_G@5079206 : Boolean;
-      ShowP3_G@5079207 : Boolean;
-      TotalQty1@5079208 : Decimal;
-      TotalQty2@5079209 : Decimal;
-      TotalQty3@5079210 : Decimal;
-      TotalQty4@5079211 : Decimal;
-      TotalQty5@5079212 : Decimal;
 
     LOCAL PROCEDURE CheckRecurringLine@2(ItemJnlLine2@1000 : Record 83);
     BEGIN

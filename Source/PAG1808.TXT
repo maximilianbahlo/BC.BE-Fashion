@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     SourceTable=Table1800;
     PageType=NavigatePage;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Implementierung,Dateneinrichtung,Schnellstart,QuickBooks;
+                             ENU=implementation,data setup,rapid start,quickbooks];
     SourceTableTemporary=Yes;
     ShowFilter=No;
     OnInit=BEGIN
@@ -583,7 +585,7 @@
       MediaRepositoryDone@1041 : Record 9400;
       MediaResourcesStandard@1048 : Record 2000000182;
       MediaResourcesDone@1049 : Record 2000000182;
-      ClientTypeManagement@1038 : Codeunit 4;
+      ClientTypeManagement@1038 : Codeunit 4030;
       Step@1012 : 'Intro,ChooseSource,Import,Apply,Done,PostingGroupIntro,AccountSetup1,AccountSetup2,ShowPostingGroupDoneStep';
       BallancesPostingOption@1051 : ' ,Post balances for me,Review balances first';
       BackEnabled@1003 : Boolean;

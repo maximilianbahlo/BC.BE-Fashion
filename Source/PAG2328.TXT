@@ -2,26 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=" ";
                ENU=" "];
-    DeleteAllowed=No;
     SourceTable=Table2118;
     DelayedInsert=Yes;
     SourceTableView=SORTING(Email)
                     ORDER(Ascending);
     PageType=ListPart;
-    OnAfterGetRecord=BEGIN
-                       RecipientTypeValue := RecipientType;
-                     END;
-
     OnNewRecord=BEGIN
-                  RecipientTypeValue := RecipientTypeValue::CC;
+                  RecipientType := RecipientType::CC;
                 END;
 
   }
@@ -47,24 +42,7 @@
                 CaptionML=[DEU=CC/BCC;
                            ENU=CC/BCC];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=RecipientTypeValue;
-                OnValidate=BEGIN
-                             VALIDATE(RecipientType,RecipientTypeValue);
-                           END;
-                            }
-
-    { 40  ;2   ;Field     ;
-                Name=RemoveAddressControl;
-                ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=RemoveLbl;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              IF CONFIRM(RemoveConfirmQst) THEN
-                                IF FIND THEN
-                                  DELETE(TRUE);
-                            END;
-
-                ShowCaption=No }
+                SourceExpr=RecipientType }
 
     { 8   ;1   ;Field     ;
                 Name=EditDefaultMessages;
@@ -83,10 +61,7 @@
   CODE
   {
     VAR
-      RecipientTypeValue@1000 : 'CC,BCC';
       EditDefaultEmailMessageLbl@1001 : TextConst 'DEU=Standard-E-Mail-Nachrichten ändern;ENU=Change default email messages';
-      RemoveLbl@1100 : TextConst 'DEU=Löschen;ENU=Remove';
-      RemoveConfirmQst@1101 : TextConst 'DEU=Möchten Sie die Adresse entfernen?;ENU=Do you want to remove the address?';
 
     BEGIN
     END.

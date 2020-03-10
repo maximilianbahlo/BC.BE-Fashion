@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -83,11 +83,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -96,17 +98,19 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
 
     LOCAL PROCEDURE GetCaption@1() Result : Text;
     VAR
       Contact@1001 : Record 5050;
+      SourceFilter@1000 : Text;
     BEGIN
-      IF Contact.GET(GETFILTER("Contact Company No.")) THEN
-        Result := STRSUBSTNO('%1 %2',Contact."No.",Contact.Name);
-
-      IF Contact.GET(GETFILTER("Contact No.")) THEN
-        Result := STRSUBSTNO('%1 %2 %3',Result,Contact."No.",Contact.Name);
+      IF GETFILTER("Contact Company No.") <> '' THEN BEGIN
+        SourceFilter := GETFILTER("Contact Company No.");
+        IF MAXSTRLEN(Contact."Company No.") >= STRLEN(SourceFilter) THEN
+          IF Contact.GET(SourceFilter) THEN
+            Result := STRSUBSTNO('%1 %2',Contact."No.",Contact.Name);
+      END;
 
       IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
         Result := STRSUBSTNO('%1 %2',CurrPage.CAPTION,Result);

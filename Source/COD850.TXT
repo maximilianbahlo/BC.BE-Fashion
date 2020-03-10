@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
       TempErrorMessage@1008 : TEMPORARY Record 700;
       CashFlowManagement@1000 : Codeunit 841;
       TimeSeriesManagement@1001 : Codeunit 2000;
-      ClientTypeManagement@1024 : Codeunit 4;
+      ClientTypeManagement@1024 : Codeunit 4030;
       NumberOfPeriodsWithHistory@1004 : Integer;
       PeriodType@1005 : Integer;
       ForecastStartDate@1006 : Date;
@@ -48,6 +48,7 @@
       DontAskAgainTxt@1021 : TextConst 'DEU=Meldung nicht mehr anzeigen;ENU=Don''t ask again';
       ScheduledForecastingEnabledMsg@1020 : TextConst '@@@="%1 = weekday (e.g. Monday)";DEU=Die Cortana Intelligence-Prognose wurde aktiviert.;ENU=The Cortana Intelligence forecast has been enabled.';
 
+    [External]
     PROCEDURE CalculateForecast@1() : Boolean;
     BEGIN
       TempErrorMessage.ClearLog;
@@ -231,21 +232,35 @@
       TempVendTimeSeriesBuffer@1008 : TEMPORARY Record 2000;
       VATEntry@1004 : Record 254;
       TempVATTimeSeriesBuffer@1003 : TEMPORARY Record 2000;
+      HasMinimumHistory@1009 : Boolean;
+      HasMinimumHistoryLoc@1005 : Boolean;
+      NumberOfPeriodsWithHistoryLoc@1006 : Integer;
     BEGIN
       CashFlowSetup.GET;
       PeriodType := CashFlowSetup."Period Type";
       SetFiltersOnRecords(CustLedgerEntry,VendorLedgerEntry);
       // check if there is a minimum history needed for forecast
-      IF NOT TimeSeriesManagement.HasMinimumHistoricalData(
-           NumberOfPeriodsWithHistory,
-           CustLedgerEntry,
-           CustLedgerEntry.FIELDNO("Due Date"),
-           CashFlowSetup."Period Type",
-           ForecastStartDate)
-      THEN BEGIN
+      HasMinimumHistory := TimeSeriesManagement.HasMinimumHistoricalData(
+          NumberOfPeriodsWithHistory,
+          CustLedgerEntry,
+          CustLedgerEntry.FIELDNO("Due Date"),
+          CashFlowSetup."Period Type",
+          ForecastStartDate);
+
+      OnAfterHasMinimumHistoricalData(
+        HasMinimumHistoryLoc,
+        NumberOfPeriodsWithHistoryLoc,
+        CashFlowSetup."Period Type",
+        ForecastStartDate);
+
+      HasMinimumHistory := (HasMinimumHistory OR HasMinimumHistoryLoc);
+      IF NOT HasMinimumHistory THEN BEGIN
         TempErrorMessage.LogSimpleMessage(ErrorMessage."Message Type"::Error,MinimumHistoricalDataErr);
         EXIT(FALSE);
       END;
+
+      IF NumberOfPeriodsWithHistoryLoc > NumberOfPeriodsWithHistory THEN
+        NumberOfPeriodsWithHistory := NumberOfPeriodsWithHistoryLoc;
 
       // Prepare Sales History
       PrepareData(
@@ -257,6 +272,7 @@
         FORMAT(CustLedgerEntry."Document Type"::Invoice),
         FORMAT(CustLedgerEntry."Document Type"::"Credit Memo")
         );
+      OnAfterPrepareSalesHistoryData(TempCustTimeSeriesBuffer,PeriodType,ForecastStartDate,NumberOfPeriodsWithHistory);
       AppendRecords(TimeSeriesBuffer,TempCustTimeSeriesBuffer,XRECEIVABLESTxt);
 
       // Prepare Purchase History
@@ -269,6 +285,7 @@
         FORMAT(VendorLedgerEntry."Document Type"::Invoice),
         FORMAT(VendorLedgerEntry."Document Type"::"Credit Memo")
         );
+      OnAfterPreparePurchHistoryData(TempVendTimeSeriesBuffer,PeriodType,ForecastStartDate,NumberOfPeriodsWithHistory);
       AppendRecords(TimeSeriesBuffer,TempVendTimeSeriesBuffer,XPAYABLESTxt);
 
       VATEntry.SETCURRENTKEY("Document Date");
@@ -429,14 +446,20 @@
     BEGIN
       IF SourceTimeSeriesBuffer.FINDSET THEN
         REPEAT
-          TargetTimeSeriesBuffer.VALIDATE(Value,SourceTimeSeriesBuffer.Value);
-          TargetTimeSeriesBuffer.VALIDATE("Period Start Date",SourceTimeSeriesBuffer."Period Start Date");
-          TargetTimeSeriesBuffer.VALIDATE("Period No.",SourceTimeSeriesBuffer."Period No.");
-          TargetTimeSeriesBuffer.VALIDATE("Group ID",Label);
-          TargetTimeSeriesBuffer.INSERT;
+          IF TargetTimeSeriesBuffer.GET(Label,SourceTimeSeriesBuffer."Period No.") THEN BEGIN
+            TargetTimeSeriesBuffer.VALIDATE(Value,(TargetTimeSeriesBuffer.Value + SourceTimeSeriesBuffer.Value));
+            TargetTimeSeriesBuffer.MODIFY;
+          END ELSE BEGIN
+            TargetTimeSeriesBuffer.VALIDATE(Value,SourceTimeSeriesBuffer.Value);
+            TargetTimeSeriesBuffer.VALIDATE("Period Start Date",SourceTimeSeriesBuffer."Period Start Date");
+            TargetTimeSeriesBuffer.VALIDATE("Period No.",SourceTimeSeriesBuffer."Period No.");
+            TargetTimeSeriesBuffer.VALIDATE("Group ID",Label);
+            TargetTimeSeriesBuffer.INSERT;
+          END;
         UNTIL SourceTimeSeriesBuffer.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE Initialize@3() : Boolean;
     VAR
       CortanaIntelligenceUsage@1003 : Record 2003;
@@ -730,6 +753,21 @@
     LOCAL PROCEDURE OnOpenCashFlowForecastChart@19(VAR Rec@1000 : Record 485);
     BEGIN
       CreateSetupNotification;
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterPrepareSalesHistoryData@14(VAR TimeSeriesBuffer@1000 : Record 2000;PeriodType@1001 : Integer;ForecastStartDate@1002 : Date;NumberOfPeriodsWithHistory@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterPreparePurchHistoryData@22(VAR TimeSeriesBuffer@1001 : Record 2000;PeriodType@1002 : Integer;ForecastStartDate@1000 : Date;NumberOfPeriodsWithHistory@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterHasMinimumHistoricalData@23(VAR HasMinimumHistoryLoc@1000 : Boolean;VAR NumberOfPeriodsWithHistoryLoc@1001 : Integer;PeriodType@1002 : Integer;ForecastStartDate@1003 : Date);
+    BEGIN
     END;
 
     BEGIN

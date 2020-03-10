@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.03,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,29 +18,6 @@
                   SetupNewBatch;
                 END;
 
-    ActionList=ACTIONS
-    {
-      { 5232651 ;0   ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 5232650 ;1   ;Action    ;
-                      ShortCutKey=Return;
-                      CaptionML=[DEU=Buch.-Blatt bearbeiten;
-                                 ENU=Edit Journal];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=OpenJournal;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 "---FN WHS---"@5232651 : Integer;
-                                 WHSPostMgt_LC@5232652 : Codeunit 5232651;
-                                 "-----FN WHS-----"@5232650 : Integer;
-                               BEGIN
-                                 // Fashion WHS...
-                                 WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
-                                 // ...Fashion WHS
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -97,11 +74,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -122,9 +101,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

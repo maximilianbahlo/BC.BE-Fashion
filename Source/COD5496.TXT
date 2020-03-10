@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,7 @@
       InsertOrModifyFromSalesHeader(SalesHeader);
     END;
 
+    [External]
     PROCEDURE PropagateOnInsert@15(VAR SalesOrderEntityBuffer@1000 : Record 5495;VAR TempFieldBuffer@1003 : TEMPORARY Record 8450);
     VAR
       SalesHeader@1001 : Record 36;
@@ -142,6 +143,7 @@
       SalesOrderEntityBuffer.FIND;
     END;
 
+    [External]
     PROCEDURE PropagateOnModify@16(VAR SalesOrderEntityBuffer@1000 : Record 5495;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       SalesHeader@1001 : Record 36;
@@ -166,6 +168,7 @@
         TargetRecordRef.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE PropagateOnDelete@17(VAR SalesOrderEntityBuffer@1000 : Record 5495);
     VAR
       SalesHeader@1002 : Record 36;
@@ -177,6 +180,7 @@
       SalesHeader.DELETE(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateBufferTableRecords@35();
     VAR
       SalesHeader@1000 : Record 36;
@@ -334,6 +338,7 @@
       SalesLineRecordRef.SETTABLE(SalesLine);
     END;
 
+    [External]
     PROCEDURE RedistributeInvoiceDiscounts@31(VAR SalesOrderEntityBuffer@1002 : Record 5495);
     VAR
       SalesLine@1001 : Record 37;
@@ -347,6 +352,7 @@
       SalesOrderEntityBuffer.FIND;
     END;
 
+    [External]
     PROCEDURE LoadLines@1(VAR SalesInvoiceLineAggregate@1000 : Record 5476;DocumentIdFilter@1007 : Text);
     VAR
       SalesOrderEntityBuffer@1004 : Record 5495;
@@ -381,6 +387,8 @@
     BEGIN
       CLEAR(SalesInvoiceLineAggregate);
       SalesInvoiceLineAggregate.TRANSFERFIELDS(SalesLine,TRUE);
+      SalesInvoiceLineAggregate.Id :=
+        SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(SalesOrderEntityBuffer.Id,SalesLine."Line No.");
       SalesInvoiceLineAggregate."Document Id" := SalesOrderEntityBuffer.Id;
       SalesInvoiceAggregator.SetTaxGroupIdAndCode(
         SalesInvoiceLineAggregate,
@@ -393,6 +401,7 @@
       UpdateLineAmountsFromSalesLine(SalesInvoiceLineAggregate,SalesLine);
     END;
 
+    [External]
     PROCEDURE PropagateInsertLine@7(VAR SalesInvoiceLineAggregate@1000 : Record 5476;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
     VAR
       SalesOrderEntityBuffer@1001 : Record 5495;
@@ -426,6 +435,7 @@
       TransferFromSalesLine(SalesInvoiceLineAggregate,SalesOrderEntityBuffer,SalesLine);
     END;
 
+    [External]
     PROCEDURE PropagateModifyLine@24(VAR SalesInvoiceLineAggregate@1000 : Record 5476;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       SalesOrderEntityBuffer@1001 : Record 5495;
@@ -446,6 +456,7 @@
       TransferFromSalesLine(SalesInvoiceLineAggregate,SalesOrderEntityBuffer,SalesLine);
     END;
 
+    [External]
     PROCEDURE PropagateDeleteLine@6(VAR SalesInvoiceLineAggregate@1000 : Record 5476);
     VAR
       SalesOrderEntityBuffer@1003 : Record 5495;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Speicherort ändern,Lagerplatz ändern,Dimension ändern,Chargennummer ändern,Seriennummer ändern;
+                             ENU=change location,change bin,change dimension,change lot number,change serial number];
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen/Drucken,Zeile,Artikel;
+                                ENU=New,Process,Report,Post/Print,Line,Item];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
@@ -30,13 +34,8 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-                 // Fashion...
-                 IF SelectedBatchName_G <> '' THEN BEGIN
-                   CurrentJnlBatchName := SelectedBatchName_G;
-                   ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
-                   CurrPage.UPDATE(FALSE);
-                 END;
-                 // ...Fashion
+
+                 SetDimensionsVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -80,7 +79,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowReclasDimensions;
                                  CurrPage.SAVERECORD;
@@ -93,7 +94,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  OpenItemTrackingLines(TRUE);
                                END;
@@ -109,7 +112,9 @@
                       RunPageLink=Location Code=FIELD(Location Code),
                                   Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code);
-                      Image=BinContent }
+                      Promoted=Yes;
+                      Image=BinContent;
+                      PromotedCategory=Category5 }
       { 29      ;1   ;ActionGroup;
                       CaptionML=[DEU=Arti&kel;
                                  ENU=&Item];
@@ -123,7 +128,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category6 }
       { 31      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
@@ -134,9 +141,9 @@
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.);
-                      Promoted=No;
+                      Promoted=Yes;
                       Image=ItemLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 81      ;2   ;ActionGroup;
                       CaptionML=[DEU=Artikelverfügbarkeit nach;
                                  ENU=Item Availability by];
@@ -261,7 +268,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -278,7 +285,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post+Print",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -294,7 +301,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ItemJnlLine@1001 : Record 83;
                                BEGIN
@@ -365,9 +372,6 @@
                            END;
                             }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -380,214 +384,6 @@
                            ENU=Specifies a description of the item on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5079206;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
-    { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
-
-    { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
-                           ENU=Specifies the new dimension value code that will link to the items on the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="New Shortcut Dimension 1 Code";
-                Visible=FALSE }
-
-    { 43  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
-
-    { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
-                           ENU=Specifies the new dimension value code that will link to the items on the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="New Shortcut Dimension 2 Code";
-                Visible=FALSE }
-
-    { 300 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[3];
-                CaptionClass='1,2,3';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
-                           END;
-                            }
-
-    { 312 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[3];
-                CaptionClass=Text000;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(3,NewShortcutDimCode[3]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(3,NewShortcutDimCode[3]);
-                         END;
-                          }
-
-    { 302 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[4];
-                CaptionClass='1,2,4';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
-                           END;
-                            }
-
-    { 314 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[4];
-                CaptionClass=Text001;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(4,NewShortcutDimCode[4]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(4,NewShortcutDimCode[4]);
-                         END;
-                          }
-
-    { 304 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[5];
-                CaptionClass='1,2,5';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
-                           END;
-                            }
-
-    { 316 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[5];
-                CaptionClass=Text002;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(5,NewShortcutDimCode[5]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(5,NewShortcutDimCode[5]);
-                         END;
-                          }
-
-    { 306 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[6];
-                CaptionClass='1,2,6';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
-                           END;
-                            }
-
-    { 318 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[6];
-                CaptionClass=Text003;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(6,NewShortcutDimCode[6]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(6,NewShortcutDimCode[6]);
-                         END;
-                          }
-
-    { 308 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[7];
-                CaptionClass='1,2,7';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
-                           END;
-                            }
-
-    { 320 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[7];
-                CaptionClass=Text004;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(7,NewShortcutDimCode[7]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(7,NewShortcutDimCode[7]);
-                         END;
-                          }
-
-    { 310 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[8];
-                CaptionClass='1,2,8';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
-                           END;
-                            }
-
-    { 322 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=NewShortcutDimCode[8];
-                CaptionClass=Text005;
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             TESTFIELD("Entry Type","Entry Type"::Transfer);
-                             ValidateNewShortcutDimCode(8,NewShortcutDimCode[8]);
-                           END;
-
-                OnLookup=BEGIN
-                           LookupNewShortcutDimCode(8,NewShortcutDimCode[8]);
-                         END;
-                          }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Buch.-Blattzeile registriert wird.;
@@ -626,22 +422,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="New Bin Code";
                 Visible=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Valuation Price";
-                Enabled=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="New Gross Sales Price (LCY)";
-                Editable=false }
-
-    { 5079203;2;Field     ;
-                SourceExpr="New Valuation Price";
-                Enabled=false }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Einkäufer oder Verkäufer an, der mit dem Verkauf oder Einkauf in der Buch.-Blattzeile verknüpft ist.;
@@ -717,6 +497,214 @@
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=DimVisible1 }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
+                           ENU=Specifies the new dimension value code that will link to the items on the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="New Shortcut Dimension 1 Code";
+                Visible=DimVisible1 }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=DimVisible2 }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den neuen Dimensionswertcode an, der mit den Artikeln in der Buch.-Blattzeile verknüpft werden soll.;
+                           ENU=Specifies the new dimension value code that will link to the items on the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="New Shortcut Dimension 2 Code";
+                Visible=DimVisible2 }
+
+    { 36  ;2   ;Field     ;
+                Name=ShortcutDimCode3;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible3;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 28  ;2   ;Field     ;
+                Name=NewShortcutDimCode3;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[3];
+                CaptionClass=Text000;
+                Visible=DimVisible3;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(3,NewShortcutDimCode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(3,NewShortcutDimCode[3]);
+                         END;
+                          }
+
+    { 26  ;2   ;Field     ;
+                Name=ShortcutDimCode4;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible4;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 24  ;2   ;Field     ;
+                Name=NewShortcutDimCode4;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[4];
+                CaptionClass=Text001;
+                Visible=DimVisible4;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(4,NewShortcutDimCode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(4,NewShortcutDimCode[4]);
+                         END;
+                          }
+
+    { 21  ;2   ;Field     ;
+                Name=ShortcutDimCode5;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible5;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                Name=NewShortcutDimCode5;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[5];
+                CaptionClass=Text002;
+                Visible=DimVisible5;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(5,NewShortcutDimCode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(5,NewShortcutDimCode[5]);
+                         END;
+                          }
+
+    { 17  ;2   ;Field     ;
+                Name=ShortcutDimCode6;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible6;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 15  ;2   ;Field     ;
+                Name=NewShortcutDimCode6;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[6];
+                CaptionClass=Text003;
+                Visible=DimVisible6;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(6,NewShortcutDimCode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(6,NewShortcutDimCode[6]);
+                         END;
+                          }
+
+    { 13  ;2   ;Field     ;
+                Name=ShortcutDimCode7;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible7;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                Name=NewShortcutDimCode7;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[7];
+                CaptionClass=Text004;
+                Visible=DimVisible7;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(7,NewShortcutDimCode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(7,NewShortcutDimCode[7]);
+                         END;
+                          }
+
+    { 9   ;2   ;Field     ;
+                Name=ShortcutDimCode8;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible8;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                Name=NewShortcutDimCode8;
+                ApplicationArea=#Dimensions;
+                SourceExpr=NewShortcutDimCode[8];
+                CaptionClass=Text005;
+                Visible=DimVisible8;
+                OnValidate=BEGIN
+                             TESTFIELD("Entry Type","Entry Type"::Transfer);
+                             ValidateNewShortcutDimCode(8,NewShortcutDimCode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupNewShortcutDimCode(8,NewShortcutDimCode[8]);
+                         END;
+                          }
+
     { 22  ;1   ;Group      }
 
     { 1900669001;2;Group  ;
@@ -736,11 +724,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -759,10 +749,17 @@
       ReportPrint@1007 : Codeunit 228;
       ItemAvailFormsMgt@1013 : Codeunit 353;
       CurrentJnlBatchName@1008 : Code[10];
-      ItemDescription@1009 : Text[50];
+      ItemDescription@1009 : Text[100];
       ShortcutDimCode@1010 : ARRAY [8] OF Code[20];
       NewShortcutDimCode@1011 : ARRAY [8] OF Code[20];
-      SelectedBatchName_G@5079201 : Code[10];
+      DimVisible1@1020 : Boolean;
+      DimVisible2@1019 : Boolean;
+      DimVisible3@1018 : Boolean;
+      DimVisible4@1017 : Boolean;
+      DimVisible5@1016 : Boolean;
+      DimVisible6@1015 : Boolean;
+      DimVisible7@1014 : Boolean;
+      DimVisible8@1012 : Boolean;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -771,17 +768,23 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "###Fashion###"@5079203();
+    LOCAL PROCEDURE SetDimensionsVisibility@3();
+    VAR
+      DimMgt@1000 : Codeunit 408;
     BEGIN
-    END;
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
 
-    PROCEDURE SetJnlBatch_FN@5079205(ItemJournalLine_PT@5079200 : Record 83);
-    BEGIN
-      // Fashion...
-      IF ItemJournalLine_PT."Journal Batch Name" <> '' THEN BEGIN
-        SelectedBatchName_G := ItemJournalLine_PT."Journal Batch Name";
-      END;
-      // ...Fashion
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
     END;
 
     BEGIN

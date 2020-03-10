@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -289,6 +289,7 @@
       EntryTypeHideValue@2383 : Boolean INDATASET;
       DocumentLineNoHideValue@5381 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetExpansionStatus@16();
     BEGIN
       CASE TRUE OF

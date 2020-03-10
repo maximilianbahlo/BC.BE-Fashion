@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -22,10 +22,6 @@
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Vendor Ledger Entry"."Remaining Amt. (LCY)");
-                             END;
-
                ReqFilterFields=No.,Vendor Posting Group,Currency Filter,Payment Terms Code }
 
     { 1140002;1;Column  ;TodayFormatted      ;
@@ -104,7 +100,6 @@
                OnPreDataItem=BEGIN
                                SETRANGE("Due Date",0D,EndDate);
                                SETRANGE("Date Filter",0D,EndDate);
-                               CurrReport.CREATETOTALS("Remaining Amount","Remaining Amt. (LCY)");
                                Counter := 0;
                              END;
 

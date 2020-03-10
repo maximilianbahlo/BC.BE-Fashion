@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
                                                               ENU=Sender Name] }
     { 6   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
+    { 7   ;   ;Sender AAD ID       ;Text80        ;CaptionML=[DEU=Absender-AAD-ID;
+                                                              ENU=Sender AAD ID] }
   }
   KEYS
   {
@@ -55,6 +57,7 @@
       EXIT(GraphMail.IsEnabled);
     END;
 
+    [Internal]
     PROCEDURE RenewRefreshToken@6();
     BEGIN
       GetToken;
@@ -64,7 +67,7 @@
     VAR
       AzureKeyVaultManagement@1012 : Codeunit 2200;
       ResourceId@1004 : Text;
-      RefreshToken@1000 : Text;
+      TokenCacheState@1000 : Text;
       AccessToken@1002 : Text;
     BEGIN
       IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ResourceId,ClientResourceNameTxt) THEN
@@ -76,7 +79,7 @@
       IF NOT IsEnabled THEN
         ERROR(NotEnabledErr);
 
-      IF NOT TryGetToken(RefreshToken,AccessToken) THEN BEGIN
+      IF NOT TryGetToken(ResourceId,TokenCacheState,"Sender AAD ID",AccessToken) THEN BEGIN
         CLEAR("Refresh Code");
         CLEAR("Expires On");
         VALIDATE(Enabled,FALSE);
@@ -84,7 +87,7 @@
         EXIT;
       END;
 
-      SetRefreshToken(RefreshToken);
+      SetRefreshToken(TokenCacheState);
       VALIDATE("Expires On",CREATEDATETIME(TODAY + 14,TIME));
       MODIFY;
 
@@ -92,17 +95,18 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryGetToken@7(VAR RefreshToken@1002 : Text;VAR AccessToken@1000 : Text);
+    LOCAL PROCEDURE TryGetToken@7(ResourceId@1004 : Text;VAR TokenCacheState@1002 : Text;AadUserId@1003 : Text;VAR AccessToken@1000 : Text);
     VAR
       AzureADMgt@1001 : Codeunit 6300;
     BEGIN
       SENDTRACETAG('00001QL',GraphMailCategoryTxt,VERBOSITY::Normal,GraphMailGetTokenMsg,DATACLASSIFICATION::SystemMetadata);
-      AccessToken := AzureADMgt.GetTokenFromRefreshToken(GetRefreshToken,RefreshToken);
+      AccessToken := AzureADMgt.GetTokenFromTokenCacheState(ResourceId,AadUserId,GetTokenCacheState,TokenCacheState);
 
-      IF (AccessToken = '') OR (RefreshToken = '') THEN
+      IF AccessToken = '' THEN
         ERROR('');
     END;
 
+    [Internal]
     PROCEDURE SendTestMail@2(Recipient@1003 : Text);
     VAR
       TempEmailItem@1002 : TEMPORARY Record 9500;
@@ -123,13 +127,19 @@
       SendWebRequest(Payload,GetToken);
     END;
 
-    PROCEDURE SendMail@3(TempEmailItem@1000 : TEMPORARY Record 9500;VAR RefreshToken@1003 : Text);
+    [Internal]
+    PROCEDURE SendMail@3(TempEmailItem@1000 : TEMPORARY Record 9500;VAR TokenCacheState@1003 : Text);
     VAR
       GraphMail@1001 : Codeunit 405;
+      AzureKeyVaultManagement@1005 : Codeunit 2200;
       Payload@1002 : Text;
       Token@1004 : Text;
+      ResourceId@1006 : Text;
     BEGIN
-      IF NOT TryGetToken(RefreshToken,Token) THEN
+      IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ResourceId,ClientResourceNameTxt) THEN
+        ERROR(MissingClientInfoErr);
+
+      IF NOT TryGetToken(ResourceId,TokenCacheState,"Sender AAD ID",Token) THEN
         ERROR(AuthFailErr);
 
       Payload := GraphMail.PrepareMessage(TempEmailItem);
@@ -165,15 +175,16 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE GetRefreshToken@9() RefreshToken : Text;
+    LOCAL PROCEDURE GetTokenCacheState@9() TokenCacheState : Text;
     VAR
       InStr@1000 : InStream;
     BEGIN
       CALCFIELDS("Refresh Code");
       "Refresh Code".CREATEINSTREAM(InStr);
-      InStr.READTEXT(RefreshToken);
+      InStr.READTEXT(TokenCacheState);
     END;
 
+    [External]
     PROCEDURE SetRefreshToken@10(Token@1000 : Text);
     VAR
       OutStr@1001 : OutStream;
@@ -182,12 +193,13 @@
       OutStr.WRITETEXT(Token);
     END;
 
+    [Internal]
     PROCEDURE Initialize@11();
     VAR
       AzureKeyVaultManagement@1015 : Codeunit 2200;
       AzureADMgt@1000 : Codeunit 6300;
       ResourceId@1003 : Text;
-      RefreshToken@1001 : Text;
+      TokenCacheState@1001 : Text;
       Token@1006 : Text;
     BEGIN
       IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ResourceId,ClientResourceNameTxt) THEN
@@ -197,12 +209,12 @@
         ERROR(MissingClientInfoErr);
 
       SENDTRACETAG('00001QN',GraphMailCategoryTxt,VERBOSITY::Normal,GraphMailSetupStartMsg,DATACLASSIFICATION::SystemMetadata);
-      Token := AzureADMgt.GetOnBehalfAccessTokenAndRefreshToken(ResourceId,RefreshToken);
+      Token := AzureADMgt.GetOnBehalfAccessTokenAndTokenCacheState(ResourceId,TokenCacheState);
 
-      IF (Token = '') OR (RefreshToken = '') THEN
+      IF Token = '' THEN
         ERROR(InvalidResultErr);
 
-      SetRefreshToken(RefreshToken);
+      SetRefreshToken(TokenCacheState);
       VALIDATE("Expires On",CREATEDATETIME(TODAY + 14,TIME));
 
       SetUserFields(Token);
@@ -239,6 +251,9 @@
 
       JSONManagement.GetPropertyValueFromJObjectByName(JsonObject,'mail',JsonResult);
       VALIDATE("Sender Email",JsonResult);
+
+      JSONManagement.GetPropertyValueFromJObjectByName(JsonObject,'id',JsonResult);
+      VALIDATE("Sender AAD ID",JsonResult);
 
       TESTFIELD("Sender Email");
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -62,7 +62,7 @@
 
                                                    CaptionML=[DEU=Anlagennr.;
                                                               ENU=FA No.] }
-    { 7   ;   ;FA Description      ;Text50        ;CaptionML=[DEU=Anlagenbeschreibung;
+    { 7   ;   ;FA Description      ;Text100       ;CaptionML=[DEU=Anlagenbeschreibung;
                                                               ENU=FA Description] }
     { 8   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
@@ -80,7 +80,7 @@
     { 13  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
-    { 14  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 14  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 15  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
                                                    OnValidate=BEGIN
@@ -232,7 +232,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR InsuranceJournalLine@1000 : Record 5635;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR InsuranceJournalLine@1000 : Record 5635;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 

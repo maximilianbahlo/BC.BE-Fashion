@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,13 +26,22 @@
       Text001@1000 : TextConst 'DEU=&Liefern,Liefern &und fakturieren;ENU=&Ship,Ship &and Invoice';
       Text002@1001 : TextConst 'DEU=Möchten Sie die %1 und die/den %2 buchen?;ENU=Do you want to post the %1 and %2?';
       PrintDoc@1004 : Boolean;
+      DefaultOption@1005 : Integer;
 
     LOCAL PROCEDURE Code@1();
     VAR
       HideDialog@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
       HideDialog := FALSE;
-      OnBeforeConfirmPost(WhseActivLine,HideDialog,Selection);
+      DefaultOption := 2;
+      OnBeforeConfirmPost(WhseActivLine,HideDialog,Selection,DefaultOption,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF (DefaultOption < 1) OR (DefaultOption > 2) THEN
+        DefaultOption := 2;
 
       WITH WhseActivLine DO BEGIN
         IF NOT HideDialog THEN
@@ -68,7 +77,7 @@
           IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
             EXIT(FALSE);
         END ELSE BEGIN
-          Selection := STRMENU(Text000,2);
+          Selection := STRMENU(Text000,DefaultOption);
           IF Selection = 0 THEN
             EXIT(FALSE);
         END;
@@ -85,7 +94,7 @@
           IF NOT CONFIRM(Text002,FALSE,"Activity Type","Source Document") THEN
             EXIT(FALSE);
         END ELSE BEGIN
-          Selection := STRMENU(Text001,2);
+          Selection := STRMENU(Text001,DefaultOption);
           IF Selection = 0 THEN
             EXIT(FALSE);
         END;
@@ -94,7 +103,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmPost@7(VAR WhseActivLine@1000 : Record 5767;VAR HideDialog@1001 : Boolean;VAR Selection@1002 : Integer);
+    LOCAL PROCEDURE OnBeforeConfirmPost@7(VAR WhseActivLine@1000 : Record 5767;VAR HideDialog@1001 : Boolean;VAR Selection@1002 : Integer;VAR DefaultOption@1003 : Integer;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -228,7 +228,7 @@
       DocType@1043 : Text[30];
       DocArchive@1044 : Text[30];
       DocLineType@1045 : Text[30];
-      DocLineDescription@1046 : Text[50];
+      DocLineDescription@1046 : Text[100];
       DocLineUnit@1047 : Text[10];
       DocLineQuantity@1048 : Decimal;
       DocExists@1049 : Boolean;
@@ -584,7 +584,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE AssignLineFields@21(NewDocType@1000 : Text[30];NewDocNo@1001 : Code[20];NewDocArchive@1002 : Text[30];NewDocLineType@1003 : Text[30];NewDocLineItemNo@1004 : Code[20];NewDocLineDescription@1005 : Text[50];NewDocLineQuantity@1006 : Decimal;NewDocLineUnit@1007 : Code[10]);
+    LOCAL PROCEDURE AssignLineFields@21(NewDocType@1000 : Text[30];NewDocNo@1001 : Code[20];NewDocArchive@1002 : Text[30];NewDocLineType@1003 : Text[30];NewDocLineItemNo@1004 : Code[20];NewDocLineDescription@1005 : Text[100];NewDocLineQuantity@1006 : Decimal;NewDocLineUnit@1007 : Code[10]);
     BEGIN
       DocType := NewDocType;
       DocNo := NewDocNo;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,13 +21,11 @@
                 Name=Date;
                 CaptionML=[DEU=Datum;
                            ENU=Date];
-                ToolTipML=[DEU=Gibt das Datum an.;
-                           ENU=Specifies the date.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Date0;
+                ApplicationArea=#All;
+                SourceExpr=DateValue;
                 OnValidate=BEGIN
-                             IF Time0 = 0T THEN
-                               Time0 := 000000T;
+                             IF TimeValue = 0T THEN
+                               TimeValue := 000000T;
                            END;
                             }
 
@@ -35,27 +33,31 @@
                 Name=Time;
                 CaptionML=[DEU=Zeit;
                            ENU=Time];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Time0 }
+                ApplicationArea=#All;
+                SourceExpr=TimeValue }
 
   }
   CODE
   {
     VAR
-      Date0@1000 : Date;
-      Time0@1001 : Time;
+      DateValue@1000 : Date;
+      TimeValue@1001 : Time;
 
     [External]
     PROCEDURE SetDateTime@1(DateTime@1000 : DateTime);
     BEGIN
-      Date0 := DT2DATE(DateTime);
-      Time0 := DT2TIME(DateTime);
+      // Setter method to initialize the Date and Time fields on the page
+
+      DateValue := DT2DATE(DateTime);
+      TimeValue := DT2TIME(DateTime);
     END;
 
     [External]
     PROCEDURE GetDateTime@2() : DateTime;
     BEGIN
-      EXIT(CREATEDATETIME(Date0,Time0));
+      // Getter method for the entered datatime value
+
+      EXIT(CREATEDATETIME(DateValue,TimeValue));
     END;
 
     BEGIN

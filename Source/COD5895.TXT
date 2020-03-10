@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -91,7 +91,13 @@
       TempInventoryAdjmtEntryOrder@1000 : TEMPORARY Record 5896;
       TempAvgCostAdjmtEntryPoint@1001 : TEMPORARY Record 5804;
       IsFirstTime@1005 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeMakeMultiLevelAdjmt(FilterItem,IsOnlineAdjmt,PostToGL,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       InitializeAdjmt;
 
       IsFirstTime := TRUE;
@@ -107,6 +113,8 @@
       SetAppliedEntryToAdjustFromBuf;
       FinalizeAdjmt;
       UpdateJobItemCost;
+
+      OnAfterMakeMultiLevelAdjmt(TempItem,IsOnlineAdjmt,PostToGL);
     END;
 
     LOCAL PROCEDURE InitializeAdjmt@37();
@@ -174,11 +182,6 @@
     END;
 
     LOCAL PROCEDURE MakeSingleLevelAdjmt@12(VAR TheItem@1001 : Record 27;VAR TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804);
-    VAR
-      ItemApplicationEntry_LT@5079200 : Record 339;
-      ItemLedgerEntry_LT@5079201 : Record 32;
-      AvgCostAdjmtEntryPoint_LT@5079202 : Record 5804;
-      ValueEntry_LT@5079203 : Record 5802;
     BEGIN
       LevelNo[1] := LevelNo[1] + 1;
 
@@ -206,21 +209,6 @@
             AdjustItemAvgCost;
             PostAdjmtBuf(TempAvgCostAdjmtEntryPoint);
             UpdateItemUnitCost(TempAvgCostAdjmtEntryPoint);
-
-            // Fashion...
-            // COMMIT;   // Fashion commit auskommentiert, da sonst Fehler bei Rollback! -->am Ende Kennzeichen auf Posten gesetzt
-            ItemApplicationEntry_LT.LOCKTABLE;
-            ItemApplicationEntry_LT.FIND('+');
-            ItemLedgerEntry_LT.LOCKTABLE;
-            ItemLedgerEntry_LT.FIND('+');
-            AvgCostAdjmtEntryPoint_LT.LOCKTABLE;
-            IF AvgCostAdjmtEntryPoint_LT.FIND('+') THEN;
-            ValueEntry_LT.LOCKTABLE;
-            ValueEntry_LT.FIND('+');
-            CLEAR(ItemJnlPostLine);
-            ItemJnlPostLine.SetCalledFromAdjustment(TRUE,PostToGL);
-            // ...Fashion
-
           UNTIL (TheItem.NEXT = 0) OR LevelExceeded;
     END;
 
@@ -306,7 +294,9 @@
         IF AppliedOutbndEntryExists(ItemLedgEntry."Entry No.",TRUE,ItemLedgEntry.Open) THEN
           REPEAT
             IF NOT AdjustAppliedOutbndEntries("Outbound Item Entry No.",Recursion,InboundCompletelyInvoiced) THEN
-              AppliedEntryToAdjust := InboundCompletelyInvoiced OR ItemLedgEntry.Open OR NOT ItemLedgEntry."Completely Invoiced";
+              AppliedEntryToAdjust :=
+                AppliedEntryToAdjust OR
+                InboundCompletelyInvoiced OR ItemLedgEntry.Open OR NOT ItemLedgEntry."Completely Invoiced";
             AppliedQty += Quantity;
           UNTIL NEXT = 0;
     END;
@@ -1124,8 +1114,13 @@
                 IF AvgCostExceptionBuf.INSERT THEN;
               END;
 
-            ExcludedValueEntry := ValueEntry;
-            ExcludedValueEntry.INSERT;
+            IF NOT (IsAvgCostCalcTypeItem AND
+                    ("Item Ledger Entry Type" = "Item Ledger Entry Type"::Transfer) AND
+                    ("Entry Type" <> "Entry Type"::Revaluation))
+            THEN BEGIN
+              ExcludedValueEntry := ValueEntry;
+              ExcludedValueEntry.INSERT;
+            END;
           UNTIL NEXT = 0;
           FetchOpenItemEntriesToExclude(AvgCostAdjmtEntryPoint,ExcludedValueEntry,TempOpenItemLedgEntry,CalendarPeriod);
         END;
@@ -1334,6 +1329,9 @@
           EXIT(TRUE);
 
         ItemLedgEntry.GET("Item Ledger Entry No.");
+
+        IF IsOutputWithSelfConsumption(ValueEntry,OutbndValueEntry,ItemLedgEntryInChain) THEN
+          EXIT(TRUE);
 
         IF ItemLedgEntryInChain.GET("Item Ledger Entry No.") THEN
           EXIT(TRUE);
@@ -1765,44 +1763,6 @@
           ItemJnlLine."Unit Cost (ACY)" :=
             RoundAmt(NewAdjustedCostACY / ItemJnlLine."Quantity (Base)",Currency."Unit-Amount Rounding Precision");
         END;
-
-        // Fashion....
-        ItemJnlLine.Colour := Colour;
-        ItemJnlLine."Size Run" := "Size Run";
-        ItemJnlLine.Size := Size;
-        ItemJnlLine.Season := Season;
-        ItemJnlLine."Order Season" := "Order Season";
-        ItemJnlLine.Brand := Brand;
-        ItemJnlLine.Division := Division;
-        ItemJnlLine."Main Waregroup" := "Main Waregroup";
-        ItemJnlLine."Vendor No." := "Vendor No.";
-        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
-        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-        ItemJnlLine."Campaign No." := "Campaign No.";
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
-        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
-        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
-        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
-        ItemJnlLine."Purchase Type" := "Purchase Type";
-        ItemJnlLine."Sales Zone" := "Sales Zone";
-        ItemJnlLine."Item Category Code" := "Item Category Code";
-        //ItemJnlLine."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-        ItemJnlLine."Salespers./Purch. Code" := "Salespers./Purch. Code";
-        ItemJnlLine.FDim1 := FDim1;
-        ItemJnlLine.FDim2 := FDim2;
-        ItemJnlLine.FDim3 := FDim3;
-        ItemJnlLine.FDim4 := FDim4;
-        ItemJnlLine.FDim5 := FDim5;
-        ItemJnlLine.FDim6 := FDim6;
-        ItemJnlLine.FDim7 := FDim7;
-        ItemJnlLine.FDim8 := FDim8;
-        ItemJnlLine.FDim9 := FDim9;
-        ItemJnlLine.FDim10 := FDim10;
-        ItemJnlLine."EAN-Code" := "EAN-Code";
-        ItemJnlLine."Shipment Posted" := OrigValueEntry."Shipment Posted";
-        // ...Fashion
 
         ItemJnlLine."Shortcut Dimension 1 Code" := "Global Dimension 1 Code";
         ItemJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
@@ -2415,18 +2375,89 @@
       EXIT(FALSE);
     END;
 
+    LOCAL PROCEDURE IsOutputWithSelfConsumption@121(InbndValueEntry@1000 : Record 5802;OutbndValueEntry@1005 : Record 5802;VAR ItemLedgEntryInChain@1010 : Record 32) : Boolean;
+    VAR
+      ConsumpItemLedgEntry@1001 : Record 32;
+      TempItemLedgEntry@1007 : TEMPORARY Record 32;
+      ConsumpValueEntry@1006 : Record 5802;
+      ItemApplicationEntry@1003 : Record 339;
+      AvgCostAdjmtEntryPoint@1002 : Record 5804;
+      AvgCostValuePeriodDate@1004 : Record 2000000007;
+    BEGIN
+      IF NOT (InbndValueEntry."Item Ledger Entry Type" IN
+              [InbndValueEntry."Item Ledger Entry Type"::Output,
+               InbndValueEntry."Item Ledger Entry Type"::"Assembly Output"])
+      THEN
+        EXIT(FALSE);
+
+      IF NOT (OutbndValueEntry."Item Ledger Entry Type" IN
+              [OutbndValueEntry."Item Ledger Entry Type"::Consumption,
+               OutbndValueEntry."Item Ledger Entry Type"::"Assembly Consumption"])
+      THEN
+        EXIT(FALSE);
+
+      IF NOT AvgCostAdjmtEntryPoint.ValuationExists(InbndValueEntry) THEN
+        EXIT(FALSE);
+
+      AvgCostValuePeriodDate."Period Start" := AvgCostAdjmtEntryPoint."Valuation Date";
+      AvgCostAdjmtEntryPoint.GetValuationPeriod(AvgCostValuePeriodDate);
+
+      WITH ConsumpValueEntry DO BEGIN
+        SETCURRENTKEY("Order Type","Order No.","Order Line No.");
+        SETRANGE("Order Type",InbndValueEntry."Order Type");
+        SETRANGE("Order No.",InbndValueEntry."Order No.");
+        IF "Order Type" = "Order Type"::Production THEN
+          SETRANGE("Order Line No.",InbndValueEntry."Order Line No.");
+
+        SETRANGE("Item No.",InbndValueEntry."Item No."); // self-consumption
+        SETRANGE("Valuation Date",AvgCostAdjmtEntryPoint."Valuation Date",AvgCostValuePeriodDate."Period End");
+        SETFILTER(
+          "Item Ledger Entry Type",'%1|%2',
+          "Item Ledger Entry Type"::Consumption,"Item Ledger Entry Type"::"Assembly Consumption");
+        IF NOT AvgCostAdjmtEntryPoint.IsAvgCostCalcTypeItem(InbndValueEntry."Valuation Date") THEN BEGIN
+          SETRANGE("Variant Code",InbndValueEntry."Variant Code");
+          SETRANGE("Location Code",InbndValueEntry."Location Code");
+        END;
+
+        IF FINDFIRST THEN BEGIN
+          ConsumpItemLedgEntry.GET("Item Ledger Entry No.");
+          ItemApplicationEntry.GetVisitedEntries(ConsumpItemLedgEntry,TempItemLedgEntry,TRUE);
+
+          TempItemLedgEntry.RESET;
+          TempItemLedgEntry.SETRANGE("Item No.","Item No.");
+          IF NOT AvgCostAdjmtEntryPoint.IsAvgCostCalcTypeItem(InbndValueEntry."Valuation Date") THEN BEGIN
+            TempItemLedgEntry.SETRANGE("Location Code","Location Code");
+            TempItemLedgEntry.SETRANGE("Variant Code","Variant Code");
+          END;
+
+          IF TempItemLedgEntry.FINDSET THEN
+            REPEAT
+              ItemLedgEntryInChain := TempItemLedgEntry;
+              IF ItemLedgEntryInChain.INSERT THEN;
+            UNTIL TempItemLedgEntry.NEXT = 0;
+          EXIT(TRUE);
+        END;
+
+        EXIT(FALSE);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeMultiLevelAdjmt@95(VAR Item@1002 : Record 27;IsOnlineAdjmt@1001 : Boolean;PostToGL@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMakeMultiLevelAdjmt@93(VAR Item@1000 : Record 27;IsOnlineAdjmt@1001 : Boolean;PostToGL@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineCopyFromValueEntry@84(VAR ItemJournalLine@1000 : Record 83;ValueEntry@1001 : Record 5802);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    }
     END.
   }
 }

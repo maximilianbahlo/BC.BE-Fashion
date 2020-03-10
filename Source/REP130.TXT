@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=EU-Verkaufsübersicht;
+    CaptionML=[DEU=Zusammenfassende Meldung;
                ENU=EC Sales List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
@@ -266,7 +266,7 @@
       VATEntry@1039 : Record 254;
       FormatAddr@1015 : Codeunit 365;
       VATEntryFilter@1014 : Text;
-      CompanyAddr@1013 : ARRAY [8] OF Text[50];
+      CompanyAddr@1013 : ARRAY [8] OF Text[100];
       EUTrdPartyAmt@1008 : Decimal;
       NotEUTrdPartyAmt@1010 : Decimal;
       EUTrdPartyAmtService@1009 : Decimal;
@@ -288,7 +288,7 @@
       FormatEUTrdPartyAmt@1024 : Text[30];
       FormatNotEUTrdPartyAmtService@1023 : Text[30];
       FormatEUTrdPartyAmtService@1022 : Text[30];
-      ECSalesListCaptionLbl@8184 : TextConst 'DEU=EU-Verkaufsübersicht;ENU=EC Sales List';
+      ECSalesListCaptionLbl@8184 : TextConst 'DEU=Zusammenfassende Meldung;ENU=EC Sales List';
       CompanyInfoPhoneNoCaptionLbl@6373 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
       CompanyInfoHomePageCaptionLbl@3310 : TextConst 'DEU=Homepage;ENU=Home Page';
       CompanyInfoVATRegistrationNoCaptionLbl@5770 : TextConst 'DEU=USt-IdNr.;ENU=VAT Registration No.';
@@ -311,6 +311,7 @@
       EXIT(TextAmt);
     END;
 
+    [External]
     PROCEDURE IncrLineCount@1();
     BEGIN
       IF CurrReport.PAGENO > CurrentPageNo THEN BEGIN
@@ -321,6 +322,7 @@
       LineCountAllPages := LineCountAllPages + 1;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewReportLayout@1000 : Option);
     BEGIN
       ReportLayout := NewReportLayout;

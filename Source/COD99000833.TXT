@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
       SetFromQtyPerUOM@1021 : Decimal;
 
     [External]
-    PROCEDURE CreateReservation@2(VAR ReqLine@1000 : Record 246;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
+    PROCEDURE CreateReservation@2(VAR ReqLine@1000 : Record 246;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -519,6 +519,10 @@
               SetSourceFilter(DATABASE::"Prod. Order Line",ReqLine."Ref. Order Status",ReqLine."Ref. Order No.",-1,TRUE);
               SETRANGE("Source Prod. Order Line",ReqLine."Ref. Line No.");
             END;
+          ReqLine."Ref. Order Type"::Transfer:
+            SetSourceFilter(DATABASE::"Transfer Line",1,ReqLine."Ref. Order No.",ReqLine."Ref. Line No.",TRUE);
+          ReqLine."Ref. Order Type"::Assembly:
+            SetSourceFilter(DATABASE::"Assembly Header",1,ReqLine."Ref. Order No.",0,TRUE);
         END;
 
         IF FINDSET THEN

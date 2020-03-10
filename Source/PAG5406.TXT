@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,9 @@
                       ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
                                  ENU=Open the document that the selected line exists on.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  ProdOrder@1000 : Record 5405;
                                BEGIN
@@ -62,7 +64,9 @@
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
                       ApplicationArea=#Reservation;
+                      Promoted=Yes;
                       Image=ReservationLedger;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
                                END;
@@ -75,7 +79,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -282,11 +288,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -10,11 +10,15 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
+    CaptionML=[DEU=Intelligente Cloud;
+               ENU=Intelligent Cloud];
   }
   FIELDS
   {
-    { 1   ;   ;Primary Key         ;Text10         }
-    { 2   ;   ;Enabled             ;Boolean        }
+    { 1   ;   ;Primary Key         ;Text10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Enabled] }
   }
   KEYS
   {

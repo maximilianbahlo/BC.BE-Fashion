@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                Key := Key + 1;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=O365-Einstellungsmenü;
                ENU=O365 Settings Menu];
   }

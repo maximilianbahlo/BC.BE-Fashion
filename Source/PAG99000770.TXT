@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,9 +35,9 @@
                                  ENU=View the data overview according to the selected filters and options.];
                       ApplicationArea=#Manufacturing;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1090 : Page 9293;
                                BEGIN
@@ -57,6 +57,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Previus);
                                END;
@@ -68,9 +69,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Manufacturing;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Next);
                                END;

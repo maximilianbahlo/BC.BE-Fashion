@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,6 @@
       Cust@1025 : Record 18;
       Job@1004 : Record 167;
       JobTask@1015 : Record 1001;
-      JobLedgEntry@1002 : Record 169;
       JobJnlLine@1005 : Record 210;
       JobJnlLine2@1006 : Record 210;
       ResJnlLine@1007 : Record 207;
@@ -60,6 +59,7 @@
       ItemLedgEntry@1004 : Record 32;
       ResLedgEntry@1006 : Record 203;
       ValueEntry@1003 : Record 5802;
+      JobLedgEntry@1011 : Record 169;
       JobLedgEntry2@1007 : Record 169;
       JobPlanningLine@1001 : Record 1003;
       TempTrackingSpecification@1012 : TEMPORARY Record 336;
@@ -73,6 +73,8 @@
       RemainingAmountLCY@1016 : Decimal;
       RemainingQtyToTrack@1015 : Decimal;
     BEGIN
+      OnBeforeCode(JobJnlLine);
+
       GetGLSetup;
 
       WITH JobJnlLine DO BEGIN
@@ -100,6 +102,7 @@
             JobReg."From Entry No." := NextEntryNo;
             JobReg."To Entry No." := NextEntryNo;
             JobReg."Creation Date" := TODAY;
+            JobReg."Creation Time" := TIME;
             JobReg."Source Code" := "Source Code";
             JobReg."Journal Batch Name" := "Journal Batch Name";
             JobReg."User ID" := USERID;
@@ -115,41 +118,17 @@
         JobTask.TESTFIELD("Job Task Type",JobTask."Job Task Type"::Posting);
         JobJnlLine2 := JobJnlLine;
 
+        OnAfterCopyJobJnlLine(JobJnlLine,JobJnlLine2);
+
+        JobJnlLine2."Source Currency Total Cost" := 0;
+        JobJnlLine2."Source Currency Total Price" := 0;
+        JobJnlLine2."Source Currency Line Amount" := 0;
+
         GetGLSetup;
-        IF GLSetup."Additional Reporting Currency" <> '' THEN BEGIN
-          IF JobJnlLine2."Source Currency Code" <> GLSetup."Additional Reporting Currency" THEN BEGIN
-            Currency.GET(GLSetup."Additional Reporting Currency");
-            Currency.TESTFIELD("Amount Rounding Precision");
-            JobJnlLine2."Source Currency Total Cost" :=
-              ROUND(
-                CurrExchRate.ExchangeAmtLCYToFCY(
-                  JobJnlLine2."Posting Date",
-                  GLSetup."Additional Reporting Currency",JobJnlLine2."Total Cost (LCY)",
-                  CurrExchRate.ExchangeRate(
-                    JobJnlLine2."Posting Date",GLSetup."Additional Reporting Currency")),
-                Currency."Amount Rounding Precision");
-            JobJnlLine2."Source Currency Total Price" :=
-              ROUND(
-                CurrExchRate.ExchangeAmtLCYToFCY(
-                  JobJnlLine2."Posting Date",
-                  GLSetup."Additional Reporting Currency",JobJnlLine2."Total Price (LCY)",
-                  CurrExchRate.ExchangeRate(
-                    JobJnlLine2."Posting Date",GLSetup."Additional Reporting Currency")),
-                Currency."Amount Rounding Precision");
-            JobJnlLine2."Source Currency Line Amount" :=
-              ROUND(
-                CurrExchRate.ExchangeAmtLCYToFCY(
-                  JobJnlLine2."Posting Date",
-                  GLSetup."Additional Reporting Currency",JobJnlLine2."Line Amount (LCY)",
-                  CurrExchRate.ExchangeRate(
-                    JobJnlLine2."Posting Date",GLSetup."Additional Reporting Currency")),
-                Currency."Amount Rounding Precision");
-          END;
-        END ELSE BEGIN
-          JobJnlLine2."Source Currency Total Cost" := 0;
-          JobJnlLine2."Source Currency Total Price" := 0;
-          JobJnlLine2."Source Currency Line Amount" := 0;
-        END;
+        IF (GLSetup."Additional Reporting Currency" <> '') AND
+           (JobJnlLine2."Source Currency Code" <> GLSetup."Additional Reporting Currency")
+        THEN
+          UpdateJobJnlLineSourceCurrencyAmounts(JobJnlLine2);
 
         IF JobJnlLine2."Entry Type" = JobJnlLine2."Entry Type"::Usage THEN BEGIN
           CASE Type OF
@@ -251,6 +230,7 @@
     PROCEDURE CreateJobLedgEntry@2(JobJnlLine2@1003 : Record 210) : Integer;
     VAR
       ResLedgEntry@1002 : Record 203;
+      JobLedgEntry@1008 : Record 169;
       JobPlanningLine@1000 : Record 1003;
       Job@1004 : Record 167;
       JobTransferLine@1005 : Codeunit 1004;
@@ -338,6 +318,7 @@
         JobLedgEntry."Lot No." := JobJnlLine2."Lot No.";
       END;
 
+      OnBeforeJobLedgEntryInsert(JobLedgEntry,JobJnlLine2);
       JobLedgEntry.INSERT(TRUE);
 
       JobReg."To Entry No." := NextEntryNo;
@@ -353,10 +334,9 @@
         IF Job."Apply Usage Link" OR
            (JobJnlLine2."Job Planning Line No." <> 0) OR
            JobLinkUsage.FindMatchingJobPlanningLine(JobPlanningLine,JobLedgEntry)
-        THEN BEGIN
-          JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2);
-          CLEAR(JobLedgEntry);
-        END ELSE
+        THEN
+          JobLinkUsage.ApplyUsage(JobLedgEntry,JobJnlLine2)
+        ELSE
           JobPostLine.InsertPlLineFromLedgEntry(JobLedgEntry)
       END;
 
@@ -457,6 +437,38 @@
       END;
     END;
 
+    LOCAL PROCEDURE UpdateJobJnlLineSourceCurrencyAmounts@18(VAR JobJnlLine@1000 : Record 210);
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        Currency.GET(GLSetup."Additional Reporting Currency");
+        Currency.TESTFIELD("Amount Rounding Precision");
+        "Source Currency Total Cost" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+              "Posting Date",
+              GLSetup."Additional Reporting Currency","Total Cost (LCY)",
+              CurrExchRate.ExchangeRate(
+                "Posting Date",GLSetup."Additional Reporting Currency")),
+            Currency."Amount Rounding Precision");
+        "Source Currency Total Price" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+              "Posting Date",
+              GLSetup."Additional Reporting Currency","Total Price (LCY)",
+              CurrExchRate.ExchangeRate(
+                "Posting Date",GLSetup."Additional Reporting Currency")),
+            Currency."Amount Rounding Precision");
+        "Source Currency Line Amount" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+              "Posting Date",
+              GLSetup."Additional Reporting Currency","Line Amount (LCY)",
+              CurrExchRate.ExchangeRate(
+                "Posting Date",GLSetup."Additional Reporting Currency")),
+            Currency."Amount Rounding Precision");
+      END;
+    END;
+
     LOCAL PROCEDURE JobPlanningReservationExists@6(ItemNo@1001 : Code[20];JobNo@1002 : Code[20]) : Boolean;
     VAR
       ReservationEntry@1000 : Record 337;
@@ -515,7 +527,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyJobJnlLine@17(VAR JobJournalLine@1000 : Record 210;JobJournalLine2@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRunCode@3(VAR JobJournalLine@1000 : Record 210;JobLedgEntryNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@19(VAR JobJournalLine@1000 : Record 210);
     BEGIN
     END;
 
@@ -526,6 +548,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateJobLedgEntry@9(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobLedgEntryInsert@20(VAR JobLedgerEntry@1000 : Record 169;JobJournalLine@1001 : Record 210);
     BEGIN
     END;
 

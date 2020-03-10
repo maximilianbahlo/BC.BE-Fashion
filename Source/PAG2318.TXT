@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
            BEGIN
              IF O365SalesInitialSetup.GET THEN
                IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+
+             IsDevice := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
            END;
 
     OnOpenPage=BEGIN
@@ -28,16 +30,10 @@
                   OnNewRec;
                 END;
 
-    OnInsertRecord=BEGIN
-                     IF Name = '' THEN
-                       CustomerCardState := CustomerCardState::Prompt
-                     ELSE
-                       CustomerCardState := CustomerCardState::Keep;
-
-                     EXIT(TRUE);
-                   END;
-
     OnModifyRecord=BEGIN
+                     IF NewMode THEN
+                       EXIT(TRUE);
+
                      IF Name = '' THEN
                        CustomerCardState := CustomerCardState::Prompt
                      ELSE
@@ -57,6 +53,7 @@
 
     OnAfterGetCurrRecord=VAR
                            TaxArea@1001 : Record 318;
+                           TempStandardAddress@1003 : TEMPORARY Record 730;
                            LanguageManagement@1000 : Codeunit 43;
                          BEGIN
                            CreateCustomerFromTemplate;
@@ -73,6 +70,8 @@
                              (("Contact Type" = "Contact Type"::Company) AND IsUsingVAT);
 
                            LanguageName := LanguageManagement.GetWindowsLanguageNameFromLanguageCode("Language Code");
+                           TempStandardAddress.CopyFromCustomer(Rec);
+                           FullAddress := TempStandardAddress.ToString;
                            CountryRegionCode := "Country/Region Code";
                            CurrPageEditable := CurrPage.EDITABLE;
                          END;
@@ -148,10 +147,36 @@
                 SourceExpr="Phone No.";
                 Importance=Promoted }
 
+    { 37  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=FullAddress;
+                Visible=IsDevice;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempStandardAddress@1000 : TEMPORARY Record 730;
+                             BEGIN
+                               IF NOT CurrPageEditable THEN
+                                 EXIT;
+                               IF Name = '' THEN
+                                 EXIT;
+
+                               CurrPage.SAVERECORD;
+                               COMMIT;
+                               TempStandardAddress.CopyFromCustomer(Rec);
+                               IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN BEGIN
+                                 FIND;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                             END;
+                              }
+
     { 129 ;2   ;Group     ;
                 Name=AddressDetails;
                 CaptionML=[DEU=Adresse;
                            ENU=Address];
+                Visible=NOT IsDevice;
                 GroupType=Group }
 
     { 15  ;3   ;Field     ;
@@ -194,22 +219,6 @@
                              "Country/Region Code" := CountryRegionCode;
                            END;
                             }
-
-    { 123 ;3   ;Field     ;
-                Name=ShowMap;
-                ToolTipML=[DEU=Gibt die Adresse des Debitors auf Ihrer bevorzugten Kartenwebsite an.;
-                           ENU=Specifies the customer's address on your preferred map website.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=ShowMapLbl;
-                Editable=FALSE;
-                Style=StrongAccent;
-                StyleExpr=TRUE;
-                OnDrillDown=BEGIN
-                              CurrPage.UPDATE(TRUE);
-                              DisplayMap;
-                            END;
-
-                ShowCaption=No }
 
     { 30  ;3   ;Field     ;
                 Name=LanguageName;
@@ -419,6 +428,7 @@
       CustContUpdate@1006 : Codeunit 5056;
       O365SalesManagement@1013 : Codeunit 2107;
       O365SalesInvoiceMgmt@1014 : Codeunit 2310;
+      ClientTypeManagement@1034 : Codeunit 4030;
       CustomerCardState@1000 : 'Keep,Delete,Prompt';
       NewMode@1007 : Boolean;
       IsUsingVAT@1005 : Boolean;
@@ -432,8 +442,9 @@
       BlockedStatus@1022 : Boolean;
       UnblockCustomerQst@1003 : TextConst 'DEU=Sind Sie sicher, dass die Sperre des Debitors für weitere Geschäftsvorgänge aufgehoben werden soll?;ENU=Are you sure you want to unblock the customer for further business?';
       ExportDataLbl@1001 : TextConst 'DEU=Vertrauliche Daten des Debitors exportieren;ENU=Export customer privacy data';
-      ShowMapLbl@1020 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
       CurrPageEditable@1035 : Boolean;
+      IsDevice@1033 : Boolean;
+      FullAddress@1032 : Text;
 
     LOCAL PROCEDURE CanExitAfterProcessingCustomer@2() : Boolean;
     BEGIN
@@ -482,8 +493,8 @@
         TotalsHidden := TRUE;
 
         CustomerCardState := CustomerCardState::Delete;
-        NewMode := FALSE;
         CurrPage.UPDATE;
+        NewMode := FALSE;
       END;
     END;
 

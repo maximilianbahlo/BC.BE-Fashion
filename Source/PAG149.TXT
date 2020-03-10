@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,8 +67,6 @@
     { 10  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von durch Kreditoren gewährten Skonti in dieser Buchungsgruppe verwendet werden soll.;
                            ENU=Specifies the general ledger account to use when you post payment discounts received from vendors in this posting group.];
-                OptionCaptionML=[DEU=Gibt das Sachkonto an, das beim Buchen von durch Kreditoren gewährten Skonti in dieser Buchungsgruppe verwendet werden soll.;
-                                 ENU=Specifies the general ledger account to use when you post payment discounts received from vendors in this posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Disc. Credit Acc.";
                 Importance=Additional;

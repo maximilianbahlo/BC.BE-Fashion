@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -152,11 +152,13 @@
       CreatePO@1002 : Boolean;
       CreateSO@1003 : Boolean;
 
+    [External]
     PROCEDURE SetSalesHeader@1(NewSROSalesHeader@1000 : Record 36);
     BEGIN
       SROSalesHeader := NewSROSalesHeader;
     END;
 
+    [External]
     PROCEDURE ShowDocuments@2();
     BEGIN
       IF TempRetRelDoc.FINDFIRST THEN

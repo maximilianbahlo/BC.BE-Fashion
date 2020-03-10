@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Tax Account (Sales) ;Code20        ;TableRelation="G/L Account";
                                                    CaptionML=[DEU=Steuerkonto (Verkauf);
@@ -201,6 +201,7 @@
       TaxDetail.DELETEALL;
     END;
 
+    [External]
     PROCEDURE GetDescriptionInCurrentLanguage@9() : Text[50];
     VAR
       TaxJurisdictionTranslation@1001 : Record 327;
@@ -211,6 +212,7 @@
       EXIT(Description);
     END;
 
+    [External]
     PROCEDURE GetName@8() : Text[30];
     BEGIN
       IF Name = '' THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,34 +12,9 @@
                InitPackageFields;
              END;
 
-    OnDelete=VAR
-               ConfigLine@1003 : Record 8622;
-               ConfigPackageField@1001 : Record 8616;
-               ConfigPackageFilter@1000 : Record 8626;
-               ConfigTableProcessingRule@1002 : Record 8631;
-             BEGIN
-               DeletePackageData;
-
-               ConfigPackageField.SETRANGE("Package Code","Package Code");
-               ConfigPackageField.SETRANGE("Table ID","Table ID");
-               ConfigPackageField.DELETEALL(TRUE);
-
-               ConfigPackageFilter.SETRANGE("Package Code","Package Code");
-               ConfigPackageFilter.SETRANGE("Table ID","Table ID");
-               ConfigPackageFilter.DELETEALL;
-
-               ConfigTableProcessingRule.SETRANGE("Package Code","Package Code");
-               ConfigTableProcessingRule.SETRANGE("Table ID","Table ID");
-               ConfigTableProcessingRule.DELETEALL(TRUE);
-
-               ConfigLine.SETRANGE("Package Code","Package Code");
-               ConfigLine.SETRANGE("Table ID","Table ID");
-               IF ConfigLine.FINDSET(TRUE) THEN
-                 REPEAT
-                   ConfigLine."Package Code" := '';
-                   ConfigLine."Dimensions as Columns" := FALSE;
-                   ConfigLine.MODIFY;
-                 UNTIL ConfigLine.NEXT = 0;
+    OnDelete=BEGIN
+               DeletePackageDataForPackage("Package Code","Table ID");
+               DeleteRelatedTables("Package Code","Table ID");
              END;
 
     OnRename=BEGIN
@@ -55,7 +30,7 @@
     { 1   ;   ;Package Code        ;Code20        ;TableRelation="Config. Package";
                                                    CaptionML=[DEU=Paketcode;
                                                               ENU=Package Code] }
-    { 2   ;   ;Table ID            ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+    { 2   ;   ;Table ID            ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
                                                    OnValidate=BEGIN
                                                                 IF ConfigMgt.IsSystemTable("Table ID") THEN
                                                                   ERROR(Text001,"Table ID");
@@ -220,6 +195,8 @@
                                                               ENU=Parent Table ID] }
     { 30  ;   ;Validated           ;Boolean       ;CaptionML=[DEU=Überprüft;
                                                               ENU=Validated] }
+    { 31  ;   ;Delayed Insert      ;Boolean       ;CaptionML=[DEU=Verzögertes Einfügen;
+                                                              ENU=Delayed Insert] }
   }
   KEYS
   {
@@ -247,6 +224,43 @@
       CannotBeItsOwnParentErr@1034 : TextConst 'DEU=Die übergeordnete Tabelle kann nicht hinzugefügt werden. Eine Tabelle kann nicht sich selbst über- oder untergeordnet sein.;ENU=Cannot add the parent table. A table cannot be its own parent or child.';
       CircularDependencyErr@1035 : TextConst 'DEU=Die übergeordnete Tabelle kann nicht hinzugefügt werden. Die Tabelle ist bereits ein untergeordnetes Element der ausgewählten Registerkarte.;ENU=Cannot add the parent table. The table is already the child of the selected tab.';
       ParentTableNotFoundErr@1036 : TextConst '@@@=%1 - Table number;DEU=Die Tabelle ''%1'' wurde nicht gefunden.;ENU=Cannot find table %1.';
+
+    PROCEDURE DeleteRelatedTables@20(PackageCode@1000 : Code[20];TableID@1001 : Integer);
+    VAR
+      ConfigLine@1005 : Record 8622;
+      ConfigPackageField@1004 : Record 8616;
+      ConfigFieldMapping@1006 : Record 8628;
+      ConfigPackageFilter@1003 : Record 8626;
+      ConfigTableProcessingRule@1002 : Record 8631;
+    BEGIN
+      ConfigFieldMapping.SETRANGE("Package Code",PackageCode);
+      IF TableID <> 0 THEN
+        ConfigFieldMapping.SETRANGE("Table ID","Table ID");
+      ConfigFieldMapping.DELETEALL;
+
+      ConfigPackageField.SETRANGE("Package Code",PackageCode);
+      IF TableID <> 0 THEN
+        ConfigPackageField.SETRANGE("Table ID","Table ID");
+      ConfigPackageField.DELETEALL;
+
+      ConfigPackageFilter.SETRANGE("Package Code",PackageCode);
+      IF TableID <> 0 THEN
+        ConfigPackageFilter.SETRANGE("Table ID","Table ID");
+      ConfigPackageFilter.DELETEALL;
+
+      ConfigTableProcessingRule.SETRANGE("Package Code",PackageCode);
+      IF TableID <> 0 THEN
+        ConfigTableProcessingRule.SETRANGE("Table ID","Table ID");
+      ConfigTableProcessingRule.DELETEALL;
+
+      ConfigLine.SETRANGE("Package Code",PackageCode);
+      IF TableID <> 0 THEN
+        ConfigLine.SETRANGE("Table ID","Table ID");
+      ConfigLine.SETRANGE("Dimensions as Columns",TRUE);
+      ConfigLine.MODIFYALL("Dimensions as Columns",FALSE);
+      ConfigLine.SETRANGE("Dimensions as Columns");
+      ConfigLine.MODIFYALL("Package Code",'');
+    END;
 
     LOCAL PROCEDURE InitPackageFields@1() : Boolean;
     VAR
@@ -328,6 +342,7 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InitDimensionFields@3();
     VAR
       Dimension@1002 : Record 348;
@@ -364,12 +379,31 @@
 
     [External]
     PROCEDURE DeletePackageData@8();
+    BEGIN
+      DeletePackageDataForPackage("Package Code","Table ID");
+    END;
+
+    [External]
+    PROCEDURE DeletePackageDataForPackage@21(PackageCode@1000 : Code[20];TableId@1002 : Integer);
     VAR
       ConfigPackageRecord@1001 : Record 8614;
+      ConfigPackageData@1004 : Record 8615;
+      ConfigPackageError@1003 : Record 8617;
     BEGIN
-      ConfigPackageRecord.SETRANGE("Package Code","Package Code");
-      ConfigPackageRecord.SETRANGE("Table ID","Table ID");
-      ConfigPackageRecord.DELETEALL(TRUE);
+      ConfigPackageRecord.SETRANGE("Package Code",PackageCode);
+      IF TableId <> 0 THEN
+        ConfigPackageRecord.SETRANGE("Table ID",TableId);
+      ConfigPackageRecord.DELETEALL;
+
+      ConfigPackageData.SETRANGE("Package Code",PackageCode);
+      IF TableId <> 0 THEN
+        ConfigPackageData.SETRANGE("Table ID",TableId);
+      ConfigPackageData.DELETEALL;
+
+      ConfigPackageError.SETRANGE("Package Code",PackageCode);
+      IF TableId <> 0 THEN
+        ConfigPackageError.SETRANGE("Table ID",TableId);
+      ConfigPackageError.DELETEALL;
     END;
 
     LOCAL PROCEDURE DeleteDimensionFields@7();
@@ -464,11 +498,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowPackageFields@11();
     BEGIN
       ShowFilteredPackageFields('');
     END;
 
+    [External]
     PROCEDURE ShowFilteredPackageFields@19(FilterValue@1002 : Text);
     VAR
       ConfigPackageField@1000 : Record 8616;
@@ -590,6 +626,7 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE GetNoOfDatabaseRecords@15() : Integer;
     VAR
       ConfigXMLExchange@1002 : Codeunit 8614;

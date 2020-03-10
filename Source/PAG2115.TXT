@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       DocumentPath@1000 : Text[250];
       NoDocErr@1001 : TextConst 'DEU=Es wurde kein Beleg angegeben.;ENU=No document has been specified.';
 
+    [Internal]
     PROCEDURE SetDocument@1(RecordVariant@1001 : Variant;ReportType@1000 : Integer;CustNo@1003 : Code[20]);
     VAR
       ReportSelections@1002 : Record 77;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                  VALIDATE(Endpoint,DefaultEndpoint);
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Anmeldeinformationen Office-Administrator;
                ENU=Office Admin. Credentials];
   }
@@ -54,6 +55,7 @@
       EXIT('https://ps.outlook.com/powershell-liveid');
     END;
 
+    [External]
     PROCEDURE SavePassword@2(PasswordText@1000 : Text);
     VAR
       ServicePassword@1001 : Record 1261;
@@ -73,6 +75,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPassword@3() : Text;
     VAR
       ServicePassword@1001 : Record 1261;

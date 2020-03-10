@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -213,8 +213,8 @@
       Employee@1015 : Record 5200;
       CheckReport@1007 : Report 1401;
       FormatAddr@1008 : Codeunit 365;
-      CheckToAddr@1009 : ARRAY [8] OF Text[50];
-      CompanyAddr@1010 : ARRAY [8] OF Text[50];
+      CheckToAddr@1009 : ARRAY [8] OF Text[100];
+      CompanyAddr@1010 : ARRAY [8] OF Text[100];
       NumberText@1011 : ARRAY [2] OF Text[80];
       CheckStatusText@1012 : Text[30];
       CheckAmount@1013 : Decimal;

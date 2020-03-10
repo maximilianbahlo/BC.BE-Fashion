@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
     {    ;Record ID                                }
     {    ;Page ID,Deleted On                       }
     {    ;Page ID,Modified On                      }
+    {    ;Table ID,Record ID                       }
   }
   FIELDGROUPS
   {
@@ -48,9 +49,7 @@
       IF ISNULLGUID(IntegrationId) THEN
         EXIT(FALSE);
 
-      RESET;
-      SETRANGE("Integration ID",IntegrationId);
-      EXIT(FINDFIRST);
+      EXIT(GET(IntegrationId));
     END;
 
     [External]
@@ -60,6 +59,8 @@
         EXIT(FALSE);
 
       RESET;
+      SETCURRENTKEY("Table ID","Record ID");
+      SETRANGE("Table ID",FindRecordId.TABLENO);
       SETRANGE("Record ID",FindRecordId);
       EXIT(FINDFIRST);
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -294,8 +294,8 @@
       TotalLbl@1014 : TextConst 'DEU=Gesamt;ENU=Total';
       CompanyLogoPosition@1021 : Integer;
       JobTotalValue@1027 : Decimal;
-      CompanyAddr@1020 : ARRAY [8] OF Text[50];
-      BillToAddr@1025 : ARRAY [8] OF Text[50];
+      CompanyAddr@1020 : ARRAY [8] OF Text[100];
+      BillToAddr@1025 : ARRAY [8] OF Text[100];
       TotalJobTask@1015 : Text[250];
       TotalJob@1016 : Text[250];
       HeaderJobTaskNo@1017 : Text[250];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
     { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 7   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
@@ -293,11 +293,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157803;;Original Pmt. Discount %;Decimal   ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Urspr. Skonto %;
-                                                              ENU=Original Pmt. Discount %];
-                                                   Description=EA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -437,6 +432,7 @@
       OnAfterCopyFromEmplLedgerEntry(Rec,EmplLedgEntry);
     END;
 
+    [External]
     PROCEDURE RecalculateAmounts@41(FromCurrencyCode@1002 : Code[10];ToCurrencyCode@1001 : Code[10];PostingDate@1000 : Date);
     VAR
       CurrExchRate@1004 : Record 330;
@@ -479,17 +475,6 @@
     END;
 
     BEGIN
-    {
-
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.18   OPplus Modules
-                      - New Field added
-
-      -----------------------------------------------------
-    }
     END.
   }
 }

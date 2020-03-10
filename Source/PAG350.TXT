@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -295,6 +295,12 @@
         BudgetPct := ROUND(GLAcc."Net Change" / GLAcc."Budgeted Amount" * 100);
 
       OnAfterCalcFormFields(GLAcc,BudgetPct);
+    END;
+
+    [External]
+    PROCEDURE GetGLAcc@6(VAR NewGLAcc@1000 : Record 15);
+    BEGIN
+      NewGLAcc.COPY(GLAcc);
     END;
 
     [Integration]

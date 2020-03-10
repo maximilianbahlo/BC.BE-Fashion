@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,8 +16,6 @@
   {
     VAR
       TeamMemberErr@1000 : TextConst 'DEU=Sie sind mit der Rolle "Teammitglied" angemeldet und können daher diese Aufgabe nicht fertigstellen.;ENU=You are logged in as a Team Member role, so you cannot complete this task.';
-      TeamMemberLicenseTok@1001 : TextConst '@@@={Locked};DEU=d9a6391b-8970-4976-bd94-5f205007c8d8;ENU=d9a6391b-8970-4976-bd94-5f205007c8d8';
-      UserPlanErr@1002 : TextConst 'DEU=Sie können einem Benutzer jeweils nur einen Benutzerplan zuweisen lassen.;ENU=You cannot have more than one user plan assigned to each user.';
 
     [EventSubscriber(Table,36,OnBeforeInsertEvent)]
     LOCAL PROCEDURE OnBeforeSalesHeaderInsert@2(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
@@ -62,12 +60,10 @@
     LOCAL PROCEDURE IsCurrentUserAssignedTeamMemberPlan@5() : Boolean;
     VAR
       UserPlan@1001 : Record 9005;
+      Plan@1000 : Record 9004;
     BEGIN
       UserPlan.SETRANGE("User Security ID",USERSECURITYID);
-      IF UserPlan.COUNT > 1 THEN
-        ERROR(UserPlanErr);
-
-      UserPlan.SETRANGE("Plan ID",TeamMemberLicenseTok);
+      UserPlan.SETFILTER("Plan ID",'%1|%2',Plan.GetTeamMemberPlanId,Plan.GetTeamMemberISVPlanId);
       EXIT(NOT UserPlan.ISEMPTY);
     END;
 

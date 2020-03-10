@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -127,6 +127,7 @@
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       Fixed_Asset__Next_Service_Date_CaptionLbl@8158 : TextConst 'DEU=Nächstes Servicedatum;ENU=Next Service Date';
 
+    [External]
     PROCEDURE InitializeRequest@1(StartingDateFrom@1001 : Date;EndingDateFrom@1000 : Date);
     BEGIN
       StartingDate := StartingDateFrom;

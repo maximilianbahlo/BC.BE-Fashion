@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5879 Phys. Invt. Order-Finish (Y/N)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5875;
+    OnRun=VAR
+            PhysInvtOrderHeader@1000 : Record 5875;
+          BEGIN
+            PhysInvtOrderHeader.COPY(Rec);
+
+            IF CONFIRM(ConfirmFinishQst,FALSE) THEN
+              CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Order-Finish",PhysInvtOrderHeader);
+
+            Rec := PhysInvtOrderHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ConfirmFinishQst@1000 : TextConst 'DEU=Wollen Sie den Auftrag beenden?;ENU=Do you want to finish the order?';
+
+    BEGIN
+    END.
+  }
+}
+

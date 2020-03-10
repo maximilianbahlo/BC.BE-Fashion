@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Konto;
+                                ENU=New,Process,Report,Line,Account];
     OnInit=BEGIN
              TotalAllocationAmountVisible := TRUE;
              AllocationAmountVisible := TRUE;
@@ -26,13 +28,6 @@
     OnNewRecord=BEGIN
                   UpdateAllocationAmount;
                   CLEAR(ShortcutDimCode);
-                  // gbedv EA ---------------------------------------------------- BEGIN
-                  IF OPplusEnabled THEN
-                    IF xRec."Account No." <> '' THEN BEGIN
-                      VALIDATE("Account No.",xRec."Account No.");
-                      CurrPage.UPDATE(FALSE);
-                    END;
-                  // gbedv EA ---------------------------------------------------- END
                 END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -55,7 +50,9 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -74,7 +71,9 @@
                       ApplicationArea=#Suite;
                       RunObject=Page 17;
                       RunPageLink=No.=FIELD(Account No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category5 }
       { 27      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
@@ -85,8 +84,9 @@
                       RunObject=Page 20;
                       RunPageView=SORTING(G/L Account No.);
                       RunPageLink=G/L Account No.=FIELD(Account No.);
-                      Promoted=No;
-                      Image=GLRegisters }
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Category5 }
     }
   }
   CONTROLS
@@ -273,36 +273,6 @@
     { 1902205101;2;Group  ;
                 GroupType=FixedLayout }
 
-    { 5157805;3;Group     ;
-                CaptionML=[DEU=Gesamtbetrag;
-                           ENU=Total Amount];
-                Visible=OPplusEnabled }
-
-    { 5157804;4;Field     ;
-                CaptionML=[DEU=Verteilungsbetrag;
-                           ENU=AllocationAmount];
-                ApplicationArea=#All;
-                SourceExpr=FORMAT(TotalAmount,0,'<Sign><Integer Thousand><Decimals,3>');
-                AutoFormatType=1;
-                AutoFormatExpr=GetCurrencyCode;
-                Visible=OPplusEnabled;
-                Editable=FALSE }
-
-    { 5157803;3;Group     ;
-                CaptionML=[DEU=Restbetrag;
-                           ENU=Remaining Amount];
-                Visible=OPplusEnabled }
-
-    { 5157802;4;Field     ;
-                CaptionML=[DEU=Restbetrag;
-                           ENU=Remaining Amount];
-                ApplicationArea=#All;
-                SourceExpr=FORMAT(TotalAmount - (TotalAllocationAmount + Amount - xRec.Amount),0,'<Sign><Integer Thousand><Decimals,3>');
-                AutoFormatType=1;
-                AutoFormatExpr=GetCurrencyCode;
-                Visible=OPplusEnabled;
-                Editable=FALSE }
-
     { 1903867001;3;Group  ;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount] }
@@ -340,11 +310,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -360,9 +332,6 @@
       ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
       AllocationAmountVisible@19037614 : Boolean INDATASET;
       TotalAllocationAmountVisible@19015479 : Boolean INDATASET;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusEnabled@5157802 : Boolean INDATASET;
-      TotalAmount@5157804 : Decimal;
 
     LOCAL PROCEDURE UpdateAllocationAmount@3();
     VAR
@@ -412,30 +381,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetTotalAmount@5157803(_TotalAmount@5157802 : Decimal);
-    BEGIN
-      // gbedv EA ---------------------------------------------------- BEGIN
-      TotalAmount := _TotalAmount;
-      OPplusEnabled := TRUE;
-      // gbedv EA ---------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   03.07.15   Extended Application
-                      - New Group-Fields added
-                      - New function added
-      -----------------------------------------------------
-    }
     END.
   }
 }

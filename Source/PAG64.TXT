@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.03,SAL;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,18 +50,17 @@
                 SourceExpr="Printer Name";
                 LookupPageID=Printers }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Printer Path" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -71,9 +70,6 @@
   {
 
     BEGIN
-    {
-      BEDAV FN SAL - Feld "Printer Path" für direkte Ansteuerung ZPL-Druck
-    }
     END.
   }
 }

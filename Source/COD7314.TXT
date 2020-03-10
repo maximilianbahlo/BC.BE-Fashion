@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -284,20 +284,18 @@
     END;
 
     [External]
-    PROCEDURE CalcQtyOnAssemblyBin@4(LocationCode@1000 : Code[10];ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LotNo@1003 : Code[50];SerialNo@1004 : Code[50]) : Decimal;
+    PROCEDURE CalcQtyOnBin@6(LocationCode@1000 : Code[10];BinCode@1006 : Code[20];ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LotNo@1003 : Code[50];SerialNo@1004 : Code[50]) : Decimal;
     VAR
-      Location@1006 : Record 14;
       WhseEntry@1005 : Record 7312;
     BEGIN
-      Location.GET(LocationCode);
-      IF Location."To-Assembly Bin Code" = '' THEN
+      IF BinCode = '' THEN
         EXIT(0);
 
       WITH WhseEntry DO BEGIN
         SETCURRENTKEY("Item No.","Bin Code","Location Code","Variant Code",
           "Unit of Measure Code","Lot No.","Serial No.","Entry Type");
         SETRANGE("Item No.",ItemNo);
-        SETRANGE("Bin Code",Location."To-Assembly Bin Code");
+        SETRANGE("Bin Code",BinCode);
         SETRANGE("Location Code",LocationCode);
         SETRANGE("Variant Code",VariantCode);
         IF LotNo <> '' THEN
@@ -363,6 +361,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcRegisteredAndOutstandingPickQty@12(ReservationEntry@1001 : Record 337;VAR WarehouseActivityLine@1000 : Record 5767) : Decimal;
     BEGIN
       WITH ReservationEntry DO

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,11 @@
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
 
-    OnAfterGetRecord=BEGIN
-                       CRMIsCoupledToRecord :=
-                         CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID) AND CRMIntegrationEnabled;
-                     END;
+    OnAfterGetCurrRecord=BEGIN
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled;
+                           IF CRMIsCoupledToRecord THEN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                         END;
 
     ActionList=ACTIONS
     {
@@ -152,9 +153,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Currency Code" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if a line discount will be calculated when the sales price is offered.];
@@ -183,11 +181,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -212,9 +212,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FL 26.09.14 Feld "Currency Code" eingeblendet
-    }
     END.
   }
 }

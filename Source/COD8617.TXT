@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,7 @@
       EXIT(TypeHelper.GetOptionNo(Value,OptionString));
     END;
 
+    [External]
     PROCEDURE GetRelationInfoByIDs@45(TableNo@1010 : Integer;FieldNo@1009 : Integer;VAR RelationTableNo@1000 : Integer;VAR RelationFieldNo@1001 : Integer) : Boolean;
     VAR
       Field@1008 : Record 2000000041;
@@ -126,6 +127,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetRelationTableID@1(TableID@1001 : Integer;FieldID@1003 : Integer) : Integer;
     VAR
       RecRef@1002 : RecordRef;
@@ -138,6 +140,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsRelationInKeyFields@2(TableNo@1000 : Integer;FieldNo@1001 : Integer) : Boolean;
     VAR
       RecRef@1004 : RecordRef;
@@ -155,6 +158,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateFieldRefRelationAgainstCompanyData@44(FieldRef@1009 : FieldRef;VAR ConfigPackageFieldOrder@1001 : Record 8616) : Text[250];
     VAR
       ConfigTryValidate@1005 : Codeunit 8613;

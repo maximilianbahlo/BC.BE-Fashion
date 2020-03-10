@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,18 +51,18 @@
                                                    CaptionML=[DEU=Verantwortlichkeitscode;
                                                               ENU=Job Responsibility Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Job Responsibility Description;Text50;
+    { 3   ;   ;Job Responsibility Description;Text100;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Lookup("Job Responsibility".Description WHERE (Code=FIELD(Job Responsibility Code)));
                                                    CaptionML=[DEU=Verantwortlichk.-Beschreibung;
                                                               ENU=Job Responsibility Description];
                                                    Editable=No }
-    { 4   ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 4   ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
                                                    Editable=No }
-    { 5   ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 5   ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact."Company Name" WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
                                                               ENU=Contact Company Name];

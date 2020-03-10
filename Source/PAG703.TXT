@@ -1,0 +1,195 @@
+﻿OBJECT Page 703 Merge Duplicate Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Doppelte Subform zusammenführen;
+               ENU=Merge Duplicate Subform];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table65;
+    SourceTableView=SORTING(In Primary Key);
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       IsTableLine := Type = Type::Table;
+                       SetStyle;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF "Can Be Renamed" THEN BEGIN
+                             IsFieldEditable := NOT HasFieldToOverride;
+                             IsOverrideEnabled := FALSE;
+                           END ELSE BEGIN
+                             IsOverrideEnabled := NOT HasModifiedField;
+                             IsFieldEditable := FALSE;
+                           END;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an.;
+                           ENU=Specifies the ID of the table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID";
+                Visible=IsTableLine;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr="In Primary Key" = "In Primary Key"::Yes }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
+                           ENU=Specifies the name of the table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Name";
+                Visible=IsTableLine;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr="In Primary Key" = "In Primary Key"::Yes }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Felds an.;
+                           ENU=Specifies the ID of the field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ID;
+                Editable=FALSE;
+                StyleExpr=StyleExpr }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Felds an.;
+                           ENU=Specifies the name of the field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                Editable=FALSE;
+                StyleExpr=StyleExpr }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Datentyp des Felds an.;
+                           ENU=Specifies the data type of the field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Type";
+                Visible=NOT IsTableLine }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Feld Teil des Primärschlüssels ist.;
+                           ENU=Specifies if the field is part of the primary key.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="In Primary Key";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert des Felds im aktuellen Datensatz an.;
+                           ENU=Specifies the value of the field in the current record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Current Value";
+                Visible=NOT IsTableLine;
+                Editable=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die mit dem aktuellen Datensatz verknüpft sind.;
+                           ENU=Specifies the number of records related to the current record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Current Count";
+                Visible=IsTableLine;
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Feldwert des aktuellen Datensatzes durch den Wert des doppelten Datensatzes überschrieben werden soll.;
+                           ENU="Specifies if the field value of the current record should be overridden by the value of the duplicate record. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Override;
+                Visible=NOT IsTableLine;
+                Editable=IsOverrideEnabled;
+                OnValidate=BEGIN
+                             SetStyle;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Alternativer Wert;
+                           ENU=Alternative Value];
+                ToolTipML=[DEU=Gibt den Wert des Felds im doppelten Datensatz an.;
+                           ENU=Specifies the value of the field in the duplicate record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Duplicate Value";
+                Visible=NOT IsTableLine;
+                Editable=IsFieldEditable;
+                Style=Strong;
+                StyleExpr=Override OR Modified;
+                OnValidate=BEGIN
+                             SetStyle;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze im Zusammenhang mit dem doppelten Datensatz an.;
+                           ENU=Specifies the number of records related to the duplicate record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Duplicate Count";
+                Visible=IsTableLine;
+                Editable=FALSE }
+
+    { 13  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt an, ob in Konflikt stehende Datensätze vorhanden sind.;
+                           ENU=Specifies if conflicting records exist.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Conflicts;
+                Visible=IsTableLine;
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=Conflicts > 0 }
+
+  }
+  CODE
+  {
+    VAR
+      StyleExpr@1000 : Text;
+      IsTableLine@1001 : Boolean;
+      IsFieldEditable@1002 : Boolean;
+      IsOverrideEnabled@1003 : Boolean;
+
+    [External]
+    PROCEDURE Set@1(VAR TempMergeDuplicatesLineBuffer@1000 : TEMPORARY Record 65);
+    BEGIN
+      COPY(TempMergeDuplicatesLineBuffer,TRUE);
+      FILTERGROUP(2);
+      TempMergeDuplicatesLineBuffer.COPYFILTER(Type,Type);
+      FILTERGROUP(0);
+      IF FINDFIRST THEN;
+    END;
+
+    LOCAL PROCEDURE SetStyle@2();
+    BEGIN
+      IF Override THEN
+        StyleExpr := 'StrongAccent'
+      ELSE
+        IF "In Primary Key" = "In Primary Key"::Yes THEN
+          IF Modified THEN
+            StyleExpr := 'Attention'
+          ELSE
+            StyleExpr := 'Strong'
+        ELSE
+          StyleExpr := 'Standard';
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

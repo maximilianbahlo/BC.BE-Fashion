@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -226,6 +226,7 @@
       WhenNextStepDescTxt@1006 : TextConst 'DEU=Wenn "%1";ENU=Next when "%1"';
       ThenNextStepDescTxt@1007 : TextConst 'DEU=Dann "%1";ENU=Next then "%1"';
 
+    [Internal]
     PROCEDURE OpenEventConditions@7();
     VAR
       Workflow@1000 : Record 1501;
@@ -244,6 +245,7 @@
       UpdateCondition(WorkflowStep);
     END;
 
+    [Internal]
     PROCEDURE DeleteEventConditions@24();
     VAR
       WorkflowStep@1000 : Record 1502;
@@ -263,6 +265,7 @@
       UpdateThen;
     END;
 
+    [Internal]
     PROCEDURE PopulateTable@1(WorkflowCode@1000 : Code[20]);
     VAR
       OrderVar@1001 : Integer;
@@ -397,6 +400,7 @@
       TempWorkflowStepBuffer.DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE PopulateLookupTable@29(WorkflowCode@1000 : Code[20]);
     VAR
       OrderVar@1001 : Integer;
@@ -714,6 +718,7 @@
       EXIT(WorkflowStep.GET("Workflow Code","Event Step ID" + "Response Step ID"));
     END;
 
+    [Internal]
     PROCEDURE NextStepLookup@26() : Boolean;
     VAR
       WorkflowStep@1000 : Record 1502;

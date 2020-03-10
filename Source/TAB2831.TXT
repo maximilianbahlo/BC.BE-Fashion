@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Nativ - Zahlung;
                ENU=Native - Payment];
   }
@@ -17,7 +18,8 @@
                                                               ENU=Ledger Entry No.] }
     { 2   ;   ;Payment No.         ;Integer       ;CaptionML=[DEU=Zahlungsnummer;
                                                               ENU=Payment No.] }
-    { 3   ;   ;Customer Id         ;GUID          ;OnValidate=VAR
+    { 3   ;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
+                                                   OnValidate=VAR
                                                                 Customer@1000 : Record 18;
                                                               BEGIN
                                                                 Customer.SETRANGE(Id,"Customer Id");
@@ -27,7 +29,8 @@
 
                                                    CaptionML=[DEU=Debitoren-ID;
                                                               ENU=Customer Id] }
-    { 4   ;   ;Customer No.        ;Code20        ;OnValidate=VAR
+    { 4   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
                                                                 Customer@1000 : Record 18;
                                                               BEGIN
                                                                 IF Customer.GET("Customer No.") THEN

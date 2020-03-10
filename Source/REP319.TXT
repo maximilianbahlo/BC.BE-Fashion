@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,10 +24,6 @@
                DataItemTableView=SORTING(Vendor No.,Open,Positive,Due Date)
                                  WHERE(Open=CONST(Yes),
                                        On Hold=FILTER(<>''));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Remaining Amt. (LCY)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CALCFIELDS("Remaining Amt. (LCY)");
                                   Vend.GET("Vendor No.");

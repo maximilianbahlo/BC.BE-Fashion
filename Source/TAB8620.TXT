@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,9 @@
     { 11  ;   ;Page ID             ;Integer       ;OnValidate=VAR
                                                                 PageMetadata@1000 : Record 2000000138;
                                                               BEGIN
+                                                                IF "Table ID" > 0 THEN
+                                                                  EXIT;
+
                                                                 PageMetadata.GET("Page ID");
                                                                 VALIDATE("Table ID",PageMetadata.SourceTable);
                                                               END;
@@ -54,6 +57,7 @@
     VAR
       DefineFiltersTxt@1001 : TextConst 'DEU=Geben Sie Kriterien für die Zuweisung der Vorlage an.;ENU=Specify criteria for when the template will be applied.';
 
+    [Internal]
     PROCEDURE SetSelectionCriteria@4();
     VAR
       ConfigTmplSelectionRules@1004 : Record 8620;
@@ -92,6 +96,7 @@
       FiltersInStream.READ(Filters);
     END;
 
+    [Internal]
     PROCEDURE GetFiltersAsTextDisplay@5() : Text;
     VAR
       TempBlob@1002 : TEMPORARY Record 99008535;
@@ -117,6 +122,7 @@
       FiltersOutStream.WRITETEXT(NewFilters);
     END;
 
+    [Internal]
     PROCEDURE FindTemplateBasedOnRecordFields@1(RecordVariant@1001 : Variant;VAR ConfigTemplateHeader@1000 : Record 8618) : Boolean;
     VAR
       ConfigTmplSelectionRules@1006 : Record 8620;

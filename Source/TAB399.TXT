@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;targetNamespace     ;Text250       ;CaptionML=[DEU=targetNamespace;
                                                               ENU=targetNamespace] }

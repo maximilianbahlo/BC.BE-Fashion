@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -537,11 +537,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -555,8 +557,8 @@
       ItemAvailFormsMgt@1008 : Codeunit 353;
       ChangeExchangeRate@1001 : Page 511;
       CurrentJnlBatchName@1003 : Code[10];
-      Description2@1004 : Text[50];
-      BuyFromVendorName@1005 : Text[50];
+      Description2@1004 : Text[100];
+      BuyFromVendorName@1005 : Text[100];
       ShortcutDimCode@1006 : ARRAY [8] OF Code[20];
       OpenedFromBatch@1007 : Boolean;
 

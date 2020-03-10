@@ -1,0 +1,132 @@
+﻿OBJECT Table 1262 Isolated Certificate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    Permissions=TableData 1262=rimd,
+                TableData 1263=rimd;
+    OnInsert=BEGIN
+               Code := GetNextAvailableCode;
+               IF ExistsInIsolatedStorage THEN
+                 ERROR(CertCodeExistsErr);
+             END;
+
+    OnDelete=BEGIN
+               CertificateManagement.DeleteCertAndPasswordFromIsolatedStorage(Rec);
+             END;
+
+    ReplicateData=No;
+    CaptionML=[DEU=Isoliertes Zertifikat;
+               ENU=Isolated Certificate];
+    LookupPageID=Page1262;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   Editable=No }
+    { 2   ;   ;Scope               ;Option        ;InitValue=Company;
+                                                   CaptionML=[DEU=Verfügbar für;
+                                                              ENU=Available To];
+                                                   OptionCaptionML=[DEU=,Unternehmen,Benutzer,Unternehmen und Benutzer;
+                                                                    ENU=,Company,User,Company and User];
+                                                   OptionString=,Company,User,CompanyAndUser;
+                                                   NotBlank=Yes }
+    { 3   ;   ;Password            ;Text50        ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=Kennwort;
+                                                              ENU=Password] }
+    { 4   ;   ;Expiry Date         ;DateTime      ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiry Date];
+                                                   Editable=No }
+    { 5   ;   ;Has Private Key     ;Boolean       ;CaptionML=[DEU=Hat privaten Schlüssel;
+                                                              ENU=Has Private Key];
+                                                   Editable=No }
+    { 6   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   NotBlank=Yes }
+    { 7   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 8   ;   ;Company ID          ;Text30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Unternehmens-ID;
+                                                              ENU=Company ID] }
+    { 10  ;   ;ThumbPrint          ;Text50        ;CaptionML=[DEU=Fingerabdruck;
+                                                              ENU=ThumbPrint];
+                                                   Editable=No }
+    { 13  ;   ;Issued By           ;Text250       ;CaptionML=[DEU=Ausgestellt von;
+                                                              ENU=Issued By];
+                                                   Editable=No }
+    { 14  ;   ;Issued To           ;Text250       ;CaptionML=[DEU=Ausgestellt für;
+                                                              ENU=Issued To];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Name                                }
+  }
+  CODE
+  {
+    VAR
+      CertCodeTxt@1001 : TextConst '@@@={Locked};DEU=CERT;ENU=CERT';
+      CertStartCodeNumberTxt@1011 : TextConst '@@@={Locked};DEU=0000000000;ENU=0000000000';
+      CertCodeExistsErr@1002 : TextConst 'DEU=Dieser Zertifizierungscode wird bereits im isolierten Speicher verwendet.;ENU=This Cert code is being already used in Isolated storage.';
+      CertNoSeriesDescriptionTxt@1004 : TextConst 'DEU=Zertifikatnummernserien;ENU=Certificates No. Series';
+      CertificateManagement@1005 : Codeunit 1259;
+
+    PROCEDURE IsCertificateExpired@3() : Boolean;
+    BEGIN
+      IF ThumbPrint <> '' THEN
+        EXIT("Expiry Date" < CURRENTDATETIME);
+    END;
+
+    LOCAL PROCEDURE GetNextAvailableCode@17() : Code[20];
+    VAR
+      NoSeriesTenant@1000 : Record 1263;
+    BEGIN
+      IF NOT NoSeriesTenant.GET(CertCodeTxt) THEN BEGIN
+        NoSeriesTenant.InitNoSeries(CertCodeTxt,CertNoSeriesDescriptionTxt,CertStartCodeNumberTxt);
+        NoSeriesTenant.GET(CertCodeTxt);
+      END;
+      EXIT(NoSeriesTenant.GetNextAvailableCode);
+    END;
+
+    PROCEDURE SetScope@2();
+    VAR
+      User@1000 : Record 2000000120;
+    BEGIN
+      User.GET(USERSECURITYID);
+      CASE Scope OF
+        Scope::Company:
+          VALIDATE("Company ID",COMPANYNAME);
+        Scope::User:
+          VALIDATE("User ID",User."User Name");
+        Scope::CompanyAndUser:
+          BEGIN
+            VALIDATE("Company ID",COMPANYNAME);
+            VALIDATE("User ID",User."User Name");
+          END;
+      END;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE ExistsInIsolatedStorage@11() : Boolean;
+    BEGIN
+      EXIT(ISOLATEDSTORAGE.CONTAINS(Code,CertificateManagement.GetCertDataScope(Rec)));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

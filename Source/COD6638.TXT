@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,7 @@
             ReturnRcptLine.SETCURRENTKEY("Bill-to Customer No.");
             ReturnRcptLine.SETRANGE("Bill-to Customer No.",SalesHeader."Bill-to Customer No.");
             ReturnRcptLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
-
-            // Fashion...
-            // statt: ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
-            ReturnRcptLine.SETRANGE("Currency Code Normal",SalesHeader."Currency Code");
-            // ...Fashion
+            ReturnRcptLine.SETRANGE("Currency Code",SalesHeader."Currency Code");
 
             GetReturnRcptLines.SETTABLEVIEW(ReturnRcptLine);
             GetReturnRcptLines.LOOKUPMODE := TRUE;
@@ -66,6 +62,7 @@
                   ReturnRcptHeader.TABLECAPTION,ReturnRcptHeader."No.");
                 DifferentCurrencies := TRUE;
               END;
+              OnBeforeTransferLineToSalesDoc(ReturnRcptHeader,ReturnRcptLine2,SalesHeader,DifferentCurrencies);
             END;
             IF NOT DifferentCurrencies THEN BEGIN
               ReturnRcptLine := ReturnRcptLine2;
@@ -176,6 +173,11 @@
             END;
           UNTIL ItemChargeAssgntSales.NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferLineToSalesDoc@3(ReturnReceiptHeader@1000 : Record 6660;ReturnReceiptLine@1001 : Record 6661;VAR SalesHeader@1002 : Record 36;VAR TransferLine@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

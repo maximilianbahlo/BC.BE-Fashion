@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Verkaufsbeleg;
                ENU=O365 Sales Document];
   }
@@ -15,8 +16,8 @@
   {
     { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
-                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionCaptionML=[DEU=Voranschlag,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Estimate,Order,Invoice,Credit Memo,Blanket Order,Return Order];
                                                    OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
     { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
                                                    CaptionML=[DEU=Verk. an Deb.-Nr.;
@@ -28,11 +29,11 @@
     { 32  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 79  ;   ;Sell-to Customer Name;Text50       ;TableRelation=Customer;
+    { 79  ;   ;Sell-to Customer Name;Text100      ;TableRelation=Customer.Name;
                                                    ValidateTableRelation=No;
                                                    CaptionML=[DEU=Verk. an Name;
                                                               ENU=Sell-to Customer Name] }
-    { 84  ;   ;Sell-to Contact     ;Text50        ;CaptionML=[DEU=Verk. an Kontakt;
+    { 84  ;   ;Sell-to Contact     ;Text100       ;CaptionML=[DEU=Verk. an Kontakt;
                                                               ENU=Sell-to Contact] }
     { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
                                                               ENU=Document Date] }
@@ -128,7 +129,7 @@
   }
   FIELDGROUPS
   {
-    { 1   ;Brick               ;Document Date,Sell-to Customer Name,Total Invoiced Amount,Display No.,Outstanding Status }
+    { 1   ;Brick               ;Document Date,Sell-to Customer Name,Total Invoiced Amount,No.,Outstanding Status,Document Type }
   }
   CODE
   {
@@ -147,7 +148,7 @@
       InvoiceSentTxt@1022 : TextConst 'DEU=Gesendet;ENU=Sent';
       HideInvoices@1000 : Boolean;
       TestTxt@1070 : TextConst 'DEU=Prüfen;ENU=Test';
-      InvoiceFailedTxt@1001 : TextConst 'DEU=Fehler;ENU=Error';
+      InvoiceFailedTxt@1001 : TextConst 'DEU=Senden fehlgeschlagen;ENU=Failed to send';
 
     [External]
     PROCEDURE UpdateFields@1();
@@ -215,6 +216,7 @@
       "Document Status" := "Document Status"::"Unpaid Invoice";
     END;
 
+    [External]
     PROCEDURE IsOverduePostedInvoice@7() : Boolean;
     VAR
       CustLedgerEntry@1000 : Record 21;
@@ -235,6 +237,7 @@
       SalesHeader.CALCFIELDS("Amount Including VAT");
       "Sales Amount" := SalesHeader."Amount Including VAT";
       "Payment Method" := SalesHeader."Payment Method Code";
+      "Outstanding Amount" := 0;
     END;
 
     LOCAL PROCEDURE GetAmountsPosted@8();
@@ -269,29 +272,20 @@
     VAR
       DummyZeroDateTime@1000 : DateTime;
     BEGIN
+      "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
+
       CALCFIELDS("Last Email Sent Time","Last Email Sent Status");
       CASE TRUE OF
         "Quote Accepted":
-          BEGIN
-            "Outstanding Status" := STRSUBSTNO(AcceptedTxt,"Quote Accepted Date");
-            "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
-          END;
+          "Outstanding Status" := STRSUBSTNO(AcceptedTxt,"Quote Accepted Date");
         QuoteIsExpired:
-          BEGIN
-            "Outstanding Status" := ExpiredTxt;
-            "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
-          END;
+          "Outstanding Status" := ExpiredTxt;
         "Last Email Sent Status" = "Last Email Sent Status"::Error:
           "Outstanding Status" := InvoiceFailedTxt;
         "Quote Sent to Customer" <> DummyZeroDateTime:
-          BEGIN
-            "Outstanding Status" := STRSUBSTNO(SentTxt,DT2DATE("Quote Sent to Customer"));
-            "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
-          END;
-        ELSE BEGIN
+          "Outstanding Status" := STRSUBSTNO(SentTxt,DT2DATE("Quote Sent to Customer"));
+        ELSE
           "Outstanding Status" := DraftTxt;
-          "Total Invoiced Amount" := STRSUBSTNO(AmountTxt,"Currency Symbol",FORMAT("Sales Amount",0,FormatTxt));
-        END;
       END;
     END;
 
@@ -655,6 +649,7 @@
       EXIT(("Quote Valid Until Date" <> 0D) AND ("Quote Valid Until Date" < WORKDATE));
     END;
 
+    [External]
     PROCEDURE OpenDocument@26();
     VAR
       SalesHeader@1001 : Record 36;
@@ -678,6 +673,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IgnoreInvoices@37();
     BEGIN
       HideInvoices := TRUE;

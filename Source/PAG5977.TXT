@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,21 +13,23 @@
                ENU=Posted Service Invoices];
     ApplicationArea=#Service;
     SourceTable=Table5992;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Service Invoice;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 ServiceInvoiceHeader@1000 : Record 5992;
+               BEGIN
                  SetSecurityFilterOnRespCenter;
+
+                 ServiceInvoiceHeader.COPYFILTERS(Rec);
+                 ServiceInvoiceHeader.SETFILTER("Document Exchange Status",'<>%1',"Document Exchange Status"::"Not Sent");
+                 DocExchStatusVisible := NOT ServiceInvoiceHeader.ISEMPTY;
                END;
 
-    OnAfterGetRecord=VAR
-                       ServiceInvoiceHeader@1000 : Record 5992;
-                     BEGIN
+    OnAfterGetRecord=BEGIN
                        DocExchStatusStyle := GetDocExchStatusStyle;
-
-                       ServiceInvoiceHeader.COPYFILTERS(Rec);
-                       ServiceInvoiceHeader.SETFILTER("Document Exchange Status",'<>%1',"Document Exchange Status"::"Not Sent");
-                       DocExchStatusVisible := NOT ServiceInvoiceHeader.ISEMPTY;
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -350,11 +352,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

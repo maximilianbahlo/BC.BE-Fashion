@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -70,7 +70,7 @@
     VAR
       TempBusChartMapToColumn@1001 : TEMPORARY Record 486;
       TempBusChartMapToMeasure@1000 : TEMPORARY Record 486;
-      dotNetChartData@1012 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartData";
+      dotNetChartData@1012 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartData";
       dotNetDataTable@1013 : DotNet "'System.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable";
       IsInitialized@1014 : Boolean;
       Text001@1002 : TextConst 'DEU=Der Datentyp für die Maßeinheit %1 muss auf ''Integer'' oder ''Decimal'' festgelegt sein.;ENU=Data Type must be Integer or Decimal for Measure %1.';
@@ -137,7 +137,7 @@
     [External]
     PROCEDURE AddMeasure@4(Caption@1000 : Text;Value@1001 : Variant;ValueType@1004 : Option;ChartType@1002 : Integer);
     VAR
-      DotNetChartType@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
+      DotNetChartType@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
     BEGIN
       "Data Type" := ValueType;
       IF NOT ("Data Type" IN ["Data Type"::Integer,"Data Type"::Decimal]) THEN
@@ -350,14 +350,13 @@
     END;
 
     [External]
-    PROCEDURE Update@15(dotNetChartAddIn@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn");
+    PROCEDURE Update@15(dotNetChartAddIn@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn");
     BEGIN
       dotNetChartData.DataTable := dotNetDataTable;
       dotNetChartAddIn.Update(dotNetChartData);
     END;
 
-    [External]
-    PROCEDURE SetDrillDownIndexes@1(dotNetPoint@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    PROCEDURE SetDrillDownIndexes@1(dotNetPoint@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       SetDrillDownIndexesByCoordinate(dotNetPoint.Measures.GetValue(0),dotNetPoint.XValueString,dotNetPoint.YValues.GetValue(0));
     END;
@@ -380,6 +379,7 @@
       EXIT(FORMAT(dotNetDataTable.Columns.Item(0).DataType) = 'System.DateTime')
     END;
 
+    [Internal]
     PROCEDURE WriteToXML@48(VAR XMLDoc@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       XMLElement@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";

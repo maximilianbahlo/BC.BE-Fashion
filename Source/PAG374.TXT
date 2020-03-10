@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
     DataCaptionFields=Bank Account No.;
     PageType=List;
     UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     OnOpenPage=BEGIN
                  IF GETFILTERS <> '' THEN
                    IF FINDFIRST THEN;
@@ -39,7 +41,9 @@
                       ToolTipML=[DEU=Machen Sie den Scheck ungültig, falls der Scheck beispielsweise von der Bank nicht eingelöst wird.;
                                  ENU=Void the check if, for example, the check is not cashed by the bank.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=VoidCheck;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  CheckManagement@1001 : Codeunit 367;
                                BEGIN
@@ -56,7 +60,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -176,11 +180,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

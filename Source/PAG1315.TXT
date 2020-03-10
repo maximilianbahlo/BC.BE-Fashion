@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -625,6 +625,7 @@
   {
     VAR
       ActivitiesMgt@1065 : Codeunit 1311;
+      UserTaskManagement@1006 : Codeunit 1174;
       OverduePurchaseDocumentsAmount@1015 : Text;
       OverduePurchaseDocumentsStyle@1010 : 'None,,,,,,,Favorable,Unfavorable,Ambiguous,Subordinate';
       PurchaseDiscountsNextWeekAmount@1014 : Text;
@@ -780,8 +781,7 @@
       LastDepreciatedPostedDateStyle := 0;
 
       // Get my pending user tasks aka. MyUserTasksCount
-      CALCFIELDS("Pending Tasks");
-      MyUserTasksCountInDec := ROUND("Pending Tasks",1);
+      MyUserTasksCountInDec := ROUND(UserTaskManagement.GetMyPendingUserTasksCount,1);
       AcctWebServicesMgt.SetCueStyle(9054,32,MyUserTasksCountInDec,MyUserTaskCueStyle);
     END;
 

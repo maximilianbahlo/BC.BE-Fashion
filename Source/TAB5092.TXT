@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=VAR
@@ -391,12 +391,12 @@
                                                               ENU=Completed %];
                                                    DecimalPlaces=0:0;
                                                    Editable=No }
-    { 23  ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 23  ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
                                                    Editable=No }
-    { 24  ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 24  ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact Company No.)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
                                                               ENU=Contact Company Name];
@@ -406,7 +406,7 @@
                                                    CaptionML=[DEU=Verkäufername;
                                                               ENU=Salesperson Name];
                                                    Editable=No }
-    { 26  ;   ;Campaign Description;Text50        ;FieldClass=FlowField;
+    { 26  ;   ;Campaign Description;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Campaign.Description WHERE (No.=FIELD(Campaign No.)));
                                                    CaptionML=[DEU=Kampagnenbeschreibung;
                                                               ENU=Campaign Description];
@@ -457,7 +457,7 @@
                                                    Editable=No }
     { 9502;   ;Activate First Stage;Boolean       ;CaptionML=[DEU=Erste Stufe aktivieren;
                                                               ENU=Activate First Stage] }
-    { 9503;   ;Segment Description ;Text50        ;CaptionML=[DEU=Segmentbeschreibung;
+    { 9503;   ;Segment Description ;Text100       ;CaptionML=[DEU=Segmentbeschreibung;
                                                               ENU=Segment Description] }
     { 9504;   ;Wizard Estimated Value (LCY);Decimal;
                                                    CaptionML=[DEU=Assistent für erwarteten Wert (MW);
@@ -468,9 +468,9 @@
                                                    DecimalPlaces=0:0 }
     { 9506;   ;Wizard Estimated Closing Date;Date ;CaptionML=[DEU=Assistent für erwartetes Abschlussdatum;
                                                               ENU=Wizard Estimated Closing Date] }
-    { 9507;   ;Wizard Contact Name ;Text50        ;CaptionML=[DEU=Assistent für Kontaktname;
+    { 9507;   ;Wizard Contact Name ;Text100       ;CaptionML=[DEU=Assistent für Kontaktname;
                                                               ENU=Wizard Contact Name] }
-    { 9508;   ;Wizard Campaign Description;Text50 ;CaptionML=[DEU=Assistent für Kampagnenbeschreibung;
+    { 9508;   ;Wizard Campaign Description;Text100;CaptionML=[DEU=Assistent für Kampagnenbeschreibung;
                                                               ENU=Wizard Campaign Description] }
   }
   KEYS
@@ -825,6 +825,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE FinishWizard@18();
     VAR
       ActivateFirstStage@1000 : Boolean;
@@ -926,6 +927,7 @@
           EXIT(GETRANGEMAX("Contact Company No."));
     END;
 
+    [Internal]
     PROCEDURE StartActivateFirstStage@20();
     VAR
       SalesCycleStage@1000 : Record 5091;

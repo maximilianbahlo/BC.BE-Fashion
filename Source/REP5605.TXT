@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -401,7 +401,7 @@
       GroupCodeName@1019 : Text[50];
       GroupHeadLine@1020 : Text[50];
       FANo@1021 : Text[50];
-      FADescription@1022 : Text[50];
+      FADescription@1022 : Text[100];
       GroupTotals@1023 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
       HeadLineText@1024 : ARRAY [10] OF Text[50];
       StartAmounts@1025 : ARRAY [6] OF Decimal;
@@ -616,6 +616,7 @@
       EXIT(StartingDate - 1);
     END;
 
+    [External]
     PROCEDURE SetMandatoryFields@2(DepreciationBookCodeFrom@1000 : Code[10];StartingDateFrom@1002 : Date;EndingDateFrom@1001 : Date);
     BEGIN
       DeprBookCode := DepreciationBookCodeFrom;
@@ -623,6 +624,7 @@
       EndingDate := EndingDateFrom;
     END;
 
+    [External]
     PROCEDURE SetTotalFields@19(GroupTotalsFrom@1000 : Option;PrintDetailsFrom@1003 : Boolean;BudgetReportFrom@1002 : Boolean);
     BEGIN
       GroupTotals := GroupTotalsFrom;
@@ -630,6 +632,7 @@
       BudgetReport := BudgetReportFrom;
     END;
 
+    [External]
     PROCEDURE GetDepreciationBookCode@12();
     BEGIN
       IF DeprBookCode = '' THEN BEGIN

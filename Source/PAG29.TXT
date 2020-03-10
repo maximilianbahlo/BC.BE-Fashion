@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,MP;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,17 +20,16 @@
     DataCaptionFields=Vendor No.;
     PageType=List;
     UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Posten;
+                                ENU=New,Process,Report,Line,Entry];
     OnInit=BEGIN
              AmountVisible := TRUE;
            END;
 
     OnOpenPage=BEGIN
-                 SetConrolVisibility;
+                 SetControlVisibility;
                  IF GETFILTERS <> '' THEN
                    IF FINDFIRST THEN;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -47,6 +46,7 @@
                          BEGIN
                            HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+                           HasDocumentAttachment := HasPostedDocAttachment;
                          END;
 
     ActionList=ACTIONS
@@ -58,6 +58,7 @@
                                  ENU=Ent&ry];
                       Image=Entry }
       { 72      ;2   ;Action    ;
+                      Name=AppliedEntries;
                       CaptionML=[DEU=&Ausgeglichene Posten;
                                  ENU=Applied E&ntries];
                       ToolTipML=[DEU=Zeigt die Posten an, die auf diesen Datensatz angewendet wurden.;
@@ -65,7 +66,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 62;
                       RunPageOnRec=Yes;
+                      Promoted=Yes;
                       Image=Approve;
+                      PromotedCategory=Category5;
                       Scope=Repeater }
       { 55      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
@@ -75,7 +78,9 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -86,10 +91,12 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Dimensionsfilter festlegen;
                                  ENU=Set Dimension Filter];
-                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
-                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine große Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion möglicherweise nicht und kann zu einer Meldung führen, dass der SQL Server nur bis zu 2100 Parameter unterstützt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Filter;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
@@ -105,44 +112,10 @@
                       RunPageView=SORTING(Vendor Ledger Entry No.,Posting Date);
                       RunPageLink=Vendor Ledger Entry No.=FIELD(Entry No.),
                                   Vendor No.=FIELD(Vendor No.);
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Category5;
                       Scope=Repeater }
-      { 5157802 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      Name=ShowBankDoc;
-                      CaptionML=[DEU=Bankbeleg &zeigen;
-                                 ENU=Bank Statement];
-                      ApplicationArea=#All;
-                      Image=BankAccountStatement }
-      { 5157804 ;2   ;Action    ;
-                      Name=SinglePmtBankAccount;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Image=BankAccount }
-      { 5157808 ;2   ;Action    ;
-                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
-                                 ENU=Reminder/Fin. Charge Entries];
-                      ApplicationArea=#All;
-                      RunObject=Page 444;
-                      RunPageView=SORTING(Vendor Ledger Entry No.,Type);
-                      RunPageLink=Vendor Ledger Entry No.=FIELD(Entry No.);
-                      Image=Reminder }
-      { 5157812 ;2   ;Action    ;
-                      Name=MPDiscEntry;
-                      CaptionML=[DEU=Mehrstufiges Skonto;
-                                 ENU=Multiple Pmt. Discount];
-                      ApplicationArea=#All;
-                      Enabled=OPplusMPEnabled;
-                      Image=Discount;
-                      OnAction=VAR
-                                 MPDiscTools@5157802 : Codeunit 5483209;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 MPDiscTools.GetMPDiscEntryFromVendEntry(Rec);
-                                 // gbedv MP -------------------------------------------------- END
-                               END;
-                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;ActionGroup;
@@ -157,7 +130,9 @@
                       ToolTipML=[DEU=Wählt einen oder mehrere Posten aus, auf die dieser Datensatz angewendet werden soll, damit die entsprechenden gebuchten Belege als bezahlt oder erstattet abgeschlossen werden.;
                                  ENU=Select one or more ledger entries that you want to apply this record to so that the related posted documents are closed as paid or refunded.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ApplyEntries;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=VAR
                                  VendLedgEntry@1001 : Record 25;
@@ -170,7 +145,6 @@
                                  CurrPage.UPDATE;
                                END;
                                 }
-      { 66      ;2   ;Separator  }
       { 67      ;2   ;Action    ;
                       Name=UnapplyEntries;
                       Ellipsis=Yes;
@@ -179,7 +153,9 @@
                       ToolTipML=[DEU=Hebt die Auswahl eines oder mehrerer Posten auf, auf die dieser Datensatz nicht angewendet werden soll.;
                                  ENU=Unselect one or more ledger entries that you want to unapply this record.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=UnApply;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=VAR
                                  VendEntryApplyPostedEntries@1000 : Codeunit 227;
@@ -187,7 +163,6 @@
                                  VendEntryApplyPostedEntries.UnApplyVendLedgEntry("Entry No.");
                                END;
                                 }
-      { 68      ;2   ;Separator  }
       { 69      ;2   ;Action    ;
                       Name=ReverseTransaction;
                       Ellipsis=Yes;
@@ -196,7 +171,9 @@
                       ToolTipML=[DEU=Stornieren Sie einen fehlerhaften Kreditorenposten.;
                                  ENU=Reverse an erroneous vendor ledger entry.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ReverseRegister;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=VAR
                                  ReversalEntry@1000 : Record 179;
@@ -271,7 +248,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
@@ -280,17 +257,33 @@
                                 }
       { 13      ;1   ;Action    ;
                       ShortCutKey=Return;
-                      CaptionML=[DEU=Gebuchten Beleg anzeigen;
-                                 ENU=Show Posted Document];
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
                       ToolTipML=[DEU=Zeigen Sie Details der gebuchten Zahlung, Rechnung oder Gutschrift an.;
                                  ENU=Show details for the posted payment, invoice, or credit memo.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Document;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDoc
+                               END;
+                                }
+      { 31      ;1   ;Action    ;
+                      Name=ShowDocumentAttachment;
+                      CaptionML=[DEU=Beleganhang anzeigen;
+                                 ENU=Show Document Attachment];
+                      ToolTipML=[DEU=Zeigt Dokumente oder Bilder an, die an die gebuchte Rechnung oder die Gutschrift angehängt sind.;
+                                 ENU=View documents or images that are attached to the posted invoice or credit memo.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=HasDocumentAttachment;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowPostedDocAttachment;
                                END;
                                 }
       { 27      ;1   ;Action    ;
@@ -366,11 +359,18 @@
                 SourceExpr="Vendor No.";
                 Editable=FALSE }
 
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Name";
+                Visible=VendNameVisible;
+                Editable=FALSE }
+
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die in die Zahlungsdatei exportierte Meldung an, wenn Sie die Funktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
                            ENU=Specifies the message exported to the payment file when you use the Export Payments to File function in the Payment Journal window.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Message to Recipient" }
+                SourceExpr="Message to Recipient";
+                Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Kreditorenpostens an.;
@@ -575,16 +575,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="On Hold" }
 
-    { 5157807;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157806;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Mandate ID";
-                Visible=FALSE }
-
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
@@ -665,11 +655,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -683,19 +675,21 @@
       CreatePayment@1006 : Page 1190;
       StyleTxt@1001 : Text;
       HasIncomingDocument@1002 : Boolean;
+      HasDocumentAttachment@1007 : Boolean;
       AmountVisible@1005 : Boolean;
       DebitCreditVisible@1004 : Boolean;
-      "+++OPplus+++"@5157805 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      OPplusMPEnabled@5157802 : Boolean INDATASET;
+      VendNameVisible@1008 : Boolean;
 
-    LOCAL PROCEDURE SetConrolVisibility@8();
+    LOCAL PROCEDURE SetControlVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
+      PurchSetup@1001 : Record 312;
     BEGIN
       GLSetup.GET;
       AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
       DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
+      PurchSetup.GET;
+      VendNameVisible := PurchSetup."Copy Vendor Name to Entries";
     END;
 
     LOCAL PROCEDURE GetBatchRecord@1(VAR GenJournalBatch@1002 : Record 232);
@@ -716,38 +710,7 @@
       GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157813();
-    BEGIN
-      // gbedv MP -------------------------------------------------- BEGIN
-      OPplusMPEnabled := FALSE;
-      IF OPPLicenseInfo.IsMP THEN
-        OPplusMPEnabled := TRUE;
-      // gbedv MP -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Menuitem
-
-      EXT  01.11.08   Extended Application (Extension)
-                      - Reminders for vendors
-
-      PMT  01.11.08   OPplus Payment
-                      - New Menuitem
-                      - New Field added
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-    }
     END.
   }
 }

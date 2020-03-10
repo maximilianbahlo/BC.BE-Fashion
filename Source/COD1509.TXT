@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,16 +31,19 @@
     LOCAL PROCEDURE DispatchInstantNotifications@2();
     VAR
       UserSetup@1000 : Record 91;
-      UserIDsbyNotificationType@1001 : Query 1511;
+      TempNotificationEntryFromTo@1001 : TEMPORARY Record 1511;
       UserIdWithError@1002 : Code[50];
     BEGIN
-      UserIDsbyNotificationType.OPEN;
-      WHILE UserIDsbyNotificationType.READ DO
-        IF NOT UserSetup.GET(UserIDsbyNotificationType.Recipient_User_ID) THEN
-          UserIdWithError := UserIDsbyNotificationType.Recipient_User_ID
-        ELSE
-          IF ScheduledInstantly(UserSetup."User ID",UserIDsbyNotificationType.Type) THEN
-            DispatchForNotificationType(UserIDsbyNotificationType.Type,UserSetup);
+      GetTempNotificationEntryFromTo(TempNotificationEntryFromTo);
+      TempNotificationEntryFromTo.RESET;
+      IF TempNotificationEntryFromTo.FINDSET THEN
+        REPEAT
+          IF NOT UserSetup.GET(TempNotificationEntryFromTo."Recipient User ID") THEN
+            UserIdWithError := TempNotificationEntryFromTo."Recipient User ID"
+          ELSE
+            IF ScheduledInstantly(UserSetup."User ID",TempNotificationEntryFromTo.Type) THEN
+              DispatchForNotificationType(TempNotificationEntryFromTo.Type,UserSetup,TempNotificationEntryFromTo."Sender User ID");
+        UNTIL TempNotificationEntryFromTo.NEXT = 0;
 
       COMMIT;
 
@@ -55,16 +58,18 @@
     BEGIN
       NotificationEntry.SETVIEW(Parameter);
       UserSetup.GET(NotificationEntry.GETRANGEMAX("Recipient User ID"));
-      DispatchForNotificationType(NotificationEntry.GETRANGEMAX(Type),UserSetup);
+      DispatchForNotificationType(NotificationEntry.GETRANGEMAX(Type),UserSetup,'');
     END;
 
-    LOCAL PROCEDURE DispatchForNotificationType@30(NotificationType@1007 : 'New Record,Approval,Overdue';UserSetup@1000 : Record 91);
+    LOCAL PROCEDURE DispatchForNotificationType@30(NotificationType@1007 : 'New Record,Approval,Overdue';UserSetup@1000 : Record 91;SenderUserID@1001 : Code[50]);
     VAR
       NotificationEntry@1002 : Record 1511;
       NotificationSetup@1004 : Record 1512;
     BEGIN
       NotificationEntry.SETRANGE("Recipient User ID",UserSetup."User ID");
       NotificationEntry.SETRANGE(Type,NotificationType);
+      IF SenderUserID <> '' THEN
+        NotificationEntry.SETRANGE("Sender User ID",SenderUserID);
 
       DeleteOutdatedApprovalNotificationEntires(NotificationEntry);
 
@@ -100,7 +105,9 @@
       BodyText@1007 : Text;
     BEGIN
       IF GetHTMLBodyText(NotificationEntry,BodyText) THEN
-        IF DocumentMailing.EmailFileWithSubject('','',HtmlBodyFilePath,NotificationMailSubjectTxt,Email,TRUE) THEN
+        IF DocumentMailing.EmailFileWithSubjectAndSender(
+             '','',HtmlBodyFilePath,NotificationMailSubjectTxt,Email,TRUE,NotificationEntry."Sender User ID")
+        THEN
           NotificationManagement.MoveNotificationEntryToSentNotificationEntries(
             NotificationEntry,BodyText,TRUE,NotificationSetup."Notification Method"::Email)
         ELSE BEGIN
@@ -193,6 +200,7 @@
       Body := DocumentName + ' ' + ActionText;
     END;
 
+    [Internal]
     PROCEDURE GetHTMLBodyText@11(VAR NotificationEntry@1001 : Record 1511;VAR BodyTextOut@1003 : Text) : Boolean;
     VAR
       ReportLayoutSelection@1000 : Record 9651;
@@ -268,6 +276,21 @@
               EXIT(TRUE);
           END;
       END;
+    END;
+
+    LOCAL PROCEDURE GetTempNotificationEntryFromTo@29(VAR TempNotificationEntryFromTo@1002 : TEMPORARY Record 1511);
+    VAR
+      NotificationEntry@1000 : Record 1511;
+    BEGIN
+      IF NotificationEntry.FINDSET THEN
+        REPEAT
+          TempNotificationEntryFromTo.SETRANGE("Sender User ID",NotificationEntry."Sender User ID");
+          TempNotificationEntryFromTo.SETRANGE("Recipient User ID",NotificationEntry."Recipient User ID");
+          IF TempNotificationEntryFromTo.ISEMPTY THEN BEGIN
+            TempNotificationEntryFromTo := NotificationEntry;
+            TempNotificationEntryFromTo.INSERT;
+          END;
+        UNTIL NotificationEntry.NEXT = 0;
     END;
 
     BEGIN

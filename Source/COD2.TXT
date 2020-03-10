@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,6 @@
             InitSourceCodeSetup;
             InitStandardTexts;
             InitReportSelection;
-            InitDACHReportSelection;
             InitJobWIPMethods;
             InitBankExportImportSetup;
             InitBankDataConversionPmtType;
@@ -193,8 +192,7 @@
       Text116@1135 : TextConst 'DEU=Kostenzuteilung;ENU=Cost Allocation';
       Text117@1137 : TextConst '@@@=Uppercase of the translation of Transfer Budget to Actual with a max of 10 char;DEU=BUDUMLAG;ENU=TRABUD';
       Text118@1138 : TextConst 'DEU=Budget in Ist-Werte übertragen;ENU=Transfer Budget to Actual';
-      Text1140007@1140007 : TextConst 'DEU=INVAUFTR;ENU=PHYINVORD';
-      Text1140003@1140003 : TextConst 'DEU=Inventuraufträge;ENU=Phys. Invt. Orders';
+      InvtOrderTxt@1176 : TextConst '@@@=INVENTORY ORDERS;DEU=INV.AUFTR.;ENU=INVTORDER';
       Text1140004@1140004 : TextConst 'DEU=LIEFANM;ENU=DELREM';
       Text1140005@1140005 : TextConst 'DEU=Lieferanmahnungen;ENU=Delivery Reminders';
       BankClearingStandardCode1Tok@1085 : TextConst '@@@={Locked};DEU=AustrianBankleitzahl;ENU=AustrianBankleitzahl';
@@ -255,7 +253,10 @@
       PEPPOL21_ElectronicFormatDescriptionTxt@1170 : TextConst 'DEU=PEPPOL 2.1-Format (Pan-European Public Procurement Online);ENU=PEPPOL 2.1 Format (Pan-European Public Procurement Online)';
       PEPPOL20_ElectronicFormatTxt@1172 : TextConst '@@@={Locked};DEU=PEPPOL 2.0;ENU=PEPPOL 2.0';
       PEPPOL20_ElectronicFormatDescriptionTxt@1171 : TextConst 'DEU=PEPPOL 2.0-Format (Pan-European Public Procurement Online);ENU=PEPPOL 2.0 Format (Pan-European Public Procurement Online)';
+      PEPPOLBIS3_ElectronicFormatTxt@1177 : TextConst '@@@={Locked};DEU=PEPPOL BIS3;ENU=PEPPOL BIS3';
+      PEPPOLBIS3_ElectronicFormatDescriptionTxt@1178 : TextConst 'DEU=PEPPOL BIS3-Format (Pan-European Public Procurement Online);ENU=PEPPOL BIS3 Format (Pan-European Public Procurement Online)';
 
+    [External]
     PROCEDURE InitSetupTables@3();
     VAR
       GLSetup@1025 : Record 98;
@@ -502,7 +503,7 @@
           InsertSourceCode("Cost Journal",Text113,Text114);
           InsertSourceCode("Cost Allocation",Text115,Text116);
           InsertSourceCode("Transfer Budget to Actual",Text117,Text118);
-          InsertSourceCode("Phys. Invt. Order",Text1140007,Text1140003);
+          InsertSourceCode("Phys. Invt. Orders",InvtOrderTxt,PageName(PAGE::"Physical Inventory Order"));
           InsertSourceCode("Delivery Reminder",Text1140004,Text1140005);
           INSERT;
         END;
@@ -522,69 +523,17 @@
 
     LOCAL PROCEDURE InitReportSelection@13();
     VAR
-      ReportSelections@1000 : Record 77;
+      ReportSelectionMgt@1000 : Codeunit 1901;
     BEGIN
-      WITH ReportSelections DO
-        IF NOT FINDFIRST THEN BEGIN
-          InsertRepSelection(Usage::"Pro Forma S. Invoice",'1',REPORT::"Standard Sales - Pro Forma Inv");
-          InsertRepSelection(Usage::"S.Invoice Draft",'1',REPORT::"Standard Sales - Draft Invoice");
-          InsertRepSelection(Usage::"S.Quote",'1',REPORT::"Standard Sales - Quote");
-          InsertRepSelection(Usage::"S.Blanket",'1',REPORT::"Blanket Sales Order");
-          InsertRepSelection(Usage::"S.Order",'1',REPORT::"Standard Sales - Order Conf.");
-          InsertRepSelection(Usage::"S.Work Order",'1',REPORT::"Work Order");
-          InsertRepSelection(Usage::"S.Invoice",'1',REPORT::"Standard Sales - Invoice");
-          InsertRepSelection(Usage::"S.Return",'1',REPORT::"Return Order Confirmation");
-          InsertRepSelection(Usage::"S.Cr.Memo",'1',REPORT::"Standard Sales - Credit Memo");
-          InsertRepSelection(Usage::"S.Shipment",'1',REPORT::"Sales - Shipment");
-          InsertRepSelection(Usage::"S.Ret.Rcpt.",'1',REPORT::"Sales - Return Receipt");
-          InsertRepSelection(Usage::"S.Test",'1',REPORT::"Sales Document - Test");
-          InsertRepSelection(Usage::"P.Quote",'1',REPORT::"Purchase - Quote");
-          InsertRepSelection(Usage::"P.Blanket",'1',REPORT::"Blanket Purchase Order");
-          InsertRepSelection(Usage::"P.Order",'1',REPORT::Order);
-          InsertRepSelection(Usage::"P.Invoice",'1',REPORT::"Purchase - Invoice");
-          InsertRepSelection(Usage::"P.Return",'1',REPORT::"Return Order");
-          InsertRepSelection(Usage::"P.Cr.Memo",'1',REPORT::"Purchase - Credit Memo");
-          InsertRepSelection(Usage::"P.Receipt",'1',REPORT::"Purchase - Receipt");
-          InsertRepSelection(Usage::"P.Ret.Shpt.",'1',REPORT::"Purchase - Return Shipment");
-          InsertRepSelection(Usage::"P.Test",'1',REPORT::"Purchase Document - Test");
-          InsertRepSelection(Usage::"B.Stmt",'1',REPORT::"Bank Account Statement");
-          InsertRepSelection(Usage::"B.Recon.Test",'1',REPORT::"Bank Acc. Recon. - Test");
-          InsertRepSelection(Usage::"B.Check",'1',REPORT::Check);
-          InsertRepSelection(Usage::Reminder,'1',REPORT::Reminder);
-          InsertRepSelection(Usage::"Fin.Charge",'1',REPORT::"Finance Charge Memo");
-          InsertRepSelection(Usage::"Rem.Test",'1',REPORT::"Reminder - Test");
-          InsertRepSelection(Usage::"F.C.Test",'1',REPORT::"Finance Charge Memo - Test");
-          InsertRepSelection(Usage::Inv1,'1',REPORT::"Transfer Order");
-          InsertRepSelection(Usage::Inv2,'1',REPORT::"Transfer Shipment");
-          InsertRepSelection(Usage::Inv3,'1',REPORT::"Transfer Receipt");
-          InsertRepSelection(Usage::"Invt. Period Test",'1',REPORT::"Close Inventory Period - Test");
-          InsertRepSelection(Usage::"Prod. Order",'1',REPORT::"Prod. Order - Job Card");
-          InsertRepSelection(Usage::M1,'1',REPORT::"Prod. Order - Job Card");
-          InsertRepSelection(Usage::M2,'1',REPORT::"Prod. Order - Mat. Requisition");
-          InsertRepSelection(Usage::M3,'1',REPORT::"Prod. Order - Shortage List");
-          InsertRepSelection(Usage::"SM.Quote",'1',REPORT::"Service Quote");
-          InsertRepSelection(Usage::"SM.Order",'1',REPORT::"Service Order");
-          InsertRepSelection(Usage::"SM.Invoice",'1',REPORT::"Service - Invoice");
-          InsertRepSelection(Usage::"SM.Credit Memo",'1',REPORT::"Service - Credit Memo");
-          InsertRepSelection(Usage::"SM.Shipment",'1',REPORT::"Service - Shipment");
-          InsertRepSelection(Usage::"SM.Contract Quote",'1',REPORT::"Service Contract Quote");
-          InsertRepSelection(Usage::"SM.Contract",'1',REPORT::"Service Contract");
-          InsertRepSelection(Usage::"SM.Test",'1',REPORT::"Service Document - Test");
-          InsertRepSelection(Usage::"Asm. Order",'1',REPORT::"Assembly Order");
-          InsertRepSelection(Usage::"P.Assembly Order",'1',REPORT::"Posted Assembly Order");
-          InsertRepSelection(Usage::"S.Test Prepmt.",'1',REPORT::"Sales Prepmt. Document Test");
-          InsertRepSelection(Usage::"P.Test Prepmt.",'1',REPORT::"Purchase Prepmt. Doc. - Test");
-          InsertRepSelection(Usage::"S.Arch. Quote",'1',REPORT::"Archived Sales Quote");
-          InsertRepSelection(Usage::"S.Arch. Order",'1',REPORT::"Archived Sales Order");
-          InsertRepSelection(Usage::"P.Arch. Quote",'1',REPORT::"Archived Purchase Quote");
-          InsertRepSelection(Usage::"P.Arch. Order",'1',REPORT::"Archived Purchase Order");
-          InsertRepSelection(Usage::"P. Arch. Return Order",'1',REPORT::"Arch.Purch. Return Order");
-          InsertRepSelection(Usage::"S. Arch. Return Order",'1',REPORT::"Arch. Sales Return Order");
-          InsertRepSelection(Usage::"S. Arch. Blanket Order",'1',REPORT::"Archived Blanket Sales Order");
-          InsertRepSelection(Usage::"P. Arch. Blanket Order",'1',REPORT::"Archived Blanket Purch. Order");
-          InsertRepSelection(Usage::"S.Order Pick Instruction",'1',REPORT::"Pick Instruction");
-          InsertRepSelection(Usage::"C.Statement",'1',REPORT::"Standard Statement");
-        END;
+      ReportSelectionMgt.InitReportSelectionSales;
+      ReportSelectionMgt.InitReportSelectionPurch;
+      ReportSelectionMgt.InitReportSelectionBank;
+      ReportSelectionMgt.InitReportSelectionCust;
+      ReportSelectionMgt.InitReportSelectionInvt;
+      ReportSelectionMgt.InitReportSelectionProd;
+      ReportSelectionMgt.InitReportSelectionServ;
+      ReportSelectionMgt.InitReportSelectionWhse;
+      ReportSelectionMgt.InitDACHReportSelection;
     END;
 
     LOCAL PROCEDURE InitJobWIPMethods@15();
@@ -615,32 +564,6 @@
         InsertBankExportImportSetup(SEPADDCodeTxt,SEPADDNameTxt,BankExportImportSetup.Direction::Export,
           CODEUNIT::"SEPA DD-Export File",XMLPORT::"SEPA DD pain.008.001.02",CODEUNIT::"SEPA DD-Check Line");
       END;
-    END;
-
-    LOCAL PROCEDURE InitDACHReportSelection@1140002();
-    VAR
-      DACHReportSelection@1140000 : Record 26100;
-    BEGIN
-      WITH DACHReportSelection DO
-        IF NOT FINDFIRST THEN BEGIN
-          InsertDACHRepSelection(Usage::"Phys. Invt. Order Test",'1',REPORT::"Phys. Invt. Order - Test");
-          InsertDACHRepSelection(Usage::"Phys. Invt. Order",'1',REPORT::"Phys. Invt. Order Diff. List");
-          InsertDACHRepSelection(Usage::"Posted Phys. Invt. Order",'1',REPORT::"Posted Phys. Invt. Order Diff.");
-          InsertDACHRepSelection(Usage::"Phys. Invt. Recording",'1',REPORT::"Phys. Invt. Recording");
-          InsertDACHRepSelection(Usage::"Posted Phys. Invt. Recording",'1',REPORT::"Posted Phys. Invt. Recording");
-          InsertDACHRepSelection(Usage::"VAT Statement",'1',REPORT::"VAT Statement Germany");
-          InsertDACHRepSelection(Usage::"Sales VAT Acc. Proof",'1',REPORT::"Sales VAT Adv. Not. Acc. Proof");
-          InsertDACHRepSelection(Usage::"VAT Statement Schedule",'1',REPORT::"VAT Statement Schedule");
-          InsertDACHRepSelection(Usage::"Delivery Reminder Test",'1',REPORT::"Delivery Reminder - Test");
-          InsertDACHRepSelection(Usage::"Issued Delivery Reminder",'1',REPORT::"Issued Delivery Reminder");
-          InsertDACHRepSelection(Usage::"S.Arch. Blanket Order",'1',REPORT::"Archived Blanket Sales Order");
-          InsertDACHRepSelection(Usage::"P.Arch. Blanket Order",'1',REPORT::"Archived Blanket Purch. Order");
-
-          InsertDACHRepSelection(Usage::"Intrastat Form",'1',REPORT::"Intrastat - Form DE");
-          InsertDACHRepSelection(Usage::"Intrastat Disk",'1',REPORT::"Intrastat - Disk Tax Auth DE");
-          InsertDACHRepSelection(Usage::"Intrastat Checklist",'1',REPORT::"Intrastat - Checklist DE");
-          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat Disk (Labels)");
-        END;
     END;
 
     LOCAL PROCEDURE InitBankClearingStandard@18();
@@ -765,6 +688,22 @@
       ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
         CODEUNIT::"PEPPOL Service Validation",0,ElectronicDocumentFormat.Usage::"Service Validation");
+
+      ElectronicDocumentFormat.InsertElectronicFormat(
+        PEPPOLBIS3_ElectronicFormatTxt,PEPPOLBIS3_ElectronicFormatDescriptionTxt,
+        CODEUNIT::"Exp. Sales Inv. PEPPOL BIS3.0",0,ElectronicDocumentFormat.Usage::"Sales Invoice");
+
+      ElectronicDocumentFormat.InsertElectronicFormat(
+        PEPPOLBIS3_ElectronicFormatTxt,PEPPOLBIS3_ElectronicFormatDescriptionTxt,
+        CODEUNIT::"Exp. Sales CrM. PEPPOL BIS3.0",0,ElectronicDocumentFormat.Usage::"Sales Credit Memo");
+
+      ElectronicDocumentFormat.InsertElectronicFormat(
+        PEPPOLBIS3_ElectronicFormatTxt,PEPPOLBIS3_ElectronicFormatDescriptionTxt,
+        CODEUNIT::"Exp. Sales Inv. PEPPOL BIS3.0",0,ElectronicDocumentFormat.Usage::"Service Invoice");
+
+      ElectronicDocumentFormat.InsertElectronicFormat(
+        PEPPOLBIS3_ElectronicFormatTxt,PEPPOLBIS3_ElectronicFormatDescriptionTxt,
+        CODEUNIT::"Exp. Sales CrM. PEPPOL BIS3.0",0,ElectronicDocumentFormat.Usage::"Service Credit Memo");
     END;
 
     LOCAL PROCEDURE InsertSourceCode@1(VAR SourceCodeDefCode@1000 : Code[10];Code@1001 : Code[10];Description@1002 : Text[50]);
@@ -786,17 +725,6 @@
       StandardText.Code := Code;
       StandardText.Description := Description;
       StandardText.INSERT;
-    END;
-
-    LOCAL PROCEDURE InsertRepSelection@2(ReportUsage@1000 : Integer;Sequence@1001 : Code[10];ReportID@1002 : Integer);
-    VAR
-      ReportSelections@1003 : Record 77;
-    BEGIN
-      ReportSelections.INIT;
-      ReportSelections.Usage := ReportUsage;
-      ReportSelections.Sequence := Sequence;
-      ReportSelections."Report ID" := ReportID;
-      ReportSelections.INSERT;
     END;
 
     LOCAL PROCEDURE PageName@5(PageID@1000 : Integer) : Text[50];
@@ -916,17 +844,6 @@
       JobWIPMethod.INSERT;
     END;
 
-    LOCAL PROCEDURE InsertDACHRepSelection@1140000(ReportUsage@1140000 : Integer;Sequence@1140001 : Code[10];ReportID@1140002 : Integer);
-    VAR
-      DACHReportSelections@1140003 : Record 26100;
-    BEGIN
-      DACHReportSelections.INIT;
-      DACHReportSelections.Usage := ReportUsage;
-      DACHReportSelections.Sequence := Sequence;
-      DACHReportSelections."Report ID" := ReportID;
-      DACHReportSelections.INSERT;
-    END;
-
     LOCAL PROCEDURE InsertBankExportImportSetup@16(CodeTxt@1000 : Text[20];NameTxt@1001 : Text[100];DirectionOpt@1002 : Option;CodeunitID@1003 : Integer;XMLPortID@1004 : Integer;CheckCodeunitID@1006 : Integer);
     VAR
       BankExportImportSetup@1005 : Record 1200;
@@ -973,7 +890,6 @@
       ExperienceTierSetup@1004 : Record 9176;
       Company@1005 : Record 2000000006;
       CompanyInformationMgt@1002 : Codeunit 1306;
-      ApplicationAreaMgmt@1001 : Codeunit 9178;
       ApplicationAreaMgmtFacade@1006 : Codeunit 9179;
       PermissionManager@1000 : Codeunit 9002;
       ExperienceTier@1003 : Text;
@@ -989,9 +905,9 @@
             ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Basic));
           EXIT;
         END;
-      IF ExperienceTierSetup.GET(COMPANYNAME) THEN;
-      IF ExperienceTier IN [ExperienceTierSetup.FIELDCAPTION(Basic),ExperienceTierSetup.FIELDCAPTION(Essential)] THEN
-        ApplicationAreaMgmt.SetExperienceTierCurrentCompany(ExperienceTierSetup);
+
+      IF ExperienceTier <> ExperienceTierSetup.FIELDCAPTION(Custom) THEN
+        ApplicationAreaMgmtFacade.RefreshExperienceTierCurrentCompany;
     END;
 
     [Integration]

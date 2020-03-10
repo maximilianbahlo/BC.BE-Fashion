@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -74,11 +74,15 @@
     { 1   ;    ;DataItem;BudgetBuf           ;
                DataItemTable=Table371;
                DataItemTableView=SORTING(G/L Account No.,Dimension Value Code 1,Dimension Value Code 2,Dimension Value Code 3,Dimension Value Code 4,Dimension Value Code 5,Dimension Value Code 6,Dimension Value Code 7,Dimension Value Code 8,Date);
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                RecNo := 0;
 
                                IF NOT GLBudgetName.GET(ToGLBudgetName) THEN BEGIN
-                                 IF NOT CONFIRM(Text001,FALSE,GLBudgetName.TABLECAPTION,ToGLBudgetName) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text001,GLBudgetName.TABLECAPTION,ToGLBudgetName),TRUE)
+                                 THEN
                                    CurrReport.BREAK;
                                  GLBudgetName.Name := ToGLBudgetName;
                                  GLBudgetName.INSERT;
@@ -88,7 +92,9 @@
                                      GLBudgetEntry.FIELDCAPTION("Budget Name"),ToGLBudgetName);
                                    CurrReport.BREAK;
                                  END;
-                                 IF NOT CONFIRM(Text003,FALSE,FORMAT(SELECTSTR(ImportOption + 1,Text027)),ToGLBudgetName) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text003,LOWERCASE(FORMAT(SELECTSTR(ImportOption + 1,Text027))),ToGLBudgetName),TRUE)
+                                 THEN
                                    CurrReport.BREAK;
                                END;
 
@@ -322,6 +328,7 @@
       Window.UPDATE(1,0);
       TotalRecNo := ExcelBuf.COUNT;
       RecNo := 0;
+      CountDim := 0;
       BudgetBuf.DELETEALL;
 
       IF ExcelBuf.FIND('-') THEN BEGIN
@@ -340,16 +347,17 @@
                 END ELSE
                   ERROR(Text011);
               END;
-            TempDim.FINDFIRST AND (ExcelBuf."Column No." > 2) AND (ExcelBuf."Row No." <> HeaderRowNo):
+            TempDim.FINDFIRST AND (ExcelBuf."Row No." <> HeaderRowNo):
               BEGIN
                 IF HeaderRowNo <> 0 THEN
                   ERROR(Text012);
 
-                TempDim.MARK(TRUE);
+                IncreaseAndCheckCountDim(CountDim);
+                DimCode[CountDim] := TempDim.Code;
                 DimRowNo := ExcelBuf."Row No.";
                 DimCode3 := TempDim.Code;
               END;
-            (ExcelBuf."Row No." = DimRowNo) AND (ImportOption = ImportOption::"Replace entries"):
+            (ExcelBuf."Row No." = DimRowNo) AND (ExcelBuf."Column No." > 1) AND (ImportOption = ImportOption::"Replace entries"):
               CASE DimCode3 OF
                 BusUnitDimCode:
                   GLBudgetEntry.SETFILTER("Business Unit Code",ExcelBuf."Cell Value as Text");
@@ -373,9 +381,7 @@
                   TempDim.FINDFIRST:
                     BEGIN
                       TempDim.MARK(FALSE);
-                      CountDim := CountDim + 1;
-                      IF CountDim > 8 THEN
-                        ERROR(Text008);
+                      IncreaseAndCheckCountDim(CountDim);
                       TempExcelBuf.Comment := Text013 + FORMAT(CountDim);
                       TempExcelBuf.INSERT;
                       DimCode[CountDim] := TempDim.Code;
@@ -456,6 +462,13 @@
                     Text014:
                       IF DummyBudgetBuf."G/L Account No." <> '' THEN BEGIN
                         BudgetBuf := DummyBudgetBuf;
+                        EVALUATE(BudgetBuf."Dimension Value Code 1",GLBudgetEntry.GETFILTER("Global Dimension 1 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 2",GLBudgetEntry.GETFILTER("Global Dimension 2 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 3",GLBudgetEntry.GETFILTER("Budget Dimension 1 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 4",GLBudgetEntry.GETFILTER("Budget Dimension 2 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 5",GLBudgetEntry.GETFILTER("Budget Dimension 3 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 6",GLBudgetEntry.GETFILTER("Budget Dimension 4 Code"));
+                        EVALUATE(BudgetBuf."Dimension Value Code 7",GLBudgetEntry.GETFILTER("Business Unit Code"));
                         EVALUATE(BudgetBuf.Date,TempExcelBuf."Cell Value as Text");
                         EVALUATE(BudgetBuf.Amount,ExcelBuf."Cell Value as Text");
                         IF NOT BudgetBuf.FIND('=') THEN
@@ -484,6 +497,16 @@
       TempExcelBuf.SETRANGE(Comment,Text014);
       IF NOT TempExcelBuf.FINDFIRST THEN
         ERROR(Text026);
+    END;
+
+    LOCAL PROCEDURE IncreaseAndCheckCountDim@1(VAR CountDim@1000 : Integer);
+    VAR
+      MaxCountDim@1001 : Integer;
+    BEGIN
+      MaxCountDim := 8;
+      CountDim := CountDim + 1;
+      IF CountDim > MaxCountDim THEN
+        ERROR(Text008);
     END;
 
     LOCAL PROCEDURE InsertGLBudgetDim@4(DimCode2@1000 : Code[20];DimValCode2@1001 : Code[20];VAR GLBudgetEntry2@1002 : Record 96);

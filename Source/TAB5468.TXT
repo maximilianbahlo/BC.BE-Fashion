@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
       LoadData(STRSUBSTNO('=%1',Id));
     END;
 
+    [External]
     PROCEDURE DeletePicture@16();
     VAR
       IntegrationRecord@1005 : Record 5151;
@@ -228,6 +229,7 @@
       ERROR(STRSUBSTNO(RequestedRecordIsNotSupportedErr,AllObjWithCaption."Object Caption"));
     END;
 
+    [External]
     PROCEDURE GetDefaultMediaDescription@1(ParentRecord@1000 : Variant) : Text;
     VAR
       Item@1002 : Record 27;
@@ -264,6 +266,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetDefaultExtension@2() : Text;
     BEGIN
       EXIT('jpg');

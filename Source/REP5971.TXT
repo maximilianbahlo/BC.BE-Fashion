@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -356,9 +356,9 @@
       CompanyInfo@1000 : Record 79;
       RespCenter@1001 : Record 5714;
       FormatAddr@1002 : Codeunit 365;
-      CustAddr@1003 : ARRAY [8] OF Text[50];
-      CompanyAddr@1004 : ARRAY [8] OF Text[50];
-      ShipToAddr@1005 : ARRAY [8] OF Text[50];
+      CustAddr@1003 : ARRAY [8] OF Text[100];
+      CompanyAddr@1004 : ARRAY [8] OF Text[100];
+      ShipToAddr@1005 : ARRAY [8] OF Text[100];
       ShowShippingAddr@1006 : Boolean;
       ShowComments@1007 : Boolean;
       InvoicetoCaptionLbl@4263 : TextConst 'DEU=Rechnung an;ENU=Invoice to';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -23,13 +23,6 @@
                DataItemTable=Table45;
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 "Bank Account Ledger Entry"."Amount (LCY)",
-                                 "Bank Account Ledger Entry"."Debit Amount (LCY)",
-                                 "Bank Account Ledger Entry"."Credit Amount (LCY)");
-                             END;
-
                ReqFilterFields=No. }
 
     { 2   ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
@@ -121,7 +114,6 @@
                DataItemTableView=SORTING(Entry No.);
                OnPreDataItem=BEGIN
                                SETRANGE("Entry No.","G/L Register"."From Entry No.","G/L Register"."To Entry No.");
-                               CurrReport.CREATETOTALS("Amount (LCY)","Debit Amount (LCY)","Credit Amount (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN

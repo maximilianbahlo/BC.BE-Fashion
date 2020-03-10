@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       Text023@1035 : TextConst '@@@="%1=Table caption Cost Center or Cost Object or Cost Type or Dimension Value;%2=Field Value";DEU=Das Element ''%1 %2'' konnte nicht eingefügt werden, da es bereits als %3 vorhanden ist.;ENU=The %1 %2 cannot be inserted because it already exists as %3.';
       Text024@1037 : TextConst '@@@="%1=Table caption Cost Center or Cost Object;%2=Field Value";DEU=Möchten Sie %1 %2 in der Kostenrechnung aktualisieren?;ENU=Do you want to update %1 %2 in Cost Accounting?';
       Text025@1038 : TextConst '@@@="%1=Cost Budget Register tablecaption,%2=Cost Budget Entry tablecaption,%3=Entry No. fieldcaption";DEU=''%1'' kann nicht mit ''%2'' aktualisiert werden, da ''%3'' nicht innerhalb des Von/Bis-Bereichs liegt.;ENU=The %1 cannot be updated with this %2 because the %3 does not fall within the From/To range.';
+      ArrayExceededErr@1039 : TextConst '@@@="%1 = A number bigger than 1";DEU=Sie können nur %1 Ebenen für Entitäten des Typs "Von-Summe" einrücken.;ENU=You can only indent %1 levels for entities of the type Begin-Total.';
 
     [External]
     PROCEDURE GetCostTypesFromChartOfAccount@1();
@@ -362,6 +363,8 @@
             MODIFY;
             IF Type = Type::"Begin-Total" THEN BEGIN
               i := i + 1;
+              IF i > ARRAYLEN(CostTypeNo) THEN
+                ERROR(ArrayExceededErr,ARRAYLEN(CostTypeNo));
               CostTypeNo[i] := "No.";
             END;
           UNTIL NEXT = 0;
@@ -519,6 +522,8 @@
               MODIFY;
               IF "Line Type" = "Line Type"::"Begin-Total" THEN BEGIN
                 i := i + 1;
+                IF i > ARRAYLEN(StartRange) THEN
+                  ERROR(ArrayExceededErr,ARRAYLEN(StartRange));
                 StartRange[i] := Code;
               END;
             UNTIL NEXT = 0;
@@ -634,6 +639,8 @@
 
               IF "Line Type" = "Line Type"::"Begin-Total" THEN BEGIN
                 i := i + 1;
+                IF i > ARRAYLEN(StartRange) THEN
+                  ERROR(ArrayExceededErr,ARRAYLEN(StartRange));
                 StartRange[i] := Code;
               END;
             UNTIL NEXT = 0;

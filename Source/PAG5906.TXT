@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,24 +20,17 @@
                  IsShipToCountyVisible := FormatAddress.UseCounty(ServHeader."Ship-to Country/Region Code");
                END;
 
-    OnAfterGetRecord=BEGIN
-                       ServHeader.GET("Document Type","Document No.");
-                       UpdateShiptoCode;
-                       SETRANGE("Line No.");
-                       IF NOT ServItem.GET("Service Item No.") THEN
-                         CLEAR(ServItem);
-
-                       IF "Serial No." = '' THEN
-                         "No. of Previous Services" := 0;
-
-                       CurrPage.ServInvLines.PAGE.SetValues("Line No.");
-                     END;
-
     OnAfterGetCurrRecord=BEGIN
                            ServHeader.GET("Document Type","Document No.");
                            UpdateShiptoCode;
                            IF "Serial No." = '' THEN
                              "No. of Previous Services" := 0;
+
+                           SETRANGE("Line No.");
+                           IF NOT ServItem.GET("Service Item No.") THEN
+                             CLEAR(ServItem);
+
+                           CurrPage.ServInvLines.PAGE.SetValues("Line No.");
                          END;
 
     ActionList=ACTIONS
@@ -622,11 +615,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -642,8 +637,8 @@
       ServItem@1003 : Record 5940;
       TblshtgHeader@1006 : Record 5943;
       FormatAddress@1013 : Codeunit 365;
-      ShiptoName@1007 : Text[50];
-      ShiptoAddress@1009 : Text[50];
+      ShiptoName@1007 : Text[100];
+      ShiptoAddress@1009 : Text[100];
       ShiptoAddress2@1010 : Text[50];
       ShiptoPostCode@1011 : Code[20];
       ShiptoCity@1012 : Text[30];
@@ -652,7 +647,7 @@
       IsSellToCountyVisible@1014 : Boolean;
       IsShipToCountyVisible@1015 : Boolean;
 
-    LOCAL PROCEDURE Caption@1() : Text[80];
+    LOCAL PROCEDURE Caption@1() : Text;
     BEGIN
       IF "Service Item No." <> '' THEN
         EXIT(STRSUBSTNO('%1 %2',"Service Item No.",Description));

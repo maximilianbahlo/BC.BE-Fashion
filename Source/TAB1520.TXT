@@ -2,15 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1523=rm;
-    OnDelete=BEGIN
-               ClearSupportedCombinations;
+    OnDelete=VAR
+               WFEventResponseCombination@1001 : Record 1509;
+               WorkflowManagement@1000 : Codeunit 1501;
+             BEGIN
+               WorkflowManagement.ClearSupportedCombinations("Function Name",WFEventResponseCombination.Type::"Event");
              END;
 
     ReplicateData=No;
@@ -53,6 +56,7 @@
     VAR
       EventConditionsCaptionTxt@1000 : TextConst '@@@="%1 = Event description";DEU=Ereignisbedingungen - %1;ENU=Event Conditions - %1';
 
+    [Internal]
     PROCEDURE RunRequestPage@3(VAR ReturnFilters@1002 : Text;Filters@1001 : Text) : Boolean;
     BEGIN
       IF "Request Page ID" > 0 THEN
@@ -99,6 +103,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CreateDefaultRequestPageFilters@6() : Text;
     VAR
       TableMetadata@1005 : Record 2000000136;
@@ -134,20 +139,6 @@
         REPEAT
           WorkflowEventHandling.AddEventPredecessor("Function Name",WorkflowEvent."Function Name");
         UNTIL WorkflowEvent.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE ClearSupportedCombinations@7();
-    VAR
-      WFEventResponseCombination@1000 : Record 1509;
-    BEGIN
-      WFEventResponseCombination.SETRANGE(Type,WFEventResponseCombination.Type::"Event");
-      WFEventResponseCombination.SETRANGE("Function Name","Function Name");
-      WFEventResponseCombination.DELETEALL(TRUE);
-
-      WFEventResponseCombination.RESET;
-      WFEventResponseCombination.SETRANGE("Predecessor Type",WFEventResponseCombination.Type::"Event");
-      WFEventResponseCombination.SETRANGE("Predecessor Function Name","Function Name");
-      WFEventResponseCombination.DELETEALL(TRUE);
     END;
 
     [External]

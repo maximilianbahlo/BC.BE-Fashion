@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       CashFlowForecastTxt@1007 : TextConst 'DEU=Cashflowplanung;ENU=Cash Flow Forecast';
       CashFlowAbbreviationTxt@1006 : TextConst '@@@=Abbreviation of Cash Flow;DEU=CF;ENU=CF';
       UpdatingMsg@1008 : TextConst 'DEU=Cashflowplanung wird aktualisiert...;ENU=Updating Cash Flow Forecast...';
+      JobQueueEntryDescTxt@1009 : TextConst 'DEU=Automatisch erstellt zur Aktualisierung der Cashflowzahlen. Kann bei Bedarf gelöscht werden. Wird neu erstellt, wenn die Funktion aktiviert wird.;ENU=Auto-created for updating of cash flow figures. Can be deleted if not used. Will be recreated when the feature is activated.';
 
     PROCEDURE ShowSourceDocument@31(CFVariant@1001 : Variant);
     VAR
@@ -278,7 +279,7 @@
     END;
 
     [External]
-    PROCEDURE CashFlowAccountName@13(CashFlowAccountNo@1000 : Code[20]) : Text[50];
+    PROCEDURE CashFlowAccountName@13(CashFlowAccountNo@1000 : Code[20]) : Text[100];
     VAR
       CashFlowAccount@1001 : Record 841;
     BEGIN
@@ -398,6 +399,7 @@
       JobQueueEntry."No. of Minutes between Runs" := UpdateFrequencyToNoOfMinutes(UpdateFrequency);
       JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
       JobQueueEntry."Object ID to Run" := CODEUNIT::"Cash Flow Forecast Update";
+      JobQueueEntry.Description := COPYSTR(JobQueueEntryDescTxt,1,MAXSTRLEN(JobQueueEntry.Description));
       JobQueueManagement.CreateJobQueueEntry(JobQueueEntry);
 
       // Start it
@@ -413,6 +415,7 @@
       JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 
+    [External]
     PROCEDURE GetCashAccountFilter@19() CashAccountFilter : Text;
     VAR
       GLAccountCategory@1000 : Record 570;
@@ -706,6 +709,7 @@
       VATEntry.SETASCENDING("Document Date",TRUE);
     END;
 
+    [External]
     PROCEDURE GetTaxAmountFromSalesOrder@29(SalesHeader@1000 : Record 36) : Decimal;
     VAR
       NewSalesLine@1009 : Record 37;
@@ -723,6 +727,7 @@
       EXIT(-1 * VATAmount);
     END;
 
+    [External]
     PROCEDURE GetTaxAmountFromPurchaseOrder@30(PurchaseHeader@1000 : Record 38) : Decimal;
     VAR
       NewPurchLine@1006 : Record 39;

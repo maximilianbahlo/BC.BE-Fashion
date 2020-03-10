@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,7 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum des Bank- oder Scheckpostens in der Abstimmungszeile an, wenn die Funktion "Vorschlagszeilen" verwendet wird.;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Bank- oder Scheckpostens in der Abstimmungszeile an, wenn die Funktion "Zeilen vorschlagen" verwendet wird.;
                            ENU=Specifies the posting date of the bank account or check ledger entry on the reconciliation line when the Suggest Lines function is used.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction Date";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -133,19 +133,26 @@
       DropDownForOrderAndInvoiceEdit@19005123 : Boolean INDATASET;
       Text19037468@19030891 : TextConst 'DEU=Wenn Sie die Verkaufszeile mit negativer Menge in die von Ihnen gewählte Belegart übertragen, wird die Menge in der Zeile des ausgewählten Belegs positiv.;ENU=When you move a negative sales line to your selected document type, the quantity of the line on the selected document becomes positive.';
 
+    [External]
     PROCEDURE SetSalesHeader@1(VAR NewFromSalesHeader@1000 : Record 36);
     BEGIN
       FromSalesHeader := NewFromSalesHeader;
     END;
 
+    [External]
     PROCEDURE ShowDocument@2();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       COMMIT;
       IF ToSalesHeader.FIND THEN
-        IF CONFIRM(Text001,TRUE,ToSalesHeader."Document Type",ToSalesHeader."No.") THEN
+        IF ConfirmManagement.ConfirmProcessUI(
+             STRSUBSTNO(Text001,ToSalesHeader."Document Type",ToSalesHeader."No."),TRUE)
+        THEN
           CopyDocMgt.ShowSalesDoc(ToSalesHeader);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewFromDocType@1000 : Option;NewToDocType@1001 : Option;NewToDocType2@1002 : Option);
     BEGIN
       FromDocType := NewFromDocType;

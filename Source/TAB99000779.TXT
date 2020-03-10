@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -47,7 +47,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Version Code        ;Code20        ;CaptionML=[DEU=Versionscode;
                                                               ENU=Version Code] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
                                                               ENU=Starting Date] }
@@ -83,6 +83,7 @@
                                                                   ProdBOMCheck.Code(ProdBOMHeader,"Version Code");
                                                                   PlanningAssignment.NewBOM("Production BOM No.");
                                                                 END;
+                                                                OnValidateStatusBeforeModify(Rec,xRec,CurrFieldNo);
                                                                 MODIFY(TRUE);
                                                                 COMMIT;
                                                               END;
@@ -142,6 +143,11 @@
       EXIT(
         STRSUBSTNO('%1 %2 %3',
           "Production BOM No.",ProdBOMHeader.Description,"Version Code"));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateStatusBeforeModify@3(VAR ProductionBOMVersion@1000 : Record 99000779;VAR xProductionBOMVersion@1001 : Record 99000779;CallingFieldNo@1002 : Integer);
+    BEGIN
     END;
 
     BEGIN

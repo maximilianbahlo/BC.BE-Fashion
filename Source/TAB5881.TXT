@@ -1,0 +1,95 @@
+﻿OBJECT Table 5881 Pstd. Phys. Invt. Record Hdr
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PstdPhysInvtRecordLine@1001 : Record 5882;
+               PhysInvtCommentLine@1000 : Record 5883;
+             BEGIN
+               LOCKTABLE;
+
+               PstdPhysInvtRecordLine.RESET;
+               PstdPhysInvtRecordLine.SETRANGE("Order No.","Order No.");
+               PstdPhysInvtRecordLine.SETRANGE("Recording No.","Recording No.");
+               PstdPhysInvtRecordLine.DELETEALL(TRUE);
+
+               PhysInvtCommentLine.RESET;
+               PhysInvtCommentLine.SETRANGE("Document Type",PhysInvtCommentLine."Document Type"::"Posted Recording");
+               PhysInvtCommentLine.SETRANGE("Order No.","Order No.");
+               PhysInvtCommentLine.SETRANGE("Recording No.","Recording No.");
+               PhysInvtCommentLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Gebuchter Inventurdatensatz-Kopf;
+               ENU=Pstd. Phys. Invt. Record Hdr];
+    LookupPageID=Page5888;
+    DrillDownPageID=Page5888;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Order No.           ;Code20        ;TableRelation="Phys. Invt. Order Header";
+                                                   CaptionML=[DEU=Auftrags-/Bestellnr.;
+                                                              ENU=Order No.] }
+    { 2   ;   ;Recording No.       ;Integer       ;CaptionML=[DEU=Erfassungsnr.;
+                                                              ENU=Recording No.];
+                                                   Editable=No }
+    { 10  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Beendet;
+                                                                    ENU=Open,Finished];
+                                                   OptionString=Open,Finished;
+                                                   Editable=No }
+    { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Phys. Invt. Comment Line" WHERE (Document Type=CONST(Posted Recording),
+                                                                                                       Order No.=FIELD(Order No.),
+                                                                                                       Recording No.=FIELD(Recording No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 31  ;   ;Person Responsible  ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Person Responsible] }
+    { 40  ;   ;Allow Recording Without Order;Boolean;
+                                                   CaptionML=[DEU=Erfassung ohne Auftrag erlauben;
+                                                              ENU=Allow Recording Without Order] }
+    { 100 ;   ;Date Recorded       ;Date          ;CaptionML=[DEU=Erfassungsdatum;
+                                                              ENU=Date Recorded] }
+    { 101 ;   ;Time Recorded       ;Time          ;CaptionML=[DEU=Erfassungszeit;
+                                                              ENU=Time Recorded] }
+    { 102 ;   ;Person Recorded     ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Erfasst von;
+                                                              ENU=Person Recorded] }
+    { 110 ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 111 ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code] }
+  }
+  KEYS
+  {
+    {    ;Order No.,Recording No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

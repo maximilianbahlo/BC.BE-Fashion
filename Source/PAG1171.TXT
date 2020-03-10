@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
     OnAfterGetRecord=BEGIN
                        MultiLineTextControl := GetDescription;
                        IsMarkCompleteEnabled := NOT IsCompleted;
-                       CurrPage.UPDATE(FALSE);
                      END;
 
     OnNewRecord=BEGIN
@@ -150,11 +149,23 @@
                                Users.LOOKUPMODE := TRUE;
                                IF Users.RUNMODAL = ACTION::LookupOK THEN BEGIN
                                  Users.GETRECORD(User);
-                                 "Assigned To" := User."User Security ID";
+                                 VALIDATE("Assigned To",User."User Security ID");
                                  CurrPage.UPDATE(TRUE);
                                END;
                              END;
                               }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Benutzeraufgabengruppe;
+                           ENU=User Task Group];
+                ToolTipML=[DEU=Gibt die Gruppe an, wenn die Aufgabe einer Personengruppe zugewiesen wurde.;
+                           ENU=Specifies the group if the task has been assigned to a group of people.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Task Group Assigned To";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Aufgabe abgeschlossen sein muss.;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -96,7 +96,9 @@
                DataItemTableView=SORTING(Job No.,Job Task No.);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(TotalCost,TotalPrice,LineDiscountAmount,LineAmount);
+                               CLEAR(TotalCost);
+                               CLEAR(LineDiscountAmount);
+                               CLEAR(LineAmount);
                              END;
 
                ReqFilterFields=Job No.,Job Task No.;
@@ -149,7 +151,6 @@
                                     IF "Schedule Line" THEN BEGIN
                                       FooterTotalCost1 += "Total Cost (LCY)";
                                       TotalCost[1] += "Total Cost (LCY)";
-                                      TotalPrice[1] += "Total Price (LCY)";
                                       FooterLineDiscountAmount1 += "Line Discount Amount (LCY)";
                                       LineDiscountAmount[1] += "Line Discount Amount (LCY)";
                                       FooterLineAmount1 += "Line Amount (LCY)";
@@ -158,7 +159,6 @@
                                     IF "Contract Line" THEN BEGIN
                                       FooterTotalCost2 += "Total Cost (LCY)";
                                       TotalCost[2] += "Total Cost (LCY)";
-                                      TotalPrice[2] += "Total Price (LCY)";
                                       FooterLineDiscountAmount2 += "Line Discount Amount (LCY)";
                                       LineDiscountAmount[2] += "Line Discount Amount (LCY)";
                                       FooterLineAmount2 += "Line Amount (LCY)";
@@ -168,7 +168,6 @@
                                     IF "Schedule Line" THEN BEGIN
                                       FooterTotalCost1 += "Total Cost";
                                       TotalCost[1] += "Total Cost";
-                                      TotalPrice[1] += "Total Price";
                                       FooterLineDiscountAmount1 += "Line Discount Amount";
                                       LineDiscountAmount[1] += "Line Discount Amount";
                                       FooterLineAmount1 += "Line Amount";
@@ -177,7 +176,6 @@
                                     IF "Contract Line" THEN BEGIN
                                       FooterTotalCost2 += "Total Cost";
                                       TotalCost[2] += "Total Cost";
-                                      TotalPrice[2] += "Total Price";
                                       FooterLineDiscountAmount2 += "Line Discount Amount";
                                       LineDiscountAmount[2] += "Line Discount Amount";
                                       FooterLineAmount2 += "Line Amount";
@@ -331,7 +329,6 @@
     VAR
       JobCalcBatches@1005 : Codeunit 1005;
       TotalCost@1000 : ARRAY [2] OF Decimal;
-      TotalPrice@1001 : ARRAY [2] OF Decimal;
       LineDiscountAmount@1002 : ARRAY [2] OF Decimal;
       LineAmount@1003 : ARRAY [2] OF Decimal;
       JobFilter@1006 : Text;
@@ -354,6 +351,7 @@
       ContractCaptionLbl@8889 : TextConst 'DEU=Fakturierbar;ENU=Billable';
       JobPlanningDateFilter@1012 : Text;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewCurrencyField@1001 : 'Local Currency,Foreign Currency');
     BEGIN
       CurrencyField := NewCurrencyField;

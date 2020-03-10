@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,7 @@
     END;
 
     [External]
-    PROCEDURE BeginIntegrationSynchJobLoging@5(ConnectionType@1000 : TableConnectionType;CodeunitID@1001 : Integer;JobLogEntryNo@1002 : Integer) JobID : GUID;
+    PROCEDURE BeginIntegrationSynchJobLoging@5(ConnectionType@1000 : TableConnectionType;CodeunitID@1001 : Integer;JobLogEntryNo@1002 : Integer;TableID@1003 : Integer) JobID : GUID;
     BEGIN
       EnsureState(JobState::Ready);
 
@@ -66,7 +66,7 @@
 
       IntegrationTableConnectionType := ConnectionType;
       JobQueueLogEntryNo := JobLogEntryNo;
-      CurrentIntegrationTableMapping."Table ID" := DATABASE::Customer;
+      CurrentIntegrationTableMapping."Table ID" := TableID;
       CurrentIntegrationTableMapping.Name := FORMAT(CodeunitID);
       CurrentIntegrationTableMapping.Direction := CurrentIntegrationTableMapping.Direction::ToIntegrationTable;
 
@@ -75,6 +75,7 @@
         JobState := JobState::Created;
     END;
 
+    [External]
     PROCEDURE Synchronize@41(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1005 : RecordRef;ForceModify@1004 : Boolean;IgnoreSynchOnlyCoupledRecords@1001 : Boolean) : Boolean;
     VAR
       IntegrationRecordSynch@1006 : Codeunit 5336;
@@ -347,6 +348,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LogSynchError@30(VAR SourceRecordRef@1000 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;ErrorMessage@1002 : Text) : GUID;
     VAR
       IntegrationSynchJobErrors@1003 : Record 5339;
@@ -364,11 +366,13 @@
       EXIT(CurrentIntegrationSynchJob.ID);
     END;
 
+    [External]
     PROCEDURE IncrementSynchJobCounters@23(SynchAction@1000 : Option);
     BEGIN
       UpdateSynchJobCounters(SynchAction,1)
     END;
 
+    [External]
     PROCEDURE UpdateSynchJobCounters@9(SynchAction@1000 : Option;Counter@1001 : Integer);
     BEGIN
       IF Counter = 0 THEN

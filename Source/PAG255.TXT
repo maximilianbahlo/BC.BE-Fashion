@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,11 @@
     DelayedInsert=Yes;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Debitorenzahlungen;
+                             ENU=customer payment];
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Seite;
-                                ENU=New,Process,Report,Approve,Page];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Seite,Buchen/Drucken,Zeile,Konto;
+                                ENU=New,Process,Report,Approve,Page,Post/Print,Line,Account];
     OnInit=BEGIN
              TotalBalanceVisible := TRUE;
              BalanceVisible := TRUE;
@@ -35,8 +37,7 @@
                  IsSaaS := PermissionManager.SoftwareAsAService;
                  IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
                    EXIT;
-
-                 SetConrolVisibility;
+                 SetControlVisibility;
                  BalAccName := '';
                  IF IsOpenedFromBatch THEN BEGIN
                    CurrentJnlBatchName := "Journal Batch Name";
@@ -49,6 +50,8 @@
                    ERROR('');
                  GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
                  SetControlAppearanceFromBatch;
+
+                 SetDimensionsVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -101,7 +104,7 @@
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -117,7 +120,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Document;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       Scope=Repeater;
                       OnAction=VAR
                                  IncomingDocument@1000 : Record 130;
@@ -137,7 +140,9 @@
                                  ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 15;
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category8 }
       { 39      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
@@ -146,9 +151,9 @@
                                  ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 14;
-                      Promoted=No;
+                      Promoted=Yes;
                       Image=GLRegisters;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category8 }
       { 28      ;1   ;Action    ;
                       Name=Approvals;
                       AccessByPermission=TableData 454=R;
@@ -157,7 +162,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  GenJournalLine@1001 : Record 81;
                                  ApprovalsMgmt@1000 : Codeunit 1535;
@@ -216,6 +223,7 @@
                                  ENU=View the balances on bank accounts that are marked for reconciliation, usually liquid accounts.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Reconcile;
                       PromotedCategory=Process;
                       OnAction=BEGIN
@@ -246,7 +254,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -260,7 +268,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  GenJnlPost@1001 : Codeunit 231;
                                BEGIN
@@ -277,7 +287,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post+Print",Rec);
                                  CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -407,6 +417,7 @@
                       PromotedIsBig=Yes;
                       Image=Approve;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -425,6 +436,7 @@
                       PromotedIsBig=Yes;
                       Image=Reject;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -442,6 +454,7 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=Delegate;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -459,6 +472,7 @@
                       Visible=OpenApprovalEntriesExistForCurrUser;
                       Image=ViewComments;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  GenJournalBatch@1001 : Record 232;
                                  ApprovalsMgmt@1000 : Codeunit 1535;
@@ -772,98 +786,6 @@
                 SourceExpr="Bal. VAT Prod. Posting Group";
                 Visible=FALSE }
 
-    { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
-
-    { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
-
-    { 300 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[3];
-                CaptionClass='1,2,3';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
-                           END;
-                            }
-
-    { 302 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[4];
-                CaptionClass='1,2,4';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
-                           END;
-                            }
-
-    { 304 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[5];
-                CaptionClass='1,2,5';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
-                           END;
-                            }
-
-    { 306 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[6];
-                CaptionClass='1,2,6';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
-                           END;
-                            }
-
-    { 308 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[7];
-                CaptionClass='1,2,7';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
-                           END;
-                            }
-
-    { 310 ;2   ;Field     ;
-                ApplicationArea=#Suite;
-                SourceExpr=ShortcutDimCode[8];
-                CaptionClass='1,2,8';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
-                           END;
-                            }
-
     { 3   ;2   ;Field     ;
                 Name=Applied (Yes/No);
                 CaptionML=[DEU=Ausgeglichen (Ja/Nein);
@@ -906,8 +828,8 @@
                 SourceExpr=Correction }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Bemerkung an, die sich auf die Registrierung einer Zahlung bezieht.;
-                           ENU=Specifies a comment related to registering a payment.];
+                ToolTipML=[DEU=Gibt einen Kommentar für die Aktivität in der Buch.-Blattzeile an. Beachten Sie, dass der Kommentar nicht für die gebuchten Posten übernommen wird.;
+                           ENU=Specifies a comment about the activity on the journal line. Note that the comment is not carried forward to posted entries.];
                 ApplicationArea=#Comments;
                 SourceExpr=Comment;
                 Visible=FALSE }
@@ -918,6 +840,104 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate ID";
                 Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=DimVisible1 }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=DimVisible2 }
+
+    { 72  ;2   ;Field     ;
+                Name=ShortcutDimCode3;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible3;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 70  ;2   ;Field     ;
+                Name=ShortcutDimCode4;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible4;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 68  ;2   ;Field     ;
+                Name=ShortcutDimCode5;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible5;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 66  ;2   ;Field     ;
+                Name=ShortcutDimCode6;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible6;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 49  ;2   ;Field     ;
+                Name=ShortcutDimCode7;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible7;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 47  ;2   ;Field     ;
+                Name=ShortcutDimCode8;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible8;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
 
     { 24  ;1   ;Group      }
 
@@ -1032,11 +1052,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -1047,12 +1069,12 @@
     VAR
       GenJnlManagement@1002 : Codeunit 230;
       ReportPrint@1003 : Codeunit 228;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       ChangeExchangeRate@1001 : Page 511;
       GLReconcile@1000 : Page 345;
       CurrentJnlBatchName@1004 : Code[10];
-      AccName@1005 : Text[50];
-      BalAccName@1006 : Text[50];
+      AccName@1005 : Text[100];
+      BalAccName@1006 : Text[100];
       Balance@1007 : Decimal;
       TotalBalance@1008 : Decimal;
       ShowBalance@1009 : Boolean;
@@ -1093,6 +1115,14 @@
       AmountVisible@1028 : Boolean;
       DebitCreditVisible@1029 : Boolean;
       IsSaaS@1030 : Boolean;
+      DimVisible1@1038 : Boolean;
+      DimVisible2@1037 : Boolean;
+      DimVisible3@1036 : Boolean;
+      DimVisible4@1035 : Boolean;
+      DimVisible5@1034 : Boolean;
+      DimVisible6@1033 : Boolean;
+      DimVisible7@1032 : Boolean;
+      DimVisible8@1031 : Boolean;
 
     LOCAL PROCEDURE UpdateBalance@1();
     VAR
@@ -1314,13 +1344,32 @@
       CanRequestFlowApprovalForBatchAndCurrentLine := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForLine;
     END;
 
-    LOCAL PROCEDURE SetConrolVisibility@8();
+    LOCAL PROCEDURE SetControlVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN
       GLSetup.GET;
       AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
       DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
+    END;
+
+    LOCAL PROCEDURE SetDimensionsVisibility@6();
+    VAR
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
+
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
     END;
 
     BEGIN

@@ -1,0 +1,46 @@
+﻿OBJECT Table 1318 Trial Balance Cache
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rohbilanz-Cache;
+               ENU=Trial Balance Cache];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Description         ;Text100       ;DataClassification=AccountData;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Period 1 Amount     ;Decimal       ;DataClassification=AccountData;
+                                                   CaptionML=[DEU=Betrag Periode 1;
+                                                              ENU=Period 1 Amount] }
+    { 4   ;   ;Period 2 Amount     ;Decimal       ;DataClassification=AccountData;
+                                                   CaptionML=[DEU=Betrag Periode 2;
+                                                              ENU=Period 2 Amount] }
+    { 5   ;   ;Period 1 Caption    ;Text50        ;CaptionML=[DEU=Beschriftung Periode 1;
+                                                              ENU=Period 1 Caption] }
+    { 6   ;   ;Period 2 Caption    ;Text50        ;CaptionML=[DEU=Beschriftung Periode 2;
+                                                              ENU=Period 2 Caption] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

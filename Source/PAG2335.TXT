@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -198,6 +198,7 @@
       SendViaGraphLbl@1008 : TextConst 'DEU=E-Mail von meinem Konto aus senden;ENU=Send email from my account';
       GraphMailAvailable@1009 : Boolean;
 
+    [External]
     PROCEDURE StoreSMTPSetup@31();
     VAR
       SMTPMailSetup@1000 : Record 409;
@@ -249,6 +250,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE ValidateSettings@1(EmptyAuthInfoValid@1000 : Boolean);
     BEGIN
       IF EmailProvider = EmailProvider::"Other Email Provider" THEN BEGIN
@@ -264,6 +266,7 @@
         ERROR(EmailMissingUserPassErr);
     END;
 
+    [Internal]
     PROCEDURE UpdateRec@2();
     VAR
       User@1002 : Record 2000000120;

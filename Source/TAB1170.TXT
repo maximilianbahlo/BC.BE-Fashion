@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,11 @@
                                                               ENU=Created Date];
                                                    Editable=No }
     { 5   ;   ;Assigned To         ;GUID          ;TableRelation=User."User Security ID" WHERE (License Type=CONST(Full User));
+                                                   OnValidate=BEGIN
+                                                                IF NOT ISNULLGUID("Assigned To") THEN
+                                                                  CLEAR("User Task Group Assigned To");
+                                                              END;
+
                                                    CaptionML=[DEU=Zugewiesen zu;
                                                               ENU=Assigned To] }
     { 7   ;   ;Completed By        ;GUID          ;TableRelation=User."User Security ID" WHERE (License Type=CONST(Full User));
@@ -145,10 +150,26 @@
                                                               ENU=Object ID] }
     { 19  ;   ;Parent ID           ;Integer       ;CaptionML=[DEU=Übergeordnete ID;
                                                               ENU=Parent ID] }
+    { 20  ;   ;User Task Group Assigned To;Code20 ;TableRelation="User Task Group".Code;
+                                                   OnValidate=BEGIN
+                                                                IF "User Task Group Assigned To" <> '' THEN BEGIN
+                                                                  CLEAR("Assigned To");
+                                                                  CLEAR("Assigned To User Name");
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Benutzeraufgabengruppe zugewiesen an;
+                                                              ENU=User Task Group Assigned To] }
+    { 21  ;   ;ShouldShowPendingTasks;Boolean     ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=ShouldShowPendingTasks;
+                                                              ENU=ShouldShowPendingTasks];
+                                                   Editable=No }
   }
   KEYS
   {
     {    ;ID                                      ;Clustered=Yes }
+    {    ;Assigned To,User Task Group Assigned To,Percent Complete,Due DateTime }
   }
   FIELDGROUPS
   {
@@ -178,6 +199,7 @@
         UserTaskTemp."Created By" := USERSECURITYID;
         UserTaskTemp.VALIDATE("Created DateTime",CURRENTDATETIME);
         UserTaskTemp.VALIDATE("Assigned To","Assigned To");
+        UserTaskTemp.VALIDATE("User Task Group Assigned To","User Task Group Assigned To");
         UserTaskTemp.VALIDATE(Priority,Priority);
         UserTaskTemp.VALIDATE("Object Type","Object Type");
         UserTaskTemp.VALIDATE("Object ID","Object ID");

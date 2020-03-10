@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,10 @@
                       RunObject=Page 7152;
                       RunPageLink=Analysis Area=FIELD(Analysis Area),
                                   Analysis View Code=FIELD(Code);
-                      Image=Filter }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Filter;
+                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 7       ;1   ;Action    ;
@@ -41,6 +44,7 @@
                       ApplicationArea=#SalesAnalysis;
                       RunObject=Codeunit 7150;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Refresh;
                       PromotedCategory=Process }
       { 5       ;1   ;Action    ;
@@ -49,7 +53,9 @@
                       ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht aktualisiert wird, wenn neue Posten gebucht werden.;
                                  ENU=Ensure that the analysis view is updated when new ledger entries are posted.];
                       ApplicationArea=#SalesAnalysis;
+                      Promoted=Yes;
                       Image=Apply;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(TRUE);
                                END;
@@ -60,7 +66,9 @@
                       ToolTipML=[DEU=Stellen Sie sicher, dass die Analyseansicht nicht aktualisiert wird, wenn neue Posten gebucht werden.;
                                  ENU=Ensure that the analysis view is not updated when new ledger entries are posted.];
                       ApplicationArea=#SalesAnalysis;
+                      Promoted=Yes;
                       Image=UnApply;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  SetUpdateOnPosting(FALSE);
                                END;
@@ -194,11 +202,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

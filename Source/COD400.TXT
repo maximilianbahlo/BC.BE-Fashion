@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04,NOT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       SMTPMailSetup@1003 : Record 409;
-      Mail@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage";
+      Mail@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage";
       Text002@1002 : TextConst '@@@="%1=file name";DEU=Die Anlage %1 ist nicht vorhanden, oder aus dem Programm kann nicht auf sie zugegriffen werden.;ENU=Attachment %1 does not exist or can not be accessed from the program.';
       SendResult@1004 : Text;
       Text003@1005 : TextConst '@@@="%1=an error message";DEU=Das Mailsystem hat den folgenden Fehler zurückgegeben: "%1".;ENU=The mail system returned the following error: "%1".';
@@ -72,7 +72,7 @@
             "Secure Connection");
       Mail.Dispose;
       CLEAR(Mail);
-
+      OnAfterTrySend(SendResult);
       EXIT(SendResult = '');
     END;
 
@@ -132,6 +132,7 @@
         ShowErrorNotification(BodyErr,Result);
     END;
 
+    [Internal]
     PROCEDURE AddAttachment@2(Attachment@1000 : Text;FileName@1002 : Text);
     VAR
       FileManagement@1003 : Codeunit 419;
@@ -176,8 +177,7 @@
       EXIT(SendResult);
     END;
 
-    [External]
-    PROCEDURE GetSMTPMessage@35(VAR SMTPMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage");
+    PROCEDURE GetSMTPMessage@35(VAR SMTPMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.SmtpMessage");
     BEGIN
       SMTPMessage := Mail;
     END;
@@ -234,6 +234,7 @@
       ERROR(Text003,SmtpResult);
     END;
 
+    [External]
     PROCEDURE ShowNotificationDetail@22(Notification@1000 : Notification);
     BEGIN
       MESSAGE(Notification.GETDATA('Details'));
@@ -297,18 +298,6 @@
       SMTPMailSetupConfig."SMTP Server" := GetO365SmtpServer;
       SMTPMailSetupConfig."SMTP Server Port" := GetDefaultSmtpPort;
       ApplyDefaultSmtpConnectionSettings(SMTPMailSetupConfig);
-    END;
-
-    PROCEDURE "###Fashion###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE SendWithNoError_FN@5079202() : Text;
-    BEGIN
-      // Fashion NOT ...
-      IF NOT TrySend THEN
-        EXIT(STRSUBSTNO(Text003,SendResult));
-      // ... Fashion NOT
     END;
 
     [External]
@@ -398,6 +387,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTrySend@28(VAR SendResult@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateMessage@27(VAR SenderName@1005 : Text;VAR SenderAddress@1004 : Text;VAR Recipients@1003 : Text;VAR Subject@1002 : Text;VAR Body@1001 : Text;HtmlFormatted@1000 : Boolean);
     BEGIN
     END;
@@ -418,9 +412,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
     END.
   }
 }

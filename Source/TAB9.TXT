@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN11.02,SRT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,30 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
+    { 4   ;   ;ISO Code            ;Code2         ;OnValidate=BEGIN
+                                                                IF "ISO Code" = '' THEN
+                                                                  EXIT;
+                                                                IF STRLEN("ISO Code") < MAXSTRLEN("ISO Code") THEN
+                                                                  ERROR(ISOCodeLengthErr,STRLEN("ISO Code"),MAXSTRLEN("ISO Code"),"ISO Code");
+                                                                IF NOT TypeHelper.IsAsciiLetter("ISO Code") THEN
+                                                                  FIELDERROR("ISO Code",ASCIILetterErr);
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=ISO-Code;
+                                                              ENU=ISO Code] }
+    { 5   ;   ;ISO Numeric Code    ;Code3         ;OnValidate=BEGIN
+                                                                IF "ISO Numeric Code" = '' THEN
+                                                                  EXIT;
+                                                                IF STRLEN("ISO Numeric Code") < MAXSTRLEN("ISO Numeric Code") THEN
+                                                                  ERROR(ISOCodeLengthErr,STRLEN("ISO Numeric Code"),MAXSTRLEN("ISO Numeric Code"),"ISO Numeric Code");
+                                                                IF NOT TypeHelper.IsNumeric("ISO Numeric Code") THEN
+                                                                  FIELDERROR("ISO Numeric Code",NumericErr);
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Numerischer ISO-Code;
+                                                              ENU=ISO Numeric Code] }
     { 6   ;   ;EU Country/Region Code;Code10      ;CaptionML=[DEU=EU-Länder-/Regionscode;
                                                               ENU=EU Country/Region Code] }
     { 7   ;   ;Intrastat Code      ;Code10        ;CaptionML=[DEU=Intrastatcode;
@@ -72,53 +96,6 @@
                                                               ENU=County Name] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@1117300000 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Country_LT@1117300001 : Record 9;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Country_LT.RESET;
-                                                                  Country_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Country_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Country_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Country_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5079201;;Reference Size      ;Boolean       ;OnValidate=VAR
-                                                                MatrixMgt_LC@5079200 : Codeunit 5079202;
-                                                              BEGIN
-                                                                //FN ROP 27.06.18...
-                                                                CLEAR(MatrixMgt_LC);
-                                                                MatrixMgt_LC.CheckCountryForSizeTranslation(Rec,TRUE);
-                                                                // ...FN ROP 27.06.18
-                                                              END;
-
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Referenz Größe;
-                                                              ENU=Reference Size];
-                                                   Description=FN ROP 29.06.18 }
-    { 5157892;;Default Length Branch Code;Integer ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
-                                                              ENU=Default Length Branch Code];
-                                                   Description=PMT }
-    { 5157893;;Default Length Account No.;Integer ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge Kontonummer;
-                                                              ENU=Default Length Account No.];
-                                                   Description=PMT }
-    { 5157894;;ISO Bank Code       ;Code3         ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=ISO Bank Code;
-                                                              ENU=ISO Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Default Length IBAN ;Integer       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge IBAN;
-                                                              ENU=Default Length IBAN];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -126,7 +103,6 @@
     {    ;EU Country/Region Code                   }
     {    ;Intrastat Code                           }
     {    ;Name                                     }
-    {    ;Reference Size                           }
   }
   FIELDGROUPS
   {
@@ -136,7 +112,12 @@
   {
     VAR
       CountryRegionNotFilledErr@1000 : TextConst 'DEU=Sie müssen ein Land oder eine Region angeben.;ENU=You must specify a country or region.';
+      ISOCodeLengthErr@1002 : TextConst '@@@=%1, %2 - numbers, %3 - actual value;DEU=Die Länge der Zeichenfolge beträgt %1, darf aber höchstens %2 Zeichen umfassen. Wert: %3;ENU=The length of the string is %1, but it must be equal to %2 characters. Value: %3.';
+      ASCIILetterErr@1001 : TextConst 'DEU=kann nur ASCII-Zeichen enthalten;ENU=must contain ASCII letters only';
+      TypeHelper@1003 : Codeunit 10;
+      NumericErr@1004 : TextConst 'DEU=kann nur Ziffern enthalten;ENU=must contain numbers only';
 
+    [External]
     PROCEDURE IsEUCountry@74(CountryRegionCode@1000 : Code[10]) : Boolean;
     VAR
       CountryRegion@1003 : Record 9;
@@ -150,6 +131,7 @@
       EXIT(CountryRegion."EU Country/Region Code" <> '');
     END;
 
+    [External]
     PROCEDURE GetNameInCurrentLanguage@75() : Text[50];
     VAR
       CountryRegionTranslation@1001 : Record 11;
@@ -193,6 +175,7 @@
       CustomAddressFormatLine.INSERT;
     END;
 
+    [External]
     PROCEDURE InitAddressFormat@4();
     VAR
       CompanyInformation@1002 : Record 79;
@@ -226,9 +209,11 @@
             CreateAddressFormatLine(Code,3,CompanyInformation.FIELDNO("Post Code"),LineNo);
           END;
       END;
-      CustomAddressFormat.GET(Code,LineNo);
-      CustomAddressFormat.BuildAddressFormat;
-      CustomAddressFormat.MODIFY;
+      IF LineNo <> 0 THEN BEGIN
+        CustomAddressFormat.GET(Code,LineNo);
+        CustomAddressFormat.BuildAddressFormat;
+        CustomAddressFormat.MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE ClearCustomAddressFormat@2();
@@ -240,20 +225,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Fields added
-      -----------------------------------------------------
-
-      Fashion
-
-      beterna ROP 29.06.18  #1139, Field 5079201
-    }
     END.
   }
 }

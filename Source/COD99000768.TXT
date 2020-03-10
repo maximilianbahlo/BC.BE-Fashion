@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN12.00;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -94,9 +94,6 @@
           ToProdBOMCompComment := FromProdBOMCompComment;
           ToProdBOMCompComment."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMCompComment."Version Code" := ToVersionCode;
-          // beterna CLI 06.12.18...
-          //ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
-          // ...beterna CLI 06.12.18
           ToProdBOMCompComment.INSERT;
         UNTIL FromProdBOMCompComment.NEXT = 0;
     END;
@@ -142,10 +139,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 29.11.18 Code-Modification in Procedure "CopyBOM"
-      beterna CLI 06.12.18 Code nach Merge auskommentiert
-    }
     END.
   }
 }

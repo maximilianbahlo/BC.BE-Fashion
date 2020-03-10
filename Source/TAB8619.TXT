@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -219,6 +219,7 @@
       Text005@1005 : TextConst 'DEU=Die Vorlagenzeile kann im Zeilentyp ''Feld'' nicht bearbeitet werden.;ENU=The template line cannot be edited if type is Field.';
       EmptyDefaultValueErr@1001 : TextConst 'DEU=Das Feld "Standardwert" muss ausgefüllt werden, wenn das Kontrollkästchen "Notwendig" aktiviert ist.;ENU=The Default Value field must be filled in if the Mandatory check box is selected.';
 
+    [External]
     PROCEDURE SelectFieldName@2();
     VAR
       ConfigTemplateHeader@1003 : Record 8618;
@@ -246,6 +247,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLine@1(VAR ConfigTemplateLine@1000 : Record 8619;DataTemplateCode@1001 : Code[10];FieldID@1002 : Integer) : Boolean;
     BEGIN
       ConfigTemplateLine.SETRANGE("Data Template Code",DataTemplateCode);

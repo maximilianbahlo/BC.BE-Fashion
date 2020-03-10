@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       CreateNavContactTxt@1001 : TextConst '@@@="%1 = The contact";DEU=Erstellt einen Kontakt - %1;ENU=Create contact. - %1';
       UniqueCompanyNameErr@1006 : TextConst 'DEU=Der Exchange-Unternehmensname ist in Ihrem Unternehmen nicht eindeutig.;ENU=The Exchange Company Name is not unique in your company.';
 
+    [External]
     PROCEDURE GetO365Contacts@6(ExchangeSync@1002 : Record 6700;VAR TempContact@1003 : TEMPORARY Record 5050);
     VAR
       ExchangeContact@1001 : Record 6701;
@@ -58,6 +59,7 @@
       Success := TRUE;
     END;
 
+    [External]
     PROCEDURE TransferExchangeContactToNavContact@13(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050;ExchangeSync@1003 : Record 6700);
     BEGIN
       NavContact.Type := NavContact.Type::Person;
@@ -75,25 +77,18 @@
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
+    [External]
     PROCEDURE TransferBookingContactToNavContact@2(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050);
     VAR
       ExchangeSync@1004 : Record 6700;
     BEGIN
       ExchangeSync.GET(USERID);
 
-      // Map the ExchangeContact.CompanyName to NavContact.CompanyNo if possible
-      IF ExchangeContact."Company Name" <> '' THEN
-        IF IsCompanyNameUnique(ExchangeContact."Company Name") THEN BEGIN
-          ValidateCompanyName(NavContact,ExchangeContact."Company Name");
-          NavContact.MODIFY;
-        END ELSE
-          LogFailure(ExchangeSync,NavContact.FIELDCAPTION("Company Name"),ExchangeContact."E-Mail")
-      ELSE
-        TransferContactNameInfo(ExchangeContact,NavContact,ExchangeSync);
-
+      TransferContactNameInfo(ExchangeContact,NavContact,ExchangeSync);
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
+    [External]
     PROCEDURE ProcessNavContactRecordSet@24(VAR Contact@1000 : Record 5050;VAR TempContact@1005 : TEMPORARY Record 5050;VAR ExchangeSync@1002 : Record 6700);
     VAR
       ExchangeContact@1003 : Record 6701;
@@ -355,7 +350,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE IsCompanyNameUnique@3(ExchangeContactCompanyName@1001 : Text[50]);
+    LOCAL PROCEDURE IsCompanyNameUnique@3(ExchangeContactCompanyName@1001 : Text[100]);
     VAR
       LocalContact@1000 : Record 5050;
     BEGIN
@@ -365,7 +360,7 @@
         ERROR(UniqueCompanyNameErr);
     END;
 
-    LOCAL PROCEDURE ValidateCompanyName@27(VAR NavContact@1001 : Record 5050;ExchangeContactCompanyName@1002 : Text[50]);
+    LOCAL PROCEDURE ValidateCompanyName@27(VAR NavContact@1001 : Record 5050;ExchangeContactCompanyName@1002 : Text[100]);
     VAR
       LocalContact@1000 : Record 5050;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -103,10 +103,11 @@
       RMSetup@1015 : Record 5079;
       FileMgt@1000 : Codeunit 419;
       AttachmentMgt@1021 : Codeunit 5052;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       AttachmentImportQst@1004 : TextConst 'DEU=Möchten Sie den Anhang importieren?;ENU=Do you want to import attachment?';
       AttachmentExportQst@1016 : TextConst 'DEU=Möchten Sie den Anhang exportieren, um ihn anzuzeigen oder extern zu bearbeiten?;ENU=Do you want to export attachment to view or edit it externaly?';
 
+    [Internal]
     PROCEDURE OpenAttachment@1(Caption@1000 : Text[260];IsTemporary@1001 : Boolean;LanguageCode@1100 : Code[10]);
     VAR
       SegmentLine@1003 : Record 5077;
@@ -149,11 +150,13 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ShowAttachment@6(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;Handler@1003 : Boolean);
     BEGIN
       RunAttachment(SegLine,WordCaption,IsTemporary,TRUE,Handler);
     END;
 
+    [Internal]
     PROCEDURE RunAttachment@26(VAR SegLine@1000 : Record 5077;WordCaption@1001 : Text[260];IsTemporary@1002 : Boolean;IsVisible@1004 : Boolean;Handler@1006 : Boolean);
     VAR
       WordManagement@1003 : Codeunit 5054;
@@ -197,6 +200,7 @@
       ContentPreview.RUNMODAL;
     END;
 
+    [Internal]
     PROCEDURE ExportAttachmentToClientFile@2(VAR ExportToFile@1000 : Text) : Boolean;
     VAR
       FileFilter@1003 : Text;
@@ -223,6 +227,7 @@
       EXIT(Success);
     END;
 
+    [Internal]
     PROCEDURE ImportAttachmentFromClientFile@5(ImportFromFile@1000 : Text;IsTemporary@1001 : Boolean;IsInherited@1002 : Boolean) : Boolean;
     VAR
       FileName@1005 : Text;
@@ -278,6 +283,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ExportAttachmentToServerFile@20(VAR ExportToFile@1000 : Text) : Boolean;
     BEGIN
       // This function assumes that CALCFIELDS on the attachment field has been called before
@@ -309,6 +315,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportAttachmentFromServerFile@19(ImportFromFile@1000 : Text;IsTemporary@1002 : Boolean;Overwrite@1001 : Boolean) : Boolean;
     VAR
       FileExt@1003 : Text[250];
@@ -365,6 +372,7 @@
       "File Extension" := COPYSTR(UPPERCASE(FileMgt.GetExtension(ImportFromFile)),1,250);
     END;
 
+    [Internal]
     PROCEDURE RemoveAttachment@7(Prompt@1001 : Boolean) DeleteOK@1000 : Boolean;
     VAR
       DeleteYesNo@1002 : Boolean;
@@ -386,6 +394,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE WizEmbeddAttachment@4(FromAttachment@1000 : Record 5062);
     BEGIN
       Rec := FromAttachment;
@@ -449,6 +458,7 @@
       EXIT(NOT FileMgt.ClientFileExists(FileName));
     END;
 
+    [Internal]
     PROCEDURE ConstFilename@9() FileName@1000 : Text;
     BEGIN
       FileName := FileMgt.ClientTempFileName("File Extension");
@@ -485,10 +495,11 @@
       MODIFY(RunTrigger);
     END;
 
+    [Internal]
     PROCEDURE DisplayInOutlook@13();
     VAR
-      OutlookHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookHelper" RUNONCLIENT;
-      Status@1002 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookStatusCode" RUNONCLIENT;
+      OutlookHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookHelper" RUNONCLIENT;
+      Status@1002 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookStatusCode" RUNONCLIENT;
     BEGIN
       Status := OutlookHelper.DisplayMailFromPublicFolder(GetEntryID);
 
@@ -541,6 +552,7 @@
     VAR
       Stream@1001 : OutStream;
     BEGIN
+      CLEAR("Email Message ID");
       "Email Message ID".CREATEOUTSTREAM(Stream);
       Stream.WRITETEXT(MessageID);
       "Email Message Checksum" := Checksum(MessageID);
@@ -560,6 +572,7 @@
     VAR
       Stream@1001 : OutStream;
     BEGIN
+      CLEAR("Email Entry ID");
       "Email Entry ID".CREATEOUTSTREAM(Stream);
       Stream.WRITETEXT(EntryID);
     END;
@@ -700,6 +713,7 @@
       END
     END;
 
+    [External]
     PROCEDURE GetServerFileName@33(DiskFileName@1000 : Text) : Text;
     BEGIN
       IF NOT EXISTS(DiskFileName) THEN

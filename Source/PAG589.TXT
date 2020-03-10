@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
                       PromotedCategory=Process;
                       OnAction=VAR
                                  XBRLImport@1002 : Codeunit 422;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                  XMLExists@1000 : Boolean;
                                BEGIN
                                  CALCFIELDS(XML);
@@ -44,11 +45,11 @@
                                    EXIT;
                                  XML := TempBlob.Blob;
                                  IF XMLExists THEN
-                                   IF NOT CONFIRM(Text001,FALSE) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                      EXIT;
                                  CurrPage.SAVERECORD;
                                  COMMIT;
-                                 IF CONFIRM(Text002,FALSE) THEN
+                                 IF ConfirmManagement.ConfirmProcess(Text002,TRUE) THEN
                                    CASE Type OF
                                      Type::Label:
                                        XBRLImport.ImportLabels(Rec);
@@ -93,8 +94,9 @@
                       OnAction=VAR
                                  XBRLLinkbase@1002 : Record 400;
                                  XBRLImportTaxonomySpec2@1000 : Codeunit 422;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
-                                 IF CONFIRM(STRSUBSTNO(Text003,"XBRL Taxonomy Name"),FALSE) THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text003,"XBRL Taxonomy Name"),TRUE) THEN BEGIN
                                    XBRLLinkbase := Rec;
                                    CurrPage.SETSELECTIONFILTER(XBRLLinkbase);
                                    WITH XBRLLinkbase DO
@@ -149,11 +151,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 2160=rimd;
     OnInsert=BEGIN
                Schedule;
              END;
@@ -44,7 +45,7 @@
                                                               ENU=Scheduled Date] }
     { 3   ;   ;Archived            ;Boolean       ;CaptionML=[DEU=Archiviert;
                                                               ENU=Archived] }
-    { 4   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 4   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 CheckIfArchived;
                                                               END;
 

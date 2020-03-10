@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  Step@1001 : 'First,Previous,Same,Next';
                                BEGIN
@@ -61,6 +62,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  Step@1001 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
                                BEGIN
@@ -76,9 +78,9 @@
                                  ENU=Go to the next column.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextRecord;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  Step@1001 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
                                BEGIN
@@ -94,9 +96,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  Step@1001 : 'First,Previous,Same,Next';
                                BEGIN
@@ -140,6 +142,7 @@
     VAR
       MatrixRecords@1100 : ARRAY [32] OF Record 348;
       MatrixRecord@1009 : Record 348;
+      SelectedDimensionCombination@1002 : Record 350;
       MatrixMgm@1000 : Codeunit 9200;
       MATRIX_CaptionSet@1101 : ARRAY [32] OF Text[80];
       MATRIX_ColumnSet@1102 : Text[80];
@@ -156,6 +159,8 @@
       RecRef@1000 : RecordRef;
       CurrentMatrixRecordOrdinal@1002 : Integer;
     BEGIN
+      IF SelectedDimensionCombination."Dimension 2 Code" <> '' THEN
+        MatrixRecord.SETRANGE(Code,SelectedDimensionCombination."Dimension 2 Code");
       RecRef.GETTABLE(MatrixRecord);
 
       IF RecRef.ISEMPTY THEN
@@ -180,8 +185,15 @@
 
     LOCAL PROCEDURE UpdateMatrixSubform@1102601000();
     BEGIN
+      CurrPage.MatrixForm.PAGE.SetSelectedDimCode(SelectedDimensionCombination."Dimension 1 Code");
       CurrPage.MatrixForm.PAGE.Load(MATRIX_CaptionSet,MatrixRecords,ShowColumnName);
       CurrPage.UPDATE(FALSE);
+    END;
+
+    [External]
+    PROCEDURE SetSelectedRecord@1(DimensionCombination@1000 : Record 350);
+    BEGIN
+      SelectedDimensionCombination := DimensionCombination;
     END;
 
     LOCAL PROCEDURE ShowColumnNameOnAfterValidate@19074585();

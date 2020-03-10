@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -210,16 +210,15 @@
       WhseEmployee@1003 : Record 7301;
       CurrentLocationCode@1006 : Code[10];
     BEGIN
-      IF WmsManagement.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        WhseEmployee.SETRANGE("Location Code",InternalMovementHeader."Location Code");
-        IF NOT WhseEmployee.ISEMPTY THEN
-          CurrentLocationCode := InternalMovementHeader."Location Code"
-        ELSE
-          CurrentLocationCode := GetDefaultOrFirstAllowedLocation;
-        InternalMovementHeader.FILTERGROUP := 2;
-        InternalMovementHeader.SETRANGE("Location Code",CurrentLocationCode);
-        InternalMovementHeader.FILTERGROUP := 0;
-      END;  // Fashion BEDAV CLI 06.04.16
+      WhseEmployee.SETRANGE("Location Code",InternalMovementHeader."Location Code");
+      IF NOT WhseEmployee.ISEMPTY THEN
+        CurrentLocationCode := InternalMovementHeader."Location Code"
+      ELSE
+        CurrentLocationCode := GetDefaultOrFirstAllowedLocation;
+
+      InternalMovementHeader.FILTERGROUP := 2;
+      InternalMovementHeader.SETRANGE("Location Code",CurrentLocationCode);
+      InternalMovementHeader.FILTERGROUP := 0;
     END;
 
     [External]
@@ -291,11 +290,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

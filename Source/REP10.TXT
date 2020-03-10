@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Jahresabschlusssaldo,Buchhaltungsperioden-Abschlusssaldo,Jahresbilanz-Abschlusssaldo;
+                             ENU=year closing balance,close accounting period balance,close fiscal year balance];
   }
   DATASET
   {
@@ -218,6 +220,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewFiscalYearStartDate@1000 : Date;NewUseAmtsInAddCurr@1001 : Boolean);
     BEGIN
       FiscalYearStartDate := NewFiscalYearStartDate;

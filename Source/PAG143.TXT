@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,10 +17,12 @@
                     ORDER(Descending);
     PageType=List;
     UsageCategory=History;
+    AdditionalSearchTermsML=[DEU=Gebuchte Rechnung;
+                             ENU=posted bill];
     CardPageID=Posted Sales Invoice;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Rechnung,Navigate,Korrigieren;
-                                ENU=New,Process,Report,Invoice,Navigate,Correct];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,In Rechnung stellen,Navigieren,Korrigieren,Drucken/Senden;
+                                ENU=New,Process,Report,Invoice,Navigate,Correct,Print/Send];
     OnOpenPage=VAR
                  SalesInvoiceHeader@1002 : Record 112;
                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -49,7 +51,9 @@
                          BEGIN
                            HasPostedSalesInvoices := TRUE;
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled;
+                           IF CRMIsCoupledToRecord THEN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
                          END;
 
     ActionList=ACTIONS
@@ -84,7 +88,6 @@
                       RunPageLink=Document Type=CONST(Posted Invoice),
                                   No.=FIELD(No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category4 }
       { 1102601000;2 ;Action    ;
@@ -185,7 +188,7 @@
                       Enabled=HasPostedSalesInvoices;
                       PromotedIsBig=Yes;
                       Image=SendToMultiple;
-                      PromotedCategory=Category4;
+                      PromotedCategory=Category7;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  SalesInvHeader@1000 : Record 112;
@@ -203,9 +206,10 @@
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesInvHeader@1102 : Record 112;
                                BEGIN
@@ -221,8 +225,9 @@
                       ToolTipML=[DEU=Bereiten Sie sich vor, den Beleg per E-Mail zu senden. Das Fenster "E-Mail senden" wird mit bereits eingetragener E-Mail-Adresse des Debitors geöffnet. Sie können Informationen hinzufügen oder vorhandene Informationen ändern, bevor Sie die E-Mail senden.;
                                  ENU=Prepare to send the document by email. The Send Email window opens prefilled for the customer where you can add or change information before you send the email.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Email;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesInvHeader@1000 : Record 112;
                                BEGIN
@@ -238,9 +243,10 @@
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -307,16 +313,35 @@
                       ToolTipML=[DEU=Erstellen Sie eine Gutschrift für diese gebuchte Rechnung, die Sie abschließen und manuell buchen, um die gebuchte Rechnung zu stornieren.;
                                  ENU=Create a credit memo for this posted invoice that you complete and post manually to reverse the posted invoice.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Enabled=HasPostedSalesInvoices;
                       Image=CreateCreditMemo;
                       PromotedCategory=Category6;
+                      PromotedOnly=Yes;
                       Scope=Repeater;
                       OnAction=VAR
                                  SalesHeader@1001 : Record 36;
                                  CorrectPostedSalesInvoice@1000 : Codeunit 1303;
                                BEGIN
-                                 CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(Rec,SalesHeader);
-                                 PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
+                                 IF CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(Rec,SalesHeader) THEN
+                                   PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
+                               END;
+                                }
+      { 40      ;2   ;Action    ;
+                      Name=ShowCreditMemo;
+                      CaptionML=[DEU=Stornierte Gutschrift/Korrekturgutschrift anzeigen;
+                                 ENU=Show Canceled/Corrective Credit Memo];
+                      ToolTipML=[DEU=Öffnet die gebuchte Verkaufsgutschrift, die erstellt wurde, als Sie die gebuchte Verkaufsrechnung stornierten. Falls die gebuchte Verkaufsrechnung das Ergebnis einer stornierten Verkaufsgutschrift ist, wird die stornierte Verkaufsgutschrift geöffnet.;
+                                 ENU=Open the posted sales credit memo that was created when you canceled the posted sales invoice. If the posted sales invoice is the result of a canceled sales credit memo, then the canceled sales credit memo will open.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=Cancelled OR Corrective;
+                      Image=CreditMemo;
+                      PromotedCategory=Category6;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowCanceledOrCorrCrMemo;
                                END;
                                 }
       { 42      ;1   ;ActionGroup;
@@ -333,27 +358,11 @@
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Customer;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category5;
                       Scope=Repeater }
-      { 40      ;2   ;Action    ;
-                      Name=ShowCreditMemo;
-                      CaptionML=[DEU=Stornierte Gutschrift/Korrekturgutschrift anzeigen;
-                                 ENU=Show Canceled/Corrective Credit Memo];
-                      ToolTipML=[DEU=Öffnet die gebuchte Verkaufsgutschrift, die erstellt wurde, als Sie die gebuchte Verkaufsrechnung stornierten. Falls die gebuchte Verkaufsrechnung das Ergebnis einer stornierten Verkaufsgutschrift ist, wird die stornierte Verkaufsgutschrift geöffnet.;
-                                 ENU=Open the posted sales credit memo that was created when you canceled the posted sales invoice. If the posted sales invoice is the result of a canceled sales credit memo, then canceled sales credit memo will open.];
-                      ApplicationArea=#Basic,#Suite;
-                      Enabled=Cancelled OR Corrective;
-                      Image=CreditMemo;
-                      PromotedCategory=Category4;
-                      Scope=Repeater;
-                      OnAction=BEGIN
-                                 ShowCanceledOrCorrCrMemo;
-                               END;
-                                }
     }
+    QueryCategory=Posted Sales Invoices;
   }
   CONTROLS
   {
@@ -405,28 +414,21 @@
                 SourceExpr="Due Date" }
 
     { 13  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Gesamtsumme der Beträge aller Rechnungszeilen in der Währung der Rechnung an. Der Betrag enthält keine MwSt.;
                            ENU=Specifies the total, in the currency of the invoice, of the amounts on all the invoice lines. The amount does not include VAT.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount;
-                OnDrillDown=BEGIN
-                              SETRANGE("No.");
-                              PAGE.RUNMODAL(PAGE::"Posted Sales Invoice",Rec)
-                            END;
-                             }
+                SourceExpr=Amount }
 
     { 15  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
                            ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT";
-                OnDrillDown=BEGIN
-                              SETRANGE("No.");
-                              PAGE.RUNMODAL(PAGE::"Posted Sales Invoice",Rec)
-                            END;
-                             }
+                SourceExpr="Amount Including VAT" }
 
     { 22  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Betrag an, der noch für die gebuchte Verkaufsrechnung gezahlt werden muss.;
                            ENU=Specifies the amount that remains to be paid for the posted sales invoice.];
                 ApplicationArea=#Basic,#Suite;
@@ -591,21 +593,12 @@
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
@@ -615,6 +608,7 @@
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt an, ob die gebuchte Verkaufsrechnung bezahlt ist. Das Kontrollkästchen wird auch aktiviert, wenn eine Gutschrift für den Restbetrag ausgeglichen wurde.;
                            ENU=Specifies if the posted sales invoice is paid. The check box will also be selected if a credit memo for the remaining amount has been applied.];
                 ApplicationArea=#Basic,#Suite;
@@ -654,9 +648,6 @@
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
 
-    { 5079211;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Belegs an, wenn Sie einen Belegaustauschdienst verwenden, um den Beleg als elektronischen Beleg zu senden. Die Statuswerte werden vom Belegaustauschdienst gemeldet.;
                            ENU=Specifies the status of the document if you are using a document exchange service to send it as an electronic document. The status values are reported by the document exchange service.];
@@ -691,11 +682,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -709,16 +702,10 @@
       CRMIsCoupledToRecord@1001 : Boolean;
       DocExchStatusVisible@1000 : Boolean;
       IsOfficeAddin@1002 : Boolean;
-      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
       HasPostedSalesInvoices@1003 : Boolean;
       IsFoundationEnabled@1005 : Boolean;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       TestMode@1017 : Boolean;
       BrandingFolderTxt@1008 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
+    [Internal]
     PROCEDURE DownloadManifestToClient@1122(VAR NewOfficeAddin@1003 : Record 1610;FileName@1000 : Text) : Boolean;
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -41,6 +42,7 @@
       EXIT(FileManagement.DownloadHandler(ServerLocation,'','','',FileName));
     END;
 
+    [Internal]
     PROCEDURE SaveManifestToServer@1021(VAR NewOfficeAddin@1004 : Record 1610) : Text;
     VAR
       TempBlob@1000 : TEMPORARY Record 99008535;
@@ -57,6 +59,7 @@
       EXIT(TempFileName);
     END;
 
+    [Internal]
     PROCEDURE UploadDefaultManifest@1005(VAR OfficeAddin@1005 : Record 1610;ManifestLocation@1000 : Text);
     VAR
       TempBlob@1003 : TEMPORARY Record 99008535;
@@ -70,6 +73,7 @@
       UploadDefaultManifestText(OfficeAddin,ManifestText);
     END;
 
+    [Internal]
     PROCEDURE UploadDefaultManifestText@1006(VAR OfficeAddin@1005 : Record 1610;ManifestText@1000 : Text);
     BEGIN
       WITH OfficeAddin DO BEGIN
@@ -87,6 +91,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateAddin@1016(VAR OfficeAddin@1002 : Record 1610;ManifestText@1000 : Text;AddinName@1004 : Text[50];AddinDescription@1005 : Text[250];AddinID@1001 : Text[50];ManifestCodeunit@1003 : Integer);
     BEGIN
       OfficeAddin.INIT;
@@ -98,6 +103,7 @@
       OfficeAddin.INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GenerateManifest@1023(OfficeAddin@1000 : Record 1610;VAR ManifestText@1001 : Text);
     BEGIN
       // Uses the current value of Manifest and updates XML nodes to reflect the current values
@@ -110,6 +116,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SetCommonManifestItems@1011(VAR ManifestText@1000 : Text);
     VAR
       Thread@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Threading.Thread";
@@ -141,6 +148,7 @@
       XMLNamespaceManager.AddNamespace('vOverrides11','http://schemas.microsoft.com/office/mailappversionoverrides/1.1');
     END;
 
+    [Internal]
     PROCEDURE SetNodeValue@1019(VAR ManifestText@1000 : Text;Value@1009 : Variant;Node@1008 : Option;FormType@1007 : 'ItemRead,ItemEdit');
     VAR
       XMLDomManagement@1006 : Codeunit 6224;
@@ -236,6 +244,7 @@
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
+    [Internal]
     PROCEDURE SetNodeResource@1008(VAR ManifestText@1000 : Text;Id@1001 : Text[32];Value@1009 : Text;Type@1007 : 'Image,Url,ShortString,LongString');
     VAR
       XMLDomManagement@1006 : Codeunit 6224;
@@ -274,6 +283,7 @@
       ManifestInStream.READ(ManifestText);
     END;
 
+    [External]
     PROCEDURE RemovePrefix@1017(VAR ManifestText@1000 : Text);
     VAR
       InnerText@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
@@ -287,6 +297,7 @@
       ManifestText := InnerText;
     END;
 
+    [Internal]
     PROCEDURE RemoveAddInTriggersFromManifest@1044(VAR ManifestText@1001 : Text);
     VAR
       XMLDomManagement@1008 : Codeunit 6224;
@@ -310,6 +321,7 @@
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
+    [Internal]
     PROCEDURE SetSourceLocationNodes@1018(VAR ManifestText@1001 : Text;URL@1000 : Text;FormType@1002 : 'ItemRead,ItemEdit');
     BEGIN
       SetNodeValue(ManifestText,URL,NodeType::DesktopSourceLoc,FormType);
@@ -317,6 +329,7 @@
       SetNodeValue(ManifestText,URL,NodeType::TabletSourceLoc,FormType);
     END;
 
+    [External]
     PROCEDURE ConstructURL@1001(HostType@1001 : Text;Command@1003 : Text;Version@1000 : Text) BaseURL : Text;
     VAR
       CompanyQueryPos@1002 : Integer;
@@ -337,6 +350,7 @@
         BaseURL := BaseURL + '&Version=' + Version;
     END;
 
+    [Internal]
     PROCEDURE AddRegExRuleNode@1046(VAR ManifestText@1002 : Text;RegExName@1000 : Text;RegExText@1001 : Text);
     VAR
       XMLDomManagement@1010 : Codeunit 6224;
@@ -365,6 +379,7 @@
       ReadXMLDocToText(XMLRootNode,ManifestText);
     END;
 
+    [External]
     PROCEDURE GetImageUrl@1013(ImageName@1001 : Text) : Text;
     VAR
       BaseUrl@1000 : Text;
@@ -376,6 +391,7 @@
       EXIT(STRSUBSTNO('%1/Resources/Images/%2',BaseUrl,ImageName));
     END;
 
+    [Internal]
     PROCEDURE GetAppID@1036(ManifestText@1005 : Text) : Text;
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -384,6 +400,7 @@
       EXIT(XMLFoundNodes.Item(0).InnerText)
     END;
 
+    [Internal]
     PROCEDURE GetAppName@1039(ManifestText@1005 : Text) : Text[50];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -392,6 +409,7 @@
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
+    [Internal]
     PROCEDURE GetAppDescription@1040(ManifestText@1005 : Text) : Text[250];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
@@ -400,6 +418,7 @@
       EXIT(XMLFoundNodes.Item(0).Attributes.ItemOf('DefaultValue').Value)
     END;
 
+    [Internal]
     PROCEDURE GetAppVersion@1003(ManifestText@1005 : Text) : Text[20];
     VAR
       XMLFoundNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";

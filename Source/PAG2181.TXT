@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -210,6 +210,7 @@
       ShowColumn11@1019 : Boolean;
       ShowColumn12@1018 : Boolean;
 
+    [External]
     PROCEDURE SetExcelBuffer@1(VAR NewExcelBuffer@1000 : Record 370);
     BEGIN
       ClearExcelBuffer;
@@ -248,11 +249,13 @@
       IF FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE SetStartRowNo@4(NewStartRowNo@1000 : Integer);
     BEGIN
       StartRowNo := NewStartRowNo;
     END;
 
+    [External]
     PROCEDURE SetColumnMapping@5(VAR NewO365FieldExcelMapping@1000 : Record 2112);
     BEGIN
       ClearColumnMappingBuffer;
@@ -263,6 +266,7 @@
         UNTIL NewO365FieldExcelMapping.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@10();
     VAR
       i@1000 : Integer;
@@ -289,6 +293,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDefaultColumnVisibility@18();
     VAR
       i@1000 : Integer;
@@ -315,12 +320,14 @@
       EXIT(NOT TempO365FieldExcelMapping.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE SetRowNoFilter@7();
     BEGIN
       SETFILTER(Number,'%1..',StartRowNo);
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetUseEmphasizing@11();
     BEGIN
       UseEmphasizing := TRUE;

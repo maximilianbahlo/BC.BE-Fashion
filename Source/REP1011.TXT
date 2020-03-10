@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -334,6 +334,7 @@
       DescriptionCaptionLbl@3701 : TextConst 'DEU=Beschreibung;ENU=Description';
       CustomerNoCaptionLbl@6910 : TextConst 'DEU=Debitorennr.;ENU=Customer No.';
 
+    [External]
     PROCEDURE InitializeRequest@4(NewCurrencyField@1001 : 'Local Currency,Foreign Currency');
     BEGIN
       CurrencyField[1] := NewCurrencyField;

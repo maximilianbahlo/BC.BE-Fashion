@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,12 +26,10 @@
     { 7612;    ;DataItem;                    ;
                DataItemTable=Table254;
                DataItemTableView=SORTING(Type,Closed);
-               OnPreDataItem=BEGIN
-                               IF NOT
-                                  CONFIRM(
-                                    Text000 +
-                                    Text002,FALSE)
-                               THEN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
+                               IF NOT ConfirmManagement.ConfirmProcess(CompressEntriesQst,TRUE) THEN
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
@@ -286,8 +284,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Durch diesen Batchauftrag werden Posten gelöscht. Daher muss vor dem Ausführen des Batchauftrags eine Datenbanksicherung erstellt werden.\\;ENU=This batch job deletes entries. Therefore, it is important that you make a backup of the database before you run the batch job.\\';
-      Text002@1002 : TextConst 'DEU=Möchten Sie die Buchungen datumskomprimieren?;ENU=Do you want to date compress the entries?';
       Text003@1003 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text004@1004 : TextConst 'DEU=MwSt.-Posten werden datumskomprimiert...\\;ENU=Date compressing VAT entries...\\';
       Text005@1005 : TextConst 'DEU=Art                           #1##########\;ENU=Type                     #1##########\';
@@ -320,26 +316,17 @@
       NoOfDeleted@1030 : Integer;
       GLRegExists@1031 : Boolean;
       i@1032 : Integer;
+      CompressEntriesQst@1001 : TextConst 'DEU=Durch diesen Batchauftrag werden Posten gelöscht. Daher muss vor dem Ausführen des Batchauftrags eine Datenbanksicherung erstellt werden.\\Möchten Sie die Posten datumskomprimieren?;ENU=This batch job deletes entries. Therefore, it is important that you make a backup of the database before you run the batch job.\\Do you want to date compress the entries?';
 
     LOCAL PROCEDURE InitRegisters@4();
     BEGIN
       IF GLReg.FIND('+') THEN;
-      GLReg.INIT;
-      GLReg."No." := GLReg."No." + 1;
-      GLReg."Creation Date" := TODAY;
-      GLReg."Source Code" := SourceCodeSetup."Compress VAT Entries";
-      GLReg."User ID" := USERID;
-      GLReg."From Entry No." := LastGLEntryNo + 1;
-      GLReg."From VAT Entry No." := LastVATEntryNo + 1;
+      GLReg.Initialize(GLReg."No." + 1,LastGLEntryNo + 1,LastVATEntryNo + 1,SourceCodeSetup."Compress Vend. Ledger",'','');
 
       IF DateComprReg.FINDLAST THEN;
-      DateComprReg.INIT;
-      DateComprReg."No." := DateComprReg."No." + 1;
-      DateComprReg."Table ID" := DATABASE::"VAT Entry";
-      DateComprReg."Creation Date" := TODAY;
-      DateComprReg."Starting Date" := EntrdDateComprReg."Starting Date";
-      DateComprReg."Ending Date" := EntrdDateComprReg."Ending Date";
-      DateComprReg."Period Length" := EntrdDateComprReg."Period Length";
+      DateComprReg.InitRegister(
+        DATABASE::"VAT Entry",DateComprReg."No." + 1,EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date",
+        EntrdDateComprReg."Period Length",VATEntryFilter,GLReg."No.",SourceCodeSetup."Compress VAT Entries");
       FOR i := 1 TO NoOfFields DO
         IF Retain[i] THEN
           DateComprReg."Retain Field Contents" :=
@@ -347,10 +334,6 @@
               DateComprReg."Retain Field Contents" + ',' + FieldNameArray[i],1,
               MAXSTRLEN(DateComprReg."Retain Field Contents"));
       DateComprReg."Retain Field Contents" := COPYSTR(DateComprReg."Retain Field Contents",2);
-      DateComprReg.Filter := VATEntryFilter;
-      DateComprReg."Register No." := GLReg."No.";
-      DateComprReg."Source Code" := SourceCodeSetup."Compress VAT Entries";
-      DateComprReg."User ID" := USERID;
 
       GLRegExists := FALSE;
       NoOfDeleted := 0;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Verzögerter Auftrag,Nicht gedeckter Bedarf;
+                             ENU=delayed order,unfulfilled demand];
   }
   DATASET
   {
@@ -93,8 +95,6 @@
                                SalesOrderLine.SETRANGE(Type,SalesOrderLine.Type::Item);
                                SalesOrderLine.SETRANGE("Shipment Date",0D,WORKDATE - 1);
                                SalesOrderLine.SETFILTER("Outstanding Quantity",'<>0');
-
-                               CurrReport.CREATETOTALS("Outstanding Quantity");
                              END;
 
                OnAfterGetRecord=BEGIN

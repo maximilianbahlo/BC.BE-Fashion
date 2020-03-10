@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -145,6 +145,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PerformRecordSynchToIntegrationTable@1(VAR IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1001 : RecordRef) : Boolean;
     VAR
       ModifiedOnIntegrationRecord@1004 : Record 5151;
@@ -176,6 +177,7 @@
       EXIT(SkipSyncOnRecord);
     END;
 
+    [External]
     PROCEDURE PerformRecordSynchFromIntegrationTable@6(VAR IntegrationTableMapping@1000 : Record 5335;SourceRecordRef@1005 : RecordRef);
     VAR
       IntegrationTableSynch@1004 : Codeunit 5335;
@@ -268,6 +270,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WasChangeKeyModifiedAfterLastRecordSynch@8(IntegrationTableMapping@1000 : Record 5335;VAR RecordRef@1001 : RecordRef) : Boolean;
     VAR
       GraphIntegrationRecord@1005 : Record 5451;

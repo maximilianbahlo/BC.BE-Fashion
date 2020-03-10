@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                                    OptionString=Work Center,Machine Center, ,Resource }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8   ;   ;Operation No.       ;Code10        ;CaptionML=[DEU=Arbeitsgangnr.;
                                                               ENU=Operation No.] }
@@ -208,6 +208,16 @@
       DimMgt@1000 : Codeunit 408;
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    [External]
+    PROCEDURE SetFilterByProdOrderRoutingLine@2(ProdOrderNo@1000 : Code[20];ProdOrderLineNo@1001 : Integer;ProdOrderRoutingNo@1002 : Code[20];ProdOrderRoutingLineNo@1003 : Integer);
+    BEGIN
+      SETRANGE("Order Type","Order Type"::Production);
+      SETRANGE("Order No.",ProdOrderNo);
+      SETRANGE("Order Line No.",ProdOrderLineNo);
+      SETRANGE("Routing No.",ProdOrderRoutingNo);
+      SETRANGE("Routing Reference No.",ProdOrderRoutingLineNo);
     END;
 
     BEGIN

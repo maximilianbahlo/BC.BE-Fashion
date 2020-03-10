@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDE13.01;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -308,7 +308,6 @@
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS(Amount,"Amount Including VAT","Inv. Discount Amount");
 
                                TotalAmount := 0;
                                TotalAmountInclVAT := 0;
@@ -486,9 +485,6 @@
                                IF VATAmountLine.GetTotalVATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -555,7 +551,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -702,9 +697,9 @@
       RespCenter@1018 : Record 5714;
       FormatAddr@1016 : Codeunit 365;
       FormatDocument@1036 : Codeunit 368;
-      CustAddr@1019 : ARRAY [8] OF Text[50];
-      ShipToAddr@1020 : ARRAY [8] OF Text[50];
-      CompanyAddr@1021 : ARRAY [8] OF Text[50];
+      CustAddr@1019 : ARRAY [8] OF Text[100];
+      ShipToAddr@1020 : ARRAY [8] OF Text[100];
+      CompanyAddr@1021 : ARRAY [8] OF Text[100];
       SalesPersonText@1022 : Text[30];
       VATNoText@1023 : Text[80];
       ReferenceText@1024 : Text[80];
@@ -760,6 +755,7 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       InvDiscountAmountCaptionLbl@9792 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
 
+    [External]
     PROCEDURE FindPostedShipmentDate@6() : Date;
     VAR
       ServiceShipmentBuffer2@1001 : TEMPORARY Record 5909;
@@ -794,6 +790,7 @@
         EXIT("Service Cr.Memo Header"."Posting Date");
     END;
 
+    [External]
     PROCEDURE GenerateBufferFromValueEntry@2(ServiceCrMemoLine2@1002 : Record 5995);
     VAR
       ValueEntry@1000 : Record 5802;
@@ -824,6 +821,7 @@
         UNTIL (ValueEntry.NEXT = 0) OR (TotalQuantity = 0);
     END;
 
+    [External]
     PROCEDURE AddBufferEntry@3(ServiceCrMemoLine@1001 : Record 5995;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
     BEGIN
       ServiceShipmentBuffer.SETRANGE("Document No.",ServiceCrMemoLine."Document No.");
@@ -849,6 +847,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindDimTxt@1102601000(DimSetID@1001 : Integer);
     VAR
       Separation@1102601001 : Text[5];
@@ -877,6 +876,7 @@
       UNTIL DimSetEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewShowInternalInfo@1000 : Boolean);
     BEGIN
       ShowInternalInfo := NewShowInternalInfo;

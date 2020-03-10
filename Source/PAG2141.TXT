@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -562,7 +562,7 @@
       O365SalesAttachmentMgt@1006 : Codeunit 2112;
       O365SendResendInvoice@1001 : Codeunit 2104;
       O365SalesInvoiceMgmt@1005 : Codeunit 2310;
-      CustomerName@1000 : Text[50];
+      CustomerName@1000 : Text[100];
       CustomerEmail@1004 : Text[80];
       WorkDescription@1002 : Text;
       FullAddress@1016 : Text;
@@ -634,6 +634,7 @@
       InvDiscAmountVisible := "Invoice Discount Value" <> 0;
     END;
 
+    [External]
     PROCEDURE SuppressExitPrompt@5();
     BEGIN
       ForceExit := TRUE;

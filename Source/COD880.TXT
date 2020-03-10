@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       SendMsg@1000 : TextConst 'DEU=Senden an OCR-Dienst @1@@@@@@@@@@@@@@@@@@@.;ENU=Sending to the OCR Service @1@@@@@@@@@@@@@@@@@@@.';
       SendDoneMsg@1001 : TextConst '@@@=%1 is a number, e.g. 1;DEU=%1 Belege wurden an den OCR-Dienst gesendet.;ENU=%1 documents have been sent to the OCR service.';
 
+    [Internal]
     PROCEDURE SendAllReadyToOcr@1();
     VAR
       IncomingDocument@1001 : Record 130;

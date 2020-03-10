@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,8 @@
   CODE
   {
     VAR
-      ConfigPackage@1019 : Record 8623;
+      SelectedConfigPackage@1019 : Record 8623;
+      SelectedTable@1028 : TEMPORARY Record 2000000026;
       ConfigXMLExchange@1006 : Codeunit 8614;
       FileMgt@1003 : Codeunit 419;
       ConfigProgressBar@1004 : Codeunit 8615;
@@ -24,14 +25,14 @@
       CreatingExcelMsg@1011 : TextConst 'DEU=Excel-Arbeitsblatt wird erstellt...;ENU=Creating Excel worksheet';
       OpenXMLManagement@1023 : Codeunit 6223;
       TypeHelper@1027 : Codeunit 10;
-      WrkbkReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
-      WrkbkWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
-      WrkShtWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WrkbkReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      WrkbkWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      WrkShtWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       Worksheet@1025 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Worksheet";
       Workbook@1026 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Workbook";
       WorkBookPart@1030 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorkbookPart";
       CreateWrkBkFailedErr@1033 : TextConst 'DEU=Die Excel-Tabelle konnte nicht erstellt werden.;ENU=Could not create the Excel workbook.';
-      WrkShtHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetHelper";
+      WrkShtHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetHelper";
       DataSet@1038 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataSet";
       DataTable@1037 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable";
       DataColumn@1040 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataColumn";
@@ -49,7 +50,7 @@
       ExcelFileNameTok@1009 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=*%1.xlsx;ENU=*%1.xlsx';
       ExcelFileExtensionTok@1010 : TextConst 'DEU=.xlsx;ENU=.xlsx';
       InvalidDataInSheetMsg@1020 : TextConst '@@@="%1=excel sheet name";DEU=Die Daten im Arbeitsblatt "%1" konnten aufgrund eines unbekannten Formats nicht importiert werden.;ENU=Data in sheet ''%1'' could not be imported, because the sheet has an unexpected format.';
-      ImportFromExcelTxt@1022 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
+      ImportFromExcelMsg@1022 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
       FileOnServer@1024 : Boolean;
 
     [External]
@@ -213,13 +214,12 @@
     [External]
     PROCEDURE ImportExcelFromConfig@16(ConfigLine@1000 : Record 8622);
     VAR
+      ConfigPackage@1002 : Record 8623;
       TempBlob@1001 : Record 99008535;
     BEGIN
       ConfigLine.TESTFIELD("Line Type",ConfigLine."Line Type"::Table);
       ConfigLine.TESTFIELD("Table ID");
-      IF ConfigPackage.GET(ConfigLine."Package Code") AND
-         (FileMgt.BLOBImportWithFilter(TempBlob,ImportFromExcelTxt,'',FileExtensionFilterTok,ExcelFileExtensionTok) <> '')
-      THEN
+      IF ConfigPackage.GET(ConfigLine."Package Code") AND IsFileImportedToBLOB(TempBlob) THEN
         ImportExcel(TempBlob);
     END;
 
@@ -228,38 +228,129 @@
     VAR
       TempBlob@1002 : Record 99008535;
     BEGIN
-      IF FileMgt.BLOBImportWithFilter(TempBlob,ImportFromExcelTxt,'',FileExtensionFilterTok,ExcelFileExtensionTok) <> '' THEN
+      IF IsFileImportedToBLOB(TempBlob) THEN
         EXIT(ImportExcel(TempBlob));
       EXIT(FALSE)
     END;
 
     [External]
+    PROCEDURE ImportExcelFromSelectedPackage@11(PackageCode@1000 : Code[20]) : Boolean;
+    VAR
+      TempBlob@1002 : Record 99008535;
+    BEGIN
+      SelectedConfigPackage.GET(PackageCode);
+      IF IsFileImportedToBLOB(TempBlob) THEN
+        EXIT(ImportExcel(TempBlob));
+      EXIT(FALSE)
+    END;
+
+    PROCEDURE SetSelectedTables@14(VAR ConfigPackageTable@1000 : Record 8613);
+    BEGIN
+      IF ConfigPackageTable.FINDSET THEN
+        REPEAT
+          SelectedTable.Number := ConfigPackageTable."Table ID";
+          IF SelectedTable.INSERT THEN;
+        UNTIL ConfigPackageTable.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE IsTableSelected@25(TableId@1000 : Integer) : Boolean;
+    BEGIN
+      IF SelectedTable.ISEMPTY THEN
+        EXIT(TRUE);
+      EXIT(SelectedTable.GET(TableId));
+    END;
+
+    LOCAL PROCEDURE IsWorksheetSelected@38(VAR TempConfigPackageTable@1000 : TEMPORARY Record 8613;WrksheetId@1001 : Integer) : Boolean;
+    BEGIN
+      TempConfigPackageTable.RESET;
+      TempConfigPackageTable.SETRANGE("Processing Order",WrksheetId);
+      EXIT(NOT TempConfigPackageTable.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE IsImportFromExcelConfirmed@35(VAR TempConfigPackageTable@1000 : TEMPORARY Record 8613) : Boolean;
+    VAR
+      ConfigPackageImportPreview@1010 : Page 8617;
+    BEGIN
+      IF GUIALLOWED AND NOT HideDialog THEN
+        IF ReadPackageTableKeysFromExcel(TempConfigPackageTable) THEN BEGIN
+          ConfigPackageImportPreview.SetData(SelectedConfigPackage.Code,TempConfigPackageTable);
+          ConfigPackageImportPreview.RUNMODAL;
+          EXIT(ConfigPackageImportPreview.IsImportConfirmed);
+        END;
+      EXIT(TRUE);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE ReadPackageTableKeysFromExcel@5(VAR TempConfigPackageTable@1000 : TEMPORARY Record 8613);
+    VAR
+      WrkShtReader@1008 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
+      Enumerator@1007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
+      CellData@1006 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      Window@1001 : Dialog;
+      WrkSheetId@1004 : Integer;
+      SheetCount@1003 : Integer;
+    BEGIN
+      Window.OPEN(ImportFromExcelMsg);
+      WrkSheetId := WrkbkReader.FirstSheetId;
+      SheetCount := WrkbkReader.Workbook.Sheets.ChildElements.Count + WrkSheetId;
+      REPEAT
+        WrkShtReader := WrkbkReader.GetWorksheetById(FORMAT(WrkSheetId));
+        Enumerator := WrkShtReader.GetEnumerator;
+        WHILE NextCellInRow(Enumerator,CellData,1) DO
+          FillImportPreviewBuffer(TempConfigPackageTable,WrkSheetId,CellData.ColumnNumber,CellData.Value);
+        WrkSheetId += 1;
+      UNTIL WrkSheetId >= SheetCount;
+      SelectedTable.DELETEALL;
+      IF TempConfigPackageTable.FINDFIRST THEN;
+      Window.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FillImportPreviewBuffer@10(VAR TempConfigPackageTable@1000 : TEMPORARY Record 8613;WrkSheetId@1005 : Integer;ColumnNo@1001 : Integer;Value@1002 : Text);
+    VAR
+      ConfigPackage@1004 : Record 8623;
+      ConfigPackageTable@1003 : Record 8613;
+    BEGIN
+      WITH TempConfigPackageTable DO
+        CASE ColumnNo OF
+          1: // first column contains Package Code
+            "Package Code" := COPYSTR(Value,1,MAXSTRLEN("Package Code"));
+          3: // third column contains Table ID
+            BEGIN
+              "Processing Order" := WrkSheetId;
+              EVALUATE("Table ID",Value);
+              "Delayed Insert" := NOT ConfigPackage.GET("Package Code"); // New Package flag value
+              Validated := NOT ConfigPackageTable.GET("Package Code","Table ID"); // New Table flag value
+              IF IsTableSelected("Table ID") THEN
+                INSERT;
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE NextCellInRow@36(Enumerator@1001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";CellData@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";RowNo@1002 : Integer) : Boolean;
+    BEGIN
+      IF Enumerator.MoveNext THEN BEGIN
+        CellData := Enumerator.Current;
+        EXIT(CellData.RowNumber = RowNo);
+      END;
+    END;
+
+    [External]
     PROCEDURE ImportExcel@24(VAR TempBlob@1000 : Record 99008535) Imported : Boolean;
     VAR
-      TempXMLBuffer@1012 : TEMPORARY Record 1235;
-      WrkShtReader@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
-      DataRow@1006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
-      DataRow2@1025 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
-      Enumerator@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      CellData@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      TempConfigPackageTable@1018 : TEMPORARY Record 8613;
       WorkBookPart@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Packaging.WorkbookPart";
-      Type@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type";
       InStream@1009 : InStream;
       XMLSchemaDataFile@1005 : Text;
-      CellValueText@1004 : Text;
-      ColumnCount@1016 : Integer;
-      TotalColumnCount@1017 : Integer;
       WrkSheetId@1023 : Integer;
       DataColumnTableId@1024 : Integer;
       SheetCount@1022 : Integer;
-      RowIn@1014 : Integer;
-      SheetHeaderRead@1013 : Boolean;
-      CurrentRowIndex@1007 : Integer;
-      RowChanged@1011 : Boolean;
-      FirstDataRow@1015 : Integer;
     BEGIN
       TempBlob.Blob.CREATEINSTREAM(InStream);
       WrkbkReader := WrkbkReader.Open(InStream);
+      IF NOT IsImportFromExcelConfirmed(TempConfigPackageTable) THEN BEGIN
+        CLEAR(WrkbkReader);
+        EXIT(FALSE);
+      END;
       WorkBookPart := WrkbkReader.Workbook.WorkbookPart;
       XMLSchemaDataFile := OpenXMLManagement.ExtractXMLSchema(WorkBookPart);
 
@@ -271,83 +362,8 @@
       WrkSheetId := WrkbkReader.FirstSheetId;
       DataColumnTableId := 0;
       REPEAT
-        WrkShtReader := WrkbkReader.GetWorksheetById(FORMAT(WrkSheetId));
-
-        IF InitColumnMapping(WrkShtReader,TempXMLBuffer) THEN BEGIN
-          Enumerator := WrkShtReader.GetEnumerator;
-          IF GetDataTable(DataColumnTableId) THEN BEGIN
-            DataColumn := DataTable.Columns.Item(1);
-            DataColumn.DataType := Type.GetType('System.String');
-            DataTable.BeginLoadData;
-            DataRow := DataTable.NewRow;
-            SheetHeaderRead := FALSE;
-            DataColumn := DataTable.Columns.Item(1);
-            RowIn := 1;
-            ColumnCount := 0;
-            TotalColumnCount := 0;
-            CurrentRowIndex := 1;
-            FirstDataRow := 4;
-            WHILE Enumerator.MoveNext DO BEGIN
-              CellData := Enumerator.Current;
-              CellValueText := CellData.Value;
-              RowChanged := CurrentRowIndex <> CellData.RowNumber;
-              IF NOT SheetHeaderRead THEN BEGIN // Read config and table information
-                IF (CellData.RowNumber = 1) AND (CellData.ColumnNumber = 1) THEN
-                  DataRow.Item(1,CellValueText);
-                IF (CellData.RowNumber = 1) AND (CellData.ColumnNumber = 3) THEN BEGIN
-                  DataColumn := DataTable.Columns.Item(0);
-                  DataRow.Item(0,CellValueText);
-                  DataTable.Rows.Add(DataRow);
-                  DataColumn := DataTable.Columns.Item(2);
-                  DataColumn.AllowDBNull(TRUE);
-                  DataTable := DataSet.Tables.Item(DataColumnTableId + 1);
-                  ColumnCount := 0;
-                  TotalColumnCount := DataTable.Columns.Count - 1;
-                  REPEAT
-                    DataColumn := DataTable.Columns.Item(ColumnCount);
-                    DataColumn.DataType := Type.GetType('System.String');
-                    ColumnCount += 1;
-                  UNTIL ColumnCount = TotalColumnCount;
-                  ColumnCount := 0;
-                  DataRow2 := DataTable.NewRow;
-                  DataRow2.SetParentRow(DataRow);
-                  SheetHeaderRead := TRUE;
-                END;
-              END ELSE BEGIN // Read data rows
-                IF (RowIn = 1) AND (CellData.RowNumber >= FirstDataRow) AND (CellData.ColumnNumber = 1) THEN BEGIN
-                  TotalColumnCount := ColumnCount;
-                  ColumnCount := 0;
-                  RowIn += 1;
-                  FirstDataRow := CellData.RowNumber;
-                END;
-
-                IF RowChanged AND (CellData.RowNumber > FirstDataRow) AND (RowIn <> 1) THEN BEGIN
-                  DataTable.Rows.Add(DataRow2);
-                  DataTable.EndLoadData;
-                  DataRow2 := DataTable.NewRow;
-                  DataRow2.SetParentRow(DataRow);
-                  RowIn += 1;
-                  ColumnCount := 0;
-                END;
-
-                IF RowIn <> 1 THEN
-                  IF TempXMLBuffer.GET(CellData.ColumnNumber) THEN BEGIN
-                    DataColumn := DataTable.Columns.Item(TempXMLBuffer."Parent Entry No.");
-                    DataColumn.AllowDBNull(TRUE);
-                    DataRow2.Item(TempXMLBuffer."Parent Entry No.",CellValueText);
-                  END;
-
-                ColumnCount := CellData.ColumnNumber + 1;
-              END;
-              CurrentRowIndex := CellData.RowNumber;
-            END;
-            // Add the last row
-            DataTable.Rows.Add(DataRow2);
-            DataTable.EndLoadData;
-          END ELSE
-            MESSAGE(InvalidDataInSheetMsg,WrkShtReader.Name);
-        END;
-
+        IF IsWorksheetSelected(TempConfigPackageTable,WrkSheetId) THEN
+          ReadWorksheetData(WrkSheetId,DataColumnTableId);
         WrkSheetId += 1;
         DataColumnTableId += 2;
       UNTIL WrkSheetId >= SheetCount;
@@ -360,6 +376,101 @@
         Imported := TRUE;
 
       EXIT(Imported);
+    END;
+
+    LOCAL PROCEDURE ReadWorksheetData@37(WrkSheetId@1001 : Integer;DataColumnTableId@1007 : Integer);
+    VAR
+      TempXMLBuffer@1002 : TEMPORARY Record 1235;
+      CellData@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      DataRow@1006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
+      DataRow2@1005 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
+      Enumerator@1004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
+      Type@1008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type";
+      WrkShtReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
+      SheetHeaderRead@1009 : Boolean;
+      ColumnCount@1015 : Integer;
+      TotalColumnCount@1014 : Integer;
+      RowIn@1013 : Integer;
+      CurrentRowIndex@1012 : Integer;
+      RowChanged@1011 : Boolean;
+      FirstDataRow@1010 : Integer;
+      CellValueText@1016 : Text;
+    BEGIN
+      WrkShtReader := WrkbkReader.GetWorksheetById(FORMAT(WrkSheetId));
+      IF InitColumnMapping(WrkShtReader,TempXMLBuffer) THEN BEGIN
+        Enumerator := WrkShtReader.GetEnumerator;
+        IF GetDataTable(DataColumnTableId) THEN BEGIN
+          DataColumn := DataTable.Columns.Item(1);
+          DataColumn.DataType := Type.GetType('System.String');
+          DataTable.BeginLoadData;
+          DataRow := DataTable.NewRow;
+          SheetHeaderRead := FALSE;
+          DataColumn := DataTable.Columns.Item(1);
+          RowIn := 1;
+          ColumnCount := 0;
+          TotalColumnCount := 0;
+          CurrentRowIndex := 1;
+          FirstDataRow := 4;
+          WHILE Enumerator.MoveNext DO BEGIN
+            CellData := Enumerator.Current;
+            CellValueText := CellData.Value;
+            RowChanged := CurrentRowIndex <> CellData.RowNumber;
+            IF NOT SheetHeaderRead THEN BEGIN // Read config and table information
+              IF (CellData.RowNumber = 1) AND (CellData.ColumnNumber = 1) THEN
+                DataRow.Item(1,CellValueText);
+              IF (CellData.RowNumber = 1) AND (CellData.ColumnNumber = 3) THEN BEGIN
+                DataColumn := DataTable.Columns.Item(0);
+                DataRow.Item(0,CellValueText);
+                DataTable.Rows.Add(DataRow);
+                DataColumn := DataTable.Columns.Item(2);
+                DataColumn.AllowDBNull(TRUE);
+                DataTable := DataSet.Tables.Item(DataColumnTableId + 1);
+                ColumnCount := 0;
+                TotalColumnCount := DataTable.Columns.Count - 1;
+                REPEAT
+                  DataColumn := DataTable.Columns.Item(ColumnCount);
+                  DataColumn.DataType := Type.GetType('System.String');
+                  ColumnCount += 1;
+                UNTIL ColumnCount = TotalColumnCount;
+                ColumnCount := 0;
+                DataRow2 := DataTable.NewRow;
+                DataRow2.SetParentRow(DataRow);
+                SheetHeaderRead := TRUE;
+              END;
+            END ELSE BEGIN // Read data rows
+              IF (RowIn = 1) AND (CellData.RowNumber >= FirstDataRow) AND (CellData.ColumnNumber = 1) THEN BEGIN
+                TotalColumnCount := ColumnCount;
+                ColumnCount := 0;
+                RowIn += 1;
+                FirstDataRow := CellData.RowNumber;
+              END;
+
+              IF RowChanged AND (CellData.RowNumber > FirstDataRow) AND (RowIn <> 1) THEN BEGIN
+                DataTable.Rows.Add(DataRow2);
+                DataTable.EndLoadData;
+                DataRow2 := DataTable.NewRow;
+                DataRow2.SetParentRow(DataRow);
+                RowIn += 1;
+                ColumnCount := 0;
+              END;
+
+              IF RowIn <> 1 THEN
+                IF TempXMLBuffer.GET(CellData.ColumnNumber) THEN BEGIN
+                  DataColumn := DataTable.Columns.Item(TempXMLBuffer."Parent Entry No.");
+                  DataColumn.AllowDBNull(TRUE);
+                  DataRow2.Item(TempXMLBuffer."Parent Entry No.",CellValueText);
+                END;
+
+              ColumnCount := CellData.ColumnNumber + 1;
+            END;
+            CurrentRowIndex := CellData.RowNumber;
+          END;
+          // Add the last row
+          DataTable.Rows.Add(DataRow2);
+          DataTable.EndLoadData;
+        END ELSE
+          MESSAGE(InvalidDataInSheetMsg,WrkShtReader.Name);
+      END;
     END;
 
     [External]
@@ -432,7 +543,7 @@
       Dimension@1004 : Record 348;
       XmlColumnProperties@1005 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlColumnProperties";
       TableColumn@1007 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumn";
-      WrkShtWriter2@1011 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WrkShtWriter2@1011 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       RecRef@1012 : RecordRef;
       FieldRef@1010 : FieldRef;
       TableColumnName@1003 : Text;
@@ -585,14 +696,13 @@
       DataTable := DataSet.Tables.Item(TableId);
     END;
 
-    LOCAL PROCEDURE InitColumnMapping@8(WrkShtReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";VAR TempXMLBuffer@1003 : TEMPORARY Record 1235) : Boolean;
+    LOCAL PROCEDURE InitColumnMapping@8(WrkShtReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";VAR TempXMLBuffer@1003 : TEMPORARY Record 1235) : Boolean;
     VAR
       Table@1001 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";
       TableColumn@1004 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.TableColumn";
       Enumerable@1009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerable";
       Enumerator@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       XmlColumnProperties@1012 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.XmlColumnProperties";
-      OpenXmlElement@1011 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.OpenXmlElement";
       TableStartColumnIndex@1015 : Integer;
       Index@1016 : Integer;
     BEGIN
@@ -608,8 +718,8 @@
         TableColumn := Enumerator.Current;
         XmlColumnProperties := TableColumn.XmlColumnProperties;
         IF NOT ISNULL(XmlColumnProperties) THEN BEGIN
-          OpenXmlElement := XmlColumnProperties.XPath; // identifies column to xsd mapping.
-          IF NOT ISNULL(OpenXmlElement) THEN
+          // identifies column to xsd mapping.
+          IF NOT ISNULL(XmlColumnProperties.XPath) THEN
             InsertXMLBuffer(Index + TableStartColumnIndex,TempXMLBuffer);
         END;
         Index += 1;
@@ -646,6 +756,7 @@
       TempXMLBuffer.INSERT;
     END;
 
+    [External]
     PROCEDURE SetFileOnServer@29(NewFileOnServer@1000 : Boolean);
     BEGIN
       FileOnServer := NewFileOnServer;
@@ -665,6 +776,21 @@
       IF STRLEN(Caption) > WorksheetNameMaxLen THEN
         Caption := COPYSTR(TableID + ' ' + Caption,1,WorksheetNameMaxLen);
       EXIT(Caption);
+    END;
+
+    LOCAL PROCEDURE IsFileImportedToBLOB@2(VAR TempBlob@1000 : Record 99008535) : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      OnImportExcelFile(TempBlob,IsHandled);
+      IF IsHandled THEN
+        EXIT(TRUE);
+      EXIT(FileMgt.BLOBImportWithFilter(TempBlob,ImportFromExcelMsg,'',FileExtensionFilterTok,ExcelFileExtensionTok) <> '');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnImportExcelFile@9(VAR TempBlob@1000 : Record 99008535;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

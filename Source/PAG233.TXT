@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     SourceTable=Table25;
     DataCaptionFields=Vendor No.;
     PageType=Worksheet;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Posten;
+                                ENU=New,Process,Report,Line,Entry];
     OnInit=BEGIN
              AppliesToIDVisible := TRUE;
            END;
@@ -28,6 +30,9 @@
                    ApplnCurrencyCode := Vend."Currency Code";
                    FindApplyingEntry;
                  END;
+
+                 PurchSetup.GET;
+                 VendNameVisible := PurchSetup."Copy Vendor Name to Entries";
 
                  AppliesToIDVisible := ApplnType <> ApplnType::"Applies-to Doc. No.";
 
@@ -81,6 +86,7 @@
     OnAfterGetCurrRecord=BEGIN
                            IF ApplnType = ApplnType::"Applies-to Doc. No." THEN
                              CalcApplnAmount;
+                           HasDocumentAttachment := HasPostedDocAttachment;
                          END;
 
     ActionList=ACTIONS
@@ -99,7 +105,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 62;
                       RunPageOnRec=Yes;
-                      Image=Approve }
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Category5 }
       { 57      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -108,7 +116,9 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -123,7 +133,9 @@
                       RunObject=Page 574;
                       RunPageView=SORTING(Vendor Ledger Entry No.,Posting Date);
                       RunPageLink=Vendor Ledger Entry No.=FIELD(Entry No.);
-                      Image=View }
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category5 }
       { 17      ;2   ;Action    ;
                       Name=Navigate;
                       CaptionML=[DEU=&Navigieren;
@@ -131,8 +143,10 @@
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -152,7 +166,9 @@
                       ToolTipML=[DEU=Legen Sie im gebuchten Posten das Feld "Ausgleichs-ID" so fest, dass die Belegnummer des Postens im Buch.-Blatt automatisch ausgefüllt wird.;
                                  ENU=Set the Applies-to ID field on the posted entry to automatically be filled in with the document number of the entry in the journal.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=SelectLineToApply;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
@@ -169,7 +185,9 @@
                       ToolTipML=[DEU=Definieren Sie die Belegnummer des Postens, mit dem der Ausgleich vorgenommen wird. Geben Sie außerdem das Buchungsdatum für den Ausgleich an.;
                                  ENU=Define the document number of the ledger entry to use to perform the application. In addition, you specify the Posting Date for the application.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=PostApplication;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PostDirectApplication(FALSE);
                                END;
@@ -181,7 +199,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  PostDirectApplication(TRUE);
                                END;
@@ -195,7 +215,9 @@
                       ToolTipML=[DEU=Zeigen Sie die ausgewählten Posten an, mit dem der festgelegte Datensatz ausgeglichen werden soll.;
                                  ENU=View the selected ledger entries that will be applied to the specified record.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ShowSelected;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ShowAppliedEntries := NOT ShowAppliedEntries;
                                  IF ShowAppliedEntries THEN
@@ -209,6 +231,37 @@
                                    END
                                  ELSE
                                    SETRANGE("Applies-to ID");
+                               END;
+                                }
+      { 25      ;1   ;Action    ;
+                      Name=ShowPostedDocument;
+                      CaptionML=[DEU=Gebuchten Beleg anzeigen;
+                                 ENU=Show Posted Document];
+                      ToolTipML=[DEU=Zeigt Details der gebuchten Zahlung, Rechnung oder Gutschrift an.;
+                                 ENU=Show details for the posted payment, invoice, or credit memo.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowDoc
+                               END;
+                                }
+      { 23      ;1   ;Action    ;
+                      Name=ShowDocumentAttachment;
+                      CaptionML=[DEU=Beleganhang anzeigen;
+                                 ENU=Show Document Attachment];
+                      ToolTipML=[DEU=Zeigt Dokumente oder Bilder an, die an die gebuchte Rechnung oder die Gutschrift angehängt sind.;
+                                 ENU=View documents or images that are attached to the posted invoice or credit memo.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=HasDocumentAttachment;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowPostedDocAttachment;
                                END;
                                 }
     }
@@ -260,6 +313,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ApplyingVendLedgEntry."Vendor No.";
                 Visible=FALSE;
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                Name=ApplyingVendorName;
+                CaptionML=[DEU=Kreditorenname;
+                           ENU=Vendor Name];
+                ToolTipML=[DEU=Zeigt den Kreditorennamen des Postens an, der ausgeglichen werden soll.;
+                           ENU=Specifies the vendor name of the entry to be applied.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ApplyingVendLedgEntry."Vendor Name";
+                Visible=VendNameVisible;
                 Editable=FALSE }
 
     { 85  ;2   ;Field     ;
@@ -354,6 +418,14 @@
                            ENU=Specifies the number of the vendor account that the entry is linked to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No.";
+                Editable=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditorenkontos an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the name of the vendor account that the entry is linked to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Name";
+                Visible=VendNameVisible;
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
@@ -571,7 +643,7 @@
                            ENU=Pmt. Disc. Amount] }
 
     { 94  ;4   ;Field     ;
-                Name=PmtDiscAmount;
+                Name=PmtDiscountAmount;
                 CaptionML=[DEU=Skontobetrag;
                            ENU=Pmt. Disc. Amount];
                 ToolTipML=[DEU=Legt die Betragssumme der gewährten Skontobeträge für alle ausgewählten Kreditorenposten fest, die mit dem im Feld "Verfügbarer Betrag" angezeigten Wert ausgeglichen werden soll. Der Betrag wird in der Währung angezeigt, die durch den Code im Feld "Währungscode" dargestellt wird.;
@@ -658,6 +730,7 @@
       Vend@1007 : Record 23;
       VendLedgEntry@1008 : Record 25;
       GLSetup@1009 : Record 98;
+      PurchSetup@1047 : Record 312;
       TotalPurchLine@1010 : Record 39;
       TotalPurchLineLCY@1011 : Record 39;
       VendEntrySetApplID@1013 : Codeunit 111;
@@ -696,6 +769,8 @@
       Text013@1044 : TextConst 'DEU=Das eingegebene %1 darf nicht vor dem %1 im %2 liegen.;ENU=The %1 entered must not be before the %1 on the %2.';
       Text019@1045 : TextConst 'DEU=Der Buchungsvorgang für den Ausgleich wurde abgebrochen.;ENU=Post application process has been canceled.';
       IsOfficeAddin@1041 : Boolean;
+      HasDocumentAttachment@1046 : Boolean;
+      VendNameVisible@1048 : Boolean;
 
     [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81;ApplnTypeSelect@1001 : Integer);
@@ -721,6 +796,7 @@
       SetApplyingVendLedgEntry;
     END;
 
+    [External]
     PROCEDURE SetPurch@2(NewPurchHeader@1000 : Record 38;VAR NewVendLedgEntry@1001 : Record 25;ApplnTypeSelect@1002 : Integer);
     BEGIN
       PurchHeader := NewPurchHeader;
@@ -758,6 +834,7 @@
       Rec := NewVendLedgEntry;
     END;
 
+    [External]
     PROCEDURE SetApplyingVendLedgEntry@9();
     VAR
       Vendor@1001 : Record 23;
@@ -826,6 +903,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetVendApplId@10(CurrentRec@1000 : Boolean);
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (ApplyingVendLedgEntry."Posting Date" < "Posting Date") THEN
@@ -971,6 +1049,8 @@
             END;
           END;
       END;
+
+      OnAfterCalcApplnAmount(Rec,AppliedAmount,ApplyingAmount);
     END;
 
     LOCAL PROCEDURE CalcApplnRemainingAmount@4(Amount@1000 : Decimal) : Decimal;
@@ -986,6 +1066,8 @@
       ApplnRemainingAmount :=
         CurrExchRate.ApplnExchangeAmtFCYToFCY(
           ApplnDate,"Currency Code",ApplnCurrencyCode,Amount,ValidExchRate);
+
+      OnAfterCalcApplnRemainingAmount(Rec,ApplnRemainingAmount);
       EXIT(ApplnRemainingAmount);
     END;
 
@@ -1003,6 +1085,8 @@
       ApplnAmountToApply :=
         CurrExchRate.ApplnExchangeAmtFCYToFCY(
           ApplnDate,"Currency Code",ApplnCurrencyCode,AmountToApply,ValidExchRate);
+
+      OnAfterCalcApplnAmountToApply(Rec,AmountToApply);
       EXIT(ApplnAmountToApply);
     END;
 
@@ -1284,6 +1368,8 @@
           CurrExchRate.ExchangeAmount(
             CalcVendLedgEntry."Amount to Apply",CalcVendLedgEntry."Currency Code",CurrencyCode,PostingDate);
       END;
+
+      OnAfterExchangeAmountsOnLedgerEntry(CalcVendLedgEntry,VendLedgEntry,CurrencyCode);
     END;
 
     [External]
@@ -1306,6 +1392,26 @@
           TempAppliedVendorLedgerEntry := SavedAppliedVendorLedgerEntry;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcApplnAmount@18(VendorLedgerEntry@1000 : Record 25;VAR AppliedAmount@1001 : Decimal;VAR ApplyingAmount@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcApplnAmountToApply@25(VendorLedgerEntry@1000 : Record 25;VAR ApplnAmountToApply@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcApplnRemainingAmount@21(VendorLedgerEntry@1000 : Record 25;VAR ApplnRemainingAmount@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterExchangeAmountsOnLedgerEntry@27(VAR CalcVendorLedgerEntry@1000 : Record 25;VendorLedgerEntry@1001 : Record 25;CurrencyCode@1002 : Code[10]);
+    BEGIN
     END;
 
     [Integration(TRUE,TRUE)]

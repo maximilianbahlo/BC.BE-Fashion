@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -58,11 +58,13 @@
                                   COMMIT;
                                 END;
 
-               OnPostDataItem=BEGIN
+               OnPostDataItem=VAR
+                                ConfirmManagement@1000 : Codeunit 27;
+                              BEGIN
                                 Window.CLOSE;
                                 MARKEDONLY := TRUE;
-                                IF FIND('-') THEN
-                                  IF CONFIRM(Text003,TRUE) THEN
+                                IF FINDFIRST THEN
+                                  IF ConfirmManagement.ConfirmProcessUI(Text003,TRUE) THEN
                                     PAGE.RUNMODAL(0,Customer);
                               END;
 

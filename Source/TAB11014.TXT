@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                  ERROR(RenameNotAllowedErr,FIELDCAPTION("User ID"));
              END;
 
+    ObsoleteState=Pending;
+    ObsoleteReason=Moved to Elster extension, new table Elster-Certificate.;
     CaptionML=[DEU=Zertifikat;
                ENU=Certificate];
   }

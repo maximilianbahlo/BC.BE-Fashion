@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -262,9 +262,10 @@
       OrderNo@1001 : Code[20];
       EntireOrderIsAvailableTxt@1002 : TextConst 'DEU=Alle Artikel im Auftrag sind verfügbar.;ENU=All items on the sales order are available.';
       ShowAllDocsIsEnable@1000 : Boolean;
-      VendorName@1004 : Text[50];
+      VendorName@1004 : Text[100];
       CannotCreatePurchaseOrderWithoutVendorErr@1005 : TextConst 'DEU=Eine Bestellung kann nicht erstellt werden, ohne einen Kreditor für jede Zeile anzugeben.;ENU=You cannot create purchase orders without specifying a vendor for all lines.';
 
+    [External]
     PROCEDURE SetSalesOrderNo@2(SalesOrderNo@1000 : Code[20]);
     BEGIN
       OrderNo := SalesOrderNo;

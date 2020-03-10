@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN7.04;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -27,11 +27,11 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 3   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 4   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 4   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 5   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -40,6 +40,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -57,7 +61,7 @@
                                                               ENU=Fax No.] }
     { 11  ;   ;Giro No.            ;Text20        ;CaptionML=[DEU=Postgirokontonr.;
                                                               ENU=Giro No.] }
-    { 12  ;   ;Bank Name           ;Text50        ;CaptionML=[DEU=Bankname;
+    { 12  ;   ;Bank Name           ;Text100       ;CaptionML=[DEU=Bankname;
                                                               ENU=Bank Name] }
     { 13  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
                                                               ENU=Bank Branch No.] }
@@ -96,11 +100,11 @@
                                                               ENU=Registration No.] }
     { 21  ;   ;Telex Answer Back   ;Text20        ;CaptionML=[DEU=Telex Namengeber;
                                                               ENU=Telex Answer Back] }
-    { 22  ;   ;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+    { 22  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name] }
     { 23  ;   ;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
                                                               ENU=Ship-to Name 2] }
-    { 24  ;   ;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+    { 24  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
                                                               ENU=Ship-to Address] }
     { 25  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
                                                               ENU=Ship-to Address 2] }
@@ -115,7 +119,7 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Lief. an Ort;
                                                               ENU=Ship-to City] }
-    { 27  ;   ;Ship-to Contact     ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+    { 27  ;   ;Ship-to Contact     ;Text100       ;CaptionML=[DEU=Lief. an Kontakt;
                                                               ENU=Ship-to Contact] }
     { 28  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    CaptionML=[DEU=Lagerortcode;
@@ -132,6 +136,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -167,6 +175,10 @@
                                                    CaptionML=[DEU=Homepage;
                                                               ENU=Home Page] }
     { 36  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 37  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
@@ -178,7 +190,9 @@
 
                                                    CaptionML=[DEU=IBAN;
                                                               ENU=IBAN] }
-    { 39  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+    { 39  ;   ;SWIFT Code          ;Code20        ;TableRelation="SWIFT Code";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=SWIFT-Code;
                                                               ENU=SWIFT Code] }
     { 40  ;   ;Industrial Classification;Text30   ;CaptionML=[DEU=Branchencode;
                                                               ENU=Industrial Classification] }
@@ -225,7 +239,8 @@
                                                    AccessByPermission=TableData 410=R;
                                                    CaptionML=[DEU=IC-Eingangsdetails;
                                                               ENU=IC Inbox Details] }
-    { 44  ;   ;Auto. Send Transactions;Boolean    ;CaptionML=[DEU=Transaktionen autom. senden;
+    { 44  ;   ;Auto. Send Transactions;Boolean    ;AccessByPermission=TableData 410=R;
+                                                   CaptionML=[DEU=Transaktionen autom. senden;
                                                               ENU=Auto. Send Transactions] }
     { 46  ;   ;System Indicator    ;Option        ;CaptionML=[DEU=Systemindikator;
                                                               ENU=System Indicator];
@@ -409,10 +424,6 @@
     { 11103;  ;Tax Office Number   ;Code4         ;CaptionML=[DEU=Finanzamtsnr.;
                                                               ENU=Tax Office Number];
                                                    Numeric=Yes }
-    { 5079200;;Start Sign No Series Doc. No.;Code10;
-                                                   CaptionML=[DEU=Kürzel für Nr. Serien Belegnummern (Mandantenkürzel);
-                                                              ENU=Start Sign No Series Doc. No.];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -436,6 +447,8 @@
       ContactUsFullTxt@1010 : TextConst '@@@="%1 = phone number, %2 = email";DEU=Fragen? Wenden Sie sich unter %1 oder %2 an uns.;ENU=Questions? Contact us at %1 or %2.';
       ContactUsShortTxt@1009 : TextConst '@@@="%1 = phone number or email";DEU=Fragen? Wenden Sie sich unter %1 an uns.;ENU=Questions? Contact us at %1.';
       PictureUpdated@1011 : Boolean;
+      AlTelemetryCategoryTxt@1012 : TextConst '@@@={Locked};DEU=AL CompanyInfo;ENU=AL CompanyInfo';
+      EmptyCountryRegionErr@1013 : TextConst '@@@={Locked};DEU=Country/Region code is not set, falling back to application default: %1.;ENU=Country/Region code is not set, falling back to application default: %1.';
 
     [External]
     PROCEDURE CheckIBAN@1(IBANCode@1000 : Code[100]);
@@ -558,11 +571,14 @@
     END;
 
     LOCAL PROCEDURE IBANError@12();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
-      IF NOT CONFIRM(Text000) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
         ERROR('');
     END;
 
+    [External]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -636,12 +652,13 @@
     [External]
     PROCEDURE VerifyAndSetPaymentInfo@6();
     VAR
+      ConfirmManagement@1001 : Codeunit 27;
       CompanyInformationPage@1000 : Page 1;
     BEGIN
       GET;
       IF IsPaymentInfoAvailble THEN
         EXIT;
-      IF CONFIRM(NoPaymentInfoQst,TRUE,TABLECAPTION) THEN BEGIN
+      IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(NoPaymentInfoQst,TABLECAPTION),TRUE) THEN BEGIN
         CompanyInformationPage.SETRECORD(Rec);
         CompanyInformationPage.EDITABLE(TRUE);
         IF CompanyInformationPage.RUNMODAL = ACTION::OK THEN
@@ -699,6 +716,28 @@
       END;
     END;
 
+    [External]
+    PROCEDURE GetCompanyCountryRegionCode@25() : Code[10];
+    VAR
+      MediaResourcesMgt@1000 : Codeunit 9755;
+      CountryRegionCode@1001 : Code[10];
+    BEGIN
+      IF "Country/Region Code" <> '' THEN
+        EXIT("Country/Region Code");
+
+      CountryRegionCode := UPPERCASE(MediaResourcesMgt.ReadTextFromMediaResource('ApplicationCountry'));
+
+      SENDTRACETAG(
+        '00007HP',
+        AlTelemetryCategoryTxt,
+        VERBOSITY::Normal,
+        STRSUBSTNO(EmptyCountryRegionErr,CountryRegionCode),
+        DATACLASSIFICATION::SystemMetadata);
+
+      EXIT(CountryRegionCode);
+    END;
+
+    [External]
     PROCEDURE GetDevBetaModeTxt@18() : Text[250];
     BEGIN
       EXIT(DevBetaModeTxt);
@@ -719,6 +758,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE IsSyncEnabledForOtherCompany@21() SyncEnabled : Boolean;
     VAR
       CompanyInformation@1000 : Record 79;

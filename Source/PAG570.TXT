@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTable=Table15;
     PageType=List;
     CardPageID=G/L Account Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Konto,Zugrunde liegende Posten;
+                                ENU=New,Process,Report,Account,Underlying Entries];
     OnAfterGetRecord=BEGIN
                        NameIndent := 0;
                        FormatLine;
@@ -38,8 +40,9 @@
                       RunObject=Page 20;
                       RunPageView=SORTING(G/L Account No.);
                       RunPageLink=G/L Account No.=FIELD(No.);
-                      Promoted=No;
-                      Image=GLRegisters }
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Category4 }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -49,7 +52,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(G/L Account),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 84      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -64,7 +69,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(15),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 33      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -72,13 +79,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  GLAcc@1001 : Record 15;
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(GLAcc);
-                                 DefaultDimMultiple.SetMultiGLAcc(GLAcc);
+                                 DefaultDimMultiple.SetMultiRecord(GLAcc,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -114,7 +123,9 @@
                       RunObject=Page 20;
                       RunPageLink=G/L Account No.=FIELD(FILTER(Totaling)),
                                   Posting Date=FIELD(Date Filter);
-                      Image=LedgerEntries }
+                      Promoted=Yes;
+                      Image=LedgerEntries;
+                      PromotedCategory=Category5 }
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Budgetierter Betrag;
                                  ENU=Budgeted Amount];
@@ -124,7 +135,9 @@
                       RunObject=Page 120;
                       RunPageLink=G/L Account No.=FIELD(FILTER(Totaling)),
                                   Date=FIELD(Date Filter);
-                      Image=GLRegisters }
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Category5 }
       { 123     ;1   ;ActionGroup;
                       CaptionML=[DEU=&Saldo;
                                  ENU=&Balance];
@@ -171,7 +184,9 @@
                                  ENU=Indent accounts between a Begin-Total and the matching End-Total one level to make the chart of accounts easier to read.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 3;
-                      Image=IndentChartofAccounts }
+                      Promoted=Yes;
+                      Image=IndentChartofAccounts;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -328,11 +343,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

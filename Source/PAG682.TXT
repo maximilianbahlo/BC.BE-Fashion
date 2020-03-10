@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                        CALCFIELDS(XML);
                        JobQueueEntry := Rec;
                        CLEAR(JobQueueEntry.ID); // "Job Queue - Enqueue" defines it on the real record insert
-                       JobQueueEntry."Run in User Session" := TRUE;
+                       JobQueueEntry."Run in User Session" := NOT JobQueueEntry.IsNextRunDateFormulaSet;
                        IF JobQueueEntry.Description = '' THEN
                          JobQueueEntry.Description := COPYSTR("Object Caption to Run",1,MAXSTRLEN(JobQueueEntry.Description));
                        CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
@@ -118,6 +118,13 @@
                 SourceExpr="Printer Name";
                 Importance=Additional;
                 Enabled="Report Output Type" = "Report Output Type"::Print }
+
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Datumsformel an, mit der die nächste Uhrzeit zur Ausführung des wiederkehrenden Aufgabenwarteschlangenpostens berechnet wird.;
+                           ENU=Specifies the date formula that is used to calculate the next time the recurring job queue entry will run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Next Run Date Formula";
+                Importance=Additional }
 
     { 8   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt das früheste Datum und die früheste Uhrzeit für die Ausführung des Aufgabenwarteschlangenpostens an.;

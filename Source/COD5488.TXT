@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       FooterLineTypeTxt@1009 : TextConst '@@@={Locked};DEU=total;ENU=total';
       SpacerLineTypeTxt@1010 : TextConst '@@@={Locked};DEU=spacer;ENU=spacer';
 
+    [External]
     PROCEDURE SetUpTrialBalanceAPIData@1(VAR TrialBalanceEntityBuffer@1000 : Record 5488);
     VAR
       GLAccount@1002 : Record 15;
@@ -188,6 +189,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetUpBalanceSheetAPIData@2(VAR BalanceSheetBuffer@1016 : Record 5487);
     VAR
       TempAccScheduleLineEntity@1015 : TEMPORARY Record 5503;
@@ -202,6 +204,7 @@
         ReportAPIType::"Balance Sheet",DateFilter);
     END;
 
+    [External]
     PROCEDURE SetUpAccountScheduleBaseAPIDataWrapper@4(VAR AccScheduleLineEntity@1016 : Record 5503;ReportType@1001 : 'Balance Sheet,Income Statement,Trial Balance,CashFlow Statement,Aged Accounts Payable,Aged Accounts Receivable,Retained Earnings');
     VAR
       TempBalanceSheetBuffer@1017 : TEMPORARY Record 5487;
@@ -215,6 +218,7 @@
         AccScheduleLineEntity,ReportType,DateFilter);
     END;
 
+    [External]
     PROCEDURE SetUpAgedReportAPIData@58(VAR AgedReportEntity@1016 : Record 5499;ReportType@1001 : 'Balance Sheet,Income Statement,Trial Balance,CashFlow Statement,Aged Accounts Payable,Aged Accounts Receivable,Retained Earnings');
     VAR
       Customer@1005 : Record 18;

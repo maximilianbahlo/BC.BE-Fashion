@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -434,6 +434,8 @@
         CLEAR(ValueEntry);
       TempTrackEntry."Created by" := ValueEntry."User ID";
       TempTrackEntry."Created on" := ValueEntry."Posting Date";
+
+      OnAfterTransferData(ItemLedgEntry,TempTrackEntry);
     END;
 
     [External]
@@ -761,7 +763,7 @@
           CLEAR(Item);
     END;
 
-    LOCAL PROCEDURE GetItemDescription@4(ItemNo@1000 : Code[20]) : Text[50];
+    LOCAL PROCEDURE GetItemDescription@4(ItemNo@1000 : Code[20]) : Text[100];
     VAR
       Item@1001 : Record 27;
     BEGIN
@@ -912,6 +914,11 @@
           THEN
             EXIT(TRUE);
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferData@18(VAR ItemLedgerEntry@1000 : Record 32;VAR TempItemTracingBuffer@1001 : TEMPORARY Record 6520);
+    BEGIN
     END;
 
     BEGIN

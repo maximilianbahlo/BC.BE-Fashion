@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,16 +16,14 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Lagerwertunabhängige Verkäufe,spezieller Verkaufsauftrag;
+                             ENU=non-inventoriable sale,special sales order];
   }
   DATASET
   {
     { 7209;    ;DataItem;                    ;
                DataItemTable=Table32;
                DataItemTableView=SORTING(Item No.,Entry Type);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Value Entry"."Invoiced Quantity","Value Entry"."Sales Amount (Actual)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   IF "Entry Type" <> "Entry Type"::Sale THEN BEGIN
                                     SETRANGE("Item No.","Item No.");
@@ -96,10 +94,6 @@
     { 8894;1   ;DataItem;                    ;
                DataItemTable=Table5802;
                DataItemTableView=SORTING(Item Ledger Entry No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Invoiced Quantity","Sales Amount (Actual)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   IF "Expected Cost" THEN
                                     CurrReport.SKIP;

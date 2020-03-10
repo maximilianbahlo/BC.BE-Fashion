@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 1514=rimd;
     ReplicateData=No;
     CaptionML=[DEU=Gesendete Benachrichtigungen;
                ENU=Sent Notification Entry];
@@ -81,6 +82,7 @@
       INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportContent@2(UseDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1000 : Record 99008535;

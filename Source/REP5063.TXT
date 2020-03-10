@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -152,7 +152,7 @@
       FormatAddr@1003 : Codeunit 365;
       ContFilter@1000 : Text;
       SegmentFilter@1001 : Text;
-      ContAddr@1002 : ARRAY [8] OF Text[50];
+      ContAddr@1002 : ARRAY [8] OF Text[100];
       GroupNo@1000000002 : Integer;
       Counter@1000000001 : Integer;
       RecPerPageNum@1000000000 : Integer;

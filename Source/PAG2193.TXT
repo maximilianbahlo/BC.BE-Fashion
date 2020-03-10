@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     OnOpenPage=VAR
                  OfficeManagement@1000 : Codeunit 1630;
                BEGIN
-                 RegularFastTabVisible := ClientTypeMgt.IsClientType(CLIENTTYPE::Windows);
+                 RegularFastTabVisible := ClientTypeMgt.GetCurrentClientType = CLIENTTYPE::Windows;
                  CuesVisible := (NOT RegularFastTabVisible) OR OfficeManagement.IsAvailable;
                END;
 
@@ -89,7 +89,7 @@
   CODE
   {
     VAR
-      ClientTypeMgt@1003 : Codeunit 4;
+      ClientTypeMgt@1003 : Codeunit 4030;
       RegularFastTabVisible@1002 : Boolean;
       CuesVisible@1001 : Boolean;
 

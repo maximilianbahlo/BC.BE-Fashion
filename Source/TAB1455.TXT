@@ -1,0 +1,37 @@
+﻿OBJECT Table 1455 Headline RC Whse. Basic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Headline RC Whse. Basic;
+               ENU=Headline RC Whse. Basic];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Workdate for computations;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Arbeitsdatum für Berechnungen;
+                                                              ENU=Workdate for computations] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

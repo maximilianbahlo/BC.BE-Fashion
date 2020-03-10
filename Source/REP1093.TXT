@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,10 +16,14 @@
                   JobCalcBatches.BatchError(PostingDate,Text000);
                   InvoicePerTask := JobChoice = JobChoice::"Job Task";
                   JobCreateInvoice.DeleteSalesInvoiceBuffer;
+
+                  OnAfterPreReport;
                 END;
 
     OnPostReport=BEGIN
                    JobCalcBatches.EndCreateInvoice(NoOfInvoices);
+
+                   OnAfterPostReport(NoOfInvoices);
                  END;
 
     UsageCategory=Tasks;
@@ -35,9 +39,14 @@
                                OldJTNo := '';
                              END;
 
-               OnAfterGetRecord=BEGIN
-                                  JobCreateInvoice.CreateSalesInvoiceJobTask(
-                                    "Job Task",PostingDate,InvoicePerTask,NoOfInvoices,OldJobNo,OldJTNo,FALSE);
+               OnAfterGetRecord=VAR
+                                  IsHandled@1000 : Boolean;
+                                BEGIN
+                                  IsHandled := FALSE;
+                                  OnBeforeJobTaskOnAfterGetRecord("Job Task",IsHandled);
+                                  IF NOT IsHandled THEN
+                                    JobCreateInvoice.CreateSalesInvoiceJobTask(
+                                      "Job Task",PostingDate,InvoicePerTask,NoOfInvoices,OldJobNo,OldJTNo,FALSE);
                                 END;
 
                OnPostDataItem=BEGIN
@@ -101,6 +110,21 @@
       OldJobNo@1006 : Code[20];
       OldJTNo@1007 : Code[20];
       Text000@1008 : TextConst '@@@=A;DEU=A;ENU=A';
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostReport@1(NoOfInvoices@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPreReport@2();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobTaskOnAfterGetRecord@3(JobTask@1000 : Record 1001;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -199,18 +199,6 @@
                            ENU=Specifies whether the fixed asset has been disposed of.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Disposal Date" > 0D;
-                Editable=FALSE }
-
-    { 5483220;2;Field     ;
-                CaptionML=[DEU=Verschrottet;
-                           ENU=Scrapped];
-                ApplicationArea=#All;
-                SourceExpr="Scrapped at Date" > 0D;
-                Editable=FALSE }
-
-    { 5483221;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Quantity;
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
@@ -426,15 +414,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

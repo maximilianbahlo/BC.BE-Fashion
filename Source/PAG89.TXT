@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,11 @@
     SourceTable=Table167;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Projekte;
+                             ENU=projects];
     CardPageID=Job Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Projekt;
+                                ENU=New,Process,Report,Navigate,Job];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -36,7 +40,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=TaskList;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 13      ;2   ;ActionGroup;
                       CaptionML=[DEU=&Dimensionen;
                                  ENU=&Dimensions];
@@ -51,7 +55,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(167),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category5 }
       { 12      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -59,13 +65,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  Job@1001 : Record 167;
                                  DefaultDimensionsMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Job);
-                                 DefaultDimensionsMultiple.SetMultiJob(Job);
+                                 DefaultDimensionsMultiple.SetMultiRecord(Job,FIELDNO("No."));
                                  DefaultDimensionsMultiple.RUNMODAL;
                                END;
                                 }
@@ -79,8 +87,9 @@
                       RunObject=Page 1025;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 14      ;2   ;Action    ;
                       Name=SalesInvoicesCreditMemos;
                       CaptionML=[DEU=&Verkaufsrechnungen/Gutschriften;
@@ -90,7 +99,7 @@
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       Image=GetSourceDoc;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  JobInvoices@1000 : Page 1029;
                                BEGIN
@@ -107,7 +116,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Job),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 150     ;1   ;ActionGroup;
                       CaptionML=[DEU=W&IP;
                                  ENU=W&IP];
@@ -201,8 +212,9 @@
                                   ORDER(Descending);
                       RunPageLink=Job No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=CustomerLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 9       ;1   ;ActionGroup;
@@ -547,11 +559,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     DataCaptionFields=Item No.,Variant Code,Description;
     PageType=Worksheet;
     SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+                                ENU=New,Process,Report,Line];
     OnInit=BEGIN
              WarrantyDateEditable := TRUE;
              ExpirationDateEditable := TRUE;
@@ -145,6 +147,8 @@
                      WMSManagement@1001 : Codeunit 7302;
                      AlreadyDeleted@1000 : Boolean;
                    BEGIN
+                     OnBeforeDeleteRecord(Rec);
+
                      TrackingSpec."Item No." := "Item No.";
                      TrackingSpec."Location Code" := "Location Code";
                      TrackingSpec."Source Type" := "Source Type";
@@ -205,7 +209,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Serial No.=FIELD(Serial No.);
+                      Promoted=Yes;
                       Image=SNInfo;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  TESTFIELD("Serial No.");
                                END;
@@ -221,7 +227,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Lot No.=FIELD(Lot No.);
+                      Promoted=Yes;
                       Image=LotInfo;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  TESTFIELD("Lot No.");
                                END;
@@ -234,7 +242,9 @@
                       ToolTipML=[DEU=Einen Datensatz mit detaillierten Informationen zur Seriennummer erstellen.;
                                  ENU=Create a record with detailed information about the serial number.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=NewSerialNoProperties;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  SerialNoInfoNew@1000 : Record 6504;
                                  SerialNoInfoForm@1001 : Page 6504;
@@ -260,7 +270,9 @@
                                  ENU=Create a record with detailed information about the lot number.];
                       ApplicationArea=#ItemTracking;
                       RunPageOnRec=No;
+                      Promoted=Yes;
                       Image=NewLotProperties;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  LotNoInfoNew@1000 : Record 6505;
                                  LotNoInfoForm@1001 : Page 6505;
@@ -295,7 +307,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Serial No.=FIELD(Serial No.);
+                      Promoted=Yes;
                       Image=SNInfo;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  TESTFIELD("Serial No.");
                                END;
@@ -311,7 +325,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Lot No.=FIELD(Lot No.);
+                      Promoted=Yes;
                       Image=LotInfo;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  TESTFIELD("Lot No.");
                                END;
@@ -331,7 +347,9 @@
                       ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch aus vordefinierten Nummernserien zuweisen.;
                                  ENU=Automatically assign the required serial numbers from predefined number series.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=SerialNo;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -345,7 +363,9 @@
                       ToolTipML=[DEU=Die erforderlichen Chargennummern automatisch aus vordefinierten Nummernserien zuweisen.;
                                  ENU=Automatically assign the required lot numbers from predefined number series.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=Lot;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -358,7 +378,9 @@
                       ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch anhand von Ihnen definierter Nummernserien zuweisen.;
                                  ENU=Automatically assign the required serial numbers based on a number series that you define.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=CreateSerialNo;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -388,7 +410,9 @@
                       ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch aus vordefinierten Nummernserien zuweisen.;
                                  ENU=Automatically assign the required serial numbers from predefined number series.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=SerialNo;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -401,7 +425,9 @@
                       ToolTipML=[DEU=Die erforderlichen Chargennummern automatisch aus vordefinierten Nummernserien zuweisen.;
                                  ENU=Automatically assign the required lot numbers from predefined number series.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=Lot;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -415,7 +441,9 @@
                       ToolTipML=[DEU=Die erforderlichen Seriennummern automatisch anhand von Ihnen definierter Nummernserien zuweisen.;
                                  ENU=Automatically assign the required serial numbers based on a number series that you define.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=CreateSerialNo;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF InsertIsBlocked THEN
                                    EXIT;
@@ -635,8 +663,6 @@
                            ENU=Availability, Serial No.];
                 ToolTipML=[DEU=Gibt ein Warnsymbol an, wenn die Summe der Mengen des Artikels in ausgehenden Belegen größer ist als die Menge für die Seriennummer im Lager.;
                            ENU=Specifies a warning icon if the sum of the quantities of the item in outbound documents is greater than the serial number quantity in inventory.];
-                OptionCaptionML=[DEU=Bitmap45;
-                                 ENU=Bitmap45];
                 ApplicationArea=#ItemTracking;
                 SourceExpr=TrackingAvailable(Rec,0);
                 Editable=False;
@@ -658,6 +684,8 @@
                 OnAssistEdit=VAR
                                MaxQuantity@1001 : Decimal;
                              BEGIN
+                               OnBeforeSerialNoAssistEdit(Rec,xRec);
+
                                MaxQuantity := UndefinedQtyArray[1];
 
                                "Bin Code" := ForBinCode;
@@ -683,8 +711,6 @@
                            ENU=Availability, Lot No.];
                 ToolTipML=[DEU=Gibt ein Warnsymbol an, wenn die Summe der Mengen des Artikels in ausgehenden Belegen größer ist als die Menge für die Chargennummer im Lager.;
                            ENU=Specifies a warning icon if the sum of the quantities of the item in outbound documents is greater than the lot number quantity in inventory.];
-                OptionCaptionML=[DEU=Bitmap45;
-                                 ENU=Bitmap45];
                 ApplicationArea=#ItemTracking;
                 SourceExpr=TrackingAvailable(Rec,1);
                 Editable=False;
@@ -706,6 +732,8 @@
                 OnAssistEdit=VAR
                                MaxQuantity@1001 : Decimal;
                              BEGIN
+                               OnBeforeLotNoAssistEdit(Rec,xRec);
+
                                MaxQuantity := UndefinedQtyArray[1];
 
                                "Bin Code" := ForBinCode;
@@ -1026,7 +1054,7 @@
         TrackingSpecification."Source ID",TrackingSpecification."Source Ref. No.",TRUE);
       ReservEntry.SetSourceFilter2(
         TrackingSpecification."Source Batch Name",TrackingSpecification."Source Prod. Order Line");
-
+      ReservEntry.SETRANGE("Untracked Surplus",FALSE);
       // Transfer Receipt gets special treatment:
       IF (TrackingSpecification."Source Type" = DATABASE::"Transfer Line") AND
          (FormRunMode <> FormRunMode::Transfer) AND
@@ -1114,6 +1142,8 @@
     VAR
       Controls@1001 : 'Handle,Invoice';
     BEGIN
+      OnBeforeSetSecondSourceQuantity(SecondSourceQuantityArray);
+
       CASE SecondSourceQuantityArray[1] OF
         DATABASE::"Warehouse Receipt Line",DATABASE::"Warehouse Shipment Line":
           BEGIN
@@ -1124,6 +1154,7 @@
         ELSE
           EXIT;
       END;
+
       CalculateSums;
     END;
 
@@ -1207,6 +1238,7 @@
               "Buffer Status2" := "Buffer Status2"::"ExpDate blocked";
             END;
 
+            OnBeforeAddToGlobalRecordSet(Rec,EntriesExist);
             INSERT;
 
             IF "Buffer Status" = 0 THEN BEGIN
@@ -1406,6 +1438,7 @@
                             (ReservEntry1."Warranty Date" = ReservEntry2."Warranty Date") AND
                             (ReservEntry1."New Expiration Date" = ReservEntry2."New Expiration Date"));
 
+      OnAfterEntriesAreIdentical(ReservEntry1,ReservEntry2,IdenticalArray);
       EXIT(IdenticalArray[1] AND IdenticalArray[2]);
     END;
 
@@ -1706,9 +1739,11 @@
               RegisterChange(NewTrackingSpecification,NewTrackingSpecification,
                 ChangeType::PartDelete,NOT IdenticalArray[2]);
             END;
+            OnRegisterChangeOnAfterModify(NewTrackingSpecification,OldTrackingSpecification);
             OK := TRUE;
           END;
-        ChangeType::FullDelete,ChangeType::PartDelete:
+        ChangeType::FullDelete,
+        ChangeType::PartDelete:
           BEGIN
             ReservationMgt.SetItemTrackingHandling(1); // Allow deletion of Item Tracking
             ReservEntry1.TRANSFERFIELDS(OldTrackingSpecification);
@@ -1810,6 +1845,10 @@
             ReservEntry1."Reservation Status"::Prospect
         DO BEGIN
           ReservEntry1.SETRANGE("Reservation Status",ReservEntry1."Reservation Status");
+          IF (ReservEntry1."Source Type" = DATABASE::"Transfer Line") AND
+             (ReservEntry1."Source Subtype" = 1)
+          THEN
+            ReservEntry1.SETRANGE("Source Ref. No.");
           IF ReservEntry1.FIND('-') THEN
             REPEAT
               QtyToHandleThisLine := ReservEntry1."Quantity (Base)";
@@ -2084,7 +2123,7 @@
       QtyToCreateInt@1000 : Integer;
       Increment@1004 : Integer;
       CreateLotNo@1005 : Boolean;
-      CustomizedSN@1006 : Code[20];
+      CustomizedSN@1006 : Code[50];
     BEGIN
       IF ZeroLineExists THEN
         DELETE;
@@ -2107,7 +2146,7 @@
       CalculateSums;
     END;
 
-    LOCAL PROCEDURE CreateCustomizedSNBatch@28(QtyToCreate@1001 : Decimal;CreateLotNo@1002 : Boolean;CustomizedSN@1003 : Code[20];Increment@1004 : Integer);
+    LOCAL PROCEDURE CreateCustomizedSNBatch@28(QtyToCreate@1001 : Decimal;CreateLotNo@1002 : Boolean;CustomizedSN@1003 : Code[50];Increment@1004 : Integer);
     VAR
       TextManagement@1005 : Codeunit 41;
       i@1000 : Integer;
@@ -2450,6 +2489,7 @@
            ("Source Subtype" IN [0,2,3])) OR
           (("Source Type" = DATABASE::"Assembly Line") AND ("Source Subtype" = 0));
       END;
+      OnAfterGetHandleSource(TrackingSpecification,QtyToHandleColumnIsHidden);
       EXIT(NOT QtyToHandleColumnIsHidden);
     END;
 
@@ -2472,7 +2512,7 @@
           (("Source Type" IN [DATABASE::"Sales Line",DATABASE::"Purchase Line",DATABASE::"Service Line"]) AND
            ("Source Subtype" IN [0,2,3,4]))
       END;
-      OnAfterGetHandleSource(TrackingSpecification,QtyToInvoiceColumnIsHidden);
+      OnAfterGetInvoiceSource(TrackingSpecification,QtyToInvoiceColumnIsHidden);
       EXIT(NOT QtyToInvoiceColumnIsHidden);
     END;
 
@@ -2561,6 +2601,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterEntriesAreIdentical@69(ReservEntry1@1002 : Record 337;ReservEntry2@1001 : Record 337;VAR IdenticalArray@1000 : ARRAY [2] OF Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterMoveFields@65(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337);
     BEGIN
     END;
@@ -2576,17 +2621,47 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetInvoiceSource@71(TrackingSpecification@1000 : Record 336;VAR QtyToInvoiceColumnIsHidden@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterRegisterItemTrackingLines@56(VAR TrackingSpecification@1000 : Record 336;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336;VAR CurrTrackingSpecification@1003 : Record 336;VAR AvailabilityDate@1001 : Date);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetSourceSpec@58(VAR TrackingSpecification@1000 : Record 336;VAR CurrTrackingSpecification@1003 : Record 336;VAR AvailabilityDate@1001 : Date;BlockCommit@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterSetSourceSpec@58(VAR TrackingSpecification@1000 : Record 336;VAR CurrTrackingSpecification@1003 : Record 336;VAR AvailabilityDate@1001 : Date;VAR BlockCommit@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddToGlobalRecordSet@67(VAR TrackingSpecification@1000 : Record 336;EntriesExist@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteRecord@70(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLotNoAssistEdit@75(VAR TrackingSpecification@1000 : Record 336;xTrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSerialNoAssistEdit@73(VAR TrackingSpecification@1000 : Record 336;xTrackingSpecification@1001 : Record 336);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSetSourceSpec@54(VAR TrackingSpecification@1000 : Record 336;VAR ReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetSecondSourceQuantity@68(VAR SecondSourceQuantityArray@1000 : ARRAY [3] OF Decimal);
     BEGIN
     END;
 
@@ -2602,6 +2677,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnRegisterChangeOnAfterCreateReservEntry@44(VAR ReservEntry@1000 : Record 337;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRegisterChangeOnAfterModify@60(VAR NewTrackingSpecification@1000 : Record 336;VAR OldTrackingSpecification@1001 : Record 336);
     BEGIN
     END;
 

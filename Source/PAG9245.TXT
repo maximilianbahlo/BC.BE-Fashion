@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -696,6 +696,7 @@
         SETRANGE("Date Filter",0D,MatrixRecords[ColumnID]."Period End");
     END;
 
+    [External]
     PROCEDURE Load@1098(MatrixColumns1@1007 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 2000000007;ProductionForecastName1@1000 : Code[10];DateFilter1@1002 : Text;LocationFilter1@1001 : Text;ForecastType1@1004 : 'Sales Item,Component,Both';QtyType1@1003 : 'Net Change,Balance at Date';NoOfMatrixColumns1@1005 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

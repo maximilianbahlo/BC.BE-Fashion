@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -61,16 +61,19 @@
       AddressBlock@1001 : Text;
       AddressBlock2@1000 : Text;
 
+    [External]
     PROCEDURE SetName@2(NameAdd@1000 : Text);
     BEGIN
       Name := NameAdd;
     END;
 
+    [External]
     PROCEDURE SetExistingAddress@3(Address@1000 : Text);
     BEGIN
       AddressBlock := Address;
     END;
 
+    [External]
     PROCEDURE SetUpdatedAddress@4(Address@1000 : Text);
     BEGIN
       AddressBlock2 := Address;

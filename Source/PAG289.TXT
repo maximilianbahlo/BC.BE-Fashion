@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -573,11 +573,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -589,8 +591,8 @@
       JobJnlManagement@1001 : Codeunit 1020;
       ReportPrint@1002 : Codeunit 228;
       JobJnlReconcile@1000 : Page 376;
-      JobDescription@1003 : Text[50];
-      AccName@1004 : Text[50];
+      JobDescription@1003 : Text[100];
+      AccName@1004 : Text[100];
       CurrentJnlBatchName@1005 : Code[10];
       ShortcutDimCode@1006 : ARRAY [8] OF Code[20];
 

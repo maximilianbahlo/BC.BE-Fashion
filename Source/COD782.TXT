@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
       Opportunity.Status := Opportunity.Status::Won;
     END;
 
+    [External]
     PROCEDURE SetDefaultPeriod@2(VAR Period@1000 : Record 2000000007);
     BEGIN
       Period."Period Type" := Period."Period Type"::Month;
@@ -69,6 +70,7 @@
       Period."Period End" := CALCDATE('<CM>',WORKDATE);
     END;
 
+    [External]
     PROCEDURE SetNextPeriod@4(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -86,6 +88,7 @@
       SetPeriodRange(Period);
     END;
 
+    [External]
     PROCEDURE SetPrevPeriod@6(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -103,6 +106,7 @@
       SetPeriodRange(Period);
     END;
 
+    [External]
     PROCEDURE SetPeriodRange@1(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF

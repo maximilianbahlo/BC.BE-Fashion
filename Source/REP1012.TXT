@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Jobs per Customer];
     ApplicationArea=#Jobs;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   JobFilter := Job.GETFILTERS;
                 END;
 
@@ -27,7 +27,7 @@
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Amt);
+                               CLEAR(Amt);
                              END;
 
                ReqFilterFields=No.,Customer Posting Group }
@@ -114,7 +114,10 @@
                DataItemTable=Table167;
                DataItemTableView=SORTING(Bill-to Customer No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Amt[1],Amt[2],Amt[3],Amt[4]);
+                               CLEAR(Amt[1]);
+                               CLEAR(Amt[2]);
+                               CLEAR(Amt[3]);
+                               CLEAR(Amt[4]);
                              END;
 
                OnAfterGetRecord=BEGIN

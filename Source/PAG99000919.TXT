@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,10 +32,10 @@
                       Image=Action }
       { 8       ;2   ;Action    ;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=Absatzplanung kopieren;
-                                 ENU=Copy Production Forecast];
-                      ToolTipML=[DEU=Eine vorhandene Absatzplanung kopieren, um schnell eine ähnliche Absatzplanung zu erstellen.;
-                                 ENU=Copy an existing production forecast to quickly create a similar forecast.];
+                      CaptionML=[DEU=Bedarfsplanung kopieren;
+                                 ENU=Copy Demand Forecast];
+                      ToolTipML=[DEU=Eine vorhandene Bedarfsplanung kopieren, um schnell eine ähnliche Absatzplanung zu erstellen.;
+                                 ENU=Copy an existing demand forecast to quickly create a similar forecast.];
                       ApplicationArea=#Planning;
                       RunObject=Report 99003803;
                       Image=CopyForecast }
@@ -107,10 +107,10 @@
                            ENU=General] }
 
     { 15  ;2   ;Field     ;
-                CaptionML=[DEU=Absatzplanungsname;
-                           ENU=Production Forecast Name];
-                ToolTipML=[DEU=Gibt den Namen der entsprechenden Absatzplanung an, für die Sie einen Posten erstellen.;
-                           ENU=Specifies the name of the relevant production forecast for which you are creating an entry.];
+                CaptionML=[DEU=Bedarfsplanungsname;
+                           ENU=Demand Forecast Name];
+                ToolTipML=[DEU=Gibt den Namen der entsprechenden Bedarfsplanung an, für die Sie einen Posten erstellen.;
+                           ENU=Specifies the name of the relevant demand forecast for which you are creating an entry.];
                 ApplicationArea=#Planning;
                 SourceExpr=ProductionForecastName;
                 TableRelation="Production Forecast Name".Name;
@@ -181,8 +181,8 @@
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Planungsart;
                            ENU=Forecast Type];
-                ToolTipML=[DEU=Gibt bei der Erstellung eines Absatzplanungspostens einen der folgenden beiden Typen an: Verkaufsartikel oder Komponentenartikel.;
-                           ENU=Specifies one of the following two types when you create a production forecast entry: sales item or component item.];
+                ToolTipML=[DEU=Gibt bei der Erstellung eines Bedarfsplanungspostens einen der folgenden beiden Typen an: Verkaufsartikel oder Komponentenartikel.;
+                           ENU=Specifies one of the following two types when you create a demand forecast entry: sales item or component item.];
                 OptionCaptionML=[DEU=Verkaufsartikel,Komponente,Beides;
                                  ENU=Sales Item,Component,Both];
                 ApplicationArea=#Planning;

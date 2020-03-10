@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,13 +15,14 @@
   CODE
   {
     VAR
-      ALConfigSettings@1000 : DotNet "'Microsoft.Dynamics.Nav.Types, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.ALConfigSettings";
+      ALConfigSettings@1000 : DotNet "'Microsoft.Dynamics.Nav.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.ALConfigSettings";
 
     LOCAL PROCEDURE InitializeConfigSettings@3();
     BEGIN
       ALConfigSettings := ALConfigSettings.Instance;
     END;
 
+    [External]
     PROCEDURE GetEnableSaaSExtensionInstallSetting@2() : Boolean;
     VAR
       EnableSaaSExtensionInstall@1000 : Boolean;
@@ -31,6 +32,7 @@
       EXIT(EnableSaaSExtensionInstall);
     END;
 
+    [External]
     PROCEDURE GetIsSaasExcelAddinEnabled@1() : Boolean;
     VAR
       SaasExcelAddinEnabled@1000 : Boolean;
@@ -40,6 +42,7 @@
       EXIT(SaasExcelAddinEnabled);
     END;
 
+    [External]
     PROCEDURE GetApiServicesEnabled@4() ApiEnabled : Boolean;
     BEGIN
       InitializeConfigSettings;
@@ -47,6 +50,7 @@
       EXIT(ApiEnabled);
     END;
 
+    [External]
     PROCEDURE GetApiSubscriptionsEnabled@5() : Boolean;
     VAR
       ApiSubscriptionsEnabled@1000 : Boolean;
@@ -56,6 +60,7 @@
       EXIT(ApiSubscriptionsEnabled);
     END;
 
+    [External]
     PROCEDURE GetApiSubscriptionSendingNotificationTimeout@9() : Integer;
     VAR
       Timeout@1000 : Integer;
@@ -65,6 +70,7 @@
       EXIT(Timeout);
     END;
 
+    [External]
     PROCEDURE GetApiSubscriptionMaxNumberOfNotifications@8() : Integer;
     VAR
       MaxNoOfNotifications@1000 : Integer;
@@ -74,6 +80,7 @@
       EXIT(MaxNoOfNotifications);
     END;
 
+    [External]
     PROCEDURE GetApiSubscriptionDelayTime@7() : Integer;
     VAR
       DelayTime@1000 : Integer;

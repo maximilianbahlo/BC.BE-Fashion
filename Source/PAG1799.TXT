@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -312,6 +312,7 @@
       RefreshNotificationShown := TRUE;
     END;
 
+    [External]
     PROCEDURE GoToItemJournal@21();
     VAR
       ItemJournalLine@1001 : Record 83;
@@ -329,6 +330,7 @@
       PAGE.RUN(PAGE::"Item Journal");
     END;
 
+    [External]
     PROCEDURE GoToGeneralJournalForCustomers@23();
     VAR
       GenJournalLine@1002 : Record 81;
@@ -347,6 +349,7 @@
       PAGE.RUN(PAGE::"General Journal");
     END;
 
+    [External]
     PROCEDURE GoToGeneralJournalForVendors@36();
     VAR
       GenJournalLine@1000 : Record 81;

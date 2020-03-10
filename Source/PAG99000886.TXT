@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+                                ENU=New,Process,Report,Line];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
@@ -57,7 +59,9 @@
                                  ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Manufacturing;
                       RunObject=Codeunit 335;
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category4 }
       { 6500    ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
@@ -65,7 +69,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -78,7 +84,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -97,7 +105,9 @@
                       ToolTipML=[DEU=Die externen Arbeitsplatzgruppen berechnen, die von einem Zulieferer verwaltet werden.;
                                  ENU=Calculate the external work centers that are managed by a supplier under contract.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=Calculate;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  CalculateSubContract@1001 : Report 99001015;
                                BEGIN
@@ -113,7 +123,9 @@
                       ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um aus den Bestellvorschlägen tatsächliche Beschaffungsaufträge zu erstellen.;
                                  ENU=Use a batch job to help you create actual supply orders from the order proposals.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=CarryOutActionMessage;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  MakePurchOrder@1001 : Report 493;
                                BEGIN
@@ -377,11 +389,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -392,8 +406,8 @@
     VAR
       ReqJnlManagement@1000 : Codeunit 330;
       CurrentJnlBatchName@1001 : Code[10];
-      Description2@1002 : Text[50];
-      BuyFromVendorName@1003 : Text[50];
+      Description2@1002 : Text[100];
+      BuyFromVendorName@1003 : Text[100];
       OpenedFromBatch@1004 : Boolean;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();

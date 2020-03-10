@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -101,15 +101,6 @@
                                                                       "Source Code" := SourceCodeSetup."Production Journal";
                                                                       "Page ID" := PAGE::"Production Journal";
                                                                     END;
-
-                                                                  // Fashion...
-                                                                  Type::Item:
-                                                                    BEGIN
-                                                                      "Source Code" := SourceCodeSetup."Item Journal";
-                                                                      "Page ID" :=  PAGE::"Item Journal Sale";
-                                                                    END;
-                                                                  // ...Fashion
-
                                                                 END;
                                                                 IF Recurring THEN
                                                                   CASE Type OF
@@ -201,9 +192,8 @@
                                                    CaptionML=[DEU=Lagerplatzjournal-Berichtsbezeichnung;
                                                               ENU=Whse. Register Report Caption];
                                                    Editable=No }
-    { 5407530;;Phys. Inventory     ;Boolean       ;CaptionML=[DEU=Inventur;
-                                                              ENU=Phys. Inventory];
-                                                   Description=FN INV }
+    { 30  ;   ;Increment Batch Name;Boolean       ;CaptionML=[DEU=Stapelname erhöhen;
+                                                              ENU=Increment Batch Name] }
   }
   KEYS
   {
@@ -224,9 +214,6 @@
       ReservEngineMgt@1005 : Codeunit 99000831;
 
     BEGIN
-    {
-      Fashion BEDAV USC 18.03.15 - Field 5407530 "Phys. Inventory"
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTableView=WHERE(Type=CONST(Invt. Movement));
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Umlagerung;
+                                ENU=New,Process,Report,Print/Send,Movement];
     OnOpenPage=BEGIN
                  ErrorIfUserIsNotWhseEmployee;
                END;
@@ -65,7 +67,9 @@
                       RunPageLink=Table Name=CONST(Whse. Activity Header),
                                   Type=FIELD(Type),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=Registrierte Lagerbestandsumlagerungen;
                                  ENU=Registered Invt. Movements];
@@ -169,7 +173,7 @@
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WhseDocPrint.PrintInvtMovementHeader(Rec,FALSE);
                                END;
@@ -318,11 +322,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

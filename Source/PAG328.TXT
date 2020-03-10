@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
       { 11      ;1   ;Action    ;
                       Name=IntrastatChecklistSetup;
                       CaptionML=[DEU=Intrastat - Prüflisteneinrichtung;
-                                 ENU=Intrastat Checklist  Setup];
+                                 ENU=Intrastat Checklist Setup];
                       ToolTipML=[DEU=Felder, die von der Intrastat Buch.-Blatt-Prüfung überprüft werden sollen, anzeigen und bearbeiten.;
                                  ENU=View and edit fields to be verified by the Intrastat journal check.];
                       ApplicationArea=#Basic,#Suite;

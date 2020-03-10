@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 5407=rimd;
     DataCaptionFields=Status,Prod. Order No.;
     OnInsert=BEGIN
                IF Status = Status::Finished THEN
@@ -108,8 +109,10 @@
                                                               ENU=Line No.] }
     { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item WHERE (Type=FILTER(Inventory|Non-Inventory));
                                                    OnValidate=BEGIN
-                                                                CALCFIELDS("Act. Consumption (Qty)");
-                                                                TESTFIELD("Act. Consumption (Qty)",0);
+                                                                IF xRec.FIND THEN BEGIN
+                                                                  CALCFIELDS("Act. Consumption (Qty)");
+                                                                  TESTFIELD("Act. Consumption (Qty)",0);
+                                                                END;
                                                                 WhseValidateSourceLine.ProdComponentVerifyChange(Rec,xRec);
                                                                 ReserveProdOrderComp.VerifyChange(Rec,xRec);
                                                                 CALCFIELDS("Reserved Qty. (Base)");
@@ -138,7 +141,7 @@
 
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 13  ;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=BEGIN
@@ -224,8 +227,7 @@
                                                                   Description := Item.Description
                                                                 ELSE BEGIN
                                                                   ItemVariant.GET("Item No.","Variant Code");
-                                                                  IF ItemVariant.Description <> '' THEN  // Fashion
-                                                                    Description := ItemVariant.Description;
+                                                                  Description := ItemVariant.Description;
                                                                 END;
                                                                 GetDefaultBin;
                                                                 WhseValidateSourceLine.ProdComponentVerifyChange(Rec,xRec);
@@ -236,21 +238,25 @@
                                                                 UpdateUnitCost;
                                                                 VALIDATE("Expected Quantity");
                                                                 GetUpdateFromSKU;
-                                                                GetVariant_FN(Rec);  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
     { 25  ;   ;Expected Quantity   ;Decimal       ;OnValidate=BEGIN
                                                                 IF Item.GET("Item No.") THEN
-                                                                  IF Item."Rounding Precision" > 0 THEN
+                                                                  IF Item."Rounding Precision" > 0 THEN BEGIN
                                                                     "Expected Quantity" := ROUND("Expected Quantity",Item."Rounding Precision",'>');
+                                                                    OnAfterRoundExpectedQuantity(Rec);
+                                                                  END;
+
                                                                 "Expected Qty. (Base)" := ROUND("Expected Quantity" * "Qty. per Unit of Measure",0.00001);
                                                                 IF (Status IN [Status::Released,Status::Finished]) AND
                                                                    (xRec."Item No." <> '') AND
                                                                    ("Line No." <> 0)
                                                                 THEN
                                                                   CALCFIELDS("Act. Consumption (Qty)");
+
+                                                                OnValidateExpectedQuantityOnAfterCalcActConsumptionQty(Rec,xRec);
                                                                 "Remaining Quantity" := "Expected Quantity" - "Act. Consumption (Qty)" / "Qty. per Unit of Measure";
                                                                 IF ("Remaining Quantity" * "Expected Quantity") <= 0 THEN
                                                                   "Remaining Quantity" := 0;
@@ -457,6 +463,7 @@
                                                                   "Calculation Formula"::Weight:
                                                                     Quantity := ROUND(Weight * "Quantity per",0.00001);
                                                                 END;
+                                                                OnValidateCalculationFormulaOnAfterSetQuantity(Rec);
                                                                 "Quantity (Base)" := Quantity * "Qty. per Unit of Measure";
                                                                 VALIDATE("Expected Quantity",Quantity * ProdOrderNeeds);
                                                               END;
@@ -558,6 +565,7 @@
                                                                 IF Status <> Status::Simulated THEN BEGIN
                                                                   IF Status IN [Status::Released,Status::Finished] THEN
                                                                     CALCFIELDS("Act. Consumption (Qty)");
+                                                                  OnValidateExpectedQtyBaseOnAfterCalcActConsumptionQty(Rec,xRec);
                                                                   "Remaining Quantity" := "Expected Quantity" - "Act. Consumption (Qty)";
                                                                   "Remaining Qty. (Base)" := ROUND("Remaining Quantity" * "Qty. per Unit of Measure",0.00001);
                                                                 END;
@@ -654,74 +662,6 @@
                                                               ENU=Pick Qty. (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=BEGIN
-                                                                // Fashion..
-                                                                IF ("Item No."<>'') THEN BEGIN
-                                                                  GetItem_FN();
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN PDM }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                GetVariant_FN(Rec);
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run];
-                                                   Description=FN PDM }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=BEGIN
-                                                                GetVariant_FN(Rec);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN PDM }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=BEGIN
-                                                                GetVariant_FN(Rec);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour];
-                                                   Description=FN PDM BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN PDM }
-    { 5138661;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN PDM;
-                                                   Editable=No }
     { 99000754;;Direct Unit Cost   ;Decimal       ;CaptionML=[DEU=EK-Preis;
                                                               ENU=Direct Unit Cost];
                                                    DecimalPlaces=2:5 }
@@ -769,6 +709,7 @@
                                                    MaintainSIFTIndex=No }
     {    ;Status,Prod. Order No.,Prod. Order Line No.,Item Low-Level Code;
                                                    MaintainSQLIndex=No }
+    {    ;Supplied-by Line No.                     }
   }
   FIELDGROUPS
   {
@@ -895,10 +836,12 @@
         END;
 
         CompQtyBase := CostCalcMgt.CalcActNeededQtyBase(ProdOrderLine,Rec,OutputQtyBase);
+        OnGetNeededQtyAfterCalcCompQtyBase(Rec,CompQtyBase);
 
         IF IncludePreviousPosting THEN BEGIN
           IF Status IN [Status::Released,Status::Finished] THEN
             CALCFIELDS("Act. Consumption (Qty)");
+          OnGetNeededQtyAfterCalcActConsumptionQty(Rec);
           EXIT(
             ROUND(
               (CompQtyBase - "Act. Consumption (Qty)") / "Qty. per Unit of Measure",
@@ -934,6 +877,59 @@
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    [External]
+    PROCEDURE CopyFromPlanningComp@40(PlanningComponent@1000 : Record 99000829);
+    BEGIN
+      "Line No." := PlanningComponent."Line No.";
+      "Item No." := PlanningComponent."Item No.";
+      Description := PlanningComponent.Description;
+      "Unit of Measure Code" := PlanningComponent."Unit of Measure Code";
+      "Quantity per" := PlanningComponent."Quantity per";
+      Quantity := PlanningComponent.Quantity;
+      Position := PlanningComponent.Position;
+      "Position 2" := PlanningComponent."Position 2";
+      "Position 3" := PlanningComponent."Position 3";
+      "Lead-Time Offset" := PlanningComponent."Lead-Time Offset";
+      "Routing Link Code" := PlanningComponent."Routing Link Code";
+      "Scrap %" := PlanningComponent."Scrap %";
+      "Variant Code" := PlanningComponent."Variant Code";
+      "Flushing Method" := PlanningComponent."Flushing Method";
+      "Location Code" := PlanningComponent."Location Code";
+      IF  PlanningComponent."Bin Code" <> '' THEN
+        "Bin Code" := PlanningComponent."Bin Code"
+      ELSE
+        GetDefaultBin;
+      Length := PlanningComponent.Length;
+      Width := PlanningComponent.Width;
+      Weight := PlanningComponent.Weight;
+      Depth := PlanningComponent.Depth;
+      "Calculation Formula" := PlanningComponent."Calculation Formula";
+      "Qty. per Unit of Measure" := PlanningComponent."Qty. per Unit of Measure";
+      "Quantity (Base)" := PlanningComponent."Quantity (Base)";
+      "Due Date" := PlanningComponent."Due Date";
+      "Due Time" := PlanningComponent."Due Time";
+      "Unit Cost" := PlanningComponent."Unit Cost";
+      "Direct Unit Cost" := PlanningComponent."Direct Unit Cost";
+      "Indirect Cost %" := PlanningComponent."Indirect Cost %";
+      "Variant Code" := PlanningComponent."Variant Code";
+      "Overhead Rate" := PlanningComponent."Overhead Rate";
+      "Expected Quantity" := PlanningComponent."Expected Quantity";
+      "Expected Qty. (Base)" := PlanningComponent."Expected Quantity (Base)";
+      "Cost Amount" := PlanningComponent."Cost Amount";
+      "Overhead Amount" := PlanningComponent."Overhead Amount";
+      "Direct Cost Amount" := PlanningComponent."Direct Cost Amount";
+      "Planning Level Code" := PlanningComponent."Planning Level Code";
+      IF Status IN [Status::Released,Status::Finished] THEN
+        CALCFIELDS("Act. Consumption (Qty)");
+      "Remaining Quantity" :=
+        "Expected Quantity" - "Act. Consumption (Qty)";
+      "Remaining Qty. (Base)" :=
+        ROUND("Remaining Quantity" * "Qty. per Unit of Measure",0.00001);
+      "Shortcut Dimension 1 Code" := PlanningComponent."Shortcut Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := PlanningComponent."Shortcut Dimension 2 Code";
+      "Dimension Set ID" := PlanningComponent."Dimension Set ID";
     END;
 
     [External]
@@ -1196,6 +1192,7 @@
 
       TESTFIELD("Item No.");
       Item.GET("Item No.");
+      OnBeforeAutoReserve(Item,Rec);
       IF Item.Reserve <> Item.Reserve::Always THEN
         EXIT;
 
@@ -1214,6 +1211,8 @@
             FIND;
           END;
       END;
+
+      OnAfterAutoReserve(Item,Rec);
     END;
 
     [External]
@@ -1331,66 +1330,19 @@
       SETRANGE("Prod. Order No.",OrderNo);
     END;
 
-    PROCEDURE "####Fashion#######"@5079204();
+    PROCEDURE SetFilterFromProdBOMLine@39(ProdBOMLine@1000 : Record 99000772);
     BEGIN
-    END;
-
-    PROCEDURE GetVariant_FN@5079200(VAR ProdLine_PT@5079201 : Record 5407);
-    VAR
-      ItemVariant_LT@5079200 : Record 5401;
-    BEGIN
-      // Fashion..
-      IF (ProdLine_PT."Ident Numbers Type" <> ProdLine_PT."Ident Numbers Type"::Default) THEN BEGIN
-        IF ProdLine_PT."Item No." <> '' THEN
-          IF (ProdLine_PT.Colour = '') OR (ProdLine_PT."Size Run" = '') OR (ProdLine_PT.Size = '') THEN BEGIN
-            IF ProdLine_PT."Variant Code" <> '' THEN
-              ProdLine_PT."Variant Code" := '';
-          END ELSE BEGIN
-            IF ProdLine_PT."Variant Code" <> '' THEN BEGIN
-              ItemVariant_LT.GET("Item No.",ProdLine_PT."Variant Code");
-              ProdLine_PT.TESTFIELD(Colour,ItemVariant_LT.Colour);
-              ProdLine_PT.TESTFIELD("Size Run",ItemVariant_LT."Size Run");
-              ProdLine_PT.TESTFIELD(Size,ItemVariant_LT.Size);
-            END ELSE BEGIN
-              ItemVariant_LT.SETRANGE("Item No.",ProdLine_PT."Item No.");
-              ItemVariant_LT.SETRANGE(Colour,ProdLine_PT.Colour);
-              ItemVariant_LT.SETRANGE("Size Run",ProdLine_PT."Size Run");
-              ItemVariant_LT.SETRANGE(Size,ProdLine_PT.Size);
-              ItemVariant_LT.FINDFIRST;
-              ProdLine_PT."Variant Code" := ItemVariant_LT.Code
-            END;
-          END;
-      END;
-      // ..Fashion
-    END;
-
-    PROCEDURE GetEANValues_FN@5079202(EANNo_P@5079200 : Code[20];VAR ProdLine_PT@5079201 : Record 5407);
-    VAR
-      EAN_LT@5079202 : Record 5079220;
-    BEGIN
-      // Fashion..
-      IF EAN_LT.GET(EANNo_P) THEN BEGIN
-        WITH ProdLine_PT DO BEGIN
-          "Item No." := EAN_LT."Item No.";
-          VALIDATE("Item No.");
-          "EAN-Code" := EANNo_P;
-          Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
-          "Size Run" := EAN_LT."Size Run";
-          Size := EAN_LT.Size     ;
-          "Unit Cost" := EAN_LT."Unit Cost (LCY)";
-          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-        END;
-        VALIDATE(Size);
-      END;
-      // ..Fashion
-    END;
-
-    LOCAL PROCEDURE GetItem_FN@5079201();
-    BEGIN
-      // Fashion..
-      IF Item."No." <> "Item No." THEN
-        Item.GET("Item No.");
-      // ..Fashion
+      SETRANGE("Item No.",ProdBOMLine."No.");
+      SETRANGE("Variant Code",ProdBOMLine."Variant Code");
+      SETRANGE("Routing Link Code",ProdBOMLine."Routing Link Code");
+      SETRANGE(Position,ProdBOMLine.Position);
+      SETRANGE("Position 2",ProdBOMLine."Position 2");
+      SETRANGE("Position 3",ProdBOMLine."Position 3");
+      SETRANGE(Length,ProdBOMLine.Length);
+      SETRANGE(Width,ProdBOMLine.Width);
+      SETRANGE(Weight,ProdBOMLine.Weight);
+      SETRANGE(Depth,ProdBOMLine.Depth);
+      SETRANGE("Unit of Measure Code",ProdBOMLine."Unit of Measure Code");
     END;
 
     LOCAL PROCEDURE IsLineRequiredForSingleDemand@27(ProdOrderLine@1001 : Record 5406;DemandLineNo@1002 : Integer) : Boolean;
@@ -1413,7 +1365,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ProdOrderComponent@1000 : Record 5407;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterAutoReserve@33(VAR Item@1000 : Record 27;VAR ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ProdOrderComponent@1000 : Record 5407;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 
@@ -1427,12 +1384,42 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterRoundExpectedQuantity@41(VAR ProdOrderComponent@1000 : Record 5407);
     BEGIN
-    {
-      Fashion
+    END;
 
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoReserve@34(VAR Item@1000 : Record 27;VAR ProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetNeededQtyAfterCalcCompQtyBase@37(VAR ProdOrderComp@1000 : Record 5407;VAR CompQtyBase@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetNeededQtyAfterCalcActConsumptionQty@38(VAR ProdOrderComp@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateCalculationFormulaOnAfterSetQuantity@43(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateExpectedQuantityOnAfterCalcActConsumptionQty@35(VAR ProdOrderComp@1000 : Record 5407;xProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateExpectedQtyBaseOnAfterCalcActConsumptionQty@36(VAR ProdOrderComp@1001 : Record 5407;xProdOrderComp@1000 : Record 5407);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH9.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=Moved to Elster extension, new table Elec. VAT Decl. Setup.;
     CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
                ENU=Electronic VAT Decl. Setup];
   }
@@ -37,6 +39,12 @@
     { 11  ;   ;HTTP Server URL 4   ;Text250       ;ExtendedDatatype=URL;
                                                    CaptionML=[DEU=HTTP-Server-URL 4;
                                                               ENU=HTTP Server URL 4] }
+    { 12  ;   ;Sales VAT Adv. Notif. Path;Text250 ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=USt.-Voranmeldungspfad;
+                                                              ENU=Sales VAT Adv. Notif. Path] }
+    { 13  ;   ;XML File Default Name;Text250      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Standardname der XML-Datei;
+                                                              ENU=XML File Default Name] }
   }
   KEYS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,9 +52,9 @@
                                                                     ENU=Not Considered,One Match,Multiple Matches,No Matches];
                                                    OptionString=Not Considered,One Match,Multiple Matches,No Matches }
     { 6   ;   ;Direct Debit Collect. Matched;Option;
-                                                   CaptionML=[DEU=Direct Debit Collect. Matched;
+                                                   CaptionML=[DEU=Übereinstimmende Lastschrift;
                                                               ENU=Direct Debit Collect. Matched];
-                                                   OptionCaptionML=[DEU=Not Considered,Yes,No;
+                                                   OptionCaptionML=[DEU=Nicht berücksichtigt,Ja,Nein;
                                                                     ENU=Not Considered,Yes,No];
                                                    OptionString=Not Considered,Yes,No }
     { 30  ;   ;Score               ;Integer       ;CaptionML=[DEU=Punktzahl;

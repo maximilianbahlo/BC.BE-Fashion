@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -132,6 +132,7 @@
       CostBudgetEntry@1008 : Record 1109;
       Window@1009 : Dialog;
 
+    [External]
     PROCEDURE InitializeRequest@1(FromEntryNo@1000 : Integer;ToEntryNo@1001 : Integer);
     BEGIN
       CostBudgetRegister2."No." := FromEntryNo;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     OnInit=VAR
              GraphMail@1000 : Codeunit 405;
            BEGIN
-             IsPhoneApp := ClientTypeManagement.IsPhoneClientType;
+             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
              GraphMailAvailable := GraphMail.HasConfiguration;
            END;
 
@@ -180,7 +180,7 @@
       SettingsDidWorkMsg@1002 : TextConst '@@@="%1=email address";DEU=Es funktioniert! Eine Test-E-Mail wurde an %1 gesendet.;ENU=It works! A test email has been sent to %1.';
       SMTPMail@1007 : Codeunit 400;
       MailManagement@1004 : Codeunit 9520;
-      ClientTypeManagement@1009 : Codeunit 4;
+      ClientTypeManagement@1009 : Codeunit 4030;
       EmailPassword@1003 : Text[250];
       EmailProvider@1005 : 'Office 365,Outlook,Gmail,Yahoo,Other Email Provider';
       IsPhoneApp@1008 : Boolean;

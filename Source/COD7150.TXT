@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,14 +84,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       ItemAnalysisView2@1002 : Record 7152;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion..
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable Item Analysis View" THEN
-        EXIT;
-      // .. Fashion
-
       ItemAnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         ItemAnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -176,10 +169,9 @@
       ItemAnalysisViewSource.SETRANGE(EntryNo,ItemAnalysisView."Last Entry No." + 1,LastValueEntryNo);
       IF ItemAnalysisView."Item Filter" <> '' THEN
         ItemAnalysisViewSource.SETFILTER(ItemNo,ItemAnalysisView."Item Filter");
-
       IF ItemAnalysisView."Location Filter" <> '' THEN
         ItemAnalysisViewSource.SETFILTER(LocationCode,ItemAnalysisView."Location Filter");
-
+      OnUpdateEntriesOnAfterSetFilters(ItemAnalysisView);
       ItemAnalysisViewSource.OPEN;
 
       WITH ItemAnalysisViewSource DO
@@ -572,6 +564,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateAll@6(Which@1001 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateEntriesOnAfterSetFilters@8(VAR ItemAnalysisView@1000 : Record 7152);
     BEGIN
     END;
 

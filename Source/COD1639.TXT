@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -557,6 +557,7 @@
       Sanitized := Regex.Replace(Sanitized,Restricted,'');
       Sanitized := Regex.Replace(Sanitized,'^\s*',''); // Trim white space
       Sanitized := Regex.Replace(Sanitized,'\s*$',''); // Trim white space
+      Sanitized := Regex.Replace(Sanitized,'[^\s]{51,}',''); // Remove words longer than 50 characters
 
       // The pluralization service only supports English
       PluralizationService := PluralizationService.CreateService(CultureInfo.CultureInfo('en'));

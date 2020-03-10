@@ -2,21 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikel - Fertigung möglich (Zeitachse);
                ENU=Item - Able to Make (Timeline)];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#Planning;
     OnInitReport=BEGIN
                    StartDate := WORKDATE;
                  END;
 
     PreviewMode=PrintLayout;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Montageverfügbarkeit;
+                             ENU=assembly availability];
   }
   DATASET
   {
@@ -234,6 +236,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Initialize@1(NewStartingDate@1000 : Date;NewDateInterval@1001 : Option;NewNoOfIntervals@1002 : Integer;NewShowDetails@1003 : Boolean);
     BEGIN
       StartDate := NewStartingDate;
@@ -242,12 +245,14 @@
       ShowDetails := NewShowDetails;
     END;
 
+    [External]
     PROCEDURE InitAsmOrder@5(NewAsmHeader@1000 : Record 900);
     BEGIN
       AsmHeader := NewAsmHeader;
       ShowBy := ShowBy::Assembly;
     END;
 
+    [External]
     PROCEDURE InitProdOrder@6(NewProdOrderLine@1000 : Record 5406);
     BEGIN
       ProdOrderLine := NewProdOrderLine;

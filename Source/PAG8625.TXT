@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,12 @@
     PageType=ListPart;
     OnOpenPage=VAR
                  ConfigPackage@1000 : Record 8623;
+                 ConfigPackageManagement@1001 : Codeunit 8611;
                BEGIN
                  SETFILTER("Company Filter (Source Table)",'%1',COMPANYNAME);
                  AditionalOptionsEnabled := ConfigPackage.WRITEPERMISSION;
+                 ConfigPackageManagement.RemoveRecordsWithObsoleteTableID(
+                   DATABASE::"Config. Package Table",FIELDNO("Table ID"));
                END;
 
     OnAfterGetRecord=BEGIN
@@ -171,8 +174,8 @@
                       Name=ExportToExcel;
                       CaptionML=[DEU=In Excel exportieren;
                                  ENU=Export to Excel];
-                      ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
-                                 ENU=Export the data in the package to Excel.];
+                      ToolTipML=[DEU=Exportiert die Daten der ausgewählten Tabellen im Paket nach Excel.;
+                                 ENU=Export the data from selected tables in the package to Excel.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=AditionalOptionsEnabled;
                       Image=ExportToExcel;
@@ -188,15 +191,18 @@
                       Name=ImportFromExcel;
                       CaptionML=[DEU=Aus Excel importieren;
                                  ENU=Import from Excel];
-                      ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
-                                 ENU=Begin the migration of legacy data.];
+                      ToolTipML=[DEU=Importiert Daten aus Excel in ausgewählte Tabellen im Paket.;
+                                 ENU=Import data from Excel to selected tables in the package.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=AditionalOptionsEnabled;
                       Image=ImportExcel;
                       OnAction=VAR
+                                 ConfigPackageTable@1001 : Record 8613;
                                  ConfigExcelExchange@1000 : Codeunit 8618;
                                BEGIN
-                                 ConfigExcelExchange.ImportExcelFromPackage;
+                                 CurrPage.SETSELECTIONFILTER(ConfigPackageTable);
+                                 ConfigExcelExchange.SetSelectedTables(ConfigPackageTable);
+                                 ConfigExcelExchange.ImportExcelFromSelectedPackage("Package Code");
                                END;
                                 }
     }
@@ -392,6 +398,12 @@
                            ENU=Specifies the ID of the user who has imported the package.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Imported by User ID" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Datensatz erst nach der Überprüfung eingefügt wird, dass er Schlüsselfelder und Nicht-Schlüsselfelder enthält. Falls Sie das Kontrollkästchen 'Verzögertes Einfügen' nicht auswählen, werden bei Datensätzen mit Fehlern in Nicht-Schlüsselfeldern möglicherweise leere Zeilen importiert.;
+                           ENU=Specifies that a record will only be inserted after validation that it contains key and non-key fields. If you do not select the Delayed Insert check box, then empty lines may be imported, for records with errors in non-key fields.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Delayed Insert" }
 
   }
   CODE

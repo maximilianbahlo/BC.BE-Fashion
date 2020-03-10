@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDE13.01;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,9 @@
     BEGIN
       VATReportHeader.CheckIfCanBeReleased(VATReportHeader);
 
+      ErrorMessage.SetContext(VATReportHeader);
+      ErrorMessage.ClearLog;
+
       IsValidated := FALSE;
       OnBeforeValidate(VATReportHeader,IsValidated);
       IF NOT IsValidated THEN BEGIN
@@ -34,7 +37,6 @@
           CODEUNIT.RUN(CODEUNIT::"VAT Report Validate",VATReportHeader);
       END;
 
-      ErrorMessage.SetContext(VATReportHeader.RECORDID);
       IF ErrorMessage.HasErrors(FALSE) THEN
         EXIT;
 

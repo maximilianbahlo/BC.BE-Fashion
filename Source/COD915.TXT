@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,8 +104,7 @@
       AsmLine.TESTFIELD(Type,AsmLine.Type::Item);
       AsmLine.TESTFIELD("No.");
       GetItem(AsmLine);
-      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
-      Item.OpenItemDetailsPage_FN(Item);  // Fashion
+      PAGE.RUNMODAL(PAGE::"Item Card",Item);
     END;
 
     LOCAL PROCEDURE GetItem@24(AsmLine@1000 : Record 901) : Boolean;

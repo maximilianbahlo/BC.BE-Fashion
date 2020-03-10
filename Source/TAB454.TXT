@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -145,10 +145,11 @@
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Record ID to Approve,Workflow Step Instance ID,Sequence No. }
     {    ;Table ID,Document Type,Document No.,Sequence No.,Record ID to Approve }
-    {    ;Approver ID,Status                       }
+    {    ;Approver ID,Status,Due Date,Date-Time Sent for Approval }
     {    ;Sender ID                                }
     {    ;Due Date                                 }
     {    ;Table ID,Record ID to Approve,Status,Workflow Step Instance ID,Sequence No. }
+    {    ;Table ID,Document Type,Document No.,Date-Time Sent for Approval }
   }
   FIELDGROUPS
   {
@@ -232,7 +233,7 @@
     END;
 
     [External]
-    PROCEDURE GetCustVendorDetails@6(VAR CustVendorNo@1002 : Code[20];VAR CustVendorName@1003 : Text[50]);
+    PROCEDURE GetCustVendorDetails@6(VAR CustVendorNo@1002 : Code[20];VAR CustVendorName@1003 : Text[100]);
     VAR
       PurchaseHeader@1000 : Record 38;
       SalesHeader@1001 : Record 36;

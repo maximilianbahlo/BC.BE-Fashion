@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     SourceTable=Table5092;
     PageType=Card;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verkaufschance;
+                                ENU=New,Process,Report,Opportunity];
     OnInit=BEGIN
              ContactNoEditable := TRUE;
              PriorityEditable := TRUE;
@@ -88,7 +90,7 @@
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 49      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Aktivit&ätenprotokollposten;
@@ -99,7 +101,9 @@
                       RunObject=Page 5076;
                       RunPageView=SORTING(Opportunity No.,Date);
                       RunPageLink=Opportunity No.=FIELD(No.);
-                      Image=InteractionLog }
+                      Promoted=Yes;
+                      Image=InteractionLog;
+                      PromotedCategory=Category4 }
       { 50      ;2   ;Action    ;
                       CaptionML=[DEU=Zurückgestellte &Aktivitäten;
                                  ENU=Postponed &Interactions];
@@ -112,7 +116,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostponedInteractions;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=A&ufgaben;
                                  ENU=T&asks];
@@ -123,7 +127,9 @@
                       RunPageView=SORTING(Opportunity No.);
                       RunPageLink=Opportunity No.=FIELD(No.),
                                   System To-do Type=FILTER(Organizer);
-                      Image=TaskList }
+                      Promoted=Yes;
+                      Image=TaskList;
+                      PromotedCategory=Category4 }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -133,14 +139,18 @@
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Opportunity),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 5       ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsangebot anzeigen;
                                  ENU=Show Sales Quote];
                       ToolTipML=[DEU=Zeigt das zugewiesene Verkaufsangebot an.;
                                  ENU=Show the assigned sales quote.];
                       ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
                       Image=Quote;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  SalesHeader@1001 : Record 36;
                                BEGIN
@@ -289,6 +299,7 @@
                                END;
                                 }
       { 32      ;2   ;Action    ;
+                      Name=CloseOpportunity;
                       CaptionML=[DEU=Schließen;
                                  ENU=Close];
                       ToolTipML=[DEU=Schließt alle Aktionen, die mit der Verkaufschance verknüpft sind.;
@@ -505,11 +516,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

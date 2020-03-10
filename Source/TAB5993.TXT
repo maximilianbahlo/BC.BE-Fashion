@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,11 +42,11 @@
     { 8   ;   ;Posting Group       ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+    { 13  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Einheit;
                                                               ENU=Unit of Measure] }
     { 15  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -244,11 +244,10 @@
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5902;   ;Service Item No.    ;Code20        ;TableRelation="Service Item".No.;
                                                    CaptionML=[DEU=Serviceartikelnr.;
                                                               ENU=Service Item No.] }
@@ -260,7 +259,7 @@
                                                               ENU=Service Item Line No.] }
     { 5905;   ;Service Item Serial No.;Code50     ;CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
-    { 5906;   ;Service Item Line Description;Text50;
+    { 5906;   ;Service Item Line Description;Text100;
                                                    CaptionML=[DEU=Beschreibung Serviceartikelzeile;
                                                               ENU=Service Item Line Description];
                                                    Editable=No }
@@ -452,6 +451,12 @@
     END;
 
     [External]
+    PROCEDURE ShowShortcutDimCode@27(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
+    BEGIN
+      DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
+    END;
+
+    [External]
     PROCEDURE GetCurrencyCode@6() : Code[10];
     VAR
       ServiceInvHeader@1000 : Record 5992;
@@ -510,9 +515,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

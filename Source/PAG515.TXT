@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -60,8 +60,8 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Bruttobedarf;
                            ENU=Gross Requirement];
-                ToolTipML=[DEU=Gibt die Summe des gesamten Bedarfs für den Artikel. Der Bruttobedarf setzt sich aus dem unabhängigen Bedarf (aus Verkaufsaufträgen, Serviceaufträgen, Umlagerungsaufträgen und Absatzplanungen) und dem abhängigen Bedarf (Fertigungsauftragskomponenten für geplante, fest geplante und freigegebene Fertigungsaufträge sowie Bestellvorschläge und Planungsvorschlagspositionen) zusammen.;
-                           ENU=Specifies the sum of the total demand for the item. The gross requirement consists of independent demand (which include sales orders, service orders, transfer orders, and production forecasts) and dependent demand, which include production order components for planned, firm planned, and released production orders and requisition and planning worksheets lines.];
+                ToolTipML=[DEU=Gibt die Summe des gesamten Bedarfs für den Artikel an. Der Bruttobedarf setzt sich aus dem unabhängigen Bedarf (aus Verkaufsaufträgen, Serviceaufträgen, Umlagerungsaufträgen und Bedarfsplanungen) und dem abhängigen Bedarf, darunter Fertigungsauftragskomponenten für geplante, fest geplante und freigegebene Fertigungsaufträge sowie Bestellvorschläge und Planungsvorschlagspositionen, zusammen.;
+                           ENU=Specifies the sum of the total demand for the item. The gross requirement consists of independent demand (which include sales orders, service orders, transfer orders, and demand forecasts) and dependent demand, which include production order components for planned, firm planned, and released production orders and requisition and planning worksheets lines.];
                 ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=GrossRequirement;
@@ -114,8 +114,8 @@
     { 28  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbarkeitssaldo;
                            ENU=Projected Available Balance];
-                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Absatzplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
-                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from production forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
+                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Bedarfsplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
+                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from demand forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
                 ApplicationArea=#Location;
                 DecimalPlaces=0:5;
                 SourceExpr=ProjAvailableBalance;

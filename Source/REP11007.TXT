@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -394,7 +394,7 @@
                SourceExpr=Note_according_to_the_regulations_of_data_protection_laws_CaptionLbl }
 
     { 1140154;1;Column  ;The_data_that_is_required_in_this_summary_notification_are_required_according_to_the____149_etc__German_Fiscal_Code__AO__and___18a_UStG__The_statement_of_phone_numbers_is_optional_Caption;
-               SourceExpr=The_data_that_is_required_in_this_summary_notification_are_required_according_to_the____149_etc__German_Fiscal_Code__AO__and_Lbl }
+               SourceExpr=The_data_that_is_required_in_this_summary_according_to_the_149_etc_German_Fiscal_Code_AO_and_Lbl }
 
     { 1140178;1;Column  ;Microsoft_Deutschland_GmbH___BfF___8__April_1998___S7427_a__ZU_23___SW_191Caption_Control1140178;
                SourceExpr=Microsoft_Deutschland_GmbH___BfF___8__April_1998___S7427_a__ZU_23___SW_191Caption_Control1140178Lbl }
@@ -406,7 +406,7 @@
                SourceExpr=cp____18_a_Par___1__S__5_UStG_CaptionLbl }
 
     { 1140016;1;Column  ;I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__Caption;
-               SourceExpr=I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthLbl }
+               SourceExpr=I_don_t_make_use_of_the_regularization_included_in_18a_Abs_1_Satz_2_I_will_submit_the_EU_Sales_List_on_a_monthLbl }
 
     { 1140018;1;Column  ;Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaption;
                SourceExpr=Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaptionLbl }
@@ -503,7 +503,7 @@
   }
   LABELS
   {
-    { 1170000004;The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption;
+    { 1170000004;The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly;
                                 CaptionML=[DEU=Partei, die eine vorsätzliche oder grob fahrlässige Pflichtverletzung gemäß ?18 a (UStG) begeht und keine, keine ordnungsgemäße oder keine vollständige Zusammenfassung bereitstellt oder diese falsch bereitstellt bzw. nicht rechtzeitig korrigiert.;
                                            ENU=The one who disregards his obligation according to ?18 a Sales VAT Laws (UStG) purposely or carelessly and so does not, does not correctly or does not completely provide a summary notification or does not provide resp. correct it in time, improperly.] }
     { 1170000005;The_administrative_offence_can_be_avenged_with_a_fine_up_to_five_thousand_Euro____26_a_UStGCaption;
@@ -518,7 +518,7 @@
       Cust@11140003 : Record 18;
       TempVATEntry@1140021 : TEMPORARY Record 254;
       FormatAddr@1140004 : Codeunit 365;
-      CompanyAddr@1140005 : ARRAY [8] OF Text[50];
+      CompanyAddr@1140005 : ARRAY [8] OF Text[100];
       SalesToCust@1140008 : Decimal;
       ErrorText@1140009 : Text[250];
       Year@1140011 : Integer;
@@ -589,11 +589,11 @@
       Name__Address__Phone_No_CaptionLbl@1146045 : TextConst 'DEU=Name, Adresse, Telefonnr.;ENU=Name, Address, Phone No.';
       Date__personal_Signature_of_EntrepreneurCaptionLbl@1143732 : TextConst 'DEU=Datum, persönliche Unterschrift des Unternehmers/der Unternehmerin;ENU=Date, personal Signature of Entrepreneur';
       Note_according_to_the_regulations_of_data_protection_laws_CaptionLbl@1143122 : TextConst 'DEU=Hinweis zu Datenschutzbestimmungen:;ENU=Note according to the regulations of data protection laws:';
-      The_data_that_is_required_in_this_summary_notification_are_required_according_to_the____149_etc__German_Fiscal_Code__AO__and_Lbl@1143030 : TextConst 'DEU=Die Pflicht zur Angabe der in dieser Zusammenfassung geforderten Daten \ergibt sich aus ?? 149 ff. der deutschen Abgabenordnung (AO) und\? 18a UStG.\Die Angabe von Telefonnummern ist optional.;ENU=The data that is required in this summary notification\are required according to the ?? 149 etc. German Fiscal Code (AO) and\? 18a UStG.\The statement of phone numbers is optional.';
+      The_data_that_is_required_in_this_summary_according_to_the_149_etc_German_Fiscal_Code_AO_and_Lbl@1143030 : TextConst 'DEU=Die Pflicht zur Angabe der in dieser Zusammenfassung geforderten Daten \ergibt sich aus ?? 149 ff. der deutschen Abgabenordnung (AO) und\? 18a UStG.\Die Angabe von Telefonnummern ist optional.;ENU=The data that is required in this summary notification\are required according to the ?? 149 etc. German Fiscal Code (AO) and\? 18a UStG.\The statement of phone numbers is optional.';
       Microsoft_Deutschland_GmbH___BfF___8__April_1998___S7427_a__ZU_23___SW_191Caption_Control1140178Lbl@1147250 : TextConst 'DEU=Microsoft Deutschland GmbH - BfF - 8. April 1998 - S7427 a- ZU 23 - SW/191;ENU=Microsoft Deutschland GmbH - BfF - 8. April 1998 - S7427 a- ZU 23 - SW/191';
       Please__specify_only_one_reporting_period_CaptionLbl@1144502 : TextConst 'DEU=(Bitte geben Sie nur einen Meldezeitraum an.;ENU=(Please, specify only one reporting period.';
       cp____18_a_Par___1__S__5_UStG_CaptionLbl@1149847 : TextConst 'DEU=(vgl. ? 18 a Par. (1) S. 5 UStG);ENU=(cp. ? 18 a Par. (1) S. 5 UStG)';
-      I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthLbl@1148688 : TextConst 'DEU=Ich verwende die Bestimmungen unter ? 18a Abs. 1 Satz 2 nicht. Zukünftig werde ich die EU-Verkaufsliste monatlich einreichen. Diese Ankündigung ist für mich bindend bis auf Widerruf, jedoch mindestens für einen Zeitraum von 12 Monaten.;ENU=I don''t  make use of the regularization included in ? 18a Abs. 1 Rate 2. In future I will submit the EU Sales List on a monthly base. This announcement is binding for me until the time of revokement, but for the duration of 12 months in minimum.';
+      I_don_t_make_use_of_the_regularization_included_in_18a_Abs_1_Satz_2_I_will_submit_the_EU_Sales_List_on_a_monthLbl@1148688 : TextConst 'DEU=Ich verwende die Bestimmungen unter ? 18a Abs. 1 Satz 2 nicht. Zukünftig werde ich die EU-Verkaufsliste monatlich einreichen. Diese Ankündigung ist für mich bindend bis auf Widerruf, jedoch mindestens für einen Zeitraum von 12 Monaten.;ENU=I don''t  make use of the regularization included in ? 18a Abs. 1 Rate 2. In future I will submit the EU Sales List on a monthly base. This announcement is binding for me until the time of revokement, but for the duration of 12 months in minimum.';
       Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaptionLbl@1143338 : TextConst 'DEU=Widerruf meiner Ankündigung gemäß ? 18a Abs. 1 UStG;ENU=Revokement of my announcement according to ? 18a Abs. 1 UStG';
 
     PROCEDURE ReportingPeriodText@1140008(ReportingPeriod@1140000 : Integer) : Text[30];
@@ -4056,7 +4056,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Parameters!The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption.Value</Value>
+                                      <Value>=Parameters!The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly.Value</Value>
                                       <Style>
                                         <FontSize>9pt</FontSize>
                                       </Style>
@@ -4973,14 +4973,14 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption">
+    <ReportParameter Name="The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption</Value>
+          <Value>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly</Value>
         </Values>
       </DefaultValue>
-      <Prompt>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption</Prompt>
+      <Prompt>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly</Prompt>
     </ReportParameter>
     <ReportParameter Name="The_administrative_offence_can_be_avenged_with_a_fine_up_to_five_thousand_Euro____26_a_UStGCaption">
       <DataType>String</DataType>
@@ -5000,7 +5000,7 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly_and_so_does_not_does_not_correctly_or_does_not_completely_provide_a_summary_notification_or_does_not_provide_resp__correct_it_in_time_actsCaption</ParameterName>
+          <ParameterName>The_one_who_disregards_his_obligation_according_to___18_a_Sales_VAT_Laws__UStG__purposely_or_carelessly</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>

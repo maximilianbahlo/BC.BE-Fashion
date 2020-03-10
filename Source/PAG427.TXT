@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN9.02,SAL;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,28 +29,6 @@
                       Promoted=Yes;
                       Image=Translation;
                       PromotedCategory=Process }
-      { 5157802 ;    ;ActionContainer;
-                      ActionContainerType=RelatedInformation }
-      { 5157803 ;1   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=New;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -85,12 +63,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Is COD" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="COD Bank Account" }
-
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
                            ENU=Specifies if the payment method is used for direct debit collection.];
@@ -116,7 +88,7 @@
                 SourceExpr="Bank Data Conversion Pmt. Type" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Zahlungsbedingung für die Fakturierungsanwendung verwendet wird.;
+                ToolTipML=[DEU=Gibt an, ob die Zahlungsbedingung für die Invoicing-App verwendet wird.;
                            ENU=Specifies whether or not payment term is used for Invoicing app.];
                 ApplicationArea=#Invoicing;
                 SourceExpr="Use for Invoicing" }
@@ -125,11 +97,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -139,19 +113,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-      Fashion SAL
-
-      BEDAV FL 01.04.16 Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
-    }
     END.
   }
 }

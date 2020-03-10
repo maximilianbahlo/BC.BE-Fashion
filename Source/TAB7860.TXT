@@ -2,13 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 2000000199=rimd;
+    ObsoleteState=Removed;
+    ObsoleteReason=This table is no longer used by any user.;
     CaptionML=[DEU=MS-PayPal Standard-Konto;
                ENU=MS- PayPal Standard Account];
   }
@@ -46,6 +48,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetTargetURL@10() : Text;
     VAR
       InStream@1000 : InStream;
@@ -60,6 +63,7 @@
       EXIT(TargetURL);
     END;
 
+    [External]
     PROCEDURE SetTargetURL@20(TargetURL@1000 : Text);
     VAR
       WebRequestHelper@1002 : Codeunit 1299;

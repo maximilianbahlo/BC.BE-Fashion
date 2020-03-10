@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -312,6 +312,7 @@
 
         PickQty := PickWkshLine."Qty. to Handle";
         PickQtyBase := PickWkshLine."Qty. to Handle (Base)";
+        OnAfterSetQuantityToPick(PickWkshLine,PickQty,PickQtyBase);
         IF (PickQty > 0) AND
            (PickWkshLine."Destination Type" = PickWkshLine."Destination Type"::Customer)
         THEN BEGIN
@@ -371,22 +372,27 @@
       UNTIL ((PickWhseActivHeader.NEXT = 0) OR (TempMaxNoOfSourceDoc = 0));
     END;
 
+    [External]
     PROCEDURE SetWkshPickLine@4(VAR PickWkshLine2@1000 : Record 7326);
     BEGIN
       PickWkshLine.COPYFILTERS(PickWkshLine2);
       LocationCode := PickWkshLine2."Location Code";
     END;
 
-    PROCEDURE GetResultMessage@2() : Boolean;
+    [External]
+    PROCEDURE GetResultMessage@2() ReturnValue : Boolean;
     BEGIN
       IF FirstPickNo <> '' THEN
         IF FirstPickNo = LastPickNo THEN
           MESSAGE(Text001,FirstPickNo)
         ELSE
           MESSAGE(Text002,FirstPickNo,LastPickNo);
-      EXIT(FirstPickNo <> '');
+      ReturnValue := FirstPickNo <> '';
+      OnAfterGetResultMessage(ReturnValue);
+      EXIT(ReturnValue);
     END;
 
+    [External]
     PROCEDURE InitializeReport@3(AssignedID2@1013 : Code[50];MaxNoOfLines2@1010 : Integer;MaxNoOfSourceDoc2@1009 : Integer;SortPick2@1007 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';PerDestination2@1006 : Boolean;PerItem2@1005 : Boolean;PerZone2@1004 : Boolean;PerBin2@1003 : Boolean;PerWhseDoc2@1002 : Boolean;PerDate2@1001 : Boolean;PrintPick2@1000 : Boolean;DoNotFillQtytoHandle2@1008 : Boolean;BreakbulkFilter2@1011 : Boolean);
     BEGIN
       AssignedID := AssignedID2;
@@ -405,7 +411,14 @@
     END;
 
     LOCAL PROCEDURE CheckPickActivity@5();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckPickActivity(IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF FirstPickNo = '' THEN
         ERROR(NothingToHandleErr,CreatePick.GetCannotBeHandledReason);
     END;
@@ -460,6 +473,21 @@
         PickWkshLineFilter.COPYFILTER("Due Date",PickWkshLine."Due Date");
         CreateTempLine;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetResultMessage@11(VAR ReturnValue@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetQuantityToPick@8(VAR WhseWorksheetLine@1000 : Record 7326;VAR PickQty@1001 : Decimal;VAR PickQtyBase@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckPickActivity@12(VAR IsHandled@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

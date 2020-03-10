@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,20 @@
     { 5   ;   ;Threshold Remaining Amount;Decimal ;CaptionML=[DEU=Schwellenwert Restbetrag;
                                                               ENU=Threshold Remaining Amount];
                                                    MinValue=0 }
-    { 6   ;   ;Additional Fee Amount;Decimal      ;CaptionML=[DEU=Betrag zusätzliche Gebühr;
+    { 6   ;   ;Additional Fee Amount;Decimal      ;OnValidate=VAR
+                                                                ReminderLevel@1000 : Record 293;
+                                                              BEGIN
+                                                                IF "Currency Code" = '' THEN BEGIN
+                                                                  ReminderLevel.GET("Reminder Terms Code","Reminder Level No.");
+                                                                  IF "Charge Per Line" THEN
+                                                                    ReminderLevel.VALIDATE("Add. Fee per Line Amount (LCY)","Additional Fee Amount")
+                                                                  ELSE
+                                                                    ReminderLevel.VALIDATE("Additional Fee (LCY)","Additional Fee Amount");
+                                                                  ReminderLevel.MODIFY(TRUE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Betrag zusätzliche Gebühr;
                                                               ENU=Additional Fee Amount];
                                                    MinValue=0 }
     { 7   ;   ;Additional Fee %    ;Decimal       ;CaptionML=[DEU=Zusätzliche Gebühr in %;
@@ -129,6 +142,7 @@
       EXIT(AdditionalFee);
     END;
 
+    [External]
     PROCEDURE GetAdditionalFeeFromSetup@5(ReminderLevel@1001 : Record 293;RemAmount@1002 : Decimal;CurrencyCode@1003 : Code[10];ChargePerLine@1004 : Boolean;AddFeeCalcType@1000 : Option;PostingDate@1008 : Date) : Decimal;
     VAR
       AdditionalFeeSetup@1010 : Record 1050;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,23 @@
     UsageCategory=Lists;
     CardPageID=User Task Card;
     RefreshOnActivate=Yes;
+    OnOpenPage=VAR
+                 ShouldOpenToViewPendingTasks@1000 : Boolean;
+               BEGIN
+                 IF EVALUATE(ShouldOpenToViewPendingTasks,GETFILTER(ShouldShowPendingTasks)) AND ShouldOpenToViewPendingTasks THEN
+                   SetPageToShowMyPendingUserTasks;
+               END;
+
+    OnFindRecord=BEGIN
+                   FilterUserTasks;
+                   EXIT(FIND(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   FilterUserTasks;
+                   EXIT(NEXT(Steps));
+                 END;
+
     OnAfterGetRecord=BEGIN
                        StyleTxt := SetStyle;
                      END;
@@ -31,6 +48,18 @@
       { 8       ;    ;ActionContainer;
                       Name=UserTaskListActions;
                       ActionContainerType=NewDocumentItems }
+      { 19      ;1   ;Action    ;
+                      CaptionML=[DEU=Benutzeraufgabengruppen;
+                                 ENU=User Task Groups];
+                      ToolTipML=[DEU=Fügen Sie Benutzergruppen hinzu, denen Sie Benutzeraufgaben in diesem Unternehmen zuweisen können, oder ändern Sie sie.;
+                                 ENU=Add or modify groups of users that you can assign user tasks to in this company.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1177;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
       { 14      ;1   ;Action    ;
                       Name=Mark Complete;
                       CaptionML=[DEU=Als abgeschlossen markieren;
@@ -121,6 +150,14 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Assigned To User Name" }
 
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Benutzeraufgabengruppe;
+                           ENU=User Task Group];
+                ToolTipML=[DEU=Gibt die Gruppe an, wenn die Aufgabe einer Personengruppe zugewiesen wurde.;
+                           ENU=Specifies the group if the task has been assigned to a group of people.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Task Group Assigned To" }
+
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Aufgabe erstellt wurde.;
                            ENU=Specifies when the task was created.];
@@ -160,18 +197,10 @@
   CODE
   {
     VAR
+      UserTaskManagement@1003 : Codeunit 1174;
+      DueDateFilterOptions@1004 : 'NONE,TODAY,THIS_WEEK';
       StyleTxt@1000 : Text;
-
-    PROCEDURE SetFiltersForUserTasksCue@1();
-    VAR
-      OriginalFilterGroup@1000 : Integer;
-    BEGIN
-      OriginalFilterGroup := FILTERGROUP;
-      FILTERGROUP(25);
-      SETFILTER("Percent Complete",'<>100');
-      SETRANGE("Assigned To",USERSECURITYID);
-      FILTERGROUP(OriginalFilterGroup);
-    END;
+      IsShowingMyPendingTasks@1002 : Boolean;
 
     LOCAL PROCEDURE RunReportOrPageLink@2();
     VAR
@@ -191,6 +220,19 @@
     BEGIN
       SetCompleted;
       MODIFY;
+    END;
+
+    LOCAL PROCEDURE FilterUserTasks@5();
+    BEGIN
+      IF IsShowingMyPendingTasks THEN
+        UserTaskManagement.SetFiltersToShowMyUserTasks(Rec,DueDateFilterOptions::NONE);
+    END;
+
+    [External]
+    PROCEDURE SetPageToShowMyPendingUserTasks@3();
+    BEGIN
+      // This functions sets up this page to show pending tasks assigned to current user
+      IsShowingMyPendingTasks := TRUE;
     END;
 
     BEGIN

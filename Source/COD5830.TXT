@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -990,7 +990,7 @@
       EXIT(CheckItemInRange(AvailCalcOverview));
     END;
 
-    LOCAL PROCEDURE InsertEntry@1034(VAR AvailabilityCalcOverview@1000 : Record 5830;NewType@1001 : Integer;NewDate@1002 : Date;NewLocation@1003 : Code[10];NewVariantCode@1004 : Code[10];NewQuantityBase@1005 : Decimal;NewReservQtyBase@1012 : Decimal;NewSourceType@1006 : Integer;NewSourceOrderStatus@1007 : Integer;NewSourceID@1008 : Code[20];NewDescription@1009 : Text[50];NewDemandType@1010 : Option);
+    LOCAL PROCEDURE InsertEntry@1034(VAR AvailabilityCalcOverview@1000 : Record 5830;NewType@1001 : Integer;NewDate@1002 : Date;NewLocation@1003 : Code[10];NewVariantCode@1004 : Code[10];NewQuantityBase@1005 : Decimal;NewReservQtyBase@1012 : Decimal;NewSourceType@1006 : Integer;NewSourceOrderStatus@1007 : Integer;NewSourceID@1008 : Code[20];NewDescription@1009 : Text[100];NewDemandType@1010 : Option);
     VAR
       CopyOfItem@1011 : Record 27;
     BEGIN
@@ -1039,7 +1039,7 @@
               "Inventory Running Total" := Quantity;
               "Running Total" := Quantity;
             END;
-          Type::"As of Date",Type::Inventory:
+          Type::"As of Date":
             BEGIN
               "Attached to Entry No." := "Entry No.";
               Level := 1;

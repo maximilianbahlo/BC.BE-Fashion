@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,8 +84,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Wiederherstellen;
                                  ENU=&Restore];
-                      ToolTipML=[DEU=Erstellt den gebuchten Beleg aus dem Archiv neu.;
-                                 ENU=Recreate the posted document that it was archived from.];
+                      ToolTipML=[DEU=Überträgt die Inhalte dieser archivierten Version in das ursprüngliche Dokument. Dies ist nur möglich, wenn das Original nicht gebucht oder gelöscht wurde.;
+                                 ENU="Transfer the contents of this archived version to the original document. This is only possible if the original is not posted or deleted. "];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Restore;
@@ -197,10 +197,6 @@
                            ENU=Specifies the name of the contact person at the customer's main address.];
                 ApplicationArea=#Suite;
                 SourceExpr="Sell-to Contact" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Deleted manually";
-                Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
@@ -378,9 +374,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Payment Terms Code" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die zugehörige Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the related sales invoice must be paid.];
@@ -404,9 +397,6 @@
                            ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#Suite;
                 SourceExpr="Payment Method Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
@@ -514,9 +504,6 @@
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 82  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
@@ -644,11 +631,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -109,6 +109,7 @@
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Location;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=PreviousRecord;
                       PromotedCategory=Process;
                       PromotedOnly=Yes;

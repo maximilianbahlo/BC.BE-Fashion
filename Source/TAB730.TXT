@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,28 +26,58 @@
                                                    OptionCaptionML=[DEU=" ,Verk. an,Rech. an";
                                                                     ENU=" ,Sell-to,Bill-to"];
                                                    OptionString=[ ,Sell-to,Bill-to] }
-    { 3   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 3   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 4   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
     { 5   ;   ;City                ;Text30        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code".City
                                                                  ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Country/Region Code));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                O365SalesInitialSetup@1001 : Record 2110;
+                                                                CountryRegionCode@1000 : Code[10];
+                                                              BEGIN
+                                                                IF O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized" THEN BEGIN
+                                                                  CountryRegionCode := "Country/Region Code";
+                                                                  PostCode.ValidateCity(City,"Post Code",County,CountryRegionCode,FALSE);
+                                                                  EXIT;
+                                                                END;
+
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
     { 6   ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 7   ;   ;Post Code           ;Code20        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code"
                                                                  ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Country/Region Code));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                O365SalesInitialSetup@1001 : Record 2110;
+                                                                CountryRegionCode@1000 : Code[10];
+                                                              BEGIN
+                                                                IF O365SalesInitialSetup.GET AND O365SalesInitialSetup."Is initialized" THEN BEGIN
+                                                                  CountryRegionCode := "Country/Region Code";
+                                                                  PostCode.ValidatePostCode(City,"Post Code",County,CountryRegionCode,FALSE);
+                                                                  EXIT;
+                                                                END;
+
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -71,11 +101,18 @@
       DevMsgNotTemporaryErr@1001 : TextConst 'DEU=Diese Funktion kann nur verwendet werden, wenn es sich um einen temporären Datensatz handelt.;ENU=This function can only be used when the record is temporary.';
       FormatAddress@1002 : Codeunit 365;
 
+    [External]
     PROCEDURE ToString@5() FullAddress : Text;
     VAR
-      AddressArray@1001 : ARRAY [8] OF Text[90];
+      AddressArray@1001 : ARRAY [8] OF Text[100];
       AddressPosition@1000 : Integer;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeToString(Rec,FullAddress,IsHandled);
+      IF IsHandled THEN
+        EXIT(FullAddress);
+
       FormatAddress.FormatAddr(AddressArray,'','','',Address,"Address 2",City,"Post Code",County,"Country/Region Code");
       FOR AddressPosition := 1 TO 8 DO BEGIN
         AddressArray[AddressPosition] := DELCHR(AddressArray[AddressPosition],'<',', ');
@@ -88,6 +125,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyFromCustomer@2(Customer@1000 : Record 18);
     BEGIN
       INIT;
@@ -101,6 +139,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CopyFromCompanyInformation@6(CompanyInformation@1000 : Record 79);
     BEGIN
       INIT;
@@ -114,6 +153,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeaderSellTo@7(SalesHeader@1000 : Record 36);
     BEGIN
       INIT;
@@ -128,6 +168,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesInvoiceHeaderSellTo@11(SalesInvoiceHeader@1000 : Record 112);
     BEGIN
       INIT;
@@ -142,6 +183,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE SaveToRecord@1();
     VAR
       RecID@1001 : RecordID;
@@ -203,6 +245,11 @@
       SalesHeader.VALIDATE("Sell-to Post Code","Post Code");
       SalesHeader.VALIDATE("Sell-to County",County);
       SalesHeader.MODIFY(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToString@9(VAR StandardAddress@1000 : Record 730;VAR FullAddress@1001 : Text;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

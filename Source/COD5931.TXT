@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,8 @@
 
     [External]
     PROCEDURE AddResSkill@3(VAR ResSkill@1000 : Record 5956);
+    VAR
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       WITH ResSkill DO
         IF (Type = Type::"Service Item Group") OR
@@ -60,10 +62,10 @@
             IF NOT SkipValidationDialog THEN
               CASE Type OF
                 Type::"Service Item Group":
-                  IF NOT CONFIRM(Text000,TRUE) THEN
+                  IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                     EXIT;
                 Type::Item:
-                  IF NOT CONFIRM(Text001,TRUE) THEN
+                  IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                     EXIT;
               END;
             AddResSkillWithUpdate(ResSkill);
@@ -441,6 +443,7 @@
       ServItem@1002 : Record 5940;
       Item@1001 : Record 27;
       ResSkill@1000 : Record 5956;
+      ConfirmManagement@1010 : Codeunit 27;
       SrcTypeText@1005 : Text[30];
       DestTypeText@1004 : Text[30];
     BEGIN
@@ -462,7 +465,7 @@
               SrcTypeText := ServItem.TABLECAPTION;
           END;
 
-          EXIT(CONFIRM(Text002,TRUE,DestTypeText,DestCode,SrcTypeText,SrcCode));
+          EXIT(ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,DestTypeText,DestCode,SrcTypeText,SrcCode),TRUE));
         END;
       END;
     END;
@@ -492,6 +495,7 @@
       ExistingResSkill@1001 : Record 5956;
       ExistingResSkill2@1004 : Record 5956;
       ServiceItem@1003 : Record 5940;
+      ConfirmManagement@1005 : Codeunit 27;
       Update@1002 : Boolean;
     BEGIN
       WITH ExistingResSkill DO BEGIN
@@ -499,7 +503,7 @@
         SETRANGE("Source Type","Source Type"::Item);
         SETRANGE("Source Code",ItemNo);
         IF FIND('-') THEN
-          Update := CONFIRM(Text004,TRUE)
+          Update := ConfirmManagement.ConfirmProcess(Text004,TRUE)
         ELSE
           Update := TRUE;
 
@@ -532,6 +536,7 @@
     VAR
       ExistingResSkill@1003 : Record 5956;
       ExistingResSkill2@1000 : Record 5956;
+      ConfirmManagement@1004 : Codeunit 27;
       Update@1002 : Boolean;
     BEGIN
       WITH ExistingResSkill DO BEGIN
@@ -539,7 +544,7 @@
         SETRANGE("Source Type","Source Type"::"Service Item Group");
         SETRANGE("Source Code",ServItemGrCode);
         IF FIND('-') THEN
-          Update := CONFIRM(Text003,TRUE)
+          Update := ConfirmManagement.ConfirmProcess(Text003,TRUE)
         ELSE
           Update := TRUE;
 
@@ -574,6 +579,7 @@
     VAR
       Item@1014 : Record 27;
       ExistingResSkill@1008 : Record 5956;
+      ConfirmManagement@1010 : Codeunit 27;
       SelectedOption@1007 : Integer;
       RemoveWithUpdate@1012 : Boolean;
       AssignWithUpdate@1011 : Boolean;
@@ -618,7 +624,7 @@
                     ResSkillCodesItemExist := FINDFIRST;
                   END;
               IF ResSkillCodesItemExist THEN
-                AssignWithUpdate := CONFIRM(Text028,TRUE);
+                AssignWithUpdate := ConfirmManagement.ConfirmProcess(Text028,TRUE);
             END;
             IF Item.GET(DestCode) AND AssignWithUpdate THEN
               IF Item."Service Item Group" <> '' THEN
@@ -872,6 +878,7 @@
       ServItem@1006 : Record 5940;
       Item@1005 : Record 27;
       ResSkill@1004 : Record 5956;
+      ConfirmManagement@1010 : Codeunit 27;
       SrcTypeText@1009 : Text[30];
       DestTypeText@1008 : Text[30];
     BEGIN
@@ -890,7 +897,7 @@
             SrcTypeText := ServItem.TABLECAPTION;
         END;
 
-        EXIT(CONFIRM(Text002,TRUE,DestTypeText,DestCode,SrcTypeText,SrcCode));
+        EXIT(ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,DestTypeText,DestCode,SrcTypeText,SrcCode),TRUE));
       END;
     END;
 

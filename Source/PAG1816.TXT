@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -110,28 +110,10 @@
                                      ENU=Do you want to create a new job from an existing job?] }
 
     { 21  ;4   ;Field     ;
-                Name=YesCheckbox;
-                CaptionML=[DEU=Ja;
-                           ENU=Yes];
+                Name=FromExistingJob;
                 ApplicationArea=#Jobs;
-                SourceExpr=FromExistingJobYes;
-                OnValidate=BEGIN
-                             IF FromExistingJobYes THEN
-                               FromExistingJobNo := FALSE;
-                           END;
-                            }
-
-    { 22  ;4   ;Field     ;
-                Name=NoCheckbox;
-                CaptionML=[DEU=Nein;
-                           ENU=No];
-                ApplicationArea=#Jobs;
-                SourceExpr=FromExistingJobNo;
-                OnValidate=BEGIN
-                             IF FromExistingJobNo THEN
-                               FromExistingJobYes := FALSE;
-                           END;
-                            }
+                SourceExpr=FromExistingJob;
+                CaptionClass=FORMAT(FromExistingJob) }
 
     { 19  ;1   ;Group     ;
                 Visible=CreationStepVisible;
@@ -200,7 +182,7 @@
       MediaRepositoryDone@1041 : Record 9400;
       MediaResourcesStandard@1002 : Record 2000000182;
       MediaResourcesDone@1001 : Record 2000000182;
-      ClientTypeManagement@1003 : Codeunit 4;
+      ClientTypeManagement@1003 : Codeunit 4030;
       Step@1012 : 'Start,Creation,Finish';
       TopBannerVisible@1042 : Boolean;
       FirstStepVisible@1000 : Boolean;
@@ -209,21 +191,12 @@
       FinishActionEnabled@1009 : Boolean;
       BackActionEnabled@1013 : Boolean;
       NextActionEnabled@1014 : Boolean;
-      FromExistingJobYes@1022 : Boolean;
-      FromExistingJobNo@1021 : Boolean;
-      SelectYesNoMsg@1025 : TextConst 'DEU=Geben Sie an, ob Sie das neue Projekt auf Grundlage eines vorhandenen Projekts erstellen möchten, um fortzufahren.;ENU=To continue, specify if you want to create the new job based on an existing job.';
+      FromExistingJob@1022 : Boolean;
       SelectJobNumberMsg@1026 : TextConst 'DEU=Geben Sie die Nummer des Projekts an, das Sie kopieren möchten, um fortzufahren.;ENU=To continue, specify the job number that you want to copy.';
       SelectCustomerNumberMsg@1027 : TextConst 'DEU=Geben Sie den Debitor für das neue Projekt an, um fortzufahren.;ENU=To continue, specify the customer of the new job.';
 
     LOCAL PROCEDURE EnableControls@2();
     BEGIN
-      IF Step = Step::Creation THEN
-        IF (NOT FromExistingJobNo) AND (NOT FromExistingJobYes) THEN BEGIN
-          MESSAGE(SelectYesNoMsg);
-          Step := Step - 1;
-          EXIT;
-        END;
-
       IF Step = Step::Finish THEN BEGIN
         IF "No." = '' THEN BEGIN
           MESSAGE(SelectJobNumberMsg);
@@ -271,8 +244,7 @@
       FirstStepVisible := TRUE;
       FinishActionEnabled := FALSE;
       BackActionEnabled := FALSE;
-      FromExistingJobYes := TRUE;
-      FromExistingJobNo := FALSE;
+      FromExistingJob := TRUE;
     END;
 
     LOCAL PROCEDURE ShowCreationStep@33();
@@ -286,7 +258,7 @@
         COMMIT;
       END;
 
-      IF FromExistingJobNo THEN
+      IF NOT FromExistingJob THEN
         FinishAction;
     END;
 

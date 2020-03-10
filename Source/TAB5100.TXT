@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,14 +15,14 @@
   {
     { 1   ;   ;Key                 ;Integer       ;CaptionML=[DEU=Schlüssel;
                                                               ENU=Key] }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Number              ;Text30        ;CaptionML=[DEU=Nummer;
                                                               ENU=Number] }
     { 4   ;   ;Contact No.         ;Code20        ;TableRelation=Contact;
                                                    CaptionML=[DEU=Kontaktnr.;
                                                               ENU=Contact No.] }
-    { 5   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 5   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE CreateEvaluationData@1();
     VAR
       Company@1003 : Record 2000000006;
       Field@1000 : Record 2000000041;
       DataSensitivity@1002 : Record 2000000159;
+      TableMetadata@1004 : Record 2000000136;
       DataClassEvalDataCountry@1001 : Codeunit 1752;
     BEGIN
       IF NOT Company.GET(COMPANYNAME) THEN
@@ -32,6 +34,7 @@
           Field.DataClassification::CustomerContent,
           Field.DataClassification::EndUserIdentifiableInformation,
           Field.DataClassification::EndUserPseudonymousIdentifiers));
+      Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
       IF Field.FINDSET THEN
         REPEAT
           DataSensitivity."Company Name" := COMPANYNAME;
@@ -65,6 +68,14 @@
           DataSensitivity."Data Classification"::EndUserIdentifiableInformation,
           DataSensitivity."Data Classification"::EndUserPseudonymousIdentifiers));
       DataSensitivity.MODIFYALL("Data Sensitivity",DataSensitivity."Data Sensitivity"::Personal);
+
+      TableMetadata.SETRANGE(ObsoleteState,TableMetadata.ObsoleteState::Removed);
+      IF TableMetadata.FINDSET THEN
+        REPEAT
+          DataSensitivity.RESET;
+          DataSensitivity.SETRANGE("Table No",TableMetadata.ID);
+          DataSensitivity.DELETEALL;
+        UNTIL TableMetadata.NEXT = 0;
     END;
 
     LOCAL PROCEDURE ClassifyTablesPart1@234();
@@ -79,6 +90,8 @@
       ClassifyPurchInvEntityAggregate;
       ClassifySalesInvoiceEntityAggregate;
       ClassifySalesOrderEntityBuffer;
+      ClassifySalesQuoteEntityBuffer;
+      ClassifySalesCrMemoEntityBuffer;
       ClassifyWarehouseEntry;
       ClassifyWarehouseJournalLine;
       ClassifyWarehouseEmployee;
@@ -299,6 +312,7 @@
       ClassifyManufacturingUserTemplate;
       ClassifyVendorBankAccount;
       ClassifyApiWebhookSubscripitonFields;
+      ClassifySupportInformation;
     END;
 
     LOCAL PROCEDURE ClassifyTablesToNormalPart1@232();
@@ -328,6 +342,7 @@
       SetTableFieldsToNormal(DATABASE::"Document Sending Profile");
       SetTableFieldsToNormal(DATABASE::"Electronic Document Format");
       SetTableFieldsToNormal(DATABASE::"Report Selections");
+      SetTableFieldsToNormal(DATABASE::"Report Selection Warehouse");
       SetTableFieldsToNormal(DATABASE::"Company Information");
       SetTableFieldsToNormal(DATABASE::"Gen. Journal Template");
       SetTableFieldsToNormal(DATABASE::"Item Journal Template");
@@ -1028,6 +1043,20 @@
       SetTableFieldsToNormal(DATABASE::"Analysis Column");
       SetTableFieldsToNormal(DATABASE::"Item Budget Name");
       SetTableFieldsToNormal(DATABASE::"Item Analysis View");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Order Header");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Order Line");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Record Header");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Record Line");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Phys. Invt. Order Hdr");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Phys. Invt. Order Line");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Phys. Invt. Record Hdr");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Phys. Invt. Record Line");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Comment Line");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Phys. Invt. Tracking");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Tracking");
+      SetTableFieldsToNormal(DATABASE::"Exp. Phys. Invt. Tracking");
+      SetTableFieldsToNormal(DATABASE::"Pstd. Exp. Phys. Invt. Track");
+      SetTableFieldsToNormal(DATABASE::"Phys. Invt. Count Buffer");
     END;
 
     LOCAL PROCEDURE ClassifyTablesToNormalPart8@251();
@@ -1086,9 +1115,6 @@
       SetTableFieldsToNormal(DATABASE::"MS-QBO Synchronization Error");
       SetTableFieldsToNormal(DATABASE::"MS-QBO Start Sync. Service");
       SetTableFieldsToNormal(DATABASE::"MS-QBO Failed Syncs");
-      SetTableFieldsToNormal(DATABASE::"MS- PayPal Standard Account");
-      SetTableFieldsToNormal(DATABASE::"MS- PayPal Standard Template");
-      SetTableFieldsToNormal(DATABASE::"MS- PayPal Transaction");
       SetTableFieldsToNormal(DATABASE::"MS-QBD Setup");
       SetTableFieldsToNormal(DATABASE::"Dimensions Field Map");
       SetTableFieldsToNormal(DATABASE::"Record Set Definition");
@@ -1252,6 +1278,8 @@
       SetTableFieldsToNormal(DATABASE::"Job WIP G/L Entry");
       SetTableFieldsToNormal(DATABASE::"Job Entry No.");
       SetTableFieldsToNormal(DATABASE::"User Task");
+      SetTableFieldsToNormal(DATABASE::"User Task Group");
+      SetTableFieldsToNormal(DATABASE::"User Task Group Member");
       SetTableFieldsToNormal(DATABASE::"Credit Trans Re-export History");
       SetTableFieldsToNormal(DATABASE::"Positive Pay Entry");
       SetTableFieldsToNormal(DATABASE::"Bank Data Conv. Service Setup");
@@ -1313,7 +1341,7 @@
       SetTableFieldsToNormal(DATABASE::"User Login");
       SetTableFieldsToNormal(DATABASE::"Calendar Entry");
       SetTableFieldsToNormal(DATABASE::"Calendar Absence Entry");
-      SetTableFieldsToNormal(DATABASE::"Production Matrix BOM Entry");
+      SetTableFieldsToNormal(DATABASE::"Production Matrix  BOM Entry");
       SetTableFieldsToNormal(DATABASE::"Order Tracking Entry");
       SetTableFieldsToNormal(DATABASE::"Action Message Entry");
       SetTableFieldsToNormal(DATABASE::"Production Forecast Entry");
@@ -1323,8 +1351,16 @@
       SetTableFieldsToNormal(DATABASE::"Data Privacy Entities");
       SetTableFieldsToNormal(DATABASE::"Email Attachment");
       SetTableFieldsToNormal(DATABASE::"Data Class. Notif. Setup");
+      SetTableFieldsToNormal(DATABASE::"Isolated Certificate");
+      SetTableFieldsToNormal(DATABASE::"No. Series Tenant");
+      SetTableFieldsToNormal(DATABASE::"OAuth 2.0 Setup");
+      SetTableFieldsToNormal(DATABASE::"Item Picture Buffer");
+      SetTableFieldsToNormal(DATABASE::"SWIFT Code");
+      SetTableFieldsToNormal(DATABASE::"Trial Balance Cache Info");
+      SetTableFieldsToNormal(DATABASE::"Trial Balance Cache");
     END;
 
+    [External]
     PROCEDURE SetTableFieldsToNormal@231(TableNo@1001 : Integer);
     VAR
       DataClassificationMgt@1000 : Codeunit 1750;
@@ -1454,6 +1490,36 @@
     BEGIN
       TableNo := DATABASE::"Purch. Inv. Entity Aggregate";
       SetTableFieldsToNormal(TableNo);
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Document Type"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Your Reference"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Payment Terms Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Due Date"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Shipment Method Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Vendor Posting Group"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Prices Including VAT"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Purchaser Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Order No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Recalculate Invoice Disc."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO(Amount));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Amount Including VAT"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Vendor Invoice No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Vendor Name"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Address"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Address 2"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from City"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Contact"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Post Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from County"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Document Date"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Vendor Ledger Entry No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Invoice Discount Amount"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Contact No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Total Tax Amount"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO(Status));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO(Posted));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Discount Applied Before Tax"));
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Post Code"));
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Contact"));
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from City"));
@@ -1461,6 +1527,26 @@
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Address"));
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Vendor Name"));
       SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from County"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Buy-from Vendor No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Currency Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Vendor No."));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Name"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Address"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Address 2"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to City"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Contact"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Post Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to County"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Pay-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Name"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Address"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Address 2"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to City"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Contact"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Post Code"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to County"));
+      SetFieldToPersonal(TableNo,DummyPurchInvEntityAggregate.FIELDNO("Ship-to Country/Region Code"));
     END;
 
     LOCAL PROCEDURE ClassifySalesInvoiceEntityAggregate@13();
@@ -1470,6 +1556,46 @@
     BEGIN
       TableNo := DATABASE::"Sales Invoice Entity Aggregate";
       SetTableFieldsToNormal(TableNo);
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Document Type"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Your Reference"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Posting Date"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Payment Terms Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Due Date"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Shipment Method Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Customer Posting Group"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Currency Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Prices Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Salesperson Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Order No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Recalculate Invoice Disc."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO(Amount));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Amount Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("VAT Registration No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Customer Name"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to City"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to County"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Document Date"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("External Document No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Tax Area Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Tax Liable"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("VAT Bus. Posting Group"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Invoice Discount Calculation"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Invoice Discount Value"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO(IsTest));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Cust. Ledger Entry No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Invoice Discount Amount"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Contact No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Total Tax Amount"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO(Status));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO(Posted));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Subtotal Amount"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Discount Applied Before Tax"));
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Post Code"));
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Contact"));
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to City"));
@@ -1480,6 +1606,27 @@
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Contact Graph Id"));
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Tax Area Code"));
       SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to County"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to Phone No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Sell-to E-Mail"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Name"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to City"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to County"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Bill-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Name"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to City"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to County"));
+      SetFieldToPersonal(TableNo,DummySalesInvoiceEntityAggregate.FIELDNO("Ship-to Country/Region Code"));
     END;
 
     LOCAL PROCEDURE ClassifyWarehouseEntry@14();
@@ -5207,6 +5354,21 @@
       SetFieldToPersonal(TableNo,DummyUserSetup.FIELDNO("User ID"));
     END;
 
+    LOCAL PROCEDURE ClassifySupportInformation@57();
+    VAR
+      DummySupportContactInformation@1001 : Record 9165;
+      TableNo@1000 : Integer;
+    BEGIN
+      TableNo := DATABASE::"Support Contact Information";
+      SetTableFieldsToNormal(TableNo);
+
+      WITH DummySupportContactInformation DO BEGIN
+        SetFieldToPersonal(TableNo,FIELDNO(Name));
+        SetFieldToPersonal(TableNo,FIELDNO(Email));
+        SetFieldToPersonal(TableNo,FIELDNO(URL));
+      END;
+    END;
+
     LOCAL PROCEDURE ClassifyFALedgerEntry@205();
     VAR
       DummyFALedgerEntry@1000 : Record 5601;
@@ -5864,8 +6026,179 @@
     BEGIN
       TableNo := DATABASE::"Sales Order Entity Buffer";
       SetTableFieldsToNormal(TableNo);
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Customer No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Payment Terms Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Customer Posting Group"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Currency Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Prices Including VAT"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Salesperson Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Recalculate Invoice Disc."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO(Amount));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Amount Including VAT"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Customer Name"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Address"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Address 2"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to City"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Contact"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Post Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to County"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Document Date"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("External Document No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Cust. Ledger Entry No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Invoice Discount Amount"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-To Contact No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Shipping Advice"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Completely Shipped"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Requested Delivery Date"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Total Tax Amount"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO(Status));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Discount Applied Before Tax"));
       SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to Phone No."));
       SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Sell-to E-Mail"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Customer No."));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Name"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Address"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Address 2"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to City"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Contact"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Post Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to County"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Bill-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Name"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Address"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Address 2"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to City"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Contact"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Post Code"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to County"));
+      SetFieldToPersonal(TableNo,SalesOrderEntityBuffer.FIELDNO("Ship-to Country/Region Code"));
+    END;
+
+    LOCAL PROCEDURE ClassifySalesQuoteEntityBuffer@230();
+    VAR
+      DummySalesQuoteEntityBuffer@1000 : Record 5505;
+      TableNo@1002 : Integer;
+    BEGIN
+      TableNo := DATABASE::"Sales Quote Entity Buffer";
+      SetTableFieldsToNormal(TableNo);
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Document Type"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Your Reference"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Posting Date"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Payment Terms Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Due Date"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Shipment Method Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Customer Posting Group"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Currency Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Prices Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Salesperson Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO(Amount));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Amount Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("VAT Registration No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Customer Name"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to City"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to County"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Document Date"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("External Document No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Tax Area Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Tax Liable"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("VAT Bus. Posting Group"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Invoice Discount Calculation"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Invoice Discount Value"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Quote Valid Until Date"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Quote Sent to Customer"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Quote Accepted"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Quote Accepted Date"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Cust. Ledger Entry No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Invoice Discount Amount"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Contact No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Total Tax Amount"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO(Status));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO(Posted));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Subtotal Amount"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Discount Applied Before Tax"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to Phone No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Sell-to E-Mail"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Name"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to City"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to County"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Bill-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Name"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to City"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to County"));
+      SetFieldToPersonal(TableNo,DummySalesQuoteEntityBuffer.FIELDNO("Ship-to Country/Region Code"));
+    END;
+
+    LOCAL PROCEDURE ClassifySalesCrMemoEntityBuffer@233();
+    VAR
+      DummySalesCrMemoEntityBuffer@1000 : Record 5507;
+      TableNo@1002 : Integer;
+    BEGIN
+      TableNo := DATABASE::"Sales Cr. Memo Entity Buffer";
+      SetTableFieldsToNormal(TableNo);
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Payment Terms Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Due Date"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Customer Posting Group"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Currency Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Prices Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Salesperson Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Applies-to Doc. Type"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Applies-to Doc. No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Recalculate Invoice Disc."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO(Amount));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Amount Including VAT"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Customer Name"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to City"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to County"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Country/Region Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Document Date"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("External Document No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Cust. Ledger Entry No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Invoice Discount Amount"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Contact No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Shipping Advice"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Completely Shipped"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Requested Delivery Date"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Total Tax Amount"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO(Status));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO(Posted));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Discount Applied Before Tax"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to Phone No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Sell-to E-Mail"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Customer No."));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Name"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Address"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Address 2"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to City"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Contact"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Post Code"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to County"));
+      SetFieldToPersonal(TableNo,DummySalesCrMemoEntityBuffer.FIELDNO("Bill-to Country/Region Code"));
     END;
 
     LOCAL PROCEDURE ClassifyVendorBankAccount@229();

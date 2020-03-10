@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       NextCostEntryNo@1027 : Integer;
       NextCostBudgetEntryNo@1028 : Integer;
 
+    [External]
     PROCEDURE RunWithCheck@7(VAR CostJnlLine2@1000 : Record 1101);
     BEGIN
       CostJnlLine.COPY(CostJnlLine2);
@@ -222,7 +223,9 @@
         CostEntry."Batch Name" := "Journal Batch Name";
         CostEntry."Allocation Description" := "Allocation Description";
         CostEntry."Allocation ID" := "Allocation ID";
+        OnBeforeCostEntryInsert(CostEntry,CostJnlLine);
         CostEntry.INSERT;
+        OnAfterCostEntryInsert(CostEntry,CostJnlLine);
       END;
       TotalCredit := TotalCredit + CostEntry."Credit Amount";
       TotalDebit := TotalDebit + CostEntry."Debit Amount";
@@ -279,6 +282,16 @@
           AddCurrency.TESTFIELD("Residual Gains Account");
           AddCurrency.TESTFIELD("Residual Losses Account");
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCostEntryInsert@12(VAR CostEntry@1000 : Record 1104;CostJournalLine@1001 : Record 1101);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCostEntryInsert@10(VAR CostEntry@1000 : Record 1104;CostJournalLine@1001 : Record 1101);
+    BEGIN
     END;
 
     BEGIN

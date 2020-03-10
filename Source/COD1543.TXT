@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -203,6 +203,7 @@
       Reject(WorkflowWebhookEntry);
     END;
 
+    [External]
     PROCEDURE SendWebhookNotificaton@17(WorkflowStepInstance@1002 : Record 1504);
     VAR
       WorkflowWebhookNotification@1001 : Codeunit 1545;
@@ -354,6 +355,7 @@
       EXIT(WorkflowWebhookEntry.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindWorkflowWebhookEntryByRecordIdAndResponse@15(VAR WorkflowWebhookEntry@1002 : Record 467;RecordId@1000 : RecordID;ResponseStatus@1001 : Option) : Boolean;
     BEGIN
       WorkflowWebhookEntry.SETRANGE("Record ID",RecordId);
@@ -362,6 +364,7 @@
       EXIT(WorkflowWebhookEntry.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindAndCancel@18(RecordId@1000 : RecordID);
     VAR
       WorkflowWebhookEntry@1002 : Record 467;
@@ -374,6 +377,7 @@
         Cancel(WorkflowWebhookEntry);
     END;
 
+    [External]
     PROCEDURE DeleteWorkflowWebhookEntries@27(RecordId@1000 : RecordID);
     VAR
       WorkflowWebhookEntry@1002 : Record 467;
@@ -390,6 +394,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RenameRecord@19(OldRecordId@1000 : RecordID;NewRecordId@1001 : RecordID);
     VAR
       WorkflowWebhookEntry@1002 : Record 467;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -504,7 +504,7 @@
     VAR
       O365SalesAttachmentMgt@1006 : Codeunit 2112;
       O365SalesInvoiceMgmt@1023 : Codeunit 2310;
-      CustomerName@1000 : Text[50];
+      CustomerName@1000 : Text[100];
       CustomerEmail@1004 : Text[80];
       WorkDescription@1002 : Text;
       FullAddress@1016 : Text;
@@ -524,6 +524,7 @@
       InvoiceWasDeletedErr@1008 : TextConst 'DEU=Die Rechnung wurde gelöscht.;ENU=The invoice was deleted.';
       DocumentDatePastMsg@1010 : TextConst 'DEU=Rechnungsdatum liegt in der Vergangenheit.;ENU=Invoice date is in the past.';
 
+    [External]
     PROCEDURE SuppressExitPrompt@5();
     BEGIN
       ForceExit := TRUE;

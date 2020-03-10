@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00,NAVDACH7.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
                                                               ENU=No.];
                                                    NotBlank=Yes;
                                                    Numeric=Yes }
-    { 2   ;   ;Description         ;Text200       ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Supplementary Units ;Boolean       ;CaptionML=[DEU=Besondere Maßeinheit;
                                                               ENU=Supplementary Units] }

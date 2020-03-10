@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
     DataCaptionExpr=Description;
     SourceTableView=SORTING(Description);
     PageType=List;
+    CardPageID=BC O365 Item Card;
     RefreshOnActivate=Yes;
     OnInit=VAR
              O365SalesInitialSetup@6115 : Record 2110;
@@ -47,19 +48,6 @@
                       RunObject=Page 2317;
                       RunPageOnRec=Yes;
                       Visible=FALSE }
-      { 9       ;1   ;Action    ;
-                      Name=_NEW_TEMP_;
-                      CaptionML=[DEU=Neu;
-                                 ENU=New];
-                      ToolTipML=[DEU=Einen neuen Preis erstellen.;
-                                 ENU=Create a new price.];
-                      ApplicationArea=#Basic,#Suite,#Invoicing;
-                      RunObject=Page 2317;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewItem;
-                      PromotedOnly=Yes;
-                      RunPageMode=Create }
     }
   }
   CONTROLS
@@ -108,6 +96,8 @@
                 QuickEntry=FALSE }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the unit in which the item is held in inventory. The base unit of measure also serves as the conversion basis for alternate units of measure.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Base Unit of Measure";
                 Visible=FALSE;
@@ -138,7 +128,7 @@
   CODE
   {
     VAR
-      VATProductPostingGroupDescription@1027 : Text[50];
+      VATProductPostingGroupDescription@1027 : Text[100];
       IsUsingVAT@6115 : Boolean;
       UnitOfMeasureDescription@1004 : Text[10];
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,18 +31,14 @@
 
     PreviewMode=PrintLayout;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Zahlungsfälligkeitsdatum,Auftragsstatus;
+                             ENU=payment due,order status];
   }
   DATASET
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
                DataItemTableView=SORTING(Customer Posting Group);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 PeriodBeginBalance,PeriodDebitAmt,PeriodCreditAmt,YTDBeginBalance,
-                                 YTDDebitAmt,YTDCreditAmt,YTDTotal);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CalcAmounts(
                                     PeriodStartDate,PeriodEndDate,

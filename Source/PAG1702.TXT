@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -117,17 +117,37 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Calc. Method" }
 
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wann die Berechnung von Abgrenzungsbeträgen beginnt.;
-                           ENU=Specifies when to start calculating deferral amounts.];
-                ApplicationArea=#Suite;
-                SourceExpr="Start Date" }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, für wie viele Buchhaltungsperioden die Gesamtbeträge abgegrenzt werden.;
                            ENU=Specifies how many accounting periods the total amounts will be deferred to.];
                 ApplicationArea=#Suite;
                 SourceExpr="No. of Periods" }
+
+    { 11  ;2   ;Field     ;
+                Name=PostingDate;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Herkunftsbelegs an.;
+                           ENU=Specifies the posting date of the source document.];
+                ApplicationArea=#Suite;
+                SourceExpr=PostingDate;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Name=StartDateCalcMethod;
+                CaptionML=[DEU=Startdatum Berechnungsmethode;
+                           ENU=Start Date Calc. Method];
+                ToolTipML=[DEU=Gibt die Methode zum Berechnen des Startdatums an, das zum Berechnen der Abgrenzungsbeträge verwendet wird.;
+                           ENU=Specifies the method used to calculate the start date that is used for calculating deferral amounts.];
+                ApplicationArea=#Suite;
+                SourceExpr=StartDateCalcMethod;
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Berechnung von Abgrenzungsbeträgen beginnt.;
+                           ENU=Specifies when to start calculating deferral amounts.];
+                ApplicationArea=#Suite;
+                SourceExpr="Start Date" }
 
     { 7   ;1   ;Part      ;
                 Name=DeferralSheduleSubform;
@@ -153,7 +173,9 @@
       DisplayDocumentType@1010 : Integer;
       DisplayDocumentNo@1009 : Code[20];
       DisplayLineNo@1008 : Integer;
-      PostingDateErr@1001 : TextConst 'DEU=Sie müssen ein Buchungsdatum angeben, das vor dem Startdatum liegt.;ENU=You cannot specify a posting date that is earlier than the start date.';
+      PostingDateErr@1001 : TextConst 'DEU=Sie können kein Buchungsdatum angeben, das dem Startdatum nicht entspricht.;ENU=You cannot specify a posting date that is not equal to the start date.';
+      PostingDate@1003 : Date;
+      StartDateCalcMethod@1004 : Text;
 
     [External]
     PROCEDURE SetParameter@1(DeferralDocType@1001 : Integer;GenJnlTemplateName@1006 : Code[10];GenJnlBatchName@1005 : Code[10];DocumentType@1003 : Integer;DocumentNo@1002 : Code[20];LineNo@1004 : Integer);
@@ -173,8 +195,33 @@
 
     [External]
     PROCEDURE InitForm@3();
+    VAR
+      DeferralTemplate@1000 : Record 1700;
+      GenJournalLine@1001 : Record 81;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1003 : Record 36;
     BEGIN
       GET(DisplayDeferralDocType,DisplayGenJnlTemplateName,DisplayGenJnlBatchName,DisplayDocumentType,DisplayDocumentNo,DisplayLineNo);
+
+      DeferralTemplate.GET("Deferral Code");
+      StartDateCalcMethod := FORMAT(DeferralTemplate."Start Date");
+      CASE DisplayDeferralDocType OF
+        "Deferral Doc. Type"::"G/L":
+          BEGIN
+            GenJournalLine.GET(DisplayGenJnlTemplateName,DisplayGenJnlBatchName,DisplayLineNo);
+            PostingDate := GenJournalLine."Posting Date";
+          END;
+        "Deferral Doc. Type"::Sales:
+          BEGIN
+            SalesHeader.GET(DisplayDocumentType,DisplayDocumentNo);
+            PostingDate := SalesHeader."Posting Date";
+          END;
+        "Deferral Doc. Type"::Purchase:
+          BEGIN
+            PurchaseHeader.GET(DisplayDocumentType,DisplayDocumentNo);
+            PostingDate := PurchaseHeader."Posting Date";
+          END;
+      END;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -203,6 +203,7 @@
       TotalInvtQty@1008 : Decimal;
       Text003@1000 : TextConst 'DEU=Der kleinste zulässige Wert ist 1D.;ENU=The minimum permitted value is 1D.';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPeriodStartDate@1001 : Date;NewPeriodLength@1000 : DateFormula);
     BEGIN
       PeriodStartDate[5] := NewPeriodStartDate;

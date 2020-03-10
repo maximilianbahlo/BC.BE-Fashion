@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,18 @@
     PROCEDURE CopyFromInStream@6(VAR InStream@1000 : InStream);
     BEGIN
       COPYSTREAM(DotNetMemoryStream,InStream)
+    END;
+
+    [External]
+    PROCEDURE GetDotNetStream@10(VAR DotNet_Stream@1000 : Codeunit 3034);
+    BEGIN
+      DotNet_Stream.SetStream(DotNetMemoryStream);
+    END;
+
+    [External]
+    PROCEDURE SetPosition@11(NewPosition@1000 : Integer);
+    BEGIN
+      DotNetMemoryStream.Position := NewPosition;
     END;
 
     PROCEDURE GetMemoryStream@4(VAR DotNetMemoryStream2@1000 : DotNet "'mscorlib'.System.IO.MemoryStream");

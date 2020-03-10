@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
                       RunPageView=SORTING(Item No.,Open,Variant Code);
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code);
+                      PromotedIsBig=Yes;
                       Image=CustomerLedger }
       { 6       ;2   ;ActionGroup;
                       Name=<Action8>;
@@ -105,6 +106,7 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Planning;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -357,7 +359,10 @@
               IF ReservEntry2.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive) THEN
                 CASE ReservEntry2."Source Type" OF
                   DATABASE::"Item Ledger Entry":
-                    "Planning Status" := "Planning Status"::Inventory;
+                    BEGIN
+                      "Planning Status" := "Planning Status"::Inventory;
+                      "Expected Delivery Date" := SalesLine."Shipment Date";
+                    END;
                   DATABASE::"Requisition Line":
                     BEGIN
                       ReqLine.GET(
@@ -483,12 +488,23 @@
     [External]
     PROCEDURE CreateProdOrder@8();
     VAR
-      CreateOrderForm@1000 : Page 99000884;
+      CreateOrderFromSales@1000 : Page 99000884;
+      ShowCreateOrderForm@1002 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      IF CreateOrderForm.RUNMODAL <> ACTION::Yes THEN
+      ShowCreateOrderForm := TRUE;
+      IsHandled := FALSE;
+      OnBeforeCreateProdOrder(Rec,NewStatus,NewOrderType,ShowCreateOrderForm,IsHandled);
+      IF IsHandled THEN
         EXIT;
 
-      CreateOrderForm.ReturnPostingInfo(NewStatus,NewOrderType);
+      IF ShowCreateOrderForm THEN BEGIN
+        IF CreateOrderFromSales.RUNMODAL <> ACTION::Yes THEN
+          EXIT;
+
+        CreateOrderFromSales.ReturnPostingInfo(NewStatus,NewOrderType);
+        CLEAR(CreateOrderFromSales);
+      END;
 
       IF NOT CreateOrders THEN
         MESSAGE(Text001);
@@ -498,6 +514,11 @@
       BuildForm;
 
       CurrPage.UPDATE(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateProdOrder@10(VAR SalesPlanningLine@1000 : Record 99000800;NewStatus@1002 : 'Simulated,Planned,Firm Planned,Released,Finished';NewOrderType@1001 : 'ItemOrder,ProjectOrder';VAR ShowCreateOrderForm@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ErrorsImportingPackageErr@1000 : TextConst '@@@="%1 = No. of errors, %2 = Package Code";DEU=%1 Fehler beim Importieren des Pakets %2.;ENU=%1 errors occurred when importing %2 package.';
       PathIsTooLongErr@1002 : TextConst '@@@="%1 = Max no. of characters";DEU=Der Pfad darf maximal %1 Zeichen lang sein.;ENU=The path cannot be longer than %1 characters.';
 
+    [Internal]
     PROCEDURE ImportAndApplyRapidStartPackage@1(PackageFileLocation@1000 : Text);
     VAR
       TempConfigSetup@1001 : TEMPORARY Record 8627;
@@ -27,6 +28,7 @@
       ApplyRapidStartPackage(TempConfigSetup);
     END;
 
+    [Internal]
     PROCEDURE ImportRapidStartPackage@2(PackageFileLocation@1000 : Text;VAR TempConfigSetup@1001 : TEMPORARY Record 8627);
     VAR
       DecompressedFileName@1003 : Text;

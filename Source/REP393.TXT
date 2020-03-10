@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,14 +24,16 @@
                   ShowPostingDateWarning := FALSE;
                 END;
 
-    OnPostReport=BEGIN
+    OnPostReport=VAR
+                   ConfirmManagement@1000 : Codeunit 27;
+                 BEGIN
                    COMMIT;
                    IF NOT VendorLedgEntryTemp.ISEMPTY THEN
-                     IF CONFIRM(Text024) THEN
+                     IF ConfirmManagement.ConfirmProcessUI(Text024,TRUE) THEN
                        PAGE.RUNMODAL(0,VendorLedgEntryTemp);
 
                    IF NOT TempErrorMessage.ISEMPTY THEN
-                     IF CONFIRM(ReviewNotSuggestedLinesQst) THEN
+                     IF ConfirmManagement.ConfirmProcessUI(ReviewNotSuggestedLinesQst,TRUE) THEN
                        TempErrorMessage.ShowErrorMessages(FALSE);
                  END;
 
@@ -40,9 +42,11 @@
   {
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
-               DataItemTableView=SORTING(No.)
+               DataItemTableView=SORTING(Blocked)
                                  WHERE(Blocked=FILTER(=' '));
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                IF LastDueDateToPayReq = 0D THEN
                                  ERROR(Text000);
                                IF (PostingDate = 0D) AND (NOT UseDueDateAsPostingDate) THEN
@@ -68,7 +72,7 @@
                                  ERROR(Text017,GenJnlLine2.FIELDCAPTION("Bank Payment Type"),FORMAT(GenJnlLine2."Bank Payment Type"::"Manual Check"));
 
                                IF UsePaymentDisc AND (LastDueDateToPayReq < WORKDATE) THEN
-                                 IF NOT CONFIRM(Text003,FALSE,WORKDATE) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text003,WORKDATE),TRUE) THEN
                                    ERROR(Text005);
 
                                Vend2.COPYFILTERS(Vendor);
@@ -84,7 +88,7 @@
                                SelectedDim.SETRANGE("User ID",USERID);
                                SelectedDim.SETRANGE("Object Type",3);
                                SelectedDim.SETRANGE("Object ID",REPORT::"Suggest Vendor Payments");
-                               SummarizePerDim := SelectedDim.FIND('-') AND SummarizePerVend;
+                               SummarizePerDim := (NOT SelectedDim.ISEMPTY) AND SummarizePerVend;
 
                                NextEntryNo := 1;
                              END;
@@ -111,7 +115,7 @@
                                   COPYFILTERS(Vend2);
                                   SETCURRENTKEY(Priority);
                                   SETRANGE(Priority,0);
-                                  IF FIND('-') THEN
+                                  IF FINDSET THEN
                                     REPEAT
                                       CLEAR(VendorBalance);
                                       CALCFIELDS("Balance (LCY)");
@@ -130,7 +134,7 @@
                                   RESET;
                                   COPYFILTERS(Vend2);
                                   Window2.OPEN(Text007);
-                                  IF FIND('-') THEN
+                                  IF FINDSET THEN
                                     REPEAT
                                       CLEAR(VendorBalance);
                                       CALCFIELDS("Balance (LCY)");
@@ -146,7 +150,7 @@
                                     UNTIL (NEXT = 0) OR StopPayments;
                                   Window2.CLOSE;
                                 END ELSE
-                                  IF FIND('-') THEN
+                                  IF FINDSET THEN
                                     REPEAT
                                       ClearNegative;
                                     UNTIL NEXT = 0;
@@ -557,7 +561,7 @@
       StartingDocumentNoErr@1012 : TextConst 'DEU=Start von Belegnr.;ENU=Starting Document No.';
       CheckOtherJournalBatches@1014 : Boolean;
       ReviewNotSuggestedLinesQst@1050 : TextConst 'DEU=Es sind Zahlungen in anderen Buch.-Blattnamen vorhanden, die hier nicht vorgeschlagen werden. Dadurch werden doppelte Zahlungen vermieden. Um sie dieser Stapelverarbeitung hinzuzufügen, entfernen Sie die Zahlung aus dem anderen Stapel, und wiederholen Sie die Zahlungsvorschläge.\\Möchten Sie die Zahlungen aus den anderen Buch.-Blattnamen jetzt überprüfen?;ENU=There are payments in other journal batches that are not suggested here. This helps avoid duplicate payments. To add them to this batch, remove the payment from the other batch, and then suggest payments again.\\Do you want to review the payments from the other journal batches now?';
-      NotSuggestedPaymentInfoTxt@1061 : TextConst '@@@=There are payments in Journal Template Name PAYMENT, Journal Batch Name GENERAL, Applies-to Doc. No. 101321;DEU=Es sind Zahlungen in %1 %2, %3 %4, %5 %6 vorhanden.;ENU=There are payments in %1 %2, %3 %4, %5 %6';
+      NotSuggestedPaymentInfoTxt@1061 : TextConst '@@@=There are payments in Journal Template Name PAYMENT, Journal Batch Name GENERAL, Applies-to Doc. No. 101321;DEU=Es sind Zahlungen in %1 %2, %3 %4, %5 %6 vorhanden;ENU=There are payments in %1 %2, %3 %4, %5 %6';
 
     [External]
     PROCEDURE SetGenJnlLine@1(NewGenJnlLine@1000 : Record 81);
@@ -576,6 +580,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(LastPmtDate@1000 : Date;FindPmtDisc@1001 : Boolean;NewAvailableAmount@1002 : Decimal;NewSkipExportedPayments@1009 : Boolean;NewPostingDate@1003 : Date;NewStartDocNo@1004 : Code[20];NewSummarizePerVend@1005 : Boolean;BalAccType@1006 : 'G/L Account,Customer,Vendor,Bank Account';BalAccNo@1007 : Code[20];BankPmtType@1008 : Option);
     BEGIN
       LastDueDateToPayReq := LastPmtDate;
@@ -611,7 +616,7 @@
       VendLedgEntry.SETFILTER("Global Dimension 1 Code",Vendor.GETFILTER("Global Dimension 1 Filter"));
       VendLedgEntry.SETFILTER("Global Dimension 2 Code",Vendor.GETFILTER("Global Dimension 2 Filter"));
 
-      IF VendLedgEntry.FIND('-') THEN
+      IF VendLedgEntry.FINDSET THEN
         REPEAT
           SaveAmount;
           IF VendLedgEntry."Accepted Pmt. Disc. Tolerance" OR
@@ -680,7 +685,7 @@
       PayableVendLedgEntry.SETRANGE("Vendor No.",Vendor."No.");
       PayableVendLedgEntry.SETRANGE(Future,Future);
 
-      IF PayableVendLedgEntry.FIND('-') THEN BEGIN
+      IF PayableVendLedgEntry.FINDSET THEN BEGIN
         REPEAT
           IF PayableVendLedgEntry."Currency Code" <> PrevCurrency THEN BEGIN
             IF CurrencyBalance > 0 THEN
@@ -945,7 +950,7 @@
           IF BankAcc."Currency Code" <> '' THEN BEGIN
             TmpPayableVendLedgEntry2.RESET;
             TmpPayableVendLedgEntry2.DELETEALL;
-            IF TmpPayableVendLedgEntry.FIND('-') THEN
+            IF TmpPayableVendLedgEntry.FINDSET THEN
               REPEAT
                 TmpPayableVendLedgEntry2 := TmpPayableVendLedgEntry;
                 TmpPayableVendLedgEntry2.INSERT;
@@ -1081,13 +1086,10 @@
       IF SummarizePerDim THEN BEGIN
         DimBuf.RESET;
         DimBuf.DELETEALL;
-        IF SelectedDim.FIND('-') THEN
+        IF SelectedDim.FINDSET THEN
           REPEAT
-            IF DimSetEntry.GET(
-                 VendLedgEntry."Dimension Set ID",SelectedDim."Dimension Code")
-            THEN
-              InsertDimBuf(DimBuf,DATABASE::"Dimension Buffer",0,DimSetEntry."Dimension Code",
-                DimSetEntry."Dimension Value Code");
+            IF DimSetEntry.GET(VendLedgEntry."Dimension Set ID",SelectedDim."Dimension Code") THEN
+              InsertDimBuf(DimBuf,DATABASE::"Dimension Buffer",0,DimSetEntry."Dimension Code",DimSetEntry."Dimension Value Code");
           UNTIL SelectedDim.NEXT = 0;
         EntryNo := DimBufMgt.FindDimensions(DimBuf);
         IF EntryNo = 0 THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -413,8 +413,8 @@
       DoneActionEnabled@1017 : Boolean;
       UserNameAvailable@1013 : Boolean;
       UserName@1035 : Text;
-      CustomerName@1005 : Text[50];
-      ItemDescription@1007 : Text[50];
+      CustomerName@1005 : Text[100];
+      ItemDescription@1007 : Text[100];
       FullAddress@1025 : Text;
       ItemPrice@1000 : Decimal;
       ItemBaseUnitOfMeasure@1004 : Code[10];
@@ -426,11 +426,13 @@
       CustNoNameErr@1031 : TextConst 'DEU=Geben Sie einen Debitornamen ein, damit Sie die erste Rechnung erstellen können.;ENU=Enter a customer name to create your first invoice for them.';
       CustomerEmail@1006 : Text[80];
 
+    [External]
     PROCEDURE HasCompleted@9() : Boolean;
     BEGIN
       EXIT(Step = Step::Finish);
     END;
 
+    [External]
     PROCEDURE GetInvoiceNo@15() : Code[20];
     BEGIN
       EXIT(SalesHeader."No.");
@@ -564,7 +566,7 @@
           ImagesVisible := MediaResourcesFirstInvFirst."Media Reference".HASVALUE;
     END;
 
-    LOCAL PROCEDURE CreateCustomer@13(CustomerName@1002 : Text[50]);
+    LOCAL PROCEDURE CreateCustomer@13(CustomerName@1002 : Text[100]);
     VAR
       Customer2@1003 : Record 18;
       MiniCustomerTemplate@1000 : Record 1300;

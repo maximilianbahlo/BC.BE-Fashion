@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -135,9 +135,9 @@
     VAR
       PurchasesPayablesSetup@1003 : Record 312;
       DefaultDebitAccNo@1001 : Code[20];
-      DefaultDebitAccName@1002 : Text[50];
+      DefaultDebitAccName@1002 : Text[100];
       DefaultCreditAccNo@1004 : Code[20];
-      DefaultCreditAccName@1000 : Text[50];
+      DefaultCreditAccName@1000 : Text[100];
 
     LOCAL PROCEDURE UpdateDefaultGLAccounts@1();
     VAR

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,8 +34,9 @@
                            "Fin. Charge Memo Amounts (LCY)","Cr. Memo Amounts (LCY)","Payments (LCY)",
                            "Reminder Amounts (LCY)","Refunds (LCY)","Other Amounts (LCY)");
                          CustSalesLCY[i] := "Sales (LCY)";
-                         CustProfit[i] := "Profit (LCY)" + CostCalcMgt.NonInvtblCostAmt(Rec);
-                         AdjmtCostLCY[i] := CustSalesLCY[i] - CustProfit[i] + CostCalcMgt.CalcCustActualCostLCY(Rec);
+                         CustProfit[i] := "Profit (LCY)";
+                         AdjmtCostLCY[i] :=
+                           CustSalesLCY[i] - CustProfit[i] + CostCalcMgt.CalcCustActualCostLCY(Rec) + CostCalcMgt.NonInvtblCostAmt(Rec);
                          AdjCustProfit[i] := CustProfit[i] + AdjmtCostLCY[i];
 
                          IF "Sales (LCY)" <> 0 THEN BEGIN
@@ -205,6 +206,7 @@
                 AutoFormatType=1 }
 
     { 104 ;4   ;Field     ;
+                Name=ThisPeriodOriginalCostLCY;
                 CaptionML=[DEU=Urspr.-Einstandsbeträge (MW);
                            ENU=Original Costs (LCY)];
                 ToolTipML=[DEU=Gibt die ursprünglichen Einstandsbeträge an, die bei der ursprünglichen Buchung mit dem Verkauf verknüpft waren.;
@@ -214,6 +216,7 @@
                 AutoFormatType=1 }
 
     { 29  ;4   ;Field     ;
+                Name=ThisPeriodOriginalProfitLCY;
                 CaptionML=[DEU=DB ursprünglich (MW);
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
@@ -232,6 +235,7 @@
                 SourceExpr=ProfitPct[1] }
 
     { 89  ;4   ;Field     ;
+                Name=ThisPeriodAdjustedCostLCY;
                 CaptionML=[DEU=Lagerwerte reguliert (MW);
                            ENU=Adjusted Costs (LCY)];
                 ToolTipML=[DEU=Gibt die Kosten an, die aufgrund von Änderungen der Einkaufspreise der Waren reguliert wurden.;
@@ -241,6 +245,7 @@
                 AutoFormatType=1 }
 
     { 97  ;4   ;Field     ;
+                Name=ThisPeriodAdjustedProfitLCY;
                 CaptionML=[DEU=DB reguliert (MW);
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
@@ -259,6 +264,7 @@
                 SourceExpr=AdjProfitPct[1] }
 
     { 113 ;4   ;Field     ;
+                Name=ThisPeriodCostAdjmtAmountsLCY;
                 CaptionML=[DEU=Kostenregulierungsbeträge (MW);
                            ENU=Cost Adjmt. Amounts (LCY)];
                 ToolTipML=[DEU=Gibt die Summe der Differenzen zwischen den ursprünglichen Einstandsbeträgen der Waren und den regulierten Kosten an.;

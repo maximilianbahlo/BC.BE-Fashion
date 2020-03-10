@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -281,7 +281,7 @@
           TempO365ItemBasketEntry."Unit Price" := SalesLine."Unit Price";
           TempO365ItemBasketEntry."Line Total" := ROUND(TempO365ItemBasketEntry.Quantity * TempO365ItemBasketEntry."Unit Price");
           TempO365ItemBasketEntry.Description := SalesLine.Description;
-          TempO365ItemBasketEntry."Base Unit of Measure" := SalesLine."Unit of Measure";
+          TempO365ItemBasketEntry."Base Unit of Measure" := SalesLine."Unit of Measure Code";
           TempO365ItemBasketEntry.MODIFY;
         UNTIL SalesLine.NEXT = 0;
     END;
@@ -291,6 +291,7 @@
     VAR
       SalesHeader@1002 : Record 36;
       SalesLine@1001 : Record 37;
+      UnitOfMeasure@1003 : Record 204;
     BEGIN
       OrgSalesLine.FILTERGROUP(4);
       IF OrgSalesLine.GETFILTERS = '' THEN
@@ -312,7 +313,10 @@
           SalesLine.Type := SalesLine.Type::Item;
           SalesLine.VALIDATE("No.",TempO365ItemBasketEntry."Item No.");
           SalesLine.Description := TempO365ItemBasketEntry.Description;
-          SalesLine.VALIDATE("Unit of Measure",TempO365ItemBasketEntry."Base Unit of Measure");
+          SalesLine."Unit of Measure Code" := TempO365ItemBasketEntry."Base Unit of Measure";
+          IF SalesLine."Unit of Measure Code" <> '' THEN
+            IF UnitOfMeasure.GET(SalesLine."Unit of Measure Code") THEN
+              SalesLine."Unit of Measure" := UnitOfMeasure.GetDescriptionInCurrentLanguage;
           SalesLine.VALIDATE("Unit Price",TempO365ItemBasketEntry."Unit Price");
           SalesLine.VALIDATE(Quantity,TempO365ItemBasketEntry.Quantity);
           SalesLine.INSERT;

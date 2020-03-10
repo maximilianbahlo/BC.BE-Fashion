@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,10 +12,11 @@
     CaptionML=[DEU=Gebuchter Montageauftrag;
                ENU=Posted Assembly Order];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table910;
     PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Auftrag,Drucken/Senden;
+                                ENU=New,Process,Report,Order,Print/Send];
     OnAfterGetRecord=BEGIN
                        UndoPostEnabledExpr := NOT Reversed AND NOT IsAsmToOrder;
                      END;
@@ -33,8 +34,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowStatistics;
                                END;
@@ -48,7 +50,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -77,7 +82,9 @@
                       RunPageLink=Document Type=CONST(Posted Assembly),
                                   Document No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 27      ;0   ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 28      ;1   ;Action    ;
@@ -89,7 +96,7 @@
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  PostedAssemblyHeader@1001 : Record 910;
                                BEGIN
@@ -106,7 +113,7 @@
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -157,9 +164,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des gebuchten Montageartikels an.;
                            ENU=Specifies the description of the posted assembly item.];
@@ -168,21 +172,6 @@
 
     { 8   ;2   ;Group     ;
                 GroupType=Group }
-
-    { 5079200;3;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;3;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;3;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;3;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;3;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 9   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
@@ -290,10 +279,12 @@
                 ContainerType=FactBoxArea }
 
     { 21  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 22  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -304,11 +295,6 @@
       UndoPostEnabledExpr@1000 : Boolean INDATASET;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Fashion Felder rein
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

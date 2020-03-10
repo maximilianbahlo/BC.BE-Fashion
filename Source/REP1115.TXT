@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -255,7 +255,7 @@
       ResPriceBuffer@1009 : TEMPORARY Record 201;
       WorkType@1011 : Record 200;
       FormatAddr@1013 : Codeunit 365;
-      CompanyAddr@1014 : ARRAY [8] OF Text[50];
+      CompanyAddr@1014 : ARRAY [8] OF Text[100];
       PriceInCurrency@1016 : Boolean;
       Ok@1017 : Boolean;
       CurrencyText@1018 : Text[30];
@@ -283,6 +283,7 @@
         UNTIL ResPrice.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(CurrencyCodeFrom@1000 : Code[10]);
     BEGIN
       Currency.Code := CurrencyCodeFrom;

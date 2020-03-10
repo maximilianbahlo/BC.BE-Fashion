@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
         ERROR('');
     END;
 
+    [Internal]
     PROCEDURE Post@1(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981;LumpPayment@1005 : Boolean);
     VAR
       BankAcc@1007 : Record 270;
@@ -597,6 +598,7 @@
       PAGE.RUN(PAGE::"General Journal",GenJnlLine);
     END;
 
+    [External]
     PROCEDURE Preview@16(VAR PaymentRegistrationBuffer@1001 : Record 981;AsLump@1000 : Boolean);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;

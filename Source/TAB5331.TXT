@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -112,6 +112,7 @@
       EXIT(RecRef.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetLatestJobIDFilter@23() : Text;
     VAR
       IntegrationSynchJob@1000 : Record 5338;
@@ -122,6 +123,7 @@
       EXIT(IntegrationSynchJob.GETFILTER(ID));
     END;
 
+    [External]
     PROCEDURE GetLatestError@28(VAR IntegrationSynchJobErrors@1000 : Record 5339) : Boolean;
     BEGIN
       IF NOT ISNULLGUID("Last Synch. CRM Job ID") THEN
@@ -149,6 +151,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE InsertRecord@25(CRMID@1000 : GUID;IntegrationRecord@1001 : Record 5151);
     BEGIN
       RESET;
@@ -376,6 +379,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SetLastSynchResultFailed@19(SourceRecRef@1004 : RecordRef;DirectionToIntTable@1002 : Boolean;JobId@1000 : GUID);
     VAR
       Found@1006 : Boolean;

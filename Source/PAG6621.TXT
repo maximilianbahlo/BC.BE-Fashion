@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -403,11 +403,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       ShowDimensions;
     END;
 
+    [External]
     PROCEDURE ShowDocumentLineTracking@2();
     VAR
       DocumentLineTracking@1000 : Page 6560;
@@ -417,6 +419,7 @@
       DocumentLineTracking.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowLineComments@3();
     BEGIN
       ShowLineComments;

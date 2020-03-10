@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,8 @@
 
     { 7   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Felds an.;
+                           ENU=Specifies the name of the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Name";
                 Enabled=FALSE;
@@ -43,6 +45,8 @@
 
     { 3   ;2   ;Field     ;
                 DrillDown=No;
+                ToolTipML=[DEU=Gibt den Wert im Feld an.;
+                           ENU=Specifies the value in the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Value";
                 Enabled=FALSE;
@@ -55,6 +59,7 @@
       ConfigProgressBar@1001 : Codeunit 8615;
       CreatingPreviewDataTxt@1002 : TextConst 'DEU=Vorschaudaten werden erstellt ...;ENU=Creating preview data...';
 
+    [External]
     PROCEDURE GeneratePreviewData@2(PackageCode@1001 : Code[20]);
     VAR
       ConfigPackage@1003 : Record 8623;

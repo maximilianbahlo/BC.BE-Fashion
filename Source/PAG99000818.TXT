@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     DelayedInsert=Yes;
     PageType=List;
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Zeile;
+                                ENU=New,Process,Report,Print/Send,Line];
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
                      END;
@@ -112,7 +114,9 @@
                                   Prod. Order No.=FIELD(Prod. Order No.),
                                   Prod. Order Line No.=FIELD(Prod. Order Line No.),
                                   Prod. Order BOM Line No.=FIELD(Line No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 30      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -121,7 +125,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -135,7 +141,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -151,7 +159,9 @@
                       RunPageLink=Location Code=FIELD(Location Code),
                                   Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code);
-                      Image=BinContent }
+                      Promoted=Yes;
+                      Image=BinContent;
+                      PromotedCategory=Category5 }
       { 80      ;2   ;Action    ;
                       Name=SelectItemSubstitution;
                       AccessByPermission=TableData 5715=R;
@@ -160,7 +170,9 @@
                       ToolTipML=[DEU=Wählt einen anderen Artikel aus, der anstelle des ursprünglichen Artikels gehandelt werden soll, falls dieser nicht verfügbar ist.;
                                  ENU=Select another item that has been set up to be traded instead of the original item if it is unavailable.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=SelectItemSubstitution;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
 
@@ -184,7 +196,9 @@
                                   Source No.=FIELD(Prod. Order No.),
                                   Source Line No.=FIELD(Prod. Order Line No.),
                                   Source Subline No.=FIELD(Line No.);
-                      Image=PutawayLines }
+                      Promoted=Yes;
+                      Image=PutawayLines;
+                      PromotedCategory=Category5 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 23      ;1   ;ActionGroup;
@@ -198,7 +212,10 @@
                       ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
                       ApplicationArea=#Reservation;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Reserve;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF Status IN [Status::Simulated,Status::Planned] THEN
                                    ERROR(Text000,Status);
@@ -214,7 +231,10 @@
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=OrderTracking;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
                                BEGIN
@@ -231,7 +251,7 @@
                       ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ProdOrderComp@1001 : Record 5407;
                                BEGIN
@@ -515,8 +535,7 @@
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Komponente eingelagert werden soll, bevor sie verbraucht wird.;
                            ENU=Specifies the bin in which the component is to be placed before it is consumed.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Bin Code";
-                Visible=FALSE }
+                SourceExpr="Bin Code" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
@@ -584,11 +603,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -605,6 +626,8 @@
     VAR
       Item@1000 : Record 27;
     BEGIN
+      OnBeforeReserveComp(Rec,xRec);
+
       IF (xRec."Remaining Qty. (Base)" <> "Remaining Qty. (Base)") OR
          (xRec."Item No." <> "Item No.") OR
          (xRec."Location Code" <> "Location Code")
@@ -665,6 +688,11 @@
     LOCAL PROCEDURE LocationCodeOnAfterValidate@8594();
     BEGIN
       ReserveComp;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReserveComp@2(VAR ProdOrderComp@1000 : Record 5407;xProdOrderComp@1001 : Record 5407);
+    BEGIN
     END;
 
     BEGIN

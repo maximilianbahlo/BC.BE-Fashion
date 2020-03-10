@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,11 @@
     SourceTable=Table5409;
     DataCaptionExpr=Caption;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+                                ENU=New,Process,Report,Line];
     OnInit=BEGIN
              ProdOrderNoVisible := TRUE;
+             NextOperationNoEditable := TRUE;
            END;
 
     OnOpenPage=BEGIN
@@ -22,6 +25,10 @@
                  IF GETFILTER("Prod. Order No.") <> '' THEN
                    ProdOrderNoVisible := GETRANGEMIN("Prod. Order No.") <> GETRANGEMAX("Prod. Order No.");
                END;
+
+    OnAfterGetRecord=BEGIN
+                       NextOperationNoEditable := NOT IsSerial;
+                     END;
 
     OnDeleteRecord=BEGIN
                      CheckPreviousAndNext;
@@ -47,7 +54,9 @@
                                   Routing Reference No.=FIELD(Routing Reference No.),
                                   Routing No.=FIELD(Routing No.),
                                   Operation No.=FIELD(Operation No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Werkzeuge;
                                  ENU=Tools];
@@ -60,7 +69,9 @@
                                   Routing Reference No.=FIELD(Routing Reference No.),
                                   Routing No.=FIELD(Routing No.),
                                   Operation No.=FIELD(Operation No.);
-                      Image=Tools }
+                      Promoted=Yes;
+                      Image=Tools;
+                      PromotedCategory=Category4 }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Personal;
                                  ENU=Personnel];
@@ -73,7 +84,9 @@
                                   Routing Reference No.=FIELD(Routing Reference No.),
                                   Routing No.=FIELD(Routing No.),
                                   Operation No.=FIELD(Operation No.);
-                      Image=User }
+                      Promoted=Yes;
+                      Image=User;
+                      PromotedCategory=Category4 }
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Prüfmaßnahmen;
                                  ENU=Quality Measures];
@@ -86,14 +99,18 @@
                                   Routing Reference No.=FIELD(Routing Reference No.),
                                   Routing No.=FIELD(Routing No.),
                                   Operation No.=FIELD(Operation No.);
-                      Image=TaskQualityMeasure }
+                      Promoted=Yes;
+                      Image=TaskQualityMeasure;
+                      PromotedCategory=Category4 }
       { 57      ;2   ;Action    ;
                       CaptionML=[DEU=Zugewiesene Kapazität;
                                  ENU=Allocated Capacity];
                       ToolTipML=[DEU=Den Kapazitätsbedarf anzeigen, der sich aus der Summe von Rüst- und Bearbeitungszeit ergibt. Die Bearbeitungszeit ist gleich der Bearbeitungszeit je Stück multipliziert mit der Anzahl in der Zeile der Fertigungsauftrags.;
                                  ENU=View the capacity need, which is the sum of the setup time and the run time. The run time is equal to the run time per piece multiplied by the number of pieces in the production order.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=AllocatedCapacity;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ProdOrderCapNeed@1001 : Record 5410;
                                BEGIN
@@ -123,7 +140,9 @@
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
                       ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
                       Image=OrderTracking;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  ProdOrderLine@1001 : Record 5406;
                                  TrackingForm@1002 : Page 99000822;
@@ -179,7 +198,8 @@
                            ENU=Specifies the next operation number.];
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Next Operation No.";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=NextOperationNoEditable }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ des Vorgangs an.;
@@ -392,11 +412,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -406,6 +428,7 @@
   {
     VAR
       ProdOrderNoVisible@19039876 : Boolean INDATASET;
+      NextOperationNoEditable@1000 : Boolean;
 
     LOCAL PROCEDURE ExpCapacityNeed@2() : Decimal;
     VAR

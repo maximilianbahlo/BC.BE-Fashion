@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,12 +15,10 @@
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnInit=VAR
-             Job@1000 : Record 167;
              JobsSetup@1001 : Record 315;
              MyCompName@1002 : Text;
            BEGIN
              O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
-             JobSimplificationAvailable := Job.IsJobSimplificationAvailable;
 
              SetupIsComplete := FALSE;
 
@@ -90,16 +88,22 @@
                 ActionList=ACTIONS
                 {
                   { 9       ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 10      ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -108,9 +112,9 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
@@ -213,56 +217,18 @@
     { 28  ;2   ;Field     ;
                 CaptionML=[DEU=Ausstehende Benutzeraufgaben;
                            ENU=Pending User Tasks];
-                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
-                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen oder der Gruppe, deren Mitglied Sie sind, zugewiesen wurden.;
+                           ENU=Specifies the number of pending tasks that are assigned to you or to a group that you are a member of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Pending Tasks";
-                DrillDownPageID=User Task List;
-                Image=Checklist }
+                SourceExpr=UserTaskManagement.GetMyPendingUserTasksCount;
+                OnDrillDown=VAR
+                              UserTaskList@1000 : Page 1170;
+                            BEGIN
+                              UserTaskList.SetPageToShowMyPendingUserTasks;
+                              UserTaskList.RUN;
+                            END;
 
-    { 19  ;1   ;Group     ;
-                CaptionML=[DEU=Start;
-                           ENU=Start];
-                Visible=SetupIsComplete;
-                GroupType=CueGroup;
-                ActionList=ACTIONS
-                {
-                  { 6       ;    ;Action    ;
-                                  Name=<Page Job>;
-                                  AccessByPermission=TableData 167=IMD;
-                                  CaptionML=[DEU=Neues Projekt;
-                                             ENU=New Job];
-                                  ToolTipML=[DEU=Erstellt ein neues Projekt.;
-                                             ENU=Create a new job.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 1816;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 2       ;    ;Action    ;
-                                  Name=<Page Job Journal>;
-                                  AccessByPermission=TableData 209=IMD;
-                                  CaptionML=[DEU=Projekt Buch.-Blatt;
-                                             ENU=Job Journal];
-                                  ToolTipML=[DEU=Vorbereitung für die Buchung des Verbrauchs für ein Projekt.;
-                                             ENU=Prepare to post usage for a job.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 201;
-                                  Image=TileNew;
-                                  RunPageMode=Edit }
-                  { 23      ;0   ;Action    ;
-                                  AccessByPermission=TableData 1001=IMD;
-                                  CaptionML=[DEU=Projektverkauf&srechnung erstellen;
-                                             ENU=Create Job &Sales Invoice];
-                                  ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Projektverkaufsrechnungen für die beteiligten Projektplanzeilen zu erstellen.;
-                                             ENU=Use a batch job to help you create job sales invoices for the involved job planning lines.];
-                                  ApplicationArea=#Jobs;
-                                  RunObject=Report 1093;
-                                  Promoted=Yes;
-                                  Visible=JobSimplificationAvailable;
-                                  Image=TileNew;
-                                  PromotedCategory=Process }
-                }
-                 }
+                Image=Checklist }
 
     { 20  ;1   ;Group     ;
                 CaptionML=[DEU=Erste Schritte;
@@ -335,12 +301,12 @@
     VAR
       CueSetup@1002 : Codeunit 9701;
       O365GettingStartedMgt@1006 : Codeunit 1309;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       PermissionManager@1003 : Codeunit 9002;
-      UserTours@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      UserTaskManagement@1910 : Codeunit 1174;
+      UserTours@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       ReplayGettingStartedVisible@1004 : Boolean;
       TileGettingStartedVisible@1005 : Boolean;
-      JobSimplificationAvailable@1007 : Boolean;
       SetupIsComplete@1012 : Boolean;
       MyCompanyTxt@1011 : TextConst 'DEU=Mein Unternehmen;ENU=My Company';
       ShowIntelligentCloud@1000 : Boolean;

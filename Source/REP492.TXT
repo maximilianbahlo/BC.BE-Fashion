@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,8 @@
                        DocNo := '';
                    END;
                    ValidateDocNo;
+
+                   OnAfterOpenPage;
                  END;
 
     }
@@ -428,12 +430,18 @@
         (DocType IN [DocType::"Posted Receipt",DocType::"Posted Return Shipment"]) OR NOT IncludeHeader;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewDocType@1001 : Option;NewDocNo@1000 : Code[20];NewIncludeHeader@1002 : Boolean;NewRecalcLines@1003 : Boolean);
     BEGIN
       DocType := NewDocType;
       DocNo := NewDocNo;
       IncludeHeader := NewIncludeHeader;
       RecalculateLines := NewRecalcLines;
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterOpenPage@12();
+    BEGIN
     END;
 
     [Integration]

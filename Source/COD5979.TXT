@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
       TempDocumentSendingProfile@1004 : TEMPORARY Record 60;
       ServicePost@1002 : Codeunit 5980;
     BEGIN
+      OnBeforeCode(ServiceHeader);
+
       WITH ServiceHeader DO
         CASE "Document Type" OF
           "Document Type"::Invoice,
@@ -41,6 +43,8 @@
       ValidateElectronicFormats(TempDocumentSendingProfile);
 
       CODEUNIT.RUN(CODEUNIT::"Service-Post",ServiceHeader);
+
+      OnAfterPostAndBeforeSend(ServiceHeader);
       COMMIT;
 
       ServicePost.SendPostedDocumentRecord(ServiceHeader,TempDocumentSendingProfile);
@@ -87,6 +91,16 @@
         ElectronicDocumentFormat.ValidateElectronicFormat(DocumentSendingProfile."Electronic Format");
         ElectronicDocumentFormat.ValidateElectronicServiceDocument(ServiceHeader,DocumentSendingProfile."Electronic Format");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostAndBeforeSend@1(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@4(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
     END;
 
     BEGIN

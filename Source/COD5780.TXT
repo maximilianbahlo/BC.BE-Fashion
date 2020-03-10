@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -254,6 +254,7 @@
           QtyToCrossDock := ReceiptLine."Qty. to Receive";
         ReceiptLine.VALIDATE("Qty. to Cross-Dock",QtyToCrossDock);
         ReceiptLine.MODIFY;
+        OnShowCrossDockOnAfterReceiptLineModify(ReceiptLine);
       END;
     END;
 
@@ -435,6 +436,8 @@
         "Qty. to Cross-Dock (Base)" := QtyToCrossDockBase;
         MODIFY;
       END;
+
+      OnAfterUpdateQtyToCrossDock(WhseRcptLine);
     END;
 
     LOCAL PROCEDURE HasSpecialOrder@18() : Boolean;
@@ -634,6 +637,16 @@
       IF Value1 <= Value2 THEN
         EXIT(Value1);
       EXIT(Value2);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateQtyToCrossDock@32(VAR WarehouseReceiptLine@1000 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnShowCrossDockOnAfterReceiptLineModify@26(VAR WarehouseReceiptLine@1000 : Record 7317);
+    BEGIN
     END;
 
     BEGIN

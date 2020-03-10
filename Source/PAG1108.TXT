@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite;
-                                ENU=New,Process,Report,Page];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite,Buchen/Drucken;
+                                ENU=New,Process,Report,Page,Post/Print];
     OnInit=BEGIN
              BalanceVisible := TRUE;
              TotalBalanceVisible := TRUE;
@@ -78,7 +78,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"CA Jnl.-Post",Rec);
                                  CostJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -110,7 +110,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"CA Jnl.-Post+Print",Rec);
                                  CostJnlBatchName := GETRANGEMAX("Journal Batch Name");
@@ -331,10 +331,10 @@
     VAR
       CostType@1001 : Record 1103;
       CostJnlMgt@1010 : Codeunit 1106;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       CostJnlBatchName@1005 : Code[10];
-      CostTypeName@1006 : Text[50];
-      BalCostTypeName@1007 : Text[50];
+      CostTypeName@1006 : Text[100];
+      BalCostTypeName@1007 : Text[100];
       LineBalance@1012 : Decimal;
       TotalBalance@1008 : Decimal;
       ShowBalance@1000 : Boolean;

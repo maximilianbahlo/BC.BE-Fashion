@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
     TableNo=5802;
-    Permissions=TableData 48=rimd,
-                TableData 5802=r,
+    Permissions=TableData 15=r,
+                TableData 48=rimd,
+                TableData 5802=rm,
                 TableData 5823=rimd;
     OnRun=VAR
             GenJnlLine@1000 : Record 81;
@@ -574,13 +575,13 @@
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,AccType,BalAccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],CostToPost,CostToPostACY,InterimAccount);
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
-      OnAfterInitTempInvtPostBuf;
+      OnAfterInitTempInvtPostBuf(TempInvtPostBuf,ValueEntry);
 
       PostBufDimNo := PostBufDimNo + 1;
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,BalAccType,AccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],-CostToPost,-CostToPostACY,InterimAccount);
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
-      OnAfterInitTempInvtPostBuf;
+      OnAfterInitTempInvtPostBuf(TempInvtPostBuf,ValueEntry);
 
       OnAfterInitInvtPostBuf(ValueEntry);
     END;
@@ -703,7 +704,7 @@
               "Account No." := '';
           END;
         END;
-        OnAfterSetAccNo(InvtPostBuf,ValueEntry);
+        OnAfterSetAccNo(InvtPostBuf,ValueEntry,CalledFromItemPosting);
       END;
     END;
 
@@ -841,6 +842,7 @@
           FALSE);
     END;
 
+    [External]
     PROCEDURE PostInvtPostBufPerPostGrp@19(DocNo@1001 : Code[20];Desc@1000 : Text[50]);
     VAR
       ValueEntry@1003 : Record 5802;
@@ -1090,12 +1092,12 @@
     END;
 
     [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OnAfterInitTempInvtPostBuf@46();
+    LOCAL PROCEDURE OnAfterInitTempInvtPostBuf@46(VAR TempInvtPostBuf@1000 : ARRAY [4] OF TEMPORARY Record 48;ValueEntry@1001 : Record 5802);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetAccNo@40(VAR InvtPostingBuffer@1000 : Record 48;ValueEntry@1001 : Record 5802);
+    LOCAL PROCEDURE OnAfterSetAccNo@40(VAR InvtPostingBuffer@1000 : Record 48;ValueEntry@1001 : Record 5802;CalledFromItemPosting@1002 : Boolean);
     BEGIN
     END;
 

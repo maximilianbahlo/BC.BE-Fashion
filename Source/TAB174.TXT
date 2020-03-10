@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,7 +45,6 @@
     { 4   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Type=CONST(Item)) Item WHERE (Blocked=CONST(No))
-                                                                 ELSE IF (Type=CONST(3)) Resource
                                                                  ELSE IF (Type=CONST(Fixed Asset)) "Fixed Asset"
                                                                  ELSE IF (Type=CONST("Charge (Item)")) "Item Charge";
                                                    OnValidate=VAR
@@ -75,6 +74,7 @@
                                                                       GLAcc.CheckGLAcc;
                                                                       GLAcc.TESTFIELD("Direct Posting",TRUE);
                                                                       Description := GLAcc.Name;
+                                                                      OnAfterValidateGLAccountNo(Rec,GLAcc);
                                                                     END;
                                                                   Type::Item:
                                                                     BEGIN
@@ -106,7 +106,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
                                                                 TESTFIELD(Type);
@@ -249,12 +249,18 @@
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE FormatType@149() : Text[20];
     BEGIN
       IF Type = Type::" " THEN
         EXIT(CommentLbl);
 
       EXIT(FORMAT(Type));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateGLAccountNo@4(VAR StandardPurchaseLine@1000 : Record 174;GLAccount@1001 : Record 15);
+    BEGIN
     END;
 
     BEGIN

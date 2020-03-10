@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02,DISTR,QS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchter Wareneingang;
                ENU=Posted Whse. Receipt];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table7318;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -45,24 +44,6 @@
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupPostedWhseRcptHeader(Rec);
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=F7;
-                      CaptionML=[DEU=Statistik;
-                                 ENU=Statistics];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Statistics;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 WhseDocStatistics_LP@1119402000 : Page 5232534;
-                               BEGIN
-                                 // Fashion...
-                                 WhseDocStatistics_LP.SetIsCalledFromPostedDoc(TRUE);
-                                 WhseDocStatistics_LP.CallCalculateValues("No.",DATABASE::"Posted Whse. Receipt Header");
-                                 WhseDocStatistics_LP.RUNMODAL;
-                                 // ...Fashion
                                END;
                                 }
       { 32      ;2   ;Action    ;
@@ -100,36 +81,6 @@
                       RunPageLink=Whse. Document Type=CONST(Receipt),
                                   Whse. Document No.=FIELD(No.);
                       Image=RegisteredDocs }
-      { 5079229 ;2   ;Action    ;
-                      CaptionML=DEU=Qualitätskontrollen;
-                      RunObject=Page 5232670;
-                      RunPageLink=Posted Whse. Receipt No.=FIELD(No.);
-                      Image=Documents }
-      { 5079228 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Auf&teilung;
-                                 ENU=&Distribute] }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=&Filialverteiler;
-                                 ENU=&Distribute by Branches];
-                      Promoted=Yes;
-                      Image=OrderTracking;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 DistributionHeader_LT@1117300000 : Record 5079311;
-                                 ItemDistributionMgt_LC@5079200 : Codeunit 5079320;
-                               BEGIN
-
-                                 CLEAR(ItemDistributionMgt_LC);
-                                 ItemDistributionMgt_LC.CreateDistribHeaderFromPstdWhseReceipt(Rec);
-
-                                 COMMIT;
-
-                                 DistributionHeader_LT.RESET;
-                                 DistributionHeader_LT.SETRANGE("Allocation Type",DistributionHeader_LT."Allocation Type"::Receipt);
-                                 DistributionHeader_LT.SETRANGE("Source Document No.","No.");
-                                 PAGE.RUNMODAL(PAGE::"Item Distribution List",DistributionHeader_LT)
-                               END;
-                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 31      ;1   ;ActionGroup;
@@ -150,33 +101,6 @@
                       OnAction=BEGIN
                                  CurrPage.UPDATE(TRUE);
                                  CurrPage.PostedWhseRcptLines.PAGE.PutAwayCreate;
-                               END;
-                                }
-      { 5079208 ;2   ;Action    ;
-                      CaptionML=[DEU=Avis erstellen;
-                                 ENU=Create Advice];
-                      Description=FN;
-                      Image=CreateDocument;
-                      OnAction=VAR
-                                 AdviceMgt_LC@1119402000 : Codeunit 5079203;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(AdviceMgt_LC);
-                                 AdviceMgt_LC.CreateAdvDocFromPostedWhseRcpt("No.");
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079230 ;2   ;Action    ;
-                      CaptionML=[DEU=QS nacherzeugen;
-                                 ENU=Recreating QS];
-                      Image=Refresh;
-                      OnAction=VAR
-                                 WhseReceiptQualityMgt_LC@5079200 : Codeunit 5079235;
-                               BEGIN
-                                 //BEDAV bf SF 06.06.16...
-                                 CLEAR(WhseReceiptQualityMgt_LC);
-                                 WhseReceiptQualityMgt_LC.CreateManuallyQualityCheckDocument(Rec)
-                                 //...BEDAV bf SF 06.06.16
                                END;
                                 }
       { 30      ;1   ;Action    ;
@@ -214,8 +138,7 @@
 
     { 1   ;1   ;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General];
-                Editable=false }
+                           ENU=General] }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
@@ -245,32 +168,11 @@
                 SourceExpr="Bin Code";
                 Editable=FALSE }
 
-    { 5079223;2;Field     ;
-                SourceExpr="Destination Type" }
-
-    { 5079224;2;Field     ;
-                SourceExpr="Destination No." }
-
-    { 5079225;2;Field     ;
-                SourceExpr="Destination Name" }
-
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des gebuchten Wareneingangs an.;
                            ENU=Specifies the status of the posted warehouse receipt.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Document Status";
-                Editable=FALSE }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Advice Created";
-                Editable=FALSE }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Advice Created Date";
-                Editable=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Advice No.";
                 Editable=FALSE }
 
     { 7   ;2   ;Field     ;
@@ -323,88 +225,17 @@
                 PagePartID=Page7331;
                 PartType=Page }
 
-    { 5079221;1;Group     ;
-                CaptionML=[DEU=Avisinformationen;
-                           ENU=Advice Information];
-                Editable=false;
-                GroupType=Group }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Transport Method";
-                Importance=Promoted }
-
-    { 5079227;2;Field     ;
-                SourceExpr="Transport Method Desc." }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Transport Reference";
-                Importance=Promoted }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Est. Time of Departure ETD" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Port of Departure" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Estimated Time of Arrival ETA" }
-
-    { 5079226;2;Field     ;
-                SourceExpr="Expected Receipt Date" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Port of Arrival" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Bill of Lading No.";
-                Importance=Promoted }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Container Type";
-                Importance=Promoted }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Container No.";
-                Importance=Promoted }
-
-    { 5079213;2;Field     ;
-                SourceExpr="No. of Boxes" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Type of shipment" }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Unit Volume" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Weight }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Customs Registration No." }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
-    { 5079207;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5232583;
-                ProviderID=97;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 5079209;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page9090;
-                ProviderID=97;
-                Visible=TRUE;
-                PartType=Page }
-
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -416,15 +247,6 @@
       WhseDocPrint@1000 : Codeunit 5776;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 28.01.15 DeleteAllowed NO
-      BEDAV MTH 08.07.15 Fkt. Filialverteiler
-      BEDAV FD 15.03.16 Avisinformationen ergänzt
-      BEDAV CLI 07.04.16 Ticket 661: Fkt. Filialverteiler verschoben -> Action5079228
-      BEDAV SF 06.06.16 neue Fkt. QS nacherzeugen
-    }
     END.
   }
 }

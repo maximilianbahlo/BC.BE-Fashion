@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.05,BC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,10 +32,6 @@
                                                    CaptionML=[DEU=Windows Sprachenname;
                                                               ENU=Windows Language Name];
                                                    Editable=No }
-    { 5407541;;Webshop Description Language;Boolean;
-                                                   CaptionML=[DEU=Webshopbeschreibungssprache;
-                                                              ENU=Webshop Description Language];
-                                                   Description=FN BE.Commerce }
   }
   KEYS
   {
@@ -64,11 +60,21 @@
 
     [External]
     PROCEDURE GetLanguageID@2(LanguageCode@1000 : Code[10]) : Integer;
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnGetLanguageID(LanguageCode,"Windows Language ID",IsHandled);
+      IF IsHandled THEN BEGIN
+        TESTFIELD("Windows Language ID");
+        EXIT("Windows Language ID");
+      END;
+
       CLEAR(Rec);
       IF LanguageCode <> '' THEN
         IF GET(LanguageCode) THEN
           EXIT("Windows Language ID");
+
       "Windows Language ID" := GLOBALLANGUAGE;
       EXIT("Windows Language ID");
     END;
@@ -103,14 +109,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnGetLanguageID@5(VAR LanguageCode@1000 : Code[10];VAR LanguageID@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetUserLanguageId@3(VAR UserLanguageId@1000 : Integer;VAR Handled@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
-    }
     END.
   }
 }

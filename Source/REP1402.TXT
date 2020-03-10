@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,10 +21,6 @@
   {
     { 4558;    ;DataItem;                    ;
                DataItemTable=Table270;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Balance (LCY)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CALCFIELDS(Balance,"Balance (LCY)");
                                   IF PrintAmountsInLCY THEN
@@ -197,7 +193,7 @@
       PrintAmountsInLCY@1000 : Boolean;
       BankAccFilter@1001 : Text;
       BankAccBalance@1002 : Decimal;
-      BankAccAddr@1003 : ARRAY [8] OF Text[50];
+      BankAccAddr@1003 : ARRAY [8] OF Text[100];
       Bank_Account___ListCaptionLbl@8181 : TextConst 'DEU=Bankkonto - Liste;ENU=Bank Account - List';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       The_balance_is_in_LCY_CaptionLbl@4528 : TextConst 'DEU=Saldo ist in MW.;ENU=The balance is in LCY.';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,20 @@
                  SymptomCodeVisible := NOT CurrPage.LOOKUPMODE;
                END;
 
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=Import IRIS to Fault Code;
+                      CaptionML=[DEU=IRIS in Problemcode importieren;
+                                 ENU=Import IRIS to Fault Code];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystem importieren, um Fehlercodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define fault codes for service items.];
+                      ApplicationArea=#Service;
+                      RunObject=XMLport 5901;
+                      Image=Import }
+    }
   }
   CONTROLS
   {
@@ -64,11 +78,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

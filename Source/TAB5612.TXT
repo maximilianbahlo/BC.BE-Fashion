@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,OPP12.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -527,7 +527,7 @@
                                                    OptionCaptionML=[DEU=" ,Unbeweglich,Beweglich";
                                                                     ENU=" ,Personal Property,Real Property"];
                                                    OptionString=[ ,Personal Property,Real Property] }
-    { 55  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 55  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 56  ;   ;Main Asset/Component;Option        ;CaptionML=[DEU=Hauptanlage/Unteranlage;
@@ -577,7 +577,11 @@
                                                    OnValidate=VAR
                                                                 DefaultFADeprBook@1000 : Record 5612;
                                                               BEGIN
+                                                                IF NOT "Default FA Depreciation Book" THEN
+                                                                  EXIT;
+
                                                                 DefaultFADeprBook.SETRANGE("FA No.","FA No.");
+                                                                DefaultFADeprBook.SETFILTER("Depreciation Book Code",'<>%1',"Depreciation Book Code");
                                                                 DefaultFADeprBook.SETRANGE("Default FA Depreciation Book",TRUE);
                                                                 IF NOT DefaultFADeprBook.ISEMPTY THEN
                                                                   FIELDERROR("Default FA Depreciation Book",OnlyOneDefaultDeprBookErr);
@@ -585,20 +589,6 @@
 
                                                    CaptionML=[DEU=Standard-Anlagen-AfA-Buch;
                                                               ENU=Default FA Depreciation Book] }
-    { 5483220;;Scrapped at Date    ;Date          ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verschrottungsdatum;
-                                                              ENU=Scrapped at Date];
-                                                   Description=FA }
-    { 5483221;;Quantity            ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("FA Ledger Entry".Quantity WHERE (FA No.=FIELD(FA No.),
-                                                                                                     Depreciation Book Code=FIELD(Depreciation Book Code),
-                                                                                                     FA Posting Date=FIELD(FA Posting Date Filter)));
-                                                   CaptionML=[DEU=Menge;
-                                                              ENU=Quantity];
-                                                   DecimalPlaces=0:0;
-                                                   BlankZero=Yes;
-                                                   Description=FA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -857,17 +847,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New FlowField added
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

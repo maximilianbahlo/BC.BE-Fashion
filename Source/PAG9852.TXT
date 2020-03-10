@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,18 @@
     OnOpenPage=BEGIN
                  FillByObject;
                END;
+
+    OnAfterGetRecord=VAR
+                       TenantPermission@1000 : Record 2000000166;
+                       ZeroGuid@1001 : GUID;
+                     BEGIN
+                       IF "Object ID" = 0 THEN
+                         EXIT;
+                       TenantPermission.SETRANGE("App ID",ZeroGuid); // does not come from an extension
+                       TenantPermission.SETRANGE("Object Type","Object Type");
+                       TenantPermission.SETRANGE("Object ID","Object ID");
+                       ContainedInCustomPermissionSet := NOT TenantPermission.ISEMPTY;
+                     END;
 
     OnAfterGetCurrRecord=VAR
                            EffectivePermissionsMgt@1000 : Codeunit 9852;
@@ -176,10 +188,14 @@
                 GroupType=Repeater }
 
     { 13  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Objekts an, für das die Berechtigungen in der aktuellen Datenbank gelten.;
+                           ENU=Specifies the type of object that the permissions apply to in the current database.];
                 ApplicationArea=#All;
                 SourceExpr="Object Type" }
 
     { 15  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Objekts an, für das die Berechtigungen gelten.;
+                           ENU=Specifies the ID of the object to which the permissions apply.];
                 ApplicationArea=#All;
                 SourceExpr="Object ID";
                 Visible=FALSE;
@@ -193,24 +209,43 @@
                 Editable=FALSE }
 
     { 8   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen dazu an, ob der Berechtigungssatz über die Leseberechtigung für dieses Objekt verfügt. Das Feld kann leer sein oder die Werte "Ja" oder "Indirekt" enthalten. "Indirekt" bedeutet, dass die Berechtigung nur über ein anderes Objekt möglich ist. Wenn das Feld leer ist, verfügt der Berechtigungssatz nicht über die Leseberechtigung.;
+                           ENU=Specifies information about whether the permission set has read permission to this object. The values for the field are blank, Yes, and Indirect. Indirect means permission only through another object. If the field is empty, the permission set does not have read permission.];
                 ApplicationArea=#All;
                 SourceExpr="Read Permission" }
 
     { 9   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen dazu an, ob der Berechtigungssatz über die Einfügeberechtigung für dieses Objekt verfügt. Das Feld kann leer sein oder die Werte "Ja" oder "Indirekt" enthalten. "Indirekt" bedeutet, dass die Berechtigung nur über ein anderes Objekt möglich ist. Wenn das Feld leer ist, verfügt der Berechtigungssatz nicht über die Einfügeberechtigung.;
+                           ENU=Specifies information about whether the permission set has insert permission to this object. The values for the field are blank, Yes, and Indirect. Indirect means permission only through another object. If the field is empty, the permission set does not have insert permission.];
                 ApplicationArea=#All;
                 SourceExpr="Insert Permission" }
 
     { 10  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen dazu an, ob der Berechtigungssatz über die Änderungsberechtigung für dieses Objekt verfügt. Das Feld kann leer sein oder die Werte "Ja" oder "Indirekt" enthalten. "Indirekt" bedeutet, dass die Berechtigung nur über ein anderes Objekt möglich ist. Wenn das Feld leer ist, verfügt der Berechtigungssatz nicht über die Änderungsberechtigung.;
+                           ENU=Specifies information about whether the permission set has modify permission to this object. The values for the field are blank, Yes, and Indirect. Indirect means permission only through another object. If the field is empty, the permission set does not have modify permission.];
                 ApplicationArea=#All;
                 SourceExpr="Modify Permission" }
 
     { 11  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen dazu an, ob der Berechtigungssatz über die Löschberechtigung für dieses Objekt verfügt. Das Feld kann leer sein oder die Werte "Ja" oder "Indirekt" enthalten. "Indirekt" bedeutet, dass die Berechtigung nur über ein anderes Objekt möglich ist. Wenn das Feld leer ist, verfügt der Berechtigungssatz nicht über die Löschberechtigung.;
+                           ENU=Specifies information about whether the permission set has delete permission to this object. The values for the field are blank, Yes, and Indirect. Indirect means permission only through another object. If the field is empty, the permission set does not have delete permission.];
                 ApplicationArea=#All;
                 SourceExpr="Delete Permission" }
 
     { 12  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen dazu an, ob der Berechtigungssatz über die Ausführungsberechtigung für dieses Objekt verfügt. Das Feld kann leer sein oder die Werte "Ja" oder "Indirekt" enthalten. "Indirekt" bedeutet, dass die Berechtigung nur über ein anderes Objekt möglich ist. Wenn das Feld leer ist, verfügt der Berechtigungssatz nicht über die Ausführungsberechtigung.;
+                           ENU=Specifies information about whether the permission set has execute permission to this object. The values for the field are blank, Yes, and Indirect. Indirect means permission only through another object. If the field is empty, the permission set does not have execute permission.];
                 ApplicationArea=#All;
                 SourceExpr="Execute Permission" }
+
+    { 4   ;3   ;Field     ;
+                CaptionML=[DEU=Im benutzerdefinierten Berechtigungssatz;
+                           ENU=In User-Defined Permission Set];
+                ToolTipML=[DEU=Gibt an, ob das Objekt in einem benutzerdefinierten Berechtigungssatz enthalten ist.;
+                           ENU=Specifies if the object is included in a User-Defined permission set.];
+                ApplicationArea=#All;
+                SourceExpr=ContainedInCustomPermissionSet;
+                Editable=False }
 
     { 20  ;1   ;Part      ;
                 Name=ByPermissionSet;
@@ -234,6 +269,7 @@
       LastUsedObjectId@1010 : Integer;
       LastUsedShowAllObjects@1012 : Boolean;
       ShowAllObjects@1011 : Boolean;
+      ContainedInCustomPermissionSet@1004 : Boolean;
 
     LOCAL PROCEDURE FillByObject@1();
     VAR

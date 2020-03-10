@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -126,47 +126,45 @@
     END;
 
     [External]
-    PROCEDURE GetCustFactboxVisibility@7(Cust@1000 : Record 18;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
+    PROCEDURE GetCustFactboxVisibility@7(Cust@1000 : Record 18;VAR MSLSetupVisibility@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
       SocialListeningSearchTopic@1004 : Record 871;
     BEGIN
       WITH SocialListeningSetup DO
-        MSLSetupVisibilty := GET AND "Show on Customers" AND "Accept License Agreement" AND ("Solution ID" <> '');
+        MSLSetupVisibility := GET AND "Show on Customers" AND "Accept License Agreement" AND ("Solution ID" <> '');
 
-      WITH SocialListeningSearchTopic DO
-        MSLVisibility := FindSearchTopic("Source Type"::Customer,Cust."No.") AND ("Search Topic" <> '') AND MSLSetupVisibilty;
+      IF MSLSetupVisibility THEN
+        WITH SocialListeningSearchTopic DO
+          MSLVisibility := FindSearchTopic("Source Type"::Customer,Cust."No.") AND ("Search Topic" <> '')
     END;
 
     [External]
-    PROCEDURE GetVendFactboxVisibility@9(Vend@1000 : Record 23;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
+    PROCEDURE GetVendFactboxVisibility@9(Vend@1000 : Record 23;VAR MSLSetupVisibility@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
       SocialListeningSearchTopic@1004 : Record 871;
     BEGIN
       WITH SocialListeningSetup DO
-        MSLSetupVisibilty := GET AND "Show on Vendors" AND "Accept License Agreement" AND ("Solution ID" <> '');
+        MSLSetupVisibility := GET AND "Show on Vendors" AND "Accept License Agreement" AND ("Solution ID" <> '');
 
-      WITH SocialListeningSearchTopic DO
-        MSLVisibility := FindSearchTopic("Source Type"::Vendor,Vend."No.") AND ("Search Topic" <> '') AND MSLSetupVisibilty;
+      IF MSLSetupVisibility THEN
+        WITH SocialListeningSearchTopic DO
+          MSLVisibility := FindSearchTopic("Source Type"::Vendor,Vend."No.") AND ("Search Topic" <> '');
     END;
 
     [External]
-    PROCEDURE GetItemFactboxVisibility@14(Item@1000 : Record 27;VAR MSLSetupVisibilty@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
+    PROCEDURE GetItemFactboxVisibility@14(Item@1000 : Record 27;VAR MSLSetupVisibility@1001 : Boolean;VAR MSLVisibility@1002 : Boolean);
     VAR
       SocialListeningSetup@1005 : Record 870;
       SocialListeningSearchTopic@1004 : Record 871;
     BEGIN
-      IF NOT SocialListeningSetup.GET THEN
-        MSLSetupVisibilty := FALSE
-      ELSE
-        MSLSetupVisibilty := SocialListeningSetup."Show on Items" AND
-          SocialListeningSetup."Accept License Agreement" AND (SocialListeningSetup."Solution ID" <> '');
+      WITH SocialListeningSetup DO
+        MSLSetupVisibility := GET AND "Show on Items" AND "Accept License Agreement" AND ("Solution ID" <> '');
 
-      IF NOT SocialListeningSearchTopic.FindSearchTopic(SocialListeningSearchTopic."Source Type"::Item,Item."No.") THEN
-        MSLVisibility := FALSE
-      ELSE
-        MSLVisibility := (SocialListeningSearchTopic."Search Topic" <> '') AND MSLSetupVisibilty;
+      IF MSLSetupVisibility THEN
+        WITH SocialListeningSearchTopic DO
+          MSLVisibility := FindSearchTopic("Source Type"::Item,Item."No.") AND ("Search Topic" <> '');
     END;
 
     [External]

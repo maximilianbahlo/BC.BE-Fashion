@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,15 +12,17 @@
                ENU=Customer - Summary Aging];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   FOR i := 3 TO 5 DO
                     PeriodStartDate[i] := CALCDATE(PeriodLength,PeriodStartDate[i - 1]);
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Debitorensaldo,Zahlungsfälligkeitsdatum;
+                             ENU=customer balance,payment due];
   }
   DATASET
   {
@@ -28,7 +30,9 @@
                DataItemTable=Table18;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(CustBalanceDue,CustBalanceDueLCY,TotalCustBalanceLCY);
+                               CLEAR(CustBalanceDue);
+                               CLEAR(CustBalanceDueLCY);
+                               CLEAR(TotalCustBalanceLCY);
                                Currency2.Code := '';
                                Currency2.INSERT;
                                IF Currency.FIND('-') THEN
@@ -369,6 +373,7 @@
       LineTotalCustBalanceCaptionLbl@3959 : TextConst 'DEU=Saldo;ENU=Balance';
       Total_LCY_CaptionLbl@2513 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
 
+    [External]
     PROCEDURE InitializeRequest@1(StartingDate@1000 : Date;SetPeriodLength@1001 : Text[1024];ShowAmountInLCY@1002 : Boolean);
     BEGIN
       PeriodStartDate[2] := StartingDate;
@@ -1727,6 +1732,7 @@
                     <TablixCell>
                       <CellContents>
                         <Textbox Name="Customer_Name">
+                          <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>

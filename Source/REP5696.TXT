@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -342,19 +342,17 @@
       FAReg.INIT;
       FAReg."No." := FAReg."No." + 1;
       FAReg."Creation Date" := TODAY;
+      FAReg."Creation Time" := TIME;
       FAReg."Journal Type" := FAReg."Journal Type"::"Fixed Asset";
       FAReg."Source Code" := SourceCodeSetup."Compress FA Ledger";
       FAReg."User ID" := USERID;
       FAReg."From Entry No." := LastEntryNo + 1;
 
       IF DateComprReg.FINDLAST THEN;
-      DateComprReg.INIT;
-      DateComprReg."No." := DateComprReg."No." + 1;
-      DateComprReg."Table ID" := DATABASE::"FA Ledger Entry";
-      DateComprReg."Creation Date" := TODAY;
-      DateComprReg."Starting Date" := EntrdDateComprReg."Starting Date";
-      DateComprReg."Ending Date" := EntrdDateComprReg."Ending Date";
-      DateComprReg."Period Length" := EntrdDateComprReg."Period Length";
+      DateComprReg.InitRegister(
+        DATABASE::"FA Ledger Entry",DateComprReg."No." + 1,EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date",
+        EntrdDateComprReg."Period Length",FALedgEntryFilter,FAReg."No.",SourceCodeSetup."Compress FA Ledger");
+
       FOR i := 1 TO NoOfFields DO
         IF Retain[i] THEN
           DateComprReg."Retain Field Contents" :=
@@ -362,10 +360,6 @@
               DateComprReg."Retain Field Contents" + ',' + FieldNameArray[i],1,
               MAXSTRLEN(DateComprReg."Retain Field Contents"));
       DateComprReg."Retain Field Contents" := COPYSTR(DateComprReg."Retain Field Contents",2);
-      DateComprReg.Filter := FALedgEntryFilter;
-      DateComprReg."Register No." := FAReg."No.";
-      DateComprReg."Source Code" := SourceCodeSetup."Compress FA Ledger";
-      DateComprReg."User ID" := USERID;
 
       FARegExists := FALSE;
       NoOfDeleted := 0;
@@ -475,6 +469,7 @@
         FACheckConsistency.SetFAPostingDate(NewFALedgEntry,FALSE);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@8(StartingDateFrom@1000 : Date;EndingDateFrom@1001 : Date;PeriodLengthFrom@1002 : Option;DescriptionFrom@1003 : Text[50];RetainDimTextFrom@1004 : Text[250]);
     BEGIN
       EntrdDateComprReg."Starting Date" := StartingDateFrom;
@@ -488,12 +483,14 @@
       InsertField("FA Ledger Entry".FIELDNO("Global Dimension 2 Code"),"FA Ledger Entry".FIELDCAPTION("Global Dimension 2 Code"));
     END;
 
+    [External]
     PROCEDURE SetRetainDocumentNo@9(RetainValue@1000 : Boolean);
     BEGIN
       Retain[1] := RetainValue;
       InsertField("FA Ledger Entry".FIELDNO("Document No."),"FA Ledger Entry".FIELDCAPTION("Document No."));
     END;
 
+    [External]
     PROCEDURE SetRetainIndexEntry@10(RetainValue@1000 : Boolean);
     BEGIN
       Retain[3] := RetainValue;

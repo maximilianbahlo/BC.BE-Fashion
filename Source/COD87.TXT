@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -199,6 +199,8 @@
 
     LOCAL PROCEDURE CreateSalesHeader@4(SalesHeader@1000 : Record 36;PrepmtPercent@1001 : Decimal) CreditLimitExceeded : Boolean;
     BEGIN
+      OnBeforeCreateSalesHeader(SalesHeader);
+
       WITH SalesHeader DO BEGIN
         SalesOrderHeader := SalesHeader;
         SalesOrderHeader."Document Type" := SalesOrderHeader."Document Type"::Order;
@@ -353,6 +355,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertAllSalesOrderLines@10(BlanketOrderSalesHeader@1000 : Record 36;OrderSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateSalesHeader@16(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

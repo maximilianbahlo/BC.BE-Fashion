@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
         Rethrow;
     END;
 
+    [External]
     PROCEDURE Collect@1();
     BEGIN
       OuterException := GETLASTERROROBJECT;
@@ -34,7 +35,6 @@
       EXIT(NOT ISNULL(OuterException));
     END;
 
-    [External]
     PROCEDURE TryCastToType@5(Type@1000 : DotNet "'mscorlib'.System.Type") : Boolean;
     VAR
       Exception@1001 : DotNet "'mscorlib'.System.FormatException";
@@ -42,7 +42,6 @@
       EXIT(CastToType(Exception,Type));
     END;
 
-    [External]
     PROCEDURE CastToType@2(VAR Exception@1002 : DotNet "'mscorlib'.System.Exception";Type@1007 : DotNet "'mscorlib'.System.Type") : Boolean;
     BEGIN
       IF NOT IsCollected THEN
@@ -73,6 +72,7 @@
       EXIT(Exception.Message);
     END;
 
+    [External]
     PROCEDURE Rethrow@4();
     VAR
       RootCauseMessage@1000 : Text;

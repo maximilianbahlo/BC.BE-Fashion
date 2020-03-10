@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,8 @@
                           Package Type=FILTER(=0|2));
     PageType=List;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=App,Add-In,Anpassen,Plug-In;
+                             ENU=app,add-in,customize,plug-in];
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Details,Verwalten;
                                 ENU=New,Process,Report,Details,Manage];
@@ -220,12 +222,10 @@
                       PromotedIsBig=Yes;
                       Image=NewItem;
                       PromotedCategory=Category5;
-                      OnAction=VAR
-                                 DotNet_AppSource@1000 : Codeunit 3021;
-                               BEGIN
-                                 IF DotNet_AppSource.IsAvailable THEN BEGIN
-                                   DotNet_AppSource.Create;
-                                   DotNet_AppSource.ShowAppSource;
+                      OnAction=BEGIN
+                                 IF AppSource.IsAvailable THEN BEGIN
+                                   AppSource := AppSource.Create();
+                                   AppSource.ShowAppSource();
                                  END;
                                END;
                                 }
@@ -238,7 +238,7 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 2507;
                       Promoted=Yes;
-                      Visible=IsSaaS AND NOT IsSandbox;
+                      Visible=IsSaaS;
                       PromotedIsBig=Yes;
                       Image=Import;
                       PromotedCategory=Category5 }
@@ -251,7 +251,7 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 2508;
                       Promoted=Yes;
-                      Visible=IsSaaS AND NOT IsSandbox;
+                      Visible=IsSaaS;
                       PromotedIsBig=Yes;
                       Image=View;
                       PromotedCategory=Category5 }
@@ -339,6 +339,7 @@
     VAR
       VersionFormatTxt@1000 : TextConst '@@@="v=version abbr, %1=Version string";DEU=v. %1;ENU=v. %1';
       NavExtensionInstallationMgmt@1002 : Codeunit 2500;
+      AppSource@1011 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.AppSource" RUNONCLIENT;
       PublisherOrStatus@1004 : Text;
       VersionDisplay@1009 : Text;
       ActionsEnabled@1006 : Boolean;
@@ -355,7 +356,7 @@
       IsOnPremDisplay@1016 : Boolean;
       PerTenantAppendTxt@1017 : TextConst '@@@="{Locked};%1=formatted version string, %2=not installed constant";DEU=%1 - %2;ENU=%1 - %2';
       IsSandbox@1018 : Boolean;
-      IsInstalled@1011 : Boolean;
+      IsInstalled@1019 : Boolean;
 
     LOCAL PROCEDURE RunOldExtensionInstallation@16();
     VAR
@@ -390,10 +391,12 @@
       IsOnPremDisplay := (NOT IsMarketplaceEnabled OR NOT IsSaaS);
 
       // Set installed filter if we are not displaying like on-prem
+      FILTERGROUP(2);
       IF NOT (IsOnPremDisplay OR IsSaaSInstallAllowed) THEN
         SETFILTER("PerTenant Or Installed",'%1',TRUE)
       ELSE
         SETFILTER("Tenant Visible",'%1',TRUE);
+      FILTERGROUP(0);
     END;
 
     BEGIN

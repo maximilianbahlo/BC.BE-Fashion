@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -540,6 +540,20 @@
                            ENU=Specifies that the archived document is linked to an interaction log entry.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Interaction Exist" }
+
+    { 23  ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 22  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 21  ;1   ;Part      ;
+                ApplicationArea=#Notes;
+                PartType=System;
+                SystemPartID=Notes }
 
   }
   CODE

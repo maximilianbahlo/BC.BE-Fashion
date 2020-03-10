@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04,NOT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,6 @@
                     ORDER(Descending);
     PageType=List;
     UsageCategory=Lists;
-    OnOpenPage=BEGIN
-                 IF FINDFIRST THEN;
-               END;
-
     ActionList=ACTIONS
     {
       { 5       ;    ;ActionContainer;
@@ -196,17 +192,9 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kategoriecode für den Eintrag im Aufgabenwarteschlangenprotokoll an.;
                            ENU=Specifies the category code for the entry in the job queue log.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Job Queue Category Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Error Notification sent";
-                Editable=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Success Notification sent";
-                Editable=false }
 
   }
   CODE
@@ -220,9 +208,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
     END.
   }
 }

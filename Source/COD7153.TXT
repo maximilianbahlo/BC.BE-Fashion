@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -326,6 +326,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookUpDimFilter@57(Dim@1000 : Code[20];VAR Text@1001 : Text) : Boolean;
     VAR
       DimVal@1002 : Record 349;
@@ -477,6 +478,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE FindRec@59(ItemAnalysisView@1011 : Record 7152;DimOption@1000 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';VAR DimCodeBuf@1001 : Record 367;Which@1002 : Text[250];ItemFilter@1019 : Code[250];LocationFilter@1009 : Code[250];PeriodType@1017 : 'Day,Week,Month,Quarter,Year,Accounting Period';VAR DateFilter@1016 : Text[30];VAR PeriodInitialized@1015 : Boolean;InternalDateFilter@1014 : Text[30];Dim1Filter@1013 : Code[250];Dim2Filter@1012 : Code[250];Dim3Filter@1010 : Code[250]) : Boolean;
     VAR
       Item@1003 : Record 27;
@@ -557,6 +559,7 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE NextRec@60(ItemAnalysisView@1009 : Record 7152;DimOption@1000 : 'Item,Period,Location,Dimension 1,Dimension 2,Dimension 3';VAR DimCodeBuf@1001 : Record 367;Steps@1002 : Integer;ItemFilter@1018 : Code[250];LocationFilter@1017 : Code[250];PeriodType@1016 : 'Day,Week,Month,Quarter,Year,Accounting Period';DateFilter@1015 : Text[30];Dim1Filter@1012 : Code[250];Dim2Filter@1011 : Code[250];Dim3Filter@1010 : Code[250]) : Integer;
     VAR
       Item@1003 : Record 27;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                ENU=Posted Transfer Receipts];
     ApplicationArea=#Location;
     SourceTable=Table5746;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Transfer Receipt;
@@ -118,17 +120,11 @@
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Transfer-from Name" }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
                            ENU=Specifies the code of the location that the items are transferred to.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Transfer-to Name" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum für diesen Beleg an.;
@@ -182,11 +178,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

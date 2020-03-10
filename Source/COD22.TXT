@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,FN12.00,BC,EDI,IC,KONSI,LDIFF,NOS,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -128,9 +128,6 @@
       Text033@1040 : TextConst 'DEU=Menge muss -1, 0 oder 1 sein, wenn die Seriennummer angegeben ist.;ENU=Quantity must be -1, 0 or 1 when Serial No. is stated.';
       SkipApplicationCheck@1089 : Boolean;
       CalledFromApplicationWorksheet@1098 : Boolean;
-      "---FN WHS---"@5232652 : Integer;
-      WhseJournalLine_GTT@5232651 : TEMPORARY Record 7311;
-      DontPostFashWhsePostingInC22_G@5232650 : Boolean;
       SalesBlockedErr@1081 : TextConst 'DEU=Dieser Artikel kann nicht verkauft werden, da das Kontrollkästchen "Verkauf gesperrt" auf der Artikelkarte ausgewählt ist.;ENU=You cannot sell this item because the Sales Blocked check box is selected on the item card.';
       PurchasingBlockedErr@1099 : TextConst 'DEU=Dieser Artikel kann nicht gekauft werden, da das Kontrollkästchen "Einkauf gesperrt" auf der Artikelkarte ausgewählt ist.;ENU=You cannot purchase this item because the Purchasing Blocked check box is selected on the item card.';
 
@@ -144,6 +141,7 @@
       EXIT(PostSplitJnlLine(ItemJnlLine2,TrackingSpecExists));
     END;
 
+    [External]
     PROCEDURE RunPostWithReservation@128(VAR ItemJnlLine2@1000 : Record 83;VAR ReservationEntry@1001 : Record 337) : Boolean;
     VAR
       TrackingSpecExists@1002 : Boolean;
@@ -298,33 +296,21 @@
     VAR
       PostItemJnlLine@1002 : Boolean;
     BEGIN
-
-      // Fashion WHS PSB...
-      WhseJournalLine_GTT.DELETEALL;
-      // ...Fashion WHS PSB
-
       PostItemJnlLine := SetupSplitJnlLine(ItemJnlLineToPost,TrackingSpecExists);
       IF NOT PostItemJnlLine THEN
         PostItemJnlLine := IsNotInternalWhseMovement(ItemJnlLineToPost);
 
+      OnPostSplitJnlLineOnBeforeSplitJnlLine(ItemJnlLine,ItemJnlLineToPost,PostItemJnlLine);
+
       WHILE SplitJnlLine(ItemJnlLine,PostItemJnlLine) DO
         IF PostItemJnlLine THEN
           Code;
-      // WHS PSB...
-      IF (NOT PostItemJnlLine) AND NOT (IsNotInternalWhseMovement(ItemJnlLineToPost)) THEN BEGIN
-        PostOnlyInternalWarehouse_FN(ItemJnlLine,0);
-        PostOnlyInternalWarehouse_FN(ItemJnlLine,1);
-      END;
-      // ...WHS PSB
-
       CLEAR(PrevAppliedItemLedgEntry);
       ItemJnlLineToPost := ItemJnlLine;
       CorrectOutputValuationDate(GlobalItemLedgEntry);
       RedoApplications;
 
-      // Fashion WHS PSB...
-      FashionWhsePosting_FN(WhseJournalLine_GTT,TRUE);
-      // ...Fashion WHS PSB
+      OnAfterPostSplitJnlLine(ItemJnlLineToPost,TempTrackingSpecification);
 
       EXIT(PostItemJnlLine);
     END;
@@ -460,6 +446,7 @@
       ValuedQty@1011 : Decimal;
       MfgUnitCost@1010 : Decimal;
       ReTrack@1009 : Boolean;
+      PostWhseJnlLine@1014 : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         IF "Stop Time" <> 0 THEN BEGIN
@@ -573,10 +560,14 @@
               ReserveProdOrderLine.TransferPOLineToItemJnlLine(
                 ProdOrderLine,ItemJnlLine,"Output Quantity (Base)");
 
-          GetLocation("Location Code");
-          IF Location."Bin Mandatory" AND (NOT CalledFromInvtPutawayPick) THEN BEGIN
-            WMSMgmt.CreateWhseJnlLineFromOutputJnl(ItemJnlLine,WhseJnlLine);
-            WMSMgmt.CheckWhseJnlLine(WhseJnlLine,2,0,FALSE);
+          PostWhseJnlLine := TRUE;
+          OnPostOutputOnBeforeCreateWhseJnlLine(ItemJnlLine,PostWhseJnlLine);
+          IF PostWhseJnlLine THEN BEGIN
+            GetLocation("Location Code");
+            IF Location."Bin Mandatory" AND (NOT CalledFromInvtPutawayPick) THEN BEGIN
+              WMSMgmt.CreateWhseJnlLineFromOutputJnl(ItemJnlLine,WhseJnlLine);
+              WMSMgmt.CheckWhseJnlLine(WhseJnlLine,2,0,FALSE);
+            END;
           END;
 
           Description := ProdOrderLine.Description;
@@ -588,14 +579,17 @@
           END;
           PostItem;
           UpdateProdOrderLine(ProdOrderLine,ReTrack);
-          IF Location."Bin Mandatory" AND (NOT CalledFromInvtPutawayPick) THEN
-            WhseJnlRegisterLine.RegisterWhseJnlLine(WhseJnlLine);
+          IF PostWhseJnlLine THEN
+            IF Location."Bin Mandatory" AND (NOT CalledFromInvtPutawayPick) THEN
+              WhseJnlRegisterLine.RegisterWhseJnlLine(WhseJnlLine);
         END;
       END;
     END;
 
     LOCAL PROCEDURE PostItem@28();
     BEGIN
+      OnBeforePostItem(ItemJnlLine);
+
       WITH ItemJnlLine DO BEGIN
         SKUExists := SKU.GET("Location Code","Item No.","Variant Code");
         IF "Item Shpt. Entry No." <> 0 THEN BEGIN
@@ -673,12 +667,7 @@
         THEN
           ItemValuePosting;
 
-        // Fashion...
-        IF (ItemJnlLine."Ident Numbers Type" <> ItemJnlLine."Ident Numbers Type"::Default) AND
-          (ItemJnlLine."Item No." <> ItemJnlLine."Item Category Code") THEN
-        // ...Fashion
-
-          UpdateUnitCost(GlobalValueEntry);
+        UpdateUnitCost(GlobalValueEntry);
       END;
     END;
 
@@ -813,6 +802,8 @@
           ReservMgt.AutoTrack("Remaining Qty. (Base)");
         END;
       END;
+
+      OnAfterUpdateProdOrderLine(ProdOrderLine,ReTrack);
     END;
 
     LOCAL PROCEDURE InsertCapLedgEntry@23(VAR CapLedgEntry@1000 : Record 5832;Qty@1001 : Decimal;InvdQty@1002 : Decimal);
@@ -927,20 +918,6 @@
           CalcCostPerUnit(ValueEntry."Cost Amount (Actual)",ValueEntry."Valued Quantity",FALSE);
         ValueEntry."Cost per Unit (ACY)" :=
           CalcCostPerUnit(ValueEntry."Cost Amount (Actual) (ACY)",ValueEntry."Valued Quantity",TRUE);
-
-        // Fashion...
-        ValueEntry."Location Code" := "Location Code";
-        IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
-          ValueEntry."Sale Time" := "Sale Time";
-          ValueEntry."Cash Register No." := "Cash Register No.";
-        END;
-        IF ("Entry Type" = "Entry Type"::Transfer) THEN
-          IF (ValueEntry."Location Code" <> "New Location Code") THEN
-            ValueEntry."Equation Location Code" := "New Location Code"
-          ELSE
-            ValueEntry."Equation Location Code" := "Location Code";
-        // ...Fashion
-
         ValueEntry.Inventoriable := TRUE;
 
         IF Type = Type::Resource THEN
@@ -1047,10 +1024,6 @@
 
         IF "Entry Type" IN ["Entry Type"::"Assembly Output","Entry Type"::"Assembly Consumption"] THEN
           InsertAsmItemEntryRelation(GlobalItemLedgEntry);
-
-        // Fashion WHS PSB...
-        PostWarehouse_FN(GlobalItemLedgEntry,ItemJnlLine);
-        // ...Fashion WHS PSB
 
         IF (NOT "Phys. Inventory") OR (Quantity <> 0) THEN BEGIN
           InsertItemLedgEntry(GlobalItemLedgEntry,FALSE);
@@ -1275,7 +1248,7 @@
             ERROR(LotNoRequiredErr,"Item No.");
 
           IF NOT DimsAreTaken THEN BEGIN
-            "Dimension Set ID" := GetCombinedDimSetID(ProdOrderComp."Dimension Set ID",ProdOrderLine."Dimension Set ID");
+            "Dimension Set ID" := GetCombinedDimSetID(ProdOrderLine."Dimension Set ID",ProdOrderComp."Dimension Set ID");
             DimsAreTaken := TRUE;
           END;
           ItemJnlCheckLine.RunCheck(ItemJnlLine);
@@ -1644,12 +1617,7 @@
                 EntryFindMethod := '+'
               ELSE
                 EntryFindMethod := '-';
-              // Fashion...
-              // IF NOT ItemLedgEntry2.FIND(EntryFindMethod) THEN
-              IF NOT ItemLedgEntry2.ISEMPTY THEN
-                ItemLedgEntry2.FIND(EntryFindMethod)
-              ELSE
-                // ..Fashion
+              IF NOT ItemLedgEntry2.FIND(EntryFindMethod) THEN
                 EXIT;
             END ELSE
               CASE EntryFindMethod OF
@@ -1761,32 +1729,13 @@
           ItemLedgEntry."Remaining Quantity" := ItemLedgEntry."Remaining Quantity" - AppliedQty;
           ItemLedgEntry.Open := ItemLedgEntry."Remaining Quantity" <> 0;
 
-          // Fashion...
-          IF NOT ItemLedgEntry.Positive THEN BEGIN
-            ItemLedgEntry."Source Purchaser Code" := OldItemLedgEntry."Source Purchaser Code";
-            ItemLedgEntry."Source Purchase Date" := OldItemLedgEntry."Source Purchase Date";
-            ItemLedgEntry."Vendor Item No." := OldItemLedgEntry."Vendor Item No.";
-            ItemLedgEntry.Season := OldItemLedgEntry.Season;
-            ItemLedgEntry."Campaign Code" := OldItemLedgEntry."Campaign Code";
-          END ELSE BEGIN
-            IF (ItemLedgEntry."Ident Numbers Type" <> ItemLedgEntry."Ident Numbers Type"::"Single Ident") AND
-             (ItemLedgEntry."Ident Numbers Type" <> ItemLedgEntry."Ident Numbers Type"::"Group Ident")
-            THEN BEGIN
-              OldItemLedgEntry."Source Purchaser Code" := ItemLedgEntry."Source Purchaser Code";
-              OldItemLedgEntry."Source Purchase Date" := ItemLedgEntry."Source Purchase Date";
-              OldItemLedgEntry."Vendor Item No." := ItemLedgEntry."Vendor Item No.";
-              OldItemLedgEntry.Season := ItemLedgEntry.Season;
-              OldItemLedgEntry."Campaign Code" := ItemLedgEntry."Campaign Code";
-              OldItemLedgEntry.MODIFY;
-            END;
-          END;
-          // ...Fashion
-
           ItemLedgEntry.CALCFIELDS("Reserved Quantity");
           IF ItemLedgEntry."Remaining Quantity" + ItemLedgEntry."Reserved Quantity" = 0 THEN
             EXIT;
         END;
       UNTIL FALSE;
+
+      OnAfterApplyItemLedgEntry(GlobalItemLedgEntry,OldItemLedgEntry,ItemJnlLine);
     END;
 
     LOCAL PROCEDURE ApplyItemLedgEntrySetFilters@167(VAR ToItemLedgEntry@1000 : Record 32;FromItemLedgEntry@1001 : Record 32;ItemTrackingCode@1003 : Record 6502);
@@ -1853,6 +1802,8 @@
             OldItemLedgEntry.FIELDERROR("Remaining Quantity",Text004);
         END ELSE
           OldItemLedgEntry.TESTFIELD(Open,TRUE);
+
+      OnTestFirstApplyItemLedgEntryOnAfterTestFields(ItemLedgEntry,OldItemLedgEntry);
 
       OldItemLedgEntry.CALCFIELDS("Reserved Quantity");
       CheckApplication(ItemLedgEntry,OldItemLedgEntry);
@@ -1953,11 +1904,6 @@
         OnBeforeInsertTransferEntry(NewItemLedgEntry,OldItemLedgEntry,ItemJnlLine);
 
         InsertItemLedgEntry(NewItemLedgEntry,TRUE);
-
-        // Fashion WHS PSB...
-        PostWarehouse_FN(NewItemLedgEntry,ItemJnlLine);
-        // ...Fashion WHS PSB
-
         InsertValueEntry(NewValueEntry,NewItemLedgEntry,TRUE);
 
         UpdateUnitCost(NewValueEntry);
@@ -2001,7 +1947,8 @@
         ItemLedgEntry."Drop Shipment" := "Drop Shipment";
         ItemLedgEntry."Assemble to Order" := "Assemble to Order";
         ItemLedgEntry."No. Series" := "Posting No. Series";
-        IF ItemLedgEntry.Description = Item.Description THEN
+        GetInvtSetup;
+        IF (ItemLedgEntry.Description = Item.Description) AND NOT InvtSetup."Copy Item Descr. to Entries" THEN
           ItemLedgEntry.Description := '';
         ItemLedgEntry."Prod. Order Comp. Line No." := "Prod. Order Comp. Line No.";
         ItemLedgEntry."Variant Code" := "Variant Code";
@@ -2049,11 +1996,7 @@
     END;
 
     LOCAL PROCEDURE InsertItemLedgEntry@5(VAR ItemLedgEntry@1000 : Record 32;TransferItem@1002 : Boolean);
-    VAR
-      FashSetup_LT@5079200 : Record 5079200;
     BEGIN
-      FashSetup_LT.GET;    // Fashion
-
       WITH ItemJnlLine DO BEGIN
         IF ItemLedgEntry.Open THEN BEGIN
           ItemLedgEntry.VerifyOnInventory;
@@ -2061,20 +2004,13 @@
                   ("Job No." <> ''))
           THEN
             IF (ItemLedgEntry.Quantity < 0) AND
-               (NOT FashSetup_LT."Negativ Inventory allowed") AND   // Fashion
                (ItemTrackingCode."SN Specific Tracking" OR ItemTrackingCode."Lot Specific Tracking")
             THEN
               ERROR(Text018,"Serial No.","Lot No.","Item No.","Variant Code");
 
           IF ItemTrackingCode."SN Specific Tracking" THEN BEGIN
             IF ItemLedgEntry.Quantity > 0 THEN
-              IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
-                IF ItemTrackingMgt.FindInInventory("Item No.","Variant Code","New Serial No.") THEN
-                  ERROR(Text014,"New Serial No.");
-              END ELSE BEGIN
-                IF ItemTrackingMgt.FindInInventory("Item No.","Variant Code","Serial No.") THEN
-                  ERROR(Text014,"Serial No.");
-              END;
+              CheckItemSerialNo(ItemJnlLine);
 
             IF NOT (ItemLedgEntry.Quantity IN [-1,0,1]) THEN
               ERROR(Text033);
@@ -2123,7 +2059,7 @@
 
         ItemLedgEntry.UpdateItemTracking;
 
-        OnBeforeInsertItemLedgEntry(ItemLedgEntry,ItemJnlLine);
+        OnBeforeInsertItemLedgEntry(ItemLedgEntry,ItemJnlLine,TransferItem);
         ItemLedgEntry.INSERT(TRUE);
         OnAfterInsertItemLedgEntry(ItemLedgEntry,ItemJnlLine,ItemLedgEntryNo,ValueEntryNo,ItemApplnEntryNo);
 
@@ -2150,6 +2086,7 @@
           ItemReg."From Capacity Entry No." := CapLedgEntryNo;
           ItemReg."To Capacity Entry No." := CapLedgEntryNo;
           ItemReg."Creation Date" := TODAY;
+          ItemReg."Creation Time" := TIME;
           ItemReg."Source Code" := "Source Code";
           ItemReg."Journal Batch Name" := "Journal Batch Name";
           ItemReg."User ID" := USERID;
@@ -2221,46 +2158,11 @@
         PhysInvtLedgEntry."Reason Code" := "Reason Code";
         PhysInvtLedgEntry."User ID" := USERID;
         PhysInvtLedgEntry."No. Series" := "Posting No. Series";
-        IF PhysInvtLedgEntry.Description = Item.Description THEN
+        GetInvtSetup;
+        IF (PhysInvtLedgEntry.Description = Item.Description) AND NOT InvtSetup."Copy Item Descr. to Entries" THEN
           PhysInvtLedgEntry.Description := '';
         PhysInvtLedgEntry."Variant Code" := "Variant Code";
         PhysInvtLedgEntry."Unit of Measure Code" := "Unit of Measure Code";
-
-        // Fashion...
-        PhysInvtLedgEntry.Colour := Colour;
-        PhysInvtLedgEntry."Size Run" := "Size Run";
-        PhysInvtLedgEntry.Size := Size;
-        PhysInvtLedgEntry.Season := Season;
-        PhysInvtLedgEntry.Brand := Brand;
-        PhysInvtLedgEntry.Division := Division;
-        PhysInvtLedgEntry."Main Waregroup" := "Main Waregroup";
-        PhysInvtLedgEntry."Vendor No." := "Vendor No.";
-        PhysInvtLedgEntry."Vendor Item No." :="Vendor Item No.";
-        PhysInvtLedgEntry."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-        PhysInvtLedgEntry."EAN-Code" := "EAN-Code";
-        PhysInvtLedgEntry."Inventory Posting Group" := "Inventory Posting Group";
-        PhysInvtLedgEntry."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-        PhysInvtLedgEntry."Ident Numbers Type" := "Ident Numbers Type";
-        PhysInvtLedgEntry."Item Category Code" :=  "Item Category Code";
-        //PhysInvtLedgEntry."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-        PhysInvtLedgEntry."Salespers./Purch. Code" :=  "Salespers./Purch. Code";
-
-        PhysInvtLedgEntry.FDim1 := FDim1;
-        PhysInvtLedgEntry.FDim2 := FDim2;
-        PhysInvtLedgEntry.FDim3 := FDim3;
-        PhysInvtLedgEntry.FDim4 := FDim4;
-        PhysInvtLedgEntry.FDim5 := FDim5;
-        PhysInvtLedgEntry.FDim6 := FDim6;
-        PhysInvtLedgEntry.FDim7 := FDim7;
-        PhysInvtLedgEntry.FDim8 := FDim8;
-        PhysInvtLedgEntry.FDim9 := FDim9;
-        PhysInvtLedgEntry.FDim10 := FDim10;
-        PhysInvtLedgEntry."Journal Template Name" :=ItemJnlLine."Journal Template Name";
-        PhysInvtLedgEntry."Journal Line No." := ItemJnlLine."Line No.";
-        PhysInvtLedgEntry.Workdate := WORKDATE;
-        PhysInvtLedgEntry.Worktime:=TIME;
-        PhysInvtLedgEntry."User ID":=USERID;
-        // ...Fashion
 
         PhysInvtLedgEntry.Quantity := Quantity;
         PhysInvtLedgEntry."Unit Amount" := "Unit Amount";
@@ -2273,7 +2175,7 @@
         PhysInvtLedgEntry."Phys Invt Counting Period Type" :=
           "Phys Invt Counting Period Type";
 
-        OnBeforeInsertPhysInvtLedgEntry(PhysInvtLedgEntry,ItemJnlLine);
+        OnBeforeInsertPhysInvtLedgEntry(PhysInvtLedgEntry,ItemJnlLineOrigin);
         PhysInvtLedgEntry.INSERT;
 
         InsertItemReg(0,PhysInvtLedgEntry."Entry No.",0,0);
@@ -2389,13 +2291,6 @@
 
         ItemApplnEntry."Creation Date" := CURRENTDATETIME;
         ItemApplnEntry."Created By User" := USERID;
-
-        // Fashion BruttoLagerwert bei Umlagerung...
-        IF (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Transfer) AND
-           (ItemApplnEntry.Quantity > 0) THEN
-          ItemApplnEntry."FN Old Entry No." := OldItemLedgEntry."Entry No.";
-        // ...Fashion
-
         ItemApplnEntry.INSERT(TRUE);
       END;
     END;
@@ -2431,6 +2326,8 @@
       CostAmt@1004 : Decimal;
       CostAmtACY@1005 : Decimal;
     BEGIN
+      OnBeforeInitValueEntry(ValueEntry,ValueEntryNo,ItemJnlLine);
+
       ValueEntryNo := ValueEntryNo + 1;
 
       WITH ItemJnlLine DO BEGIN
@@ -2483,10 +2380,12 @@
             ValueEntry."Valuation Date" := "Posting Date";
         END;
 
-        IF Description = Item.Description THEN
+        GetInvtSetup;
+        IF (Description = Item.Description) AND NOT InvtSetup."Copy Item Descr. to Entries" THEN
           ValueEntry.Description := ''
         ELSE
           ValueEntry.Description := Description;
+
         ValueEntry."Source Code" := "Source Code";
         ValueEntry."Source Type" := "Source Type";
         ValueEntry."Source No." := GetSourceNo(ItemJnlLine);
@@ -2494,7 +2393,6 @@
           ValueEntry."Inventory Posting Group" := "Inventory Posting Group"
         ELSE
           ValueEntry."Inventory Posting Group" := DirCostValueEntry."Inventory Posting Group";
-        ValueEntry."Contact No." := ItemJnlLine."Contact No.";  // Fashion beterna USC 10.11.17 #1012
         ValueEntry."Source Posting Group" := "Source Posting Group";
         ValueEntry."Salespers./Purch. Code" := "Salespers./Purch. Code";
         ValueEntry."Location Code" := ItemLedgEntry."Location Code";
@@ -2815,8 +2713,7 @@
             ItemLedgEntry.Quantity = ItemLedgEntry."Invoiced Quantity");
         END;
 
-        OnBeforeInsertValueEntry(ValueEntry,ItemJnlLine,ItemLedgEntry,ValueEntryNo,InvtPost);
-        OnBeforeInsertValueEntry_FN(ValueEntry,ItemJnlLine,ItemLedgEntry);  // beterna DAN 06.04.18
+        OnBeforeInsertValueEntry(ValueEntry,ItemJnlLine,ItemLedgEntry,ValueEntryNo,InvtPost,CalledFromAdjustment);
 
         IF ValueEntry.Inventoriable AND NOT Item."Inventory Value Zero" THEN
           PostInventoryToGL(ValueEntry);
@@ -2841,10 +2738,10 @@
 
     LOCAL PROCEDURE InsertOHValueEntry@5812(ValueEntry@1000 : Record 5802;OverheadAmount@1001 : Decimal;OverheadAmountACY@1002 : Decimal);
     BEGIN
+      OnBeforeInsertOHValueEntry(ValueEntry,Item,OverheadAmount,OverheadAmountACY);
+
       IF Item."Inventory Value Zero" OR NOT ValueEntry.Inventoriable THEN
         EXIT;
-
-      OnBeforeInsertOHValueEntry(ValueEntry,Item,OverheadAmount,OverheadAmountACY);
 
       ValueEntryNo := ValueEntryNo + 1;
 
@@ -3049,12 +2946,6 @@
                   ValueEntry."Posting Date",GLSetup."Additional Reporting Currency"));
         END;
 
-        //TODO: Wird eigentlich durch Insert/Modify-Event für T5802 sichergestellt
-        // Fashion...
-        IF ValueEntry."Cost Amount (Actual)" <> 0 THEN
-          ValueEntry."Cost Amount (LCY)" := ValueEntry."Cost Amount (Actual)";
-        // ...Fashion
-
         "Discount Amount" := 0;
         ValueEntry."Discount Amount" := 0;
         "Cost per Unit" := 0;
@@ -3161,6 +3052,7 @@
     LOCAL PROCEDURE GetValuationDate@5813(VAR ValueEntry@1000 : Record 5802;OldItemLedgEntry@1001 : Record 32);
     VAR
       OldValueEntry@1002 : Record 5802;
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH OldItemLedgEntry DO BEGIN
         OldValueEntry.SETCURRENTKEY("Item Ledger Entry No.","Entry Type");
@@ -3168,7 +3060,10 @@
         OldValueEntry.SETRANGE("Entry Type",OldValueEntry."Entry Type"::Revaluation);
         IF NOT OldValueEntry.FINDLAST THEN BEGIN
           OldValueEntry.SETRANGE("Entry Type");
-          OnGetValuationDateOnBeforeFindOldValueEntry(OldValueEntry);
+          IsHandled := FALSE;
+          OnGetValuationDateOnBeforeFindOldValueEntry(OldValueEntry,IsHandled);
+          IF IsHandled THEN
+            EXIT;
           OldValueEntry.FINDLAST;
         END;
         IF Positive THEN BEGIN
@@ -3767,18 +3662,8 @@
         TempSplitItemJnlLine.DELETE;
         EXIT(TRUE);
       END;
-
-      // Fashion BEDAV CZ 11.03.16 ...
-      IF ItemJnlLine."Phys. Inventory" OR
-         ItemJnlLine."Cr. Phys. Invt. for Con. Item"
-      THEN
+      IF ItemJnlLine."Phys. Inventory" THEN
         InsertPhysInventoryEntry;
-
-      // statt:
-      // IF ItemJnlLine."Phys. Inventory" THEN
-        // InsertPhysInventoryEntry;
-      // ...Fashion BEDAV CZ 11.03.16
-
       EXIT(FALSE);
     END;
 
@@ -4038,6 +3923,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UndoValuePostingWithJob@138(OldItemLedgEntryNo@1008 : Integer;NewItemLedgEntryNo@1007 : Integer);
     VAR
       OldItemLedgEntry@1001 : Record 32;
@@ -4124,6 +4010,7 @@
       OldItemLedgEntry."Last Invoice Date" := LastInvoiceDate;
       OldItemLedgEntry."Invoiced Quantity" := OldItemLedgEntry.Quantity;
       OldItemLedgEntry."Shipped Qty. Not Returned" := 0;
+      OnBeforeOldItemLedgEntryModify(OldItemLedgEntry);
       OldItemLedgEntry.MODIFY;
     END;
 
@@ -4170,7 +4057,7 @@
       NewValueEntry."Expected Cost Posted to G/L" := 0;
       NewValueEntry."Exp. Cost Posted to G/L (ACY)" := 0;
 
-      OnBeforeInsertCorrValueEntry(NewValueEntry,OldValueEntry,ItemJnlLine);
+      OnBeforeInsertCorrValueEntry(NewValueEntry,OldValueEntry,ItemJnlLine,Sign,CalledFromAdjustment);
 
       IF NewValueEntry.Inventoriable AND NOT Item."Inventory Value Zero" THEN
         PostInventoryToGL(NewValueEntry);
@@ -4237,6 +4124,8 @@
         IF LotRequired THEN
           ItemJnlLine.TESTFIELD("New Lot No.");
       END;
+
+      OnAfterCheckItemTracking(ItemJnlLine);
     END;
 
     LOCAL PROCEDURE CheckItemTrackingInfo@44(VAR ItemJnlLine2@1000 : Record 83;VAR TrackingSpecification@1001 : Record 336;SNInfoRequired@1005 : Boolean;LotInfoRequired@1004 : Boolean);
@@ -4247,16 +4136,10 @@
       OnBeforeCheckItemTrackingInfo(ItemJnlLine2,TrackingSpecification,SNInfoRequired,LotInfoRequired);
 
       IF SNInfoRequired THEN BEGIN
-        // Fashion BEDAV DAN 18.10.16
-        CheckInsertSNLotInfo_FN(ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."Serial No.",'',ItemJnlLine2.Description);
-
         SerialNoInfo.GET(
           ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."Serial No.");
         SerialNoInfo.TESTFIELD(Blocked,FALSE);
         IF TrackingSpecification."New Serial No." <> '' THEN BEGIN
-          // Fashion BEDAV DAN 18.10.16
-          CheckInsertSNLotInfo_FN(ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."New Serial No.",'',ItemJnlLine2.Description);
-
           SerialNoInfo.GET(
             ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."New Serial No.");
           SerialNoInfo.TESTFIELD(Blocked,FALSE);
@@ -4275,16 +4158,10 @@
       END;
 
       IF LotInfoRequired THEN BEGIN
-        // Fashion BEDAV DAN 18.10.16
-        CheckInsertSNLotInfo_FN(ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",'',TrackingSpecification."Lot No.",ItemJnlLine2.Description);
-
         LotNoInfo.GET(
           ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."Lot No.");
         LotNoInfo.TESTFIELD(Blocked,FALSE);
         IF TrackingSpecification."New Lot No." <> '' THEN BEGIN
-          // Fashion BEDAV DAN 18.10.16
-          CheckInsertSNLotInfo_FN(ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",'',TrackingSpecification."New Lot No.",ItemJnlLine2.Description);
-
           LotNoInfo.GET(
             ItemJnlLine2."Item No.",ItemJnlLine2."Variant Code",TrackingSpecification."New Lot No.");
           LotNoInfo.TESTFIELD(Blocked,FALSE);
@@ -4303,6 +4180,24 @@
       END;
 
       OnAfterCheckItemTrackingInfo(ItemJnlLine2,TrackingSpecification,SNInfoRequired,LotInfoRequired);
+    END;
+
+    LOCAL PROCEDURE CheckItemSerialNo@172(ItemJnlLine@1000 : Record 83);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckSerialNo(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH ItemJnlLine DO
+        IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
+          IF ItemTrackingMgt.FindInInventory("Item No.","Variant Code","New Serial No.") THEN
+            ERROR(Text014,"New Serial No.")
+        END ELSE
+          IF ItemTrackingMgt.FindInInventory("Item No.","Variant Code","Serial No.") THEN
+            ERROR(Text014,"Serial No.");
     END;
 
     LOCAL PROCEDURE InsertTempTrkgSpecification@46(FreeEntryNo@1000 : Integer);
@@ -4726,6 +4621,7 @@
       ValueEntry.MODIFYALL("Valued By Average Cost",ValuedByAverage);
     END;
 
+    [External]
     PROCEDURE CostAdjust@92();
     VAR
       InvtSetup@1001 : Record 313;
@@ -5047,6 +4943,7 @@
       JobPlanningLineReserve.TransferJobLineToItemJnlLine(JobPlanningLine,ToItemJnlLine,ToItemJnlLine."Quantity (Base)");
     END;
 
+    [External]
     PROCEDURE SetupTempSplitItemJnlLine@101(ItemJnlLine2@1003 : Record 83;SignFactor@1001 : Integer;VAR NonDistrQuantity@1005 : Decimal;VAR NonDistrAmount@1006 : Decimal;VAR NonDistrAmountACY@1007 : Decimal;VAR NonDistrDiscountAmount@1008 : Decimal;Invoice@1002 : Boolean) : Boolean;
     VAR
       FloatingFactor@1004 : Decimal;
@@ -5208,6 +5105,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCheckItemTracking@178(ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCheckItemTrackingInfo@142(VAR ItemJnlLine2@1003 : Record 83;VAR TrackingSpecification@1002 : Record 336;SNInfoRequired@1001 : Boolean;LotInfoRequired@1000 : Boolean);
     BEGIN
     END;
@@ -5233,7 +5135,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertItemLedgEntry@147(VAR ItemLedgerEntry@1000 : Record 32;ItemJournalLine@1001 : Record 83);
+    LOCAL PROCEDURE OnBeforeInsertItemLedgEntry@147(VAR ItemLedgerEntry@1000 : Record 32;ItemJournalLine@1001 : Record 83;TransferItem@1002 : Boolean);
     BEGIN
     END;
 
@@ -5243,7 +5145,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertValueEntry@107(VAR ValueEntry@1000 : Record 5802;ItemJournalLine@1001 : Record 83;VAR ItemLedgerEntry@1002 : Record 32;VAR ValueEntryNo@1003 : Integer;VAR InventoryPostingToGL@1004 : Codeunit 5802);
+    LOCAL PROCEDURE OnBeforeInsertValueEntry@107(VAR ValueEntry@1000 : Record 5802;ItemJournalLine@1001 : Record 83;VAR ItemLedgerEntry@1002 : Record 32;VAR ValueEntryNo@1003 : Integer;VAR InventoryPostingToGL@1004 : Codeunit 5802;CalledFromAdjustment@1005 : Boolean);
     BEGIN
     END;
 
@@ -5283,12 +5185,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertCorrValueEntry@111(VAR NewValueEntry@1000 : Record 5802;OldValueEntry@1001 : Record 5802;VAR ItemJournalLine@1002 : Record 83);
+    LOCAL PROCEDURE OnBeforeInsertCorrValueEntry@111(VAR NewValueEntry@1000 : Record 5802;OldValueEntry@1001 : Record 5802;VAR ItemJournalLine@1002 : Record 83;Sign@1003 : Integer;CalledFromAdjustment@1004 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertCorrValueEntry@112(VAR NewValueEntry@1002 : Record 5802;VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItem@183(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
 
@@ -5353,12 +5260,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSerialNo@174(ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitValueEntry@171(VAR ValueEntry@1000 : Record 5802;VAR ValueEntryNo@1001 : Integer;VAR ItemJournalLine@1002 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeInsertOHValueEntry@156(VAR ValueEntry@1000 : Record 5802;VAR Item@1001 : Record 27;VAR OverheadAmount@1002 : Decimal;VAR OverheadAmountACY@1003 : Decimal);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertVarValueEntry@157(VAR ValueEntry@1000 : Record 5802;VAR Item@1001 : Record 27;VAR VarianceAmount@1003 : Decimal;VAR VarianceAmountACY@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOldItemLedgEntryModify@182(VAR OldItemLedgerEntry@1000 : Record 32);
     BEGIN
     END;
 
@@ -5373,7 +5295,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterApplyItemLedgEntry@181(VAR GlobalItemLedgerEntry@1000 : Record 32;VAR OldItemLedgerEntry@1001 : Record 32;ItemJournalLine@1002 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterApplyItemLedgEntrySetFilters@165(VAR ItemLedgerEntry2@1000 : Record 32;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostSplitJnlLine@177(VAR ItemJournalLine@1000 : Record 83;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336);
     BEGIN
     END;
 
@@ -5383,7 +5315,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetValuationDateOnBeforeFindOldValueEntry@166(VAR OldValueEntry@1000 : Record 5802);
+    LOCAL PROCEDURE OnAfterUpdateProdOrderLine@175(VAR ProdOrderLine@1000 : Record 5406;ReTrack@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetValuationDateOnBeforeFindOldValueEntry@166(VAR OldValueEntry@1000 : Record 5802;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -5402,7 +5339,22 @@
     BEGIN
     END;
 
-    LOCAL PROCEDURE PrepareItem@130(ItemJnlLineToPost@1000 : Record 83);
+    [Integration]
+    LOCAL PROCEDURE OnPostOutputOnBeforeCreateWhseJnlLine@180(VAR ItemJournalLine@1000 : Record 83;VAR PostWhseJnlLine@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostSplitJnlLineOnBeforeSplitJnlLine@179(VAR ItemJournalLine@1000 : Record 83;VAR ItemJournalLineToPost@1001 : Record 83;VAR PostItemJournalLine@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTestFirstApplyItemLedgEntryOnAfterTestFields@176(ItemLedgerEntry@1000 : Record 32;OldItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE PrepareItem@130(VAR ItemJnlLineToPost@1000 : Record 83);
     BEGIN
       ItemJnlLine.COPY(ItemJnlLineToPost);
 
@@ -5464,6 +5416,7 @@
       TempItemApplnEntryHistory.DELETEALL;
     END;
 
+    [External]
     PROCEDURE UndoApplications@122();
     VAR
       ItemLedgEntry@1000 : Record 32;
@@ -5605,453 +5558,6 @@
       EXIT(DimMgt.GetCombinedDimensionSetID(DimID,DummyGlobalDimCode[1],DummyGlobalDimCode[2]));
     END;
 
-    PROCEDURE "###Fashion###"@5079204();
-    BEGIN
-    END;
-
-    PROCEDURE ChangeQuantity_FN@5079202(VAR ItemJnlLine_PT@5079201 : Record 83;NewQty_P@5079200 : Decimal);
-    VAR
-      OldQty_L@5079202 : Decimal;
-    BEGIN
-      // Fashion...
-      WITH ItemJnlLine_PT DO BEGIN
-        OldQty_L := Quantity;
-        Quantity := NewQty_P;
-        IF "Qty. per Unit of Measure" = 0 THEN
-          "Qty. per Unit of Measure" := 1;
-        "Quantity (Base)" := ROUND(Quantity * "Qty. per Unit of Measure",0.00001);
-        "Invoiced Quantity" := Quantity;
-        "Invoiced Qty. (Base)" := ROUND("Invoiced Quantity" * "Qty. per Unit of Measure",0.00001);
-
-        IF Quantity <> 0 THEN BEGIN
-          "Discount Amount" := "Discount Amount" / OldQty_L * Quantity;
-          "Unit Amount" := "Unit Amount" / OldQty_L * Quantity;
-          "Discount Amount Gross (LCY)" := "Discount Amount Gross (LCY)"/ OldQty_L * Quantity;
-          Amount := Amount / OldQty_L * Quantity;
-          "Amount (ACY)" := "Amount (ACY)" / OldQty_L * Quantity;
-        END ELSE BEGIN
-          "Discount Amount" := 0;
-          "Unit Amount" := 0;
-          "Discount Amount Gross (LCY)" := 0;
-          Amount := 0;
-          "Amount (ACY)" := 0;
-        END;
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckRounding_FN@5079201(VAR ItemJournalLineBuf_PT@5079201 : Record 83;ItemJournalLine_PT@5079200 : Record 83);
-    BEGIN
-      // Fashion...
-      WITH ItemJournalLineBuf_PT DO BEGIN
-        "Discount Amount" := "Discount Amount" - ItemJournalLine_PT."Discount Amount";
-        "Unit Amount" := "Unit Amount" - ItemJournalLine_PT."Unit Amount";
-        "Discount Amount Gross (LCY)" := "Discount Amount Gross (LCY)" - ItemJournalLine_PT."Discount Amount Gross (LCY)";
-        Amount := Amount - ItemJournalLine_PT.Amount;
-        "Amount (ACY)" := "Amount (ACY)" - ItemJournalLine_PT."Amount (ACY)";
-      END;
-      // ...Fashion
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeInsertValueEntry_FN@5079203(VAR ValueEntry@1001 : Record 5802;VAR ItemJournalLine@1000 : Record 83;VAR ItemLedgerEntry@5079200 : Record 32);
-    BEGIN
-    END;
-
-    PROCEDURE "-----FN WHS-----"@5232654();
-    BEGIN
-    END;
-
-    PROCEDURE PostWarehouse_FN@1119402004(ItemLedgEntry_PT@1119402001 : Record 32;ItemJnlLine_PT@1119402000 : Record 83);
-    VAR
-      BEWarehouseSetup_LT@5232650 : Record 5232650;
-      WhseSetup_LT@1119402006 : Record 5769;
-      WhseJournalLine_LT@1119402005 : Record 7311;
-      Location_LT@1119402004 : Record 14;
-      Location2_LT@1119402003 : Record 14;
-      Bin_LT@1119402002 : Record 7354;
-      WhseJnlRegLine_LC@1119402008 : Codeunit 7301;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET();
-      IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-        EXIT;
-
-      WITH ItemLedgEntry_PT DO BEGIN
-        Location_LT.GET("Location Code");
-
-        IF NOT (Location_LT."Bin Mandatory") THEN
-          EXIT;
-      {
-        IF ItemJnlLine_PT."Phys. Inventory" THEN
-          EXIT;
-      }
-
-        BEWarehouseSetup_LT.GET();
-        BEWarehouseSetup_LT.TESTFIELD("MDE Whse. J. Template");
-        BEWarehouseSetup_LT.TESTFIELD("MDE Whse. J. Batch Name");
-
-        CLEAR(WhseJournalLine_LT);
-        WhseJournalLine_LT.INIT;
-
-        WhseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."MDE Whse. J. Template";
-        WhseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."MDE Whse. J. Batch Name";
-
-        WhseJournalLine_LT."User ID" := USERID;
-        WhseJournalLine_LT."Whse. Document No." := "Document No.";
-        WhseJournalLine_LT."From Item Journal Line" := TRUE;
-        WhseJournalLine_LT.VALIDATE("Location Code",Location_LT.Code);
-        WhseJournalLine_LT.VALIDATE("Item No.","Item No.");
-        WhseJournalLine_LT.VALIDATE("Variant Code","Variant Code");
-        WhseJournalLine_LT."Unit of Measure Code" := "Unit of Measure Code";
-        WhseJournalLine_LT.VALIDATE("From Zone Code",'');
-        WhseJournalLine_LT.VALIDATE("From Bin Code",'');
-        WhseJournalLine_LT.VALIDATE("Zone Code",'');
-        WhseJournalLine_LT.VALIDATE("Bin Code",'');
-        WhseJournalLine_LT.VALIDATE("To Zone Code",'');
-        WhseJournalLine_LT.VALIDATE("To Bin Code",'');
-
-        CASE "Entry Type" OF
-          "Entry Type"::Purchase :
-            IF Positive THEN BEGIN
-              Location_LT.TESTFIELD("Receipt Bin Code");
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
-              IF ItemJnlLine_PT."Bin Code" = '' THEN
-                WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."Receipt Bin Code")
-              ELSE
-                WhseJournalLine_LT.VALIDATE("To Bin Code",ItemJnlLine_PT."Bin Code");
-              WhseJournalLine_LT.VALIDATE(Quantity,Quantity);
-            END ELSE BEGIN
-              Location_LT.TESTFIELD("Purchase Return Bin Code");
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Shipment;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Negative Adjmt.";
-              IF ItemJnlLine_PT."Bin Code" = '' THEN
-                WhseJournalLine_LT.VALIDATE("From Bin Code",Location_LT."Purchase Return Bin Code")
-              ELSE
-                WhseJournalLine_LT.VALIDATE("From Bin Code",ItemJnlLine_PT."Bin Code");
-              WhseJournalLine_LT.VALIDATE(Quantity,- Quantity);
-            END;
-          "Entry Type"::Sale :
-            IF Positive THEN BEGIN
-              Location_LT.TESTFIELD("Sales Return Bin Code");
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
-              IF ItemJnlLine_PT."Bin Code" = '' THEN
-                WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."Sales Return Bin Code")
-              ELSE
-                WhseJournalLine_LT.VALIDATE("To Bin Code",ItemJnlLine_PT."Bin Code");
-              WhseJournalLine_LT.VALIDATE(Quantity,Quantity);
-            END ELSE BEGIN
-              //Verkauf --> WA-Stellplatz
-              Location_LT.TESTFIELD("Shipment Bin Code");
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Shipment;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Negative Adjmt.";
-              IF ItemJnlLine_PT."Bin Code" = '' THEN
-                WhseJournalLine_LT.VALIDATE("From Bin Code",Location_LT."Shipment Bin Code")
-              ELSE
-                WhseJournalLine_LT.VALIDATE("From Bin Code",ItemJnlLine_PT."Bin Code");
-              WhseJournalLine_LT.VALIDATE(Quantity,- Quantity);
-            END;
-          "Entry Type"::"Positive Adjmt." : BEGIN
-            WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
-            WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
-            IF ItemJnlLine_PT."Bin Code" = '' THEN BEGIN
-              Location_LT.TESTFIELD("Adjustment Bin Code");
-              WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."Adjustment Bin Code")
-            END ELSE
-              WhseJournalLine_LT.VALIDATE("To Bin Code",ItemJnlLine_PT."Bin Code");
-            WhseJournalLine_LT.VALIDATE(Quantity,Quantity);
-          END;
-          "Entry Type"::"Negative Adjmt." : BEGIN
-            WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Shipment;
-            WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Negative Adjmt.";
-            IF ItemJnlLine_PT."Bin Code" = '' THEN BEGIN
-              Location_LT.TESTFIELD("Adjustment Bin Code");
-              Bin_LT.GET(Location_LT.Code,Location_LT."Adjustment Bin Code")
-            END ELSE
-              Bin_LT.GET(Location_LT.Code,ItemJnlLine_PT."Bin Code");
-            WhseJournalLine_LT."From Zone Code" := Bin_LT."Zone Code";
-            WhseJournalLine_LT."From Bin Code" := Bin_LT.Code;
-            WhseJournalLine_LT.VALIDATE(Quantity,- Quantity);
-          END;
-          "Entry Type"::Transfer :
-            IF NOT Positive THEN BEGIN
-              Location_LT.TESTFIELD("Shipment Bin Code");
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Shipment;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Negative Adjmt.";
-              IF ItemJnlLine_PT."Bin Code" = '' THEN
-                WhseJournalLine_LT.VALIDATE("From Bin Code",Location_LT."Shipment Bin Code")
-              ELSE
-                WhseJournalLine_LT.VALIDATE("From Bin Code",ItemJnlLine_PT."Bin Code");
-              //!!WhseJournalLine_LT.VALIDATE("From Container No.",ItemJnlLine_PT."Container No.");
-              WhseJournalLine_LT.VALIDATE(Quantity,- Quantity);
-            END ELSE BEGIN
-              WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
-              WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
-              Location2_LT.GET(ItemJnlLine_PT."New Location Code");
-              IF ItemJnlLine_PT."New Bin Code" = '' THEN BEGIN
-      //!!          IF Location2_LT."Quality Proved" THEN BEGIN
-                  Location2_LT.TESTFIELD("Receipt Bin Code");
-                  WhseJournalLine_LT.VALIDATE("To Bin Code",Location2_LT."Receipt Bin Code");
-      //!!          END ELSE BEGIN
-      //!!            Location2_LT.TESTFIELD("QA Bin Code");
-      //!!            WhseJournalLine_LT.VALIDATE("To Bin Code",Location2_LT."QA Bin Code");
-      //!!          END;
-              END ELSE
-                WhseJournalLine_LT.VALIDATE("To Bin Code",ItemJnlLine_PT."New Bin Code");
-              WhseJournalLine_LT.VALIDATE(Quantity,Quantity);
-            END;
-          "Entry Type"::Consumption :
-            ERROR(Text023);
-          "Entry Type"::Output :
-            ERROR(Text024);
-        END;
-        WhseJournalLine_LT."Registering Date" := WORKDATE;
-
-        IF ItemJnlLine_PT."Phys. Inventory" THEN BEGIN
-          WhseJournalLine_LT."Registering Date" := ItemJnlLine_PT."Posting Date";
-          WhseJournalLine_LT."Phys. Inventory" := ItemJnlLine_PT."Phys. Inventory";
-        END;
-
-        IF ItemJnlLine_PT."Whse. Source Type" <> 0 THEN
-          WhseJournalLine_LT."Source Type" := ItemJnlLine_PT."Whse. Source Type"
-        ELSE
-          WhseJournalLine_LT."Source Type" := DATABASE::"Item Journal Line";
-        WhseJournalLine_LT."Source Subtype" := ItemJnlLine_PT."Whse. Source Subtype";
-        IF ItemJnlLine_PT."Whse. Source No." <> '' THEN
-          WhseJournalLine_LT."Source No." := ItemJnlLine_PT."Whse. Source No."
-        ELSE
-          WhseJournalLine_LT."Source No." := ItemJnlLine_PT."Document No.";
-        IF ItemJnlLine_PT."Whse. Source Line No." <> 0 THEN
-          WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Whse. Source Line No."
-        ELSE
-          WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Line No.";
-        WhseJournalLine_LT."Source Subline No." := ItemJnlLine_PT."Whse. Source Subline No.";
-        IF ItemJnlLine_PT."Whse. Source Document" <> 0 THEN
-          WhseJournalLine_LT."Source Document" := ItemJnlLine_PT."Whse. Source Document"
-        ELSE
-          WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";
-        WhseJournalLine_LT."Source Code" := ItemJnlLine_PT."Whse. Source Code";
-        WhseJournalLine_LT."Item Ledger Entry No." := ItemLedgEntry_PT."Entry No.";
-        WhseJournalLine_LT."Reference No." := ItemLedgEntry_PT."Document No.";
-
-        WhseJournalLine_LT."Reason Code" := ItemJnlLine_PT."Reason Code";
-
-        FashionWhsePosting_FN(WhseJournalLine_LT,FALSE);
-      END;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE PostOnlyInternalWarehouse_FN@1119402002(ItemJnlLine_PT@1119402000 : Record 83;WhseDocumentType_P@1119402001 : 'Shipment,Receipt');
-    VAR
-      BEWarehouseSetup_LT@5232650 : Record 5232650;
-      WhseSetup_LT@1119402006 : Record 5769;
-      WhseJournalLine_LT@1119402005 : Record 7311;
-      Location_LT@1119402004 : Record 14;
-      Bin_LT@1119402002 : Record 7354;
-      WhseJnlRegLine_LC@1119402008 : Codeunit 7301;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET();                                            //Test
-      IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN         //Test
-        EXIT;                                                               //Test
-
-      WITH ItemJnlLine_PT DO BEGIN
-        BEWarehouseSetup_LT.GET;
-        BEWarehouseSetup_LT.TESTFIELD("MDE Whse. J. Template");
-        BEWarehouseSetup_LT.TESTFIELD("MDE Whse. J. Batch Name");
-          CASE WhseDocumentType_P OF
-            WhseDocumentType_P::Shipment: Location_LT.GET(ItemJnlLine_PT."Location Code");
-            WhseDocumentType_P::Receipt: Location_LT.GET(ItemJnlLine_PT."New Location Code");
-          END;
-
-          IF Location_LT."Bin Mandatory" {AND (NOT ItemJnlLine_PT."Phys. Inventory")} THEN BEGIN
-
-            CLEAR(WhseJournalLine_LT);
-            WhseJournalLine_LT.INIT;
-
-            WhseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."MDE Whse. J. Template";
-            WhseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."MDE Whse. J. Batch Name";
-
-            WhseJournalLine_LT."User ID" := USERID;
-            WhseJournalLine_LT."Whse. Document No." := "Document No.";
-            WhseJournalLine_LT."From Item Journal Line" := TRUE;
-            WhseJournalLine_LT.VALIDATE("Location Code",Location_LT.Code);
-            WhseJournalLine_LT.VALIDATE("Item No.","Item No.");
-            WhseJournalLine_LT.VALIDATE("Variant Code","Variant Code");
-            WhseJournalLine_LT."Unit of Measure Code" := "Unit of Measure Code";
-            WhseJournalLine_LT.VALIDATE("From Zone Code",'');
-            WhseJournalLine_LT.VALIDATE("From Bin Code",'');
-            WhseJournalLine_LT.VALIDATE("Zone Code",'');
-            WhseJournalLine_LT.VALIDATE("Bin Code",'');
-            WhseJournalLine_LT.VALIDATE("To Zone Code",'');
-            WhseJournalLine_LT.VALIDATE("To Bin Code",'');
-            CASE WhseDocumentType_P  OF
-              WhseDocumentType_P::Shipment:
-                BEGIN
-                  //!! Abgang ---------------------
-                  Location_LT.TESTFIELD("Shipment Bin Code");
-                  WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Shipment;
-                  WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Negative Adjmt.";
-                  IF ItemJnlLine_PT."Bin Code" = '' THEN
-                    WhseJournalLine_LT.VALIDATE("From Bin Code",Location_LT."Shipment Bin Code")
-                  ELSE
-                    WhseJournalLine_LT.VALIDATE("From Bin Code",ItemJnlLine_PT."Bin Code");
-                  WhseJournalLine_LT.VALIDATE(Quantity, Quantity);
-                END;
-              WhseDocumentType_P::Receipt:
-                BEGIN
-                  //!! Zugang ---------------------
-                  WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
-                  WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
-                  IF ItemJnlLine_PT."New Bin Code" = '' THEN BEGIN
-      //!!              IF Location_LT."Quality Proved" THEN BEGIN
-                      Location_LT.TESTFIELD("Receipt Bin Code");
-                      WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."Receipt Bin Code");
-      //!!              END ELSE BEGIN
-      //!!                Location_LT.TESTFIELD("QA Bin Code");
-      //!!                WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."QA Bin Code");
-      //!!              END;
-                  END ELSE
-                    WhseJournalLine_LT.VALIDATE("To Bin Code",ItemJnlLine_PT."New Bin Code");
-                  WhseJournalLine_LT.VALIDATE(Quantity,Quantity);
-                END;
-            END;
-            WhseJournalLine_LT."Registering Date" := WORKDATE;
-
-            IF ItemJnlLine_PT."Phys. Inventory" THEN BEGIN
-              WhseJournalLine_LT."Registering Date" := ItemJnlLine_PT."Posting Date";
-              WhseJournalLine_LT."Phys. Inventory" := ItemJnlLine_PT."Phys. Inventory";
-            END;
-
-            IF ItemJnlLine_PT."Whse. Source Type" <> 0 THEN
-              WhseJournalLine_LT."Source Type" := ItemJnlLine_PT."Whse. Source Type"
-            ELSE
-              WhseJournalLine_LT."Source Type" := DATABASE::"Item Journal Line";
-            WhseJournalLine_LT."Source Subtype" := ItemJnlLine_PT."Whse. Source Subtype";
-            IF ItemJnlLine_PT."Whse. Source No." <> '' THEN
-              WhseJournalLine_LT."Source No." := ItemJnlLine_PT."Whse. Source No."
-            ELSE
-              WhseJournalLine_LT."Source No." := ItemJnlLine_PT."Document No.";
-            IF ItemJnlLine_PT."Whse. Source Line No." <> 0 THEN
-              WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Whse. Source Line No."
-            ELSE
-              WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Line No.";
-            WhseJournalLine_LT."Source Subline No." := ItemJnlLine_PT."Whse. Source Subline No.";
-            IF ItemJnlLine_PT."Whse. Source Document" <> 0 THEN
-              WhseJournalLine_LT."Source Document" := ItemJnlLine_PT."Whse. Source Document"
-            ELSE
-              WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";
-
-            WhseJournalLine_LT."Reference No." := ItemJnlLine_PT."Document No.";
-            WhseJournalLine_LT."Source Code" := ItemJnlLine_PT."Whse. Source Code";
-
-            WhseJournalLine_LT.EAN := ItemJnlLine_PT."EAN-Code";
-            WhseJournalLine_LT."Vendor Item No." := ItemJnlLine_PT."Vendor Item No.";
-            WhseJournalLine_LT."Size Run" := ItemJnlLine_PT."Size Run";
-            WhseJournalLine_LT.Size := ItemJnlLine_PT.Size;
-            WhseJournalLine_LT.Colour := ItemJnlLine_PT.Colour;
-            WhseJournalLine_LT."Item Category Code" := ItemJnlLine_PT."Item Category Code";
-            WhseJournalLine_LT."Item No. 2" := ItemJnlLine_PT."Item No. 2";
-
-            FashionWhsePosting_FN(WhseJournalLine_LT,FALSE);  // FN WHS
-            // statt:
-            // WhseJnlRegLine_LC.RUN(WhseJournalLine_LT);
-          END;
-      END;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE FashionWhsePosting_FN@1119402001(VAR WhseJournalLine_PT@1119402000 : Record 7311;PostBatch_P@1119402004 : Boolean);
-    VAR
-      BEWarehouseSetup_LT@5232650 : Record 5232650;
-      WhseJnlRegLine_LC@1119402001 : Codeunit 7301;
-      NextCounter_L@1119402003 : Integer;
-    BEGIN
-      // Fashion WHS PSB...
-      BEWarehouseSetup_LT.GET;
-      IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
-        EXIT;
-
-      //!!IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        IF PostBatch_P THEN BEGIN
-          IF NOT DontPostFashWhsePostingInC22_G THEN BEGIN
-            IF WhseJournalLine_PT.FIND('-') THEN
-              REPEAT
-                WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-              UNTIL WhseJournalLine_PT.NEXT = 0;
-            WhseJournalLine_PT.DELETEALL;
-          END;
-        END ELSE BEGIN
-          IF WhseJournalLine_GTT.FINDLAST THEN
-            NextCounter_L := WhseJournalLine_GTT."Line No." + 10000
-          ELSE
-            NextCounter_L := 10000;
-
-          WhseJournalLine_GTT := WhseJournalLine_PT;
-          WhseJournalLine_GTT."Line No." := NextCounter_L;
-          WhseJournalLine_GTT.INSERT;
-        END;
-      //!!END ELSE BEGIN
-      //!!  CLEAR(WhseJnlRegLine_LC);
-      //!!  WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-      //!!  WhseJournalLine_PT.DELETEALL;
-      //!!END;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE FashionGetWhseJnlLine_FN@1119402006(VAR WhseJournalLine_PT@1119402000 : Record 7311);
-    BEGIN
-      // Fashion WHS PSB...
-      IF WhseJournalLine_GTT.FIND('-') THEN
-        REPEAT
-          WhseJournalLine_PT := WhseJournalLine_GTT;
-          WhseJournalLine_PT.INSERT;
-        UNTIL WhseJournalLine_GTT.NEXT = 0;
-      // ...Fashion WHS PSB
-    END;
-
-    PROCEDURE DontPostFashWhsePostingInC22_FN@1119402009(DontPostFashWhsePostingInC22_P@1119402000 : Boolean);
-    VAR
-      BEWarehouseSetup_LT@5232650 : Record 5232650;
-    BEGIN
-      // Fashion WHS PSB...
-      DontPostFashWhsePostingInC22_G := DontPostFashWhsePostingInC22_P;
-      // ...Fashion WHS PSB
-    END;
-
-    LOCAL PROCEDURE CheckInsertSNLotInfo_FN@5079200(ItemNo_P@5079201 : Code[20];VariantCode_P@5079202 : Code[10];SerialNo_P@5079203 : Code[20];LotNo_P@5079204 : Code[20];Description_P@5079206 : Text[50]);
-    VAR
-      SerialNoInformation_LT@5079200 : Record 6504;
-      LotNoInformation_LT@5079207 : Record 6505;
-      FashionSetup_LT@5079205 : Record 5079200;
-    BEGIN
-      FashionSetup_LT.GET;
-      IF (SerialNo_P <> '') AND FashionSetup_LT."Save Serial-No.-Info-Record" THEN BEGIN
-        IF NOT SerialNoInformation_LT.GET(ItemNo_P,VariantCode_P,SerialNo_P) THEN BEGIN
-          SerialNoInformation_LT.INIT;
-          SerialNoInformation_LT."Item No." := ItemNo_P;
-          SerialNoInformation_LT."Variant Code" := VariantCode_P;
-          SerialNoInformation_LT."Serial No." := SerialNo_P;
-          SerialNoInformation_LT.Description := Description_P;
-          SerialNoInformation_LT.INSERT;
-        END;
-      END;
-
-      IF (LotNo_P <> '') AND FashionSetup_LT."Save Lot-No.-Info-Record" THEN BEGIN
-        IF NOT LotNoInformation_LT.GET(ItemNo_P,VariantCode_P,LotNo_P) THEN BEGIN
-          LotNoInformation_LT.INIT;
-          LotNoInformation_LT."Item No." := ItemNo_P;
-          LotNoInformation_LT."Variant Code" := VariantCode_P;
-          LotNoInformation_LT."Lot No." := LotNo_P;  //beterna TSC 13.09.2017
-          //beterna TSC 13.09.2017 LotNoInformation_LT."Lot No." := SerialNo_P;
-          LotNoInformation_LT.Description := Description_P;
-          LotNoInformation_LT.INSERT;
-        END;
-      END;
-    END;
-
     LOCAL PROCEDURE CalcILEExpectedAmount@144(VAR OldValueEntry@1001 : Record 5802;ItemLedgerEntryNo@1002 : Integer);
     VAR
       OldValueEntry2@1000 : Record 5802;
@@ -6096,18 +5602,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BC,EDI,IC,KONSI,LDIFFNOS,WHS
-      Fashion VK-Lagerwertposten
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-
-      BEDAV USC 16.10.15- Anpassungen an neues Farbdatenmodell
-      BEDAV DAN 18.10.16 - Automatische Anlage SN/Lot-Karte
-      beterna TSC 13.09.2017 - Anp. Fkt. CheckInsertSNLotInfo_FN
-      beterna USC 10.11.17 - Übernahme der "Contact No." von Artikelzeile auf Wertposten (#1012)
-      beterna DAN 06.04.18 - Event-Publisher für OnBeforeInsertValueEntry_FN inkl. übergabe Artikelposten
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    }
     END.
   }
 }

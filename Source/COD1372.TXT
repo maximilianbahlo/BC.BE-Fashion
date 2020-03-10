@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       PostingCodeunitId@1000 : Integer;
       PostingDateIsNotSetErr@1002 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
 
+    [External]
     PROCEDURE RunBatch@10(VAR PurchaseHeader@1009 : Record 38;ReplacePostingDate@1000 : Boolean;PostingDate@1001 : Date;ReplaceDocumentDate@1002 : Boolean;CalcInvoiceDiscount@1003 : Boolean;Receive@1004 : Boolean;Invoice@1005 : Boolean);
     VAR
       BatchPostParameterTypes@1006 : Codeunit 1370;
@@ -55,6 +56,7 @@
       BatchProcessingMgt.ResetBatchID;
     END;
 
+    [External]
     PROCEDURE RunWithUI@14(VAR PurchaseHeader@1000 : Record 38;TotalCount@1001 : Integer;Question@1002 : Text);
     VAR
       TempErrorMessage@1005 : TEMPORARY Record 700;
@@ -76,16 +78,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetBatchProcessor@13(VAR ResultBatchProcessingMgt@1000 : Codeunit 1380);
     BEGIN
       ResultBatchProcessingMgt := BatchProcessingMgt;
     END;
 
+    [External]
     PROCEDURE SetBatchProcessor@12(NewBatchProcessingMgt@1000 : Codeunit 1380);
     BEGIN
       BatchProcessingMgt := NewBatchProcessingMgt;
     END;
 
+    [External]
     PROCEDURE Code@4(VAR PurchaseHeader@1000 : Record 38);
     VAR
       RecRef@1001 : RecordRef;
@@ -124,6 +129,7 @@
       PurchaseHeader."Print Posted Documents" := FALSE;
     END;
 
+    [External]
     PROCEDURE SetPostingCodeunitId@9(NewPostingCodeunitId@1000 : Integer);
     BEGIN
       PostingCodeunitId := NewPostingCodeunitId;

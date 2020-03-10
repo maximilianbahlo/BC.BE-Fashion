@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,13 +19,12 @@
            END;
 
     OnOpenPage=BEGIN
-                 SetConrolVisibility;
+                 SetControlVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
                        LineApplied := IsApplied;
                        SetUserInteractions;
-                       CalcBalance;
                      END;
 
     OnModifyRecord=BEGIN
@@ -259,7 +258,9 @@
     [External]
     PROCEDURE SetUserInteractions@3();
     BEGIN
-      StyleTxt := SetStyle;
+      StyleTxt := '';
+      IF LineApplied THEN
+        StyleTxt := 'Favorable';
     END;
 
     LOCAL PROCEDURE CalcBalance@4();
@@ -293,7 +294,7 @@
       EXIT(BankAccountLedgerEntry.Amount);
     END;
 
-    LOCAL PROCEDURE SetConrolVisibility@8();
+    LOCAL PROCEDURE SetControlVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

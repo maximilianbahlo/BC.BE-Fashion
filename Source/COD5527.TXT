@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,11 +16,29 @@
   CODE
   {
 
-    PROCEDURE ProcessComplexTypes@1(VAR PurchInvEntityAggregate@1000 : Record 5477;PayToAddressJSON@1001 : Text);
+    [External]
+    PROCEDURE ProcessComplexTypes@1(VAR PurchInvEntityAggregate@1000 : Record 5477;BuyFromAddressJSON@1001 : Text);
     BEGIN
-      ParsePayToVendorAddressFromJSON(PayToAddressJSON,PurchInvEntityAggregate);
+      ParseBuyFromVendorAddressFromJSON(BuyFromAddressJSON,PurchInvEntityAggregate);
     END;
 
+    [External]
+    PROCEDURE ParseBuyFromVendorAddressFromJSON@7(BuyFromAddressJSON@1000 : Text;VAR PurchInvEntityAggregate@1002 : Record 5477);
+    VAR
+      GraphMgtComplexTypes@1003 : Codeunit 5468;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      IF BuyFromAddressJSON <> '' THEN
+        WITH PurchInvEntityAggregate DO BEGIN
+          RecRef.GETTABLE(PurchInvEntityAggregate);
+          GraphMgtComplexTypes.ApplyPostalAddressFromJSON(BuyFromAddressJSON,RecRef,
+            FIELDNO("Buy-from Address"),FIELDNO("Buy-from Address 2"),FIELDNO("Buy-from City"),FIELDNO("Buy-from County"),
+            FIELDNO("Buy-from Country/Region Code"),FIELDNO("Buy-from Post Code"));
+          RecRef.SETTABLE(PurchInvEntityAggregate);
+        END;
+    END;
+
+    [External]
     PROCEDURE ParsePayToVendorAddressFromJSON@10(PayToAddressJSON@1000 : Text;VAR PurchInvEntityAggregate@1002 : Record 5477);
     VAR
       GraphMgtComplexTypes@1003 : Codeunit 5468;
@@ -30,13 +48,30 @@
         WITH PurchInvEntityAggregate DO BEGIN
           RecRef.GETTABLE(PurchInvEntityAggregate);
           GraphMgtComplexTypes.ApplyPostalAddressFromJSON(PayToAddressJSON,RecRef,
-            FIELDNO("Buy-from Address"),FIELDNO("Buy-from Address 2"),FIELDNO("Buy-from City"),FIELDNO("Buy-from County"),
-            FIELDNO("Buy-from Country/Region Code"),FIELDNO("Buy-from Post Code"));
+            FIELDNO("Pay-to Address"),FIELDNO("Pay-to Address 2"),FIELDNO("Pay-to City"),FIELDNO("Pay-to County"),
+            FIELDNO("Pay-to Country/Region Code"),FIELDNO("Pay-to Post Code"));
           RecRef.SETTABLE(PurchInvEntityAggregate);
         END;
     END;
 
-    PROCEDURE PayToVendorAddressToJSON@5(PurchInvEntityAggregate@1000 : Record 5477) JSON : Text;
+    [External]
+    PROCEDURE ParseShipToVendorAddressFromJSON@6(ShipToAddressJSON@1000 : Text;VAR PurchInvEntityAggregate@1002 : Record 5477);
+    VAR
+      GraphMgtComplexTypes@1003 : Codeunit 5468;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      IF ShipToAddressJSON <> '' THEN
+        WITH PurchInvEntityAggregate DO BEGIN
+          RecRef.GETTABLE(PurchInvEntityAggregate);
+          GraphMgtComplexTypes.ApplyPostalAddressFromJSON(ShipToAddressJSON,RecRef,
+            FIELDNO("Ship-to Address"),FIELDNO("Ship-to Address 2"),FIELDNO("Ship-to City"),FIELDNO("Ship-to County"),
+            FIELDNO("Ship-to Country/Region Code"),FIELDNO("Ship-to Post Code"));
+          RecRef.SETTABLE(PurchInvEntityAggregate);
+        END;
+    END;
+
+    [External]
+    PROCEDURE BuyFromVendorAddressToJSON@5(PurchInvEntityAggregate@1000 : Record 5477) JSON : Text;
     VAR
       GraphMgtComplexTypes@1001 : Codeunit 5468;
     BEGIN
@@ -45,6 +80,27 @@
           "Buy-from City","Buy-from County","Buy-from Country/Region Code","Buy-from Post Code",JSON);
     END;
 
+    [External]
+    PROCEDURE PayToVendorAddressToJSON@4(PurchInvEntityAggregate@1000 : Record 5477) JSON : Text;
+    VAR
+      GraphMgtComplexTypes@1001 : Codeunit 5468;
+    BEGIN
+      WITH PurchInvEntityAggregate DO
+        GraphMgtComplexTypes.GetPostalAddressJSON("Pay-to Address","Pay-to Address 2",
+          "Pay-to City","Pay-to County","Pay-to Country/Region Code","Pay-to Post Code",JSON);
+    END;
+
+    [External]
+    PROCEDURE ShipToVendorAddressToJSON@3(PurchInvEntityAggregate@1000 : Record 5477) JSON : Text;
+    VAR
+      GraphMgtComplexTypes@1001 : Codeunit 5468;
+    BEGIN
+      WITH PurchInvEntityAggregate DO
+        GraphMgtComplexTypes.GetPostalAddressJSON("Ship-to Address","Ship-to Address 2",
+          "Ship-to City","Ship-to County","Ship-to Country/Region Code","Ship-to Post Code",JSON);
+    END;
+
+    [External]
     PROCEDURE UpdateIntegrationRecordIds@34(OnlyRecordsWithoutID@1007 : Boolean);
     VAR
       DummyPurchInvEntityAggregate@1001 : Record 5477;
@@ -65,49 +121,6 @@
       PurchaseInvoiceHeaderRecordRef.OPEN(DATABASE::"Purch. Inv. Header");
       GraphMgtGeneralTools.UpdateIntegrationRecords(
         PurchaseInvoiceHeaderRecordRef,DummyPurchInvEntityAggregate.FIELDNO(Id),OnlyRecordsWithoutID);
-    END;
-
-    LOCAL PROCEDURE CheckSupportedTable@3(VAR RecRef@1000 : RecordRef) : Boolean;
-    VAR
-      PurchaseHeader@1002 : Record 38;
-    BEGIN
-      CASE RecRef.NUMBER OF
-        DATABASE::"Purch. Inv. Header":
-          EXIT(TRUE);
-        DATABASE::"Purchase Header":
-          BEGIN
-            RecRef.SETTABLE(PurchaseHeader);
-            EXIT(PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Invoice);
-          END;
-        ELSE
-          EXIT(FALSE);
-      END;
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnPurchaseInvoiceHeader@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
-    VAR
-      DummyPurchInvEntityAggregate@1004 : Record 5477;
-      GraphMgtGeneralTools@1003 : Codeunit 5465;
-    BEGIN
-      IF NOT CheckSupportedTable(RecRef) THEN
-        EXIT;
-
-      GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
-        RecRef,NewId,Handled,RecRef.NUMBER,DummyPurchInvEntityAggregate.FIELDNO(Id));
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    VAR
-      DummyPurchInvEntityAggregate@1004 : Record 5477;
-      GraphMgtGeneralTools@1007 : Codeunit 5465;
-    BEGIN
-      IF NOT CheckSupportedTable(RecRef) THEN
-        EXIT;
-
-      GraphMgtGeneralTools.HandleGetPredefinedIdValue(
-        Id,RecRef,Handled,RecRef.NUMBER,DummyPurchInvEntityAggregate.FIELDNO(Id));
     END;
 
     [EventSubscriber(Codeunit,5465,ApiSetup)]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTableView=WHERE(Contract Type=FILTER(Contract));
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Vertrag;
+                                ENU=New,Process,Report,Print/Send,Contract];
     OnInit=BEGIN
              InvoiceAfterServiceEnable := TRUE;
              PrepaidEnable := TRUE;
@@ -103,7 +105,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
@@ -144,8 +149,9 @@
                       RunPageLink=Contract Type=CONST(Contract),
                                   Contract No.=FIELD(Contract No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 97      ;3   ;Action    ;
                       CaptionML=[DEU=Tr&endscape;
                                  ENU=Tr&endscape];
@@ -179,7 +185,9 @@
                                   Table Subtype=FIELD(Contract Type),
                                   No.=FIELD(Contract No.),
                                   Table Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 194     ;2   ;Action    ;
                       CaptionML=[DEU=&Gewinn-/Verlustposten;
                                  ENU=&Gain/Loss Entries];
@@ -240,7 +248,7 @@
                       ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  DocPrint@1001 : Codeunit 229;
                                BEGIN
@@ -258,6 +266,7 @@
                       ApplicationArea=#Service;
                       Image=CreateCreditMemo;
                       OnAction=VAR
+                                 ConfirmManagement@1002 : Codeunit 27;
                                  W1@1000 : Dialog;
                                  CreditNoteNo@1001 : Code[20];
                                  i@1003 : Integer;
@@ -267,12 +276,12 @@
                                  CurrPage.UPDATE;
                                  TESTFIELD(Status,Status::Signed);
                                  IF "No. of Unposted Credit Memos" <> 0 THEN
-                                   IF NOT CONFIRM(Text009) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text009,TRUE) THEN
                                      EXIT;
 
                                  ServContractMgt.CopyCheckSCDimToTempSCDim(Rec);
 
-                                 IF NOT CONFIRM(Text010,FALSE) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text010,TRUE) THEN
                                    EXIT;
 
                                  ServContractLine.RESET;
@@ -320,13 +329,15 @@
                       Promoted=Yes;
                       Image=NewInvoice;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
+                      OnAction=VAR
+                                 ConfirmManagement@1000 : Codeunit 27;
+                               BEGIN
                                  CurrPage.UPDATE;
                                  TESTFIELD(Status,Status::Signed);
                                  TESTFIELD("Change Status","Change Status"::Locked);
 
                                  IF "No. of Unposted Invoices" <> 0 THEN
-                                   IF NOT CONFIRM(Text003) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
                                      EXIT;
 
                                  IF "Invoice Period" = "Invoice Period"::None THEN
@@ -349,7 +360,7 @@
 
                                  ServContractMgt.CopyCheckSCDimToTempSCDim(Rec);
 
-                                 IF CONFIRM(Text007) THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(Text007,TRUE) THEN BEGIN
                                    CLEAR(ServContractMgt);
                                    ServContractMgt.InitCodeUnit;
                                    ServContractMgt.CreateInvoice(Rec);
@@ -481,8 +492,10 @@
                                  ENU=Record and archive a copy of the contract. Service contracts are automatically filed when you convert contract quotes to service contracts or cancel service contracts.];
                       ApplicationArea=#Service;
                       Image=Agreement;
-                      OnAction=BEGIN
-                                 IF CONFIRM(Text014) THEN
+                      OnAction=VAR
+                                 ConfirmManagement@1000 : Codeunit 27;
+                               BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(Text014,TRUE) THEN
                                    FiledServContract.FileContract(Rec);
                                END;
                                 }
@@ -609,21 +622,24 @@
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
                            ENU=Specifies the customer's address.];
                 ApplicationArea=#Service;
-                SourceExpr=Address }
+                SourceExpr=Address;
+                QuickEntry=FALSE }
 
     { 120 ;3   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Service;
-                SourceExpr="Address 2" }
+                SourceExpr="Address 2";
+                QuickEntry=FALSE }
 
     { 126 ;3   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Orts an, in dem der Debitor seinen Sitz hat.;
                            ENU=Specifies the name of the city in where the customer is located.];
                 ApplicationArea=#Service;
-                SourceExpr=City }
+                SourceExpr=City;
+                QuickEntry=FALSE }
 
     { 24  ;3   ;Group     ;
                 Visible=IsSellToCountyVisible;
@@ -631,22 +647,27 @@
 
     { 17  ;4   ;Field     ;
                 ApplicationArea=#Service;
-                SourceExpr=County }
+                SourceExpr=County;
+                QuickEntry=FALSE }
 
     { 15  ;3   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Service;
-                SourceExpr="Post Code" }
+                SourceExpr="Post Code";
+                QuickEntry=FALSE }
 
     { 19  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Service;
                 SourceExpr="Country/Region Code";
                 OnValidate=BEGIN
                              IsSellToCountyVisible := FormatAddress.UseCounty("Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 114 ;3   ;Field     ;
                 DrillDown=No;
@@ -762,7 +783,8 @@
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den die Rechnung gesendet wird.;
                            ENU=Specifies the address of the customer to whom you sent the invoice.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Address" }
+                SourceExpr="Bill-to Address";
+                QuickEntry=FALSE }
 
     { 130 ;3   ;Field     ;
                 DrillDown=No;
@@ -771,7 +793,8 @@
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Address 2" }
+                SourceExpr="Bill-to Address 2";
+                QuickEntry=FALSE }
 
     { 131 ;3   ;Field     ;
                 DrillDown=No;
@@ -780,7 +803,8 @@
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to City" }
+                SourceExpr="Bill-to City";
+                QuickEntry=FALSE }
 
     { 33  ;3   ;Group     ;
                 Visible=IsBillToCountyVisible;
@@ -790,7 +814,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to County" }
+                SourceExpr="Bill-to County";
+                QuickEntry=FALSE }
 
     { 39  ;3   ;Field     ;
                 DrillDown=No;
@@ -799,7 +824,8 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl der Rechnungsadresse des Debitors an.;
                            ENU=Specifies the postal code of the customer's billing address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Post Code" }
+                SourceExpr="Bill-to Post Code";
+                QuickEntry=FALSE }
 
     { 28  ;3   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -809,7 +835,8 @@
                 OnValidate=BEGIN
                              IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 133 ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -893,7 +920,8 @@
                 ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
                            ENU=Specifies the address that the items are shipped to.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Address" }
+                SourceExpr="Ship-to Address";
+                QuickEntry=FALSE }
 
     { 166 ;3   ;Field     ;
                 DrillDown=No;
@@ -902,7 +930,8 @@
                 ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
                            ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Address 2" }
+                SourceExpr="Ship-to Address 2";
+                QuickEntry=FALSE }
 
     { 127 ;3   ;Field     ;
                 DrillDown=No;
@@ -911,7 +940,8 @@
                 ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
                            ENU=Specifies the city of the address that the items are shipped to.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to City" }
+                SourceExpr="Ship-to City";
+                QuickEntry=FALSE }
 
     { 38  ;3   ;Group     ;
                 Visible=IsShipToCountyVisible;
@@ -921,7 +951,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to County" }
+                SourceExpr="Ship-to County";
+                QuickEntry=FALSE }
 
     { 37  ;3   ;Field     ;
                 DrillDown=No;
@@ -931,13 +962,15 @@
                            ENU=Specifies the postal code of the address that the items are shipped to.];
                 ApplicationArea=#Service;
                 SourceExpr="Ship-to Post Code";
-                Importance=Promoted }
+                Importance=Promoted;
+                QuickEntry=FALSE }
 
     { 36  ;3   ;Field     ;
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Country/Region Code" }
+                SourceExpr="Ship-to Country/Region Code";
+                QuickEntry=FALSE }
 
     { 1902138501;1;Group  ;
                 CaptionML=[DEU=Service;
@@ -1206,11 +1239,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

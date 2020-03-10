@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -93,6 +93,8 @@
       ELSE
         IF NOT AutoCreation THEN
           MESSAGE(Text000 + ExpiredItemMessageText);
+
+      OnAfterCreateInventoryPickMovement(WhseRequest,LineCreated);
     END;
 
     LOCAL PROCEDURE GetWhseRequest@1(VAR WhseRequest@1000 : Record 5765) : Boolean;
@@ -645,6 +647,8 @@
                       NewWhseActivLine."Variant Code",NewWhseActivLine."Lot No.",NewWhseActivLine."Serial No.",
                       FALSE,EntriesExist);
 
+                OnCreatePickOrMoveLineFromHandlingSpec(NewWhseActivLine,TempHandlingSpecification,EntriesExist);
+
                 IF Location."Bin Mandatory" THEN BEGIN
                   // find Take qty. for bin code of source line
                   IF (NewWhseActivLine."Bin Code" <> '') AND (NOT IsInvtMovement OR IsBlankInvtMovement) THEN
@@ -941,6 +945,8 @@
         WhseActivHeader.MODIFY;
         WhseActivHeaderNew := WhseActivHeader;
       END;
+
+      OnAfterAutoCreatePickOrMove(WhseRequest,LineCreated);
     END;
 
     [External]
@@ -1305,6 +1311,7 @@
       NewWhseActivLine."Qty. to Handle" := 0;
       NewWhseActivLine."Qty. to Handle (Base)" := 0;
       RemQtyToPickBase := RemQtyToPickBase - QtyToPickBase;
+      OnBeforeNewWhseActivLineInsert(NewWhseActivLine);
       NewWhseActivLine.INSERT;
 
       IF Location."Bin Mandatory" AND IsInvtMovement THEN BEGIN
@@ -1418,12 +1425,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAutoCreatePickOrMove@65(VAR WarehouseRequest@1001 : Record 5765;LineCreated@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInventoryPickMovement@64(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInsertWhseActivLine@57(VAR WarehouseActivityLine@1000 : Record 5767;SNRequired@1001 : Boolean;LNRequired@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcTotalAvailQtyToPickBase@60(ItemNo@1000 : Code[20];VariantNo@1001 : Code[10];SerialNo@1002 : Code[50];LotNo@1003 : Code[50];LocationCode@1004 : Code[10];BinCode@1005 : Code[20];SourceType@1006 : Integer;SourceSubtype@1007 : Integer;SourceNo@1008 : Code[20];SourceLineNo@1009 : Integer;SourceSublineNo@1010 : Integer;RemQtyToPickBase@1011 : Decimal;VAR TotalAvailQtyToPickBase@1012 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewWhseActivLineInsert@66(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
 
@@ -1484,6 +1506,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFindFromBinContent@61(VAR FromBinContent@1000 : Record 7302;VAR WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePickOrMoveLineFromHandlingSpec@67(VAR WarehouseActivityLine@1000 : Record 5767;TrackingSpecification@1001 : Record 336;EntriesExist@1002 : Boolean);
     BEGIN
     END;
 

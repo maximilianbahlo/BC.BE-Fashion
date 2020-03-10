@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.01,EDI;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,7 @@
                SalesLine@1000 : Record 37;
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::Resource,xRec."No.","No.");
+               DimMgt.RenameDefaultDim(DATABASE::Resource,xRec."No.","No.");
 
                "Last Date Modified" := TODAY;
              END;
@@ -115,18 +116,18 @@
                                                    OptionCaptionML=[DEU=Person,Maschine;
                                                                     ENU=Person,Machine];
                                                    OptionString=Person,Machine }
-    { 3   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+    { 3   ;   ;Name                ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Name" = UPPERCASE(xRec.Name)) OR ("Search Name" = '') THEN
                                                                   "Search Name" := Name;
                                                               END;
 
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 4   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 4   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 5   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 6   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 6   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 7   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -135,6 +136,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -408,7 +413,9 @@
 
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 52  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 52  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 53  ;   ;Post Code           ;Code20        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code"
@@ -416,6 +423,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -437,6 +448,10 @@
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 59  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 60  ;   ;IC Partner Purch. G/L Acc. No.;Code20;
@@ -473,13 +488,9 @@
                                                               ENU=Use Time Sheet] }
     { 951 ;   ;Time Sheet Owner User ID;Code50    ;TableRelation="User Setup";
                                                    OnValidate=BEGIN
-                                                                IF "Time Sheet Owner User ID" <> xRec."Time Sheet Owner User ID" THEN BEGIN
+                                                                IF "Time Sheet Owner User ID" <> xRec."Time Sheet Owner User ID" THEN
                                                                   IF ExistUnprocessedTimeSheets THEN
                                                                     ERROR(Text005,FIELDCAPTION("Time Sheet Owner User ID"));
-
-                                                                  IF (Type = Type::Person) AND ("Time Sheet Owner User ID" <> '') THEN
-                                                                    TimeSheetMgt.CheckResourceTimeSheetOwner("Time Sheet Owner User ID","No.");
-                                                                END;
                                                               END;
 
                                                    DataClassification=EndUserIdentifiableInformation;
@@ -517,33 +528,6 @@
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
-    { 5079200;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
-                                                   OnValidate=BEGIN
-                                                                VALIDATE("Price/Profit Calculation");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079201;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
-                                                                GLSetup_LT@1117300000 : Record 98;
-                                                                VATPostingSetup_LT@1117300001 : Record 325;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                GLSetup_LT.GET;
-                                                                VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup_LT."Unit-Amount Rounding Precision");
-                                                                VALIDATE("Price/Profit Calculation");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=VK-Preis Brutto;
-                                                              ENU=Unit Price Gross];
-                                                   Description=FN }
-    { 5079202;;EDI Charge Sign Code;Code10        ;TableRelation="EDI Charge Sign ";
-                                                   CaptionML=[DEU=EDI Zu-/Abschlagskennzeichencode;
-                                                              ENU=EDI Charge Sign Code];
-                                                   Description=BEDAV BL FN 09.05.2016 }
   }
   KEYS
   {
@@ -553,6 +537,7 @@
     {    ;Name                                     }
     {    ;Type                                     }
     {    ;Base Unit of Measure                     }
+    {    ;Resource Group No.                       }
   }
   FIELDGROUPS
   {
@@ -583,7 +568,6 @@
       DimMgt@1015 : Codeunit 408;
       Text002@1019 : TextConst 'DEU=Sie können %1 nicht ändern, da für diese Ressource Posten vorhanden sind.;ENU=You cannot change %1 because there are ledger entries for this resource.';
       Text004@1022 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
-      TimeSheetMgt@1023 : Codeunit 950;
       Text005@1024 : TextConst 'DEU=%1'' kann nicht geändert werden, da für diese Ressource nicht verarbeitete Arbeitszeitnachweiszeilen vorhanden sind.;ENU=%1 cannot be changed since unprocessed time sheet lines exist for this resource.';
       Text006@1025 : TextConst '@@@=You cannot delete Resource LIFT since unprocessed time sheet lines exist for this resource.;DEU=%1 ''%2'' kann nicht gelöscht werden, da für diese Ressource nicht verarbeitete Arbeitszeitnachweiszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because unprocessed time sheet lines exist for this resource.';
       BaseUnitOfMeasureQtyMustBeOneErr@1026 : TextConst '@@@="%1 Name of Unit of measure (e.g. BOX, PCS, KG...), %2 Qty. of %1 per base unit of measure ";DEU=Die Menge pro Basiseinheit muss 1 sein. %1 wird mit %2 pro Einheit eingerichtet.;ENU=The quantity per base unit of measure must be 1. %1 is set up with %2 per unit of measure.';
@@ -716,11 +700,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI
-      BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
     END.
   }
 }

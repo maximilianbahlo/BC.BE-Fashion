@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,10 +23,6 @@
                DataItemTable=Table5617;
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Maintenance Ledger Entry".Amount);
-                             END;
-
                ReqFilterFields=No. }
 
     { 1   ;1   ;Column  ;COMPANYNAME         ;
@@ -105,7 +101,7 @@
                                SETRANGE(
                                  "Entry No.","FA Register"."From Maintenance Entry No.",
                                  "FA Register"."To Maintenance Entry No.");
-                               CurrReport.CREATETOTALS(Amount);
+                               CLEAR(Amount);
                              END;
 
                OnAfterGetRecord=BEGIN

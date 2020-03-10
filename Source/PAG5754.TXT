@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
@@ -34,8 +34,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Umlagerungsauftrag,Umlagerungsausgang,Umlagerungseingang,Test Lagerbuchungsperiode,Montageauftrag,Gebuchter Montageauftrag;
-                                 ENU=Transfer Order,Transfer Shipment,Transfer Receipt,Inventory Period Test,Assembly Order,Posted Assembly Order];
+                OptionCaptionML=[DEU=Umlagerungsauftrag,Umlagerungsausgang,Umlagerungseingang,Lagerbuchungsperiodentest,Montageauftrag,Gebuchter Montageauftrag,Inventurauftrag - Test,Inventurauftrag,Gebuchter Inventurauftrag,Inventurerfassung,Gebuchte Inventurerfassung;
+                                 ENU=Transfer Order,Transfer Shipment,Transfer Receipt,Inventory Period Test,Assembly Order,Posted Assembly Order,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
@@ -71,11 +71,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -84,7 +86,7 @@
   CODE
   {
     VAR
-      ReportUsage2@1000 : 'Transfer Order,Transfer Shipment,Transfer Receipt,Inventory Period Test,Assembly Order,Posted Assembly Order';
+      ReportUsage2@1000 : 'Transfer Order,Transfer Shipment,Transfer Receipt,Inventory Period Test,Assembly Order,Posted Assembly Order,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording';
 
     LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
     BEGIN
@@ -99,20 +101,27 @@
         ReportUsage2::"Transfer Receipt":
           SETRANGE(Usage,Usage::Inv3);
         ReportUsage2::"Inventory Period Test":
-          SETRANGE(Usage,Usage::"Invt. Period Test");
+          SETRANGE(Usage,Usage::"Invt.Period Test");
         ReportUsage2::"Assembly Order":
-          SETRANGE(Usage,Usage::"Asm. Order");
+          SETRANGE(Usage,Usage::"Asm.Order");
         ReportUsage2::"Posted Assembly Order":
-          SETRANGE(Usage,Usage::"P.Assembly Order");
+          SETRANGE(Usage,Usage::"P.Asm.Order");
+        ReportUsage2::"Phys. Invt. Order":
+          SETRANGE(Usage,Usage::"Phys.Invt.Order");
+        ReportUsage2::"Phys. Invt. Order Test":
+          SETRANGE(Usage,Usage::"Phys.Invt.Order Test");
+        ReportUsage2::"Phys. Invt. Recording":
+          SETRANGE(Usage,Usage::"Phys.Invt.Rec.");
+        ReportUsage2::"Posted Phys. Invt. Order":
+          SETRANGE(Usage,Usage::"P.Phys.Invt.Order");
+        ReportUsage2::"Posted Phys. Invt. Recording":
+          SETRANGE(Usage,Usage::"P.Phys.Invt.Rec.");
       END;
       FILTERGROUP(0);
       CurrPage.UPDATE;
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

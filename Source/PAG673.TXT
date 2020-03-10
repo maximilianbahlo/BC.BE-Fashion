@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02,NOT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -303,6 +303,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Run on Sundays" }
 
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Datumsformel an, mit der die nächste Uhrzeit zur Ausführung des wiederkehrenden Aufgabenwarteschlangenpostens berechnet wird.;
+                           ENU=Specifies the date formula that is used to calculate the next time the recurring job queue entry will run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Next Run Date Formula";
+                Importance=Promoted }
+
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die früheste Uhrzeit für die Ausführung des wiederkehrenden Aufgabenwarteschlangenpostens an.;
                            ENU=Specifies the earliest time of the day that the recurring job queue entry is to be run.];
@@ -327,29 +334,6 @@
                 Importance=Promoted;
                 Editable="Recurring Job" = TRUE }
 
-    { 5079208;2;Field     ;
-                SourceExpr="No. of Seconds between Runs" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Next Start Calculation" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Delete Date Formular Job Q. L." }
-
-    { 5079206;1;Group     ;
-                CaptionML=[DEU=Benachrichtigung;
-                           ENU=Notification];
-                GroupType=Group }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Error Notification" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Notify On Success" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Success Notification" }
-
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Minuten vergehen können, bevor ein wiederkehrendes Projekt mit dem Status "Abwarten" automatisch neu gestartet wird.;
                            ENU=Specifies how many minutes can pass before a recurring job that has the status On Hold is automatically restarted.];
@@ -357,15 +341,26 @@
                 SourceExpr="Inactivity Timeout Period";
                 MinValue=0 }
 
+    { 33  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite }
+
+    { 31  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -414,9 +409,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
     END.
   }
 }

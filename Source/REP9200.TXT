@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -136,11 +136,13 @@
       TransmittedQst@1009 : TextConst 'DEU=Wurde die Exportdatei erfolgreich übertragen?;ENU=Has export file been successfully transmitted?';
       VoidedOrNoDocNoErr@1002 : TextConst 'DEU=Die Exportdatei kann nicht übertragen werden, wenn die Zahlung storniert wurde oder eine Belegnr. fehlt.;ENU=The export file cannot be transmitted if the payment has been voided or is missing a Document No.';
 
+    [External]
     PROCEDURE SetUsageType@2(NewUsageType@1000 : ',Void,Transmit');
     BEGIN
       UsageType := NewUsageType;
     END;
 
+    [External]
     PROCEDURE RTCConfirmTransmit@3() : Boolean;
     BEGIN
       IF NOT CONFIRM(TransmittedQst,FALSE) THEN
@@ -149,6 +151,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetBankAccountNo@1(AccountNumber@1000 : Code[20]);
     BEGIN
       BankAccount.GET(AccountNumber);

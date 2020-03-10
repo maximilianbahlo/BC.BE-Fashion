@@ -1,0 +1,62 @@
+﻿OBJECT Codeunit 341 VAT CaptionClass Mgmt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ExclVATTxt@1001 : TextConst 'DEU=Ohne MwSt.;ENU=Excl. VAT';
+      InclVATTxt@1000 : TextConst 'DEU=Inkl. MwSt.;ENU=Incl. VAT';
+
+    [EventSubscriber(Codeunit,42,OnResolveCaptionClass,"",Skip,Skip)]
+    LOCAL PROCEDURE ResolveCaptionClass@1(CaptionArea@1001 : Text;CaptionExpr@1002 : Text;Language@1000 : Integer;VAR Caption@1003 : Text;VAR Resolved@1004 : Boolean);
+    BEGIN
+      IF CaptionArea = '2' THEN BEGIN
+        Caption := VATCaptionClassTranslate(CaptionExpr);
+        Resolved := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE VATCaptionClassTranslate@2(Caption@1000 : Text) : Text;
+    VAR
+      VATCaptionType@1003 : Text;
+      VATCaptionRef@1002 : Text;
+      CommaPosition@1001 : Integer;
+    BEGIN
+      // VATCAPTIONTYPE
+      // <DataType>   := [SubString]
+      // <Length>     =  1
+      // <DataValue>  :=
+      // '0' -> <field caption + 'Excl. VAT'>
+      // '1' -> <field caption + 'Incl. VAT'>
+
+      CommaPosition := STRPOS(Caption,',');
+      IF CommaPosition > 0 THEN BEGIN
+        VATCaptionType := COPYSTR(Caption,1,CommaPosition - 1);
+        VATCaptionRef := COPYSTR(Caption,CommaPosition + 1);
+        CASE VATCaptionType OF
+          '0':
+            EXIT(STRSUBSTNO('%1 %2',VATCaptionRef,ExclVATTxt));
+          '1':
+            EXIT(STRSUBSTNO('%1 %2',VATCaptionRef,InclVATTxt));
+        END;
+      END;
+      EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

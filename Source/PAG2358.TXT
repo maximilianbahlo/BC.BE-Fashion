@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -136,6 +136,14 @@
                            ENU=Email failed time];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Last Email Sent Time" }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ToolTipML=[DEU=Gibt den ausstehenden Betrag an, d. h. den Betrag, der noch nicht bezahlt wurde.;
+                           ENU=Specifies the outstanding amount, meaning the amount not paid.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Outstanding Status" }
 
   }
   CODE

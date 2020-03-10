@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTable=Table46;
     PageType=List;
     UsageCategory=History;
+    AdditionalSearchTermsML=[DEU=Lagertransaktionen;
+                             ENU=inventory transactions];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -67,44 +69,6 @@
                       PromotedIsBig=Yes;
                       Image=CapacityLedger;
                       PromotedCategory=Process }
-      { 5079200 ;    ;ActionContainer;
-                      ActionContainerType=Reports }
-      { 5079202 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Berichte;
-                                 ENU=&Reports];
-                      Image=Register }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Menge;
-                                 ENU=Item Register - Quantity];
-                      Promoted=Yes;
-                      Image=ItemRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Quantity",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Wert;
-                                 ENU=Item Register - Value];
-                      Promoted=Yes;
-                      Image=JobRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Value",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
       { 3       ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 5       ;1   ;Action    ;
@@ -137,6 +101,12 @@
                            ENU=Specifies the date when the entries in the register were posted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Creation Date" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Posten im Journal gebucht wurden.;
+                           ENU=Specifies the time when the entries in the register were posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Creation Time" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
@@ -208,11 +178,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -222,9 +194,6 @@
   {
 
     BEGIN
-    {
-      Fashion BSF 26.01.2015 - Report "Item Register - Qty." aufrufen
-    }
     END.
   }
 }

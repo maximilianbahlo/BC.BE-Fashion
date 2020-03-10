@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Anlage verschieben,Anlage unterteilen;
+                             ENU=move fixed asset,split fixed asset];
     AutoSplitKey=Yes;
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
@@ -249,11 +251,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -264,8 +268,8 @@
     VAR
       FAReclassJnlManagement@1000 : Codeunit 5646;
       CurrentJnlBatchName@1001 : Code[10];
-      FADescription@1002 : Text[30];
-      NewFADescription@1003 : Text[30];
+      FADescription@1002 : Text[100];
+      NewFADescription@1003 : Text[100];
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN

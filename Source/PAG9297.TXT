@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1097,7 +1097,7 @@
     END;
 
     [External]
-    PROCEDURE Load@1153(MatrixColumns1@1005 : ARRAY [32] OF Text[80];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;ShowWarningLocal@1000 : Boolean;DateFilterLocal@1004 : Text;ItemFilterLocal@1003 : Text;LocationFilterLocal@1002 : Text);
+    PROCEDURE Load@1153(MatrixColumns1@1005 : ARRAY [32] OF Text[100];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;ShowWarningLocal@1000 : Boolean;DateFilterLocal@1004 : Text;ItemFilterLocal@1003 : Text;LocationFilterLocal@1002 : Text);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);
       COPYARRAY(MatrixRecords,MatrixRecords1,1);

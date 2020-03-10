@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
                DataItemTable=Table5969;
                DataItemTableView=SORTING(Contract No.,Change Date,Reason Code);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(ContractLoss,ContractGain);
+                               CLEAR(ContractLoss);
+                               CLEAR(ContractGain);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -140,7 +141,7 @@
       Cust@1002 : Record 18;
       ShiptoAddr@1003 : Record 222;
       ContractGainLossFilter@1004 : Text;
-      CustShiptoName@1005 : Text[50];
+      CustShiptoName@1005 : Text[100];
       ContractGain@1006 : Decimal;
       ContractLoss@1007 : Decimal;
       TotalLbl@3476 : TextConst 'DEU=Gesamt;ENU=Total';

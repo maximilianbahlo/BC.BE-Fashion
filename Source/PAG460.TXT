@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -85,14 +85,26 @@
                 Importance=Additional }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Beträge für Einkaufsrechnungen gerundet werden.;
-                           ENU=Specifies that amounts are rounded for purchase invoices.];
+                ToolTipML=[DEU="Gibt an, ob Beträge für Einkaufsrechnungen gerundet werden. Die Rundung wird wie im Fenster 'Finanzbuchhaltung Einrichtung' im Feld 'Rechnungsrundungspräz. (MW)' angegeben vorgenommen. ";
+                           ENU="Specifies if amounts are rounded for purchase invoices. Rounding is applied as specified in the Inv. Rounding Precision (LCY) field in the General Ledger Setup window. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invoice Rounding" }
 
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Nummer im Feld "Nummer" von Einkaufszeilen übereinstimmt.;
+                           ENU=Specifies if the system will suggest to create a new item when no item matches the number that you enter in the No. Field on purchase lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Create Item from Item No." }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beschreibung auf Kreditorenkarten bei der Buchung in Kreditorenposteneinträge kopiert werden soll.;
+                           ENU=Specifies if you want the name on vendor cards to be copied to vendor ledger entries during posting.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Copy Vendor Name to Entries" }
+
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob die Eingabe einer externen Belegnummer verpflichtend ist.;
-                           ENU=Specifies whether it is mandatory to enter an external document number.];
+                ToolTipML=[DEU=Legt fest, ob es Pflicht sein soll, eine externe Belegnummer in dem Feld 'Externe Belegnummer' im Einkaufskopf oder dem Feld 'Externe Belegnummer' in einer Fibu Buch.-Blattzeile einzugeben.;
+                           ENU=Specifies if it is mandatory to enter an external document number in the External Document No. field on a purchase header or the External Document No. field on a general journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ext. Doc. No. Mandatory" }
 
@@ -103,26 +115,26 @@
                 SourceExpr="Allow VAT Difference" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Einkaufsbelegen berechnet wird.;
-                           ENU=Specifies whether the invoice discount amount is automatically calculated with purchase documents.];
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Einkaufsbelegen berechnet wird. Wenn dieses Kontrollkästchen aktiviert ist, wird der Rechnungsrabattbetrag automatisch berechnet, wenn Sie eine der folgenden Aktionen auf den Verkaufsbelegen durchführen: Statistiken anzeigen, einen Testbericht anzeigen, drucken, buchen.;
+                           ENU=Specifies if the invoice discount amount is automatically calculated with purchase documents. If this check box is selected, then the invoice discount amount is calculated automatically when you do either of the following on a sales document: View statistics, View a test report, Print, Post.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Discount" }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird.;
-                           ENU=Specifies that the invoice discount is calculated according to VAT Identifier.];
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird, das in der MwSt.-Buchungseinrichtung definiert ist. Falls Sie dieses Kontrollkästchen nicht aktivieren, wird der Rechnungsrabatt auf Grundlage der Rechnungssumme berechnet.;
+                           ENU=Specifies whether the invoice discount is calculated according to the VAT identifier that is defined in the VAT posting setup. If you choose not to select this check box, the invoice discount will be calculated based on the invoice total.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Disc. per VAT ID" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, inwieweit im Bereich "Kreditoren & Einkauf" ein Postenausgleich zwischen verschiedenen Währungen möglich ist.;
-                           ENU=Specifies to what extent the application of entries in different currencies is allowed in the Purchases and Payables application area.];
+                ToolTipML=[DEU=Legt fest, ob es zulässig ist, Kreditorenzahlungen in verschiedenen Währungen auszugleichen. Kein: Alle Posten, die an einem Ausgleich beteiligt sind, müssen in derselben Währung sein. EWU: Sie können nur Posten in Euro und in den alten nationalen EWU-Währungen miteinander ausgleichen. Alle: Sie können Posten in verschiedenen Währungen miteinander ausgleichen. Die Posten können in beliebigen Währungen sein.;
+                           ENU=Specifies whether it is allowed to apply vendor payments in different currencies. None: All entries involved in one application must be in the same currency. EMU: You can apply entries in euro and one of the old national currencies (for EMU countries/regions) to one another. All: You can apply entries in different currencies to one another. The entries can be in any currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Appln. between Currencies" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenaufträgen in Bestellungen kopiert werden sollen.;
-                           ENU=Specifies whether to copy comments from blanket orders to purchase orders.];
+                ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenbestellungen in Bestellungen kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from blanket purchase orders to purchase orders.];
                 ApplicationArea=#Suite;
                 SourceExpr="Copy Comments Blanket to Order";
                 Importance=Additional }
@@ -142,28 +154,28 @@
                 Importance=Additional }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob Kommentare aus Einkaufsreklamationen in Verkaufsgutschriften kopiert werden sollen.;
-                           ENU=Specifies whether to copy comments from purchase return orders to sales credit memos.];
+                ToolTipML=[DEU=Legt fest, ob Kommentare aus Einkaufsreklamationen in Einkaufsgutschriften kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from purchase return orders to purchase credit memos.];
                 ApplicationArea=#Comments;
                 SourceExpr="Copy Cmts Ret.Ord. to Cr. Memo";
                 Importance=Additional }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Kommentare aus der Reklamation in die gebuchte Rücklieferung kopiert werden.;
-                           ENU=Specifies that comments are copied from the return order to the posted return shipment.];
+                ToolTipML=[DEU=Legt fest, dass Kommentare aus der Einkaufsreklamation in die gebuchte Rücklieferung kopiert werden.;
+                           ENU=Specifies that comments are copied from the purchase return order to the posted return shipment.];
                 ApplicationArea=#Comments;
                 SourceExpr="Copy Cmts Ret.Ord. to Ret.Shpt";
                 Importance=Additional }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass eine Rücksendung erst gebucht werden kann, wenn in der Bestellzeile das Feld "Ausgleich mit Artikelposten" ein Posten angegeben wird.;
-                           ENU=Specifies that a return transaction cannot be posted unless the Appl.-to Item Entry field on the purchase order line Specifies an entry.];
+                ToolTipML=[DEU=Gibt an, dass eine Rücksendung erst gebucht werden kann, wenn in der Bestellzeile das Feld 'Ausgleich mit Artikelposten' ein Posten angegeben wird.;
+                           ENU=Specifies that a return transaction cannot be posted unless the Appl.-to Item Entry field on the purchase order line specifies an entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Exact Cost Reversing Mandatory" }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass eine Warnmeldung angezeigt wird, wenn Sie einen Auftrag mit nicht bezahltem Vorauszahlungsbetrag erhalten oder in Rechnung stellen.;
-                           ENU=Specifies that a warning message is shown when you receive or invoice an order that has an unpaid prepayment amount.];
+                ToolTipML=[DEU=Legt fest, dass Sie eine Bestellung mit nicht  bezahltem Vorauszahlungsbetrag nicht empfangen oder in Rechnung stellen  können.;
+                           ENU=Specifies that you cannot receive or invoice an order that has an unpaid prepayment amount.];
                 ApplicationArea=#Prepayments;
                 SourceExpr="Check Prepmt. when Posting";
                 Importance=Additional }
@@ -181,8 +193,8 @@
                 SourceExpr="Default Posting Date" }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Standardwert fest, der in Bestellzeilen in das Feld "Menge akt. Lieferung" und in Einkaufsreklamationszeilen in das Feld "Rücklieferungsmenge zu liefern" eingefügt wird.;
-                           ENU=Specifies the default value inserted in the Qty. to Receive field in purchase order lines and in the Return Qty. to Ship field in purchase return order lines.];
+                ToolTipML=[DEU=Legt den Standardwert fest, der in Bestellzeilen in das Feld 'Menge akt. Lieferung' und in Einkaufsreklamationszeilen in das Feld 'Rücklieferungsmenge zu liefern' eingefügt wird.;
+                           ENU=Specifies the default value that is inserted in the Qty. to Receive field in purchase order lines and in the Return Qty. to Ship field on purchase return order lines.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Qty. to Receive";
                 Importance=Additional }
@@ -233,8 +245,8 @@
                 Importance=Additional }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummernserie an, die zum Zuweisen von Nummern zu neuen Einkaufsreklamationen verwendet wird.;
-                           ENU=Specifies the number series that is used to assign numbers to new purchase return orders.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu neuen Einkaufsreklamationen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to new purchase return orders.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Return Order Nos.";
                 Importance=Additional }
@@ -246,8 +258,8 @@
                 SourceExpr="Invoice Nos." }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Einkaufsrechnungen Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase invoices when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Einkaufsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase invoices.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Invoice Nos." }
 
@@ -258,8 +270,8 @@
                 SourceExpr="Credit Memo Nos." }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Einkaufsgutschriften Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase credit memos when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Einkaufsgutschriften verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase credit memos.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Credit Memo Nos." }
 
@@ -271,15 +283,15 @@
                 Importance=Additional }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummernserie an, die verwendet werden soll, wenn Sie Rücklieferungen buchen.;
-                           ENU=Specifies the number series to be used when you post return shipments.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Rücklieferungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted return shipments.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Posted Return Shpt. Nos.";
                 Importance=Additional }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Vorauszahlungsrechnungen für Einkäufe Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that is used to assign numbers to purchase prepayment invoices when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Vorauszahlungsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase prepayment invoices.];
                 ApplicationArea=#Prepayments;
                 SourceExpr="Posted Prepmt. Inv. Nos.";
                 Importance=Additional }
@@ -309,14 +321,14 @@
                 GroupType=Group }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen im Hintergrund verwendet, um Belege zu buchen, einschließlich Aufträgen, Rechnungen, Reklamationen und Gutschriften.;
-                           ENU=Specifies if your business process uses job queues in the background to post documents, including orders, invoices, return orders, and credit memos.];
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen von Einkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post purchase documents in the background.];
                 ApplicationArea=#Suite;
                 SourceExpr="Post with Job Queue" }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen zum Buchen und Drucken von Einkaufsbelegen verwendet. Aktivieren Sie dieses Kontrollkästchen, um Buchen und Drucken im Hintergrund zu ermöglichen.;
-                           ENU=Specifies whether your business process uses job queues to post and print purchase documents. Select this check box to enable background posting and printing.];
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen und Drucken von Einkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post and print purchase documents in the background.];
                 ApplicationArea=#Suite;
                 SourceExpr="Post & Print with Job Queue" }
 
@@ -338,23 +350,25 @@
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Einkaufsangebote archiviert werden sollen, wenn sie gelöscht werden.;
-                           ENU=Specifies if you want to archive purchase quotes, when they are deleted.];
+                           ENU=Specifies if you want to archive purchase quotes when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Quotes" }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Rahmenbestellungen gelöscht werden.;
-                           ENU=Specifies that you want to archive the documents, when you delete blanket purchase orders.];
+                ToolTipML=[DEU=Gibt an, dass Bestellungen archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies that you want to archive purchase orders when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Orders" }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Bestellungen oder Reklamationen gelöscht werden.;
-                           ENU=Specifies that you want to archive the documents, when you delete purchase orders or return orders.];
+                ToolTipML=[DEU=Gibt an, dass Rahmenbestellungen archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies that you want to archive purchase blanket orders when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Blanket Orders" }
 
     { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Einkaufsreklamationen archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies if you want to archive purchase return orders when they are deleted.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Archive Return Orders" }
 
@@ -366,16 +380,16 @@
     { 25  ;2   ;Field     ;
                 CaptionML=[DEU=Standardsollkonto für Nicht-Artikel-Positionen;
                            ENU=Default Debit Account for Non-Item Lines];
-                ToolTipML=[DEU=Legt das Sollkonto fest, das standardmäßig in Einkaufsgutschriftzeilen eingefügt wird.;
-                           ENU=Specifies the debit account that is inserted on purchase credit memo lines by default.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das automatisch in Einkaufszeilen vom Typ 'Soll' eingefügt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enthält. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ 'Finanzbuchhaltungskonto' umgewandelt, und das Feld 'Nr.' in der Einkaufszeile enthält das Konto, das Sie im Feld 'Sachkonto für Nicht-Artikel-Positionen' auswählen.;
+                           ENU=Specifies the G/L account that is automatically inserted on purchase lines of type debit that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the G/L Account for Non-Item Lines field.];
                 ApplicationArea=#Suite;
                 SourceExpr="Debit Acc. for Non-Item Lines" }
 
     { 27  ;2   ;Field     ;
                 CaptionML=[DEU=Standardhabenkonto für Nicht-Artikel-Positionen;
                            ENU=Default Credit Account for Non-Item Lines];
-                ToolTipML=[DEU=Legt das Sollkonto fest, das standardmäßig in Einkaufsgutschriftzeilen eingefügt wird.;
-                           ENU=Specifies the debit account that is inserted on purchase credit memo lines by default.];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das automatisch in Einkaufszeilen vom Typ "Gutschrift" eingefügt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enthält. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ "Finanzbuchhaltungskonto" umgewandelt, und das Feld "Nr." in der Einkaufszeile enthält das Konto, das Sie im Feld "Sachkonto für Nicht-Artikel-Positionen" auswählen.;
+                           ENU=Specifies the G/L account that is automatically inserted on purchase lines of type credit that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the G/L Account for Non-Item Lines field.];
                 ApplicationArea=#Suite;
                 SourceExpr="Credit Acc. for Non-Item Lines" }
 
@@ -383,11 +397,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

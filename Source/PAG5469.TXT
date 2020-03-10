@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,12 +19,6 @@
                     WHERE(Page ID=FILTER(<>0));
     PageType=List;
     UsageCategory=Administration;
-    OnInit=VAR
-             PermissionManager@1000 : Codeunit 9002;
-           BEGIN
-             IsSaaS := PermissionManager.SoftwareAsAService;
-           END;
-
     OnOpenPage=BEGIN
                  SETAUTOCALCFIELDS("Selection Criteria");
                END;
@@ -49,7 +43,6 @@
                                  ENU=Integrates records to the associated integration tables];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      Visible=NOT IsSaaS;
                       Image=Setup;
                       PromotedCategory=Process;
                       OnAction=BEGIN
@@ -71,6 +64,12 @@
     { 3   ;2   ;Field     ;
                 ApplicationArea=#All;
                 SourceExpr=Order }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabelle an, für die die Vorlage gilt.;
+                           ENU=Specifies the table that the template applies to.];
+                ApplicationArea=#All;
+                SourceExpr="Table ID" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seite des API-Webdiensts an, für die die Vorlage gilt.;
@@ -109,7 +108,6 @@
   {
     VAR
       ConditionsText@1000 : Text;
-      IsSaaS@1001 : Boolean;
       ConfirmApiSetupQst@1002 : TextConst 'DEU=Mit dieser Aktion werden die Integrationstabellen für alle APIs gefüllt. Dieser Vorgang kann einige Minuten dauern. Möchten Sie fortfahren?;ENU=This action will populate the integration tables for all APIs and may take several minutes to complete. Do you want to continue?';
 
     BEGIN

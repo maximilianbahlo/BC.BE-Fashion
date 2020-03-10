@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor - Summary Aging];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   FOR i := 3 TO 5 DO
                     PeriodStartDate[i] := CALCDATE(PeriodLength,PeriodStartDate[i - 1]);
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
@@ -28,7 +28,6 @@
                DataItemTable=Table23;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(VendBalanceDueLCY,TotalVendAmtDueLCY);
                                Currency2.Code := '';
                                Currency2.INSERT;
                                IF Currency.FIND('-') THEN
@@ -41,6 +40,9 @@
                OnAfterGetRecord=VAR
                                   DtldVendLedgEntry@1000 : Record 380;
                                 BEGIN
+                                  CLEAR(VendBalanceDueLCY);
+                                  TotalVendAmtDueLCY := 0;
+
                                   PrintLine := FALSE;
                                   LineTotalVendAmountDue := 0;
                                   COPYFILTER("Currency Filter",DtldVendLedgEntry."Currency Code");
@@ -369,6 +371,7 @@
       LineTotalVendAmountDue_Control36CaptionLbl@7399 : TextConst 'DEU=Saldo;ENU=Balance';
       Total__LCY_CaptionLbl@4467 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPeriodStartDate@1000 : Date;NewPeriodLength@1001 : Text[10];NewPrintAmountsInLCY@1002 : Boolean);
     BEGIN
       PeriodStartDate[2] := NewPeriodStartDate;

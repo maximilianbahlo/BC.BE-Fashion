@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -102,10 +102,11 @@
       AssistedSetup@1004 : Record 1803;
       RecordRefVariant@1001 : Variant;
       RecordRef@1000 : RecordRef;
+      DummyRecordID@1002 : RecordID;
+      CurrentRecordId@1003 : RecordID;
     BEGIN
       IF NOT SetupActive THEN
         EXIT;
-      RecordRef.GET("Record ID");
       IF ((Status = Status::Error) OR (Status = Status::Disabled)) AND
          ("Assisted Setup Page ID" > 0) AND
          AssistedSetup.GET("Assisted Setup Page ID") AND
@@ -114,9 +115,14 @@
       THEN
         AssistedSetup.Run
       ELSE BEGIN
-        RecordRef.GET("Record ID");
-        RecordRefVariant := RecordRef;
-        PAGE.RUNMODAL("Page ID",RecordRefVariant);
+        CurrentRecordId := "Record ID";
+        IF CurrentRecordId = DummyRecordID THEN
+          PAGE.RUNMODAL("Page ID")
+        ELSE BEGIN
+          RecordRef.GET("Record ID");
+          RecordRefVariant := RecordRef;
+          PAGE.RUNMODAL("Page ID",RecordRefVariant);
+        END;
       END;
       ReloadServiceConnections;
       IF GET(xRec."No.") THEN;

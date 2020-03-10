@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -747,7 +747,6 @@
                OnPreDataItem=BEGIN
                                VATNoError := FALSE;
                                ApplNoError := FALSE;
-                               CurrReport.CREATETOTALS(TempSalesLine."Line Amount",TempSalesLine."Inv. Discount Amount");
 
                                MoreLines := TempSalesLine.FIND('+');
                                WHILE MoreLines AND (TempSalesLine.Description = '') AND (TempSalesLine."Description 2" = '') AND
@@ -1210,10 +1209,6 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."VAT Base",VATAmountLine."VAT Amount",VATAmountLine."Amount Including VAT",
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -1376,7 +1371,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text050 + Text051
@@ -1474,7 +1470,6 @@
                OnPreDataItem=BEGIN
                                IF NOT ShowCostAssignment THEN
                                  CurrReport.BREAK;
-                               CurrReport.CREATETOTALS("Amount to Assign","Qty. to Assign");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -1711,9 +1706,9 @@
       DimMgt@1060 : Codeunit 408;
       SalesPost@1097 : Codeunit 80;
       SalesHeaderFilter@1061 : Text;
-      SellToAddr@1062 : ARRAY [8] OF Text[50];
-      BillToAddr@1063 : ARRAY [8] OF Text[50];
-      ShipToAddr@1064 : ARRAY [8] OF Text[50];
+      SellToAddr@1062 : ARRAY [8] OF Text[100];
+      BillToAddr@1063 : ARRAY [8] OF Text[100];
+      ShipToAddr@1064 : ARRAY [8] OF Text[100];
       TotalText@1065 : Text[50];
       TotalExclVATText@1066 : Text[50];
       TotalInclVATText@1067 : Text[50];
@@ -2031,6 +2026,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddDimToTempLine@2(SalesLine@1000 : Record 37);
     VAR
       SourceCodeSetup@1002 : Record 242;
@@ -2055,6 +2051,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewShipReceiveOnNextPostReq@1000 : Boolean;NewInvOnNextPostReq@1001 : Boolean;NewShowDim@1002 : Boolean;NewShowCostAssignment@1003 : Boolean);
     BEGIN
       ShipReceiveOnNextPostReq := NewShipReceiveOnNextPostReq;
@@ -2245,6 +2242,7 @@
     VAR
       UserSetupManagement@1002 : Codeunit 5700;
       InvtPeriodEndDate@1001 : Date;
+      TempErrorText@1003 : Text[250];
     BEGIN
       WITH SalesHeader DO
         IF "Posting Date" = 0D THEN
@@ -2253,7 +2251,8 @@
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
           ELSE BEGIN
-            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+            IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+              AddError(TempErrorText);
             IF IsInvtPosting THEN BEGIN
               InvtPeriodEndDate := "Posting Date";
               IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN

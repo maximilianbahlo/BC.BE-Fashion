@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -100,7 +100,9 @@
                DataItemTable=Table32;
                DataItemTableView=SORTING(Item No.,Entry Type,Variant Code,Drop Shipment,Location Code,Posting Date);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Quantity,IncreasesQty,DecreasesQty);
+                               CLEAR(Quantity);
+                               CLEAR(IncreasesQty);
+                               CLEAR(DecreasesQty);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -212,6 +214,7 @@
       ItemOnHandCaptionLbl@7345 : TextConst 'DEU=Lagerbestand;ENU=Inventory';
       ContinuedCaptionLbl@2842 : TextConst 'DEU=Fortsetzung;ENU=Continued';
 
+    [External]
     PROCEDURE InitializeRequest@15(NewPrintOnlyOnePerPage@1000 : Boolean);
     BEGIN
       PrintOnlyOnePerPage := NewPrintOnlyOnePerPage;

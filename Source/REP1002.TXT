@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,8 @@
                  END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Lager abstimmen;
+                             ENU=reconcile inventory];
   }
   DATASET
   {
@@ -697,6 +699,7 @@
       StatisticsMsg@1044 : TextConst '@@@=10 value entries have been posted to the general ledger.;DEU=%1 Wertposten wurden in die Finanzbuchhaltung gebucht.;ENU=%1 value entries have been posted to the general ledger.';
       NothingToPostMsg@1046 : TextConst 'DEU=Nichts in der Finanzbuchhaltung zu buchen.;ENU=There is nothing to post to the general ledger.';
 
+    [External]
     PROCEDURE InitializeRequest@3(NewPostMethod@1000 : Option;NewDocNo@1002 : Code[20];NewPost@1003 : Boolean);
     BEGIN
       PostMethod := NewPostMethod;

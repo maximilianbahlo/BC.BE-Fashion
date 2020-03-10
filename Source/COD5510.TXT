@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -214,8 +214,7 @@
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
-        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -355,7 +354,7 @@
     PROCEDURE SetTemplateAndBatchName@2();
     VAR
       PageTemplate@1001 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';
-      User@1000 : Text[65];
+      User@1000 : Text;
     BEGIN
       ItemJnlTemplate.RESET;
       ItemJnlTemplate.SETRANGE("Page ID",PAGE::"Production Journal");
@@ -448,7 +447,8 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE ReservEntryExist@3(ItemJnlLine2@1001 : Record 83;VAR ReservEntry@1002 : Record 337) : Boolean;
+    [External]
+    PROCEDURE ReservEntryExist@3(ItemJnlLine2@1001 : Record 83;VAR ReservEntry@1002 : Record 337) : Boolean;
     BEGIN
       WITH ItemJnlLine2 DO BEGIN
         ReservEntry.RESET;
@@ -478,7 +478,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetTemplateAndBatchName@18(VAR ItemJournalTemplate@1001 : Record 82;User@1000 : Text[65]);
+    LOCAL PROCEDURE OnAfterSetTemplateAndBatchName@18(VAR ItemJournalTemplate@1001 : Record 82;VAR User@1000 : Text);
     BEGIN
     END;
 
@@ -503,9 +503,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

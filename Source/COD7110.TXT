@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -293,6 +293,7 @@
       AnalysisLine.SETFILTER("Source No. Filter",CurrentSourceTypeNoFilter);
     END;
 
+    [External]
     PROCEDURE LookupSourceNo@8(VAR AnalysisLine@1000 : Record 7114;CurrentSourceTypeFilter@1002 : ' ,Customer,Vendor,Item';VAR CurrentSourceTypeNoFilter@1001 : Text);
     VAR
       CustList@1005 : Page 22;
@@ -344,6 +345,7 @@
         Date,StartDate,EndDate,PeriodError,Steps,Type,RangeFromType,RangeToType,RangeFromInt,RangeToInt);
     END;
 
+    [External]
     PROCEDURE CalcCell@29(VAR AnalysisLine@1000 : Record 7114;VAR AnalysisColumn@1001 : Record 7118;DrillDown@1004 : Boolean) : Decimal;
     VAR
       ErrorText@1002 : Text;

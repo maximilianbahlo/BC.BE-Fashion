@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,11 +27,8 @@
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
                                PageGroupNo := 1;
-
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS(
-                                 "Cust. Ledger Entry"."Sales (LCY)","Cust. Ledger Entry"."Profit (LCY)",
-                                 AdjProfit,ProfitCommissionAmt,AdjProfitCommissionAmt,SalesCommissionAmt);
+                               ClearAmounts;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -143,9 +140,7 @@
                DataItemTableView=SORTING(Salesperson Code,Posting Date)
                                  WHERE(Document Type=FILTER(Invoice|Credit Memo));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 "Sales (LCY)","Profit (LCY)",AdjProfit,
-                                 ProfitCommissionAmt,AdjProfitCommissionAmt,SalesCommissionAmt);
+                               ClearAmounts;
                              END;
 
                OnAfterGetRecord=VAR
@@ -245,6 +240,14 @@
       AdjProfit_Control39CaptionLbl@5087 : TextConst 'DEU=DB reguliert (MW);ENU=Adjusted Profit (LCY)';
       AdjProfitCommissionAmt_Control45CaptionLbl@1782 : TextConst 'DEU=DB reguliert - Provision (MW);ENU=Adjusted Profit Commission (LCY)';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
+
+    LOCAL PROCEDURE ClearAmounts@1();
+    BEGIN
+      CLEAR(AdjProfit);
+      CLEAR(ProfitCommissionAmt);
+      CLEAR(AdjProfitCommissionAmt);
+      CLEAR(SalesCommissionAmt);
+    END;
 
     BEGIN
     END.

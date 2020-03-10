@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
     { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS
@@ -55,18 +55,21 @@
     [External]
     PROCEDURE CreateGenJnlFromStdJnl@1(StdGenJnl@1005 : Record 750;JnlBatchName@1003 : Code[10]);
     VAR
-      StdGenJnlLine@1000 : Record 751;
+      DocumentNo@1001 : Code[20];
     BEGIN
-      Initialize(StdGenJnl,JnlBatchName);
+      IF StdGenJnl.IsZeroAmountJournal THEN
+        DocumentNo := TryGetNextDocumentNo(StdGenJnl."Journal Template Name",JnlBatchName);
 
-      StdGenJnlLine.SETRANGE("Journal Template Name",StdGenJnl."Journal Template Name");
-      StdGenJnlLine.SETRANGE("Standard Journal Code",StdGenJnl.Code);
-      OpenWindow(Text000,StdGenJnlLine.COUNT);
-      IF StdGenJnlLine.FIND('-') THEN
-        REPEAT
-          UpdateWindow;
-          CopyGenJnlFromStdJnl(StdGenJnlLine);
-        UNTIL StdGenJnlLine.NEXT = 0;
+      CreateGenJnl(StdGenJnl,JnlBatchName,DocumentNo);
+    END;
+
+    [External]
+    PROCEDURE CreateGenJnlFromStdJnlWithDocNo@5(StdGenJnl@1005 : Record 750;JnlBatchName@1003 : Code[10];DocumentNo@1001 : Code[20]);
+    BEGIN
+      IF DocumentNo = '' THEN
+        CreateGenJnl(StdGenJnl,JnlBatchName,'')
+      ELSE
+        CreateGenJnl(StdGenJnl,JnlBatchName,DocumentNo);
     END;
 
     [External]
@@ -88,7 +91,7 @@
       IF GenJnlBatch.FINDFIRST THEN;
     END;
 
-    LOCAL PROCEDURE CopyGenJnlFromStdJnl@3(StdGenJnlLine@1001 : Record 751);
+    LOCAL PROCEDURE CopyGenJnlFromStdJnl@3(StdGenJnlLine@1001 : Record 751;DocumentNo@1002 : Code[20]);
     VAR
       GenJnlManagement@1000 : Codeunit 230;
       Balance@1007 : Decimal;
@@ -118,10 +121,50 @@
       GenJnlLine."Dimension Set ID" := StdGenJnlLine."Dimension Set ID";
       IF GenJnlBatch."Allow VAT Difference" THEN
         GenJnlLine.VALIDATE("Bal. VAT Amount",StdGenJnlLine."Bal. VAT Amount");
+      IF DocumentNo <> '' THEN
+        GenJnlLine."Document No." := DocumentNo;
       OnAfterCopyGenJnlFromStdJnl(GenJnlLine,StdGenJnlLine);
       GenJnlLine.INSERT(TRUE);
 
       LastGenJnlLine := GenJnlLine;
+    END;
+
+    LOCAL PROCEDURE CreateGenJnl@6(StdGenJnl@1002 : Record 750;JnlBatchName@1001 : Code[10];DocumentNo@1003 : Code[20]);
+    VAR
+      StdGenJnlLine@1000 : Record 751;
+    BEGIN
+      Initialize(StdGenJnl,JnlBatchName);
+
+      StdGenJnlLine.SETRANGE("Journal Template Name",StdGenJnl."Journal Template Name");
+      StdGenJnlLine.SETRANGE("Standard Journal Code",StdGenJnl.Code);
+      OpenWindow(Text000,StdGenJnlLine.COUNT);
+      IF StdGenJnlLine.FIND('-') THEN
+        REPEAT
+          UpdateWindow;
+          CopyGenJnlFromStdJnl(StdGenJnlLine,DocumentNo);
+        UNTIL StdGenJnlLine.NEXT = 0;
+    END;
+
+    PROCEDURE IsZeroAmountJournal@8() : Boolean;
+    VAR
+      StandardGeneralJournalLine@1001 : Record 751;
+    BEGIN
+      StandardGeneralJournalLine.SETRANGE("Journal Template Name","Journal Template Name");
+      StandardGeneralJournalLine.SETRANGE("Standard Journal Code",Code);
+      StandardGeneralJournalLine.CALCSUMS("Debit Amount","Credit Amount");
+      EXIT((StandardGeneralJournalLine."Debit Amount" = 0) AND (StandardGeneralJournalLine."Credit Amount" = 0));
+    END;
+
+    LOCAL PROCEDURE TryGetNextDocumentNo@7(TemplateName@1000 : Code[10];BatchName@1001 : Code[10]) : Code[20];
+    VAR
+      GenJournalBatch@1002 : Record 232;
+      NoSeriesMgt@1003 : Codeunit 396;
+    BEGIN
+      GenJournalBatch.GET(TemplateName,BatchName);
+      IF GenJournalBatch."No. Series" = '' THEN
+        EXIT('');
+
+      EXIT(NoSeriesMgt.TryGetNextNo(GenJournalBatch."No. Series",WORKDATE));
     END;
 
     LOCAL PROCEDURE OpenWindow@12(DisplayText@1001 : Text[250];NoOfJournalsToBeCreated2@1000 : Integer);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -338,7 +338,7 @@
       EXIT(StringConversionManagement.RemoveNonAlphaNumericCharacters(OldValue));
     END;
 
-    LOCAL PROCEDURE GetDateTime@20(TextValue@1001 : Text) : DateTime;
+    LOCAL PROCEDURE GetDateTime@20(TextValue@1001 : Text;UTC@1003 : Boolean) : DateTime;
     VAR
       DotNetDateTime@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
       CultureInfo@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -347,13 +347,19 @@
     BEGIN
       DateTimeValue := 0DT;
       DotNetDateTime := DotNetDateTime.DateTime(1);
+
+      IF UTC THEN
+        DotNetDateTimeStyles := DotNetDateTimeStyles.AssumeLocal
+      ELSE
+        DotNetDateTimeStyles := DotNetDateTimeStyles.None;
+
       IF "Data Formatting Culture" = '' THEN BEGIN
         CultureInfo := CultureInfo.InvariantCulture;
         IF NOT DotNetDateTime.TryParseExact(
              TextValue,
              "Data Format",
              CultureInfo,
-             DotNetDateTimeStyles.None,
+             DotNetDateTimeStyles,
              DotNetDateTime)
         THEN
           EXIT(DateTimeValue);
@@ -362,7 +368,7 @@
         IF NOT DotNetDateTime.TryParse(
              TextValue,
              CultureInfo,
-             DotNetDateTimeStyles.None,
+             DotNetDateTimeStyles,
              DotNetDateTime)
         THEN
           EXIT(DateTimeValue);
@@ -376,7 +382,7 @@
       DateTimeValue@1002 : DateTime;
       NewValue@1003 : Text;
     BEGIN
-      DateTimeValue := GetDateTime(OldValue);
+      DateTimeValue := GetDateTime(OldValue,FALSE);
       IF DateTimeValue <> 0DT THEN
         NewValue := FORMAT(DateTimeValue,0,XmlFormat)
       ELSE
@@ -390,7 +396,7 @@
       DateValue@1006 : Date;
       NewValue@1003 : Text;
     BEGIN
-      DateTimeValue := GetDateTime(OldValue);
+      DateTimeValue := GetDateTime(OldValue,TRUE);
       DateValue := DT2DATE(DateTimeValue);
       IF DateValue <> 0D THEN
         NewValue := FORMAT(DateValue,0,XmlFormat)

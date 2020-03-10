@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.03,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Physische Anzahl;
+                             ENU=physical count];
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen/Drucken,Artikel,Zeile;
+                                ENU=New,Process,Report,Post/Print,Item,Line];
     OnInit=BEGIN
              LotNoEditable := TRUE;
              SerialNoEditable := TRUE;
@@ -64,7 +68,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category5 }
       { 4       ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Lagerplatzposten;
@@ -89,9 +95,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Location Code=FIELD(Location Code);
-                      Promoted=No;
+                      Promoted=Yes;
                       Image=ItemLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
@@ -103,7 +109,9 @@
                       RunPageLink=Location Code=FIELD(Location Code),
                                   Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code);
-                      Image=BinContent }
+                      Promoted=Yes;
+                      Image=BinContent;
+                      PromotedCategory=Category6 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 16      ;1   ;ActionGroup;
@@ -167,7 +175,7 @@
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WhseJournalBatch.SETRANGE("Journal Template Name","Journal Template Name");
                                  WhseJournalBatch.SETRANGE(Name,"Journal Batch Name");
@@ -290,24 +298,12 @@
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232651;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Size }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -423,11 +419,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -441,7 +439,7 @@
       ReportPrint@1002 : Codeunit 228;
       CurrentJnlBatchName@1003 : Code[10];
       CurrentLocationCode@1006 : Code[10];
-      ItemDescription@1004 : Text[50];
+      ItemDescription@1004 : Text[100];
       SerialNoEditable@19056272 : Boolean INDATASET;
       LotNoEditable@19059315 : Boolean INDATASET;
 
@@ -460,9 +458,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Abschlusssaldo;
+                             ENU=closing balance];
   }
   DATASET
   {
@@ -549,6 +551,7 @@
       SummTotals@1006 : ARRAY [10] OF Decimal;
       GLAccountTypePosting@1193 : Boolean;
 
+    [External]
     PROCEDURE SetEndingDate@1130();
     BEGIN
       AccountingPeriod.RESET;
@@ -557,11 +560,13 @@
       PeriodEndingDate := AccountingPeriod."Starting Date" - 1;
     END;
 
+    [External]
     PROCEDURE RoundAmount@1131(Value@1131 : Decimal) : Text[30];
     BEGIN
       EXIT(MatrixMgt.FormatValue(Value,RoundingFactor,FALSE));
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPeriodStartingDate@1000 : Date;NewPeriodEndingDate@1001 : Date;NewRoundingFactor@1002 : Option;NewIndent@1003 : Option;NewShowResults@1004 : Boolean);
     BEGIN
       PeriodStartingDate := NewPeriodStartingDate;

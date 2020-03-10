@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
 
                OnAfterGetRecord=VAR
                                   UserSetupManagement@1000 : Codeunit 5700;
+                                  TempErrorText@1001 : Text[250];
                                 BEGIN
                                   IF EmptyLine THEN
                                     EXIT;
@@ -105,7 +106,8 @@
                                         AddError(Text006);
                                     LastPostingDate := "Posting Date";
 
-                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                    IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                      AddError(TempErrorText);
                                   END;
 
                                   IF "Document Date" <> 0D THEN
@@ -426,6 +428,7 @@
       ErrorText[ErrorCounter] := Text;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(ShowDimFrom@1000 : Boolean);
     BEGIN
       ShowDim := ShowDimFrom;

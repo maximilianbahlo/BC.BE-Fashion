@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -355,14 +355,16 @@
                 SourceExpr="Man. Warranty Date Entry Reqd." }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Sie in der Artikelverfolgungszeile manuell ein Ablaufdatum eingeben müssen.;
-                           ENU=Specifies that you must manually enter an expiration date on the item tracking line.];
+                CaptionML=[DEU=Ablaufdaten anfordern;
+                           ENU=Require Expiration Dates];
+                ToolTipML=[DEU=Gibt an, dass Artikel, die diesen Artikelverfolgungscode verwenden, Ablaufdaten benötigen.;
+                           ENU=Specifies that items that use this item tracking code must have expiration dates.];
                 ApplicationArea=#ItemTracking;
                 SourceExpr="Man. Expir. Date Entry Reqd." }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Ablaufdatum, das der Artikelverfolgungsnummer beim Wareneingang zugewiesen wurde, beim Warenausgang berücksichtigt werden muss.;
-                           ENU=Specifies that an expiration date assigned to the item tracking number as it entered inventory must be respected when it exits inventory.];
+                ToolTipML=[DEU=Gibt an, ob das Ablaufdatum berücksichtigt wird, wenn Sie Artikel verkaufen. Sie können z. B. keinen Verkaufsauftrag für einen Artikel buchen, dessen Ablaufdatum überschritten ist.;
+                           ENU=Specifies if the expiration date is considered when you sell items. For example, you cannot post a sales order for an item that has passed its expiration date.];
                 ApplicationArea=#ItemTracking;
                 SourceExpr="Strict Expiration Posting" }
 
@@ -370,11 +372,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

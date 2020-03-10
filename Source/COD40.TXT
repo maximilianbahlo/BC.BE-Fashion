@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       LogInTime@1004 : Time;
       GLSetupRead@1012 : Boolean;
 
+    [Internal]
     PROCEDURE CompanyOpen@1();
     VAR
       LogonManagement@1000 : Codeunit 9802;
@@ -54,10 +55,13 @@
       LogonManagement.SetLogonInProgress(FALSE);
     END;
 
+    [External]
     PROCEDURE CompanyClose@2();
+    VAR
+      ClientTypeManagement@1000 : Codeunit 4030;
     BEGIN
       OnBeforeCompanyClose;
-      IF GUIALLOWED OR (CURRENTCLIENTTYPE = CLIENTTYPE::Web) THEN
+      IF GUIALLOWED OR (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Web) THEN
         LogInEnd;
       OnAfterCompanyClose;
     END;
@@ -70,7 +74,6 @@
       ApplicationAreaMgmtFacade@1007 : Codeunit 9179;
       IdentityManagement@1002 : Codeunit 9801;
       CompanyInformationMgt@1000 : Codeunit 1306;
-      FashionInitialize_LC@5079200 : Codeunit 5079200;
       LanguageManagement@1001 : Codeunit 43;
     BEGIN
       IF NOT CompanyInformationMgt.IsDemoCompany THEN
@@ -114,20 +117,6 @@
       InitializeCompany;
       UpdateUserPersonalization;
       CreateProfiles;
-
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      {
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
-
-      // Fashion...
-      FashionInitialize_LC.RUN;
-      COMMIT;
-      CLEAR(FashionInitialize_LC);
-      // ...Fashion
-
-      //BE.Terna FN FL 20.03.17 - FN Ticket 509 ...
-      }
-      // ...BE.Terna FN FL 20.03.17 - FN Ticket 509
 
       LogInDate := TODAY;
       LogInTime := TIME;
@@ -200,7 +189,7 @@
         CODEUNIT.RUN(CODEUNIT::"Company-Initialize");
     END;
 
-    [External]
+    [Internal]
     PROCEDURE CreateProfiles@12();
     VAR
       Profile@1001 : Record 2000000072;
@@ -451,6 +440,7 @@
     BEGIN
     END;
 
+    [Integration]
     LOCAL PROCEDURE OnBeforeLogInStart@20();
     BEGIN
     END;
@@ -476,9 +466,6 @@
     END;
 
     BEGIN
-    {
-      BE.Terna FN FL 20.03.17 - FN Ticket 509 - Codeunit FashionInitialize soll nicht mit jeder User Anmeldung durchlaufen werden und ggf. unbewusst DS anlegen (#Unbewusst und #Performance)
-    }
     END.
   }
 }

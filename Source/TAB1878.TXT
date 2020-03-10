@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Default VAT Bus. Posting Grp;Code20;TableRelation="VAT Assisted Setup Bus. Grp.".Code WHERE (Selected=CONST(Yes),
                                                                                                             Default=CONST(No));
@@ -40,6 +40,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE PopulateRecFromTemplates@1();
     VAR
       ConfigTemplateHeader@1000 : Record 8618;
@@ -81,16 +82,19 @@
         UNTIL ConfigTemplateHeader.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerTemplate@2(VAR VATValidationError@1003 : Text) : Boolean;
     BEGIN
       EXIT(ValidateTemplates(DATABASE::Customer,VATValidationError));
     END;
 
+    [External]
     PROCEDURE ValidateVendorTemplate@5(VAR VATValidationError@1001 : Text) : Boolean;
     BEGIN
       EXIT(ValidateTemplates(DATABASE::Vendor,VATValidationError));
     END;
 
+    [External]
     PROCEDURE ValidateItemTemplate@7(VAR VATValidationError@1001 : Text) : Boolean;
     BEGIN
       EXIT(ValidateTemplates(DATABASE::Item,VATValidationError));

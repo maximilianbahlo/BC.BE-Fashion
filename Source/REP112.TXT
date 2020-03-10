@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Sales Statistics];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   FOR i := 2 TO 4 DO
                     PeriodStartDate[i + 1] := CALCDATE(PeriodLength,PeriodStartDate[i]);
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
@@ -27,12 +27,6 @@
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 CustSalesLCY,CustProfitLCY,AdjmtCostLCY,AdjCustProfitLCY,
-                                 CustInvDiscAmountLCY,CustPaymentDiscLCY,CustPaymentDiscTolLCY,CustPaymentTolLCY);
-                             END;
-
                OnAfterGetRecord=VAR
                                   CostCalcMgt@1000 : Codeunit 5836;
                                 BEGIN

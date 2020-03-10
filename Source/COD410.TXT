@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN10.03;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -85,14 +85,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       AnalysisView2@1002 : Record 363;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable G/L Analysis View" THEN
-        EXIT;
-      // ..Fashion
-
       AnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         AnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -101,6 +94,7 @@
         EXIT;
 
       InitLastEntryNo;
+      OnAfterInitLastEntryNo(LastGLEntryNo);
 
       IF DirectlyFromPosting THEN
         AnalysisView2.SETFILTER("Last Entry No.",'<%1',LastGLEntryNo);
@@ -126,7 +120,13 @@
     LOCAL PROCEDURE UpdateOne@11(VAR NewAnalysisView@1000 : Record 363;Which@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow@1002 : Boolean);
     VAR
       Updated@1003 : Boolean;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateOne(NewAnalysisView,Which,ShowWindow,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       AnalysisView := NewAnalysisView;
       AnalysisView.TESTFIELD(Blocked,FALSE);
       ShowProgressWindow := ShowWindow;
@@ -166,6 +166,7 @@
         END;
       END;
 
+      OnUpdateOneOnBeforeUpdateAnalysisView(AnalysisView,TempAnalysisViewEntry,Updated);
       IF Updated THEN BEGIN
         AnalysisView."Last Date Updated" := TODAY;
         AnalysisView.MODIFY;
@@ -626,7 +627,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitLastEntryNo@21(VAR LastGLEntryNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateAll@19(Which@1001 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateOne@22(VAR NewAnalysisView@1002 : Record 363;Which@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow@1000 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateOneOnBeforeUpdateAnalysisView@24(VAR AnalysisView@1000 : Record 363;VAR TempAnalysisViewEntry@1001 : TEMPORARY Record 365;VAR Updated@1002 : Boolean);
     BEGIN
     END;
 

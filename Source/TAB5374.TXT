@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -135,6 +135,7 @@
         UNTIL TempCRMSynchConflictBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DeleteCoupledRecord@2();
     BEGIN
       IF IsOneRecordDeleted THEN
@@ -189,6 +190,7 @@
           DELETE;
     END;
 
+    [External]
     PROCEDURE Fill@13(VAR CRMIntegrationRecord@1000 : Record 5331) : Integer;
     BEGIN
       DELETEALL;
@@ -205,6 +207,7 @@
       EXIT(COUNT);
     END;
 
+    [External]
     PROCEDURE GetRecDescription@27() Result : Text;
     VAR
       RecRef@1001 : RecordRef;
@@ -235,6 +238,7 @@
           EXIT(AllObjWithCaption."Object Caption");
     END;
 
+    [External]
     PROCEDURE InitFromCRMIntegrationRecord@6(CRMIntegrationRecord@1000 : Record 5331);
     BEGIN
       INIT;
@@ -243,16 +247,19 @@
       VALIDATE("CRM ID",CRMIntegrationRecord."CRM ID");
     END;
 
+    [External]
     PROCEDURE IsOneRecordDeleted@10() : Boolean;
     BEGIN
       EXIT("Record Exists" XOR "Int. Record Exists");
     END;
 
+    [External]
     PROCEDURE DoBothRecordsExist@14() : Boolean;
     BEGIN
       EXIT("Record Exists" AND "Int. Record Exists");
     END;
 
+    [External]
     PROCEDURE DoesOneRecordExist@1() : Boolean;
     BEGIN
       EXIT("Record Exists" OR "Int. Record Exists");
@@ -270,6 +277,7 @@
         UNTIL TempCRMSynchConflictBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RestoreDeletedRecord@4();
     BEGIN
       IF IsOneRecordDeleted THEN
@@ -309,6 +317,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSelectionFilter@7(VAR CRMIntegrationRecord@1000 : Record 5331);
     BEGIN
       SETRANGE("Record Exists",TRUE);

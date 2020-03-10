@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,11;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
              END;
 
     OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Bank Account",xRec."No.","No.");
                "Last Date Modified" := TODAY;
              END;
 
@@ -72,18 +73,18 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+    { 2   ;   ;Name                ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Name" = UPPERCASE(xRec.Name)) OR ("Search Name" = '') THEN
                                                                   "Search Name" := Name;
                                                               END;
 
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 3   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -93,11 +94,15 @@
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
-    { 8   ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 8   ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 9   ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
                                                    CaptionML=[DEU=Telefonnr.;
@@ -168,6 +173,10 @@
                                                    CaptionML=[DEU=Unser Kontaktcode;
                                                               ENU=Our Contact Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 37  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
@@ -257,7 +266,9 @@
                                                               ENU=Fax No.] }
     { 85  ;   ;Telex Answer Back   ;Text20        ;CaptionML=[DEU=Telex Namengeber;
                                                               ENU=Telex Answer Back] }
-    { 89  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 89  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 91  ;   ;Post Code           ;Code20        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code"
@@ -265,6 +276,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -376,7 +391,9 @@
 
                                                    CaptionML=[DEU=IBAN;
                                                               ENU=IBAN] }
-    { 111 ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+    { 111 ;   ;SWIFT Code          ;Code20        ;TableRelation="SWIFT Code";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=SWIFT-Code;
                                                               ENU=SWIFT Code] }
     { 113 ;   ;Bank Statement Import Format;Code20;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Import));
                                                    CaptionML=[DEU=Format Bankauszugimport;
@@ -462,114 +479,6 @@
     { 1260;   ;Positive Pay Export Code;Code20    ;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Export-Positive Pay));
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
-    { 5157892;;Total Payment Amount;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(Journal Template Filter),
-                                                                                                                 Gen. Journal Batch=FIELD(Journal Batch Filter),
-                                                                                                                 Bal. Account No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Zahlungssumme;
-                                                              ENU=Total Payment Amount];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157893;;Journal Template Filter;Code10     ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattvorlage Filter;
-                                                              ENU=Gen. Journal Template Filter];
-                                                   Description=PMT }
-    { 5157894;;Journal Batch Filter;Code10        ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattname Filter;
-                                                              ENU=Journal Batch Filter];
-                                                   Description=PMT }
-    { 5157895;;OPp AZV Cust. No.   ;Code10        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=Kundennummer;
-                                                              ENU=Customer No.];
-                                                   Description=AZV }
-    { 5157896;;Account To Charge   ;Code20        ;TableRelation="Bank Account";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Abw. Gebührenkonto;
-                                                              ENU=Charge To Acc. No.];
-                                                   Description=PMT }
-    { 5157897;;Payment File Path   ;Text250       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ausgabepfad Zahlungsdatei;
-                                                              ENU=Pmt. File Path];
-                                                   Description=PMT }
-    { 5157898;;Payment File Prefix ;Code10        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Präfix Name Zahlungsdatei;
-                                                              ENU=Pmt. File Prefix];
-                                                   Description=PMT }
-    { 5157899;;MT103 Address       ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=MT103 Empfänger;
-                                                              ENU=MT103 Address];
-                                                   Description=PMT }
-    { 5157900;;MT101 Address       ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=MT101 Empfänger;
-                                                              ENU=MT101 Address];
-                                                   Description=PMT }
-    { 5157901;;SepaCCT             ;Boolean       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=SEPA: CCT Format erstellen;
-                                                              ENU=SEPA: create CCT format];
-                                                   Description=PMT }
-    { 5157902;;PIP Amount          ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                    Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag im Transit;
-                                                              ENU=Payment in Process Amount];
-                                                   Description=PMT;
-                                                   Editable=No;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5157903;;PIP Amount (LCY)    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                     Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag (MW) im Transit;
-                                                              ENU=Payment in Process Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157904;;Alt. Creditor Identifier;Code38    ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
-                                                              ENU=Alt. Creditor Identifier];
-                                                   Description=PMT }
-    { 5157905;;Clearing Sender ID  ;Code50        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=Clearing Absender ID;
-                                                              ENU=Clearing Sender ID];
-                                                   Description=PMT }
-    { 5157906;;Report ID for Check ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Scheck Report ID;
-                                                              ENU=Check Report ID];
-                                                   Description=PMT }
-    { 5157907;;Split Amount (LCY)  ;Decimal       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Betrag für Aufteilung (MW);
-                                                              ENU=Split Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=Yes }
-    { 5157908;;Priority            ;Integer       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Priorität;
-                                                              ENU=Priority];
-                                                   MinValue=1;
-                                                   Description=PMT }
-    { 5157910;;Supplemental Branch Code;Code10    ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Zusätzliche Filialnr.;
-                                                              ENU=Supplemental Branch Code];
-                                                   Description=PMT }
-    { 5157911;;Payment Provider Code Output;Code20;TableRelation="Payment Provider" WHERE (Type=FILTER(SEPA));
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Zahlungsprovider Code Ausgang;
-                                                              ENU=Payment Provider Code Output];
-                                                   Description=PMT }
-    { 5157960;;EDI Sender ID       ;Code35        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=EDI-Absenderkennung;
-                                                              ENU=EDI Sender ID];
-                                                   Description=PMT AT }
-    { 5157961;;EDI Recipient ID    ;Code35        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=EDI-Bankrechnerkennung;
-                                                              ENU=EDI Recipient ID];
-                                                   Description=PMT AT }
-    { 5157962;;EDI Sender Name     ;Text35        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=EDI-Absendername;
-                                                              ENU=EDI Sender Name];
-                                                   Description=PMT AT }
-    { 5157963;;EDI Account ID      ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
-                                                   CaptionML=[DEU=EDI-Kontonummer;
-                                                              ENU=EDI Account No.];
-                                                   Description=PMT AT }
   }
   KEYS
   {
@@ -578,7 +487,6 @@
     {    ;Bank Acc. Posting Group                  }
     {    ;Currency Code                            }
     {    ;Country/Region Code                      }
-    {    ;Priority                                 }
   }
   FIELDGROUPS
   {
@@ -659,6 +567,7 @@
       END;
       COMMIT;
 
+      Cont.FILTERGROUP(2);
       Cont.SETCURRENTKEY("Company Name","Company No.",Type,Name);
       Cont.SETRANGE("Company No.",ContBusRel."Contact No.");
       PAGE.RUN(PAGE::"Contact List",Cont);
@@ -741,6 +650,7 @@
       EXIT(NoSeriesManagement.GetNextNo("Direct Debit Msg. Nos.",TODAY,TRUE));
     END;
 
+    [External]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -773,6 +683,18 @@
 
       DataExchDef.GET(BankExportImportSetup."Data Exch. Def. Code");
       DataExchDef.TESTFIELD(Type,DataExchDef.Type::"Bank Statement Import");
+    END;
+
+    [External]
+    PROCEDURE GetDataExchDefPaymentExport@51(VAR DataExchDef@1000 : Record 1222);
+    VAR
+      BankExportImportSetup@1001 : Record 1200;
+    BEGIN
+      TESTFIELD("Payment Export Format");
+      BankExportImportSetup.GET("Payment Export Format");
+      BankExportImportSetup.TESTFIELD("Data Exch. Def. Code");
+      DataExchDef.GET(BankExportImportSetup."Data Exch. Def. Code");
+      DataExchDef.TESTFIELD(Type,DataExchDef.Type::"Payment Export");
     END;
 
     [External]
@@ -1077,7 +999,13 @@
       IF NOT UpdateNeeded AND NOT ISTEMPORARY THEN
         UpdateNeeded := BankContUpdate.ContactNameIsBlank("No.");
 
+      OnAfterIsUpdateNeeded(xRec,Rec,UpdateNeeded);
       EXIT(UpdateNeeded);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterIsUpdateNeeded@50(BankAccount@1000 : Record 270;xBankAccount@1001 : Record 270;VAR UpdateNeeded@1002 : Boolean);
+    BEGIN
     END;
 
     [Integration]
@@ -1148,19 +1076,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - Lookup Bank Branch No.
-                      - New Fields added
-      AZV  13.01.10   OPplus DTAZV
-      AT   01.11.09   OPplus Payment AT
-      -----------------------------------------------------
-    }
     END.
   }
 }

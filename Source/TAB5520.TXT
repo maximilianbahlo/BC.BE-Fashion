@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -87,7 +87,7 @@
     { 7   ;   ;Sell-to Customer No.;Code20        ;CaptionML=[DEU=Verk. an Deb.-Nr.;
                                                               ENU=Sell-to Customer No.];
                                                    Editable=No }
-    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 9   ;   ;Demand Date         ;Date          ;CaptionML=[DEU=Bedarfsdatum;
@@ -146,7 +146,7 @@
   {
 
     [External]
-    PROCEDURE InitRecord@1(DemandLineNo@1009 : Integer;DemandRefNo@1010 : Integer;ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10];BinCode@1004 : Code[20];UoMCode@1005 : Code[10];QtyPerUoM@1006 : Decimal;QtyBase@1007 : Decimal;DemandDate@1008 : Date);
+    PROCEDURE InitRecord@1(DemandLineNo@1009 : Integer;DemandRefNo@1010 : Integer;ItemNo@1000 : Code[20];ItemDescription@1001 : Text[100];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10];BinCode@1004 : Code[20];UoMCode@1005 : Code[10];QtyPerUoM@1006 : Decimal;QtyBase@1007 : Decimal;DemandDate@1008 : Date);
     BEGIN
       "Demand Line No." := DemandLineNo;
       "Demand Ref. No." := DemandRefNo;

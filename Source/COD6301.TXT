@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,8 +44,9 @@
       InvoicesTxt@1026 : TextConst '@@@={Locked};DEU=Purchase Invoices;ENU=Purchase Invoices';
       HackPowerBIGuidTxt@1027 : TextConst '@@@={Locked};DEU=06D251CE-A824-44B2-A5F9-318A0674C3FB;ENU=06D251CE-A824-44B2-A5F9-318A0674C3FB';
       UpdateEmbedCache@1029 : Boolean;
+      PowerBiTelemetryCategoryLbl@1024 : TextConst 'DEU=PowerBI;ENU=PowerBI';
 
-    PROCEDURE GetReports@45(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;VAR ExceptionMessage@1018 : Text;VAR ExceptionDetails@1014 : Text;Context@1010 : Text[30]);
+    PROCEDURE GetReports@45(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;VAR ExceptionMessage@1018 : Text;VAR ExceptionDetails@1014 : Text;EnglishContext@1010 : Text[30]);
     VAR
       JObj@1017 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       Url@1020 : Text;
@@ -57,7 +58,7 @@
         EXIT;
 
       IF NOT CanHandleServiceCalls THEN BEGIN
-        OnGetReports(TempPowerBIReportBuffer,ExceptionMessage,ExceptionDetails,Context);
+        OnGetReports(TempPowerBIReportBuffer,ExceptionMessage,ExceptionDetails,EnglishContext);
         EXIT;
       END;
 
@@ -67,10 +68,10 @@
 
       JObj := JObject.Parse(ResponseText); // TODO: check versions
 
-      ParseReports(TempPowerBIReportBuffer,JObj,Context);
+      ParseReports(TempPowerBIReportBuffer,JObj,EnglishContext);
     END;
 
-    PROCEDURE GetReportsForUserContext@6(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;VAR ExceptionMessage@1018 : Text;VAR ExceptionDetails@1014 : Text;Context@1010 : Text[30]);
+    PROCEDURE GetReportsForUserContext@6(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;VAR ExceptionMessage@1018 : Text;VAR ExceptionDetails@1014 : Text;EnglishContext@1010 : Text[30]);
     VAR
       PowerBIReportConfiguration@1007 : Record 6301;
       JObj@1017 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -88,7 +89,7 @@
 
       PowerBIReportConfiguration.RESET;
       PowerBIReportConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-      PowerBIReportConfiguration.SETFILTER(Context,Context);
+      PowerBIReportConfiguration.SETFILTER(Context,EnglishContext);
 
       IF PowerBIReportConfiguration.FIND('-') THEN
         REPEAT
@@ -100,43 +101,43 @@
             IF TempPowerBIReportBuffer.INSERT THEN;
           END ELSE BEGIN
             // get url from power bi
+            // There should never be a case when this code block gets called. So logging telemetry to troubleshoot in case it happens.
+            LogMessage(STRSUBSTNO('GetReportsForUserContext : GetData from powerbi Context: %1 ReportId: %2',
+                EnglishContext,FORMAT(PowerBIReportConfiguration."Report ID")));
             ResponseText := GetData(ExceptionMessage,ExceptionDetails,Url + '/' + FORMAT(PowerBIReportConfiguration."Report ID"));
             JObj := JObject.Parse(ResponseText);
-            ParseReport(TempPowerBIReportBuffer,JObj,Context);
+            ParseReport(TempPowerBIReportBuffer,JObj,EnglishContext);
           END;
         UNTIL PowerBIReportConfiguration.NEXT = 0;
     END;
 
-    PROCEDURE CheckForPowerBILicense@12(VAR ExceptionMessage@1004 : Text;VAR ExceptionDetails@1003 : Text);
+    PROCEDURE CheckForPowerBILicense@12() : Boolean;
     VAR
       PowerBIReportUploads@1000 : Record 6307;
-      Url@1002 : Text;
     BEGIN
       // Checks whether the user has power bi license/account or not
-
       IF PowerBISessionManager.GetHasPowerBILicense THEN
-        EXIT;
+        EXIT(TRUE);
 
       PowerBIReportUploads.RESET;
       PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
 
       // Record in this table indicates the power bi service is already called on behalf of this user.
-      IF NOT PowerBIReportUploads.ISEMPTY THEN
-        EXIT;
+      IF NOT PowerBIReportUploads.ISEMPTY THEN BEGIN
+        PowerBISessionManager.SetHasPowerBILicense(TRUE);
+        EXIT(TRUE);
+      END;
 
-      Url := GetReportsUrl;
+      TASKSCHEDULER.CREATETASK(CODEUNIT::"PBI Check License Task",0,TRUE);
 
-      Url := Url + '/' + NullGuidTxt;
-
-      // This will throw unauthorized error if any. It will swallow 404 not found error.
-      GetData(ExceptionMessage,ExceptionDetails,Url);
+      EXIT(FALSE);
     END;
 
-    PROCEDURE IsReportEnabled@52(ReportId@1000 : GUID;Context@1002 : Text) : Boolean;
+    PROCEDURE IsReportEnabled@52(ReportId@1000 : GUID;EnglishContext@1002 : Text) : Boolean;
     VAR
       PowerBIReportConfiguration@1003 : Record 6301;
     BEGIN
-      EXIT(PowerBIReportConfiguration.GET(USERSECURITYID,ReportId,Context));
+      EXIT(PowerBIReportConfiguration.GET(USERSECURITYID,ReportId,EnglishContext));
     END;
 
     PROCEDURE IsUserReadyForPowerBI@4() : Boolean;
@@ -212,10 +213,10 @@
       EXIT(PowerBIMyOrgUrlTxt);
     END;
 
-    PROCEDURE UploadDefaultReportsInBackground@25();
+    PROCEDURE UploadDefaultReportInBackground@25();
     BEGIN
       IF NOT CanHandleServiceCalls THEN BEGIN
-        UploadAllDefaultReports;
+        UploadDefaultReport;
         EXIT;
       END;
       // Schedules a background task to do default report deployment (codeunit 6311 which calls back into
@@ -224,68 +225,61 @@
       TASKSCHEDULER.CREATETASK(CODEUNIT::"PBI Start Uploads Task",CODEUNIT::"PBI Deployment Failure",TRUE);
     END;
 
-    PROCEDURE UploadAllDefaultReports@13();
+    PROCEDURE UploadDefaultReport@68();
     VAR
-      Continue@1000 : Boolean;
+      PageId@1001 : Text[50];
     BEGIN
-      // Does a series of batches to deploy all default reports that the current user hasn't deployed yet.
-      // Prioritizes the active role center over other reports since the user will probably see those first.
-      // Ends early if anything failed, which makes it more likely we'll retry soon instead of having to wait
-      // for all lower priority reports to finish first (retries started by page 6303).
-      // Should only be called as part of a background session to reduce perf impact (see UploadDefaultReportsInBackground).
-      Continue := UploadDefaultReportBatch(ConfPersonalizationMgt.GetCurrentProfileIDNoError,FALSE);
-      IF Continue THEN
-        Continue := UploadDefaultReportBatch('',TRUE);
+      PageId := GetPageId;
 
-      IF Continue THEN
-        Continue := UploadDefaultReportBatch('',FALSE);
+      IF PageId = '' THEN BEGIN
+        SetIsDeployingReports(FALSE);
+        EXIT;
+      END;
 
+      UploadDefaultReportForContext(PageId);
       SetIsDeployingReports(FALSE);
     END;
 
-    LOCAL PROCEDURE UploadDefaultReportBatch@20(PriorityContext@1000 : Text[30];PrioritizeAnyContext@1012 : Boolean) WasSuccessful : Boolean;
+    LOCAL PROCEDURE UploadDefaultReportForContext@20(Context@1014 : Text[50]);
     VAR
       PowerBIBlob@1002 : Record 2000000144;
       PowerBIReportUploads@1003 : Record 6307;
       PowerBICustomerReports@1013 : Record 6310;
-      IntelligentCloud@1014 : Record 2000000146;
-      PbiServiceWrapper@1011 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.ServiceWrapper";
-      ApiRequest@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequest";
-      ApiRequestList@1009 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequestList";
-      ApiResponseList@1008 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponseList";
-      ApiResponse@1007 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponse";
+      PbiServiceWrapper@1011 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.ServiceWrapper";
+      ApiRequest@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequest";
+      ApiRequestList@1009 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequestList";
+      ApiResponseList@1008 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponseList";
+      ApiResponse@1007 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponse";
       DotNetDateTime@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
       BlobStream@1005 : InStream;
       AzureAccessToken@1004 : Text;
       FinancialsAccessToken@1001 : Text;
+      BlobId@1012 : GUID;
     BEGIN
-      // Uploads a batch of default reports based on the passed in priorities (see DoesDefaultReportMatchPriority).
-      // Returns true if all attempted uploads completely finished, otherwise false.
+      // Uploads a default report
       IF NOT IsPBIServiceAvailable THEN
-        EXIT(FALSE);
-      WasSuccessful := TRUE;
+        EXIT;
+
+      BlobId := GetBlobIdForDeployment(Context);
+      IF NOT PowerBIBlob.GET(BlobId) THEN
+        EXIT;
+
       ApiRequestList := ApiRequestList.ImportReportRequestList();
-      PowerBIBlob.RESET;
-      IF PowerBIBlob.FIND('-') THEN
-        REPEAT
-          IF (DoesDefaultReportMatchPriority(PowerBIBlob.Id,PriorityContext,PrioritizeAnyContext) AND
-              CanUserAccessDefaultReport(PowerBIBlob.Id))
-          THEN BEGIN
-            PowerBIReportUploads.RESET;
-            PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
-            PowerBIReportUploads.SETFILTER("PBIX BLOB ID",PowerBIBlob.Id);
-            IF (PowerBIReportUploads.ISEMPTY AND NOT IntelligentCloud.GET AND NOT PowerBIBlob."GP Enabled") OR
-               (PowerBIReportUploads.FINDFIRST AND (PowerBIReportUploads."Deployed Version" <> PowerBIBlob.Version) AND
-                NOT PowerBIReportUploads."Needs Deletion") OR (IntelligentCloud.GET AND PowerBIBlob."GP Enabled")
-            THEN BEGIN
-              PowerBIBlob.CALCFIELDS("Blob File"); // Calcfields necessary for accessing stored Blob bytes.
-              PowerBIBlob."Blob File".CREATEINSTREAM(BlobStream);
-              ApiRequest := ApiRequest.ImportReportRequest
-                (PowerBIBlob.Id,BlobStream,PowerBIBlob.Name,NOT PowerBIReportUploads.ISEMPTY);
-              ApiRequestList.Add(ApiRequest);
-            END;
-          END;
-        UNTIL PowerBIBlob.NEXT = 0;
+
+      PowerBIReportUploads.RESET;
+      PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
+      PowerBIReportUploads.SETFILTER("PBIX BLOB ID",PowerBIBlob.Id);
+      IF PowerBIReportUploads.ISEMPTY OR
+         (PowerBIReportUploads.FINDFIRST AND (PowerBIReportUploads."Deployed Version" <> PowerBIBlob.Version) AND
+          NOT PowerBIReportUploads."Needs Deletion")
+      THEN BEGIN
+        PowerBIBlob.CALCFIELDS("Blob File"); // Calcfields necessary for accessing stored Blob bytes.
+        PowerBIBlob."Blob File".CREATEINSTREAM(BlobStream);
+        ApiRequest := ApiRequest.ImportReportRequest
+          (PowerBIBlob.Id,BlobStream,PowerBIBlob.Name,NOT PowerBIReportUploads.ISEMPTY);
+        ApiRequestList.Add(ApiRequest);
+      END;
+
       IF NOT PowerBICustomerReports.ISEMPTY THEN BEGIN
         PowerBICustomerReports.RESET;
         IF PowerBICustomerReports.FIND('-') THEN
@@ -324,11 +318,10 @@
           OnUploadReports(ApiRequestList,ApiResponseList);
         END;
         FOREACH ApiResponse IN ApiResponseList DO
-          WasSuccessful := WasSuccessful AND HandleUploadResponse(ApiResponse.ImportId,ApiResponse.RequestReportId,
-              ApiResponse.ImportedReport,ApiResponse.ShouldRetry,ApiResponse.RetryAfter);
+          HandleUploadResponse(ApiResponse.ImportId,ApiResponse.RequestReportId,
+            ApiResponse.ImportedReport,ApiResponse.ShouldRetry,ApiResponse.RetryAfter);
 
         IF NOT ISNULL(ApiResponseList.RetryAfter) THEN BEGIN
-          WasSuccessful := FALSE;
           DotNetDateTime := ApiResponseList.RetryAfter;
           UpdatePBIServiceAvailability(DotNetDateTime);
         END;
@@ -354,19 +347,18 @@
       // Unlike UploadAllDefaultReports, doesn't end early if anything failed - want to avoid getting stuck
       // on a faulty report.
       // Should only be called as part of a background session to reduce perf impact (see RetryUnfinishedReportsInBackground).
-      RetryPartialUploadBatch(ConfPersonalizationMgt.GetCurrentProfileIDNoError,FALSE);
-      RetryPartialUploadBatch('',FALSE);
+      RetryPartialUploadBatch;
 
       SetIsRetryingUploads(FALSE);
     END;
 
-    LOCAL PROCEDURE RetryPartialUploadBatch@24(PriorityContext@1004 : Text[30];PrioritizeAnyContext@1005 : Boolean) WasSuccessful : Boolean;
+    LOCAL PROCEDURE RetryPartialUploadBatch@24();
     VAR
       PowerBIReportUploads@1007 : Record 6307;
-      PbiServiceWrapper@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.ServiceWrapper";
-      ImportIdList@1006 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportRequestList";
-      ApiResponseList@1008 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponseList";
-      ApiResponse@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponse";
+      PbiServiceWrapper@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.ServiceWrapper";
+      ImportIdList@1006 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportRequestList";
+      ApiResponseList@1008 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponseList";
+      ApiResponse@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponse";
       DotNetDateTime@1009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
       AzureAccessToken@1002 : Text;
       FinancialsAccessToken@1003 : Text;
@@ -376,9 +368,8 @@
       // retry the connection/refresh tasks to finish the upload process.
       // Returns true if all attempted retries completely finished, otherwise false.
       IF NOT IsPBIServiceAvailable THEN
-        EXIT(FALSE);
+        EXIT;
 
-      WasSuccessful := TRUE;
       ImportIdList := ImportIdList.ImportedReportRequestList();
 
       PowerBIReportUploads.RESET;
@@ -389,10 +380,7 @@
       PowerBIReportUploads.SETFILTER("Needs Deletion",'%1',FALSE);
       IF PowerBIReportUploads.FIND('-') THEN
         REPEAT
-          IF DoesDefaultReportMatchPriority(PowerBIReportUploads."PBIX BLOB ID",PriorityContext,PrioritizeAnyContext) AND
-             CanUserAccessDefaultReport(PowerBIReportUploads."PBIX BLOB ID")
-          THEN
-            ImportIdList.Add(PowerBIReportUploads."Import ID");
+          ImportIdList.Add(PowerBIReportUploads."Import ID");
         UNTIL PowerBIReportUploads.NEXT = 0;
 
       IF ImportIdList.Count > 0 THEN BEGIN
@@ -414,18 +402,17 @@
           OnRetryUploads(ImportIdList,ApiResponseList);
         END;
         FOREACH ApiResponse IN ApiResponseList DO
-          WasSuccessful := WasSuccessful AND HandleUploadResponse(ApiResponse.ImportId,NullGuidTxt,ApiResponse.ImportedReport,
-              ApiResponse.ShouldRetry,ApiResponse.RetryAfter);
+          HandleUploadResponse(ApiResponse.ImportId,NullGuidTxt,ApiResponse.ImportedReport,
+            ApiResponse.ShouldRetry,ApiResponse.RetryAfter);
 
         IF NOT ISNULL(ApiResponseList.RetryAfter) THEN BEGIN
-          WasSuccessful := FALSE;
           DotNetDateTime := ApiResponseList.RetryAfter;
           UpdatePBIServiceAvailability(DotNetDateTime);
         END;
       END;
     END;
 
-    LOCAL PROCEDURE HandleUploadResponse@17(ImportId@1000 : Text;BlobId@1001 : GUID;ReturnedReport@1002 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReport";ShouldRetry@1005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Nullable`1";RetryAfter@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Nullable`1") WasSuccessful : Boolean;
+    LOCAL PROCEDURE HandleUploadResponse@17(ImportId@1000 : Text;BlobId@1001 : GUID;ReturnedReport@1002 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReport";ShouldRetry@1005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Nullable`1";RetryAfter@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Nullable`1") WasSuccessful : Boolean;
     VAR
       PowerBIBlob@1004 : Record 2000000144;
       PowerBIReportUploads@1003 : Record 6307;
@@ -501,6 +488,7 @@
       PowerBIReportUploads@1003 : Record 6307;
       IntelligentCloud@1004 : Record 2000000146;
       PowerBIBlob@1006 : Record 2000000144;
+      PageId@1005 : Text[50];
     BEGIN
       // Finds all recently uploaded default reports and enables/selects them on the appropriate pages
       // per table 2000000145.
@@ -509,15 +497,19 @@
 
       // If the GP flag is set in TAB2000000146, the report for the selected page/role center is removed
       // and we select the GP report
-      CleanupSelection;
+      PageId := GetPageId;
+
+      IF PageId = '' THEN
+        EXIT;
+
       PowerBIReportUploads.RESET;
       PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
       PowerBIReportUploads.SETFILTER("Uploaded Report ID",'<>%1',NullGuidTxt);
       PowerBIReportUploads.SETFILTER("Is Selection Done",'%1',FALSE);
-      IF IntelligentCloud.GET THEN
-        PowerBIReportUploads.SETFILTER(IsGP,'%1',TRUE)
-      ELSE
+
+      IF NOT IntelligentCloud.GET THEN
         PowerBIReportUploads.SETFILTER(IsGP,'%1',FALSE);
+
       IF PowerBIReportUploads.FIND('-') THEN
         REPEAT
           PowerBIReportUploads."Is Selection Done" := TRUE;
@@ -525,53 +517,52 @@
 
           PowerBIDefaultSelection.RESET;
           PowerBIDefaultSelection.SETFILTER(Id,PowerBIReportUploads."PBIX BLOB ID");
-          IF PowerBIDefaultSelection.FIND('-') THEN
-            REPEAT
-              IF CanUserAccessPage(PowerBIDefaultSelection.Context) THEN BEGIN
-                PowerBIReportConfiguration.RESET;
-                PowerBIReportConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-                PowerBIReportConfiguration.SETFILTER("Report ID",PowerBIReportUploads."Uploaded Report ID");
-                PowerBIReportConfiguration.SETFILTER(Context,PowerBIDefaultSelection.Context);
-                IF NOT PowerBIReportConfiguration.ISEMPTY THEN
-                  IF PowerBIReportConfiguration.DELETE THEN;
-                PowerBIReportConfiguration.INIT;
-                PowerBIReportConfiguration."User Security ID" := USERSECURITYID;
-                PowerBIReportConfiguration."Report ID" := PowerBIReportUploads."Uploaded Report ID";
-                PowerBIReportConfiguration.EmbedUrl := PowerBIReportUploads."Embed Url";
-                PowerBIReportConfiguration.Context := PowerBIDefaultSelection.Context;
-                IF PowerBIReportConfiguration.INSERT THEN;
-              END;
+          PowerBIDefaultSelection.SETFILTER(Context,PageId);
 
-              IF PowerBIDefaultSelection.Selected THEN BEGIN
-                PowerBIUserConfiguration.RESET;
-                PowerBIUserConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-                PowerBIUserConfiguration.SETFILTER("Page ID",PowerBIDefaultSelection.Context);
-                PowerBIUserConfiguration.SETFILTER("Profile ID",ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+          IF PowerBIDefaultSelection.FINDFIRST THEN BEGIN
+            PowerBIReportConfiguration.RESET;
+            PowerBIReportConfiguration.SETFILTER("User Security ID",USERSECURITYID);
+            PowerBIReportConfiguration.SETFILTER("Report ID",PowerBIReportUploads."Uploaded Report ID");
+            PowerBIReportConfiguration.SETFILTER(Context,PowerBIDefaultSelection.Context);
+            IF NOT PowerBIReportConfiguration.ISEMPTY THEN
+              IF PowerBIReportConfiguration.DELETE THEN;
+            PowerBIReportConfiguration.INIT;
+            PowerBIReportConfiguration."User Security ID" := USERSECURITYID;
+            PowerBIReportConfiguration."Report ID" := PowerBIReportUploads."Uploaded Report ID";
+            PowerBIReportConfiguration.EmbedUrl := PowerBIReportUploads."Embed Url";
+            PowerBIReportConfiguration.Context := PowerBIDefaultSelection.Context;
+            IF PowerBIReportConfiguration.INSERT THEN;
 
-                // Don't want to override user's existing selections (e.g. in upgrade scenarios).
-                IF PowerBIUserConfiguration.ISEMPTY THEN BEGIN
-                  PowerBIUserConfiguration.INIT;
-                  PowerBIUserConfiguration."User Security ID" := USERSECURITYID;
-                  PowerBIUserConfiguration."Page ID" := PowerBIDefaultSelection.Context;
-                  PowerBIUserConfiguration."Profile ID" := ConfPersonalizationMgt.GetCurrentProfileIDNoError;
+            IF PowerBIDefaultSelection.Selected THEN BEGIN
+              PowerBIUserConfiguration.RESET;
+              PowerBIUserConfiguration.SETFILTER("User Security ID",USERSECURITYID);
+              PowerBIUserConfiguration.SETFILTER("Page ID",PowerBIDefaultSelection.Context);
+              PowerBIUserConfiguration.SETFILTER("Profile ID",GetEnglishContext);
+
+              // Don't want to override user's existing selections (e.g. in upgrade scenarios).
+              IF PowerBIUserConfiguration.ISEMPTY THEN BEGIN
+                PowerBIUserConfiguration.INIT;
+                PowerBIUserConfiguration."User Security ID" := USERSECURITYID;
+                PowerBIUserConfiguration."Page ID" := PowerBIDefaultSelection.Context;
+                PowerBIUserConfiguration."Profile ID" := GetEnglishContext;
+                PowerBIUserConfiguration."Selected Report ID" := PowerBIReportUploads."Uploaded Report ID";
+                PowerBIUserConfiguration."Report Visibility" := TRUE;
+                PowerBIUserConfiguration.INSERT;
+              END ELSE BEGIN
+                // Modify existing selection if entry exists but no report selected (e.g. active page created
+                // empty configuration entry on page load before upload code even runs).
+                PowerBIUserConfiguration.FINDFIRST;
+                PowerBIBlob.RESET;
+                PowerBIBlob.SETFILTER(Id,PowerBIUserConfiguration."Selected Report ID");
+                IF (IntelligentCloud.GET AND NOT PowerBIBlob."GP Enabled") OR
+                   ISNULLGUID(PowerBIUserConfiguration."Selected Report ID")
+                THEN BEGIN
                   PowerBIUserConfiguration."Selected Report ID" := PowerBIReportUploads."Uploaded Report ID";
-                  PowerBIUserConfiguration."Report Visibility" := TRUE;
-                  PowerBIUserConfiguration.INSERT;
-                END ELSE BEGIN
-                  // Modify existing selection if entry exists but no report selected (e.g. active page created
-                  // empty configuration entry on page load before upload code even runs).
-                  PowerBIUserConfiguration.FINDFIRST;
-                  PowerBIBlob.RESET;
-                  PowerBIBlob.SETFILTER(Id,PowerBIUserConfiguration."Selected Report ID");
-                  IF (IntelligentCloud.GET AND NOT PowerBIBlob."GP Enabled") OR
-                     ISNULLGUID(PowerBIUserConfiguration."Selected Report ID")
-                  THEN BEGIN
-                    PowerBIUserConfiguration."Selected Report ID" := PowerBIReportUploads."Uploaded Report ID";
-                    PowerBIUserConfiguration.MODIFY;
-                  END;
+                  PowerBIUserConfiguration.MODIFY;
                 END;
               END;
-            UNTIL PowerBIDefaultSelection.NEXT = 0;
+            END;
+          END;
         UNTIL PowerBIReportUploads.NEXT = 0;
     END;
 
@@ -631,33 +622,28 @@
       SetIsDeletingReports(FALSE);
     END;
 
-    PROCEDURE UserNeedsToDeployReports@19() : Boolean;
+    PROCEDURE UserNeedsToDeployReports@19(Context@1004 : Text[50]) : Boolean;
     VAR
       PowerBIBlob@1000 : Record 2000000144;
       PowerBIReportUploads@1001 : Record 6307;
       PowerBICustomerReports@1002 : Record 6310;
-      IntelligentCloud@1003 : Record 2000000146;
+      BlobId@1005 : GUID;
     BEGIN
       // Checks whether the user has any un-uploaded OOB reports, by checking for rows in table 2000000144
       // without corresponding rows in table 6307 yet (or rows that are an old version).
-      PowerBIBlob.RESET;
-      IF PowerBIBlob.FIND('-') THEN
-        REPEAT
-          IF CanUserAccessDefaultReport(PowerBIBlob.Id) AND ((NOT PowerBIBlob."GP Enabled" AND NOT IntelligentCloud.GET) OR
-                                                             (PowerBIBlob."GP Enabled" AND IntelligentCloud.GET))
-          THEN BEGIN
-            PowerBIReportUploads.RESET;
-            PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
-            PowerBIReportUploads.SETFILTER("PBIX BLOB ID",PowerBIBlob.Id);
+      BlobId := GetBlobIdForDeployment(Context);
+      IF NOT PowerBIBlob.GET(BlobId) THEN
+        EXIT(FALSE);
 
-            IF PowerBIReportUploads.ISEMPTY THEN
-              EXIT(TRUE);
+      PowerBIReportUploads.RESET;
+      PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
+      PowerBIReportUploads.SETFILTER("PBIX BLOB ID",PowerBIBlob.Id);
 
-            PowerBIReportUploads.FINDFIRST;
-            IF PowerBIReportUploads."Deployed Version" < PowerBIBlob.Version THEN
-              EXIT(TRUE);
-          END;
-        UNTIL PowerBIBlob.NEXT = 0;
+      IF NOT PowerBIReportUploads.FINDFIRST THEN
+        EXIT(TRUE);
+
+      IF PowerBIReportUploads."Deployed Version" < PowerBIBlob.Version THEN
+        EXIT(TRUE);
 
       PowerBICustomerReports.RESET;
       IF PowerBICustomerReports.FIND('-') THEN
@@ -711,92 +697,6 @@
       EXIT(NOT PowerBIReportUploads.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE GetPageNumberFromContext@32(Context@1000 : Text[30]) : Integer;
-    VAR
-      PageNumber@1002 : Integer;
-    BEGIN
-      // Pulls the page ID from the given context value if it's in an appropriate format,
-      // or 0 if it couldn't tell. (Expect the values given to us by the pages' runtime code
-      // to be e.g. "Page 22" for typical pages, vs. e.g. "ORDER PROCESSOR" for role centers.)
-      IF STRPOS(Context,'Page') = 1 THEN
-        IF EVALUATE(PageNumber,COPYSTR(Context,6)) THEN
-          EXIT(PageNumber);
-
-      EXIT(0);
-    END;
-
-    LOCAL PROCEDURE CanUserAccessPage@33(Context@1000 : Text[30]) : Boolean;
-    VAR
-      PageMetadata@1001 : Record 2000000138;
-      RecordRef@1002 : RecordRef;
-      PageNumber@1003 : Integer;
-    BEGIN
-      // Checks if the user has permission to view a given page, based on its source table,
-      // so we know whether or not to deploy reports to that page. Pages are identified by
-      // the Context value like we use for the PBI selection tables.
-      // Automatically returns True if the page has no source table, or if the context isn't
-      // in a format where we can find page ID (e.g. role center names), since we don't have
-      // a good way to actually check those permissions in those cases. Page IDs that can't be
-      // found in the page metadata table return False because they don't appear to exist.
-      PageNumber := GetPageNumberFromContext(Context);
-      IF PageNumber = 0 THEN
-        EXIT(TRUE);
-
-      PageMetadata.SETRANGE(ID,PageNumber);
-      IF PageMetadata.FINDFIRST THEN BEGIN
-        IF PageMetadata.SourceTable = 0 THEN
-          EXIT(TRUE);
-
-        RecordRef.OPEN(PageMetadata.SourceTable);
-        EXIT(RecordRef.READPERMISSION);
-      END;
-
-      EXIT(FALSE);
-    END;
-
-    PROCEDURE CanUserAccessDefaultReport@86(ReportBlobID@1000 : GUID) : Boolean;
-    VAR
-      PowerBIDefaultSelection@1001 : Record 2000000145;
-    BEGIN
-      // Checks if the user should be able to deploy and access the given default report. The
-      // user has permissions to the report if they have permissions to at least one page that
-      // the report will be initially visible on, or if the report just won't be on any pages.
-      PowerBIDefaultSelection.RESET;
-      PowerBIDefaultSelection.SETFILTER(Id,ReportBlobID);
-      IF PowerBIDefaultSelection.FIND('-') THEN BEGIN
-        REPEAT
-          IF CanUserAccessPage(PowerBIDefaultSelection.Context) THEN
-            EXIT(TRUE);
-        UNTIL PowerBIDefaultSelection.NEXT = 0;
-
-        EXIT(FALSE);
-      END;
-
-      EXIT(TRUE);
-    END;
-
-    LOCAL PROCEDURE DoesDefaultReportMatchPriority@34(ReportBlobId@1000 : GUID;Context@1001 : Text[30];PrioritizeAnyContext@1002 : Boolean) : Boolean;
-    VAR
-      PowerBIDefaultSelection@1003 : Record 2000000145;
-    BEGIN
-      // Checks if the given default report should be deployed in the current batch, based on the
-      // given priority. Returns true if Context is non-empty and the report matches that page,
-      // or if PrioritizeAnyContext is true and the report matches at least one page, or if no
-      // contexts are being prioritized at all (i.e. deploying all reports).
-      PowerBIDefaultSelection.RESET;
-      PowerBIDefaultSelection.SETFILTER(Id,ReportBlobId);
-
-      IF Context <> '' THEN BEGIN
-        PowerBIDefaultSelection.SETFILTER(Context,Context);
-        EXIT(NOT PowerBIDefaultSelection.ISEMPTY);
-      END;
-
-      IF PrioritizeAnyContext THEN
-        EXIT(NOT PowerBIDefaultSelection.ISEMPTY);
-
-      EXIT(TRUE);
-    END;
-
     PROCEDURE IsUserDeployingReports@21() : Boolean;
     VAR
       PowerBIOngoingDeployments@1000 : Record 6308;
@@ -837,10 +737,7 @@
       // Sets values in table 6308 to indicate a report deployment session is currently running or
       // waiting to run. This lets us make sure we don't schedule any simulatenous sessions that would
       // accidentally deploy a report multiple times or something.
-      PowerBIOngoingDeployments.RESET;
-      PowerBIOngoingDeployments.SETFILTER("User Security ID",USERSECURITYID);
-
-      IF PowerBIOngoingDeployments.FINDFIRST THEN BEGIN
+      IF PowerBIOngoingDeployments.GET(USERSECURITYID) THEN BEGIN
         PowerBIOngoingDeployments."Is Deploying Reports" := IsDeploying;
         PowerBIOngoingDeployments.MODIFY;
       END ELSE BEGIN
@@ -858,10 +755,7 @@
       // Sets values in table 6308 to indicate a deployment retry session is currently running or
       // waiting to run. This lets us make sure we don't schedule any simulatenous sessions that would
       // accidentally retry an upload multiple times or something.
-      PowerBIOngoingDeployments.RESET;
-      PowerBIOngoingDeployments.SETFILTER("User Security ID",USERSECURITYID);
-
-      IF PowerBIOngoingDeployments.FINDFIRST THEN BEGIN
+      IF PowerBIOngoingDeployments.GET(USERSECURITYID) THEN BEGIN
         PowerBIOngoingDeployments."Is Retrying Uploads" := IsRetrying;
         PowerBIOngoingDeployments.MODIFY;
       END ELSE BEGIN
@@ -879,10 +773,7 @@
       // Sets values in table 6308 to indicate a report deletion session is currently running or
       // waiting to run. This lets us make sure we don't schedule any simultaneous sessions that would
       // accidentally delete a report that is already trying to delete or something.
-      PowerBIOngoingDeployments.RESET;
-      PowerBIOngoingDeployments.SETFILTER("User Security ID",USERSECURITYID);
-
-      IF PowerBIOngoingDeployments.FINDFIRST THEN BEGIN
+      IF PowerBIOngoingDeployments.GET(USERSECURITYID) THEN BEGIN
         PowerBIOngoingDeployments."Is Deleting Reports" := IsDeleting;
         PowerBIOngoingDeployments.MODIFY;
       END ELSE BEGIN
@@ -931,24 +822,19 @@
     END;
 
     PROCEDURE LogException@10(VAR ExceptionMessage@1000 : Text;VAR ExceptionDetails@1001 : Text);
-    VAR
-      AzureADAppSetup@1004 : Record 6300;
-      ActivityLog@1003 : Record 710;
-      Company@1002 : Record 2000000006;
     BEGIN
       IF ExceptionMessage <> '' THEN BEGIN
-        IF NOT AzureADAppSetup.ISEMPTY THEN BEGIN
-          AzureADAppSetup.FINDFIRST;
-          ActivityLog.LogActivityForUser(
-            AzureADAppSetup.RECORDID,ActivityLog.Status::Failed,'Power BI Non-SaaS',ExceptionMessage,ExceptionDetails,USERID);
-        END ELSE BEGIN
-          Company.GET(COMPANYNAME); // Dummy record to attach to activity log
-          ActivityLog.LogActivityForUser(
-            Company.RECORDID,ActivityLog.Status::Failed,'Power BI SaaS',ExceptionMessage,ExceptionDetails,USERID);
-        END;
+        SENDTRACETAG('00007BR',PowerBiTelemetryCategoryLbl,
+          VERBOSITY::Error,ExceptionMessage + ' : ' + ExceptionDetails,DATACLASSIFICATION::SystemMetadata);
         ExceptionMessage := '';
         ExceptionDetails := '';
       END;
+    END;
+
+    PROCEDURE LogMessage@32(Message@1000 : Text);
+    BEGIN
+      SENDTRACETAG('00007BR',PowerBiTelemetryCategoryLbl,
+        VERBOSITY::Normal,Message,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [External]
@@ -964,17 +850,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetReports@18(VAR TempPowerBIReportBuffer@1003 : TEMPORARY Record 6302;VAR ExceptionMessage@1002 : Text;VAR ExceptionDetails@1001 : Text;Context@1000 : Text[30]);
+    LOCAL PROCEDURE OnGetReports@18(VAR TempPowerBIReportBuffer@1003 : TEMPORARY Record 6302;VAR ExceptionMessage@1002 : Text;VAR ExceptionDetails@1001 : Text;EnglishContext@1000 : Text[30]);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnUploadReports@36(VAR ApiRequestList@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequestList";VAR ApiResponseList@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponseList");
+    LOCAL PROCEDURE OnUploadReports@36(VAR ApiRequestList@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportRequestList";VAR ApiResponseList@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportReportResponseList");
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnRetryUploads@37(VAR ImportIdList@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportRequestList";VAR ApiResponseList@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponseList");
+    LOCAL PROCEDURE OnRetryUploads@37(VAR ImportIdList@1000 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportRequestList";VAR ApiResponseList@1001 : DotNet "'Microsoft.Dynamics.Nav.PowerBIEmbedded, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PowerBIEmbedded.Models.ImportedReportResponseList");
     BEGIN
     END;
 
@@ -986,51 +872,18 @@
       EXIT(NOT PowerBIReportUploads.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE CleanupSelection@39();
-    VAR
-      PowerBIReportUploads@1000 : Record 6307;
-      PowerBIReportConfiguration@1001 : Record 6301;
-      IntelligentCloud@1003 : Record 2000000146;
-    BEGIN
-      // This will clean up report configuration when switching between GP to BC and vice versa
-      PowerBIReportUploads.RESET;
-      PowerBIReportUploads.SETFILTER("User ID",USERSECURITYID);
-      PowerBIReportUploads.SETFILTER("Uploaded Report ID",'<>%1',NullGuidTxt);
-      PowerBIReportUploads.SETFILTER("Is Selection Done",'%1',TRUE);
-      IF IntelligentCloud.GET THEN
-        PowerBIReportUploads.SETFILTER(IsGP,'%1',FALSE)
-      ELSE
-        PowerBIReportUploads.SETFILTER(IsGP,'%1',TRUE);
-
-      IF PowerBIReportUploads.FIND('-') THEN
-        REPEAT
-          // Setting "Is Selection Done" to false will trigger selection again next time we switch between GP to BC and vice versa
-          PowerBIReportUploads."Is Selection Done" := FALSE;
-          PowerBIReportUploads.MODIFY;
-
-          PowerBIReportConfiguration.RESET;
-          PowerBIReportConfiguration.SETFILTER("User Security ID",USERSECURITYID);
-          PowerBIReportConfiguration.SETFILTER("Report ID",PowerBIReportUploads."Uploaded Report ID");
-          // Currently we are assuming that we want to delete all reports irrespective of context.
-          // If we decide to delete reports based on context (or atleast blank context) we will have to
-          // write logic here
-          IF NOT PowerBIReportConfiguration.ISEMPTY THEN
-            PowerBIReportConfiguration.DELETEALL;
-        UNTIL PowerBIReportUploads.NEXT = 0;
-    END;
-
-    PROCEDURE GetFactboxFilterFromID@40(Context@1000 : Text) : Text;
+    PROCEDURE GetFactboxFilterFromID@40(PageId@1000 : Text) : Text;
     BEGIN
       // Checks the Page ID of the calling page and supplies an English filter term for the Report Selection
-      IF Context = 'Page 22' THEN
+      IF PageId = 'Page 22' THEN
         EXIT(CustomerTxt);
-      IF Context = 'Page 27' THEN
+      IF PageId = 'Page 27' THEN
         EXIT(VendorTxt);
-      IF Context = 'Page 31' THEN
+      IF PageId = 'Page 31' THEN
         EXIT(ItemTxt);
-      IF Context = 'Page 9305' THEN
+      IF PageId = 'Page 9305' THEN
         EXIT(SalesTxt);
-      IF Context = 'Page 9308' THEN
+      IF PageId = 'Page 9308' THEN
         EXIT(InvoicesTxt);
     END;
 
@@ -1056,20 +909,16 @@
           HttpWebResponse := WebException.Response;
           HttpStatusCode := HttpWebResponse.StatusCode;
 
-          IF HttpWebResponse.StatusCode = 401 THEN BEGIN
-            PowerBISessionManager.SetHasPowerBILicense(FALSE);
-            ERROR(UnauthorizedErr);
-          END;
+          IF HttpStatusCode = 401 THEN
+            ERROR(UnauthorizedErr)
         END ELSE
           ERROR(GenericErr);
       END;
 
-      PowerBISessionManager.SetHasPowerBILicense(TRUE);
-
       EXIT(ResponseText);
     END;
 
-    LOCAL PROCEDURE ParseReport@50(VAR TempPowerBIReportBuffer@1002 : TEMPORARY Record 6302;JObj@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Context@1001 : Text[30]);
+    LOCAL PROCEDURE ParseReport@50(VAR TempPowerBIReportBuffer@1002 : TEMPORARY Record 6302;JObj@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";EnglishContext@1001 : Text[30]);
     VAR
       PowerBIReportConfiguration@1000 : Record 6301;
       JToken@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
@@ -1089,7 +938,7 @@
       TempPowerBIReportBuffer.EmbedUrl := JToken.ToString;
 
       PowerBIReportConfiguration.RESET;
-      IF PowerBIReportConfiguration.GET(USERSECURITYID,TempPowerBIReportBuffer.ReportID,Context) THEN BEGIN
+      IF PowerBIReportConfiguration.GET(USERSECURITYID,TempPowerBIReportBuffer.ReportID,EnglishContext) THEN BEGIN
         // report enabled
         TempPowerBIReportBuffer.Enabled := TRUE;
 
@@ -1100,7 +949,7 @@
       TempPowerBIReportBuffer.INSERT;
     END;
 
-    LOCAL PROCEDURE ParseReports@53(VAR TempPowerBIReportBuffer@1002 : TEMPORARY Record 6302;JObj@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Context@1001 : Text[30]);
+    LOCAL PROCEDURE ParseReports@53(VAR TempPowerBIReportBuffer@1002 : TEMPORARY Record 6302;JObj@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";EnglishContext@1001 : Text[30]);
     VAR
       ObjectEnumerator@1007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       Current@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.KeyValuePair`2";
@@ -1120,13 +969,13 @@
 
           WHILE ArrayEnumerator.MoveNext DO BEGIN
             JObj := ArrayEnumerator.Current;
-            ParseReport(TempPowerBIReportBuffer,JObj,Context);
+            ParseReport(TempPowerBIReportBuffer,JObj,EnglishContext);
           END;
         END
       END;
     END;
 
-    LOCAL PROCEDURE GetReportsUrl@65() : Text;
+    PROCEDURE GetReportsUrl@65() : Text;
     BEGIN
       IF IsPPE THEN
         EXIT(ReportsUrlPPETxt);
@@ -1156,7 +1005,7 @@
                                            IsUserDeletingReports));
     END;
 
-    PROCEDURE UpdateEmbedUrlCache@54(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;Context@1002 : Text);
+    PROCEDURE UpdateEmbedUrlCache@54(VAR TempPowerBIReportBuffer@1000 : TEMPORARY Record 6302;EnglishContext@1002 : Text);
     VAR
       PowerBIReportConfiguration@1001 : Record 6301;
     BEGIN
@@ -1165,7 +1014,7 @@
         IF TempPowerBIReportBuffer.FIND('-') THEN
           REPEAT
             IF TempPowerBIReportBuffer.EmbedUrl <> '' THEN
-              IF PowerBIReportConfiguration.GET(USERSECURITYID,TempPowerBIReportBuffer.ReportID,Context) THEN BEGIN
+              IF PowerBIReportConfiguration.GET(USERSECURITYID,TempPowerBIReportBuffer.ReportID,EnglishContext) THEN BEGIN
                 PowerBIReportConfiguration.EmbedUrl := TempPowerBIReportBuffer.EmbedUrl;
                 IF PowerBIReportConfiguration.MODIFY THEN;
               END;
@@ -1173,6 +1022,102 @@
 
         UpdateEmbedCache := FALSE;
       END;
+    END;
+
+    PROCEDURE GetEnglishContext@4049() EnglishProfile : Text[30];
+    VAR
+      WindowsLanguage@4048 : Record 2000000045;
+      Profile@1002 : Record 2000000072;
+      CurrentLanguage@1001 : Integer;
+    BEGIN
+      // Checks the if the parent page is a role center page and returns an English profile ID for the Report Selection
+      Profile.RESET;
+      Profile.SETFILTER("Profile ID",ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      // If the original Profile is not in the table, return the original Profile e.g. (External Accountant)
+      IF NOT Profile.FINDFIRST THEN
+        EXIT(ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+
+      CurrentLanguage := GLOBALLANGUAGE;
+      WindowsLanguage.RESET;
+      WindowsLanguage.GET(1033);
+      GLOBALLANGUAGE := WindowsLanguage."Language ID";
+
+      CASE Profile."Role Center ID" OF
+        9006:
+          EnglishProfile := ConfPersonalizationMgt.GetOrderProcessorProfile;
+        9010:
+          EnglishProfile := ConfPersonalizationMgt.GetProductionPlannerProfile;
+        9015:
+          EnglishProfile := ConfPersonalizationMgt.GetProjectManagerProfile;
+        9022:
+          EnglishProfile := ConfPersonalizationMgt.GetBusinessManagerProfile;
+        9026:
+          EnglishProfile := ConfPersonalizationMgt.GetSalesAndRelationshipMgrProfile;
+        9027:
+          EnglishProfile := ConfPersonalizationMgt.GetAccountantProfile;
+      END;
+
+      GLOBALLANGUAGE := CurrentLanguage;
+    END;
+
+    LOCAL PROCEDURE GetBlobIdForDeployment@61(Context@1000 : Text[50]) : GUID;
+    VAR
+      PowerBIBlob@1001 : Record 2000000144;
+      PowerBIDefaultSelection@1002 : Record 2000000145;
+      IntelligentCloud@1003 : Record 2000000146;
+    BEGIN
+      PowerBIDefaultSelection.RESET;
+      PowerBIDefaultSelection.SETFILTER(Context,Context);
+
+      IF PowerBIDefaultSelection.ISEMPTY THEN
+        EXIT(NullGuidTxt);
+
+      IF PowerBIDefaultSelection.FIND('-') THEN
+        REPEAT
+          PowerBIBlob.RESET;
+          PowerBIBlob.SETFILTER(Id,'%1',PowerBIDefaultSelection.Id);
+          PowerBIBlob.SETFILTER("GP Enabled",'%1',IntelligentCloud.GET);
+          IF NOT PowerBIBlob.ISEMPTY THEN
+            EXIT(PowerBIDefaultSelection.Id);
+        UNTIL PowerBIDefaultSelection.NEXT = 0;
+
+      PowerBIBlob.SETFILTER("GP Enabled",'%1',FALSE);
+      IF PowerBIBlob.FINDFIRST THEN
+        EXIT(PowerBIBlob.Id);
+
+      EXIT(NullGuidTxt);
+    END;
+
+    LOCAL PROCEDURE GetPageId@13() : Text[50];
+    VAR
+      PowerBIUserConfiguration@1000 : Record 6304;
+    BEGIN
+      PowerBIUserConfiguration.RESET;
+      PowerBIUserConfiguration.SETFILTER("User Security ID",USERSECURITYID);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",GetEnglishContext);
+      PowerBIUserConfiguration.SETFILTER("Selected Report ID",'%1',NullGuidTxt);
+
+      IF NOT PowerBIUserConfiguration.FINDFIRST THEN
+        EXIT('');
+
+      EXIT(PowerBIUserConfiguration."Page ID");
+    END;
+
+    PROCEDURE FormatSpecialChars@34(Selection@1000 : Text) : Text;
+    VAR
+      i@1001 : Integer;
+    BEGIN
+      IF Selection = '' THEN
+        EXIT('');
+
+      FOR i := 1 TO STRLEN(Selection) DO
+        // EX: 1 1/2" (Char at pos 4 and 6) -> 1 1\/2\" (Char now at pos 5 and 7)
+        IF (Selection[i] IN [34]) OR (Selection[i] IN [47]) OR (Selection[i] IN [92])
+        THEN BEGIN
+          Selection := INSSTR(Selection,'\',i);
+          i := i + 1;
+        END;
+      EXIT(Selection);
     END;
 
     BEGIN

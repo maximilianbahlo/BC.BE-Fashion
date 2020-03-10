@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   CODE
   {
     VAR
-      AuthFlow@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ALAzureAdCodeGrantFlow";
+      AuthFlow@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ALAzureAdCodeGrantFlow";
       ProviderNotInitializedErr@1001 : TextConst 'DEU=Der Azure AD-Authentifizierungsflussanbieter wurde nicht initialisiert.;ENU=The Azure AD Authentication Flow provider has not been initialized.';
 
     [External]
@@ -29,6 +29,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE Initialize@1(RedirectUri@1001 : Text);
     VAR
       Uri@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
@@ -39,6 +40,7 @@
         OnInitialize(RedirectUri,AuthFlow);
     END;
 
+    [Internal]
     PROCEDURE AcquireTokenByAuthorizationCode@2(AuthorizationCode@1000 : Text;ResourceName@1001 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
@@ -48,6 +50,7 @@
         OnAcquireTokenByAuthorizationCode(AuthorizationCode,ResourceName,AccessToken);
     END;
 
+    [Internal]
     PROCEDURE AcquireTokenByAuthorizationCodeWithCredentials@3(AuthorizationCode@1000 : Text;ClientID@1002 : Text;ApplicationKey@1003 : Text;ResourceName@1001 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
@@ -57,6 +60,7 @@
         OnAcquireTokenByAuthorizationCodeWithCredentials(AuthorizationCode,ClientID,ApplicationKey,ResourceName,AccessToken);
     END;
 
+    [Internal]
     PROCEDURE AcquireTokenFromCache@4(ResourceName@1000 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
@@ -64,6 +68,15 @@
         AccessToken := AuthFlow.ALAcquireTokenFromCache(ResourceName)
       ELSE
         OnAcquireTokenFromCache(ResourceName,AccessToken);
+    END;
+
+    PROCEDURE AcquireTokenFromCacheState@24(ResourceName@1000 : Text;AadUserId@1001 : Text;TokenCacheState@1002 : Text;VAR NewTokenCacheState@1003 : Text) AccessToken : Text;
+    BEGIN
+      CheckProvider;
+      IF CanHandle THEN
+        AccessToken := AuthFlow.ALAcquireTokenFromTokenCacheState(ResourceName,AadUserId,TokenCacheState,NewTokenCacheState)
+      ELSE
+        OnAcquireTokenFromCacheState(ResourceName,AadUserId,TokenCacheState,NewTokenCacheState,AccessToken);
     END;
 
     PROCEDURE AcquireGuestToken@18(ResourceName@1000 : Text;GuestTenantId@1001 : Text) AccessToken : Text;
@@ -75,6 +88,7 @@
         OnAcquireGuestToken(ResourceName,GuestTenantId,AccessToken);
     END;
 
+    [Internal]
     PROCEDURE AcquireOnBehalfOfToken@20(ResourceName@1002 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
@@ -84,24 +98,17 @@
         OnAcquireAcquireOnBehalfOfToken(ResourceName,AccessToken);
     END;
 
-    PROCEDURE AcquireOnBehalfOfTokenAndRefreshToken@24(ResourceName@1002 : Text;VAR RefreshToken@1000 : Text) AccessToken : Text;
+    [Internal]
+    PROCEDURE AcquireOnBehalfOfTokenAndTokenCacheState@23(ResourceName@1002 : Text;VAR TokenCacheState@1000 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
       IF CanHandle THEN
-        AccessToken := AuthFlow.ALAcquireOnBehalfOfToken(ResourceName,RefreshToken)
+        AccessToken := AuthFlow.ALAcquireOnBehalfOfToken(ResourceName,TokenCacheState)
       ELSE
-        OnAcquireAcquireOnBehalfOfTokenAndRefreshToken(ResourceName,AccessToken,RefreshToken);
+        OnAcquireOnBehalfOfTokenAndTokenCacheState(ResourceName,AccessToken,TokenCacheState);
     END;
 
-    PROCEDURE AcquireTokenFromRefreshToken@23(RefreshToken@1002 : Text;VAR NewRefreshToken@1000 : Text) AccessToken : Text;
-    BEGIN
-      CheckProvider;
-      IF CanHandle THEN
-        AccessToken := AuthFlow.ALAcquireTokenFromRefreshToken(RefreshToken,NewRefreshToken)
-      ELSE
-        OnAcquireAcquireTokenFromRefreshToken(RefreshToken,AccessToken,NewRefreshToken);
-    END;
-
+    [Internal]
     PROCEDURE AcquireTokenFromCacheWithCredentials@5(ClientID@1000 : Text;AppKey@1001 : Text;ResourceName@1002 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
@@ -111,12 +118,14 @@
         OnAcquireTokenFromCacheWithCredentials(ClientID,AppKey,ResourceName,AccessToken);
     END;
 
+    [Internal]
     PROCEDURE AcquireApplicationToken@17(ClientID@1000 : Text;ClientSecret@1001 : Text;Authority@1002 : Text;ResourceUri@1003 : Text) AccessToken : Text;
     BEGIN
       CheckProvider;
       AccessToken := AuthFlow.ALAcquireApplicationToken(ClientID,ClientSecret,Authority,ResourceUri);
     END;
 
+    [Internal]
     PROCEDURE GetSaasClientId@15() ClientID : Text;
     BEGIN
       CheckProvider;
@@ -126,6 +135,7 @@
         OnGetSaasClientId(ClientID);
     END;
 
+    [Internal]
     PROCEDURE GetInitialTenantDomainName@22() InitialTenantDomainName : Text;
     BEGIN
       CheckProvider;
@@ -133,9 +143,10 @@
         InitialTenantDomainName := AuthFlow.ALGetInitialDomainNameFromAad;
     END;
 
-    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
+    [Internal]
+    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
     VAR
-      ServiceFactory@1003 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
+      ServiceFactory@1003 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
       IF CanHandle THEN
         Service := ServiceFactory.CreateServiceWrapperWithToken(Token)
@@ -157,7 +168,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitialize@6(RedirectUri@1001 : Text;VAR AzureADAuthFlow@1003 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ALAzureAdCodeGrantFlow");
+    LOCAL PROCEDURE OnInitialize@6(RedirectUri@1001 : Text;VAR AzureADAuthFlow@1003 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ALAzureAdCodeGrantFlow");
     BEGIN
     END;
 
@@ -177,6 +188,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAcquireTokenFromCacheState@28(ResourceName@1000 : Text;AadUserId@1002 : Text;TokenCacheState@1003 : Text;VAR NewTokenCacheState@1001 : Text;VAR AccessToken@1004 : Text);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAcquireGuestToken@19(ResourceName@1000 : Text;GuestTenantId@1001 : Text;VAR AccessToken@1002 : Text);
     BEGIN
     END;
@@ -187,12 +203,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAcquireAcquireOnBehalfOfTokenAndRefreshToken@25(ResourceName@1001 : Text;VAR AccessToken@1000 : Text;VAR RefreshToken@1002 : Text);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAcquireAcquireTokenFromRefreshToken@26(RefreshToken@1001 : Text;VAR AccessToken@1000 : Text;VAR NewRefreshToken@1002 : Text);
+    LOCAL PROCEDURE OnAcquireOnBehalfOfTokenAndTokenCacheState@25(ResourceName@1001 : Text;VAR AccessToken@1000 : Text;VAR TokenCacheState@1002 : Text);
     BEGIN
     END;
 
@@ -207,7 +218,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCreateExchangeServiceWrapperWithToken@13(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
+    LOCAL PROCEDURE OnCreateExchangeServiceWrapperWithToken@13(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
     BEGIN
     END;
 

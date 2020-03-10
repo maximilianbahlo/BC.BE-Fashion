@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,8 +16,8 @@
     PageType=Worksheet;
     AutoSplitKey=Yes;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Zeilen;
-                                ENU=New,Process,Report,Navigate,Lines];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Zeile;
+                                ENU=New,Process,Report,Navigate,Line];
     OnOpenPage=BEGIN
                  IF "Time Sheet No." <> '' THEN
                    CurrTimeSheetNo := "Time Sheet No."
@@ -56,6 +56,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  FindTimeSheet(SetWanted::Previous);
                                END;
@@ -69,9 +70,9 @@
                                  ENU=View information for the next period.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Category4;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  FindTimeSheet(SetWanted::Next);
                                END;
@@ -86,7 +87,9 @@
                       ToolTipML=[DEU=Ordnet gebuchte Stunden an Wochentagen auf einem Arbeitszeitnachweis zu.;
                                  ENU=Allocate posted hours among days of the week on a time sheet.];
                       ApplicationArea=#Jobs;
+                      Promoted=Yes;
                       Image=Allocate;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  TimeAllocation;
                                END;
@@ -493,7 +496,6 @@
                 BlankZero=Yes;
                 SourceExpr=CellData[6];
                 CaptionClass='3,' + ColumnCaption[6];
-                Visible=FALSE;
                 Editable=AllowEdit;
                 OnValidate=BEGIN
                              CurrPage.SAVERECORD;
@@ -510,7 +512,6 @@
                 BlankZero=Yes;
                 SourceExpr=CellData[7];
                 CaptionClass='3,' + ColumnCaption[7];
-                Visible=FALSE;
                 Editable=AllowEdit;
                 OnValidate=BEGIN
                              CurrPage.SAVERECORD;
@@ -586,6 +587,7 @@
       Text010@1019 : TextConst 'DEU=Möchten Sie Zeilen auf der Grundlage der Projektplanung (%1) erstellen?;ENU=Do you want to create lines from job planning (%1)?';
       AllowEdit@1011 : Boolean;
 
+    [External]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,12 @@
                             END;
                              }
 
+    { 4   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
     { 16  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer's telephone number.];
@@ -94,7 +100,7 @@
 
     { 2   ;1   ;Field     ;
                 Name=AvailableCreditLCY;
-                CaptionML=[DEU=Verfügbares Guthaben (MW);
+                CaptionML=[DEU=Verf. Guthaben (MW);
                            ENU=Available Credit (LCY)];
                 ToolTipML=[DEU=Gibt das verfügbare Guthaben eines Debitors an. Wenn sowohl das verfügbare Guthaben als auch das Kreditlimit des Debitors gleich null ist, ist der Kreditrahmen des Debitors unbeschränkt, weil kein Kreditlimit definiert wurde.;
                            ENU=Specifies a customer's available credit. If the available credit is 0 and the customer's credit limit is also 0, then the customer has unlimited credit because no credit limit has been defined.];

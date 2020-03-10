@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,48 +23,80 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Payables Account    ;Code20        ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Payables Account",FALSE,FALSE,GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetCurrentLiabilities);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Payables Account",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Payables Account",FALSE,FALSE,GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetCurrentLiabilities);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Payables Account",GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetCurrentLiabilities);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Payables Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Payables Account",GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetCurrentLiabilities);
+
+                                                              VALIDATE("Payables Account");
                                                             END;
 
                                                    CaptionML=[DEU=Verbindlichkeiten-Konto;
                                                               ENU=Payables Account] }
     { 7   ;   ;Service Charge Acc. ;Code20        ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Service Charge Acc.",TRUE,TRUE,GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetFeesExpense);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Service Charge Acc.",TRUE,TRUE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Service Charge Acc.",TRUE,TRUE,GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetFeesExpense);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Service Charge Acc.",GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetFeesExpense);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Service Charge Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Service Charge Acc.",GLAccountCategory."Account Category"::Liabilities,GLAccountCategoryMgt.GetFeesExpense);
+
+                                                              VALIDATE("Service Charge Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Servicegebührenkonto;
                                                               ENU=Service Charge Acc.] }
     { 8   ;   ;Payment Disc. Debit Acc.;Code20    ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Payment Disc. Debit Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Payment Disc. Debit Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount("Payment Disc. Debit Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Payment Disc. Debit Acc.",GLAccountCategory."Account Category"::Income,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Payment Disc. Debit Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Payment Disc. Debit Acc.",GLAccountCategory."Account Category"::Income,'');
+
+                                                              VALIDATE("Payment Disc. Debit Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Skonto Sollkonto;
                                                               ENU=Payment Disc. Debit Acc.] }
     { 9   ;   ;Invoice Rounding Account;Code20    ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Invoice Rounding Account",TRUE,FALSE,GLAccountCategory."Account Category"::Expense,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Invoice Rounding Account",TRUE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount("Invoice Rounding Account",TRUE,FALSE,GLAccountCategory."Account Category"::Expense,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Invoice Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Invoice Rounding Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Invoice Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+
+                                                              VALIDATE("Invoice Rounding Account");
                                                             END;
 
                                                    CaptionML=[DEU=Rechnungsrundungskonto;
@@ -72,11 +104,20 @@
     { 10  ;   ;Debit Curr. Appln. Rndg. Acc.;Code20;
                                                    TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Debit Curr. Appln. Rndg. Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Debit Curr. Appln. Rndg. Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Debit Curr. Appln. Rndg. Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Debit Curr. Appln. Rndg. Acc.",GLAccountCategory."Account Category"::Income,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Debit Curr. Appln. Rndg. Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Debit Curr. Appln. Rndg. Acc.",GLAccountCategory."Account Category"::Income,'');
+
+                                                              VALIDATE("Debit Curr. Appln. Rndg. Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Währungsausgl. Rund.-Sollkto.;
@@ -84,59 +125,99 @@
     { 11  ;   ;Credit Curr. Appln. Rndg. Acc.;Code20;
                                                    TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Credit Curr. Appln. Rndg. Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Credit Curr. Appln. Rndg. Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Credit Curr. Appln. Rndg. Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Credit Curr. Appln. Rndg. Acc.",GLAccountCategory."Account Category"::Income,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Credit Curr. Appln. Rndg. Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Credit Curr. Appln. Rndg. Acc.",GLAccountCategory."Account Category"::Income,'');
+
+                                                              VALIDATE("Credit Curr. Appln. Rndg. Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Währungsausgl. Rund.-Habenkto.;
                                                               ENU=Credit Curr. Appln. Rndg. Acc.] }
     { 12  ;   ;Debit Rounding Account;Code20      ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Debit Rounding Account",FALSE,FALSE,GLAccountCategory."Account Category"::Expense,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Debit Rounding Account",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount("Debit Rounding Account",FALSE,FALSE,GLAccountCategory."Account Category"::Expense,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Debit Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Debit Rounding Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Debit Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+
+                                                              VALIDATE("Debit Rounding Account");
                                                             END;
 
                                                    CaptionML=[DEU=Sollrundungskonto;
                                                               ENU=Debit Rounding Account] }
     { 13  ;   ;Credit Rounding Account;Code20     ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Credit Rounding Account",FALSE,FALSE,GLAccountCategory."Account Category"::Expense,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Credit Rounding Account",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount("Credit Rounding Account",FALSE,FALSE,GLAccountCategory."Account Category"::Expense,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Credit Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Credit Rounding Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Credit Rounding Account",GLAccountCategory."Account Category"::Expense,'');
+
+                                                              VALIDATE("Credit Rounding Account");
                                                             END;
 
                                                    CaptionML=[DEU=Habenrundungskonto;
                                                               ENU=Credit Rounding Account] }
     { 16  ;   ;Payment Disc. Credit Acc.;Code20   ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount("Payment Disc. Credit Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Payment Disc. Credit Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount("Payment Disc. Credit Acc.",FALSE,FALSE,GLAccountCategory."Account Category"::Income,'');
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount("Payment Disc. Credit Acc.",GLAccountCategory."Account Category"::Income,'');
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Payment Disc. Credit Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount("Payment Disc. Credit Acc.",GLAccountCategory."Account Category"::Income,'');
+
+                                                              VALIDATE("Payment Disc. Credit Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Skonto Habenkonto;
                                                               ENU=Payment Disc. Credit Acc.] }
     { 17  ;   ;Payment Tolerance Debit Acc.;Code20;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Payment Tolerance Debit Acc.",FALSE,FALSE,
-                                                                  GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Payment Tolerance Debit Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Payment Tolerance Debit Acc.",FALSE,FALSE,
+                                                                    GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Payment Tolerance Debit Acc.",GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Payment Tolerance Debit Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Payment Tolerance Debit Acc.",GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+
+                                                              VALIDATE("Payment Tolerance Debit Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Zahlungstoleranz Sollkonto;
@@ -144,20 +225,30 @@
     { 18  ;   ;Payment Tolerance Credit Acc.;Code20;
                                                    TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Payment Tolerance Debit Acc.",FALSE,FALSE,
-                                                                  GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Payment Tolerance Credit Acc.",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Payment Tolerance Credit Acc.",FALSE,FALSE,
+                                                                    GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Payment Tolerance Credit Acc.",GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Payment Tolerance Credit Acc.")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Payment Tolerance Credit Acc.",GLAccountCategory."Account Category"::Income,GLAccountCategoryMgt.GetIncomeInterest);
+
+                                                              VALIDATE("Payment Tolerance Credit Acc.");
                                                             END;
 
                                                    CaptionML=[DEU=Zahlungstoleranz Habenkonto;
                                                               ENU=Payment Tolerance Credit Acc.] }
-    { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 20  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
+    { 21  ;   ;View All Accounts on Lookup;Boolean;CaptionML=[DEU=Alle Konten in Lookup anzeigen;
+                                                              ENU=View All Accounts on Lookup] }
   }
   KEYS
   {
@@ -277,6 +368,7 @@
       EXIT("Service Charge Acc.");
     END;
 
+    [External]
     PROCEDURE SetAccountVisibility@10(VAR PmtToleranceVisible@1000 : Boolean;VAR PmtDiscountVisible@1002 : Boolean;VAR InvRoundingVisible@1001 : Boolean;VAR ApplnRoundingVisible@1005 : Boolean);
     VAR
       PurchSetup@1003 : Record 312;

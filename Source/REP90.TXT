@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -301,10 +301,7 @@
       Text022@1020 : TextConst 'DEU=Ein %1 mit einem %2 an einem Ultimodatum (%3) wurde bei der Konsolidierung von Nicht-Ultimoposten gefunden (%4 %5).;ENU=A %1 with %2 on a closing date (%3) was found while consolidating nonclosing entries (%4 %5).';
       Text023@1021 : TextConst 'DEU=Möchten Sie die Periode vom %1 bis zum %2 konsolidieren?;ENU=Do you want to consolidate in the period from %1 to %2?';
       Text024@1022 : TextConst 'DEU=Es ist kein %1 für die Konsolidierung vorhanden.;ENU=There is no %1 to consolidate.';
-      Text025@1023 : TextConst 'DEU=Die Konsolidierungsperiode %1 ... %2 ist nicht in dem Geschäftsjahr einer oder mehrerer Niederlassungen enthalten.\;ENU=The consolidation period %1 .. %2 is not within the fiscal year of one or more of the subsidiaries.\';
-      Text026@1024 : TextConst 'DEU=Möchten Sie mit der Konsolidierung fortfahren?;ENU=Do you want to proceed with the consolidation?';
       Text028@1025 : TextConst 'DEU=Sie müssen in dem konsolidierten Mandanten ein neues Geschäftsjahr einrichten.;ENU=You must create a new fiscal year in the consolidated company.';
-      Text029@1026 : TextConst 'DEU=Die Konsolidierungsperiode %1 .. %2 ist nicht in dem Geschäftsjahr %3 .. %4 des konsolidierten Mandanten %5 enthalten.\;ENU=The consolidation period %1 .. %2 is not within the fiscal year %3 .. %4 of the consolidated company %5.\';
       Text030@1027 : TextConst 'DEU=Bei der Verwendung von Ultimodaten müssen Start- und Enddatum gleich sein.;ENU=When using closing dates, the starting and ending dates must be the same.';
       Text031@1028 : TextConst 'DEU=Das %1 %2 der %3 %4 ist nicht das %1 des Geschäftsjahres des Mandanten %5.;ENU=The %1 %2 of %3 %4, is not the %1 of the fiscal year of company %5.';
       SelectedDim@1034 : Record 369;
@@ -325,6 +322,8 @@
       AdditionalCurrencyCode@1040 : Code[10];
       Text032@1007 : TextConst 'DEU=%1 liegt nach %2 in Mandant %3.;ENU=The %1 is later than the %2 in company %3.';
       GLEntryNo@1008 : Integer;
+      ConsPeriodSubsidiaryQst@1009 : TextConst '@@@=%1 and %2 - request page values;DEU=Die Konsolidierungsperiode %1 .. %2 liegt nicht im Geschäftsjahr einer oder mehrerer Niederlassungen.\Möchten Sie mit der Konsolidierung fortfahren?;ENU=The consolidation period %1 .. %2 is not within the fiscal year of one or more of the subsidiaries.\Do you want to proceed with the consolidation?';
+      ConsPeriodCompanyQst@1010 : TextConst '@@@=%1, %2, %3, %4 - request page values, %5 - company name;DEU=Die Konsolidierungsperiode %1 .. %2 ist nicht in dem Geschäftsjahr %3 .. %4 des konsolidierten Mandanten %5 enthalten.\Möchten Sie mit der Konsolidierung fortfahren?;ENU=The consolidation period %1 .. %2 is not within the fiscal year %3 .. %4 of the consolidated company %5.\Do you want to proceed with the consolidation?';
 
     LOCAL PROCEDURE CheckClosingPostings@5(GLAccNo@1000 : Code[20];StartDate@1001 : Date;EndDate@1002 : Date);
     VAR
@@ -356,6 +355,7 @@
     LOCAL PROCEDURE CheckConsolidDates@9(StartDate@1000 : Date;EndDate@1001 : Date);
     VAR
       BusUnit@1002 : Record 220;
+      ConfirmManagement@1004 : Codeunit 27;
       ConsolPeriodInclInFiscalYears@1003 : Boolean;
     BEGIN
       IF StartDate = 0D THEN
@@ -363,11 +363,7 @@
       IF EndDate = 0D THEN
         ERROR(Text007);
 
-      IF NOT
-         CONFIRM(
-           Text023,
-           FALSE,StartDate,EndDate)
-      THEN
+      IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text023,StartDate,EndDate),TRUE) THEN
         CurrReport.BREAK;
 
       CheckClosingDates(StartDate,EndDate);
@@ -388,10 +384,8 @@
       UNTIL BusUnit.NEXT = 0;
 
       IF NOT ConsolPeriodInclInFiscalYears THEN
-        IF NOT CONFIRM(
-             Text025 +
-             Text026,
-             FALSE,StartDate,EndDate)
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(ConsPeriodSubsidiaryQst,StartDate,EndDate),TRUE)
         THEN
           CurrReport.BREAK;
 
@@ -401,6 +395,7 @@
     LOCAL PROCEDURE CheckDatesToFiscalYear@17(StartDate@1000 : Date;EndDate@1001 : Date);
     VAR
       AccountingPeriod@1002 : Record 50;
+      ConfirmManagement@1006 : Codeunit 27;
       FiscalYearStartDate@1003 : Date;
       FiscalYearEndDate@1004 : Date;
       ConsolPeriodInclInFiscalYear@1005 : Boolean;
@@ -421,10 +416,10 @@
       ConsolPeriodInclInFiscalYear := (StartDate >= FiscalYearStartDate) AND (EndDate <= FiscalYearEndDate);
 
       IF NOT ConsolPeriodInclInFiscalYear THEN
-        IF NOT CONFIRM(
-             Text029 +
-             Text026,
-             FALSE,StartDate,EndDate,FiscalYearStartDate,FiscalYearEndDate,COMPANYNAME)
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(
+               ConsPeriodCompanyQst,StartDate,EndDate,FiscalYearStartDate,
+               FiscalYearEndDate,COMPANYNAME),TRUE)
         THEN
           CurrReport.BREAK;
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,11 +33,13 @@
       TypeHelper@1001 : Codeunit 10;
       ProgressBarText@1023 : Text;
 
+    [External]
     PROCEDURE InitRecords@16(EntityTypeTableNo@1002 : Integer;EntityNo@1001 : Code[50];VAR PackageCode@1004 : Code[20];ActionType@1005 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1003 : Boolean;DataSensitivityOption@1000 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
     BEGIN
       CreateData(EntityTypeTableNo,EntityNo,PackageCode,ActionType,GeneratePreview,DataSensitivityOption);
     END;
 
+    [External]
     PROCEDURE CreateData@1(EntityTypeTableNo@1002 : Integer;EntityNo@1001 : Code[50];VAR PackageCode@1019 : Code[20];ActionType@1005 : 'Export a data subject''s data,Create a data privacy configuration package';GeneratePreview@1003 : Boolean;DataSensitivityOption@1000 : 'Sensitive,Personal,Company Confidential,Normal,Unclassified');
     VAR
       Customer@1008 : Record 18;
@@ -184,6 +186,7 @@
         DataPrivacyListPage.GeneratePreviewData(PackageCode);
     END;
 
+    [External]
     PROCEDURE DeletePackage@25(PackageCode@1000 : Code[20]);
     VAR
       ConfigPackage@1004 : Record 8623;
@@ -198,15 +201,17 @@
       ConfigProgressBar.Close;
     END;
 
+    [External]
     PROCEDURE CreateEntities@3();
     VAR
       DataClassificationMgt@1004 : Codeunit 1750;
     BEGIN
       DataPrivacyEntities.RESET;
       DataPrivacyEntities.DELETEALL;
-      DataClassificationMgt.OnGetPrivacyMasterTables(DataPrivacyEntities);
+      DataClassificationMgt.GetPrivacyMasterTables(DataPrivacyEntities);
     END;
 
+    [External]
     PROCEDURE SetPrivacyBlocked@18(EntityTypeTableNo@1004 : Integer;EntityNo@1000 : Code[50]);
     VAR
       Customer@1011 : Record 18;
@@ -258,6 +263,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPackageCode@17(EntityTypeTableNo@1002 : Integer;EntityNo@1000 : Code[50];ActionType@1004 : 'Export a data subject''s data,Create a data privacy configuration package') : Code[20];
     VAR
       ConfigPackage@1003 : Record 8623;

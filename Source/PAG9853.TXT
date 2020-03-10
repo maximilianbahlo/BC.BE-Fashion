@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -91,7 +91,7 @@
                 CaptionML=[DEU=Leseberechtigung;
                            ENU=Read Permission];
                 ToolTipML=[DEU="Gibt Leseberechtigungen des Benutzers mit dem Berechtigungssatz an. ";
-                           ENU="Specifies the users's read permission with this permission set. "];
+                           ENU="Specifies the user's read permission with this permission set. "];
                 ApplicationArea=#All;
                 SourceExpr=ReadTxt;
                 TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Permissions));
@@ -110,7 +110,7 @@
                 CaptionML=[DEU=Einfügeberechtigung;
                            ENU=Insert Permission];
                 ToolTipML=[DEU=Gibt Einfügeberechtigungen des Benutzers mit dem Berechtigungssatz an.;
-                           ENU=Specifies the users's insert permission with this permission set.];
+                           ENU=Specifies the user's insert permission with this permission set.];
                 ApplicationArea=#All;
                 SourceExpr=InsertTxt;
                 TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Permissions));
@@ -129,7 +129,7 @@
                 CaptionML=[DEU=Bearbeitungsberechtigung;
                            ENU=Modify Permission];
                 ToolTipML=[DEU=Gibt Änderungsberechtigungen des Benutzers mit dem Berechtigungssatz an.;
-                           ENU=Specifies the users's modify permission with this permission set.];
+                           ENU=Specifies the user's modify permission with this permission set.];
                 ApplicationArea=#All;
                 SourceExpr=ModifyTxt;
                 TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Permissions));
@@ -148,7 +148,7 @@
                 CaptionML=[DEU=Löschberechtigung;
                            ENU=Delete Permission];
                 ToolTipML=[DEU=Gibt Löschberechtigungen des Benutzers mit dem Berechtigungssatz an.;
-                           ENU=Specifies the users's delete permission with this permission set.];
+                           ENU=Specifies the user's delete permission with this permission set.];
                 ApplicationArea=#All;
                 SourceExpr=DeleteTxt;
                 TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Permissions));
@@ -167,7 +167,7 @@
                 CaptionML=[DEU=Ausführungsberechtigung;
                            ENU=Execute Permission];
                 ToolTipML=[DEU=Gibt Ausführungsberechtigungen des Benutzers mit dem Berechtigungssatz an.;
-                           ENU=Specifies the users's execute permission with this permission set.];
+                           ENU=Specifies the user's execute permission with this permission set.];
                 ApplicationArea=#All;
                 SourceExpr=ExecuteTxt;
                 TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Permissions));

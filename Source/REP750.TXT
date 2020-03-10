@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -92,7 +92,7 @@
       GenJnlBatch@1002 : Record 232;
       StdGenJnl@1007 : Record 750;
       Code@1000 : Code[10];
-      Description@1001 : Text[50];
+      Description@1001 : Text[100];
       Text000@1004 : TextConst 'DEU=Geben Sie einen Code für das Standard Fibu Buch.-Blatt ein.;ENU=Enter a code for Standard General Journal.';
       Text001@1005 : TextConst 'DEU=Das Standard Fibu Buch.-Blatt ''%1'' ist bereits vorhanden. Möchten Sie es überschreiben?;ENU=Standard General Journal %1 already exists. Do you want to overwrite?';
       SaveAmount@1006 : Boolean;
@@ -117,6 +117,7 @@
     LOCAL PROCEDURE SaveGenJnlAsStandardJnl@6();
     VAR
       StdGenJnlLine@1000 : Record 751;
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       StdGenJnl.INIT;
       StdGenJnl."Journal Template Name" := GenJnlBatch."Journal Template Name";
@@ -124,7 +125,7 @@
       StdGenJnl.Description := Description;
 
       IF StdGenJnlExists THEN
-        IF NOT CONFIRM(Text001,FALSE,StdGenJnl.Code) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text001,StdGenJnl.Code),TRUE) THEN
           EXIT;
 
       StdGenJnlLine.LOCKTABLE;

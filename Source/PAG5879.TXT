@@ -1,0 +1,218 @@
+﻿OBJECT Page 5879 Phys. Inventory Recording
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurerfassung;
+               ENU=Phys. Inventory Recording];
+    SourceTable=Table5877;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 25      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erfa&ssung;
+                                 ENU=&Recording];
+                      Image=Document }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen zur Erfassung an oder fügt diese hinzu.;
+                                 ENU=View or add comments for the recording.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 5891;
+                      RunPageLink=Document Type=CONST(Recording),
+                                  Order No.=FIELD(Order No.),
+                                  Recording No.=FIELD(Recording No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 28      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 29      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erfassungszeilen e&xportieren;
+                                 ENU=E&xport Recording Lines];
+                      ToolTipML=[DEU=Die Liste der gezählten Lagerartikel an eine Datei senden.;
+                                 ENU=Send the list of counted inventory items to a file.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInvtRecordHeader@1001 : Record 5877;
+                                 ExportPhysInvtRecording@1000 : XMLport 5875;
+                               BEGIN
+                                 PhysInvtRecordHeader.COPY(Rec);
+
+                                 ExportPhysInvtRecording.Set(PhysInvtRecordHeader);
+                                 ExportPhysInvtRecording.RUN;
+                                 CLEAR(ExportPhysInvtRecording);
+                               END;
+                                }
+      { 30      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erfassungszeilen i&mportieren;
+                                 ENU=I&mport Recording Lines];
+                      ToolTipML=[DEU=Eine Liste der gezählten Lagerartikel aus einer Datei importieren.;
+                                 ENU=Import a list of counted inventory items from a file.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInvtRecordHeader@1000 : Record 5877;
+                                 ImportPhysInvtRecording@1001 : XMLport 5876;
+                               BEGIN
+                                 PhysInvtRecordHeader.COPY(Rec);
+
+                                 ImportPhysInvtRecording.Set(PhysInvtRecordHeader);
+                                 ImportPhysInvtRecording.RUN;
+                                 CLEAR(ImportPhysInvtRecording);
+                               END;
+                                }
+      { 34      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bee&nden;
+                                 ENU=Fi&nish];
+                      ToolTipML=[DEU=Gibt an, dass die Inventur abgeschlossen ist. Danach können Sie den Inventurauftrag nicht mehr ändern. Wenn der Inventurauftrag abgeschlossen wird, werden die erwartete Menge und die erfassten Mengen verglichen und die Differenzen berechnet.;
+                                 ENU=Indicate that counting is finished. After this, you can no longer change the physical inventory order. When finishing the physical inventory order, the expected quantity and the recorded quantities are compared and the differences calculated.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5875;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process }
+      { 35      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erneut ö&ffnen;
+                                 ENU=Reo&pen];
+                      ToolTipML=[DEU=Öffnet die Erfassung erneut. Dadurch wird der zugehörige Inventurauftrag ebenfalls erneut geöffnet.;
+                                 ENU=Reopen the recording. This also reopens the related physical inventory order.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Codeunit 5877;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process }
+      { 36      ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dr&ucken;
+                                 ENU=&Print];
+                      ToolTipML=[DEU=Druckt Erfassungsbeleg. Der gedruckte Beleg weist eine leere Spalte auf, in die die gezählten Mengen eingetragen werden.;
+                                 ENU=Print the recording document. The printed document has an empty column in which to write the counted quantities.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DocPrint.PrintInvtRecording(Rec,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nr. des Inventurauftrags an, die mit der Inventurerfassung verknüpft ist.;
+                           ENU=Specifies the physical inventory order number that is linked to the physical inventory recording.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Order No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die der Inventurerfassung zugeordnet wird, wenn Sie einem Inventurauftrag eine Inventurerfassung zuordnen.;
+                           ENU=Specifies a number that is assigned to the physical inventory recording, when you link a physical inventory recording to a physical inventory order.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Recording No." }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Inventurerfassung an.;
+                           ENU=Specifies the description of the inventory recording.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, an dem die Artikel gezählt werden müssen.;
+                           ENU=Specifies the location where the items must be counted.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Location Code" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung der Inventurerfassung verantwortlich ist.;
+                           ENU=Specifies the code of the person responsible for performing this physical inventory recording.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Person Responsible" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Inventurerfassung offen oder erledigt ist.;
+                           ENU=Specifies if the physical inventory recording is open or finished.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Status }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die die Inventur durchgeführt hat.;
+                           ENU=Specifies the user ID of the person who performed the physical inventory.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Person Recorded" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Inventur durchgeführt wurde.;
+                           ENU=Specifies the date when the physical inventory was taken.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Date Recorded" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Inventur durchgeführt wurde.;
+                           ENU=Specifies the time when the physical inventory was taken.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Time Recorded" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Erfassungszeilen automatisch für Artikel erstellt werden, die nicht im Inventurauftrag vorhanden sind. Dies ist nur möglich, wenn keiner der Werte in den folgenden vier Feldern für einen Artikel im Auftrag vorhanden ist: Artikelnr., Variantencode, Lagerortcode und Lagerplatzcode.;
+                           ENU=Specifies that recording lines are automatically created for items that do not exist on the physical inventory order. This can only happen if none of the values in these four fields exist for an item on the order: Item No., Variant Code, Location Code, and Bin Code.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Allow Recording Without Order" }
+
+    { 24  ;1   ;Part      ;
+                Name=Lines;
+                ApplicationArea=#Warehouse;
+                SubPageView=SORTING(Order No.,Recording No.,Line No.);
+                SubPageLink=Order No.=FIELD(Order No.),
+                            Recording No.=FIELD(Recording No.);
+                PagePartID=Page5881 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      DocPrint@1001 : Codeunit 229;
+
+    BEGIN
+    END.
+  }
+}
+

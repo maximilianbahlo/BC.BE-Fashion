@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -166,8 +166,10 @@
       AssistedSetup@1002 : Record 1803;
     BEGIN
       AssistedSetup.GET(EnteryId);
-      AssistedSetup.Status := ItemStatus;
-      AssistedSetup.MODIFY;
+      IF AssistedSetup.Status <> ItemStatus THEN BEGIN
+        AssistedSetup.Status := ItemStatus;
+        AssistedSetup.MODIFY;
+      END;
 
       IF
          (AssistedSetup.Status = AssistedSetup.Status::Completed) AND
@@ -186,6 +188,7 @@
       EXIT(AssistedSetup.Status);
     END;
 
+    [Internal]
     PROCEDURE Initialize@2();
     VAR
       ProductVideoCategory@1009 : Record 1471;
@@ -505,6 +508,7 @@
       PAGE.RUNMODAL("Assisted Setup Page ID");
     END;
 
+    [External]
     PROCEDURE HandleOpenCompletedAssistedCompanySetupWizard@13();
     BEGIN
       IF CONFIRM(CompanyAlreadySetUpQst,TRUE) THEN
@@ -523,13 +527,21 @@
         INSERT(TRUE);
       END;
 
-      "Page ID" := EnteryNo;
-      Name := AssistantName;
-      Order := SortingOrder;
-      "Item Type" := EnteryType;
-      Featured := IsFeatured;
-      Parent := ParentId;
-      MODIFY(TRUE);
+      IF ("Page ID" <> EnteryNo) OR
+         (Name <> AssistantName) OR
+         (Order <> SortingOrder) OR
+         ("Item Type" <> EnteryType) OR
+         (Featured <> IsFeatured) OR
+         (Parent <> ParentId)
+      THEN BEGIN
+        "Page ID" := EnteryNo;
+        Name := AssistantName;
+        Order := SortingOrder;
+        "Item Type" := EnteryType;
+        Featured := IsFeatured;
+        Parent := ParentId;
+        MODIFY(TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE UpdateStatus@6();
@@ -554,10 +566,11 @@
       AssistedSetup@1001 : Record 1803;
     BEGIN
       IF AssistedSetup.GET(PAGE::"Email Setup Wizard") AND (AssistedSetup.Status <> Status::Completed) THEN
-        IF SMTPMailSetup.GetSetup THEN BEGIN
-          AssistedSetup.Status := Status::Completed;
-          AssistedSetup.MODIFY;
-        END;
+        IF SMTPMailSetup.GetSetup THEN
+          IF AssistedSetup.Status <> Status::Completed THEN BEGIN
+            AssistedSetup.Status := Status::Completed;
+            AssistedSetup.MODIFY;
+          END;
     END;
 
     LOCAL PROCEDURE UpdateSetUpApprovalWorkflow@9();
@@ -575,8 +588,10 @@
       IF ApprovalUserSetup.ISEMPTY THEN
         EXIT;
 
-      AssistedSetup.Status := Status::Completed;
-      AssistedSetup.MODIFY;
+      IF AssistedSetup.Status <> Status::Completed THEN BEGIN
+        AssistedSetup.Status := Status::Completed;
+        AssistedSetup.MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE UpdateSetUpPageVisibility@10(PageId@1002 : Integer);
@@ -584,10 +599,11 @@
       AssistedSetup@1000 : Record 1803;
       ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
     BEGIN
-      IF AssistedSetup.GET(PageId) THEN BEGIN
-        AssistedSetup.Visible := NOT ApplicationAreaMgmtFacade.IsBasicOnlyEnabled;
-        AssistedSetup.MODIFY;
-      END;
+      IF AssistedSetup.GET(PageId) THEN
+        IF AssistedSetup.Visible = ApplicationAreaMgmtFacade.IsBasicOnlyEnabled THEN BEGIN
+          AssistedSetup.Visible := NOT ApplicationAreaMgmtFacade.IsBasicOnlyEnabled;
+          AssistedSetup.MODIFY;
+        END;
     END;
 
     LOCAL PROCEDURE UpdateToursVisibility@19();
@@ -606,10 +622,11 @@
       AssistedSetup@1101 : Record 1803;
       PermissionManager@1102 : Codeunit 9002;
     BEGIN
-      IF AssistedSetup.GET(PAGE::"Azure AD App Setup Wizard") THEN BEGIN
-        AssistedSetup.Visible := NOT PermissionManager.SoftwareAsAService;
-        AssistedSetup.MODIFY;
-      END;
+      IF AssistedSetup.GET(PAGE::"Azure AD App Setup Wizard") THEN
+        IF AssistedSetup.Visible = PermissionManager.SoftwareAsAService THEN BEGIN
+          AssistedSetup.Visible := NOT PermissionManager.SoftwareAsAService;
+          AssistedSetup.MODIFY;
+        END;
     END;
 
     LOCAL PROCEDURE UpdateInviteWizardVisibility@21();
@@ -617,10 +634,11 @@
       AssistedSetup@1101 : Record 1803;
       PermissionManager@1102 : Codeunit 9002;
     BEGIN
-      IF AssistedSetup.GET(PAGE::"Invite External Accountant") THEN BEGIN
-        AssistedSetup.Visible := PermissionManager.SoftwareAsAService;
-        AssistedSetup.MODIFY;
-      END;
+      IF AssistedSetup.GET(PAGE::"Invite External Accountant") THEN
+        IF AssistedSetup.Visible <> PermissionManager.SoftwareAsAService THEN BEGIN
+          AssistedSetup.Visible := PermissionManager.SoftwareAsAService;
+          AssistedSetup.MODIFY;
+        END;
     END;
 
     [Integration]
@@ -670,8 +688,10 @@
 
       HYPERLINK("Help Url");
 
-      VALIDATE("Help Status",TRUE);
-      MODIFY(TRUE);
+      IF NOT "Help Status" THEN BEGIN
+        VALIDATE("Help Status",TRUE);
+        MODIFY(TRUE);
+      END;
       AssistedSetupLog.Log("Page ID",AssistedSetupLog."Invoked Action"::Help);
     END;
 
@@ -688,8 +708,11 @@
       VideoLink.RUNMODAL;
 
       AssistedSetupLog.Log("Page ID",AssistedSetupLog."Invoked Action"::Video);
-      VALIDATE("Video Status",TRUE);
-      MODIFY(TRUE);
+
+      IF NOT "Video Status" THEN BEGIN
+        VALIDATE("Video Status",TRUE);
+        MODIFY(TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE AddSetupAssistantResources@18(EnteryNo@1004 : Integer;videoLink@1000 : Text[250];HelpLink@1001 : Text[250];TourId@1002 : Integer;AssistedPageId@1003 : Integer;IconCode@1005 : Code[50]);
@@ -697,11 +720,17 @@
       IF NOT GET(EnteryNo) THEN
         EXIT;
 
-      "Video Url" := videoLink;
-      "Help Url" := HelpLink;
-      "Tour Id" := TourId;
-      "Assisted Setup Page ID" := AssistedPageId;
-      MODIFY(TRUE);
+      IF ("Video Url" <> videoLink) OR
+         ("Help Url" <> HelpLink) OR
+         ("Tour Id" <> TourId) OR
+         ("Assisted Setup Page ID" <> AssistedPageId)
+      THEN BEGIN
+        "Video Url" := videoLink;
+        "Help Url" := HelpLink;
+        "Tour Id" := TourId;
+        "Assisted Setup Page ID" := AssistedPageId;
+        MODIFY(TRUE);
+      END;
       IF NOT Icon.HASVALUE THEN
         ImportIcon(IconCode);
     END;

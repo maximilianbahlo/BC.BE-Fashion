@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,12 +12,12 @@
                ENU=Service Pricing Profitability];
     ApplicationArea=#Service;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
                   Currency.InitRoundingPrecision;
                   ServPriceGrFilter := "Service Price Group".GETFILTERS;
                   ServPriceGrSetupFilter := "Serv. Price Group Setup".GETFILTERS;
-                  CustomerFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustomerFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
@@ -28,7 +28,11 @@
                DataItemTable=Table6080;
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(UsageAmt,InvoiceAmt,DiscountAmt,CostAmt,ProfitAmt);
+                               CLEAR(UsageAmt);
+                               CLEAR(InvoiceAmt);
+                               CLEAR(DiscountAmt);
+                               CLEAR(CostAmt);
+                               CLEAR(ProfitAmt);
                              END;
 
                ReqFilterFields=Code }
@@ -86,7 +90,11 @@
                DataItemTableView=SORTING(Service Price Group Code);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(UsageAmt,InvoiceAmt,DiscountAmt,CostAmt,ProfitAmt);
+                               CLEAR(UsageAmt);
+                               CLEAR(InvoiceAmt);
+                               CLEAR(DiscountAmt);
+                               CLEAR(CostAmt);
+                               CLEAR(ProfitAmt);
                              END;
 
                ReqFilterFields=Adjustment Type,Starting Date;
@@ -147,7 +155,11 @@
                DataItemTable=Table5989;
                DataItemTableView=SORTING(Service Price Group Code,Adjustment Type,Base Amount to Adjust,Customer No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(UsageAmt,InvoiceAmt,DiscountAmt,CostAmt,ProfitAmt);
+                               CLEAR(UsageAmt);
+                               CLEAR(InvoiceAmt);
+                               CLEAR(DiscountAmt);
+                               CLEAR(CostAmt);
+                               CLEAR(ProfitAmt);
                              END;
 
                OnAfterGetRecord=BEGIN

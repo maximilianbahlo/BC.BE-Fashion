@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -144,6 +144,7 @@
       ReduceRefineSegment@1000 : Report 5186;
       EntireCompanies@1001 : Boolean;
 
+    [External]
     PROCEDURE SetOptions@4(OptionEntireCompanies@1000 : Boolean);
     BEGIN
       EntireCompanies := OptionEntireCompanies;

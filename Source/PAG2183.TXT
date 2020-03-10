@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -164,6 +164,7 @@
       CurrencyFormat := STRSUBSTNO('%1<precision, 2:2><standard format, 0>',CurrencySymbol);
     END;
 
+    [External]
     PROCEDURE SelectFromFullItemList@12();
     VAR
       O365ItemBasketPart@1000 : Page 2124;

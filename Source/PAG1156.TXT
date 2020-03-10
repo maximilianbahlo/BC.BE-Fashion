@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     ModifyAllowed=No;
     LinksAllowed=No;
     PageType=List;
+    RefreshOnActivate=Yes;
     ShowFilter=No;
     OnOpenPage=BEGIN
                  CalculatePurchCues;
@@ -458,6 +459,7 @@
   {
     VAR
       ActivitiesMgt@1003 : Codeunit 1311;
+      UserTaskManagement@1027 : Codeunit 1174;
       OverDuePurchInvoiceAmt@1000 : Decimal;
       PurchDocsDueToday@1001 : Decimal;
       PurchInvoicesDueNextWeek@1002 : Decimal;
@@ -549,41 +551,18 @@
     END;
 
     LOCAL PROCEDURE CalculatePendingUserTasks@13() : Integer;
-    VAR
-      FinanceCue@1000 : Record 9054;
-      Count@1001 : Integer;
     BEGIN
-      FinanceCue.SETFILTER("User ID Filter",USERID);
-      FinanceCue.CALCFIELDS("Pending Tasks");
-      Count := FinanceCue."Pending Tasks";
-      CLEAR(FinanceCue);
-      EXIT(Count);
+      EXIT(UserTaskManagement.GetMyPendingUserTasksCount);
     END;
 
     LOCAL PROCEDURE CalculateUserTasksDueToday@24() : Integer;
-    VAR
-      UserTask@1000 : Record 1170;
-      Count@1001 : Integer;
     BEGIN
-      UserTask.SETFILTER("Assigned To User Name",USERID);
-      UserTask.SETFILTER("Percent Complete",'<>100');
-      UserTask.SETFILTER("Due DateTime",'<=%1',CURRENTDATETIME);
-      Count := UserTask.COUNT;
-      CLEAR(UserTask);
-      EXIT(Count);
+      EXIT(UserTaskManagement.GetMyPendingUserTasksCountDueToday);
     END;
 
     LOCAL PROCEDURE CalculateUserTasksDueThisWeek@30() : Integer;
-    VAR
-      UserTask@1000 : Record 1170;
-      Count@1001 : Integer;
     BEGIN
-      UserTask.SETFILTER("Assigned To User Name",USERID);
-      UserTask.SETFILTER("Percent Complete",'<>100');
-      UserTask.SETFILTER("Due DateTime",'<=%1',CREATEDATETIME(CALCDATE('<CW>'),0T));
-      Count := UserTask.COUNT;
-      CLEAR(UserTask);
-      EXIT(Count);
+      EXIT(UserTaskManagement.GetMyPendingUserTasksCountDueThisWeek);
     END;
 
     [Integration]

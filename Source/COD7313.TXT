@@ -2,17 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=7319;
     OnRun=BEGIN
+            OnBeforeRun(Rec);
+
             PostedWhseRcptLine.COPY(Rec);
             Code;
-            COPY(PostedWhseRcptLine)
+            COPY(PostedWhseRcptLine);
+
+            OnAfterRun(Rec);
           END;
 
   }
@@ -66,6 +70,8 @@
       BreakPackage@1001 : Boolean;
       Breakbulk@1003 : Boolean;
     BEGIN
+      OnBeforeCode(PostedWhseRcptLine);
+
       WITH PostedWhseRcptLine DO BEGIN
         QtyToPickBase := 0;
         QtyToPutAwayBase := 0;
@@ -248,7 +254,17 @@
     END;
 
     LOCAL PROCEDURE CreateNewWhseActivity@5(PostedWhseRcptLine@1001 : Record 7319;VAR WhseActivLine@1000 : Record 5767;ActionType@1002 : ',Take,Place';LineNo@1003 : Integer;BreakbulkNo@1008 : Integer;QtyToHandleBase@1010 : Decimal;InsertHeader@1004 : Boolean;BreakPackage@1006 : Boolean;EmptyZoneBin@1007 : Boolean;Breakbulk@1009 : Boolean);
+    VAR
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateNewWhseActivity(
+        PostedWhseRcptLine,WhseActivLine,WhseActivHeader,Location,InsertHeader,Bin,ActionType,LineNo,
+        BreakbulkNo,BreakbulkFilter,QtyToHandleBase,BreakPackage,EmptyZoneBin,Breakbulk,CrossDockInfo,PutAwayItemUOM,
+        DoNotFillQtytoHandle,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PostedWhseRcptLine DO BEGIN
         IF (WhseActivHeader."No." = '') AND InsertHeader THEN
           InsertWhseActivHeader("Location Code");
@@ -334,19 +350,6 @@
         WhseActivLine."Lot No." := "Lot No.";
         WhseActivLine."Warranty Date" := "Warranty Date";
         WhseActivLine."Expiration Date" := "Expiration Date";
-
-        //beterna MTH 31.05.18...
-        WhseActivLine."Item No. 2" := "Item No. 2";
-        WhseActivLine.Colour := Colour;
-        WhseActivLine."Size Run" := "Size Run";
-        WhseActivLine.Size := Size;
-        WhseActivLine."EAN-Code" := "EAN-Code";
-        WhseActivLine."Create from user" := USERID;
-        WhseActivLine."Create Date" := WORKDATE;
-        WhseActivLine."Create Time" := TIME;
-        WhseActivLine."Process Type" := WhseActivLine."Process Type"::Stacking;
-        //...beterna MTH 31.05.18
-
         OnBeforeWhseActivLineInsert(WhseActivLine,PostedWhseRcptLine);
         WhseActivLine.INSERT;
         OnAfterWhseActivLineInsert(WhseActivLine);
@@ -387,8 +390,10 @@
       WhseActivHeader.VALIDATE("Assigned User ID",AssignedID);
       WhseActivHeader."Sorting Method" := SortActivity;
       WhseActivHeader."Breakbulk Filter" := BreakbulkFilter;
+      OnBeforeWhseActivHeaderInsert(WhseActivHeader);
       WhseActivHeader.INSERT(TRUE);
       COMMIT;
+      OnAfterWhseActivHeaderInsert(WhseActivHeader);
       InsertTempWhseActivHeader(WhseActivHeader);
       WhseActivLine.LOCKTABLE;
     END;
@@ -547,7 +552,8 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetSpecEquipmentCode@3(BinCode@1000 : Code[20]) : Code[10];
+    [External]
+    PROCEDURE GetSpecEquipmentCode@3(BinCode@1000 : Code[20]) : Code[10];
     BEGIN
       CASE Location."Special Equipment" OF
         Location."Special Equipment"::"According to Bin":
@@ -601,7 +607,9 @@
       THEN BEGIN
         IF NOT SKU.GET(Location.Code,Item."No.",PostedWhseRcptLine."Variant Code") THEN
           CLEAR(SKU)
-      END
+      END;
+
+      OnAfterGetItemAndSKU(Location,Item,SKU);
     END;
 
     LOCAL PROCEDURE GetWarehouseClassCode@51();
@@ -610,7 +618,14 @@
     END;
 
     LOCAL PROCEDURE GetPutAwayUOM@57();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetPutAwayUOM(PutAwayItemUOM,PostedWhseRcptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT Location."Directed Put-away and Pick" THEN BEGIN
         PutAwayItemUOM.Code := PostedWhseRcptLine."Unit of Measure Code";
         PutAwayItemUOM."Qty. per Unit of Measure" := PostedWhseRcptLine."Qty. per Unit of Measure";
@@ -668,6 +683,8 @@
       SortActivity := NewSortActivity;
       DoNotFillQtytoHandle := NewDoNotFillQtytoHandle;
       BreakbulkFilter := BreakbulkFilter2;
+
+      OnAfterSetValues;
     END;
 
     [External]
@@ -675,6 +692,8 @@
     BEGIN
       FirstPutAwayNo := WhseActivHeader."No.";
       LastPutAwayNo := WhseActivHeader."No.";
+
+      OnAfterGetWhseActivHeaderNo(FirstPutAwayNo,LastPutAwayNo);
     END;
 
     [External]
@@ -740,6 +759,7 @@
       TempWhseItemTrkgLine."Serial No." := PostedWhseRcptLine."Serial No.";
       TempWhseItemTrkgLine."Lot No." := PostedWhseRcptLine."Lot No.";
       TempWhseItemTrkgLine."Quantity (Base)" := QtyToPickBase;
+      OnUpdateTempWhseItemTrkgLines(TempWhseItemTrkgLine,PostedWhseRcptLine);
       TempWhseItemTrkgLine.INSERT;
     END;
 
@@ -811,6 +831,8 @@
           EverythingHandled := FALSE;
         END;
       END;
+
+      OnAfterMakeCrossDockPutAway(PostedWhseRcptLine);
     END;
 
     [External]
@@ -891,7 +913,62 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetItemAndSKU@47(Location@1000 : Record 14;VAR Item@1001 : Record 27;VAR StockkeepingUnit@1002 : Record 5700);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterGetWhseActivHeaderNo@39(VAR FirstPutAwayNo@1001 : Code[20];VAR LastPutAwayNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMakeCrossDockPutAway@36(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRun@42(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterSetValues@37();
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterWhseActivHeaderInsert@50(VAR WarehouseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterWhseActivLineInsert@25(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateNewWhseActivity@53(PostedWhseRcptLine@1002 : Record 7319;VAR WhseActivLine@1001 : Record 5767;VAR WhseActivHeader@1003 : Record 5766;VAR Location@1004 : Record 14;InsertHeader@1000 : Boolean;Bin@1005 : Record 7354;ActionType@1006 : ',Take,Place';LineNo@1009 : Integer;BreakbulkNo@1008 : Integer;BreakbulkFilter@1007 : Boolean;QtyToHandleBase@1010 : Decimal;BreakPackage@1013 : Boolean;EmptyZoneBin@1012 : Boolean;Breakbulk@1011 : Boolean;CrossDockInfo@1014 : Option;PutAwayItemUOM@1015 : Record 5404;DoNotFillQtytoHandle@1016 : Boolean;VAR IsHandled@1017 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnBeforeRun@45(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@38(VAR PostedWhseReceiptLine@1000 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetPutAwayUOM@49(VAR PutAwayItemUOM@1000 : Record 5404;PostedWhseReceiptLine@1001 : Record 7319;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivHeaderInsert@34(VAR WarehouseActivityHeader@1000 : Record 5766);
     BEGIN
     END;
 
@@ -920,12 +997,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnUpdateTempWhseItemTrkgLines@32(VAR TempWhseItemTrackingLine@1000 : TEMPORARY Record 6550;PostedWhseReceiptLine@1001 : Record 7319);
     BEGIN
-    {
-      Fashion
+    END;
 
-      beterna MTH 31.05.18 Füllen Fashion-Felder
-    }
+    BEGIN
     END.
   }
 }
