@@ -1,0 +1,413 @@
+﻿OBJECT Page 5157937 OPP Select Sending Options
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beleg senden an;
+               ENU=Send Document to];
+    SourceTable=Table60;
+    DataCaptionExpr='';
+    PageType=StandardDialog;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             SendToPrinterVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+           END;
+
+    OnOpenPage=BEGIN
+                 CurrPage.LOOKUPMODE := TRUE;
+
+                 IF Description = FORMAT(OPPPmtExpSetupInfo.WhatIsAdviceReport) THEN
+                   IsAdvice := TRUE;
+                 IF (Description  = FORMAT(OPPVLSetupInfo.WhatAreBalAckReports(0))) OR (Description  = FORMAT(OPPVLSetupInfo.WhatAreBalAckReports(1))) THEN
+                   IsBalAck := TRUE;
+                 IF Description  = FORMAT(OPPPmtExpSetupInfo.WhatIsMandateReport) THEN
+                   IsMandate := TRUE;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           ElectronicDocumentFormat@5157803 : Record 61;
+                           DocumentSendingProfile@5157802 : Record 60;
+                         BEGIN
+                           SendElectronicallyVisible := NOT ElectronicDocumentFormat.ISEMPTY AND "One Related Party Selected";
+                           IF DefaultCode = '' THEN BEGIN
+                             SetSendMethodToCustom;
+                             DefaultCode := Code;
+                           END;
+                           IF DocumentSendingProfile.GET(DefaultCode) THEN
+                             COPY(DocumentSendingProfile)
+                           ELSE BEGIN
+                             DocumentSendingProfile.SETRANGE(Default,TRUE);
+                             IF DocumentSendingProfile.FINDFIRST THEN BEGIN
+                               INIT;
+                               Code  := DefaultCode;
+                               Printer := DocumentSendingProfile.Printer;
+                               "E-Mail" := DocumentSendingProfile."E-Mail";
+                               "E-Mail Attachment" := DocumentSendingProfile."E-Mail Attachment";
+                               "E-Mail Format" := DocumentSendingProfile."E-Mail Format";
+                               Disk := DocumentSendingProfile.Disk;
+                               "Disk Format" := DocumentSendingProfile."Disk Format";
+                               "Electronic Document" := DocumentSendingProfile."Electronic Document";
+                               "Electronic Format" := DocumentSendingProfile."Electronic Format";
+                               "Send To" := DocumentSendingProfile."Send To";
+                               Usage := DocumentSendingProfile.Usage;
+                               "One Related Party Selected" := DocumentSendingProfile."One Related Party Selected";
+                               IF NOT GET(DefaultCode) THEN
+                                 INSERT
+                               ELSE
+                                 MODIFY;
+                             END ELSE BEGIN
+                               INIT;
+                               Code  := DefaultCode;
+                               Printer := DocumentSendingProfile.Printer::No;
+                               "E-Mail" := DocumentSendingProfile."E-Mail"::"Yes (Prompt for Settings)";
+                               "E-Mail Attachment" := DocumentSendingProfile."E-Mail Attachment"::PDF;
+                               "E-Mail Format" := '';
+                               Disk := DocumentSendingProfile.Disk::No;
+                               "Disk Format" := '';
+                               "Electronic Document" := DocumentSendingProfile."Electronic Document"::No;
+                               "Electronic Format" := '';
+                               "Send To" := DocumentSendingProfile."Send To"::Email;
+                               Usage := DocumentSendingProfile.Usage::"Sales Invoice";
+                               "One Related Party Selected" := TRUE;
+                               INSERT;
+                             END;
+                           END;
+                           IF IsBalAck THEN
+                             Description := FORMAT(OPPVLSetupInfo.WhatAreBalAckReports(0));
+
+                           IF IsAdvice THEN
+                             Description := FORMAT(OPPPmtExpSetupInfo.WhatIsAdviceReport);
+
+                           IF IsMandate THEN
+                             Description := FORMAT(OPPPmtExpSetupInfo.WhatIsMandateReport);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157809;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157808;1;Group     ;
+                Name=DetailsPaymentAdvice;
+                CaptionML=[DEU=Details;
+                           ENU=Details];
+                Visible=IsAdvice;
+                GroupType=Group }
+
+    { 5157807;2;Group     ;
+                GroupType=Group }
+
+    { 5157806;3;Field     ;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg gedruckt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen in der Druckereinrichtung entsprechend gedruckt.;
+                           ENU=Specifies if and how the document is printed. If you choose the Yes (Prompt for Settings) option, the document is printed according to settings that you must make on the printer setup dialog.];
+                ApplicationArea=#All;
+                SourceExpr=Printer;
+                Visible=SendToPrinterVisible;
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157805;3;Field     ;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg als PDF-Datei an eine E-Mail an das beteiligte Konto angehängt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen im Fenster "E-Mail senden" entsprechend gedruckt an die E-Mail angehängt.;
+                           ENU=Specifies if and how the document is attached as a PDF file to an email to the involved account. If you choose the Yes (Prompt for Settings) option, the document is attached to an email according to settings that you must make in the Send Email window.];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157804;3;Group     ;
+                Visible="E-Mail" <> "E-Mail"::No;
+                GroupType=Group }
+
+    { 5157803;4;Field     ;
+                ToolTipML=[DEU=Legt fest, ob der Beleg an eine E-Mail angehängt werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is attached to an email. The electronic document is a advice as html file.];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail Attachment";
+                OnValidate=BEGIN
+                             VerifySelectedOptionsValid;
+                             "E-Mail Format" := GetFormat;
+
+                             IF IsBalAck AND ("E-Mail Attachment" <> "E-Mail Attachment"::PDF) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+    { 5157802;3;Field     ;
+                ToolTipML=[DEU=Legt fest, ob der Beleg als PDF-Datei gespeichert werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is saved as a PDF file. The electronic document is a advice as html file.];
+                ApplicationArea=#All;
+                SourceExpr=Disk;
+                OnValidate=BEGIN
+                             VerifySelectedOptionsValid;
+                             SetSendMethodToCustom;
+                             "Disk Format" := GetFormat;
+
+                             IF IsBalAck AND ((Disk <> Disk::PDF) AND (Disk <> Disk::No)) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+    { 5157816;1;Group     ;
+                Name=DetailsViewsAndLists;
+                CaptionML=[DEU=Details;
+                           ENU=Details];
+                Visible=IsBalAck;
+                GroupType=Group }
+
+    { 5157815;2;Group     ;
+                GroupType=Group }
+
+    { 5157814;3;Field     ;
+                Name=PrinterBalAck;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg gedruckt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen in der Druckereinrichtung entsprechend gedruckt.;
+                           ENU=Specifies if and how the document is printed. If you choose the Yes (Prompt for Settings) option, the document is printed according to settings that you must make on the printer setup dialog.];
+                OptionCaptionML=[DEU=Nein,Ja (Aufforderung für Einstellungen),Ja (Standardeinstellungen verwenden);
+                                 ENU=No,Yes (Prompt for Settings),Yes (Use Default Settings)];
+                ApplicationArea=#All;
+                SourceExpr=Printer;
+                Visible=SendToPrinterVisible;
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157813;3;Field     ;
+                Name=EMailBalAck;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg als PDF-Datei an eine E-Mail an das beteiligte Konto angehängt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen im Fenster "E-Mail senden" entsprechend gedruckt an die E-Mail angehängt.;
+                           ENU=Specifies if and how the document is attached as a PDF file to an email to the involved account. If you choose the Yes (Prompt for Settings) option, the document is attached to an email according to settings that you must make in the Send Email window.];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157812;3;Group     ;
+                Visible="E-Mail" <> "E-Mail"::No;
+                GroupType=Group }
+
+    { 5157811;4;Field     ;
+                Name=EMailAttachmentBalAck;
+                CaptionML=[DEU=E-Mail-Dateianhang;
+                           ENU=E-Mail Attachment];
+                ToolTipML=[DEU=Legt fest, ob der Beleg an eine E-Mail angehängt werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is attached to an email. The electronic document is a advice as html file.];
+                OptionCaptionML=[DEU=PDF;
+                                 ENU=PDF];
+                ApplicationArea=#All;
+                SourceExpr=EMailAttachmentBalAck;
+                OnValidate=BEGIN
+                             "E-Mail Attachment" := "E-Mail Attachment"::PDF;
+                             VerifySelectedOptionsValid;
+                             "E-Mail Format" := GetFormat;
+
+                             IF IsBalAck AND ("E-Mail Attachment" <> "E-Mail Attachment"::PDF) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+    { 5157810;3;Field     ;
+                Name=DiskBalAck;
+                CaptionML=[DEU=Datenträger;
+                           ENU=Disk];
+                ToolTipML=[DEU=Legt fest, ob der Beleg als PDF-Datei gespeichert werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is saved as a PDF file. The electronic document is a advice as html file.];
+                OptionCaptionML=[DEU=Nein,PDF;
+                                 ENU=No,PDF];
+                ApplicationArea=#All;
+                SourceExpr=DiskBalAck;
+                OnValidate=BEGIN
+                             IF DiskBalAck = DiskBalAck::No THEN
+                               Disk := Disk::No
+                             ELSE IF DiskBalAck = DiskBalAck::PDF THEN
+                               Disk := Disk::PDF;
+
+                             VerifySelectedOptionsValid;
+                             SetSendMethodToCustom;
+                             "Disk Format" := GetFormat;
+
+                             IF IsBalAck AND ((Disk <> Disk::PDF) AND (Disk <> Disk::No)) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+    { 5157823;1;Group     ;
+                Name=DetailsMandate;
+                CaptionML=[DEU=Details;
+                           ENU=Details];
+                Visible=IsMandate;
+                GroupType=Group }
+
+    { 5157822;2;Group     ;
+                GroupType=Group }
+
+    { 5157821;3;Field     ;
+                Name=PrinterMandate;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg gedruckt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen in der Druckereinrichtung entsprechend gedruckt.;
+                           ENU=Specifies if and how the document is printed. If you choose the Yes (Prompt for Settings) option, the document is printed according to settings that you must make on the printer setup dialog.];
+                OptionCaptionML=[DEU=Nein,Ja (Aufforderung für Einstellungen),Ja (Standardeinstellungen verwenden);
+                                 ENU=No,Yes (Prompt for Settings),Yes (Use Default Settings)];
+                ApplicationArea=#All;
+                SourceExpr=Printer;
+                Visible=SendToPrinterVisible;
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157820;3;Field     ;
+                Name=EMailMandate;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg als PDF-Datei an eine E-Mail an das beteiligte Konto angehängt wird. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen im Fenster "E-Mail senden" entsprechend gedruckt an die E-Mail angehängt.;
+                           ENU=Specifies if and how the document is attached as a PDF file to an email to the involved account. If you choose the Yes (Prompt for Settings) option, the document is attached to an email according to settings that you must make in the Send Email window.];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                OnValidate=BEGIN
+                             SetSendMethodToCustom;
+                           END;
+                            }
+
+    { 5157819;3;Group     ;
+                Visible="E-Mail" <> "E-Mail"::No;
+                GroupType=Group }
+
+    { 5157818;4;Field     ;
+                Name=EMailAttachmentMandate;
+                CaptionML=[DEU=E-Mail-Dateianhang;
+                           ENU=E-Mail Attachment];
+                ToolTipML=[DEU=Legt fest, ob der Beleg an eine E-Mail angehängt werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is attached to an email. The electronic document is a advice as html file.];
+                OptionCaptionML=[DEU=PDF;
+                                 ENU=PDF];
+                ApplicationArea=#All;
+                SourceExpr=EMailAttachmentMandate;
+                OnValidate=BEGIN
+                             "E-Mail Attachment" := "E-Mail Attachment"::PDF;
+                             VerifySelectedOptionsValid;
+                             "E-Mail Format" := GetFormat;
+
+                             IF IsMandate AND ("E-Mail Attachment" <> "E-Mail Attachment"::PDF) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+    { 5157817;3;Field     ;
+                Name=DiskMandate;
+                CaptionML=[DEU=Datenträger;
+                           ENU=Disk];
+                ToolTipML=[DEU=Legt fest, ob der Beleg als PDF-Datei gespeichert werden soll. Der elektronische Beleg bezeichnet eine HTML Ausgabe.;
+                           ENU=Specifies if the document is saved as a PDF file. The electronic document is a advice as html file.];
+                OptionCaptionML=[DEU=Nein,PDF;
+                                 ENU=No,PDF];
+                ApplicationArea=#All;
+                SourceExpr=DiskMandate;
+                OnValidate=BEGIN
+                             IF DiskMandate = DiskMandate::No THEN
+                               Disk := Disk::No
+                             ELSE IF DiskMandate = DiskBalAck::PDF THEN
+                               Disk := Disk::PDF;
+
+                             VerifySelectedOptionsValid;
+                             SetSendMethodToCustom;
+                             "Disk Format" := GetFormat;
+
+                             IF IsMandate AND ((Disk <> Disk::PDF) AND (Disk <> Disk::No)) THEN
+                               ERROR(FileCreatErr);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      SendElectronicallyVisible@5157805 : Boolean INDATASET;
+      SendToPrinterVisible@5157804 : Boolean;
+      DefaultCode@5157803 : Code[20];
+      LastFormat@5157802 : Code[20];
+      FileCreatErr@5157807 : TextConst 'DEU=Dieses Format steht in diesem Bericht nicht zur Verfügung.;ENU=This format is not available in this report.';
+      IsBalAck@5157808 : Boolean;
+      IsAdvice@5157809 : Boolean;
+      IsMandate@5157811 : Boolean;
+      OPPVLSetupInfo@5157816 : Codeunit 5157864;
+      OPPPmtExpSetupInfo@5157818 : Codeunit 5157913;
+      EMailAttachmentBalAck@5157813 : 'PDF';
+      DiskBalAck@5157814 : 'No,PDF';
+      EMailAttachmentMandate@5157815 : 'PDF';
+      DiskMandate@5157812 : 'No,PDF';
+      CustomTxtOPp@5157817 : TextConst 'DEU=OPplus;ENU=OPplus';
+
+    LOCAL PROCEDURE SetSendMethodToCustom@5157803();
+    BEGIN
+      Code := CustomTxtOPp;
+    END;
+
+    LOCAL PROCEDURE LookupFormat@5157805() : Code[20];
+    VAR
+      ElectronicDocumentFormat@5157803 : Record 61;
+      ElectronicDocumentFormats@5157802 : Page 366;
+    BEGIN
+      ElectronicDocumentFormat.SETRANGE(Usage,Usage);
+      ElectronicDocumentFormats.SETTABLEVIEW(ElectronicDocumentFormat);
+      ElectronicDocumentFormats.LOOKUPMODE := TRUE;
+
+      IF ElectronicDocumentFormats.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ElectronicDocumentFormats.GETRECORD(ElectronicDocumentFormat);
+        LastFormat := ElectronicDocumentFormat.Code;
+        EXIT(ElectronicDocumentFormat.Code);
+      END;
+
+      EXIT(GetFormat);
+    END;
+
+    LOCAL PROCEDURE GetFormat@5157804() : Code[20];
+    VAR
+      ElectronicDocumentFormat@5157803 : Record 61;
+      FindNewFormat@5157802 : Boolean;
+    BEGIN
+      FindNewFormat := FALSE;
+
+      IF LastFormat = '' THEN
+        FindNewFormat := TRUE
+      ELSE BEGIN
+        ElectronicDocumentFormat.SETRANGE(Code,LastFormat);
+        ElectronicDocumentFormat.SETRANGE(Usage,Usage);
+        IF NOT ElectronicDocumentFormat.FINDFIRST THEN
+          FindNewFormat := TRUE;
+      END;
+
+      IF FindNewFormat THEN BEGIN
+        ElectronicDocumentFormat.SETRANGE(Code);
+        ElectronicDocumentFormat.SETRANGE(Usage,Usage);
+        IF NOT ElectronicDocumentFormat.FINDFIRST THEN
+          LastFormat := ''
+        ELSE
+          LastFormat := ElectronicDocumentFormat.Code;
+      END;
+
+      EXIT(LastFormat);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

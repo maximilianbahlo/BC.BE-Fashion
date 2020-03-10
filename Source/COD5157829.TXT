@@ -1,0 +1,48 @@
+﻿OBJECT Codeunit 5157829 OPP Currency Import Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnCreateNewPmtImportSetUp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCreateNewPmtImportSetUp@5157803(VAR PmtImportSetup@5157802 : Record 5157802;NewRec@5157803 : Boolean);
+    VAR
+      TextDaily@5157806 : TextConst 'DEU="http://app.opplus.de/linklist.php?link=10";ENU="http://app.opplus.de/linklist.php?link=10"';
+      TextHistory@5157805 : TextConst 'DEU="http://app.opplus.de/linklist.php?link=11";ENU="http://app.opplus.de/linklist.php?link=11"';
+      Text90Days@5157804 : TextConst 'DEU="http://app.opplus.de/linklist.php?link=12";ENU="http://app.opplus.de/linklist.php?link=12"';
+    BEGIN
+      PmtImportSetup."URL latest Rates" := TextDaily;
+      PmtImportSetup."URL all previous Rates" := TextHistory;
+      PmtImportSetup."URL Rates latest 90 Days" := Text90Days;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

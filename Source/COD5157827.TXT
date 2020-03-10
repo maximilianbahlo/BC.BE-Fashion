@@ -1,0 +1,224 @@
+﻿OBJECT Codeunit 5157827 OPP Currency Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPPmtImportSetupInfo@5157804 : Codeunit 5157832;
+
+    PROCEDURE UpdateBankAmountLCY@5157865(GJLine@5157802 : Record 81;RestAmount@5157805 : Boolean);
+    VAR
+      GJLineBank@5157804 : Record 81;
+      BankAmountLCY@5157803 : Decimal;
+      BankAmountFCY@5157806 : Decimal;
+    BEGIN
+      IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 0 THEN
+        EXIT;
+      IF ((GJLine."Bal. Account No." = '') AND (OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 1)) OR
+         ((GJLine."Bal. Account No." = '') AND
+          (GJLine."OPP Applied Account Type" IN
+            [GJLine."OPP Applied Account Type"::"G/L Account",GJLine."OPP Applied Account Type"::"Bank Account"]) AND
+          (GJLine."OPP Applied Account No." <> '') AND (OPPPmtImportSetupInfo.IsOptionTransitGainLoss = 2))
+      THEN BEGIN
+        BankAmountLCY := 0;
+
+        GJLineBank.RESET;
+        GJLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GJLineBank.SETRANGE("Journal Template Name",GJLine."Journal Template Name");
+        GJLineBank.SETRANGE("Journal Batch Name",GJLine."Journal Batch Name");
+        GJLineBank.SETRANGE("Posting Date",GJLine."Posting Date");
+        GJLineBank.SETRANGE("Document No.",GJLine."Document No.");
+        GJLineBank.SETFILTER("Account Type",'<>%1',GJLineBank."Account Type"::"Bank Account");
+        IF GJLineBank.FINDSET THEN
+          REPEAT
+            BankAmountLCY := BankAmountLCY + GJLineBank."Amount (LCY)";
+            BankAmountFCY := BankAmountFCY + GJLineBank.Amount;
+          UNTIL GJLineBank.NEXT = 0;
+
+        GJLineBank.RESET;
+        GJLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GJLineBank.SETRANGE("Journal Template Name",GJLine."Journal Template Name");
+        GJLineBank.SETRANGE("Journal Batch Name",GJLine."Journal Batch Name");
+        GJLineBank.SETRANGE("Posting Date",GJLine."Posting Date");
+        GJLineBank.SETRANGE("Document No.",GJLine."Document No.");
+        GJLineBank.SETRANGE("Account Type",GJLineBank."Account Type"::"Bank Account");
+        IF GJLineBank.FINDFIRST THEN
+          IF (BankAmountFCY = -GJLineBank.Amount) AND (BankAmountLCY <> -GJLineBank."Amount (LCY)") THEN
+            IF NOT RestAmount THEN BEGIN
+              GJLineBank.VALIDATE("Amount (LCY)",-BankAmountLCY);
+              GJLineBank.MODIFY;
+            END ELSE BEGIN
+              IF (GJLine."Currency Factor" <> GJLineBank."Currency Factor") AND (GJLine."Currency Factor" <> 0) THEN
+                GJLineBank.VALIDATE("Currency Factor",GJLine."Currency Factor");
+              GJLineBank.VALIDATE("Amount (LCY)",-BankAmountLCY);
+              GJLineBank.MODIFY;
+            END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157803();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5157897,OnValidateIDAppliedEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateIDAppEntryPmtLine@5157802(VAR PmtLine@5157802 : Record 5157897;PmtProposal@5157803 : Record 5157895;VAR PmtHead@5157804 : Record 5157896;CustLedgEntry@5157805 : Record 21;VendLedgEntry@5157806 : Record 25);
+    BEGIN
+      IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 0 THEN
+        EXIT;
+      IF PmtLine."Account Type" = PmtLine."Account Type"::Customer THEN
+        PmtLine."Original Currency Factor" := CustLedgEntry."Original Currency Factor"
+      ELSE IF PmtLine."Account Type" = PmtLine."Account Type"::Vendor THEN
+        PmtLine."Original Currency Factor" := VendLedgEntry."Original Currency Factor";
+    END;
+
+    [EventSubscriber(Table,5157897,OnApplicationPost,"",Skip,Skip)]
+    LOCAL PROCEDURE OnApplicationPostPmtLine@5157804(VAR PmtLine@5157802 : Record 5157897);
+    VAR
+      CurrExchRate@5157803 : Record 330;
+    BEGIN
+      IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 0 THEN
+        EXIT;
+      IF PmtLine."Pmt. Currency Code" = '' THEN
+        EXIT;
+
+      WITH PmtLine DO BEGIN
+        IF "Original Currency Factor" <> 0 THEN
+          "Currency Factor" := "Original Currency Factor";
+        IF "Currency Factor" <> 1 THEN
+          "Pmt. Amount (LCY)" :=
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              "Pmt. Posting Date","Pmt. Currency Code","Posting Applied Amount","Currency Factor");
+        IF CurrExchRate."Fix Exchange Rate Amount" = CurrExchRate."Fix Exchange Rate Amount"::Both THEN BEGIN
+          IF "Original Currency Factor" <> 0 THEN
+            "Currency Factor" := "Original Currency Factor";
+          "Pmt. Amount (LCY)" := "Posting Applied Amount" / "Currency Factor";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157897,OnCheckPmtPostingDate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCheckPostngDatePmtLine@5157805(VAR PmtLine@5157802 : Record 5157897;PmtHead@5157803 : Record 5157896);
+    BEGIN
+      IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 0 THEN
+        EXIT;
+      IF PmtHead."Pmt. Currency Code" = PmtLine."Orig. Currency Code" THEN
+        PmtLine."Currency Factor" := PmtLine."Original Currency Factor";
+    END;
+
+    [EventSubscriber(Codeunit,5157853,OnFillNewGLPmtLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillNewGLPaymentLine@5157806(VAR PaymentLine@5157802 : Record 5157897;GLEntry@5157803 : Record 17);
+    BEGIN
+      PaymentLine."Orig. Currency Code" := GLEntry."OPP Orig. Currency Code";
+    END;
+
+    [EventSubscriber(Report,5157803,OnCorrectBankAmount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCorrectBankAmount_InPmtImp@5157807(GenPmtImpSetup@5157802 : Record 5157802;RegisteredPmtInterface@5157803 : Record 5158000;VAR CLEntriesTemp@5157804 : TEMPORARY Record 382;VAR GenJnlLine6@5157806 : Record 81);
+    VAR
+      BankAcc2@5157805 : Record 270;
+      GenJnlLineBank@5157807 : Record 81;
+    BEGIN
+      IF GenPmtImpSetup."Exch. Rate FCY applies FCY" <> GenPmtImpSetup."Exch. Rate FCY applies FCY"::"Original Factor" THEN
+        EXIT;
+      IF RegisteredPmtInterface."Import to Account Type" <> RegisteredPmtInterface."Import to Account Type"::"Bank Account" THEN
+        EXIT;
+      IF NOT BankAcc2.GET(RegisteredPmtInterface."Import to Account No.") THEN
+        EXIT;
+      IF BankAcc2."Currency Code" = CLEntriesTemp."Currency Code" THEN BEGIN
+        GenJnlLine6."Currency Code" := CLEntriesTemp."Currency Code";
+        GenJnlLine6."OPP Imported Currency Code" := CLEntriesTemp."Currency Code";
+        GenJnlLine6."Currency Factor" := CLEntriesTemp."Original Currency Factor";
+        IF GenJnlLine6."Currency Code" <> '' THEN
+          GenJnlLine6."Amount (LCY)" := ROUND(CLEntriesTemp."Remaining Amount" / GenJnlLine6."Currency Factor");
+
+        IF GenJnlLine6."Bal. Account No." = '' THEN BEGIN
+          GenJnlLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+          GenJnlLineBank.SETRANGE("Journal Template Name",GenJnlLine6."Journal Template Name");
+          GenJnlLineBank.SETRANGE("Journal Batch Name",GenJnlLine6."Journal Batch Name");
+          GenJnlLineBank.SETRANGE("Posting Date",GenJnlLine6."Posting Date");
+          GenJnlLineBank.SETRANGE("Document No.",GenJnlLine6."Document No.");
+          GenJnlLineBank.SETRANGE("Account Type",GenJnlLineBank."Account Type"::"Bank Account");
+          IF GenJnlLineBank.FINDFIRST THEN
+            IF (GenJnlLine6.Amount <> GenJnlLineBank.Amount) OR (GenJnlLine6."Amount (LCY)" <> GenJnlLineBank."Amount (LCY)")
+            THEN BEGIN
+              GenJnlLineBank.VALIDATE(Amount,-GenJnlLine6.Amount);
+              GenJnlLineBank.VALIDATE("Amount (LCY)",-GenJnlLine6."Amount (LCY)");
+              GenJnlLineBank.MODIFY;
+            END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnCalcBankAmtLCY_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcBankAmtLCY_InPmtImp@5157808(VAR BankAmountLCY@5157802 : Decimal;GenJnlLine2@5157803 : Record 81);
+    VAR
+      GenJnlLineBank@5157804 : Record 81;
+    BEGIN
+      WITH GenJnlLine2 DO BEGIN
+        IF ((OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 1) AND ("Currency Code" <> '')) OR
+            (("Currency Code" <> '') AND
+            ("OPP Applied Account Type" IN
+              ["OPP Applied Account Type"::"G/L Account","OPP Applied Account Type"::"Bank Account"]) AND
+            ("OPP Applied Account No." <> '') AND (OPPPmtImportSetupInfo.IsOptionTransitGainLoss > 0))
+        THEN BEGIN
+          BankAmountLCY := 0;
+          GenJnlLineBank.RESET;
+          GenJnlLineBank.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+          GenJnlLineBank.SETRANGE("Journal Template Name","Journal Template Name");
+          GenJnlLineBank.SETRANGE("Journal Batch Name","Journal Batch Name");
+          GenJnlLineBank.SETRANGE("Posting Date","Posting Date");
+          GenJnlLineBank.SETRANGE("Document No.","Document No.");
+          IF GenJnlLineBank.FINDSET THEN BEGIN
+            REPEAT
+              BankAmountLCY := BankAmountLCY + GenJnlLineBank."Amount (LCY)";
+            UNTIL GenJnlLineBank.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessValidFCYPostingDate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessValidFCYPostingDate@5157907(GenJnlLineCurrCode@5157802 : Code[10];EntryCurrCode@5157803 : Code[10];ExitState@5157804 : Boolean);
+    BEGIN
+      IF (OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 1) AND
+         (GenJnlLineCurrCode = EntryCurrCode) THEN
+        ExitState := TRUE
+      ELSE
+        ExitState := FALSE;
+    END;
+
+    [EventSubscriber(Report,5157803,OnCalcOriginalCurrencyFromBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcOriginalCurrencyFromBuffer@5157809(VAR AppLineDetails@5157802 : Record 5157804;EntryBufferTemp@5157803 : TEMPORARY Record 382);
+    BEGIN
+      IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY = 0 THEN
+        EXIT;
+      AppLineDetails."Original Currency Factor" := EntryBufferTemp."Original Currency Factor";
+      AppLineDetails."Original Currency Code" := EntryBufferTemp."Currency Code";
+      AppLineDetails."Amount (LCY)" := ROUND(AppLineDetails.Amount / EntryBufferTemp."Original Currency Factor");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   20.09.18   OPplus
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

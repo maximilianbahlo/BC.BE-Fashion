@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
 
                  ActivateFields;
 
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 PmtEnabled := OPPLicInfo.IsPmt;
+                 // gbedv OPP ------------------------------------------------- END
                  SetDocNoVisible;
                  IF ("No." <> '') AND ("Sell-to Customer No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
@@ -159,6 +162,20 @@
                       Promoted=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category11 }
+      { 5157803 ;2   ;Action    ;
+                      Name=OPP SinglePmtBankAccount;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
+                               BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 OPPSinglePmtTools.GetSinglePmtFromSalesHeader(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
       { 15      ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -975,6 +992,18 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional }
 
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
@@ -1418,6 +1447,8 @@
       IsBillToCountyVisible@1022 : Boolean;
       IsSellToCountyVisible@1021 : Boolean;
       IsShipToCountyVisible@1020 : Boolean;
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      PmtEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@11();
     BEGIN
@@ -1530,6 +1561,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.10.12   OPplus Modules
+                      - New Menuitem
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -396,6 +396,9 @@
               DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
               DATABASE::Campaign,"Campaign No.");
           "Line No." := GenJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OnBeforeInsertGenJnlLineGenJnlPosting(GenJnlLine);
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -413,6 +416,9 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OnBeforeInsertFaJnlLineGenJnlPosting(FAJnlLine,GenJnlLine);
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -436,6 +442,9 @@
               DATABASE::Campaign,"Campaign No.");
 
           "Line No." := GenJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OnBeforeInsertGenJnlLineFAJnlPosting(GenJnlLine,FAJnlLine);
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
 
@@ -453,11 +462,47 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
+          // gbedv FA ------------------------------------------------- BEGIN
+          OnBeforeInsertFaJnlLineFAJnlPosting(FAJnlLine);
+          // gbedv FA ------------------------------------------------- END
           INSERT(TRUE);
         END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertGenJnlLineGenJnlPosting@5157804(VAR GenJnlLine@5157803 : Record 81);
     BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertGenJnlLineFAJnlPosting@5157808(VAR GenJnlLine@5157803 : Record 81;FAJnlLine@5157802 : Record 5621);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFaJnlLineGenJnlPosting@5157810(VAR FAJnlLine@5157802 : Record 5621;VAR GenJnlLine@5157803 : Record 81);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFaJnlLineFAJnlPosting@5157809(VAR FAJnlLine@5157802 : Record 5621);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

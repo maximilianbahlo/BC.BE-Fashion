@@ -1,0 +1,45 @@
+﻿OBJECT Table 5157826 OPP Token Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Token Buffer;
+               ENU=Token Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.16   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

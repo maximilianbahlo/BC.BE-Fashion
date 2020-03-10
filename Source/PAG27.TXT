@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,26 @@
                       CaptionML=[DEU=&Kreditor;
                                  ENU=Ven&dor];
                       Image=Vendor }
+      { 5157803 ;2   ;Action    ;
+                      Name=OPP Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 44      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -1067,6 +1087,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  24.11.17   OPplus Modules
+                      - New Action added
+      -----------------------------------------------------
+    }
     END.
   }
 }

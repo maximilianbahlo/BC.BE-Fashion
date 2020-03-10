@@ -1,0 +1,1355 @@
+﻿OBJECT Codeunit 5157911 OPP Single Payment Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5157900=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CreateSinglePmtError@5157802 : TextConst 'DEU=Sie können keine Einzelzahlung Bankverbindung anlegen, wenn der Posten bereits geschlossen ist.;ENU=As the entry is already closed, you cannot create a single payment bank account.';
+      Customer@5157804 : Record 18;
+      Vendor@5157803 : Record 23;
+      TextDeleteErr@5157805 : TextConst 'DEU=Sie müssen die vorhandene %1 löschen, bevor Sie das Feld %2 ändern können.;ENU=You must delete the existing %1 before you can change field %2.';
+      OPPLicInfo@5157806 : Codeunit 5158000;
+
+    PROCEDURE LookUpSinglePmtInfo@5157882(Type@5157805 : Integer;EntryNo@5157802 : Integer;Selection@5157803 : Integer) : Text;
+    VAR
+      SinglePmtBankAcc@5157804 : Record 5157900;
+      CustEntry@5157806 : Record 21;
+      VendEntry@5157807 : Record 25;
+    BEGIN
+      // 1 = Bank Code | 2 = Bank Name | 3 = Branch Code BIC | 4 = Account No IBAN | 5 = Bank Country Code | 6 = Mandate
+      IF Type = 1 THEN BEGIN
+        IF NOT CustEntry.GET(EntryNo) THEN
+          EXIT('');
+        IF NOT SinglePmtBankAcc.GET(
+          SinglePmtBankAcc."Account Type"::Customer,
+          CustEntry."Entry No.",'','',0,
+          CustEntry."Document Type",
+          CustEntry."Document No.")
+        THEN
+          EXIT('');
+      END ELSE IF Type = 2 THEN BEGIN
+        IF NOT VendEntry.GET(EntryNo) THEN
+          EXIT('');
+        IF NOT SinglePmtBankAcc.GET(
+          SinglePmtBankAcc."Account Type"::Vendor,
+          VendEntry."Entry No.",'','',0,
+          VendEntry."Document Type",
+          VendEntry."Document No.")
+        THEN
+          EXIT('');
+      END;
+
+      CASE Selection OF
+        1: EXIT(SinglePmtBankAcc."Bank Code");
+        2: EXIT(SinglePmtBankAcc."Bank Name");
+        3:
+          BEGIN
+            IF SinglePmtBankAcc."Bank BIC Code" <> '' THEN
+              EXIT(SinglePmtBankAcc."Bank BIC Code")
+            ELSE
+              EXIT(SinglePmtBankAcc."Bank Branch No.");
+          END;
+        4:
+          BEGIN
+            IF SinglePmtBankAcc."Bank IBAN Code" <> '' THEN
+              EXIT(SinglePmtBankAcc."Bank IBAN Code")
+            ELSE
+              EXIT(SinglePmtBankAcc."Bank Account No.");
+          END;
+        5: EXIT(SinglePmtBankAcc."Bank Country/Region Code");
+        6: EXIT(SinglePmtBankAcc."Mandate ID");
+      END;
+    END;
+
+    PROCEDURE CheckIfSinglePmtExists@5157890(VAR GenJnlLine@5157806 : Record 81;XGenJnlLine@5157805 : Record 81;IsAccount@5157804 : Boolean);
+    VAR
+      SinglePmtBankAccount@5157802 : Record 5157900;
+    BEGIN
+      IF NOT (GenJnlLine."OPP Applied Account Type" IN
+              [GenJnlLine."OPP Applied Account Type"::Customer,
+               GenJnlLine."OPP Applied Account Type"::Vendor])
+      THEN
+        EXIT;
+
+      SinglePmtBankAccount.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      SinglePmtBankAccount.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      SinglePmtBankAccount.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT SinglePmtBankAccount.FINDFIRST THEN
+        EXIT;
+      IF IsAccount THEN
+        IF GenJnlLine."Account Type" IN
+          [GenJnlLine."Account Type"::Customer,
+            GenJnlLine."Account Type"::Vendor]
+        THEN
+          IF GenJnlLine."Account No." <> XGenJnlLine."Account No." THEN
+            ERROR(TextDeleteErr,SinglePmtBankAccount.TABLECAPTION,GenJnlLine.FIELDCAPTION("Account No."))
+      ELSE
+        IF GenJnlLine."Bal. Account Type" IN
+          [GenJnlLine."Bal. Account Type"::Customer,
+            GenJnlLine."Bal. Account Type"::Vendor]
+        THEN
+          IF GenJnlLine."Bal. Account No." <> XGenJnlLine."Bal. Account No." THEN
+            ERROR(TextDeleteErr,SinglePmtBankAccount.TABLECAPTION,GenJnlLine.FIELDCAPTION("Bal. Account No."));
+    END;
+
+    PROCEDURE GetSinglePmtFromJnlLine@5157892(GenJnlLine@5157894 : Record 81);
+    VAR
+      SinglePmtBankAccount@5157893 : Record 5157900;
+      SinglePmt@5157892 : Page 5157904;
+      TextMustbeCustVend@5157803 : TextConst 'DEU=%1 oder %2 muss Debitor oder Kreditor sein.;ENU=The %1 or %2 must be Customer or Vendor.';
+      TextCreate@5157802 : TextConst 'DEU=Wollen Sie für %1 %2 %3 %4 eine %5 anlegen?;ENU=Do you want to create a %5 for %1 %2 %3 %4?';
+    BEGIN
+      SinglePmtBankAccount.RESET;
+      GenJnlLine.TESTFIELD("OPP Applied Account No.");
+      IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Customer THEN BEGIN
+        IF Customer."No." <> GenJnlLine."OPP Applied Account No." THEN
+          Customer.GET(GenJnlLine."OPP Applied Account No.");
+      END ELSE IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Vendor THEN BEGIN
+        IF Vendor."No." <> GenJnlLine."OPP Applied Account No." THEN
+          Vendor.GET(GenJnlLine."OPP Applied Account No.");
+      END ELSE
+        ERROR(TextMustbeCustVend,GenJnlLine.FIELDCAPTION("Account Type"),GenJnlLine.FIELDCAPTION("Bal. Account Type"));
+
+      SinglePmtBankAccount.SETRANGE("Account Type",GenJnlLine."OPP Applied Account Type");
+      SinglePmtBankAccount.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      SinglePmtBankAccount.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      SinglePmtBankAccount.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT SinglePmtBankAccount.FINDFIRST THEN BEGIN
+        IF NOT CONFIRM(TextCreate,FALSE,
+          GenJnlLine."OPP Applied Account Type",
+          GenJnlLine."OPP Applied Account No.",
+          GenJnlLine."Document Type",
+          GenJnlLine."Document No.",
+          SinglePmtBankAccount.TABLECAPTION)
+        THEN
+          EXIT;
+        SinglePmtBankAccount.INIT;
+        SinglePmtBankAccount."Account Type" := GenJnlLine."OPP Applied Account Type";
+        SinglePmtBankAccount."Entry No." := 0;
+        SinglePmtBankAccount."Journal Template Name" := GenJnlLine."Journal Template Name";
+        SinglePmtBankAccount."Journal Batch Name" := GenJnlLine."Journal Batch Name";
+        IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Customer THEN BEGIN
+          SinglePmtBankAccount.Name := Customer.Name;
+          SinglePmtBankAccount."Name 2" := Customer."Name 2";
+          SinglePmtBankAccount.Address := Customer.Address;
+          SinglePmtBankAccount."Address 2" := Customer."Address 2";
+          SinglePmtBankAccount.City := Customer.City;
+          SinglePmtBankAccount."Post Code" := Customer."Post Code";
+          SinglePmtBankAccount."Country/Region Code" := Customer."Country/Region Code";
+        END ELSE IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Vendor THEN BEGIN
+          SinglePmtBankAccount.Name := Vendor.Name;
+          SinglePmtBankAccount."Name 2" := Vendor."Name 2";
+          SinglePmtBankAccount.Address := Vendor.Address;
+          SinglePmtBankAccount."Address 2" := Vendor."Address 2";
+          SinglePmtBankAccount.City := Vendor.City;
+          SinglePmtBankAccount."Post Code" := Vendor."Post Code";
+          SinglePmtBankAccount."Country/Region Code" := Vendor."Country/Region Code";
+        END;
+        SinglePmtBankAccount."Line No." := GenJnlLine."Line No.";
+        SinglePmtBankAccount."Account No." := GenJnlLine."OPP Applied Account No.";
+        SinglePmtBankAccount."Posting Date" := GenJnlLine."Posting Date";
+        SinglePmtBankAccount."Document Type" := GenJnlLine."Document Type";
+        SinglePmtBankAccount."Document No." := GenJnlLine."Document No.";
+        SinglePmtBankAccount.INSERT;
+        COMMIT;
+      END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtForPBFromGJL@5157884(GenJnlLine@5157894 : Record 81);
+    VAR
+      SinglePmtBankAccount@5157893 : Record 5157900;
+      SinglePmt@5157892 : Page 5157904;
+      TextMustbeCust@5157805 : TextConst 'DEU=%1 oder %2 muss Debitor sein.;ENU=The %1 or %2 must be Customer.';
+      TextCreate@5157802 : TextConst 'DEU=Wollen Sie für %1 %2 %3 %4 eine Rückzahlung vorbereiten?;ENU=Do you want to create a Payback for %1 %2 %3 %4?';
+      PmtImportLine@5157804 : Record 5157809;
+    BEGIN
+      SinglePmtBankAccount.RESET;
+      GenJnlLine.TESTFIELD("OPP Pmt. Import Entry No.");
+
+      IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Customer THEN BEGIN
+        IF Customer."No." <> GenJnlLine."OPP Applied Account No." THEN
+          Customer.GET(GenJnlLine."OPP Applied Account No.");
+      END ELSE
+        ERROR(TextMustbeCust,GenJnlLine.FIELDCAPTION("Account Type"),GenJnlLine.FIELDCAPTION("Bal. Account Type"));
+
+      SinglePmtBankAccount.SETRANGE("Account Type",GenJnlLine."OPP Applied Account Type");
+      SinglePmtBankAccount.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      SinglePmtBankAccount.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      SinglePmtBankAccount.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT SinglePmtBankAccount.FINDFIRST THEN BEGIN
+        IF NOT CONFIRM(TextCreate,FALSE,
+          GenJnlLine."OPP Applied Account Type",
+          GenJnlLine."OPP Applied Account No.",
+          GenJnlLine."Document Type",
+          GenJnlLine."Document No.")
+        THEN
+          EXIT;
+        SinglePmtBankAccount.INIT;
+        SinglePmtBankAccount."Account Type" := GenJnlLine."OPP Applied Account Type";
+        SinglePmtBankAccount."Entry No." := 0;
+        SinglePmtBankAccount."Journal Template Name" := GenJnlLine."Journal Template Name";
+        SinglePmtBankAccount."Journal Batch Name" := GenJnlLine."Journal Batch Name";
+        SinglePmtBankAccount.Name := Customer.Name;
+        SinglePmtBankAccount."Name 2" := Customer."Name 2";
+        SinglePmtBankAccount.Address := Customer.Address;
+        SinglePmtBankAccount."Address 2" := Customer."Address 2";
+        SinglePmtBankAccount.City := Customer.City;
+        SinglePmtBankAccount."Post Code" := Customer."Post Code";
+        SinglePmtBankAccount."Country/Region Code" := Customer."Country/Region Code";
+        IF PmtImportLine.GET(GenJnlLine."OPP Pmt. Import Entry No.") THEN BEGIN
+          SinglePmtBankAccount.VALIDATE("Bank BIC Code",PmtImportLine."Bank Orderer");
+          SinglePmtBankAccount."Bank IBAN Code" := PmtImportLine."Account Orderer";
+          SinglePmtBankAccount.Name := PmtImportLine.Orderer;
+          SinglePmtBankAccount."Name 2" := PmtImportLine."Orderer 2";
+        END;
+        SinglePmtBankAccount."Line No." := GenJnlLine."Line No.";
+        SinglePmtBankAccount."Account No." := GenJnlLine."OPP Applied Account No.";
+        SinglePmtBankAccount."Posting Date" := GenJnlLine."Posting Date";
+        SinglePmtBankAccount."Document Type" := GenJnlLine."Document Type";
+        SinglePmtBankAccount."Document No." := GenJnlLine."Document No.";
+        SinglePmtBankAccount.INSERT;
+        COMMIT;
+      END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtFromCustEntry@5157893(CustEntry@5157892 : Record 21);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmt@5157894 : Page 5157904;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 eine %3 anlegen?;ENU=Do you want to create a %3 for %1 %2?';
+    BEGIN
+      IF CustEntry.Open THEN BEGIN
+        SinglePmtBankAccount.RESET;
+        IF Customer."No." <> CustEntry."Customer No." THEN
+          Customer.GET(CustEntry."Customer No.");
+        IF NOT SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Customer,
+          CustEntry."Entry No.",'','',0,
+          CustEntry."Document Type",CustEntry."Document No.")
+        THEN
+          IF NOT CONFIRM(TextCreate,FALSE,CustEntry.TABLECAPTION,CustEntry."Entry No.",SinglePmtBankAccount.TABLECAPTION) THEN
+            EXIT
+          ELSE BEGIN
+            SinglePmtBankAccount.INIT;
+            SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Customer;
+            SinglePmtBankAccount."Entry No." := CustEntry."Entry No.";
+            SinglePmtBankAccount."Account No." := CustEntry."Customer No.";
+            SinglePmtBankAccount."Posting Date" := CustEntry."Posting Date";
+            SinglePmtBankAccount."Document Type" := CustEntry."Document Type";
+            SinglePmtBankAccount."Document No." := CustEntry."Document No.";
+            SinglePmtBankAccount.Name := Customer.Name;
+            SinglePmtBankAccount."Name 2" := Customer."Name 2";
+            SinglePmtBankAccount.Address := Customer.Address;
+            SinglePmtBankAccount."Address 2" := Customer."Address 2";
+            SinglePmtBankAccount.City := Customer.City;
+            SinglePmtBankAccount."Post Code" := Customer."Post Code";
+            SinglePmtBankAccount."Country/Region Code" := Customer."Country/Region Code";
+            SinglePmtBankAccount.INSERT;
+            COMMIT;
+          END;
+      END ELSE BEGIN
+        IF NOT SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Customer,
+          CustEntry."Entry No.",'','',0,
+          CustEntry."Document Type",CustEntry."Document No.")
+        THEN
+          ERROR(CreateSinglePmtError);
+        SinglePmt.EDITABLE := FALSE;
+      END;
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtForPBFromCE@5157883(CustEntry@5157892 : Record 21);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmt@5157894 : Page 5157904;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 eine Rückzahlung vorbereiten?;ENU=Do you want to create a Payback for %1 %2?';
+      PmtImportLine@5157802 : Record 5157809;
+    BEGIN
+      CustEntry.TESTFIELD(Open,TRUE);
+      CustEntry.TESTFIELD("OPP Pmt. Import Entry No.");
+      SinglePmtBankAccount.RESET;
+      IF Customer."No." <> CustEntry."Customer No." THEN
+        Customer.GET(CustEntry."Customer No.");
+      IF NOT SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        IF NOT CONFIRM(TextCreate,FALSE,CustEntry.TABLECAPTION,CustEntry."Entry No.") THEN
+          EXIT
+        ELSE BEGIN
+          SinglePmtBankAccount.INIT;
+          SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Customer;
+          SinglePmtBankAccount."Entry No." := CustEntry."Entry No.";
+          SinglePmtBankAccount."Account No." := CustEntry."Customer No.";
+          SinglePmtBankAccount."Posting Date" := CustEntry."Posting Date";
+          SinglePmtBankAccount."Document Type" := CustEntry."Document Type";
+          SinglePmtBankAccount."Document No." := CustEntry."Document No.";
+          SinglePmtBankAccount.Name := Customer.Name;
+          SinglePmtBankAccount."Name 2" := Customer."Name 2";
+          SinglePmtBankAccount.Address := Customer.Address;
+          SinglePmtBankAccount."Address 2" := Customer."Address 2";
+          SinglePmtBankAccount.City := Customer.City;
+          SinglePmtBankAccount."Post Code" := Customer."Post Code";
+          SinglePmtBankAccount."Country/Region Code" := Customer."Country/Region Code";
+          IF PmtImportLine.GET(CustEntry."OPP Pmt. Import Entry No.") THEN BEGIN
+            SinglePmtBankAccount.VALIDATE("Bank BIC Code",PmtImportLine."Bank Orderer");
+            SinglePmtBankAccount."Bank IBAN Code" := PmtImportLine."Account Orderer";
+            SinglePmtBankAccount.Name := PmtImportLine.Orderer;
+            SinglePmtBankAccount."Name 2" := PmtImportLine."Orderer 2";
+          END;
+          SinglePmtBankAccount.INSERT;
+          COMMIT;
+        END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtFromVendEntry@5157894(VendEntry@5157892 : Record 25);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmt@5157894 : Page 5157904;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 eine %3 anlegen?;ENU=Do you want to create a %3 for %1 %2?';
+    BEGIN
+      IF VendEntry.Open THEN BEGIN
+        SinglePmtBankAccount.RESET;
+        IF Vendor."No." <> VendEntry."Vendor No." THEN
+          Vendor.GET(VendEntry."Vendor No.");
+        IF NOT SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Vendor,VendEntry."Entry No.",'','',0,
+          VendEntry."Document Type",VendEntry."Document No.")
+        THEN
+          IF NOT CONFIRM(TextCreate,FALSE,VendEntry.TABLECAPTION,VendEntry."Entry No.",SinglePmtBankAccount.TABLECAPTION) THEN
+            EXIT
+          ELSE BEGIN
+            SinglePmtBankAccount.INIT;
+            SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Vendor;
+            SinglePmtBankAccount."Entry No." := VendEntry."Entry No.";
+            SinglePmtBankAccount."Account No." := VendEntry."Vendor No.";
+            SinglePmtBankAccount."Posting Date" := VendEntry."Posting Date";
+            SinglePmtBankAccount."Document Type" := VendEntry."Document Type";
+            SinglePmtBankAccount."Document No." := VendEntry."Document No.";
+            SinglePmtBankAccount.Name := Vendor.Name;
+            SinglePmtBankAccount."Name 2" := Vendor."Name 2";
+            SinglePmtBankAccount.Address := Vendor.Address;
+            SinglePmtBankAccount."Address 2" := Vendor."Address 2";
+            SinglePmtBankAccount.City := Vendor.City;
+            SinglePmtBankAccount."Post Code" := Vendor."Post Code";
+            SinglePmtBankAccount."Country/Region Code" := Vendor."Country/Region Code";
+            SinglePmtBankAccount.INSERT;
+            COMMIT;
+          END;
+      END ELSE BEGIN
+        IF NOT SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Vendor,
+          VendEntry."Entry No.",'','',0,
+          VendEntry."Document Type",VendEntry."Document No.")
+        THEN
+          ERROR(CreateSinglePmtError);
+        SinglePmt.EDITABLE := FALSE;
+      END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtFromSalesHeader@5157820(SalesHeader@5157892 : Record 36);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmt@5157894 : Page 5157904;
+      TextCreate@5157896 : TextConst 'DEU=Wollen Sie für %1 %2 %3 eine %4 anlegen?;ENU=Do you want to create a %4 for %1 %2 %3?';
+    BEGIN
+      SinglePmtBankAccount.RESET;
+      SalesHeader.TESTFIELD("No.");
+      IF NOT SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Customer,0,'','',0,
+        SalesHeader."Document Type",SalesHeader."No.")
+      THEN
+        IF NOT CONFIRM(TextCreate,FALSE,SalesHeader.TABLECAPTION,
+          SalesHeader."Document Type",SalesHeader."No.",SinglePmtBankAccount.TABLECAPTION)
+        THEN
+          EXIT
+        ELSE BEGIN
+          SinglePmtBankAccount.INIT;
+          SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Customer;
+          SinglePmtBankAccount."Entry No." := 0;
+          SinglePmtBankAccount."Account No." := SalesHeader."Bill-to Customer No.";
+          SinglePmtBankAccount."Posting Date" := SalesHeader."Posting Date";
+          SinglePmtBankAccount."Document Type" := SalesHeader."Document Type";
+          SinglePmtBankAccount."Document No." := SalesHeader."No.";
+          SinglePmtBankAccount.Name := SalesHeader."Bill-to Name";
+          SinglePmtBankAccount."Name 2" := SalesHeader."Bill-to Name 2";
+          SinglePmtBankAccount.Address := SalesHeader."Bill-to Address";
+          SinglePmtBankAccount."Address 2" := SalesHeader."Bill-to Address 2";
+          SinglePmtBankAccount.City := SalesHeader."Bill-to City";
+          SinglePmtBankAccount."Post Code" := SalesHeader."Bill-to Post Code";
+          SinglePmtBankAccount."Country/Region Code" := SalesHeader."Bill-to Country/Region Code";
+          SinglePmtBankAccount.INSERT;
+          COMMIT;
+        END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE GetSinglePmtFromPurchHeader@5157821(PurchHeader@5157892 : Record 38);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmt@5157894 : Page 5157904;
+      TextCreate@5157802 : TextConst 'DEU=Wollen Sie für %1 %2 %3 eine %4 anlegen?;ENU=Do you want to create a %4 for %1 %2 %3?';
+    BEGIN
+      SinglePmtBankAccount.RESET;
+      PurchHeader.TESTFIELD("No.");
+      IF NOT SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Vendor,0,'','',0,
+        PurchHeader."Document Type",PurchHeader."No.")
+      THEN
+        IF NOT CONFIRM(TextCreate,FALSE,PurchHeader.TABLECAPTION,
+          PurchHeader."Document Type",PurchHeader."No.",SinglePmtBankAccount.TABLECAPTION)
+        THEN
+          EXIT
+        ELSE BEGIN
+          SinglePmtBankAccount.INIT;
+          SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Vendor;
+          SinglePmtBankAccount."Entry No." := 0;
+          SinglePmtBankAccount."Account No." := PurchHeader."Pay-to Vendor No.";
+          SinglePmtBankAccount."Posting Date" := PurchHeader."Posting Date";
+          SinglePmtBankAccount."Document Type" := PurchHeader."Document Type";
+          SinglePmtBankAccount."Document No." := PurchHeader."No.";
+          SinglePmtBankAccount.Name := PurchHeader."Pay-to Name";
+          SinglePmtBankAccount."Name 2" := PurchHeader."Pay-to Name 2";
+          SinglePmtBankAccount.Address := PurchHeader."Pay-to Address";
+          SinglePmtBankAccount."Address 2" := PurchHeader."Pay-to Address 2";
+          SinglePmtBankAccount.City := PurchHeader."Pay-to City";
+          SinglePmtBankAccount."Post Code" := PurchHeader."Pay-to Post Code";
+          SinglePmtBankAccount."Country/Region Code" := PurchHeader."Pay-to Country/Region Code";
+          SinglePmtBankAccount.INSERT;
+          COMMIT;
+        END;
+
+      SinglePmtBankAccount.SETRECFILTER;
+      SinglePmt.SETTABLEVIEW(SinglePmtBankAccount);
+      SinglePmt.RUNMODAL;
+      CLEAR(SinglePmt);
+    END;
+
+    PROCEDURE IsSinglePmtInCustEntry@5157881(CustEntry@5157892 : Record 21) : Boolean;
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+    BEGIN
+      IF NOT SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Customer,
+        CustEntry."Entry No.",'','',0,
+        CustEntry."Document Type",CustEntry."Document No.")
+      THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE IsSinglePmtInVendEntry@5157880(VendEntry@5157892 : Record 25) : Boolean;
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+    BEGIN
+      IF NOT SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Vendor,VendEntry."Entry No.",'','',0,
+        VendEntry."Document Type",VendEntry."Document No.")
+      THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE CopySinglePmtSales@5157837(FromDocNo@5157892 : Code[20];ToSalesHeader@5157802 : Record 36);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmtBankAccount2@5157804 : Record 5157900;
+      CustLedgEntry@5157803 : Record 21;
+    BEGIN
+      CustLedgEntry.SETCURRENTKEY("Document No.");
+      CustLedgEntry.SETRANGE("Document No.",FromDocNo);
+      CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice);
+      CustLedgEntry.SETRANGE("Customer No.",ToSalesHeader."Bill-to Customer No.");
+      IF CustLedgEntry.FINDFIRST THEN
+        IF SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Customer,
+          CustLedgEntry."Entry No.",'','',0,
+          CustLedgEntry."Document Type",CustLedgEntry."Document No.")
+        THEN BEGIN
+          SinglePmtBankAccount2.INIT;
+          SinglePmtBankAccount2 := SinglePmtBankAccount;
+          SinglePmtBankAccount2."Account Type" := SinglePmtBankAccount2."Account Type"::Customer;
+          SinglePmtBankAccount2."Entry No." := 0;
+          SinglePmtBankAccount2."Account No." := ToSalesHeader."Bill-to Customer No.";
+          SinglePmtBankAccount2."Posting Date" := ToSalesHeader."Posting Date";
+          SinglePmtBankAccount2."Document Type" := ToSalesHeader."Document Type";
+          SinglePmtBankAccount2."Document No." := ToSalesHeader."No.";
+          SinglePmtBankAccount2.Name := ToSalesHeader."Bill-to Name";
+          SinglePmtBankAccount2."Name 2" := ToSalesHeader."Bill-to Name 2";
+          SinglePmtBankAccount2.Address := ToSalesHeader."Bill-to Address";
+          SinglePmtBankAccount2."Address 2" := ToSalesHeader."Bill-to Address 2";
+          SinglePmtBankAccount2.City := ToSalesHeader."Bill-to City";
+          SinglePmtBankAccount2."Post Code" := ToSalesHeader."Bill-to Post Code";
+          SinglePmtBankAccount2."Country/Region Code" := ToSalesHeader."Bill-to Country/Region Code";
+          SinglePmtBankAccount2.INSERT;
+        END;
+    END;
+
+    PROCEDURE CopySinglePmtPurch@5157836(FromDocNo@5157802 : Code[20];ToPurchHeader@5157803 : Record 38);
+    VAR
+      SinglePmtBankAccount@5157895 : Record 5157900;
+      SinglePmtBankAccount2@5157805 : Record 5157900;
+      VendLedgEntry@5157804 : Record 25;
+    BEGIN
+      VendLedgEntry.SETCURRENTKEY("Document No.","Document Type","Vendor No.");
+      VendLedgEntry.SETRANGE("Document No.",FromDocNo);
+      VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::Invoice);
+      VendLedgEntry.SETRANGE("Vendor No.",ToPurchHeader."Pay-to Vendor No.");
+      IF VendLedgEntry.FINDFIRST THEN
+        IF SinglePmtBankAccount.GET(
+          SinglePmtBankAccount."Account Type"::Vendor,
+          VendLedgEntry."Entry No.",'','',0,
+          VendLedgEntry."Document Type",VendLedgEntry."Document No.")
+        THEN BEGIN
+          SinglePmtBankAccount2.INIT;
+          SinglePmtBankAccount2 := SinglePmtBankAccount;
+          SinglePmtBankAccount2."Account Type" := SinglePmtBankAccount2."Account Type"::Vendor;
+          SinglePmtBankAccount2."Entry No." := 0;
+          SinglePmtBankAccount2."Account No." := ToPurchHeader."Pay-to Vendor No.";
+          SinglePmtBankAccount2."Posting Date" := ToPurchHeader."Posting Date";
+          SinglePmtBankAccount2."Document Type" := ToPurchHeader."Document Type";
+          SinglePmtBankAccount2."Document No." := ToPurchHeader."No.";
+          SinglePmtBankAccount2.Name := ToPurchHeader."Pay-to Name";
+          SinglePmtBankAccount2."Name 2" := ToPurchHeader."Pay-to Name 2";
+          SinglePmtBankAccount2.Address := ToPurchHeader."Pay-to Address";
+          SinglePmtBankAccount2."Address 2" := ToPurchHeader."Pay-to Address 2";
+          SinglePmtBankAccount2.City := ToPurchHeader."Pay-to City";
+          SinglePmtBankAccount2."Post Code" := ToPurchHeader."Pay-to Post Code";
+          SinglePmtBankAccount2."Country/Region Code" := ToPurchHeader."Pay-to Country/Region Code";
+          SinglePmtBankAccount2.INSERT;
+        END;
+    END;
+
+    PROCEDURE InsertSinglePmtFromSalesHeader@5157817(GenJnlLine@5157802 : Record 81;SalesHeader@5157803 : Record 36);
+    VAR
+      SinglePmtBankAccount@5157805 : Record 5157900;
+      SinglePmtBankAccount2@5157804 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Customer,0,'','',0,
+        SalesHeader."Document Type",
+        SalesHeader."No.")
+      THEN BEGIN
+        IF NOT SinglePmtBankAccount2.GET(SinglePmtBankAccount."Account Type",SinglePmtBankAccount."Entry No.",SinglePmtBankAccount."Journal Template Name",
+                                         SinglePmtBankAccount."Journal Batch Name",SinglePmtBankAccount."Line No.",GenJnlLine."Document Type",GenJnlLine."Document No.")
+        THEN BEGIN
+          SinglePmtBankAccount2 := SinglePmtBankAccount;
+          SinglePmtBankAccount2."Document No." := GenJnlLine."Document No.";
+          SinglePmtBankAccount2."Document Type" := GenJnlLine."Document Type";
+          SinglePmtBankAccount2.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertSinglePmtFromPurchHeader@5157816(GenJnlLine@5157802 : Record 81;PurchHeader@5157803 : Record 38);
+    VAR
+      SinglePmtBankAccount@5157805 : Record 5157900;
+      SinglePmtBankAccount2@5157804 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Vendor,0,'','',0,
+        PurchHeader."Document Type",
+        PurchHeader."No.")
+      THEN BEGIN
+        IF NOT SinglePmtBankAccount2.GET(SinglePmtBankAccount."Account Type",SinglePmtBankAccount."Entry No.",SinglePmtBankAccount."Journal Template Name",
+                                         SinglePmtBankAccount."Journal Batch Name",SinglePmtBankAccount."Line No.",GenJnlLine."Document Type",GenJnlLine."Document No.")
+        THEN BEGIN
+          SinglePmtBankAccount2 := SinglePmtBankAccount;
+          SinglePmtBankAccount2."Document No." := GenJnlLine."Document No.";
+          SinglePmtBankAccount2."Document Type" := GenJnlLine."Document Type";
+          SinglePmtBankAccount2.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateSinglePmtFromSalesHeader@5157937(FromSalesHeader@5157803 : Record 36;ToSalesHeader@5157802 : Record 36);
+    VAR
+      SinglePmtBankAccount@5157804 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Customer,
+        0,'','',0,
+        FromSalesHeader."Document Type",FromSalesHeader."No.")
+      THEN BEGIN
+        IF SinglePmtBankAccount."Account No." <> ToSalesHeader."Bill-to Customer No." THEN BEGIN
+          ERROR(TextDeleteErr,SinglePmtBankAccount.TABLECAPTION,FromSalesHeader.FIELDCAPTION("Bill-to Customer No."));
+        END ELSE BEGIN
+          IF (SinglePmtBankAccount."Account Type" <> SinglePmtBankAccount."Account Type"::Customer) OR
+             (SinglePmtBankAccount."Entry No." <> 0) OR
+             (SinglePmtBankAccount."Posting Date" <> ToSalesHeader."Posting Date") OR
+             (SinglePmtBankAccount."Document Type" <> ToSalesHeader."Document Type") OR
+             (SinglePmtBankAccount."Document No." <> ToSalesHeader."No.")
+          THEN BEGIN
+            SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Customer;
+            SinglePmtBankAccount."Entry No." := 0;
+            SinglePmtBankAccount."Posting Date" := ToSalesHeader."Posting Date";
+            SinglePmtBankAccount."Document Type" := ToSalesHeader."Document Type";
+            SinglePmtBankAccount."Document No." := ToSalesHeader."No.";
+            SinglePmtBankAccount.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateSinglePmtFromPurchHeader@5157830(FromPurchHeader@5157803 : Record 38;ToPurchHeader@5157802 : Record 38);
+    VAR
+      SinglePmtBankAccount@5157804 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Vendor,
+        0,'','',0,
+        FromPurchHeader."Document Type",FromPurchHeader."No.")
+      THEN BEGIN
+        IF SinglePmtBankAccount."Account No." <> ToPurchHeader."Pay-to Vendor No." THEN BEGIN
+          ERROR(TextDeleteErr,SinglePmtBankAccount.TABLECAPTION,FromPurchHeader.FIELDCAPTION("Pay-to Vendor No."));
+        END ELSE BEGIN
+          IF (SinglePmtBankAccount."Account Type" <> SinglePmtBankAccount."Account Type"::Vendor) OR
+             (SinglePmtBankAccount."Entry No." <> 0) OR
+             (SinglePmtBankAccount."Posting Date" <> ToPurchHeader."Posting Date") OR
+             (SinglePmtBankAccount."Document Type" <> ToPurchHeader."Document Type") OR
+             (SinglePmtBankAccount."Document No." <> ToPurchHeader."No.")
+          THEN BEGIN
+            SinglePmtBankAccount."Account Type" := SinglePmtBankAccount."Account Type"::Vendor;
+            SinglePmtBankAccount."Entry No." := 0;
+            SinglePmtBankAccount."Posting Date" := ToPurchHeader."Posting Date";
+            SinglePmtBankAccount."Document Type" := ToPurchHeader."Document Type";
+            SinglePmtBankAccount."Document No." := ToPurchHeader."No.";
+            SinglePmtBankAccount.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeleteSinglePmtFromPurchHeader@5157846(PurchHeader@5157802 : Record 38);
+    VAR
+      SinglePmtBankAccount@5157803 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Vendor,
+        0,'','',0,
+        PurchHeader."Document Type",PurchHeader."No.")
+      THEN
+        SinglePmtBankAccount.DELETE;
+    END;
+
+    PROCEDURE DeleteSinglePmtFromSalesHeader@5157938(SalesHeader@5157802 : Record 36);
+    VAR
+      SinglePmtBankAccount@5157803 : Record 5157900;
+    BEGIN
+      IF SinglePmtBankAccount.GET(
+        SinglePmtBankAccount."Account Type"::Customer,
+        0,'','',0,
+        SalesHeader."Document Type",SalesHeader."No.")
+      THEN
+        SinglePmtBankAccount.DELETE;
+    END;
+
+    PROCEDURE SingleBankMand2BankMand@5157847(SingleBankAcc@5157802 : Record 5157900);
+    VAR
+      BankAccMandate@5157803 : Record 5157913;
+    BEGIN
+      IF SingleBankAcc."Mandate ID" = '' THEN
+        EXIT;
+
+      IF NOT BankAccMandate.GET(SingleBankAcc."Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate ID" := SingleBankAcc."Mandate ID";
+        BankAccMandate.INSERT;
+      END;
+
+      IF SingleBankAcc."Account Type" = SingleBankAcc."Account Type"::Customer THEN
+        BankAccMandate."Account Type" := BankAccMandate."Account Type"::Customer
+      ELSE IF SingleBankAcc."Account Type" = SingleBankAcc."Account Type"::Vendor THEN
+        BankAccMandate."Account Type" := BankAccMandate."Account Type"::Vendor;
+
+      BankAccMandate."Account No." := SingleBankAcc."Account No.";
+      BankAccMandate.Code := SingleBankAcc."Bank Code";
+      BankAccMandate.Name := SingleBankAcc.Name;
+      BankAccMandate.IBAN := SingleBankAcc."Bank IBAN Code";
+      BankAccMandate."SWIFT Code" := SingleBankAcc."Bank BIC Code";
+      BankAccMandate."Mandate Type" := SingleBankAcc."Mandate Type";
+      BankAccMandate."Mandate Date" := SingleBankAcc."Mandate Date";
+      BankAccMandate."Mandate Frequency" := SingleBankAcc."Mandate Frequency";
+      BankAccMandate."Mandate On Behalf of Owner" := SingleBankAcc."Mandate On Behalf of Owner";
+      BankAccMandate."Mandate Status" := SingleBankAcc."Mandate Status";
+      BankAccMandate.MODIFY;
+    END;
+
+    PROCEDURE CheckSingleInPmtHeader@5157965(AccountType@5157802 : 'G/L Account,Customer,Vendor,Bank Account';VAR PmtHead@5157803 : Record 5157896;CustLedgEntry@5157807 : Record 21;VendLedgEntry@5157808 : Record 25);
+    VAR
+      PaymentHead@5157804 : Record 5157896;
+      PmtLine2@5157805 : Record 5157897;
+      SinglePmtBankAccount@5157806 : Record 5157900;
+      PmtExpSetup@5157809 : Record 5157892;
+    BEGIN
+      PmtExpSetup.GET;
+      IF AccountType = AccountType::Customer THEN BEGIN
+        PaymentHead := PmtHead;
+        PmtLine2.SETRANGE("Journal Template Name",PaymentHead."Gen. Journal Template");
+        PmtLine2.SETRANGE("Journal Batch Name",PaymentHead."Gen. Journal Batch");
+        PmtLine2.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+        IF PmtLine2.COUNT = 1 THEN
+          IF SinglePmtBankAccount.GET(
+            SinglePmtBankAccount."Account Type"::Customer,
+            CustLedgEntry."Entry No.",'','',0,
+            CustLedgEntry."Document Type",CustLedgEntry."Document No.")
+          THEN BEGIN
+            PaymentHead."Bank Code" := SinglePmtBankAccount."Bank Code";
+            PaymentHead."Bank Name" := SinglePmtBankAccount."Bank Name";
+            PaymentHead."Bank Name 2" := SinglePmtBankAccount."Bank Name 2";
+            PaymentHead."Bank Address" := SinglePmtBankAccount."Bank Address";
+            PaymentHead."Bank Address 2" := SinglePmtBankAccount."Bank Address 2";
+            PaymentHead."Bank City" := SinglePmtBankAccount."Bank City";
+            PaymentHead."Bank Post Code" := SinglePmtBankAccount."Bank Post Code";
+            PaymentHead."Bank Branch No." := SinglePmtBankAccount."Bank Branch No.";
+            PaymentHead."Bank Account No." := SinglePmtBankAccount."Bank Account No.";
+            PaymentHead."Bank BIC Code" := SinglePmtBankAccount."Bank BIC Code";
+            PaymentHead."Bank IBAN Code" := SinglePmtBankAccount."Bank IBAN Code";
+            PaymentHead.Name := SinglePmtBankAccount.Name;
+            PaymentHead."Search Name" := SinglePmtBankAccount.Name;
+            PaymentHead."Name 2" := SinglePmtBankAccount."Name 2";
+            PaymentHead.Address := SinglePmtBankAccount.Address;
+            PaymentHead."Address 2" := SinglePmtBankAccount."Address 2";
+            OnAfterFillAddressFromSinglePmt(PaymentHead);
+            PaymentHead.City := SinglePmtBankAccount.City;
+            PaymentHead."Post Code" := SinglePmtBankAccount."Post Code";
+            PaymentHead."Bank Country/Region Code" := PmtExpSetup.GetPmtCountry(SinglePmtBankAccount."Bank Country/Region Code");
+            PaymentHead."Single Payment" := TRUE;
+            PaymentHead."Bank Account Owner" := SinglePmtBankAccount."Bank Account Owner";
+            PaymentHead."Mandate ID" := SinglePmtBankAccount."Mandate ID";
+            PaymentHead."Mandate Date" := SinglePmtBankAccount."Mandate Date";
+            IF SinglePmtBankAccount."Payment Type Code" <> '' THEN
+              PaymentHead."Payment Type Code" := SinglePmtBankAccount."Payment Type Code";
+            PaymentHead.MODIFY;
+            PmtHead := PaymentHead;
+          END;
+      END ELSE IF AccountType = AccountType::Vendor THEN BEGIN
+        PaymentHead := PmtHead;
+        PmtLine2.SETRANGE("Journal Template Name",PaymentHead."Gen. Journal Template");
+        PmtLine2.SETRANGE("Journal Batch Name",PaymentHead."Gen. Journal Batch");
+        PmtLine2.SETRANGE("Journal Line No.",PaymentHead."Gen. Journal Line");
+        IF PmtLine2.COUNT = 1 THEN
+          IF SinglePmtBankAccount.GET(
+            SinglePmtBankAccount."Account Type"::Vendor,
+            VendLedgEntry."Entry No.",'','',0,
+            VendLedgEntry."Document Type",VendLedgEntry."Document No.")
+          THEN BEGIN
+            PaymentHead."Bank Code" := SinglePmtBankAccount."Bank Code";
+            PaymentHead."Bank Name" := SinglePmtBankAccount."Bank Name";
+            PaymentHead."Bank Name 2" := SinglePmtBankAccount."Bank Name 2";
+            PaymentHead."Bank Address" := SinglePmtBankAccount."Bank Address";
+            PaymentHead."Bank Address 2" := SinglePmtBankAccount."Bank Address 2";
+            PaymentHead."Bank City" := SinglePmtBankAccount."Bank City";
+            PaymentHead."Bank Post Code" := SinglePmtBankAccount."Bank Post Code";
+            PaymentHead."Bank Branch No." := SinglePmtBankAccount."Bank Branch No.";
+            PaymentHead."Bank Account No." := SinglePmtBankAccount."Bank Account No.";
+            PaymentHead."Bank BIC Code" := SinglePmtBankAccount."Bank BIC Code";
+            PaymentHead."Bank IBAN Code" := SinglePmtBankAccount."Bank IBAN Code";
+            PaymentHead.Name := SinglePmtBankAccount.Name;
+            PaymentHead."Search Name" := SinglePmtBankAccount.Name;
+            PaymentHead."Name 2" := SinglePmtBankAccount."Name 2";
+            PaymentHead.Address := SinglePmtBankAccount.Address;
+            PaymentHead."Address 2" := SinglePmtBankAccount."Address 2";
+            OnAfterFillAddressFromSinglePmt(PaymentHead);
+            PaymentHead.City := SinglePmtBankAccount.City;
+            PaymentHead."Post Code" := SinglePmtBankAccount."Post Code";
+            PaymentHead."Bank Country/Region Code" := PmtExpSetup.GetPmtCountry(SinglePmtBankAccount."Bank Country/Region Code");
+            PaymentHead."Single Payment" := TRUE;
+            PaymentHead."Bank Account Owner" := SinglePmtBankAccount."Bank Account Owner";
+            PaymentHead."Mandate ID" := SinglePmtBankAccount."Mandate ID";
+            PaymentHead."Mandate Date" := SinglePmtBankAccount."Mandate Date";
+            IF SinglePmtBankAccount."Payment Type Code" <> '' THEN
+              PaymentHead."Payment Type Code" := SinglePmtBankAccount."Payment Type Code";
+            PaymentHead.MODIFY;
+            PmtHead := PaymentHead;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE FillPmtHeadFromSinglePayment@5157918(VAR PaymentHead@5157805 : Record 5157896;SinglePmtBankAccount@5157806 : Record 5157900;BankAccMandate@5157802 : Record 5157913);
+    VAR
+      PmtExpSetup@5157803 : Record 5157892;
+      OPPPmtExpTools@5157804 : Codeunit 5157892;
+    BEGIN
+      PaymentHead."Bank Name" := SinglePmtBankAccount."Bank Name";
+      PaymentHead."Bank Name 2" := SinglePmtBankAccount."Bank Name 2";
+      PaymentHead."Bank Address" := SinglePmtBankAccount."Bank Address";
+      PaymentHead."Bank Address 2" := SinglePmtBankAccount."Bank Address 2";
+      PaymentHead."Bank City" := SinglePmtBankAccount."Bank City";
+      PaymentHead."Bank Post Code" := SinglePmtBankAccount."Bank Post Code";
+      PaymentHead."Bank Branch No." := SinglePmtBankAccount."Bank Branch No.";
+      PaymentHead."Bank Account No." := SinglePmtBankAccount."Bank Account No.";
+      PaymentHead."Bank BIC Code" := SinglePmtBankAccount."Bank BIC Code";
+      PaymentHead."Bank IBAN Code" := SinglePmtBankAccount."Bank IBAN Code";
+      PaymentHead.Name := SinglePmtBankAccount.Name;
+      PaymentHead."Search Name" := SinglePmtBankAccount.Name;
+      PaymentHead."Name 2" := SinglePmtBankAccount."Name 2";
+      PaymentHead.Address := SinglePmtBankAccount.Address;
+      PaymentHead."Address 2" := SinglePmtBankAccount."Address 2";
+      OnAfterFillAddressFromSinglePmt(PaymentHead);
+      PaymentHead.City := SinglePmtBankAccount.City;
+      PaymentHead."Post Code" := SinglePmtBankAccount."Post Code";
+      PaymentHead."Country/Region Code" := PmtExpSetup.GetPmtCountry(SinglePmtBankAccount."Country/Region Code");
+      PaymentHead."Bank Country/Region Code" := PmtExpSetup.GetPmtCountry(SinglePmtBankAccount."Bank Country/Region Code");
+      PaymentHead."Single Payment" := TRUE;
+      PaymentHead."Bank Account Owner" := SinglePmtBankAccount."Bank Account Owner";
+      PaymentHead."Mandate ID" := SinglePmtBankAccount."Mandate ID";
+      PaymentHead."Mandate Date" := SinglePmtBankAccount."Mandate Date";
+      IF SinglePmtBankAccount."Mandate Frequency" = SinglePmtBankAccount."Mandate Frequency"::"Recurrent Payment" THEN BEGIN
+        CASE SinglePmtBankAccount."Mandate Status" OF
+          0 : PaymentHead."Mandate Status" := '';
+          SinglePmtBankAccount."Mandate Status"::FRST : PaymentHead."Mandate Status" := 'FRST';
+          SinglePmtBankAccount."Mandate Status"::RCUR : PaymentHead."Mandate Status" := 'RCUR';
+          SinglePmtBankAccount."Mandate Status"::FNAL : PaymentHead."Mandate Status" := 'FNAL';
+        END;
+      END ELSE
+        PaymentHead."Mandate Status" := 'OOFF';
+      PaymentHead."Mandate Type" := SinglePmtBankAccount."Mandate Type";
+      PaymentHead."Alt. Creditor Identifier" := SinglePmtBankAccount."Alt. Creditor Identifier";
+      IF BankAccMandate."Mandate ID" <> '' THEN
+        PaymentHead."SEPA Due Days" := OPPPmtExpTools.GetSEPADueDays(
+          BankAccMandate."Mandate Type",BankAccMandate."Mandate Frequency",BankAccMandate."Mandate Status",
+          PaymentHead."Payment Type Code")
+      ELSE
+        PaymentHead."SEPA Due Days" := 0;
+      IF SinglePmtBankAccount."Payment Type Code" <> '' THEN
+        PaymentHead."Payment Type Code" := SinglePmtBankAccount."Payment Type Code";
+
+      // call publisher event
+      OnAfterFillPmtHeadfromSinglePmt(PaymentHead,SinglePmtBankAccount);
+    END;
+
+    PROCEDURE UpdateSinglePaymentBankAccFromIBAN@5157811(VAR SinglePmtBankAcc@5157802 : Record 5157900;UseDialog@5157815 : Boolean);
+    VAR
+      PmtInfoCode@5157803 : Record 5157894;
+      PmtInfoCode2@5157804 : Record 5157894;
+      BankBranchNoSearch@5157806 : Text[30];
+      IBANSearch@5157807 : Text[50];
+      BankBranchCodes@5157805 : Page 5157900;
+      LengBankCode@5157814 : Integer;
+      PmtExpSetup@5157813 : Record 5157892;
+      CountryCode@5157811 : Code[10];
+      CountryCodeReverse@5157810 : Code[10];
+      CountryCodeFilter@5157809 : Text[30];
+      OPPClearing@5157808 : Codeunit 5157893;
+      OPPTriggerMgt@5157816 : Codeunit 5158001;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IBANSearch := OPPClearing.CreateHash(SinglePmtBankAcc."Bank IBAN Code");
+      CountryCode := COPYSTR(IBANSearch,1,2);
+      LengBankCode := OPPTriggerMgt.BankCodeLength(CountryCode);
+      IF LengBankCode = 0 THEN
+        EXIT;
+      CountryCodeReverse := PmtExpSetup.GetPmtCountryReverse(CountryCode,FALSE);
+      IF (CountryCode <> '') AND (CountryCodeReverse <> '') THEN
+        IF CountryCode <> CountryCodeReverse THEN
+          CountryCodeFilter := CountryCode + '|' + CountryCodeReverse
+        ELSE
+          CountryCodeFilter := CountryCode;
+
+      BankBranchNoSearch := COPYSTR(IBANSearch,5,LengBankCode);
+      PmtInfoCode.RESET;
+      PmtInfoCode.SETCURRENTKEY(Type,"Bank Branch Code");
+      PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Branch Code");
+      PmtInfoCode.SETRANGE("Bank Branch Code",BankBranchNoSearch);
+      PmtInfoCode.SETFILTER("Country Code",CountryCodeFilter);
+      IF PmtInfoCode.FINDFIRST THEN BEGIN
+        PmtInfoCode2.COPY(PmtInfoCode);
+        IF UseDialog THEN BEGIN
+          IF PmtInfoCode2.NEXT = 1 THEN BEGIN
+            COMMIT;
+            CLEAR(BankBranchCodes);
+            BankBranchCodes.LOOKUPMODE(TRUE);
+            BankBranchCodes.SETTABLEVIEW(PmtInfoCode);
+            IF BankBranchCodes.RUNMODAL = ACTION::LookupOK THEN
+              BankBranchCodes.GETRECORD(PmtInfoCode)
+            ELSE
+              EXIT;
+          END;
+        END;
+        IF PmtInfoCode."Bank Branch Code" <> '' THEN
+          SinglePmtBankAcc."Bank Branch No." := PmtInfoCode."Bank Branch Code";
+        IF PmtInfoCode."Bank Identifier Code" <> '' THEN
+          SinglePmtBankAcc."Bank BIC Code" := PmtInfoCode."Bank Identifier Code";
+        IF PmtInfoCode.City <> '' THEN
+          SinglePmtBankAcc."Bank City" := COPYSTR(PmtInfoCode.City,1,MAXSTRLEN(SinglePmtBankAcc."Bank City"));
+        IF PmtInfoCode."Post Code" <> '' THEN
+          SinglePmtBankAcc."Bank Post Code" := PmtInfoCode."Post Code";
+        IF PmtInfoCode."Short Description" <> '' THEN
+          SinglePmtBankAcc."Bank Name" := PmtInfoCode."Short Description"
+        ELSE IF PmtInfoCode."Bank Name" <> '' THEN
+          SinglePmtBankAcc."Bank Name" := COPYSTR(PmtInfoCode."Bank Name",1,MAXSTRLEN(SinglePmtBankAcc."Bank Name"));
+        IF PmtInfoCode."Country Code" <> '' THEN
+          SinglePmtBankAcc."Bank Country/Region Code" := PmtInfoCode."Country Code";
+      END;
+      // gbedv PMT -------------------------------------------------- END
+    END;
+
+    PROCEDURE NavigateShowEntriesOPplus@5157813(TableID@5157805 : Integer;DocNoFilter@5157804 : Text;PostingDateFilter@5157803 : Text);
+    VAR
+      SinglePmtBankAcc@5157802 : Record 5157900;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      CASE TableID OF
+        DATABASE::"OPP Single Pmt. Bank Account":
+          BEGIN
+            SinglePmtBankAcc.SETCURRENTKEY("Document No.","Posting Date");
+            SinglePmtBankAcc.SETFILTER("Document No.",DocNoFilter);
+            SinglePmtBankAcc.SETFILTER("Posting Date",PostingDateFilter);
+            PAGE.RUN(PAGE::"OPP Single Pmt. Bank Account",SinglePmtBankAcc);
+          END;
+      END;
+    END;
+
+    PROCEDURE NavigateFindEntriesOPplus@5157833(VAR DocEntry@5157804 : TEMPORARY Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157802 : Text);
+    VAR
+      SinglePmtBankAcc@5157805 : Record 5157900;
+      Navigate@5157806 : Page 344;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF SinglePmtBankAcc.READPERMISSION THEN BEGIN
+        SinglePmtBankAcc.RESET;
+        SinglePmtBankAcc.SETCURRENTKEY("Document No.","Posting Date");
+        SinglePmtBankAcc.SETFILTER("Document No.",DocNoFilter);
+        SinglePmtBankAcc.SETFILTER("Posting Date",PostingDateFilter);
+        Navigate.InsertIntoDocEntry(DocEntry,DATABASE::"OPP Single Pmt. Bank Account",0,SinglePmtBankAcc.TABLECAPTION,SinglePmtBankAcc.COUNT);
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157808();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5157897,OnValidateIDAppliedEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePmtLineIdAppliedEntry@5157809(VAR PmtLine@5157802 : Record 5157897;PmtProposal@5157803 : Record 5157895;VAR PmtHead@5157804 : Record 5157896;CustLedgEntry@5157805 : Record 21;VendLedgEntry@5157806 : Record 25);
+    BEGIN
+      WITH PmtLine DO BEGIN
+        IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) THEN
+          EXIT;
+        CheckSingleInPmtHeader("Account Type",PmtHead,CustLedgEntry,VendLedgEntry);
+      END;
+    END;
+
+    [EventSubscriber(Table,5157913,OnModifyBankAccMandate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyBankAccMandate@5157802(VAR BankAccMandate@5157802 : Record 5157913;VAR Handled@5157803 : Boolean);
+    VAR
+      SinglePmtBankAcc@5157804 : Record 5157900;
+    BEGIN
+      IF NOT BankAccMandate."Single Payment" THEN
+        EXIT;
+      Handled := TRUE;
+      WITH BankAccMandate DO BEGIN
+        SinglePmtBankAcc.SETRANGE("Mandate ID","Mandate ID");
+        IF SinglePmtBankAcc.FINDFIRST THEN BEGIN
+          SinglePmtBankAcc."Mandate Type" := "Mandate Type";
+          SinglePmtBankAcc."Mandate Date" := "Mandate Date";
+          SinglePmtBankAcc."Mandate Frequency" := "Mandate Frequency";
+          SinglePmtBankAcc."Mandate On Behalf of Owner" := "Mandate On Behalf of Owner";
+          SinglePmtBankAcc."Mandate Is Electronic" := "Mandate Is Electronic";
+          SinglePmtBankAcc."Mandate Status" := "Mandate Status";
+          SinglePmtBankAcc.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157913,OnDeleteBankAccMandate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteBankAccMandate@5157803(VAR BankAccMandate@5157802 : Record 5157913;VAR Handled@5157803 : Boolean);
+    VAR
+      SinglePmtBankAcc@5157804 : Record 5157900;
+    BEGIN
+      IF NOT BankAccMandate."Single Payment" THEN
+        EXIT;
+      Handled := TRUE;
+      WITH BankAccMandate DO BEGIN
+        SinglePmtBankAcc.SETRANGE("Mandate ID","Mandate ID");
+        IF SinglePmtBankAcc.FINDFIRST THEN BEGIN
+          SinglePmtBankAcc."Mandate ID" := '';
+          SinglePmtBankAcc."Mandate Type" := 0;
+          SinglePmtBankAcc."Mandate Date" := 0D;
+          SinglePmtBankAcc."Mandate Frequency" := 0;
+          SinglePmtBankAcc."Mandate On Behalf of Owner" := FALSE;
+          SinglePmtBankAcc."Mandate Status" := 0;
+          SinglePmtBankAcc.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157900,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterModify@5157804(VAR Rec@5157802 : Record 5157900;VAR xRec@5157803 : Record 5157900;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF Rec."Mandate ID" <> '' THEN
+        SingleBankMand2BankMand(Rec);
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,"OPP SinglePmtBankAccount",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionSinglePmtCustEntry@5157842(VAR Rec@5157802 : Record 21);
+    BEGIN
+      GetSinglePmtFromCustEntry(Rec);
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,"OPP SinglePmtBankAccount",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionSinglePmtVendEntry@5157844(VAR Rec@5157802 : Record 25);
+    BEGIN
+      GetSinglePmtFromVendEntry(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostCustomerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostCustomerEntryFromSalesHeader@5157849(VAR GenJnlLine@5157802 : Record 81;VAR SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      InsertSinglePmtFromSalesHeader(GenJnlLine,SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostVendorEntryFromPurchHeader@5157850(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      InsertSinglePmtFromPurchHeader(GenJnlLine,PurchHeader);
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifySalesHeader@5157860(VAR Rec@5157802 : Record 36;VAR xRec@5157803 : Record 36;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      UpdateSinglePmtFromSalesHeader(xRec,Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteSalesHeader@5157859(VAR Rec@5157802 : Record 36;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      DeleteSinglePmtFromSalesHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyPurchHeader@5157858(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      UpdateSinglePmtFromPurchHeader(xRec,Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeletePurchHeader@5157857(VAR Rec@5157802 : Record 38;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      DeleteSinglePmtFromPurchHeader(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitCustLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitCustLedgEntry@5157823(VAR CustLedgerEntry@5157802 : Record 21;GenJournalLine@5157803 : Record 81);
+    VAR
+      SinglePmtBankAccount@5157805 : Record 5157900;
+      SinglePmtBankAccount2@5157804 : Record 5157900;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      SinglePmtBankAccount.SETRANGE("Account Type",SinglePmtBankAccount."Account Type"::Customer);
+      SinglePmtBankAccount.SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+      SinglePmtBankAccount.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+      SinglePmtBankAccount.SETRANGE("Line No.",GenJournalLine."Line No.");
+      IF GenJournalLine."Line No." = 0 THEN BEGIN
+        SinglePmtBankAccount.SETRANGE("Document Type",CustLedgerEntry."Document Type");
+        SinglePmtBankAccount.SETRANGE("Document No.",CustLedgerEntry."Document No.");
+      END;
+      IF SinglePmtBankAccount.FINDFIRST THEN BEGIN
+        SinglePmtBankAccount2 := SinglePmtBankAccount;
+        SinglePmtBankAccount.DELETE;
+        SinglePmtBankAccount2.VALIDATE("Entry No.",CustLedgerEntry."Entry No.");
+        SinglePmtBankAccount2."Journal Template Name" := '';
+        SinglePmtBankAccount2."Journal Batch Name" := '';
+        SinglePmtBankAccount2."Line No." := 0;
+        SinglePmtBankAccount2."Document Type" := CustLedgerEntry."Document Type";
+        SinglePmtBankAccount2."Document No." := CustLedgerEntry."Document No.";
+        SinglePmtBankAccount2.INSERT;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitVendLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitVendLedgEntry@5157824(VAR VendorLedgerEntry@5157802 : Record 25;GenJournalLine@5157803 : Record 81);
+    VAR
+      SinglePmtBankAccount@5157805 : Record 5157900;
+      SinglePmtBankAccount2@5157804 : Record 5157900;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      SinglePmtBankAccount.SETRANGE("Account Type",SinglePmtBankAccount."Account Type"::Vendor);
+      SinglePmtBankAccount.SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+      SinglePmtBankAccount.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+      SinglePmtBankAccount.SETRANGE("Line No.",GenJournalLine."Line No.");
+      IF GenJournalLine."Line No." = 0 THEN BEGIN
+        SinglePmtBankAccount.SETRANGE("Document Type",VendorLedgerEntry."Document Type");
+        SinglePmtBankAccount.SETRANGE("Document No.",VendorLedgerEntry."Document No.");
+      END;
+      IF SinglePmtBankAccount.FINDFIRST THEN BEGIN
+        SinglePmtBankAccount2 := SinglePmtBankAccount;
+        SinglePmtBankAccount.DELETE;
+        SinglePmtBankAccount2.VALIDATE("Entry No.",VendorLedgerEntry."Entry No.");
+        SinglePmtBankAccount2."Journal Template Name" := '';
+        SinglePmtBankAccount2."Journal Batch Name" := '';
+        SinglePmtBankAccount2."Line No." := 0;
+        SinglePmtBankAccount2."Document Type" := VendorLedgerEntry."Document Type";
+        SinglePmtBankAccount2."Document No." := VendorLedgerEntry."Document No.";
+        SinglePmtBankAccount2.INSERT;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157806(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    VAR
+      SinglePaymBankAcc@5157804 : Record 5157900;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      SinglePaymBankAcc.SETRANGE("Account Type",Rec."OPP Applied Account Type");
+      SinglePaymBankAcc.SETRANGE("Journal Template Name",Rec."Journal Template Name");
+      SinglePaymBankAcc.SETRANGE("Journal Batch Name",Rec."Journal Batch Name");
+      SinglePaymBankAcc.SETRANGE("Line No.",Rec."Line No.");
+      IF NOT SinglePaymBankAcc.ISEMPTY THEN
+        SinglePaymBankAcc.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnHandleSinglePmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnHandleSinglePmt@5157807(VAR MandateID@5157802 : Code[50];IBAN@5157803 : Code[50];AccType@5157804 : Integer;AccNo@5157805 : Code[20]);
+    VAR
+      SinglePmtBankAccTemp@5157806 : TEMPORARY Record 5157900;
+    BEGIN
+      SinglePmtBankAccTemp."Account Type" := AccType;
+      SinglePmtBankAccTemp."Account No." := AccNo;
+
+      SinglePmtBankAccTemp."Mandate ID" := MandateID;
+      SinglePmtBankAccTemp."Bank IBAN Code" := IBAN;
+
+      SinglePmtBankAccTemp.TESTFIELD("Mandate ID",'');
+      SinglePmtBankAccTemp.TESTFIELD("Bank IBAN Code");
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnFindSinglePmtMandante,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFindSinglePmt@5157810(VAR BankAccMandate@5157802 : Record 5157913;CustLedgerEntry@5157803 : Record 21;VAR OK@5157804 : Boolean);
+    VAR
+      SinglePmtBankAccount@5157805 : Record 5157900;
+    BEGIN
+      SinglePmtBankAccount.RESET;
+      SinglePmtBankAccount.SETRANGE("Account Type",SinglePmtBankAccount."Account Type"::Customer);
+      SinglePmtBankAccount.SETRANGE("Entry No.",CustLedgerEntry."Entry No.");
+      SinglePmtBankAccount.SETRANGE("Document Type",CustLedgerEntry."Document Type");
+      SinglePmtBankAccount.SETRANGE("Document No.",CustLedgerEntry."Document No.");
+      SinglePmtBankAccount.SETRANGE("Account No.",CustLedgerEntry."Customer No.");
+      IF SinglePmtBankAccount.FINDFIRST THEN BEGIN
+        OK := TRUE;
+        IF SinglePmtBankAccount."Mandate ID" <> '' THEN
+          BankAccMandate.GET(SinglePmtBankAccount."Mandate ID");
+      END;
+    END;
+
+    [EventSubscriber(Table,5157900,OnAfterValidateEvent,"Bank IBAN Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateSinglePaymentIBAN@5157839(VAR Rec@5157802 : Record 5157900;VAR xRec@5157803 : Record 5157900;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPPTriggerMgt@5157805 : Codeunit 5158001;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        OPPTriggerMgt.SaveIBANInBlocks("Bank IBAN Code");
+        UpdateSinglePaymentBankAccFromIBAN(Rec,CurrFieldNo = FIELDNO("Bank IBAN Code"));
+        MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5157822(VAR DocumentEntry@5157802 : Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    BEGIN
+      NavigateFindEntriesOPplus(DocumentEntry,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateShowRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@5157812(TableID@5157802 : Integer;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text;ItemTrackingSearch@5157805 : Boolean);
+    BEGIN
+      NavigateShowEntriesOPplus(TableID,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnUpdateBankAccountsFromSetup,"",Skip,Skip)]
+    LOCAL PROCEDURE OnUpdateBankAccountsFromSetup@5157814();
+    VAR
+      SinglePmtBankAccount@5157802 : Record 5157900;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      SinglePmtBankAccount.SETRANGE("Mandate Type",2);
+      SinglePmtBankAccount.MODIFYALL("Mandate Type",0);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnFillAppliedInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillAppliedInfo@5157815(GenJnlLine@5157802 : Record 81;GenJnlLineOld@5157803 : Record 81;IsAccount@5157804 : Boolean;CurrFieldNo@5157805 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF CurrFieldNo = 0 THEN
+        EXIT;
+      CheckIfSinglePmtExists(GenJnlLine,GenJnlLineOld,IsAccount);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157818(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      PurchHeader@5157802 : Record 38;
+      SalesHeader@5157806 : Record 36;
+      OPPPurchPage@5157803 : Page 5157976;
+      OPPSalesPage@5157807 : Page 5157975;
+    BEGIN
+      IF Called THEN
+        EXIT;
+
+      CASE RecRef.NUMBER OF
+        // Sales Header
+        DATABASE::"Sales Header": BEGIN
+          RecRef.SETTABLE(SalesHeader);
+          OPPSalesPage.SETRECORD(SalesHeader);
+          OPPSalesPage.SETTABLEVIEW(SalesHeader);
+          OPPSalesPage.RUN;
+          Called := TRUE;
+        END;
+        // Purchase Header
+        DATABASE::"Purchase Header": BEGIN
+          RecRef.SETTABLE(PurchHeader);
+          OPPPurchPage.SETRECORD(PurchHeader);
+          OPPPurchPage.SETTABLEVIEW(PurchHeader);
+          OPPPurchPage.RUN;
+          Called := TRUE;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterValidateGLAccount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateGLAccount_inPmtImp@5157825(GLAccount@5157802 : Record 15;VAR GenJnlLine6@5157803 : Record 81;IsBalanceAccount@5157804 : Boolean);
+    BEGIN
+      GenJnlLine6."OPP Reopen-to ID" := '';
+      GenJnlLine6."OPP Payback" := FALSE;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterValidateBankAccount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateBankAccount_inPmtImp@5157826(BankAccount@5157802 : Record 270;VAR GenJnlLine6@5157803 : Record 81;IsBalanceAccount@5157804 : Boolean);
+    BEGIN
+      GenJnlLine6."OPP Reopen-to ID" := '';
+      GenJnlLine6."OPP Payback" := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,6620,OnBeforeModifySalesHeader,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeModifySalesHeader_inCopyDocMgt@5157819(VAR ToSalesHeader@5157802 : Record 36;FromDocType@5157803 : Option;FromDocNo@5157804 : Code[20];IncludeHeader@5157805 : Boolean;FromDocOccurenceNo@5157806 : Integer;FromDocVersionNo@5157807 : Integer);
+    BEGIN
+      IF NOT IncludeHeader THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF NOT (ToSalesHeader."Document Type" IN [ToSalesHeader."Document Type"::"Return Order",ToSalesHeader."Document Type"::"Credit Memo"]) THEN
+        EXIT;
+      CopySinglePmtSales(FromDocNo,ToSalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,6620,OnBeforeModifyPurchHeader,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeModifyPurchHeader_inCopyDocMgt@5157827(VAR ToPurchHeader@5157802 : Record 38;FromDocType@5157803 : Option;FromDocNo@5157804 : Code[20];IncludeHeader@5157805 : Boolean;FromDocOccurenceNo@5157806 : Integer;FromDocVersionNo@5157807 : Integer);
+    BEGIN
+      IF NOT IncludeHeader THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF NOT (ToPurchHeader."Document Type" IN [ToPurchHeader."Document Type"::"Return Order",ToPurchHeader."Document Type"::"Credit Memo"]) THEN
+        EXIT;
+      CopySinglePmtPurch(FromDocNo,ToPurchHeader);
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnBeforeInsertBankAccMandateForSinglePmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertBankAccMandate@5157829(VAR BankAccMandate@5157802 : Record 5157913);
+    BEGIN
+      BankAccMandate."Single Payment" := TRUE;
+      BankAccMandate."Mandate Frequency" := BankAccMandate."Mandate Frequency"::"One-off Payment";
+      BankAccMandate."Mandate Status" := BankAccMandate."Mandate Status"::" ";
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157805();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillPmtHeadfromSinglePmt@5157910(VAR PaymentHead@5157802 : Record 5157896;SinglePmtBankAcc@5157803 : Record 5157900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillAddressFromSinglePmt@5157828(VAR PmtHead@5157802 : Record 5157896);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

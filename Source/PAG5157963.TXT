@@ -1,0 +1,353 @@
+﻿OBJECT Page 5157963 OPP Extended Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Suche;
+               ENU=Extended Search];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    PageType=Document;
+    InstructionalTextML=DEU=Bitte eingeben;
+    OnOpenPage=BEGIN
+                 StyleExpression := 'Standard';
+                 IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Vendor THEN
+                   SearchOptions := SearchOptions::"External Document No."
+                 ELSE
+                   SearchOptions := SearchOptions::"Document No.";
+                 CalcSums;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5157803; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157805;1;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options];
+                GroupType=Group }
+
+    { 5157815;2;Group     ;
+                GroupType=GridLayout }
+
+    { 5157814;2;Group     ;
+                GroupType=Group }
+
+    { 5157806;3;Field     ;
+                CaptionML=[DEU=Suchoptionen;
+                           ENU=Searchoptions];
+                OptionCaptionML=[DEU=Belegnr.,Externe Belegnummer;
+                                 ENU=Document No.,External Document No.];
+                ApplicationArea=#All;
+                SourceExpr=SearchOptions;
+                QuickEntry=FALSE }
+
+    { 5157802;3;Field     ;
+                CaptionML=[DEU=Eingabe;
+                           ENU=Input];
+                ApplicationArea=#All;
+                SourceExpr=Input;
+                OnValidate=BEGIN
+                             Validate_Document;
+                             CalcSums;
+                           END;
+                            }
+
+    { 5157817;3;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ApplicationArea=#All;
+                SourceExpr=Status;
+                Editable=FALSE;
+                StyleExpr=StyleExpression;
+                QuickEntry=FALSE }
+
+    { 5157816;1;Group     ;
+                GroupType=Group }
+
+    { 5157822;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157813;3;Group     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount] }
+
+    { 5157812;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(FirstAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157811;3;Group     ;
+                CaptionML=[DEU=Ausgleich;
+                           ENU=Application] }
+
+    { 5157810;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(AppAmt,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157809;3;Group     ;
+                CaptionML=[DEU=Skonto;
+                           ENU=Pmt. Discount] }
+
+    { 5157808;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(PmtDiscAmt,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157807;3;Group     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 5157804;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(BalanceAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157818;3;Group     ;
+                CaptionML=[DEU=Suchergebnis;
+                           ENU=Search result];
+                GroupType=Group }
+
+    { 5157820;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=CounterText;
+                Editable=false;
+                Style=Standard;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      Input@5157802 : Text[35];
+      SearchOptions@5157813 : 'Document No.,External Document No.';
+      GenJnlLineFirst@5157803 : Record 81;
+      RealPercent@5157805 : Decimal;
+      UserInput@5157806 : Boolean;
+      Checkdate@5157807 : Boolean;
+      KeepDifference@5157808 : Boolean;
+      AppDate@5157809 : Date;
+      AppCurrCode@5157810 : Code[10];
+      AppRndPrec@5157811 : Decimal;
+      Currency@5157812 : Record 4;
+      BalanceAmount@5157814 : Decimal;
+      FirstAmount@5157815 : Decimal;
+      AppAmt@5157827 : Decimal;
+      PmtDiscAmt@5157828 : Decimal;
+      Status@5157816 : Text[35];
+      TextAppNotFound@5157817 : TextConst 'DEU=Nicht gefunden.;ENU=Not found.';
+      TextAppFound@5157818 : TextConst 'DEU=Gefunden.;ENU=Found.';
+      TextAppErr@5157819 : TextConst 'DEU=Der Beleg ist bereits markiert.;ENU=The document is already marked.';
+      TextAppNotDistinct@5157820 : TextConst 'DEU=Nicht eindeutig.;ENU=Not distinct.';
+      StyleExpression@5157821 : Text;
+      Counter@5157822 : Integer;
+      TextCounter@5157823 : TextConst 'DEU=%1 Posten ausgeglichen.;ENU=%1 entries applied.';
+      CounterText@5157824 : Text;
+      RecRef@5157825 : RecordRef;
+
+    PROCEDURE SetActData@5157802(NewGenJnlLine@5157810 : Record 81;NewRealPercent@5157809 : Decimal;NewUserInput@5157808 : Boolean;NewCheckDate@5157807 : Boolean;NewKeepDifference@5157806 : Boolean;NewAppDate@5157805 : Date;NewCurrCode@5157804 : Code[10];NewRndPrec@5157803 : Decimal;VAR NewRecRef@5157802 : RecordRef);
+    BEGIN
+      GenJnlLineFirst := NewGenJnlLine;
+      RealPercent := NewRealPercent;
+      UserInput := NewUserInput;
+      Checkdate := NewCheckDate;
+      KeepDifference := NewKeepDifference;
+      AppDate := NewAppDate;
+      AppCurrCode := NewCurrCode;
+      AppRndPrec := NewRndPrec;
+      //  RecRef Form is called from Extended Application (application based on table Extended Application, Customer Entry, Vendor Entry or G/L Entry
+      RecRef := NewRecRef;
+    END;
+
+    LOCAL PROCEDURE Validate_Document@5157804();
+    VAR
+      OK@5157802 : Boolean;
+      ApplicationLine@5157808 : Record 5157803;
+      Appline2@5157804 : Record 5157803;
+      CustEntry2@5157803 : Record 21;
+      VendEntry2@5157805 : Record 25;
+      GLEntry2@5157806 : Record 17;
+      ExtAppCE@5157807 : Page 5157999;
+      ExtAppVE@5157809 : Page 5157964;
+    BEGIN
+      CASE RecRef.NUMBER OF
+        DATABASE::"OPP Application Line" : BEGIN
+          IF SearchOptions = SearchOptions::"Document No." THEN
+            ApplicationLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.")
+          ELSE
+            ApplicationLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","External Document No.");
+          ApplicationLine.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+          ApplicationLine.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+          ApplicationLine.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+          IF SearchOptions = SearchOptions::"Document No." THEN
+            ApplicationLine.SETFILTER("Document No.",UPPERCASE('*' + Input + '*'))
+          ELSE
+            ApplicationLine.SETFILTER("External Document No.",UPPERCASE('*' + Input + '*'));
+          OK := ApplicationLine.FINDFIRST;
+          END;
+        DATABASE::"Cust. Ledger Entry" : BEGIN
+          RecRef.SETTABLE(CustEntry2);
+          IF SearchOptions = SearchOptions::"Document No." THEN
+            CustEntry2.SETFILTER("Document No.",UPPERCASE('*' + Input + '*'))
+          ELSE
+            CustEntry2.SETFILTER("External Document No.",UPPERCASE('*' + Input + '*'));
+          OK := CustEntry2.FINDFIRST;
+          END;
+        DATABASE::"Vendor Ledger Entry" : BEGIN
+          RecRef.SETTABLE(VendEntry2);
+          IF SearchOptions = SearchOptions::"Document No." THEN
+            VendEntry2.SETFILTER("Document No.",UPPERCASE('*' + Input + '*'))
+          ELSE
+            VendEntry2.SETFILTER("External Document No.",UPPERCASE('*' + Input + '*'));
+          OK := VendEntry2.FINDFIRST;
+          END;
+        DATABASE::"G/L Entry" : BEGIN
+          RecRef.SETTABLE(GLEntry2);
+          IF SearchOptions = SearchOptions::"Document No." THEN
+            GLEntry2.SETFILTER("Document No.",UPPERCASE('*' + Input + '*'))
+          ELSE
+            GLEntry2.SETFILTER("External Document No.",UPPERCASE('*' + Input + '*'));
+          OK := GLEntry2.FINDFIRST;
+          END;
+      END;
+
+      IF OK THEN BEGIN
+        CASE RecRef.NUMBER OF
+          DATABASE::"OPP Application Line" :
+            OK := ApplicationLine.COUNT = 1;
+          DATABASE::"Cust. Ledger Entry" :
+            OK := CustEntry2.COUNT = 1;
+          DATABASE::"Vendor Ledger Entry" :
+            OK := VendEntry2.COUNT = 1;
+          DATABASE::"G/L Entry" :
+            OK := GLEntry2.COUNT = 1;
+        END;
+        IF OK THEN BEGIN
+          CASE RecRef.NUMBER OF
+            DATABASE::"OPP Application Line" :
+              OK := ApplicationLine."Allow Application";
+            DATABASE::"Cust. Ledger Entry" :
+              OK := CustEntry2."Amount to Apply" = 0;
+            DATABASE::"Vendor Ledger Entry" :
+              OK := VendEntry2."Amount to Apply" = 0;
+            DATABASE::"G/L Entry" :
+              OK := GLEntry2."OPP Amount to Apply" = 0;
+          END;
+          IF NOT OK THEN BEGIN
+            Status := TextAppErr;
+            StyleExpression := 'Unfavorable';
+          END ELSE BEGIN
+            CASE RecRef.NUMBER OF
+              DATABASE::"OPP Application Line" : BEGIN
+                Appline2.GET(ApplicationLine."Journal Template Name",ApplicationLine."Journal Batch Name",ApplicationLine."Journal Line No.",ApplicationLine."Line No.");
+                Appline2.SetActData(GenJnlLineFirst,RealPercent,UserInput,Checkdate,KeepDifference,AppDate,AppCurrCode,AppRndPrec);
+                Appline2.ApplicationSet;
+                END;
+              DATABASE::"Cust. Ledger Entry" : BEGIN
+                ExtAppCE.ExternalApplication(CustEntry2."Entry No.",
+                  GenJnlLineFirst,RealPercent,UserInput,Checkdate,KeepDifference,AppDate,AppCurrCode,AppRndPrec);
+                END;
+              DATABASE::"Vendor Ledger Entry" : BEGIN
+                ExtAppVE.ExternalApplication(VendEntry2."Entry No.",
+                  GenJnlLineFirst,RealPercent,UserInput,Checkdate,KeepDifference,AppDate,AppCurrCode,AppRndPrec);
+                END;
+            END;
+            Status := TextAppFound;
+            StyleExpression := 'Favorable';
+          END;
+        END ELSE BEGIN
+          Status := TextAppNotDistinct;
+          StyleExpression := 'Ambiguous';
+        END;
+      END ELSE BEGIN
+        Status := TextAppNotFound;
+        StyleExpression := 'Unfavorable';
+      END;
+      CASE RecRef.NUMBER OF
+        DATABASE::"OPP Application Line" : BEGIN
+          ApplicationLine.SETFILTER("Document No.",'');
+          ApplicationLine.SETFILTER("External Document No.",'');
+        END;
+        DATABASE::"Cust. Ledger Entry" : BEGIN
+          CustEntry2.SETFILTER("Document No.",'');
+          CustEntry2.SETFILTER("External Document No.",'');
+        END;
+        DATABASE::"Vendor Ledger Entry" : BEGIN
+          VendEntry2.SETFILTER("Document No.",'');
+          VendEntry2.SETFILTER("External Document No.",'');
+        END;
+        DATABASE::"G/L Entry" : BEGIN
+          GLEntry2.SETFILTER("Document No.",'');
+          GLEntry2.SETFILTER("External Document No.",'');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcSums@5157805();
+    VAR
+      ApplicationLine@5157803 : Record 5157803;
+      ApplicationLineDetail@5157802 : Record 5157804;
+    BEGIN
+      FirstAmount := GenJnlLineFirst.Amount;
+      IF RecRef.NUMBER = DATABASE::"OPP Application Line" THEN BEGIN
+        ApplicationLine.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+        ApplicationLine.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+        ApplicationLine.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+        ApplicationLine.CALCSUMS("Posting Applied Amount","Posting Payment Discount");
+        AppAmt := ApplicationLine."Posting Applied Amount";
+        PmtDiscAmt := ApplicationLine."Posting Payment Discount";
+        BalanceAmount := FirstAmount + ApplicationLine."Posting Applied Amount";
+        ApplicationLine.SETRANGE("Allow Application",FALSE);
+        Counter := ApplicationLine.COUNT;
+        CounterText := STRSUBSTNO(TextCounter,Counter);
+        ApplicationLine.SETRANGE("Allow Application");
+      END ELSE BEGIN
+        ApplicationLineDetail.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+        ApplicationLineDetail.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+        ApplicationLineDetail.SETRANGE("Line No.",GenJnlLineFirst."Line No.");
+        ApplicationLineDetail.CALCSUMS(Amount,"Posting Payment Discount");
+        AppAmt := -ApplicationLineDetail.Amount;
+        PmtDiscAmt := -ApplicationLineDetail."Posting Payment Discount";
+        BalanceAmount := FirstAmount - ApplicationLineDetail.Amount;
+        Counter := ApplicationLineDetail.COUNT;
+        CounterText := STRSUBSTNO(TextCounter,Counter);
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,69 @@
+﻿OBJECT Table 5157812 OPP Accounting Hint Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Kontierungshinweistext;
+               ENU=Accounting Hint Text];
+    LookupPageID=Page5157822;
+    DrillDownPageID=Page5157822;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Debitorennr.,Belegnr.,Kreditorennr.;
+                                                                    ENU=Customer No.,Document No.,Vendor No.];
+                                                   OptionString=Customer No.,Document No.,Vendor No. }
+    { 2   ;   ;Hint Text           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Hinweistext;
+                                                              ENU=Hint Text] }
+    { 3   ;   ;Offset              ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beginn Ab;
+                                                              ENU=Offset] }
+    { 4   ;   ;Length              ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Länge;
+                                                              ENU=Length] }
+    { 5   ;   ;Prefix              ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Präfix;
+                                                              ENU=Prefix] }
+    { 6   ;   ;Suffix              ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Suffix;
+                                                              ENU=Suffix] }
+    { 7   ;   ;Pmt. Import Interface Code;Code20  ;TableRelation="OPP Pmt. Import Interface";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Import Schnittstellencode;
+                                                              ENU=Pmt. Import Interface Code] }
+  }
+  KEYS
+  {
+    {    ;Type,Hint Text,Prefix,Suffix            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -432,8 +432,8 @@
                            ENU=Specifies the inventory location from which the items sold should be picked and where the inventory decrease is registered.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -463,8 +463,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
                            END;
@@ -518,8 +518,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -532,8 +532,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -546,8 +546,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -692,6 +692,11 @@
                                ShowDeferralSchedule;
                              END;
                               }
+
+    { 5483220;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP FA Error Entry No.";
+                Visible=false }
 
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -1042,7 +1047,7 @@
       UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := ("No." = '') OR IsCommentLine;
+      IsBlankNumber := "No." = '';
       InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
@@ -1124,6 +1129,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00,INS;
   }
   PROPERTIES
   {
@@ -293,6 +293,30 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5157803;;OPP Original Pmt. Discount %;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Skonto %;
+                                                              ENU=Original Pmt. Discount %];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157820;;OPP Payment Discount Amt.;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Skontobetrag;
+                                                              ENU=Posting Payment Discount];
+                                                   Description=EA }
+    { 5157821;;OPP Application     ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erw. Ausgleich;
+                                                              ENU=Ext. Application];
+                                                   Description=EA }
+    { 5157822;;OPP Orig. Rem. Pmt. Disc.;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Restskonto möglich;
+                                                              ENU=Original Rem. Pmt. Disc. possible];
+                                                   Description=EA }
+    { 5157823;;OPP Pmt. Disc. Given (LCY);Decimal ;DataClassification=ToBeClassified;
+                                                   Description=EA }
+    { 5483207;;OPP Installment     ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlung;
+                                                              ENU=Installment];
+                                                   Description=INS }
   }
   KEYS
   {
@@ -475,6 +499,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.18   OPplus Modules
+                      - New Field added
+      INS  01.11.08   Installment
+      -----------------------------------------------------
+    }
     END.
   }
 }

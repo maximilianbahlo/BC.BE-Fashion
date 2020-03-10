@@ -1,0 +1,343 @@
+﻿OBJECT Codeunit 5157863 OPP Views and Lists Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,VL;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 15=rm,
+                TableData 18=rm,
+                TableData 23=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPVLTools@5157803 : Codeunit 5157862;
+      OPPTriggerMgt@5157804 : Codeunit 5158001;
+
+    [EventSubscriber(Codeunit,5158000,OnGetFurtherLicenseInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFurtherLicenseInfoVL@5157838(VAR Sender@5157803 : Codeunit 5158000;VAR G5157840Licensed@5157804 : Boolean;VAR G5157840Active@5157805 : Boolean);
+    BEGIN
+      Sender.GetFurtherLicenseInfo(DATABASE::"OPP Views and Lists Setup",G5157840Licensed,G5157840Active);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157815();
+    VAR
+      LicPermission@5157802 : Record 2000000043;
+    BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPP Views and Lists Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          OPPVLTools.CreateRoleViews_and_Lists;
+    END;
+
+    [EventSubscriber(Table,5157897,OnValidateIDAppliedEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateIDAppliedEntryinPmtLine@5157802(VAR PmtLine@5157802 : Record 5157897;PmtProposal@5157803 : Record 5157895;VAR PmtHead@5157804 : Record 5157896;CustLedgEntry@5157805 : Record 21;VendLedgEntry@5157809 : Record 25);
+    VAR
+      GLEntry@5157806 : Record 17;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      CASE PmtLine."Account Type" OF
+        PmtLine."Account Type"::Customer :
+          BEGIN
+            CustLedgEntry.CALCFIELDS("OPP Entry Comment");
+            PmtLine."Entry Comment" := CustLedgEntry."OPP Entry Comment";
+          END;
+        PmtLine."Account Type"::Vendor:
+          BEGIN
+            VendLedgEntry.CALCFIELDS("OPP Entry Comment");
+            PmtLine."Entry Comment" := VendLedgEntry."OPP Entry Comment";
+          END;
+        PmtLine."Account Type"::"G/L Account" :
+          BEGIN
+            GLEntry.GET(PmtLine."ID Applied-Entry");
+            GLEntry.CALCFIELDS("OPP Entry Comment");
+            PmtLine."Entry Comment" := GLEntry."OPP Entry Comment";
+          END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157995,OnAfterCreateSetupData,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateSetupData@5157826();
+    VAR
+      ViewsandListsSetup@5157802 : Record 5157863;
+    BEGIN
+      IF OPPLicInfo.IsVaLLicensed THEN BEGIN
+        IF NOT ViewsandListsSetup.GET THEN BEGIN
+          ViewsandListsSetup.INIT;
+          ViewsandListsSetup.INSERT;
+        END;
+        ViewsandListsSetup.SetSilent;
+        ViewsandListsSetup.Setup;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157855(VAR Rec@5157802 : Record 81;RunTrigger@5157805 : Boolean);
+    VAR
+      LedgerEntryCommentLine@5157804 : Record 5157862;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      LedgerEntryCommentLine.SETRANGE("Table Name",LedgerEntryCommentLine."Table Name"::"Gen. Journal Line");
+      LedgerEntryCommentLine.SETRANGE("No.",PADSTR(Rec."Journal Template Name",10,' ') + Rec."Journal Batch Name");
+      LedgerEntryCommentLine.SETRANGE("Entry No.",Rec."Line No.");
+      IF NOT LedgerEntryCommentLine.ISEMPTY THEN
+        LedgerEntryCommentLine.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,103,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify@5157809(VAR CustLedgEntry@5157802 : Record 21;FromCustLedgEntry@5157803 : Record 21);
+    VAR
+      OPPVLSetupInfo@5157804 : Codeunit 5157864;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF OPPVLSetupInfo.IsCustDescriptionEditable THEN
+        CustLedgEntry.Description := FromCustLedgEntry.Description;
+      IF CustLedgEntry.Open THEN BEGIN
+        IF OPPVLSetupInfo.IsCustExtDocEditable THEN
+          CustLedgEntry."External Document No." := FromCustLedgEntry."External Document No.";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,113,OnBeforeVendLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeVendLedgEntryModify@5157824(VAR VendLedgEntry@5157802 : Record 25;FromVendLedgEntry@5157803 : Record 25);
+    VAR
+      OPPVLSetupInfo@5157804 : Codeunit 5157864;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF OPPVLSetupInfo.IsVendDescriptionEditable THEN
+        VendLedgEntry.Description := FromVendLedgEntry.Description;
+      IF VendLedgEntry.Open THEN BEGIN
+        IF OPPVLSetupInfo.IsVendExtDocEditable THEN
+          VendLedgEntry."External Document No." := FromVendLedgEntry."External Document No.";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterGLFinishPosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGLFinishPosting@5157803(GLEntry@5157802 : Record 17;VAR GenJnlLine@5157803 : Record 81;IsTransactionConsistent@5157805 : Boolean;FirstTransactionNo@5157806 : Integer);
+    VAR
+      LedgerEntryCommentLine@5157804 : Record 5157862;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      LedgerEntryCommentLine.SETRANGE("Table Name",LedgerEntryCommentLine."Table Name"::"Gen. Journal Line");
+      LedgerEntryCommentLine.SETRANGE("No.",PADSTR(GenJnlLine."Journal Template Name",10,' ') + GenJnlLine."Journal Batch Name");
+      LedgerEntryCommentLine.SETRANGE("Entry No.",GenJnlLine."Line No.");
+      IF NOT LedgerEntryCommentLine.ISEMPTY THEN
+        LedgerEntryCommentLine.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitCustLedgEntry,"",Skip,Skip)]
+    PROCEDURE OnAfterInitCustLedgEntry@5157808(VAR CustLedgerEntry@5157802 : Record 21;GenJournalLine@5157803 : Record 81);
+    VAR
+      Cust@5157804 : Record 18;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF Cust.GET(CustLedgerEntry."Customer No.") THEN BEGIN
+        Cust."OPP Last Posting at" := TODAY;
+        Cust.MODIFY;
+      END;
+      IF (GenJournalLine."Account Type" IN [GenJournalLine."Account Type"::Customer]) AND
+         (GenJournalLine."Account No." = CustLedgerEntry."Customer No.")
+      THEN
+        OPPVLTools.TransferCommentLine(GenJournalLine,GenJournalLine."Account Type"::Customer,CustLedgerEntry."Customer No.",CustLedgerEntry."Entry No.");
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitVendLedgEntry,"",Skip,Skip)]
+    PROCEDURE OnAfterInitVendLedgEntry@5157804(VAR VendorLedgerEntry@5157802 : Record 25;GenJournalLine@5157803 : Record 81);
+    VAR
+      Vend@5157804 : Record 23;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF Vend.GET(VendorLedgerEntry."Vendor No.") THEN BEGIN
+        Vend."OPP Last Posting at" := TODAY;
+        Vend.MODIFY;
+      END;
+      IF (GenJournalLine."Account Type" IN [GenJournalLine."Account Type"::Vendor]) AND
+         (GenJournalLine."Account No." = VendorLedgerEntry."Vendor No.")
+      THEN
+        OPPVLTools.TransferCommentLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,VendorLedgerEntry."Vendor No.",VendorLedgerEntry."Entry No.");
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitGLEntry,"",Skip,Skip)]
+    PROCEDURE UpdateGLEntry@5157806(VAR GLEntry@5157802 : Record 17;GenJournalLine@5157803 : Record 81);
+    VAR
+      GLAccount@5157804 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF (GenJournalLine."Account Type" IN [GenJournalLine."Account Type"::"G/L Account"]) AND
+         (GenJournalLine."Account No." = GLEntry."G/L Account No.")
+      THEN
+        OPPVLTools.TransferCommentLine(GenJournalLine,GenJournalLine."Account Type"::"G/L Account",GLEntry."G/L Account No.",GLEntry."Entry No.");
+      IF GLAccount.GET(GLEntry."G/L Account No.") THEN BEGIN
+        IF GLAccount."OPP Last Posting at" <> TODAY THEN BEGIN
+          GLAccount."OPP Last Posting at" := TODAY;
+          GLAccount.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157810(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157806 : Record 23;
+      OPPCustPage@5157803 : Page 5157970;
+      OPPVendPage@5157807 : Page 5157971;
+    BEGIN
+      IF Called THEN
+        EXIT;
+      IF NOT (RecRef.NUMBER IN [DATABASE::Customer,DATABASE::Vendor]) THEN
+        EXIT;
+
+      CASE RecRef.NUMBER OF
+        // Customer
+        DATABASE::Customer: BEGIN
+          RecRef.SETTABLE(Customer);
+          OPPCustPage.SETRECORD(Customer);
+          OPPCustPage.SETTABLEVIEW(Customer);
+          OPPCustPage.RUN;
+          Called := TRUE;
+        END;
+        // Vendor
+        DATABASE::Vendor: BEGIN
+          RecRef.SETTABLE(Vendor);
+          OPPVendPage.SETRECORD(Vendor);
+          OPPVendPage.SETTABLEVIEW(Vendor);
+          OPPVendPage.RUN;
+          Called := TRUE;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157892,GetVendorEntryComment_InVendorPmt,"",Skip,Skip)]
+    LOCAL PROCEDURE GetVendorEntryComment_InVendorPmt@5157832(VAR PaymentLine@5157802 : Record 5157897;VendorEntry@5157803 : Record 25);
+    BEGIN
+      VendorEntry.CALCFIELDS("OPP Entry Comment");
+      PaymentLine."Entry Comment" := VendorEntry."OPP Entry Comment";
+    END;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"OPP Bal. Ack. Shipping Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustBalAckShipType@5157805(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Bal. Ack. Shipping Type" <> Rec."OPP Bal. Ack. Shipping Type"::Email THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,11);
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"OPP Bal. Ack. Shipping Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendBalAckShipType@5157813(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Bal. Ack. Shipping Type" <> Rec."OPP Bal. Ack. Shipping Type"::Email THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,12);
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@5157910();
+    VAR
+      MyNotifications@5157802 : Record 1518;
+      NotifNameBalanceAckSendSetup@5157804 : TextConst 'DEU=OPplus Saldenbestätigungsversand;ENU=OPplus Balance Acknowledgement sending';
+      DescNotifBalanceAckSendSetup@5157803 : TextConst 'DEU=Einrichtung der Saldenbestätigungsversandoptionen;ENU=Setup of  Balance Acknowledgement Sending Options';
+    BEGIN
+      IF NOT OPPLicInfo.IsVaLLicensed THEN
+        EXIT;
+      MyNotifications.InsertDefault('7b8ee84e-0575-4e6b-ba12-1eb55c505d5a',NotifNameBalanceAckSendSetup,DescNotifBalanceAckSendSetup,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnShowListEmptyNotification,"",Skip,Skip)]
+    LOCAL PROCEDURE OnShowListEmptyNotification@5157894(RecordVariant@5157802 : Variant;VAR RecRef@5157803 : RecordRef;SetupOption@5157804 : Integer;VAR Handled@5157807 : Boolean);
+    VAR
+      MyNotif@5157806 : Record 1518;
+      Notification@5157805 : Notification;
+      ButtonYesPleaseTxt@5157811 : TextConst 'DEU=Ja, bitte;ENU=Yes, please';
+      FieldRef@5157808 : FieldRef;
+      OPPViewsandListsSetup@5157809 : Record 5157863;
+      NotificationMessage@5157810 : Text;
+      OpenRemTermsCodeMsg@5157812 : TextConst 'DEU=Wenn Sie Saldenbestätigungen versenden wollen, müssen Sie die Felder %1, %2 und %3 einrichten. Möchten Sie die Einrichtung durchführen?;ENU=If you want to send balance acknowledgment via email, you have to setup the fields %1, %2 and %3. Would you like to open the setup?';
+    BEGIN
+      // 0 = Basis
+      // 1 = Payment
+      // 2 = Analysis
+      // 3 = Fixed Assets
+      // 4 = Installment
+      // 5 = Schema Orderer
+      // 6 = Schema Transaction
+      // 7 = Release User
+      // 8 = User Role
+      // 9 = Send Payment Advice Customer
+      // 10 = Send Payment Advice Vendor
+      // 11 = Send Bal. Ack. Shipping Type Cust.
+      // 12 = Send Bal. Ack. Shipping Type Vend.
+
+      IF NOT (SetupOption IN [11,12]) THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsVaLLicensed THEN
+        EXIT;
+
+      IF (SetupOption = 11) OR (SetupOption = 12) THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('7b8ee84e-0575-4e6b-ba12-1eb55c505d5a',RecRef) THEN BEGIN
+          IF NOT OPPViewsandListsSetup.GET THEN
+            EXIT;
+          IF SetupOption =11 THEN BEGIN
+            IF (OPPViewsandListsSetup."Email Sender Name" <> '') AND (OPPViewsandListsSetup."Email Sender" <> '') AND (OPPViewsandListsSetup."Rem. Terms Code Bal. Ack.Cust." <> '') THEN
+              EXIT;
+            NotificationMessage := STRSUBSTNO(OpenRemTermsCodeMsg,
+                                              OPPViewsandListsSetup.FIELDCAPTION("Email Sender"),
+                                              OPPViewsandListsSetup.FIELDCAPTION("Email Sender Name"),
+                                              OPPViewsandListsSetup.FIELDCAPTION("Rem. Terms Code Bal. Ack.Cust."));
+          END ELSE BEGIN
+            IF (OPPViewsandListsSetup."Email Sender Name" <> '') AND (OPPViewsandListsSetup."Email Sender" <> '') AND (OPPViewsandListsSetup."Rem. Terms Code Bal. Ack.Vend." <> '') THEN
+              EXIT;
+            NotificationMessage := STRSUBSTNO(OpenRemTermsCodeMsg,
+                                              OPPViewsandListsSetup.FIELDCAPTION("Email Sender"),
+                                              OPPViewsandListsSetup.FIELDCAPTION("Email Sender Name"),
+                                              OPPViewsandListsSetup.FIELDCAPTION("Rem. Terms Code Bal. Ack.Vend."));
+          END;
+          Notification.ID('7b8ee84e-0575-4e6b-ba12-1eb55c505d5a');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE := NotificationMessage;
+          Notification.ADDACTION(ButtonYesPleaseTxt,CODEUNIT::"OPP Views and Lists Tools",'OpenViewsandListsSetup');
+          Notification.SEND;
+        END;
+      END;
+      Handled := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.07.16   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

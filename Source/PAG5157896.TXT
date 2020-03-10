@@ -1,0 +1,1361 @@
+﻿OBJECT Page 5157896 OPP Pmt. Proposal Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagskarte;
+               ENU=Pmt. Proposal Card];
+    InsertAllowed=No;
+    SourceTable=Table5157896;
+    DataCaptionExpr=PmtInfo;
+    SourceTableView=SORTING(Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line);
+    PageType=Document;
+    AutoSplitKey=Yes;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             AccountTypeEditable := TRUE;
+             ReasonRow1Editable := TRUE;
+             MandateDateEditable := TRUE;
+             MandateIDEditable := TRUE;
+             BankAccountOwnerEditable := TRUE;
+             BankCountryRegionCodeEditable := TRUE;
+             BankIBANCodeEditable := TRUE;
+             BankBICCodeEditable := TRUE;
+             BankAccountNoEditable := TRUE;
+             BankBranchNoEditable := TRUE;
+             BankNameEditable := TRUE;
+             CityEditable := TRUE;
+             CountryRegionCodeEditable := TRUE;
+             PostCodeEditable := TRUE;
+             Address2Editable := TRUE;
+             AddressEditable := TRUE;
+             Name2Editable := TRUE;
+             NameEditable := TRUE;
+             ReasonRow14Visible := TRUE;
+             ReasonRow13Visible := TRUE;
+             ReasonRow12Visible := TRUE;
+             ReasonRow11Visible := TRUE;
+             ReasonRow10Visible := TRUE;
+             ReasonRow9Visible := TRUE;
+             ReasonRow8Visible := TRUE;
+             ReasonRow7Visible := TRUE;
+             ReasonRow6Visible := TRUE;
+             ReasonRow5Visible := TRUE;
+             ChargesEnabled := TRUE;
+             MandateStatusEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF PaymentProposal.GET("Gen. Journal Template","Gen. Journal Batch") THEN;
+                 Closed := PaymentProposal.Status >= PaymentProposal.Status::"Payment Done";
+                 CurrPage.EDITABLE(NOT Closed);
+                 OPPSetValues(Rec);
+                 SetEditable;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GetAdviceInfoFields;
+                       MyOnAfterGetCurrRecord;
+                     END;
+
+    OnNewRecord=BEGIN
+                  "Account Type" := xRec."Account Type";
+                  MyOnAfterGetCurrRecord;
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           MyOnAfterGetCurrRecord;
+                           MergePmtPropHeadEditable := FALSE;
+                           PmtProp.GET("Gen. Journal Template","Gen. Journal Batch");
+                           IF PmtProp.Status IN [PmtProp.Status::Open,PmtProp.Status::Released] THEN
+                             MergePmtPropHeadEditable := TRUE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157846 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157848 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zahlungen;
+                                 ENU=&Payments] }
+      { 5157893 ;2   ;Action    ;
+                      Name=NewPayment;
+                      ShortCutKey=Ctrl+N;
+                      CaptionML=[DEU=Neue Zahlung;
+                                 ENU=New Payment];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      OnAction=BEGIN
+                                 IF Closed THEN
+                                   ERROR(Text001,PaymentProposal.FIELDCAPTION(Status),PaymentProposal.Status);
+
+                                 PaymentHead2.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PaymentHead2.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 IF PaymentHead2.FINDLAST THEN BEGIN
+                                   PaymentHead.INIT;
+                                   PaymentHead."Gen. Journal Template" := PaymentHead2."Gen. Journal Template";
+                                   PaymentHead."Gen. Journal Batch" := PaymentHead2."Gen. Journal Batch";
+                                   PaymentHead."Gen. Journal Line" := PaymentHead2."Gen. Journal Line" + 10000;
+                                   PaymentHead."Bal. Account Type" := xRec."Bal. Account Type";
+                                   PaymentHead."Account Type" := xRec."Account Type";
+                                   PaymentHead."Posting Date" := PaymentProposal."Posting Date";
+                                   PaymentHead.INSERT;
+                                   Rec := PaymentHead;
+
+                                 END;
+
+                                 SETRANGE("Payment Type Code");
+                               END;
+                                }
+      { 5157849 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=ReviewWorksheet;
+                      OnAction=VAR
+                                 LookUp@5157802 : Page 5157895;
+                               BEGIN
+                                 PaymentHead := Rec;
+                                 PaymentHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PaymentHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 LookUp.SETTABLEVIEW(PaymentHead);
+                                 LookUp.SETRECORD(PaymentHead);
+                                 LookUp.LOOKUPMODE(TRUE);
+                                 IF LookUp.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   LookUp.GETRECORD(PaymentHead);
+                                   Rec := PaymentHead;
+                                 END;
+                                 CLEAR(LookUp);
+                               END;
+                                }
+      { 5157844 ;2   ;Action    ;
+                      CaptionML=[DEU=ZV-Köpfe zusammenfassen;
+                                 ENU=Merge Pmt. Proposal Heads];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=MergePmtPropHeadEditable;
+                      Image=BlanketOrder;
+                      OnAction=BEGIN
+                                 OPPPmtExpTools.MergePmtPropHead(Rec);
+                               END;
+                                }
+      { 5157818 ;2   ;Separator  }
+      { 5157845 ;2   ;Action    ;
+                      Name=SendAdvice;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Avis Senden;
+                                 ENU=Send Advice];
+                      ToolTipML=[DEU=Sie können über diese Funktion die Aviserzeugung und den Versand starten. Das Fenster "Beleg senden an" wird zuerst geöffnet, damit Sie ein Sendeprofil bestätigen oder auswählen können.;
+                                 ENU=You can use this function to start the generation of the notification and the dispatch of the advice. The Send document to window opens first so you can confirm or select a sending profile.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PmtPropHead@5157802 : Record 5157896;
+                                 OPPPmtSendingTools@5157803 : Codeunit 5157912;
+                               BEGIN
+                                 PmtPropHead := Rec;
+                                 CurrPage.SETSELECTIONFILTER(PmtPropHead);
+                                 OPPPmtSendingTools.SendRecords(PmtPropHead,FALSE);
+                               END;
+                                }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=&Avis drucken;
+                                 ENU=Print &Advice];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=PrepaymentPostPrint;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PaymentProposal2@5157802 : Record 5157895;
+                                 PaymentHead3@5157803 : Record 5157896;
+                                 PaymentAvis@5157804 : Report 5157893;
+                                 OPplusPaymSetup@5157806 : Record 5157892;
+                               BEGIN
+                                 OPplusPaymSetup.GET;
+                                 IF OPplusPaymSetup."Payment Avis Report ID" <> 0 THEN BEGIN
+                                   PaymentHead3.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                   PaymentHead3.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                   PaymentHead3.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                   PaymentHead3.SETRANGE("Account No.","Account No.");
+                                   REPORT.RUNMODAL(OPplusPaymSetup."Payment Avis Report ID",TRUE,FALSE,PaymentHead3);
+                                 END ELSE BEGIN
+                                   PaymentProposal2.SETRANGE("Journal Template Name","Gen. Journal Template");
+                                   PaymentProposal2.SETRANGE("Journal Batch Name","Gen. Journal Batch");
+                                   PaymentHead3.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                   PaymentHead3.SETRANGE("Account No.","Account No.");
+                                   PaymentAvis.SETTABLEVIEW(PaymentProposal2);
+                                   PaymentAvis.SETTABLEVIEW(PaymentHead3);
+                                   PaymentAvis.RUNMODAL;
+                                   CLEAR(PaymentAvis);
+                                 END;
+                               END;
+                                }
+      { 5157938 ;2   ;Separator  }
+      { 5157939 ;2   ;Action    ;
+                      Name=DTAZV_ShowDetails;
+                      CaptionML=[DEU=AZV Details;
+                                 ENU=AZV Details];
+                      ApplicationArea=#All;
+                      Visible=AZVVisible;
+                      Image=PreviewChecks;
+                      OnAction=BEGIN
+                                 // gbedv AZV -------------------------------------------------- BEGIN
+                                 IF NOT ("Payment Type Code" IN [OPPClearingAZVDE.GetAZV,OPPClearingAZVDE.GetAZVEUR]) THEN
+                                   EXIT
+                                 ELSE
+                                   EditAZVAddInfo;
+                                 // gbedv AZV -------------------------------------------------- END
+                               END;
+                                }
+      { 5157947 ;2   ;Separator  }
+      { 5157948 ;2   ;Action    ;
+                      Name=CH_Reference;
+                      CaptionML=[DEU=Referenz;
+                                 ENU=Reference];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=ReferenceEnabled;
+                      Image=Allocations;
+                      OnAction=VAR
+                                 IsHandled@5157804 : Boolean;
+                               BEGIN
+                                 // gbedv CH -------------------------------------------------- BEGIN
+                                 IsHandled := FALSE;
+                                 OnShowCH_Reference(Rec,IsHandled);
+                                 IF IsHandled THEN
+                                   CurrPage.UPDATE(FALSE);
+                                 // gbedv CH -------------------------------------------------- END
+                               END;
+                                }
+      { 5157886 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      ActionContainerType=ActionItems }
+      { 5157880 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 IF "Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157860 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CustomerLedger;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 IF "Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Entries",GenJnlLIne);
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankk&onten;
+                                 ENU=Bank Accounts];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPPmtExpTools.OpenBankAccFromProposal(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157850;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157852;2;Field     ;
+                CaptionML=[DEU=Konto;
+                           ENU=Account];
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Kontoart (Debitor/Kreditor) des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden. sind.;
+                           ENU=This field contains the account type (customer/vendor) of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Importance=Promoted;
+                Editable="AccountTypeEditable" }
+
+    { 5157851;2;Field     ;
+                Lookup=Yes;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Kontonummer des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the account number of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                NotBlank=Yes;
+                SourceExpr="Account No.";
+                Importance=Promoted;
+                OnValidate=VAR
+                             PmtHead@5157802 : Record 5157896;
+                             PmtLine@5157803 : Record 5157897;
+                             LastLineNo@5157804 : Integer;
+                           BEGIN
+                             PmtHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                             PmtHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                             IF PmtHead.FINDLAST THEN
+                               LastLineNo := PmtHead."Gen. Journal Line";
+                             IF OPPTriggerMgt.AutomaticEntrySuggestionPmt(Rec,xRec,1) THEN BEGIN
+                               IF PmtHead.FINDLAST THEN;
+                               IF PmtHead."Gen. Journal Line" >= LastLineNo THEN BEGIN
+                                 PmtLine.RESET;
+                                 PmtLine.SETRANGE("Journal Template Name","Gen. Journal Template");
+                                 PmtLine.SETRANGE("Journal Batch Name","Gen. Journal Batch");
+                                 PmtLine.SETRANGE("Journal Line No.","Gen. Journal Line");
+                                 IF NOT PmtLine.ISEMPTY THEN
+                                   PmtLine.DELETEALL;
+                               END;
+                               IF PmtHead."Gen. Journal Line" > LastLineNo THEN BEGIN
+                                 GET("Gen. Journal Template","Gen. Journal Batch","Gen. Journal Line");
+                                 DELETE;
+                                 FINDLAST;
+                               END;
+                             END;
+                             AccountNoOnAfterValidate;
+                           END;
+                            }
+
+    { 5157806;2;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Namen des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the name of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Importance=Promoted;
+                Editable=NameEditable }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Namensergänzung des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the additional name of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Name 2";
+                Importance=Additional;
+                Editable="Name2Editable" }
+
+    { 5157858;2;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Adresse des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the address of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                Importance=Additional;
+                Editable=AddressEditable }
+
+    { 5157859;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Adressergänzung des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the additional address of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Address 2";
+                Importance=Additional;
+                Editable="Address2Editable" }
+
+    { 5157856;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Postleitzahl des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann nicht manuell geändert werden.;
+                           ENU=This field contains the post code of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                Importance=Additional;
+                Editable="PostCodeEditable" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Ort des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the city of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr=City;
+                Importance=Additional;
+                Editable=CityEditable }
+
+    { 5157891;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Länder-/Regionscode des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the country/region code of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code";
+                Importance=Additional;
+                Editable="CountryRegionCodeEditable" }
+
+    { 5157896;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Inhalt des Feldes Unsere Kontonr. des Kreditoren angezeigt.;
+                           ENU=This field shows the content of the vendor?s "Our Account No." field.];
+                ApplicationArea=#All;
+                SourceExpr="Our Account No.";
+                Importance=Additional }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Zahlungsbedingungscode des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und kann nicht manuell geändert werden.;
+                           ENU=This field contains the payment terms code of the payer or payee. It is filled by the Create Pmt. Proposal batch job and cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Code";
+                Importance=Additional }
+
+    { 5157819;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Zahlungsbetrag für diesen Zahlungspflichtigen bzw. Zahlungsempfänger. Das Feld wird von der Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und beim Bearbeiten des Zahlungsvorschlages durch Änderungen an den einzelnen Vorschlagsposten automatisch aktualisiert. Es kann nicht manuell geändert werden.;
+                           ENU=This field contains the payment amount for this payer or payee. It is filled by the Create Pmt. Proposal batch job and is automatically updated for individual payment entries when processing the payment proposal. This field cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Amount";
+                Importance=Promoted }
+
+    { 5157942;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Währungscode der Zahlung angezeigt.;
+                           ENU=This field shows the currency code of the payment.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Currency Code";
+                Enabled=PmtCurrCodeEditable;
+                Editable=PmtCurrCodeEditable }
+
+    { 5157941;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der aktuelle Zahlungsbetrag in Mandantenwährung angezeigt.;
+                           ENU=This field shows the current payment amount in local currency.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Amount (LCY)" }
+
+    { 5157905;2;Field     ;
+                ToolTipML=DEU=Hier wird die aktuelle Handelsart für diese Zahlung angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Trading Type" }
+
+    { 5157906;2;Field     ;
+                ToolTipML=DEU=Hie wird die aktuelle Leistungsnummer für die Zahlung angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Service No." }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die beim Zahlungspflichtigen bzw. Zahlungsempfänger hinterlegte Zahlungsform. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden.;
+                           ENU=This field contains the payment method specified for the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Orig. Payment Method";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die zu verwendende Zahlungsform für diese Zahlung. Das Feld wird von der Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. Die neue Zahlungsart in den Feldern Fester Währungscode und Währung trennen identische Werte die die alte Zahlungsart hat.;
+                           ENU=This field contains the payment method to be used for this payment. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal. The new payment type in the Fix Currency Code and Currency fields separate identical values which the former payment type has.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             PaymentTypeCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Remittance Inform. Ref. Type";
+                Editable=ESRIDEnabled }
+
+    { 5157884;2;Field     ;
+                ToolTipML=[DEU=Dies Feld wird anhand der DTAZV Einrichtung vorbelegt und kann an dieser Stelle manuell geändert werden. Stelle manuell geändert werden.;
+                           ENU=This field is preset by the DTAZV setup and be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr=Charges;
+                Importance=Promoted;
+                Enabled=ChargesEnabled }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. In dieses Feld können Sie einen Haken setzen, wenn der Zahlungspflichtige bzw. Zahlungsempfänger für diese Zahlung ein Avis bekommen soll. Selektion der Avise und bei der Erstellung des Verwendungszweckes aus. Sie können für jeden Kopf û unabhängig von diesem Feld û ein Avis drucken.;
+                           ENU=This field is filled by the Create Pmt. Proposal batch job. It can be changed manually when processing the payment proposal. Place a check mark in this field if you want that the payer or payee receives a payment advice for this payment. You can print a payment advice for each header, irrespective of the selected setting of this field.];
+                ApplicationArea=#All;
+                SourceExpr="Print Payment Advice";
+                OnValidate=BEGIN
+                             PaymentStatementOnAfterValidate;
+                           END;
+                            }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Das System prüft pro Zahlungsvorschlagszeile automatisch ob alle Voraussetzungen für die aktuelle Zahlungsart erfüllt sind. Treten Fehler auf, werden diese in der Tabelle Zahlungsvorschlagsfehler protokolliert. Sie können die der Zahlungsvorschlagszeile zugrunde liegenden Fehlertexte Einsehen, indem Sie auf den AssistButton rechts im Feld klicken.;
+                           ENU=The system automatically checks for each payment proposal line if all prerequisites are filled for the current payment tpye. Any errors which may appear are logged in the Payment Proposal Error table. To see the underlying error types of a payment proposal line, click the AssistButton to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld werden Warnhinweise angezeigt, wie z.B. dass mehrere Bankkonten vorhanden sind. Ein Warnhinweis führt nicht zum Abbruch des Erstellens der Zahlungsdatei.;
+                           ENU=This field is used to show warning messages if e. g. several bank accounts exist. In case of a warning, the creation process of the payment file will not be stopped.];
+                ApplicationArea=#All;
+                SourceExpr=WarningText;
+                Editable=False }
+
+    { 5157853;1;Part      ;
+                Name=LineDetails;
+                ApplicationArea=#All;
+                SubPageLink=Journal Template Name=FIELD(Gen. Journal Template),
+                            Journal Batch Name=FIELD(Gen. Journal Batch),
+                            Journal Line No.=FIELD(Gen. Journal Line);
+                PagePartID=Page5157897 }
+
+    { 5157926;1;Group     ;
+                CaptionML=[DEU=Bank;
+                           ENU=Bank Account] }
+
+    { 5157925;2;Group     ;
+                CaptionML=[DEU=Bankinformationen;
+                           ENU=Bank Information];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157924;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157923;3;Group     ;
+                GroupType=Group }
+
+    { 5157922;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Bankcode unter dem die Bank des Zahlungspflichtigen bzw. Zahlungsempfängers gespeichert ist. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Bei der Bearbeitung des Zahlungsvorschlages kann mit Hilfe des AssistButtons eine Liste der für diesen Zahlungspflichtigen bzw. Zahlungsempfänger gespeicherten Banken angezeigt werden. Daraus kann eine andere als die vorgeschlagene Bank gewählt werden. Dabei werden alle bankrelevanten Felder mit den Daten der ausgewählten Bank aktualisiert. Ist die gewünschte Bank nicht gespeichert, können die bankrelevanten Felder auch komplett manuell gefüllt werden.;
+                           ENU=This field contains the bank code of the payer or payee. It is filled by the Create Pmt. Proposal batch job. When processing the payment proposal, you can open a list of banks which are available for this payer or payee by clicking the AssistButton. Here you select another bank to override the value suggested by the system. If you choose another bank, all bank relevant fields will be updated by using the data of the selected bank. If the desired bank is not available in the list, you can manually enter the respective data directly into the bank relevant fields.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Code";
+                ColumnSpan=1;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 5157921;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Banknamen des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. aktiv ist.;
+                           ENU=This field contains the bank name of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Name";
+                Importance=Promoted;
+                Editable="BankNameEditable";
+                ColumnSpan=3 }
+
+    { 5157920;3;Group     ;
+                GroupType=Group }
+
+    { 5157919;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den BIC/SWIFT Code des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. aktiv ist.;
+                           ENU=This field contains the BIC/SWIFT code of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Bank BIC Code";
+                Importance=Promoted;
+                Editable="BankBICCodeEditable" }
+
+    { 5157918;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die IBAN des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. aktiv ist.;
+                           ENU=This field contains the IBAN of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Bank IBAN Code";
+                Importance=Promoted;
+                Editable="BankIBANCodeEditable" }
+
+    { 5157917;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Bankleitzahl des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. aktiv ist.;
+                           ENU=This field contains the bank branch code of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch No.";
+                Importance=Promoted;
+                Editable="BankBranchNoEditable" }
+
+    { 5157916;4;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Bankkontonummer des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. aktiv ist.;
+                           ENU=This field contains the bank account number of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No.";
+                Importance=Promoted;
+                Editable="BankAccountNoEditable" }
+
+    { 5157915;3;Group     ;
+                GroupType=Group }
+
+    { 5157857;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Name 2";
+                Importance=Additional }
+
+    { 5157927;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Address";
+                Importance=Additional }
+
+    { 5157928;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Address 2";
+                Importance=Additional }
+
+    { 5157929;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank City";
+                Importance=Additional }
+
+    { 5157930;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Post Code";
+                Importance=Additional }
+
+    { 5157914;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Länder-/Regionscode der Debitoren/Kreditoren Bank angezeigt.;
+                           ENU=This field shows the country/region code of the customer/vendor bank.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Country/Region Code";
+                Importance=Additional;
+                Editable=BankCountryRegionCodeEditable }
+
+    { 5157913;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Feldinhalt des Feldes Abweichender Kontoinhaber der Debitoren/Kreditoren Bank angezeigt.;
+                           ENU=This field shows the content of the "Alternative Account Owner" field of the customer/vendor bank.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Account Owner";
+                Importance=Additional;
+                Editable="BankAccountOwnerEditable";
+                ColumnSpan=3 }
+
+    { 5157912;2;Group     ;
+                CaptionML=[DEU=Allgemeine Informationen;
+                           ENU=General Information];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157911;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Routing No.";
+                Importance=Additional }
+
+    { 5157910;2;Field     ;
+                Name=PaymentTypeCode;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die zu verwendende Zahlungsform für diese Zahlung. Das Feld wird von der Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden. Die neue Zahlungsart in den Feldern Fester Währungscode und Währung trennen identische Werte die die alte Zahlungsart hat.;
+                           ENU=This field contains the payment method to be used for this payment. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal. The new payment type in the Fix Currency Code and Currency fields separate identical values which the former payment type has.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             PaymentTypeCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 5157909;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, ob es sich bei diesem Zahlungsvorschlagskopf um eine Einzelzahlung handelt. Der Feldinhalt kann von Ihnen nicht manuell geändert werden.;
+                           ENU=This field shows if it is a single payment in this payment proposal header. The content of this field cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Single Payment";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157908;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Transit No.";
+                Importance=Additional }
+
+    { 5157907;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="ISO Pmt. Transaction SvcLvl";
+                Importance=Additional }
+
+    { 5157904;2;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157903;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Mandatsreferenz aus dem Debitoren-/Kreditoren- Bankkonto angezeigt. Das Feld kann hier nicht editiert werden.;
+                           ENU=This field shows the mandate ID from the customer/vendor bank account. It cannot be edited.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                Importance=Additional;
+                Editable="MandateIDEditable" }
+
+    { 5157902;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird das Mandatsdatum aus dem Debitoren-/Kreditoren- Bankkonto angezeigt. Das Feld kann hier nicht editiert werden.;
+                           ENU=This field shows the mandate date from the customer/vendor bank account. It cannot be edited.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Date";
+                Importance=Additional;
+                Editable="MandateDateEditable" }
+
+    { 5157901;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, welchen Status das Mandat gerade hat. Folgende Optionen stehen zur Verfügung: Erstmalig (wenn das Mandat das erste Mal benutzt wird), wiederkehrend (wenn das Mandat derzeit wiederkehrend genutzt wird), letztmalig (wenn das Mandat das letzte Mal genutzt werden soll).;
+                           ENU=This field shows the current status of the mandate. The following options are available: First (if the mandate is used for the first time), Recurring (if the mandate is currently used for repeated times), Final (if the mandate is to be used for the last time).];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Status";
+                Importance=Additional;
+                Editable=MandateStatusEditable;
+                OnValidate=BEGIN
+                             SetEditable;
+                           END;
+                            }
+
+    { 5157900;2;Field     ;
+                ToolTipML=[DEU=Hier werden die SEPA Fälligkeitstage angezeigt, die sich aus dem jeweiligen Mandat ergeben.;
+                           ENU=This field shows the SEPA due days which result from the respective mandate.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Due Days";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157899;2;Field     ;
+                Name=Errortext1;
+                ToolTipML=[DEU=Das System prüft pro Zahlungsvorschlagszeile automatisch ob alle Voraussetzungen für die aktuelle Zahlungsart erfüllt sind. Treten Fehler auf, werden diese in der Tabelle Zahlungsvorschlagsfehler protokolliert. Sie können die der Zahlungsvorschlagszeile zugrunde liegenden Fehlertexte Einsehen, indem Sie auf den AssistButton rechts im Feld klicken.;
+                           ENU=The system automatically checks for each payment proposal line if all prerequisites are filled for the current payment tpye. Any errors which may appear are logged in the Payment Proposal Error table. To see the underlying error types of a payment proposal line, click the AssistButton to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157898;1;Group     ;
+                CaptionML=[DEU=Verwendungszwecke;
+                           ENU=References] }
+
+    { 5157897;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                Importance=Promoted;
+                Visible=NOT IsStandingOrders;
+                Editable="ReasonRow1Editable" }
+
+    { 5157932;2;Field     ;
+                Name=ReasonRow1StandingOrder;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                Importance=Promoted;
+                Visible=IsStandingOrders;
+                Editable="ReasonRow1Editable";
+                OnAssistEdit=BEGIN
+                               ShowStandingOrderText;
+                             END;
+                              }
+
+    { 5157895;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2";
+                Importance=Promoted }
+
+    { 5157894;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 3";
+                Importance=Promoted }
+
+    { 5157892;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 4";
+                Importance=Promoted }
+
+    { 5157890;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 5";
+                Importance=Additional;
+                Visible="ReasonRow5Visible" }
+
+    { 5157889;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 6";
+                Importance=Additional;
+                Visible="ReasonRow6Visible" }
+
+    { 5157888;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 7";
+                Importance=Additional;
+                Visible="ReasonRow7Visible" }
+
+    { 5157887;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 8";
+                Importance=Additional;
+                Visible="ReasonRow8Visible" }
+
+    { 5157885;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 9";
+                Importance=Additional;
+                Visible="ReasonRow9Visible" }
+
+    { 5157883;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 10";
+                Importance=Additional;
+                Visible="ReasonRow10Visible" }
+
+    { 5157882;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 11";
+                Importance=Additional;
+                Visible="ReasonRow11Visible" }
+
+    { 5157881;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 12";
+                Importance=Additional;
+                Visible="ReasonRow12Visible" }
+
+    { 5157879;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 13";
+                Importance=Additional;
+                Visible="ReasonRow13Visible" }
+
+    { 5157878;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld können Sie Informationen zum Verwendungszweck der Zahlung eingeben. Der Inhalt wird durch die Anwendung anhand der Einstellung in der Zahlungsverkehr Einrichtung automatisch vorbelegt. Sie können jedoch Änderungen daran vornehmen. Sie können bis zu 27 Zeichen eingeben. Insgesamt können bis zu 14 Verwendungszwecke eingegeben werden.;
+                           ENU=This field is used to enter the payment?s purpose data. The content of this field is automatically filled by the system based on the settings specified in the Payments Setup. However, you can change this field manually. You can enter up to 27 characters and a maximum of 14 purposes.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 14";
+                Importance=Additional;
+                Visible="ReasonRow14Visible" }
+
+    { 5157877;1;Group     ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 5157876;2;Field     ;
+                ExtendedDatatype=Phone No.;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Telefonnummer des Debitoren/Kreditoren angezeigt.;
+                           ENU=This field shows the phone number of the customer/vendor.];
+                ApplicationArea=#All;
+                SourceExpr="Phone No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157875;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Faxnummer des Debitoren/Kreditoren angezeigt.;
+                           ENU=This field shows the fax number of the customer/vendor.];
+                ApplicationArea=#All;
+                SourceExpr="Fax No.";
+                Editable=FALSE }
+
+    { 5157874;2;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Email Adresse des Zahlungspflichtigen bzw. Zahlungsempfängers. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt. Es kann bei der Bearbeitung des Zahlungsvorschlages manuell geändert werden.;
+                           ENU=This field contains the email address of the payer or payee. It is filled by the Create Pmt. Proposal batch job and can be changed manually when processing the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157873;2;Field     ;
+                ExtendedDatatype=URL;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Homepage des Debitoren/Kreditoren angezeigt.;
+                           ENU=This field shows the homepage of the customer/vendor.];
+                ApplicationArea=#All;
+                SourceExpr="Home Page";
+                Editable=FALSE }
+
+    { 5157847;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Advice Shipping Type";
+                Importance=Additional }
+
+    { 5157854;2;Field     ;
+                CaptionML=[DEU=Avisversand E-Mail Adresse;
+                           ENU=Advice Email Address];
+                ApplicationArea=#All;
+                SourceExpr=AdviceEmailAddress;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157855;2;Field     ;
+                CaptionML=[DEU=Avisversand E-Mail Kontakt;
+                           ENU=Advice Email Contact];
+                ApplicationArea=#All;
+                SourceExpr=AdviceEmailContact;
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157872;1;Group     ;
+                CaptionML=[DEU=Auftraggeber;
+                           ENU=Orderer] }
+
+    { 5157871;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157870;3;Group     ;
+                GroupType=Group }
+
+    { 5157869;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Gegenkontonummer angezeigt (entspricht dem Auftraggeber Bankkonto). Das Gegenkonto kann nur in der Maske Übersicht pro Bank geändert werden.;
+                           ENU=This field shows the balancing account (corresponds to the orderer bank account). The balancing account can only be changed in the List window for each bank.];
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE;
+                ColumnSpan=2 }
+
+    { 5157868;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Auftraggeber Bankname angezeigt.;
+                           ENU=This field shows the orderer bank name.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank Name";
+                Importance=Promoted;
+                ColumnSpan=2 }
+
+    { 5157867;3;Group     ;
+                GroupType=Group }
+
+    { 5157866;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der BIC-Code der Auftraggeber Bank angezeigt (SWIFT-Code).;
+                           ENU=This field shows the BIC code of the orderer bank (SWIFT code).];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank BIC Code";
+                Importance=Promoted }
+
+    { 5157865;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die IBAN der Auftraggeber Bank angezeigt.;
+                           ENU=This field shows the IBAN of the orderer bank.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank IBAN Code";
+                Importance=Promoted }
+
+    { 5157864;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Bankleitzahl der Auftraggeber Bank angezeigt.;
+                           ENU=This field shows the bank branch code of the orderer bank.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank Branch No.";
+                Importance=Promoted }
+
+    { 5157863;4;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen die Bankkontonummer der Auftraggeber Bank angezeigt.;
+                           ENU=This field shows the bank account number of the orderer bank.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank Account No.";
+                Importance=Promoted }
+
+    { 5157862;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Länder-/Regionscode der Auftraggeber Bank angezeigt.;
+                           ENU=This field shows the country/region code of the orderer bank.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Country/Region Code" }
+
+    { 5157861;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Währungscode der Auftraggeber Bank angezeigt.;
+                           ENU=This field shows the currency code of the orderer bank.];
+                ApplicationArea=#All;
+                SourceExpr="Orderer Bank Currency Code" }
+
+    { 5157843;1;Group     ;
+                Name=Instructions;
+                CaptionML=[DEU=Zahlungsanweisungen;
+                           ENU=Instructions];
+                Visible=InstructionsVisible;
+                Enabled=InstructionsVisible;
+                Editable=InstructionsVisible }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Weisungsschlüssel 1 für die Zahlungsdatei.;
+                           ENU=This field contains the instruction code 1 for the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Instruction 1";
+                Importance=Promoted;
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157840;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Weisungsschlüssel 2 für die Zahlungsdatei.;
+                           ENU=This field contains the instruction code 2 for the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Instruction 2";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157839;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Weisungsschlüssel 3 für die Zahlungsdatei.;
+                           ENU=This field contains the instruction code 3 for the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Instruction 3";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Weisungsschlüssel 4 für die Zahlungsdatei.;
+                           ENU=This field contains the instruction code 4 for the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Instruction 4";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157837;2;Field     ;
+                Name=Errortext2;
+                ToolTipML=[DEU=Das System prüft pro Zahlungsvorschlagszeile automatisch ob alle Voraussetzungen für die aktuelle Zahlungsart erfüllt sind. Treten Fehler auf, werden diese in der Tabelle Zahlungsvorschlagsfehler protokolliert. Sie können die der Zahlungsvorschlagszeile zugrunde liegenden Fehlertexte Einsehen, indem Sie auf den AssistButton rechts im Feld klicken.;
+                           ENU=The system automatically checks for each payment proposal line if all prerequisites are filled for the current payment tpye. Any errors which may appear are logged in the Payment Proposal Error table. To see the underlying error types of a payment proposal line, click the AssistButton to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157836;2;Field     ;
+                ToolTipML=DEU=Der AZV Typ wird vom System vorbelegt und kann in bestimmten Fällen noch manuell geändert werden. Folgende AZV Typen stehen zur Verfügung: Allgemein, Standard-EU und EU-Eilüberweisung;
+                ApplicationArea=#All;
+                SourceExpr="Foreign Payment Type";
+                Importance=Promoted;
+                Visible=AZVVisible;
+                Enabled=AZVVisible;
+                OnValidate=BEGIN
+                             ForeignPaymentTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 5157835;2;Field     ;
+                ToolTipML=DEU=Dieses Feld beinhaltet Zusatzinformationen zum Weisungsschlüssel.;
+                ApplicationArea=#All;
+                SourceExpr="Instruction Info";
+                Visible=AZVVisible;
+                Enabled=AZVVisible }
+
+    { 5157833;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur bei dem Zahlungsart AZVEUR editierbar. Hier tragen Sie die Währung ein, in der Ihre Bank den von Ihnen angewiesenen Euro- Betrag an den Begünstigten bzw. Scheckempfänger zahlen soll.;
+                ApplicationArea=#All;
+                SourceExpr="Pay in Currency";
+                Visible=AZVVisible;
+                Enabled=AZVVisible }
+
+    { 5157828;2;Field     ;
+                Name=PaymentAmount;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Zahlungsbetrag für diesen Zahlungspflichtigen bzw. Zahlungsempfänger. Das Feld wird von der Stapelverarbeitung Zahlungsvorschlag erstellen gefüllt und beim Bearbeiten des Zahlungsvorschlages durch Änderungen an den einzelnen Vorschlagsposten automatisch aktualisiert. Es kann nicht manuell geändert werden.;
+                           ENU=This field contains the payment amount for this payer or payee. It is filled by the Create Pmt. Proposal batch job and is automatically updated for individual payment entries when processing the payment proposal. This field cannot be changed manually.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Amount" }
+
+    { 5157827;2;Field     ;
+                Name=PmtCurrencyCode;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Währungscode der Zahlung angezeigt.;
+                           ENU=This field shows the currency code of the payment.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Currency Code" }
+
+    { 5157824;2;Field     ;
+                Name=PmtAmountLCY;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der aktuelle Zahlungsbetrag in Mandantenwährung angezeigt.;
+                           ENU=This field shows the current payment amount in local currency.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Amount (LCY)" }
+
+    { 5157807;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157803;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157804;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProposal@5157803 : Record 5157895;
+      PaymentHead@5157830 : Record 5157896;
+      PaymentHead2@5157807 : Record 5157896;
+      PaymentMethod@5157802 : Record 289;
+      PaymentType@5157810 : Record 5157893;
+      BundesbankReport@5157819 : Record 5157903;
+      OPPPmtExpTools@5157806 : Codeunit 5157892;
+      Closed@5157804 : Boolean;
+      Text001@5157809 : TextConst 'DEU=%1 darf nicht %2 sein.;ENU=%1 must not be %2.';
+      OPPClearingAZVDE@5157818 : Codeunit 5157894;
+      Text002@5157816 : TextConst 'DEU=Es sind bereits Meldesätze vorhanden.;ENU=Bundesbank Reports already created.';
+      Text003@5157815 : TextConst 'DEU=Meldesätze wirklich löschen?;ENU=Do you really want to delete the Bundesbank reports?';
+      Text004@5157814 : TextConst 'DEU=Es sind keine Meldesätze vorhanden.;ENU=No Bundesbank Reports for this payment found.';
+      AZVVisible@5157827 : Boolean INDATASET;
+      ReasonRow2Visible@5157813 : Boolean INDATASET;
+      ReasonRow3Visible@5157812 : Boolean INDATASET;
+      ReasonRow4Visible@5157811 : Boolean INDATASET;
+      ReasonRow5Visible@5157840 : Boolean INDATASET;
+      ReasonRow6Visible@5157839 : Boolean INDATASET;
+      ReasonRow7Visible@5157838 : Boolean INDATASET;
+      ReasonRow8Visible@5157837 : Boolean INDATASET;
+      ReasonRow9Visible@5157836 : Boolean INDATASET;
+      ReasonRow10Visible@5157835 : Boolean INDATASET;
+      ReasonRow11Visible@5157834 : Boolean INDATASET;
+      ReasonRow12Visible@5157833 : Boolean INDATASET;
+      ReasonRow13Visible@5157832 : Boolean INDATASET;
+      ReasonRow14Visible@5157831 : Boolean INDATASET;
+      NameEditable@5157842 : Boolean INDATASET;
+      Name2Editable@5157841 : Boolean INDATASET;
+      AddressEditable@5157845 : Boolean INDATASET;
+      Address2Editable@5157844 : Boolean INDATASET;
+      PostCodeEditable@5157843 : Boolean INDATASET;
+      CountryRegionCodeEditable@5157847 : Boolean INDATASET;
+      CityEditable@5157858 : Boolean INDATASET;
+      BankNameEditable@5157857 : Boolean INDATASET;
+      BankBranchNoEditable@5157856 : Boolean INDATASET;
+      BankAccountNoEditable@5157855 : Boolean INDATASET;
+      BankBICCodeEditable@5157854 : Boolean INDATASET;
+      BankIBANCodeEditable@5157853 : Boolean INDATASET;
+      BankCountryRegionCodeEditable@5157852 : Boolean INDATASET;
+      BankAccountOwnerEditable@5157851 : Boolean INDATASET;
+      MandateIDEditable@5157850 : Boolean INDATASET;
+      MandateDateEditable@5157849 : Boolean INDATASET;
+      ReasonRow1Editable@5157848 : Boolean INDATASET;
+      AccountTypeEditable@5157846 : Boolean INDATASET;
+      ChargesEnabled@5157825 : Boolean INDATASET;
+      MandateStatusEditable@5157823 : Boolean INDATASET;
+      ESRIDEnabled@5157820 : Boolean INDATASET;
+      OPPTriggerMgt@5157824 : Codeunit 5158001;
+      InstructionsVisible@5157826 : Boolean INDATASET;
+      NoAccError@5157828 : TextConst 'DEU=Es ist kein Konto angegeben.;ENU=There''s no Account in this Payment Head.';
+      InstructionsEnabled@5157821 : Boolean;
+      ReferenceEnabled@5157829 : Boolean;
+      AdviceEmailAddress@5157859 : Text[80];
+      AdviceEmailContact@5157860 : Code[20];
+      OPPLicInfo@5157861 : Codeunit 5158000;
+      IsStandingOrders@5157862 : Boolean INDATASET;
+      PmtCurrCodeEditable@5157863 : Boolean INDATASET;
+      OPPPmtExpSetupInfo@5157864 : Codeunit 5157913;
+      MergePmtPropHeadEditable@5157896 : Boolean;
+      PmtProp@5157895 : Record 5157895;
+
+    LOCAL PROCEDURE SetEditable@5157802();
+    VAR
+      Editable@5157802 : Boolean;
+      PmtProposal@5157803 : Record 5157895;
+    BEGIN
+      IF PaymentMethod.Code <> "Orig. Payment Method" THEN
+        IF NOT PaymentMethod.GET("Orig. Payment Method") THEN
+          PaymentMethod.INIT;
+      Editable := PaymentMethod."OPP Single Payment" OR "Single Payment" OR ("Account Type" = "Account Type"::Employee);
+      IF "Payment Done" THEN
+        Editable := FALSE;
+
+      IF "Payment Type Code" <> '' THEN BEGIN
+        IF PaymentType.Code <> "Payment Type Code" THEN
+          PaymentType.GET("Payment Type Code");
+      END ELSE
+        PaymentType.INIT;
+
+      NameEditable := Editable;
+      Name2Editable := Editable;
+      AddressEditable := Editable;
+      Address2Editable := Editable;
+      PostCodeEditable := Editable;
+      CountryRegionCodeEditable := Editable;
+      CityEditable := Editable;
+      BankNameEditable := Editable;
+      BankBranchNoEditable := Editable;
+      BankAccountNoEditable := Editable;
+      BankBICCodeEditable := Editable;
+      BankIBANCodeEditable := Editable;
+      BankCountryRegionCodeEditable := Editable;
+      BankAccountOwnerEditable := Editable;
+      IF OPPPmtExpTools.IsSepaDDPmtType("Payment Type Code") THEN BEGIN
+        MandateIDEditable := TRUE;
+        MandateDateEditable := TRUE;
+        MandateStatusEditable := TRUE;
+      END ELSE BEGIN
+        MandateIDEditable := FALSE;
+        MandateDateEditable := FALSE;
+        MandateStatusEditable := FALSE;
+      END;
+      CALCFIELDS("Position Counter");
+      AccountTypeEditable := "Position Counter" = 0;
+
+      IF (OPPPmtExpTools.IsCheckPmtType("Payment Type Code")) OR (PaymentType."Purposes Lines" < 2) THEN
+        ReasonRow1Editable := FALSE
+      ELSE
+        ReasonRow1Editable := TRUE;
+
+      ReasonRow2Visible := PaymentType."Purposes Lines" > 1;
+      ReasonRow3Visible := PaymentType."Purposes Lines" > 2;
+      ReasonRow4Visible := PaymentType."Purposes Lines" > 3;
+      ReasonRow5Visible := PaymentType."Purposes Lines" > 4;
+      ReasonRow6Visible := PaymentType."Purposes Lines" > 5;
+      ReasonRow7Visible := PaymentType."Purposes Lines" > 6;
+      ReasonRow8Visible := PaymentType."Purposes Lines" > 7;
+      ReasonRow9Visible := PaymentType."Purposes Lines" > 8;
+      ReasonRow10Visible := PaymentType."Purposes Lines" > 9;
+      ReasonRow11Visible := PaymentType."Purposes Lines" > 10;
+      ReasonRow12Visible := PaymentType."Purposes Lines" > 11;
+      ReasonRow13Visible := PaymentType."Purposes Lines" > 12;
+      ReasonRow14Visible := PaymentType."Purposes Lines" > 13;
+
+      PmtCurrCodeEditable := FALSE;
+      IF NOT "Payment Done" THEN
+        PmtCurrCodeEditable := ("Pmt. Amount (LCY)" = 0) AND PaymentType."Separate Currency";
+
+      ChargesEnabled := PaymentType."Fees allowed" AND ("Payment Done" = FALSE);
+
+      InstructionsEnabled := PaymentType."Instruction Codes Evaluated";
+      InstructionsVisible := InstructionsEnabled;
+      MandateStatusEditable := FALSE;
+      IF PmtProposal.GET("Gen. Journal Template","Gen. Journal Batch") THEN;
+      IsStandingOrders := PmtProposal."Standing Order";
+
+      OnAfterSetEditable(Rec);
+    END;
+
+    LOCAL PROCEDURE EditAZVAddInfo@5157804();
+    VAR
+      IsHandled@5157805 : Boolean;
+    BEGIN
+      // gbedv AZV ------------------------------------------------- BEGIN
+      IsHandled := FALSE;
+      OnEditAZVAddInfo(Rec,IsHandled);
+      IF IsHandled THEN
+        CurrPage.UPDATE(FALSE);
+      // gbedv AZV ------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE AccountNoOnAfterValidate@5157808();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE PaymentTypeCodeOnAfterValidate@5157806();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PaymentStatementOnAfterValidate@5157809();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ForeignPaymentTypeOnAfterValidate@5157807();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE MyOnAfterGetCurrRecord@5157811();
+    BEGIN
+      xRec := Rec;
+      IF NOT Closed THEN
+        SetEditable;
+    END;
+
+    LOCAL PROCEDURE GetAdviceInfoFields@5157805();
+    VAR
+      Cust@5157802 : Record 18;
+      Vend@5157803 : Record 23;
+    BEGIN
+      AdviceEmailAddress := '';
+      AdviceEmailContact := '';
+      IF "Account No." <> '' THEN
+        CASE "Account Type" OF
+          "Account Type"::Customer:
+            BEGIN
+              Cust.GET("Account No.");
+              OPPTriggerMgt.GetCustEmailAddress("Account No.",OPPPmtExpSetupInfo.WhatIsAdviceReport,AdviceEmailAddress);
+              AdviceEmailContact := Cust."OPP Advice Shipping Address";
+            END;
+          "Account Type"::Vendor:
+            BEGIN
+              Vend.GET("Account No.");
+              OPPTriggerMgt.GetVendorEmailAddress("Account No.",OPPPmtExpSetupInfo.WhatIsAdviceReport,AdviceEmailAddress);
+              AdviceEmailContact := Vend."OPP Advice Shipping Address";
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157803();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157810(VAR PmtProposalHead@5157802 : Record 5157896);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterSetEditable@5157812(VAR PmtProposalHead@5157802 : Record 5157896);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEditAZVAddInfo@5157814(VAR PmtProposalHead@5157802 : Record 5157896;VAR IsHandled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnShowCH_Reference@5157813(VAR PmtProposalHead@5157802 : Record 5157896;VAR IsHandled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+
+      AZV  13.01.10   OPplus DTAZV
+      CH   08.08.09   OPplus Payment CH
+      NL   01.02.10   OPplus Payment NL
+      FR   11.05.11   OPplus Payment FR
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

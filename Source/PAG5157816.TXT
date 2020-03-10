@@ -1,0 +1,238 @@
+﻿OBJECT Page 5157816 OPP CSV Port List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CSV Ports;
+               ENU=CSV Ports];
+    ApplicationArea=#All;
+    SourceTable=Table5157805;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=OPP CSV Port Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,,Journale,Extras;
+                                ENU=New,Process,,Journals,Extras];
+    OnInit=BEGIN
+             DirectionVisible := TRUE;
+             TableCaptionVisible := TRUE;
+             IsBankImport := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 TableCaptionVisible := GETFILTER(BankImport) = '';
+                 DirectionVisible := TableCaptionVisible;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsBankImport := BankImport;
+                       NotBankImport := NOT IsBankImport;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157810 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157809 ;1   ;ActionGroup;
+                      CaptionML=[DEU=C&SV-Port;
+                                 ENU=C&SV Port] }
+      { 5157804 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Protokoll;
+                                 ENU=Register];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=NotBankImport;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Log@5157806 : Record 5157807;
+                                 LogPage@5157805 : Page 5157817;
+                               BEGIN
+                                 Log.RESET;
+                                 Log.SETRANGE("Port Code",Code);
+                                 IF Log.FINDLAST THEN;
+                                 LogPage.SETTABLEVIEW(Log);
+                                 LogPage.RUNMODAL;
+                                 CLEAR(LogPage);
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal;
+                                 ENU=Pmt. Import Register];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=IsBankImport;
+                      Image=PaymentJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Register@5157803 : Record 5157808;
+                                 RegisterPage@5157802 : Page 5157818;
+                               BEGIN
+                                 Register.RESET;
+                                 Register.SETRANGE("Port Code", Code);
+                                 IF Register.FINDLAST THEN;
+                                 RegisterPage.SETTABLEVIEW(Register);
+                                 RegisterPage.RUNMODAL;
+                                 CLEAR(RegisterPage);
+                               END;
+                                }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Kopie anlegen;
+                                 ENU=Copy];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Copy;
+                      OnAction=VAR
+                                 NewCode@5157802 : Code[20];
+                               BEGIN
+                                 NewCode := OPPCSVPortProcedures.CopyInterface(Rec);
+                                 IF NewCode <> '' THEN
+                                   IF Rec.GET(NewCode) THEN;
+                               END;
+                                }
+      { 5157812 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157811 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Import / Export;
+                                 ENU=Import / Export];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CASE Direction OF
+                                   Direction::Export: OPPCSVPortProcedures.Export(Code);
+                                   Direction::Import: OPPCSVPortProcedures.Import(Code,'',FALSE);
+                                 END;
+                               END;
+                                }
+      { 5157806 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV-Ports exportieren;
+                                 ENU=Export CSV Ports];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.CSVPortImpEx(Rec,'',TRUE);
+                               END;
+                                }
+      { 5157805 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV-Ports &importieren;
+                                 ENU=Import CSV Ports];
+                      ApplicationArea=#All;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 IF OPPCSVPortProcedures.CSVPortImpEx(Rec,'',FALSE) > 0 THEN
+                                   CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      CaptionML=[DEU=&Bankschnittstellen wiederherstellen;
+                                 ENU=Restore Standard &Bank Interfaces];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.RestoreStandardInterfaces(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157815;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157814;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält einen eindeutigen Code für den CSV-Port. Sie müssen im Feld ∙Code∙ stets eine Eingabe machen, bevor Sie die übrigen Felder im Fenster ∙CSV- Port∙ ausfüllen können.;
+                           ENU=This field contains an unique code for the CSV port. You need to specify the Code field before you can fill in the remaining fields of the CSV Port window.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Der Name der Grundtabelle wird von der Anwendung automatisch ausgefüllt.;
+                           ENU=The name of the basic table will be automatically filled by the application.];
+                ApplicationArea=#All;
+                SourceExpr="Table Caption";
+                Visible=TableCaptionVisible }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Wird im Feld "Bankimport" ein Haken gesetzt, wird die Schnittstelle an die Zahlungsimportdatei gebunden. Importierte Daten gehen immer in die Tabelle "Zahlungsposten". In diesem Fall müssen Sie beachten, dass mindestens die Spalten für die Felder "Bank-ID", "Konto-ID" und "Währungs-ID" definiert sind.;
+                           ENU=If you have placed a check mark in the Bank Import field, the interface will be used for the payment import file. Imported data are always saved in the Pmt. Entries table. In this case, make sure that at least the columns for the Bank ID, Account ID and Currency ID fields have been specified.];
+                ApplicationArea=#All;
+                SourceExpr=BankImport }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, ob es sich um eine Import- oder eine Exportschnittstelle handelt. Beim Export werden dabei die ausgewählten Felder der zugrundeliegenden Tabelle in die externe Datei geschrieben.;
+                           ENU=Here you can specify if it is an import or export interface. The selected fields of the underlying table will be written into the external file during the export.];
+                ApplicationArea=#All;
+                SourceExpr=Direction;
+                Visible=DirectionVisible }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält eine kurze Beschreibung des CSV-Ports.;
+                           ENU=This field contains a short description of the CSV port.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Kompletter Pfad und Dateiname der zu bearbeitenden Datei.;
+                           ENU=This field contains the complete path and file name of the file to be processed.];
+                ApplicationArea=#All;
+                SourceExpr="File Name" }
+
+    { 5157820;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157819;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157818;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPCSVPortProcedures@5157806 : Codeunit 5157804;
+      TableCaptionVisible@5157804 : Boolean INDATASET;
+      DirectionVisible@5157805 : Boolean INDATASET;
+      IsBankImport@5157802 : Boolean INDATASET;
+      NotBankImport@5157803 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -481,6 +481,114 @@
     { 1260;   ;Positive Pay Export Code;Code20    ;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Export-Positive Pay));
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
+    { 5157892;;OPP Total Payment Amount;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(OPP Journal Template Filter),
+                                                                                                                     Gen. Journal Batch=FIELD(OPP Journal Batch Filter),
+                                                                                                                     Bal. Account No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Zahlungssumme;
+                                                              ENU=Total Payment Amount];
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157893;;OPP Journal Template Filter;Code10 ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buch.-Blattvorlage Filter;
+                                                              ENU=Gen. Journal Template Filter];
+                                                   Description=PMT }
+    { 5157894;;OPP Journal Batch Filter;Code10    ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buch.-Blattname Filter;
+                                                              ENU=Journal Batch Filter];
+                                                   Description=PMT }
+    { 5157895;;OPP AZV Cust. No.   ;Code10        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Kundennummer;
+                                                              ENU=Customer No.];
+                                                   Description=AZV }
+    { 5157896;;OPP Account To Charge;Code20       ;TableRelation="Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abw. Gebührenkonto;
+                                                              ENU=Charge To Acc. No.];
+                                                   Description=PMT }
+    { 5157897;;OPP Payment File Path;Text250      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgabepfad Zahlungsdatei;
+                                                              ENU=Pmt. File Path];
+                                                   Description=ONPRE }
+    { 5157898;;OPP Payment File Prefix;Code10     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Präfix Name Zahlungsdatei;
+                                                              ENU=Pmt. File Prefix];
+                                                   Description=PMT }
+    { 5157899;;OPP MT103 Address   ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=MT103 Empfänger;
+                                                              ENU=MT103 Address];
+                                                   Description=PMT }
+    { 5157900;;OPP MT101 Address   ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=MT101 Empfänger;
+                                                              ENU=MT101 Address];
+                                                   Description=PMT }
+    { 5157901;;OPP SepaCCT         ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SEPA: CCT Format erstellen;
+                                                              ENU=SEPA: create CCT format];
+                                                   Description=PMT }
+    { 5157902;;OPP PIP Amount      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                        Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Zahlbetrag im Transit;
+                                                              ENU=Payment in Process Amount];
+                                                   Description=PMT;
+                                                   Editable=No;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5157903;;OPP PIP Amount (LCY);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                         Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Zahlbetrag (MW) im Transit;
+                                                              ENU=Payment in Process Amount (LCY)];
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157904;;OPP Alt. Creditor Identifier;Code38;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
+                                                              ENU=Alt. Creditor Identifier];
+                                                   Description=PMT }
+    { 5157905;;OPP Clearing Sender ID;Code50      ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Clearing Absender ID;
+                                                              ENU=Clearing Sender ID];
+                                                   Description=PMT }
+    { 5157906;;OPP Report ID for Check;Integer    ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Report));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Berichts-ID für Scheck;
+                                                              ENU=Check Report ID];
+                                                   Description=PMT }
+    { 5157907;;OPP Split Amount (LCY);Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag für Aufteilung (MW);
+                                                              ENU=Split Amount (LCY)];
+                                                   Description=PMT;
+                                                   Editable=Yes }
+    { 5157908;;OPP Priority        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Priorität;
+                                                              ENU=Priority];
+                                                   MinValue=1;
+                                                   Description=PMT }
+    { 5157910;;OPP Supplemental Branch Code;Code10;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zusätzliche Filialnr.;
+                                                              ENU=Supplemental Branch Code];
+                                                   Description=PMT }
+    { 5157911;;OPP Provider Code Export;Code20    ;TableRelation="OPP Payment Provider" WHERE (Type=FILTER(SEPA));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsprovider Code Export;
+                                                              ENU=Payment Provider Code Export];
+                                                   Description=PMT }
+    { 5157960;;OPP EDI Sender ID   ;Code35        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=EDI-Absenderkennung;
+                                                              ENU=EDI Sender ID];
+                                                   Description=PMT AT }
+    { 5157961;;OPP EDI Recipient ID;Code35        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=EDI-Bankrechnerkennung;
+                                                              ENU=EDI Recipient ID];
+                                                   Description=PMT AT }
+    { 5157962;;OPP EDI Sender Name ;Text35        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=EDI-Absendername;
+                                                              ENU=EDI Sender Name];
+                                                   Description=PMT AT }
+    { 5157963;;OPP EDI Account ID  ;Code30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=EDI-Kontonummer;
+                                                              ENU=EDI Account No.];
+                                                   Description=PMT AT }
   }
   KEYS
   {
@@ -489,6 +597,7 @@
     {    ;Bank Acc. Posting Group                  }
     {    ;Currency Code                            }
     {    ;Country/Region Code                      }
+    {    ;OPP Priority                             }
   }
   FIELDGROUPS
   {
@@ -1096,6 +1205,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Lookup Bank Branch No.
+                      - New Fields added
+      AZV  13.01.10   OPplus DTAZV
+      AT   01.11.09   OPplus Payment AT
+      -----------------------------------------------------
+    }
     END.
   }
 }

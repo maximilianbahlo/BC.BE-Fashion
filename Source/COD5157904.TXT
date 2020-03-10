@@ -1,0 +1,1193 @@
+﻿OBJECT Codeunit 5157904 OPP Pmt. Export Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPPmtExpTools@5157803 : Codeunit 5157892;
+      OPPTriggerMgt@5157804 : Codeunit 5158001;
+      MandateUsingError@5157807 : TextConst 'DEU=Das Mandat wird bereits für %1 %2 Bankkonto %3 genutzt.;ENU=This Mandate is already in use for %1 %2 Bank Account %3.';
+      NotExistingMandat@5157808 : TextConst 'DEU=Das angegebene Mandat exitiert nicht.;ENU=This Mandate does not exist.';
+      IBANLengthMsg@5157805 : TextConst 'DEU=Die eingegebene IBAN unterscheidet sich in der Länge (%1) von der Vorgabelänge des Landes (%2).;ENU=The entered IBAN differs in length (%1) from the default length of the country (%2).';
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157809();
+    VAR
+      LicPermission@5157802 : Record 2000000043;
+    BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPP Payment Export Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          OPPPmtExpTools.CreateRolePayment;
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyGenJnlLine@5157802(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Payment in Process" THEN
+        OPPPmtExpTools.CheckModify(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeRenameEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeRenameGenJnlLine@5157847(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF NOT RunTrigger THEN
+        EXIT;
+      Rec.TESTFIELD("OPP Payment in Process",FALSE);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Bank Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankBankAccountNo@5157823(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF (("Bank Branch No." <> '') OR (IBAN <> '')) AND (xRec."Bank Account No." <> '') AND (CurrFieldNo <> 0) THEN
+          IBAN := '';
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankIBAN@5157816(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      RecIBANHash@5157808 : Code[50];
+      xRecIBANHash@5157807 : Code[50];
+      OPPClearing@5157806 : Codeunit 5157893;
+      CountryRegion@5157809 : Record 9;
+      CountryRegionCode@5157810 : Code[10];
+      PmtExpSetup@5157811 : Record 5157892;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        RecIBANHash := OPPClearing.CreateHash(IBAN);
+        xRecIBANHash := OPPClearing.CreateHash(xRec.IBAN);
+        IF (CurrFieldNo <> 0) AND (RecIBANHash <> '') THEN BEGIN
+          CountryRegionCode := PmtExpSetup.GetPmtCountry("Country/Region Code");
+          IF CountryRegion.GET(CountryRegionCode) THEN
+            IF CountryRegion."OPP Default Length IBAN" <> 0 THEN
+              IF STRLEN(RecIBANHash) <> CountryRegion."OPP Default Length IBAN" THEN
+                MESSAGE(STRSUBSTNO(IBANLengthMsg,STRLEN(RecIBANHash),CountryRegion."OPP Default Length IBAN"));
+        END;
+        IF RecIBANHash <> xRecIBANHash THEN BEGIN
+          OPPPmtExpTools.ChangeCustMandateStatus(Rec);
+          OPPTriggerMgt.UpdateCustBankAccFromIBAN(Rec,CurrFieldNo = FIELDNO(IBAN));
+        END;
+        OPPTriggerMgt.SaveIBANInBlocks(IBAN);
+        OPPTriggerMgt.CustVendBankIBANOnValidate(1,"Customer No.",Code,IBAN);
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankMandateID@5157813(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtExpSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF (xRec."OPP Mandate ID" = '') AND (Rec."OPP Mandate ID" = '') THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF (xRec."OPP Mandate ID" <> '') AND ("OPP Mandate ID" = '') AND (xRec."OPP Mandate ID" <> "OPP Mandate ID") THEN BEGIN
+          OPPPmtExpTools.ClearMandate(xRec."OPP Mandate ID",0,"Customer No.");
+          OPPPmtExpTools.CustBankMand2BankMand(Rec);
+        END;
+
+        IF "OPP Mandate ID" <> xRec."OPP Mandate ID" THEN BEGIN
+          PmtExpSetup.GET;
+          IF NOT BankAccMandate.GET("OPP Mandate ID") THEN
+            NoSeriesMgt.TestManual(PmtExpSetup."Mandate ID No. Series");
+          CLEAR("OPP Mandate Date");
+          CLEAR("OPP Mandate Type");
+        END;
+        IF "OPP Mandate ID" <> '' THEN BEGIN
+          IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+            OPPPmtExpTools.CheckMandateID("OPP Mandate ID",FIELDCAPTION("OPP Mandate ID"));
+            IF "OPP Mandate ID" <> xRec."OPP Mandate ID" THEN BEGIN
+              "OPP Mandate Date" := BankAccMandate."Mandate Date";
+              "OPP Mandate Type" := BankAccMandate."Mandate Type";
+              "OPP Mandate Frequency" := BankAccMandate."Mandate Frequency";
+              "OPP Mandate Is Electronic" := BankAccMandate."Mandate Is Electronic";
+              "OPP Mandate On Behalf of Owner" := BankAccMandate."Mandate On Behalf of Owner";
+              "OPP Mandate Last Used" := BankAccMandate."Mandate Last Used";
+              "OPP Mandate Status" := BankAccMandate."Mandate Status";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Date",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankMandateDate@5157814(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Date" := Rec."OPP Mandate Date";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankMandateType@5157818(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Type" := Rec."OPP Mandate Type";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Is Electronic",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankElectronic@5157821(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Is Electronic" := Rec."OPP Mandate Is Electronic";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Frequency",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankMandateFrequency@5157817(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Mandate Frequency" = Rec."OPP Mandate Frequency"::"One-off Payment" THEN
+        Rec."OPP Mandate Status" := 0;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Frequency" := Rec."OPP Mandate Frequency";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate On Behalf of Owner",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankOnBehalf@5157819(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Mandate On Behalf of Owner" THEN
+          TESTFIELD("OPP Owner");
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate On Behalf of Owner" := "OPP Mandate On Behalf of Owner";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Last Used",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankLastUsed@5157822(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate Last Used" := "OPP Mandate Last Used";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Mandate Status",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankMandateStatus@5157824(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Mandate Status" > 0 THEN
+          TESTFIELD("OPP Mandate Frequency","OPP Mandate Frequency"::"Recurrent Payment");
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate Status" := "OPP Mandate Status";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Owner Contact",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankOwnerContact@5157827(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      OwnerContact@5157806 : Record 5050;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Owner Contact" <> '' THEN BEGIN
+          OwnerContact.GET("OPP Owner Contact");
+          "OPP Owner" := OwnerContact.Name;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"OPP Alt. Creditor Identifier",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankAltIdentifier@5157820(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      TextInvalid@5157805 : TextConst 'DEU=Ungültige %1.;ENU=Invalid %1.';
+      BankAccMandate@5157806 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF  "OPP Alt. Creditor Identifier" <> '' THEN
+          IF NOT OPPPmtExpTools.CheckCI("OPP Alt. Creditor Identifier") THEN
+            ERROR(TextInvalid,FIELDCAPTION("OPP Alt. Creditor Identifier"));
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Alt. Creditor Identifier" := "OPP Alt. Creditor Identifier";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Bank Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankBankAccountNo@5157838(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF (("Bank Branch No." <> '') OR (IBAN <> '')) AND (xRec."Bank Account No." <> '') AND (CurrFieldNo <> 0) THEN
+          IBAN := '';
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankIBAN@5157837(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      RecIBANHash@5157808 : Code[50];
+      xRecIBANHash@5157807 : Code[50];
+      OPPClearing@5157806 : Codeunit 5157893;
+      CountryRegion@5157811 : Record 9;
+      CountryRegionCode@5157810 : Code[10];
+      PmtExpSetup@5157809 : Record 5157892;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        RecIBANHash := OPPClearing.CreateHash(IBAN);
+        xRecIBANHash := OPPClearing.CreateHash(xRec.IBAN);
+        IF (CurrFieldNo <> 0) AND (RecIBANHash <> '') THEN BEGIN
+          CountryRegionCode := PmtExpSetup.GetPmtCountry("Country/Region Code");
+          IF CountryRegion.GET(CountryRegionCode) THEN
+            IF CountryRegion."OPP Default Length IBAN" <> 0 THEN
+              IF STRLEN(RecIBANHash) <> CountryRegion."OPP Default Length IBAN" THEN
+                MESSAGE(STRSUBSTNO(IBANLengthMsg,STRLEN(RecIBANHash),CountryRegion."OPP Default Length IBAN"));
+        END;
+        IF RecIBANHash <> xRecIBANHash THEN BEGIN
+          OPPPmtExpTools.ChangeVendMandateStatus(Rec);
+          OPPTriggerMgt.UpdateVendBankAccFromIBAN(Rec,CurrFieldNo = FIELDNO(IBAN));
+        END;
+        OPPTriggerMgt.SaveIBANInBlocks(IBAN);
+        OPPTriggerMgt.CustVendBankIBANOnValidate(2,"Vendor No.",Code,IBAN);
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankMandateID@5157835(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtExpSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF (xRec."OPP Mandate ID" = '') AND (Rec."OPP Mandate ID" = '') THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF (xRec."OPP Mandate ID" <> '') AND ("OPP Mandate ID" = '') AND (xRec."OPP Mandate ID" <> "OPP Mandate ID") THEN BEGIN
+          OPPPmtExpTools.ClearMandate(xRec."OPP Mandate ID",1,"Vendor No.");
+          OPPPmtExpTools.VendBankMand2BankMand(Rec);
+        END;
+
+        IF "OPP Mandate ID" <> xRec."OPP Mandate ID" THEN BEGIN
+          PmtExpSetup.GET;
+          IF NOT BankAccMandate.GET("OPP Mandate ID") THEN
+            NoSeriesMgt.TestManual(PmtExpSetup."Mandate ID No. Series");
+          CLEAR("OPP Mandate Date");
+          CLEAR("OPP Mandate Type");
+        END;
+        IF "OPP Mandate ID" <> '' THEN BEGIN
+          IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+            OPPPmtExpTools.CheckMandateID("OPP Mandate ID",FIELDCAPTION("OPP Mandate ID"));
+            IF "OPP Mandate ID" <> xRec."OPP Mandate ID" THEN BEGIN
+              "OPP Mandate Date" := BankAccMandate."Mandate Date";
+              "OPP Mandate Type" := BankAccMandate."Mandate Type";
+              "OPP Mandate Frequency" := BankAccMandate."Mandate Frequency";
+              "OPP Mandate Is Electronic" := BankAccMandate."Mandate Is Electronic";
+              "OPP Mandate On Behalf of Owner" := BankAccMandate."Mandate On Behalf of Owner";
+              "OPP Mandate Last Used" := BankAccMandate."Mandate Last Used";
+              "OPP Mandate Status" := BankAccMandate."Mandate Status";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Date",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankMandateDate@5157834(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Date" := Rec."OPP Mandate Date";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Type",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankMandateType@5157833(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Type" := Rec."OPP Mandate Type";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Is Electronic",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankElectronic@5157832(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Is Electronic" := Rec."OPP Mandate Is Electronic";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Frequency",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankMandateFrequency@5157831(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Mandate Frequency" = Rec."OPP Mandate Frequency"::"One-off Payment" THEN
+        Rec."OPP Mandate Status" := 0;
+      IF BankAccMandate.GET(Rec."OPP Mandate ID") THEN BEGIN
+        BankAccMandate."Mandate Frequency" := Rec."OPP Mandate Frequency";
+        BankAccMandate.MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate On Behalf of Owner",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankOnBehalf@5157830(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Mandate On Behalf of Owner" THEN
+          TESTFIELD("OPP Owner");
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate On Behalf of Owner" := "OPP Mandate On Behalf of Owner";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Last Used",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankLastUsed@5157829(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate Last Used" := "OPP Mandate Last Used";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Mandate Status",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankMandateStatus@5157828(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Mandate Status" > 0 THEN
+          TESTFIELD("OPP Mandate Frequency","OPP Mandate Frequency"::"Recurrent Payment");
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Mandate Status" := "OPP Mandate Status";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Owner Contact",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankOwnerContact@5157826(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      OwnerContact@5157806 : Record 5050;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "OPP Owner Contact" <> '' THEN BEGIN
+          OwnerContact.GET("OPP Owner Contact");
+          "OPP Owner" := OwnerContact.Name;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"OPP Alt. Creditor Identifier",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankAltIdentifier@5157825(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      TextInvalid@5157805 : TextConst 'DEU=Ungültige %1.;ENU=Invalid %1.';
+      BankAccMandate@5157806 : Record 5157913;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF  "OPP Alt. Creditor Identifier" <> '' THEN
+          IF NOT OPPPmtExpTools.CheckCI("OPP Alt. Creditor Identifier") THEN
+            ERROR(TextInvalid,FIELDCAPTION("OPP Alt. Creditor Identifier"));
+        IF BankAccMandate.GET("OPP Mandate ID") THEN BEGIN
+          BankAccMandate."Alt. Creditor Identifier" := "OPP Alt. Creditor Identifier";
+          BankAccMandate.MODIFY;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157896,OnAfterValidateEvent,"Bank IBAN Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePmtPropHeadIBAN@5157840(VAR Rec@5157802 : Record 5157896;VAR xRec@5157803 : Record 5157896;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        OPPTriggerMgt.SaveIBANInBlocks("Bank IBAN Code");
+        OPPTriggerMgt.UpdatePmtPropHeadBankAccFromIBAN(Rec,CurrFieldNo = FIELDNO("Bank IBAN Code"));
+        MODIFY;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157832,OnAfterValidateEvent,"Default Instruction Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateDefInstruction@5157907(VAR Rec@5157802 : Record 5157832;VAR xRec@5157803 : Record 5157832;CurrFieldNo@5157804 : Integer);
+    VAR
+      Customer@5157805 : Record 18;
+      Vendor@5157806 : Record 23;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."Default Instruction Code" =  '' THEN
+        EXIT;
+      CASE Rec."Account Type" OF
+        Rec."Account Type"::Customer :
+          BEGIN
+            Customer.GET(Rec."Account No.");
+            Customer.TESTFIELD("Payment Method Code");
+            OPPPmtExpTools.CV_ValidateDefInstCode(Customer."Payment Method Code",Rec."Default Instruction Code");
+          END;
+        Rec."Account Type"::Vendor :
+          BEGIN
+            Vendor.GET(Rec."Account No.");
+            Vendor.TESTFIELD("Payment Method Code");
+            OPPPmtExpTools.CV_ValidateDefInstCode(Vendor."Payment Method Code",Rec."Default Instruction Code");
+          END;
+      END;
+    END;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"Payment Method Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustPmtMethod@5157811(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPPAccountSetting@5157805 : Record 5157832;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."Payment Method Code" <> xRec."Payment Method Code" THEN
+        IF OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,Rec."No.") THEN
+          IF OPPAccountSetting."Default Instruction Code" <> '' THEN BEGIN
+            OPPAccountSetting."Default Instruction Code" := '';
+            OPPAccountSetting.MODIFY;
+          END;
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"Payment Method Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendPmtMethod@5157808(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPPAccountSetting@5157805 : Record 5157832;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."Payment Method Code" <> xRec."Payment Method Code" THEN
+        IF OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,Rec."No.") THEN
+          IF OPPAccountSetting."Default Instruction Code" <> '' THEN BEGIN
+            OPPAccountSetting."Default Instruction Code" := '';
+            OPPAccountSetting.MODIFY;
+          END;
+    END;
+
+    [EventSubscriber(Page,5157892,OnAfterValidateEvent,"Release needed",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePmtReleaseNeeded@5157805(VAR Rec@5157802 : Record 5157892;VAR xRec@5157804 : Record 5157892);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF NOT Rec."Release needed" THEN
+        EXIT;
+      IF Rec."Release needed" = xRec."Release needed" THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,7);
+    END;
+
+    [EventSubscriber(Table,409,OnBeforeDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteSMTPMailSetup@5157846(VAR Rec@5157802 : Record 409;RunTrigger@5157803 : Boolean);
+    VAR
+      PaymentProposalTemplate@5157804 : Record 5157901;
+      EMailNotClearedQst@5157805 : TextConst 'DEU=Die E-Mail Benachrichtigungen aus den Zahlungsvorschlag Vorlagen werden entfernt. Wollen Sie fortfahren?;ENU=The Email Notification from the Payment Proposal Templates will be cleared. Do you want to continue?';
+      UserErr@5157806 : TextConst 'DEU=Abbruch durch Benutzer;ENU=Abort by user';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+
+      PaymentProposalTemplate.SETFILTER("Email Notification User",'<>%1','');
+      IF PaymentProposalTemplate.FINDSET THEN BEGIN
+        IF CONFIRM(EMailNotClearedQst,FALSE) THEN BEGIN
+          REPEAT
+            PaymentProposalTemplate."Email Notification User" := '';
+            PaymentProposalTemplate.MODIFY;
+          UNTIL PaymentProposalTemplate.NEXT = 0;
+        END ELSE
+          ERROR(UserErr);
+      END;
+    END;
+
+    [EventSubscriber(Page,5157892,OnOpenPageEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtExpSetupOpen@5157815(VAR Rec@5157802 : Record 5157892);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,1);
+      IF Rec."Release needed" THEN
+        OPPTriggerMgt.ShowListEmptyNotification(Rec,7);
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"Bank Branch No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBBranchNo@5157856(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateBBranchSwiftCode(Rec,FALSE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"Swift Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBSwiftCode@5157855(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateBBranchSwiftCode(Rec,TRUE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBIBAN@5157854(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157807 : Integer);
+    VAR
+      RecIBANHash@5157808 : Code[50];
+      CountryRegion@5157806 : Record 9;
+      CountryRegionCode@5157805 : Code[10];
+      PmtExpSetup@5157804 : Record 5157892;
+      OPPClearing@5157809 : Codeunit 5157893;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      RecIBANHash := OPPClearing.CreateHash(Rec.IBAN);
+      IF (CurrFieldNo <> 0) AND (RecIBANHash <> '') THEN BEGIN
+        CountryRegionCode := PmtExpSetup.GetPmtCountry(Rec."Country/Region Code");
+        IF CountryRegion.GET(CountryRegionCode) THEN
+          IF CountryRegion."OPP Default Length IBAN" <> 0 THEN
+            IF STRLEN(RecIBANHash) <> CountryRegion."OPP Default Length IBAN" THEN
+              MESSAGE(STRSUBSTNO(IBANLengthMsg,STRLEN(RecIBANHash),CountryRegion."OPP Default Length IBAN"));
+      END;
+      OPPTriggerMgt.SaveIBANInBlocks(Rec.IBAN);
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"OPP Account To Charge",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAccountToCharge@5157853(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Account To Charge" = Rec."No." THEN
+        Rec.FIELDERROR("OPP Account To Charge");
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"OPP Alt. Creditor Identifier",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAltCreditorIdentifier@5157836(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157804 : Integer);
+    VAR
+      TextInvalid@5157805 : TextConst 'DEU=Ungültige %1.;ENU=Invalid %1.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF  Rec."OPP Alt. Creditor Identifier" <> '' THEN
+        IF NOT OPPPmtExpTools.CheckCI(Rec."OPP Alt. Creditor Identifier") THEN
+          ERROR(TextInvalid,Rec.FIELDCAPTION("OPP Alt. Creditor Identifier"));
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Bank Branch No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBranchNo@5157866(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateCBankBranchSwiftCode(Rec,FALSE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Swift Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustSwiftCode@5157865(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateCBankBranchSwiftCode(Rec,TRUE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustIBAN@5157864(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.SaveIBANInBlocks(Rec.IBAN);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Bank Branch No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBranchNo@5157863(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateVBankBranchSwiftCode(Rec,FALSE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"SWIFT Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendSwiftCode@5157862(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157807 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.OnValidateVBankBranchSwiftCode(Rec,TRUE,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendIBAN@5157861(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPTriggerMgt.SaveIBANInBlocks(Rec.IBAN);
+    END;
+
+    [EventSubscriber(Table,289,OnAfterValidateEvent,"OPP Default Instruction Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePmtMethodDefInstruction@5157867(VAR Rec@5157802 : Record 289;VAR xRec@5157803 : Record 289;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtTypeCode@5157805 : Record 5157893;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Default Instruction Code" =  '' THEN
+        EXIT;
+      Rec.TESTFIELD("OPP Separate Pmt. Prop. Head",TRUE);
+      Rec.TESTFIELD("OPP Default Payment Type Code");
+      PmtTypeCode.GET(Rec."OPP Default Payment Type Code");
+      PmtTypeCode.TESTFIELD("Instruction Codes Evaluated");
+    END;
+
+    [EventSubscriber(Table,287,OnBeforeValidateEvent,"OPP Mandate ID",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateCustBankMandateID@5157873(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+      BankAcc@5157807 : Record 287;
+      VendBank@5157806 : Record 288;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Mandate ID" = '' THEN
+        EXIT;
+      IF NOT BankAccMandate.GET(Rec."OPP Mandate ID") THEN
+        ERROR(NotExistingMandat);
+      BankAccMandate.SETRANGE("Mandate ID",Rec."OPP Mandate ID");
+      IF BankAccMandate.COUNT >= 1 THEN BEGIN
+        BankAccMandate.SETFILTER("Account No.",'<>%1',Rec."Customer No.");
+        IF BankAccMandate.FINDFIRST THEN
+          ERROR(MandateUsingError,BankAccMandate."Account Type",BankAccMandate."Account No.",BankAccMandate.Code)
+        ELSE BEGIN
+          BankAccMandate.SETRANGE("Account No.");
+          BankAccMandate.SETFILTER("Account Type",'<>%1',BankAccMandate."Account Type"::Customer);
+          IF BankAccMandate.FINDFIRST THEN
+            ERROR(MandateUsingError,BankAccMandate."Account Type",BankAccMandate."Account No.",BankAccMandate.Code);
+        END;
+      END;
+      IF Rec."OPP Mandate ID" <> xRec."OPP Mandate ID"THEN BEGIN
+        BankAcc.SETRANGE("OPP Mandate ID",Rec."OPP Mandate ID");
+        BankAcc.SETFILTER(Code,'<>%1',Rec.Code);
+        IF BankAcc.COUNT >= 1 THEN BEGIN
+          BankAcc.FINDFIRST;
+          ERROR(MandateUsingError,BankAccMandate."Account Type"::Customer,BankAcc."Customer No.",BankAcc.Code);
+        END;
+      END;
+      IF Rec."OPP Mandate ID" <> xRec."OPP Mandate ID"THEN BEGIN
+        VendBank.SETRANGE("OPP Mandate ID",Rec."OPP Mandate ID");
+        IF VendBank.COUNT >= 1 THEN BEGIN
+          VendBank.FINDFIRST;
+          ERROR(MandateUsingError,BankAccMandate."Account Type"::Vendor,VendBank."Vendor No.",VendBank.Code);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnBeforeValidateEvent,"OPP Mandate ID",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateVendBankMandateID@5157879(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      BankAccMandate@5157805 : Record 5157913;
+      BankAcc@5157807 : Record 288;
+      CustBank@5157806 : Record 287;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec."OPP Mandate ID" = '' THEN
+        EXIT;
+      IF NOT BankAccMandate.GET(Rec."OPP Mandate ID") THEN
+        ERROR(NotExistingMandat);
+      BankAccMandate.SETRANGE("Mandate ID",Rec."OPP Mandate ID");
+      IF BankAccMandate.COUNT >= 1 THEN BEGIN
+        BankAccMandate.SETFILTER("Account No.",'<>%1',Rec."Vendor No.");
+        IF BankAccMandate.FINDFIRST THEN
+          ERROR(MandateUsingError,BankAccMandate."Account Type",BankAccMandate."Account No.",BankAccMandate.Code)
+        ELSE BEGIN
+          BankAccMandate.SETRANGE("Account No.");
+          BankAccMandate.SETFILTER("Account Type",'<>%1',BankAccMandate."Account Type"::Vendor);
+          IF BankAccMandate.FINDFIRST THEN
+            ERROR(MandateUsingError,BankAccMandate."Account Type",BankAccMandate."Account No.",BankAccMandate.Code);
+        END;
+      END;
+      IF Rec."OPP Mandate ID" <> xRec."OPP Mandate ID" THEN BEGIN
+        BankAcc.SETRANGE("OPP Mandate ID",Rec."OPP Mandate ID");
+        BankAcc.SETFILTER(Code,'<>%1',Rec.Code);
+        IF BankAcc.COUNT >= 1 THEN BEGIN
+          BankAcc.FINDFIRST;
+          ERROR(MandateUsingError,BankAccMandate."Account Type"::Vendor,BankAcc."Vendor No.",BankAcc.Code);
+        END;
+      END;
+      IF Rec."OPP Mandate ID" <> xRec."OPP Mandate ID"THEN BEGIN
+        CustBank.SETRANGE("OPP Mandate ID",Rec."OPP Mandate ID");
+        IF CustBank.COUNT >= 1 THEN BEGIN
+          CustBank.FINDFIRST;
+          ERROR(MandateUsingError,BankAccMandate."Account Type"::Customer,CustBank."Customer No.",CustBank.Code);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,5157912,OnAfterGetCurrRecordEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSchemaOrdererBankListOpen@5157877(VAR Rec@5157802 : Record 5157912);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      OPPPmtExpTools.CheckNotificationSchemaOrderer(Rec);
+    END;
+
+    [EventSubscriber(Page,5157951,OnAfterGetCurrRecordEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSchemaOrdererBankCardOpen@5157882(VAR Rec@5157802 : Record 5157912);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      OPPPmtExpTools.CheckNotificationSchemaOrderer(Rec);
+    END;
+
+    [EventSubscriber(Page,5157932,OnAfterGetCurrRecordEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSchemaTransactionListOpen@5157874(VAR Rec@5157802 : Record 5157917);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      OPPPmtExpTools.CheckNotificationSchemaTransaction(Rec);
+    END;
+
+    [EventSubscriber(Page,5157967,OnAfterGetCurrRecordEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSchemaTransactionCardOpen@5157883(VAR Rec@5157802 : Record 5157917);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      OPPPmtExpTools.CheckNotificationSchemaTransaction(Rec);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterRenameEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnRenameCustBankCode@5157880(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPPmtExpTools.CustVendBankCodeOnRename(1,Rec."Customer No.",Rec.Code);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterRenameEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnRenameVendBankCode@5157881(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPPmtExpTools.CustVendBankCodeOnRename(2,Rec."Vendor No.",Rec.Code);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157842(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF NOT RunTrigger THEN
+        EXIT;
+      Rec.TESTFIELD("OPP Payment in Process",FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostBalancingEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostBalancingEntryFromSalesHeader@5157848(VAR GenJnlLine@5157802 : Record 81;VAR SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJnlLine."Payment Method Code" := SalesHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostCustomerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostCustomerEntryFromSalesHeader@5157849(VAR GenJnlLine@5157802 : Record 81;VAR SalesHeader@5157803 : Record 36;VAR TotalSalesLine@5157804 : Record 37;VAR TotalSalesLineLCY@5157805 : Record 37);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJnlLine."Payment Method Code" := SalesHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostBalancingEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostBalancingEntryFromPurchHeader@5157851(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJnlLine."Payment Method Code" := PurchHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostVendorEntryFromPurchHeader@5157850(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJnlLine."Payment Method Code" := PurchHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,103,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify@5157857(VAR CustLedgEntry@5157802 : Record 21;FromCustLedgEntry@5157803 : Record 21);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF CustLedgEntry.Open THEN
+        CustLedgEntry."Payment Method Code" := FromCustLedgEntry."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,113,OnBeforeVendLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeVendLedgEntryModify@5157844(VAR VendLedgEntry@5157802 : Record 25;FromVendLedgEntry@5157803 : Record 25);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF VendLedgEntry.Open THEN
+        VendLedgEntry."Payment Method Code" := FromVendLedgEntry."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitCustLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitCustLedgEntry@5157884(VAR CustLedgerEntry@5157802 : Record 21;GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      CustLedgerEntry."Payment Method Code" := GenJournalLine."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitVendLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitVendLedgEntry@5157860(VAR VendorLedgerEntry@5157802 : Record 25;GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      VendorLedgerEntry."Payment Method Code" := GenJournalLine."Payment Method Code";
+    END;
+
+    [EventSubscriber(Table,81,OnAfterCopyGenJnlLineFromPurchHeaderPrepmtPost,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeaderPrepmtPost@5157804(PurchaseHeader@5157802 : Record 38;VAR GenJournalLine@5157803 : Record 81;UsePmtDisc@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJournalLine."Payment Method Code" := PurchaseHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Table,81,OnAfterCopyGenJnlLineFromSalesHeaderPrepmtPost,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeaderPrepmtPost@5157803(SalesHeader@5157802 : Record 36;VAR GenJournalLine@5157803 : Record 81;UsePmtDisc@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      GenJournalLine."Payment Method Code" := SalesHeader."Payment Method Code";
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157810(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157806 : Record 23;
+      OPPCustPage@5157803 : Page 5157970;
+      OPPVendPage@5157807 : Page 5157971;
+    BEGIN
+      IF Called THEN
+        EXIT;
+      IF NOT (RecRef.NUMBER IN [DATABASE::Customer,DATABASE::Vendor]) THEN
+        EXIT;
+
+      CASE RecRef.NUMBER OF
+        // Customer
+        DATABASE::Customer: BEGIN
+          RecRef.SETTABLE(Customer);
+          OPPCustPage.SETRECORD(Customer);
+          OPPCustPage.SETTABLEVIEW(Customer);
+          OPPCustPage.RUN;
+          Called := TRUE;
+        END;
+        // Vendor
+        DATABASE::Vendor: BEGIN
+          RecRef.SETTABLE(Vendor);
+          OPPVendPage.SETRECORD(Vendor);
+          OPPVendPage.SETTABLEVIEW(Vendor);
+          OPPVendPage.RUN;
+          Called := TRUE;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@5157910();
+    VAR
+      MyNotifications@5157802 : Record 1518;
+      NotifNamePMT@5157816 : TextConst 'DEU=OPplus Zahlungsexport Einrichtung;ENU=OPplus Payment Export Setup';
+      DescrNotifPMT@5157815 : TextConst 'DEU=Einrichtung des Moduls OPplus Zahlungsexport;ENU=Setup of Module OPplus Payment Export';
+      NotifNamePMTSchemeOrderer@5157814 : TextConst 'DEU=Einrichtung Zahlungsschema Auftraggeberbank;ENU=Setup Pmt. Schema Orderer Bank';
+      DescrNotifPMTSchemeOrderer@5157813 : TextConst 'DEU=Einrichtungsunterstützung für Zahlungsschema Auftraggeberbank;ENU=Setup of Pmt. Schemas for Orderer Bank';
+      NotifNamePMTSchemeTrans@5157812 : TextConst 'DEU=Einrichtung Zahlungsschema Transaktionen;ENU=Setup Pmt. Transaction Schema';
+      DescrNotifPMTSchemeTrans@5157811 : TextConst 'DEU=Einrichtungsunterstützung für Zahlungsschema Transaktionen;ENU="Setup of Pmt. Transaction Schemas "';
+      NotifNamePMTReleaseUser@5157810 : TextConst 'DEU=Benutzer Zahlungsfreigabe;ENU=Payment Release User';
+      DescrNotifPMTReleaseUser@5157809 : TextConst 'DEU=Einrichtung der Benutzer zur Zahlungsfreigabe;ENU=Setup user for payment approval';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      MyNotifications.InsertDefault('36df202b-f376-431f-99ac-808d3c36fcb8',NotifNamePMT,DescrNotifPMT,TRUE);
+      MyNotifications.InsertDefault('38a39512-aca3-4153-9b65-14e86f55324d',NotifNamePMTSchemeOrderer,DescrNotifPMTSchemeOrderer,TRUE);
+      MyNotifications.InsertDefault('116d41c0-8212-4b10-9f6d-0fcc301d9d76',NotifNamePMTSchemeTrans,DescrNotifPMTSchemeTrans,TRUE);
+      MyNotifications.InsertDefault('354bc496-2016-49f0-bc8a-43c5cf301432',NotifNamePMTReleaseUser,DescrNotifPMTReleaseUser,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnShowListEmptyNotification,"",Skip,Skip)]
+    LOCAL PROCEDURE OnShowListEmptyNotification@5157894(RecordVariant@5157802 : Variant;VAR RecRef@5157803 : RecordRef;SetupOption@5157804 : Integer;VAR Handled@5157807 : Boolean);
+    VAR
+      MyNotif@5157806 : Record 1518;
+      Notification@5157805 : Notification;
+      ListEmptyMsg@5157814 : TextConst 'DEU=Offenbar ist keine Einrichtung vorhanden. Möchten Sie die Einrichtung durchführen?;ENU=It looks like the setup is empty. Would you like to setup the company?';
+      ListHelperMsg@5157818 : TextConst 'DEU=Offenbar ist die Einrichtung für %1 %2 %3 noch nicht komplett. Möchten Sie die Einrichtung mit einem Assistenten durchführen?;ENU=It looks like the setup is not finished for %1 %2 %3. Would you like to do an assisted setup?';
+      ListHelper2Msg@5157820 : TextConst 'DEU=Offenbar ist die Einrichtung für %1 %2 %3 %4 noch nicht komplett. Möchten Sie die Einrichtung mit einem Assistenten durchführen?;ENU=It looks like the setup is not finished for %1 %2 %3 %4. Would you like to do an assisted setup?';
+      ButtonYesPleaseTxt@5157811 : TextConst 'DEU=Ja, bitte;ENU=Yes, please';
+      FieldRef@5157808 : FieldRef;
+      UpdateVersion@5157809 : Code[10];
+      PmtTypeCode@5157812 : Code[10];
+      BankAccNo@5157810 : Code[20];
+      CountryRegionCode@5157817 : Code[10];
+      CountryRegionCodeBenBank@5157816 : Code[10];
+      CountryRegionCodeOrdBank@5157815 : Code[10];
+      BICSWIFT@5157813 : Code[20];
+      ButtonStartAssistedSetupTxt@5157819 : TextConst 'DEU=Ja, Assistent starten;ENU=Yes, start assistant';
+      PaymantReleaseUser@5157822 : Record 5157833;
+      ReleaseNeded@5157821 : Boolean;
+      PmtReleaseUserMsg@5157824 : TextConst 'DEU="Sie haben die Notwendigkeit einer Freigabe eines Zahlungsvorschlages aktiviert. Dafür ist noch kein Benutzer eingerichtet: ";ENU=You have activated the need of a payment proposal release. There is no user set up for this yet:';
+      OpenPmtReleaseUserAction@5157823 : TextConst 'DEU=Möchten Sie die Einrichtung öffnen?;ENU=Would you like to open the setup?';
+    BEGIN
+      // 0 = Basis
+      // 1 = Payment
+      // 2 = Analysis
+      // 3 = Fixed Assets
+      // 4 = Installment
+      // 5 = Schema Orderer
+      // 6 = Schema Transaction
+      // 7 = Release User
+      // 8 = User Role
+      // 9 = Send Payment Advice Customer
+      // 10 = Send Payment Advice Vendor
+      // 11 = Send Bal. Ack. Shipping Type Cust.
+      // 12 = Send Bal. Ack. Shipping Type Vend.
+
+      IF NOT (SetupOption IN [1,5,6,7]) THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+
+      IF SetupOption = 1 THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('36df202b-f376-431f-99ac-808d3c36fcb8',RecRef) THEN BEGIN
+          IF RecRef.FINDFIRST THEN BEGIN
+            FieldRef := RecRef.FIELD(25);
+            UpdateVersion := FieldRef.VALUE;
+          END;
+          IF UpdateVersion <> '' THEN
+            EXIT;
+          Notification.ID('36df202b-f376-431f-99ac-808d3c36fcb8');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE := ListEmptyMsg;
+          Notification.ADDACTION(ButtonYesPleaseTxt,CODEUNIT::"OPP Pmt. Export Tools",'OpenSetupDataWizardPmt');
+          Notification.SEND;
+        END;
+      END;
+
+      IF SetupOption = 5 THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('38a39512-aca3-4153-9b65-14e86f55324d',RecRef) THEN BEGIN
+          FieldRef := RecRef.FIELD(1);
+          BankAccNo := FieldRef.VALUE;
+          FieldRef := RecRef.FIELD(2);
+          PmtTypeCode := FieldRef.VALUE;
+          FieldRef := RecRef.FIELD(3);
+          CountryRegionCode := FieldRef.VALUE;
+          IF PmtTypeCode = '' THEN
+            EXIT;
+          Notification.ID('38a39512-aca3-4153-9b65-14e86f55324d');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE := STRSUBSTNO(ListHelperMsg,BankAccNo,PmtTypeCode,CountryRegionCode);
+          Notification.ADDACTION(ButtonStartAssistedSetupTxt,CODEUNIT::"OPP Pmt. Export Tools",'OpenSetupDataWizardSchemaOrderer');
+          Notification.SETDATA('BankAcc',BankAccNo);
+          Notification.SETDATA('PmtType',PmtTypeCode);
+          Notification.SETDATA('CountryRegion',CountryRegionCode);
+          Notification.SEND;
+        END;
+      END;
+
+      IF SetupOption = 6 THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('116d41c0-8212-4b10-9f6d-0fcc301d9d76',RecRef) THEN BEGIN
+          FieldRef := RecRef.FIELD(1);
+          PmtTypeCode := FieldRef.VALUE;
+          FieldRef := RecRef.FIELD(2);
+          CountryRegionCodeBenBank := FieldRef.VALUE;
+          FieldRef := RecRef.FIELD(3);
+          BICSWIFT := FieldRef.VALUE;
+          FieldRef := RecRef.FIELD(5);
+          CountryRegionCodeOrdBank := FieldRef.VALUE;
+          IF PmtTypeCode = '' THEN
+            EXIT;
+          Notification.ID('116d41c0-8212-4b10-9f6d-0fcc301d9d76');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE := STRSUBSTNO(ListHelper2Msg,PmtTypeCode,CountryRegionCodeBenBank,BICSWIFT,CountryRegionCodeOrdBank);
+          Notification.ADDACTION(ButtonStartAssistedSetupTxt,CODEUNIT::"OPP Pmt. Export Tools",'OpenSetupDataWizardSchemaTransaction');
+          Notification.SETDATA('PmtType',PmtTypeCode);
+          Notification.SETDATA('CountryRegionBenBank',CountryRegionCodeBenBank);
+          Notification.SETDATA('BICSWIFT',BICSWIFT);
+          Notification.SETDATA('CountryRegionOrdBank',CountryRegionCodeOrdBank);
+          Notification.SEND;
+        END;
+      END;
+
+      IF SetupOption = 7 THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('354bc496-2016-49f0-bc8a-43c5cf301432',RecRef) THEN BEGIN
+          IF PaymantReleaseUser.FINDFIRST THEN
+            EXIT;
+          FieldRef := RecRef.FIELD(311);
+          ReleaseNeded := FieldRef.VALUE;
+          IF NOT ReleaseNeded THEN
+            EXIT;
+          Notification.ID('354bc496-2016-49f0-bc8a-43c5cf301432');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE(PmtReleaseUserMsg);
+          Notification.ADDACTION(OpenPmtReleaseUserAction,CODEUNIT::"OPP Pmt. Export Tools",'OpenPaymentReleaseUserSetup');
+          Notification.SEND;
+        END;
+      END;
+
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157972,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenBankCardPage@5157812(VAR Sender@5157802 : Page 5157972;VAR BankAccount@5157803 : Record 270;VAR OPplusPmtEnabled@5157804 : Boolean);
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPplusPmtEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157973,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenCustBankCardPage@5157858(VAR Sender@5157802 : Page 5157973;VAR CustBankAcc@5157803 : Record 287;VAR OPplusPmtEnabled@5157804 : Boolean);
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPplusPmtEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5157974,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenVendBankCardPage@5157859(VAR Sender@5157802 : Page 5157974;VAR VendBankAcc@5157803 : Record 288;VAR OPplusPmtEnabled@5157804 : Boolean);
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPplusPmtEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,39,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenGeneralJournalPage@5157806(VAR Sender@5157802 : Page 39;VAR GenJournalLine@5157803 : Record 81;VAR OPplusPmtEnabled@5157804 : Boolean);
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPplusPmtEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeStartOrContinuePosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeStartOrContinuePosting@5157807(VAR GenJnlLine@5157802 : Record 81;LastDocType@5157803 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder';LastDocNo@5157804 : Code[20];LastDate@5157805 : Date;VAR NextEntryNo@5157806 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      OPPPmtExpTools.PostPmtExtended(GenJnlLine);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.07.16   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,445 @@
+﻿OBJECT Page 5157947 OPP Ext. Features Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Einrichtung;
+               ENU=Ext. Features Setup];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table5157802;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+
+                 OPPExtEnabled := OPPLicInfo.IsExtended;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157901 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157829 ;1   ;Action    ;
+                      CaptionML=[DEU=Währungswechselkurse &importieren;
+                                 ENU=Currency Exchange Rates &Import];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157809;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157898 ;1   ;Action    ;
+                      CaptionML=[DEU=Aufgabenwarteschlange für Wechselkursimport;
+                                 ENU=Job Queue Entry for Currency Exchange Rates Import];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JobTimeSheet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPPmtImpTools.InsertJobQueueEntry;
+                               END;
+                                }
+      { 5157826 ;1   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157904;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157905;1;Group     ;
+                Name=PmtImpSetup;
+                CaptionML=[DEU=Erw. Ausgleich;
+                           ENU=Ext. Application] }
+
+    { 5157906;2;Field     ;
+                ToolTipML=DEU=Hier tragen Sie den gültigen Wert in Mandantenwährung (MW) ein, welcher bei der Funktion ∙Saldo ausgleichen∙ im Fenster Erweiterter Ausgleich der Grenzwertvalidierung dienen wird. Ist der verbleibende Ausgleichssaldo" kleiner" oder "gleich" des hier eingetragen Wertes, wird der Ausgleichssaldo vom System als Skonto ausgebucht. Ist der verbleibende Ausgleichssaldo höher als der hier eingetragene Wert, wird der Ausgleichssaldo vom System nicht als Skonto verbucht. Beim erstmaligen Ausführen der Funktion "Einrichtungsdaten OPplus erstellen" wird der Wert auf 10,00 voreingestellt.;
+                ApplicationArea=#All;
+                SourceExpr="Limit Apply Pmt. Discount" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=DEU=Hier geben Sie den Code der Nummernserie ein, die verwendet werden Soll um Verbänden Nummern zuzuordnen. Klicken Sie auf den AssistButton rechts im Feld um sich die bereits in der Tabelle Nummernserie eingerichteten Nummernserien anzusehen. Wenn Sie mehr als eine Nummernserie für Verbände verwenden möchten können Sie eine Verbindung zwischen den entsprechenden Serien in der Tabelle Nr.-Serienverbindung einrichten. So können Sie einen Code für zwei oder mehr Nummernserien verwenden.;
+                ApplicationArea=#All;
+                SourceExpr="Association Nos.";
+                Importance=Additional;
+                Visible=OPPExtEnabled;
+                Enabled=OPPExtEnabled;
+                Editable=OPPExtEnabled }
+
+    { 5157857;2;Field     ;
+                ToolTipML=DEU=Ist dieser Haken gesetzt, so kann die Performance beim Öffnen des Erw. Ausgleiches in Verbindung mit Verbänden und Verbünden gesteigert werden. Hierzu werden die verbundenen Posten direkt mit einem Filter auf das Feld Verbandsnr. im Posten gesucht. Ist das Feld nicht aktiviert, so werden die verbundenen Posten über die Tabelle der verbundenen Kreditoren bzw. Debitoren gesucht.;
+                ApplicationArea=#All;
+                SourceExpr="Search Cust./Vend. over Assoc.";
+                Importance=Additional;
+                Visible=OPPExtEnabled;
+                Enabled=OPPExtEnabled;
+                Editable=OPPExtEnabled }
+
+    { 5157866;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie bestimmen, wie das System sich beim Verlassen des Erw. Ausgleichs verhalten soll, wenn zum Zeitpunkt des Verlassens ein Saldo entstanden ist. Hier haben Sie die Option "neue Zeile" und "Optionen". Wenn Sie "neue Zeile" wählen, so wird bei einem Ausgleichssaldo entsprechend eine neue Zeile für das ursprüngliche Konto eingetragen, die den Restbetrag entsprechend aufweist. Wenn Sie "Optionen" wählen, öffnet sich ein Fenster mit vier weiteren Optionen.;
+                ApplicationArea=#All;
+                SourceExpr="Action if Balance in Appl." }
+
+    { 5157850;2;Field     ;
+                ToolTipML=DEU=Über dieses Feld wählen Sie die Vorgabeaktion, mit der sich die Ausgleichssaldenmaske öffnet. Die möglichen Optionen sind: Eine neue Zeile bilden: es wird eine neue Zeile auf dem Konto gebildet, für das der Postenausgleich gestartet wurde. Als Überzahlung buchen: Handelt es sich um eine Überzahlung, so bleibt die Zahlung offen. Als Skonto ausbuchen: die Anwendung bestimmt den Posten mit dem oden Saldo bei diesem Posten über Skonto aus. Über Sachkonto ausbuchen: Hier können Sie ein beliebiges Sachkonto wählen, auf das die Differenz gebucht werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Def. Action if Bal. in Appl." }
+
+    { 5157865;2;Field     ;
+                ToolTipML=DEU=Wenn Sie für einen Soll-Ausgleichssaldo ein bestimmtes fest definiertes Konto haben, so können Sie dies in diesem Feld eintragen. Dies wird in der Erw. Zahlungstoleranz vorgeschlagen und kann entsprechend geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Def. Appl. Bal. Debit Acc." }
+
+    { 5157864;2;Field     ;
+                ToolTipML=DEU=Wenn Sie für einen Haben-Ausgleichssaldo ein bestimmtes fest definiertes Konto haben, so können Sie dies in diesem Feld eintragen. Dies wird in der Erw. Zahlungstoleranz vorgeschlagen und kann entsprechend geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Def. Appl. Bal. Credit Acc." }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=Erweitert: Pro ausgeglichener Rechnung wird ein Zahlungsposten gebucht. Standard: Entspricht dem NAV-Standardverhalten, es wird immer nur ein Zahlungsposten gebucht.;
+                           ENU=Extended: One payment entry for each applied invoice is posted. Standard: Correlates to the NAV standard, here only one payment entry is posted.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Method in Ext. App." }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Haben Sie im Erweiterten Ausgleich einen Ausgleich über Verbände oder mit debitorisch/kreditorischer Verrechnung erfasst oder haben Sie einen Ausgleichssaldo bestätigt, wurde die Buchung im Buchungsblatt als Splitbuchung (Aufteilungsbuchung) dargestellt. Dabei war die erste Zeile die Bankbuchung, die folgenden Zeilen die Buchungen auf den Personenkonten und die letzte Zeile ggf. die Saldobuchung. Hier können Sie einstellen, ob Sie weiterhin die Splitbuchung erhalten wollen oder ob jede Zeile für sich mit dem entsprechenden Bankkonto als Gegenkonto ins Buchungsblatt gestellt wird.;
+                           ENU=If you have entered a balance for associations or a balance with a debit/credit clearing or if you have confirmed an application balance in the Ext. Application, it has been considered in the journal as split posting (distribution posting). The first line is the bank posting, the following lines represent postings to the person accounts, and the last line is the balance posting (if applicable). Here you can specify if you want the system to continue with split posting or if you want each line to be shown in the journal with the corresponding bank account as balancing account.];
+                ApplicationArea=#All;
+                SourceExpr="Split Posting with Ext. Appl." }
+
+    { 5157909;2;Field     ;
+                ToolTipML=DEU=Wenn Sie dieses Feld aktivieren werden im Erweiterten Ausgleich nur die Posten angezeigt deren Buchungsdatum vor dem Buchungsdatum der Zahlung liegt.;
+                ApplicationArea=#All;
+                SourceExpr="Consider Payment Date";
+                Importance=Additional }
+
+    { 5157908;2;Field     ;
+                ToolTipML=DEU=Wenn Sie dieses Feld aktivieren können Sie einen Posten mehrfach zuordnen. Setzen Sie hier einen Haken, wenn Sie eine Rechnung/Gutschrift innerhalb eines Fibu Buch.-Blattes durch mehrere (Teil-) Zahlungen ausgleichen wollen.;
+                ApplicationArea=#All;
+                SourceExpr="Allow Multiple Payment";
+                Importance=Additional }
+
+    { 5157907;2;Field     ;
+                ToolTipML=DEU=Wenn Sie dieses Feld aktivieren, wird der Zahlungsbetrag zunächst in einer Summe auf das Debitoren- bzw. Kreditorenkonto gebucht und dann automatisch mittels einer OP-Buchung auf die einzelnen Postenbeträge umgebucht. Das hat den Vorteil das man den Gesamtbetrag einer Zahlung leicht ablesen kann. Ist das Feld nicht aktiviert, wird die Zahlung gleich den in einzelnen Postenbeträgen auf das Konto gebucht. Die Gesamtsumme der Zahlung ist dann nicht sofort sichtbar sondern muss durch aufaddieren der einzelnen Posten ermittelt werden.;
+                ApplicationArea=#All;
+                SourceExpr="Post Pmt. Sum" }
+
+    { 5157863;2;Field     ;
+                ToolTipML=DEU=Die hier eingetragene Nummernserie wird für die Nummerierung der gesperrten Bankkonten verwendet. Die über die Funktion ∙Bankkonto sperren∙ für den Bankimport gesperrten Konten werden im Feld Code mit der nächst folgenden Nummer aus der Nummernserie belegt.;
+                ApplicationArea=#All;
+                SourceExpr="Start EA editable";
+                Importance=Additional }
+
+    { 5157870;2;Field     ;
+                ToolTipML=[DEU=Diese Einstellung wirkt sich nur aus, wenn der Buch.-Blatt Zeile bereits ausgeglichene Posten zugeordnet sind.;
+                           ENU=This setting only has an effect, if applied entries are linked to the Gen.-Jnl. Line.];
+                ApplicationArea=#All;
+                SourceExpr="Open Ext. App. with Filter";
+                Importance=Additional }
+
+    { 5157895;1;Group     ;
+                Name=PmtImpSetup31;
+                CaptionML=[DEU=Autom. Ausgleich;
+                           ENU=Auto Application];
+                GroupType=Group }
+
+    { 5157896;2;Field     ;
+                ToolTipML=DEU=Dieses Feld enthält den maximalen Betrag in Mandantenwährung einer Skontotoleranz. Der Feldinhalt wird während des Bankimportes mit OPplus berücksichtigt. Vorhandene Standardeinstellungen bzgl. Skontotoleranzen in der Finanzbuchhaltung Einrichtung werden hiervon nicht berührt. In diesem Feld bestimmen Sie, welche Abweichung Sie zwischen abgezogenem Skontobetrag und möglichem Skontobetrag im Modul Bankimport bei der OP-Suche für einen gefundene Debitoren oder Kreditoren akzeptieren. Hier geben Sie in der Regel den Betrag ein, bis zu dessen Höhe Sie Skontobeträge ohnehin nicht nachfordern würden.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Tolerance Amount" }
+
+    { 5157877;2;Field     ;
+                ToolTipML=DEU=Sie haben hier die Möglichkeit, einen prozentualen Wert für die Skontotoleranz einzutragen. Der berechnete Wert wird anschließend noch gegen den Skontotoleranzbetrag geprüft und übersteigt diesen nicht. Beispiel: Rechnungsbetrag: 1.000 EUR Skontotoleranzbetrag: 5 EUR Skontotoleranz %: 10% Die %-Berechnung ergibt das Ergebnis 100 EUR. Es wird dann aber der Maximalbetrag von 5 EUR verwendet. Rechnungsbetrag: 5 EUR Skontotoleranzbetrag: 5 EUR Skontotoleranz %: 10% Die %-Berechnung ergibt das Ergebnis 0,50 EUR. Es wird dann der errechnete Wert von 0,50 EUR verwendet.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Tolerance %" }
+
+    { 5157871;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld gesetzt ist, so wird die Skontotoleranz beim Import ins Buchblatt nicht nur bei Einzelausgleichen, sondern auch bei Mehrfachausgleich berücksichtigt. Die Skontotoleranz wird dann auf den Posten mit dem höchsten Skonto gebucht.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Tol. Multiple App." }
+
+    { 5157856;2;Field     ;
+                ToolTipML=DEU=Ist dieser Haken aktiviert, so wird die Skontotoleranz auch berücksichtigt, wenn der angewiesene Zahlbetrag den Rechnungsbetrag überschreitet. Ein automatischer (Einfach-) Ausgleich ist so auch bei Überzahlungen möglich.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount if overpaid" }
+
+    { 5157924;1;Group     ;
+                Name=PmtImpSetup4;
+                CaptionML=[DEU=Zlg. Import;
+                           ENU=Bank Import];
+                GroupType=Group }
+
+    { 5157834;2;Field     ;
+                ToolTipML=DEU=Wenn durch die Funktion ∙Rücklastinfos verarbeiten∙ die Originalbelege wieder geöffnet werden, kann im Feld ∙Abwarten∙ ein Textkürzel eingetragen werden, welches hier hinterlegt wird.;
+                ApplicationArea=#All;
+                SourceExpr="On Hold Returned Direct Debit" }
+
+    { 5157879;2;Field     ;
+                ToolTipML=DEU=Analog zur Möglichkeit, bei Rücklastschriften das Feld "Abwarten" setzen zu können, ist es hier möglich, auch die Zahlungsform automatisch zu ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Method Code Returned DD" }
+
+    { 5157874;2;Field     ;
+                ToolTipML=[DEU=Hier geben Sie die Gesamtlänge der Auszugsnummer an. Wenn die reale Auszugsnummer weniger Stellen hat, wird von der Anwendung mit führenden Nullen aufgefüllt.;
+                           ENU=Here you can enter the total length of the statement number. If the statement number has less numbers than specified in this field, it will be filled with leading zeros.];
+                ApplicationArea=#All;
+                SourceExpr="No. of Character Statement No." }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Geben Sie hier das Sachkonto an, das bei automatisch neu angelegten GV- Codes verwendet werden soll. Tragen Sie hier möglichst ein gesperrtes Sachkonto ein. (mehr Informationen entnehmen Sie dem Handbuch);
+                           ENU=In this field, enter the G/L account which will be used for new BC codes which were created automatically. You should preferably enter a blocked G/L account (for more information, please refer to the manual).];
+                ApplicationArea=#All;
+                SourceExpr="Default G/L Acc. for BC Code";
+                Importance=Additional }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld auf Ja gesetzt ist, wird die Tabelle Zahlungstransaktionen ebenfalls zur Kontierung herangezogen. Diese Tabelle soll z.B. von einer entsprechenden Partnerlösung für z.B. Webshop-Anbindung gefüllt werden können.;
+                           ENU=If you select the Yes option in this field, the Pmt. Transactions table will also be considered for account assignment. For example, you want to enable population of this table from a corresponding partner solution for a Webshop connection.];
+                ApplicationArea=#All;
+                SourceExpr="Analyze Pmt. Transactions" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, was zur Kontierung als erstes herangezogen werden soll: die Verwendungszwecke oder die Zahlungstransaktionen.;
+                           ENU=Here you can determine which of the two options to consider first during account assignment: the purposes or the payment transactions.];
+                ApplicationArea=#All;
+                SourceExpr="Priority Search Pmt. Transact." }
+
+    { 5157931;1;Group     ;
+                Name=PmtImpSetup5;
+                CaptionML=[DEU=Texte;
+                           ENU=Texts];
+                GroupType=Group }
+
+    { 5157935;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann hinterlegt werden, welcher Text in das Feld Beschreibung der Fibu Buch Buch.-Blattzeile bei Verwendung der Funktion Saldo ausgleichen im Fenster Erweiterten Ausgleich übertragen werden soll. In der Einrichtung der Texte können Sie folgende Platzhalter verwenden: %1 die Belegnummer des ausgeglichenen Postens %2 der Ausgleichsbetrag %3 der Skontobetrag %4 Skonto;
+                ApplicationArea=#All;
+                SourceExpr="Text Balance Posting" }
+
+    { 5157934;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann hinterlegt werden, welcher Text in das Feld Beschreibung der Fibu Buch Buch.-Blattzeile übertragen werden soll, wenn die Option Zlg.Summe buchen auf JA gesetzt ist [Feld auf Register Erw. Ausgleich]. In der Einrichtung der Texte können Sie folgende Platzhalter verwenden: %1 die Belegnummer des ausgeglichenen Postens %2 der Ausgleichsbetrag %3 der Skontobetrag %4 Skonto;
+                ApplicationArea=#All;
+                SourceExpr="Text Pmt. Sum Posting" }
+
+    { 5157933;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann hinterlegt werden, welcher Text in das Feld Beschreibung bei einer von der Anwendung herbeigeführten Rundungsbuchung übertragen werden soll. In der Einrichtung der Texte können Sie folgende Platzhalter verwenden: %1 die Belegnummer des ausgeglichenen Postens %2 der Ausgleichsbetrag %3 der Skontobetrag %4 Skonto;
+                ApplicationArea=#All;
+                SourceExpr="Text Rounding Posting" }
+
+    { 5157932;2;Field     ;
+                ToolTipML=DEU=Mit aktiver Option werden die hinterlegten Texte auch beim manuellen Ausgleich verwendet, wenn dieser über die Maske Erweiterter Ausgleich erfolgt.;
+                ApplicationArea=#All;
+                SourceExpr="Use Appl. Texts in Single App.";
+                MultiLine=Yes }
+
+    { 5157938;1;Group     ;
+                Name=PmtImpSetup6;
+                CaptionML=[DEU=Währung;
+                           ENU=Currency];
+                GroupType=Group }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=Der Eintrag wird bei dem Import mit der Option Neueste Kurse verwendet. In der zugehörigen Datei der EZB sind nur die aktuellen Umrechnungskurse bzgl. des Euros enthalten.;
+                ApplicationArea=#All;
+                SourceExpr="URL latest Rates" }
+
+    { 5157838;2;Field     ;
+                ToolTipML=DEU=Der Eintrag wird bei dem Import mit der Option Kurse letzte 90 Tage verwendet. In der zugehörigen Datei der EZB sind die Umrechnungskurse der letzten 90 Tage bzgl. des Euros enthalten.;
+                ApplicationArea=#All;
+                SourceExpr="URL Rates latest 90 Days" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Der Eintrag wird bei dem Import mit der Option Vorherigen Kurse verwendet. In der zugehörigen Datei der EZB sind alle Umrechnungskurse ab dem 4. Januar 1999 bzgl. des Euros enthalten.;
+                ApplicationArea=#All;
+                SourceExpr="URL all previous Rates" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU=An dieser Stelle tragen Sie die Vorgabe URL für den EZB Import ein.;
+                ApplicationArea=#All;
+                SourceExpr="Default URL for ECB Import" }
+
+    { 5157888;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Proxy Address";
+                Importance=Additional }
+
+    { 5157893;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Proxy Port";
+                Importance=Additional }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=In diesem Fall geht es um den Ausgleich, wenn eine FW-Rechnung mit einer MW-Zahlung, d.h. über eine MW-Bank ausgeglichen wird. Es gibt folgende Optionen: Standard: es wird wie im Standard reagiert, d.h. es wird beim Buchen der Währungsfaktor zum Buchungsdatum der Zahlung gezogen und der Betrag (MW) wird entsprechend korrigiert. Buch.-Blattzeile: Der Anwender ändert das Feld Betrag (MW) in der Buchblattzeile und der Währungsfaktor wird entsprechend angepasst und auch mit diesem Währungsfaktor gebucht.;
+                ApplicationArea=#All;
+                SourceExpr="Exch. Rate LCY applies FCY";
+                Visible=FALSE }
+
+    { 5157846;2;Field     ;
+                ToolTipML=DEU=In diesem Fall geht es umd en Ausgleich einer FW-Rechnung mit einer FW- Zahlung, d.h. über FW-Bank. Es gibt folgende Optionen: Standard: Die Zahlung aus dem erweiterten Buchungsblatt wird mit dem aktuell gültigen Kurs zum Buchungsdatum gebucht. Urspr. Faktor: Die Zahlung aus dem erweiterten Buchungsblatt wird mit dem Kurs der ausgeglichenen Rechnung gebucht. Werden mehrere Belege mit unterschiedlichen Kursen ausgeglichen, findet die Zahlungssummenbuchung mit einem Mischkurs statt und die Einzelausgleiche mit dem Ursprungsfaktor der ausgeglichenen Belege.;
+                ApplicationArea=#All;
+                SourceExpr="Exch. Rate FCY applies FCY";
+                Visible=FALSE }
+
+    { 5157820;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist im Sachpostenausgleich relevant. Hier gibt es 3 Einrichtungsmöglichkeiten: 1. Standard 2. Ja 3. Nein Ist das System auf Standard gestellt und ein Sachposten über 1000 USD wird durch den aktuellsten Kurs mit nur 900 USD ausgeziffert, so bucht Navision eine Kursdifferenz in Betrag und Betrag MW. Wird die Einstellung ∙Ja∙ verwendet, so zeigt das System an, dass die Rechnung seitens USD ausgeglichen ist. Lediglich der Betrag MW weicht ab. Es wird also ein Betrag von 0,00 (in USD) gebucht. Der Mandantenwährungsbetrag ist aber gefüllt und wird gebucht. Wird die Einstellung ∙Nein∙ gewählt, so wird der urspr. Währungsfaktor herangezogen. FW und MW Betrag stimmen somit überein und es gibt keine Differenzen zwischen den Beträgen des ursprünglichen und des Ausgleichspostens.;
+                ApplicationArea=#All;
+                SourceExpr="Calc Gain/Loss on G/L Account";
+                Visible=FALSE }
+
+    { 5157882;1;Group     ;
+                Name=PmtImpSetup7;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157883;2;Field     ;
+                CaptionML=[DEU=Release Nr.;
+                           ENU=Release No.];
+                ApplicationArea=#All;
+                SourceExpr=OPPLicInfo.GetVersion2;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157849;2;Field     ;
+                ToolTipML=DEU=Mit diesem Datum können Sie eine Abprüfung auf das Belegdatum in der gesamten Anwendung erzielen.;
+                ApplicationArea=#All;
+                SourceExpr="Allow Document Date From" }
+
+    { 5157848;2;Field     ;
+                ToolTipML=DEU=Mit diesem Datum können Sie eine Abprüfung auf das Belegdatum in der gesamten Anwendung erzielen.;
+                ApplicationArea=#All;
+                SourceExpr="Allow Document Date To" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt wird, so wird in die Sachposten bei Buchungen aus Einkaufsbelegen der entsprechende Text des Feldes "Beschreibung" übernommen.;
+                           ENU=If this field is checked, the description of an G/L Account posting in purchase documents will be entered in the G/L Entry.];
+                ApplicationArea=#All;
+                SourceExpr="Use Account-Texts for Entries" }
+
+    { 5157884;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt wird, so wird in die Sachposten bei Buchungen aus Verkaufsbelegen der entsprechende Text des Feldes "Beschreibung" übernommen.;
+                           ENU=If this field is checked, the description of an G/L Account posting in sales documents will be entered in the G/L Entry.];
+                ApplicationArea=#All;
+                SourceExpr="Use Acc.-Texts for Entries Sa." }
+
+    { 5157868;2;Field     ;
+                ToolTipML=DEU=Wird OPplus eingesetzt, werden die Dimensionen beim Erstellen einer Rechnung auch in den MWST-Posten gespeichert, so dass bei der Steuerkorrekturbuchung im Zusammenhang mit gewährten Skonti die entsprechenden Dimensionscodes zurückgebucht wurden. Es kann aber sein, dass keine MWST-Posten bei der Rechnung gebildet wurden oder dass aus anderen Gründen die Dimensionsposten z. B. aus dem Skontokonto selbst berechnet werden sollen. Für die Skontokorrektur können Sie aus den folgenden Parametern wählen: MWST. Posten Die Dimensionen der Skontokorrekturbuchung werden aus den Dimensionen der MWST-Posten gebildet. Fibu Buch.-Blattzeile (immer) Die Dimensionen der Skontokorrekturbuchung werden aus den Dimensionen der Fibu Buch.-Blattzeile übernommen Nicht leere Fibu Buch.-Blattzeile Die Dimensionen der Skontokorrekturbuchung werden aus den Dimensionen der Fibu Buch.-Blattzeile übernommen, wenn hier explizit Werte angeben werden. Sachkonto (immer) Die Dimensionen der Skontokorrekturbuch;
+                ApplicationArea=#All;
+                SourceExpr="Dim. for Pmt. Disc. Corr." }
+
+    { 5157867;2;Field     ;
+                ToolTipML=[DEU="Hier können die gewünschte Herkunft der Dimensionen für die Ausgleichsdetailposten ausgewählt werden. Analog zur Skontokorrektur können Sie aus folgenden zwei Parametern für die Dimension der Ausgleichsdetailposten wählen: Fibu Buch.-Blattzeile Die Dimensionen werden aus den Dimensionen der Fibu Buch.-Blattzeile übernommen. Ausgeglichener Posten Die Dimensionen werden aus den ausgeglichenen Posten übernommen. Nicht leere Fibu Buchblatt.-Zeile Die Dimension wird aus der Fibu Buch.-Blattzeile übernommen, wenn diese gefüllt ist; ansonsten wird sie aus dem ausgeglichenen Posten übertragen."];
+                ApplicationArea=#All;
+                SourceExpr="Dim. for Apply Line Details" }
+
+    { 5157881;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Keep Dim. Validating Bal. Acc.";
+                Importance=Additional }
+
+    { 5157894;2;Field     ;
+                CaptionML=[DEU=Berichts-Hyperlink farbig;
+                           ENU=Hyperlink in report in color];
+                ToolTipML=DEU=Dieses Feld wird zur Zeit nicht genutzt.;
+                ApplicationArea=#All;
+                SourceExpr="Hyperlink Color";
+                Importance=Additional }
+
+    { 5157869;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Handbuch im Internet;
+                           ENU=User Manual via Internet];
+                ApplicationArea=#All;
+                SourceExpr='www.OPplus.de';
+                Importance=Promoted }
+
+    { 5157939;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157941;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157940;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPPmtImpTools@5157806 : Codeunit 5157802;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPExtEnabled@5157803 : Boolean INDATASET;
+      OPPOnPremTools@5157804 : Codeunit 5157825;
+      WebServiceCodeunitMsg@5157805 : TextConst 'DEU=Im Standard-OPplus wird die Codeunit 5157811 zur Verfügung gestellt.;ENU=The Codeunit 5157811 is provided in the standard OPplus.';
+
+    LOCAL PROCEDURE ColorAppliedEntryOnAfterValidate@5157802();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorLocalApplicationOnAfterValidate@5157803();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorPartialApplicationOnAfterValidate@5157804();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusFinishedOnAfterValidate@5157805();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusAccountedOnAfterValidate@5157806();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusOpenOnAfterValidate@5157807();
+    BEGIN
+      // Not In Use
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

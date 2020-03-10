@@ -1,0 +1,57 @@
+﻿OBJECT Table 5157907 OPP Pmt. Prop. Head AZV Detail
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,AZV;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zlg. Vorschlagskopf AZV Detail;
+               ENU=Pmt. Proposal Head AZV Detail];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Gen. Journal Template;Code10       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattvorlage;
+                                                              ENU=Gen. Journal Template];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Gen. Journal Line   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattzeile;
+                                                              ENU=Gen. Journal Line] }
+    { 3   ;   ;Gen. Journal Batch  ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattname;
+                                                              ENU=Gen. Journal Batch];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Reference           ;Text27        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Referenz;
+                                                              ENU=Reference] }
+  }
+  KEYS
+  {
+    {    ;Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
