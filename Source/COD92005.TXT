@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.10.19;
-    Time=11:02:48;
+    Date=02.01.20;
+    Time=12:12:13;
     Version List=FNTest;
   }
   PROPERTIES
@@ -1157,6 +1157,7 @@
       ReturnShipmentLine_LT.RESET;
       ReturnShipmentLine_LT.SETRANGE("Return Order No.",PurchaseHeader_LT."No.");
       ReturnShipmentLine_LT.SETRANGE("Return Order Line No.", 10000);
+      ReturnShipmentLine_LT.FINDFIRST;
 
       PurchaseLine_LT.RESET;
       PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader2_LT."Document Type");

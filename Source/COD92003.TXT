@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.10.19;
-    Time=10:21:36;
+    Date=30.12.19;
+    Time=12:57:38;
     Version List=FNTest;
   }
   PROPERTIES
@@ -1482,8 +1482,6 @@
       // Create agent
       LibrarySalesFN_GC.CreateAgent(Agent_LT);
       LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT,Location_LT.Code,FALSE,'');
-      SalesHeader_LT.VALIDATE("Agent No.",Agent_LT.Code);
-      SalesHeader_LT.MODIFY;
 
       // [GIVEN] Renumber sales line line nos (simulate AutoSplitKey).
       SalesLine_LT.RESET;
@@ -1498,6 +1496,10 @@
       UNTIL SalesLine_LT.NEXT = 0;
 
       NoOfSalesLines_L := SalesLine_LT.COUNT;
+
+      // validate agent no. to trigger commission line creation
+      SalesHeader_LT.VALIDATE("Agent No.",Agent_LT.Code);
+      SalesHeader_LT.MODIFY;
 
       // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
       SalesHeader_LT.SetHideValidationDialog(TRUE);

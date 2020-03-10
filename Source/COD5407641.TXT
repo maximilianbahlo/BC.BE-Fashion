@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.09.19;
-    Time=16:41:11;
+    Date=30.12.19;
+    Time=12:28:49;
     Version List=FN14.02,PROV;
   }
   PROPERTIES
@@ -26,11 +26,12 @@
       DocumentCommissionLine_GTT.DELETEALL;
     END;
 
-    PROCEDURE GetDocComLinesFromBuffer@5079205(VAR DocumentCommissionLine_PTT@5079200 : TEMPORARY Record 5079336);
+    PROCEDURE GetDocComLinesFromBuffer@5079205(VAR DocumentCommissionLine_PTT@5079200 : TEMPORARY Record 5079336;OldSalesLine_PT@5079201 : Record 37);
     BEGIN
       // beterna SKe 05.09.2019
       // get lines from buffer
       DocumentCommissionLine_GTT.RESET;
+      DocumentCommissionLine_GTT.SETRANGE("Document Line No.", OldSalesLine_PT."Line No.");
       IF DocumentCommissionLine_GTT.FINDSET THEN BEGIN
         REPEAT
           DocumentCommissionLine_PTT := DocumentCommissionLine_GTT;

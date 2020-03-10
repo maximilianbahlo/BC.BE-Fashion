@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.11.19;
-    Time=10:06:09;
+    Date=02.01.20;
+    Time=12:10:54;
     Version List=FN14.02;
   }
   PROPERTIES
@@ -34,7 +34,7 @@
     END;
 
     [EventSubscriber(Table,6651,OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine)]
-    LOCAL PROCEDURE OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine@5079202(VAR ReturnShipmentLine@5079200 : Record 6651;PurchaseLine@5079201 : Record 39;VAR IsHandled@5079202 : Boolean);
+    LOCAL PROCEDURE OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine@5079202(VAR ReturnShipmentLine@5079200 : Record 6651;VAR PurchaseLine@5079201 : Record 39;VAR IsHandled@5079202 : Boolean);
     VAR
       ReturnShipmentLineFunctions_LC@5079203 : Codeunit 5232588;
     BEGIN
