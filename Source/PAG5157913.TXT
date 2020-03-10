@@ -1,0 +1,62 @@
+﻿OBJECT Page 5157913 OPP Payment Totals Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zahlungssummen;
+               ENU=Payment Totals];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157893;
+    SourceTableView=SORTING(Code);
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157815;1;Group     ;
+                CaptionML=[DEU=Zahlungssumme;
+                           ENU=Payment Total];
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der Code zur Identifizierung der Zahlungsart angezeigt. Dieses Feld kann nicht geändert werden.;
+                           ENU=This field shows the code of the payment type. The contents of this field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird von der Anwendung intern genutzt und kann nicht geändert werden.;
+                           ENU=This field is used internally by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Total (LCY)" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

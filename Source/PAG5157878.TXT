@@ -1,0 +1,265 @@
+﻿OBJECT Page 5157878 OPP Appl. Vend. Entries Pmt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Ausgeglichene Kreditorenposten Zlg.;
+               ENU=Applied Vendor Entries Pmt.];
+    SourceTable=Table25;
+    DataCaptionExpr=Heading;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 RESET;
+
+                 IF Rec."Entry No." <> 0 THEN BEGIN
+                   CreateVendLedgEntry := Rec;
+                   IF CreateVendLedgEntry."Document Type" = 0 THEN
+                     Heading := Text000
+                   ELSE
+                     Heading := FORMAT(CreateVendLedgEntry."Document Type");
+                   Heading := Heading + ' ' + CreateVendLedgEntry."Document No.";
+
+                   VendEntry.RESET;
+                   VendEntry := Rec;
+                   VendEntry.SETCURRENTKEY("Transaction No.");
+                   VendEntry.SETRANGE("Transaction No.",Rec."Transaction No.");
+
+                   IF VendEntry.FINDSET THEN
+                     REPEAT
+                       CreateVendLedgEntry := VendEntry;
+                       FindApplnEntriesDtldtLedgEntry;
+                       SETCURRENTKEY("Entry No.");
+                       SETRANGE("Entry No.");
+
+                       IF CreateVendLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                         "Entry No." := CreateVendLedgEntry."Closed by Entry No.";
+                         MARK(TRUE);
+                       END;
+
+                       SETCURRENTKEY("Closed by Entry No.");
+                       SETRANGE("Closed by Entry No.",CreateVendLedgEntry."Entry No.");
+                       IF FINDSET THEN
+                         REPEAT
+                           MARK(TRUE);
+                         UNTIL NEXT = 0;
+
+                     UNTIL VendEntry.NEXT = 0;
+                 END;
+
+                 SETCURRENTKEY("Entry No.");
+                 SETRANGE("Closed by Entry No.");
+                 MARKEDONLY(TRUE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157808 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Entries] }
+      { 5157806 ;2   ;Action    ;
+                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
+                                 ENU=Reminder/Fin. Charge Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 444;
+                      RunPageView=SORTING(Customer Entry No.);
+                      RunPageLink=Customer Entry No.=FIELD(Entry No.);
+                      Image=Recalculate }
+      { 5157805 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      ApplicationArea=#All;
+                      RunObject=Page 29;
+                      RunPageOnRec=Yes;
+                      Image=Entries }
+      { 5157804 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157802 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157818;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157817;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157814;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code" }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Remaining Amount" }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Amount" }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Currency Code";
+                Visible=FALSE }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Closed by Currency Amount";
+                AutoFormatType=1;
+                AutoFormatExpr="Closed by Currency Code";
+                Visible=FALSE }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Rcd.(LCY)" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 5157821;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157820;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157819;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CreateVendLedgEntry@5157802 : Record 25;
+      VendEntry@5157805 : Record 25;
+      Heading@5157804 : Text[50];
+      Text000@5157803 : TextConst 'DEU=Beleg;ENU=Document';
+
+    LOCAL PROCEDURE FindApplnEntriesDtldtLedgEntry@5157802();
+    VAR
+      DtldVendLedgEntry1@5157803 : Record 380;
+      DtldVendLedgEntry2@5157802 : Record 380;
+    BEGIN
+      DtldVendLedgEntry1.SETCURRENTKEY("Vendor Ledger Entry No.");
+      DtldVendLedgEntry1.SETRANGE("Vendor Ledger Entry No.",CreateVendLedgEntry."Entry No.");
+      DtldVendLedgEntry1.SETRANGE(Unapplied,FALSE);
+      IF DtldVendLedgEntry1.FINDSET THEN BEGIN
+        REPEAT
+          IF DtldVendLedgEntry1."Vendor Ledger Entry No." =
+             DtldVendLedgEntry1."Applied Vend. Ledger Entry No."
+          THEN BEGIN
+            DtldVendLedgEntry2.INIT;
+            DtldVendLedgEntry2.SETCURRENTKEY("Applied Vend. Ledger Entry No.","Entry Type");
+            DtldVendLedgEntry2.SETRANGE(
+              "Applied Vend. Ledger Entry No.",DtldVendLedgEntry1."Applied Vend. Ledger Entry No.");
+            DtldVendLedgEntry2.SETRANGE("Entry Type",DtldVendLedgEntry2."Entry Type"::Application);
+            DtldVendLedgEntry2.SETRANGE(Unapplied,FALSE);
+            IF DtldVendLedgEntry2.FINDSET THEN BEGIN
+              REPEAT
+                IF DtldVendLedgEntry2."Vendor Ledger Entry No." <>
+                   DtldVendLedgEntry2."Applied Vend. Ledger Entry No."
+                THEN BEGIN
+                  SETCURRENTKEY("Entry No.");
+                  SETRANGE("Entry No.",DtldVendLedgEntry2."Vendor Ledger Entry No.");
+                  IF FINDFIRST THEN
+                    MARK(TRUE);
+                END;
+              UNTIL DtldVendLedgEntry2.NEXT = 0;
+            END;
+          END ELSE BEGIN
+            SETCURRENTKEY("Entry No.");
+            SETRANGE("Entry No.",DtldVendLedgEntry1."Applied Vend. Ledger Entry No.");
+            IF FINDFIRST THEN
+              MARK(TRUE);
+          END;
+        UNTIL DtldVendLedgEntry1.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

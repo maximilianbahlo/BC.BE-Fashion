@@ -1,0 +1,216 @@
+﻿OBJECT Page 5157883 OPP VAT Entries Acc. Proof
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt. Posten Kontennachweis;
+               ENU=VAT Entries Accounting Proof];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157883;
+    SourceTableView=SORTING(Entry Type,Gen. Posting Type,VAT Bus. Posting Group,VAT Prod. Posting Group,Company,G/L Account No.);
+    PageType=List;
+    UsageCategory=Tasks;
+    ActionList=ACTIONS
+    {
+      { 5157808 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157805 ;1   ;Action    ;
+                      CaptionML=[DEU=&Tabelle aktualisieren;
+                                 ENU=&Refresh Table];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CopyGLtoBuffer.RUNMODAL;
+                                 CLEAR(CopyGLtoBuffer);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157810 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157809 ;1   ;Action    ;
+                      CaptionML=[DEU=&Drucken;
+                                 ENU=&Print];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 REPORT.RUN(REPORT::"OPP VAT Check");
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157807;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5157802;2;Field     ;
+                ToolTipML=DEU=Hier wird gezeigt, aus welchem Mandanten die Daten stammen.;
+                ApplicationArea=#All;
+                SourceExpr=Company;
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Hier wird die Postenart angezeigt (Sachposten oder MwSt.-Posten). Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Entry Type" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird die Sachkontonr. kopiert, auf die der Betrag gebucht ist. Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account No." }
+
+    { 5157814;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird der Sachkontoname angezeigt. Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Betrag des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden. Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                OnDrillDown=BEGIN
+                              IF "Entry Type" = "Entry Type"::"G/L Entry" THEN
+                                ShowGLEntries
+                              ELSE IF "Entry Type" = "Entry Type"::"VAT Entry" THEN
+                                ShowVATEntries;
+                            END;
+                             }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes MwSt.-Betrag des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Amount";
+                OnDrillDown=BEGIN
+                              IF ("Entry Type" = "Entry Type"::"G/L Entry") OR
+                                 ("Entry Type" = "Entry Type"::"VAT G/L Account")
+                              THEN
+                                ShowGLEntries
+                              ELSE IF "Entry Type" = "Entry Type"::"VAT Entry" THEN
+                                ShowVATEntries;
+                            END;
+                             }
+
+    { 5157811;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes Ursachencode des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code-Filter" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Dieses Feld wird vom Bericht nur gefüllt, wenn die Postenart MwSt.-Posten ist und bei der Aktualisierung eine MwSt.-Abrechnung ausgewählt wurde. In diesem Feld wird Ihnen die Rubrikennr. angezeigt, in welcher der MwSt.-Posten in der bei der Aktualisierung gewählten MwSt.-Abrechnung zugeordnet ist. Bei der MwSt.-Berechnungsart Erwerbsbesteuerung in Verbindung mit der Buchungsart Einkauf werden Ihnen die MwSt.-Posten zweimal angezeigt - einmal positiv und einmal negativ - jeweils mit der zugehörigen Rubrik in der MwSt.-Abrechnung.;
+                ApplicationArea=#All;
+                SourceExpr="Row. No. VAT Statement" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes Buchungsart des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes MwSt.-Geschäftsbuchungsgruppe des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden. geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes MwSt.-Produktbuchungsgruppe des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden. geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird Ihnen der Datumsfilter kopiert, den Sie bei der Aktualisierung verwendet haben. Das Feld kann hier nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Date Range" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=DEU=In dieses Feld wird der Wert des Feldes Globale Dimension 1 des zugehörigen Sachpostens kopiert. Das Feld kann nicht geändert werden. geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Filter" }
+
+    { 5157817;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157816;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157806;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GLEntries@5157805 : Record 17;
+      VATEntries@5157802 : Record 254;
+      CopyGLtoBuffer@5157806 : Report 5157889;
+
+    LOCAL PROCEDURE ShowGLEntries@5157803();
+    BEGIN
+      IF Company <> '' THEN
+        GLEntries.CHANGECOMPANY(Company);
+
+      GLEntries.RESET;
+      GLEntries.SETCURRENTKEY("G/L Account No.","Posting Date");
+      GLEntries.SETRANGE("G/L Account No.","G/L Account No.");
+      GLEntries.SETFILTER("Posting Date","Date Range");
+      GLEntries.SETRANGE("G/L Account No.","G/L Account No.");
+      GLEntries.SETRANGE("Gen. Posting Type","Gen. Posting Type");
+      GLEntries.SETRANGE("VAT Bus. Posting Group","VAT Bus. Posting Group");
+      GLEntries.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+      GLEntries.SETFILTER("Global Dimension 1 Code","Global Dimension 1 Filter");
+      PAGE.RUN(PAGE::"General Ledger Entries",GLEntries);
+    END;
+
+    LOCAL PROCEDURE ShowVATEntries@5157802();
+    BEGIN
+      IF Company <> '' THEN
+        VATEntries.CHANGECOMPANY(Company);
+
+      VATEntries.RESET;
+      VATEntries.SETCURRENTKEY(Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group","Posting Date");
+      VATEntries.SETFILTER("Posting Date","Date Range");
+      VATEntries.SETRANGE(Type,"Gen. Posting Type");
+      VATEntries.SETRANGE("VAT Bus. Posting Group","VAT Bus. Posting Group");
+      VATEntries.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+      VATEntries.SETFILTER("OPP Global Dimension 1 Code","Global Dimension 1 Filter");
+      PAGE.RUN(PAGE::"VAT Entries",VATEntries);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

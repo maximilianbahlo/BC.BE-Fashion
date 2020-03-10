@@ -1,0 +1,126 @@
+﻿OBJECT Codeunit 5157995 OPP Create Setup Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CreateData;
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CreateData@5157803();
+    VAR
+      OPPLicInfo@5157815 : Codeunit 5158000;
+      OPPPmtImpTools@5157814 : Codeunit 5157802;
+      OPPPmtExpTools@5157810 : Codeunit 5157892;
+    BEGIN
+      IF OPPLicInfo.IsBasicsLicensed THEN BEGIN
+        OPPPmtImpTools.SetSilent;
+        OPPPmtImpTools.Installation_Initialize;
+      END;
+
+      IF OPPLicInfo.IsPmtLicensed THEN BEGIN
+        OPPPmtExpTools.SetSilent;
+        OPPPmtExpTools.SetupPaymentExport;
+      END;
+      // call the integration event
+      OnAfterCreateSetupData;
+    END;
+
+    LOCAL PROCEDURE GetPmtExpSetupStatus@5157804(AggregatedAssistedSetup@5157802 : Record 1808) : Integer;
+    VAR
+      PmtExpSetup@5157803 : Record 5157892;
+      PmtImpSetup@5157804 : Record 5157802;
+    BEGIN
+      WITH AggregatedAssistedSetup DO BEGIN
+        IF PmtExpSetup.GET AND PmtImpSetup.GET THEN
+          IF (PmtExpSetup."Clearing Sender" = '') OR (PmtExpSetup."Default Country/Region Code" = '') THEN
+            Status := Status::"Not Completed"
+          ELSE
+            Status := Status::Completed
+        ELSE
+          Status := Status::"Not Completed";
+        EXIT(Status);
+      END;
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157810();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateSetupData@5157811();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157806();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,1808,OnRegisterAssistedSetup,"",Skip,Skip)]
+    LOCAL PROCEDURE OnRegisterAssistedSetup@5157802(VAR TempAggregatedAssistedSetup@5157802 : TEMPORARY Record 1808);
+    VAR
+      PmtExpSetup@5157803 : Record 5157892;
+      SetupExportTxt@5157804 : TextConst 'DEU=OPplus einrichten;ENU=Setup OPplus';
+    BEGIN
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::"OPP Data Wizard",
+                                                            FORMAT(SetupExportTxt),
+                                                            TRUE,
+                                                            PmtExpSetup.RECORDID,
+                                                            GetPmtExpSetupStatus(TempAggregatedAssistedSetup),
+                                                            '');
+    END;
+
+    [EventSubscriber(Table,1808,OnUpdateAssistedSetupStatus,"",Skip,Skip)]
+    LOCAL PROCEDURE OnUpdateAssistedSetupStatus@5157809(VAR TempAggregatedAssistedSetup@5157802 : TEMPORARY Record 1808);
+    VAR
+      SetupExportTxt@5157804 : TextConst 'DEU=OPplus einrichten;ENU=Setup OPplus';
+      PmtExpSetup@5157807 : Record 5157892;
+    BEGIN
+      TempAggregatedAssistedSetup.AddExtensionAssistedSetup(PAGE::"OPP Data Wizard",
+                                                            FORMAT(SetupExportTxt),
+                                                            TRUE,
+                                                            PmtExpSetup.RECORDID,
+                                                            GetPmtExpSetupStatus(TempAggregatedAssistedSetup),
+                                                            '');
+    END;
+
+    [EventSubscriber(Table,1875,OnRegisterBusinessSetup)]
+    LOCAL PROCEDURE InsertBusinessSetupOnRegisterBusinessSetup@5157805(VAR TempBusinessSetup@1000 : TEMPORARY Record 1875);
+    VAR
+      OPPPmtImportTxt@5157802 : TextConst 'DEU=OPplus Zlg. Import;ENU=OPP Pmt. Import';
+      OPPPmtImportDescriptionTxt@5157803 : TextConst 'DEU=Nehmen Sie allgemeine OPplus Zahlungsimport Einstellungen vor.;ENU=Make general OPP Payment Import settings.';
+      OPPKeywordsTxt@5157804 : TextConst 'DEU=OPplus;ENU=OPP';
+      DefaultIconFileNameTxt@5157805 : TextConst 'DEU=Standard;ENU=Default';
+      OPPPmtExportTxt@5157807 : TextConst 'DEU=OPplus Zlg. Export;ENU=OPP Pmt. Export';
+      OPPPmtExportDescriptionTxt@5157806 : TextConst 'DEU=Nehmen Sie allgemeine OPplus Zahlungsexport Einstellungen vor.;ENU=Make general OPP Payment Export settings.';
+    BEGIN
+      TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,OPPPmtImportTxt,OPPPmtImportDescriptionTxt,
+        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"OPP Pmt. Import Setup",DefaultIconFileNameTxt);
+      TempBusinessSetup.InsertBusinessSetup(TempBusinessSetup,OPPPmtExportTxt,OPPPmtExportDescriptionTxt,
+        OPPKeywordsTxt,TempBusinessSetup.Area::General,PAGE::"OPP Payment Export Setup",DefaultIconFileNameTxt);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  24.11.17   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

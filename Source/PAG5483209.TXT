@@ -1,0 +1,189 @@
+﻿OBJECT Page 5483209 OPP Installment Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,INS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ratenzahlungsplan Vorlage;
+               ENU=Installment Template];
+    SourceTable=Table5483209;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       CalcPercentValues;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157817 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;Action    ;
+                      CaptionML=[DEU=&Aufteilen;
+                                 ENU=&Split];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Split;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPInstallmentTools.SplitLines(Rec,SplitIn,SplitDesc,DueDateFormula,DiscountFormula,RateRest);
+                                 SplitIn := 0;
+                                 SplitDesc := '';
+                                 DueDateFormula := '';
+                                 DiscountFormula := '';
+                                 RateRest := 0;
+                                 CalcPercentValues;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157815;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157814;1;Group     ;
+                CaptionML=[DEU=Aufteilung;
+                           ENU=Split];
+                GroupType=Group }
+
+    { 5157813;2;Field     ;
+                CaptionML=[DEU=Anzahl Aufteilungen;
+                           ENU=No. of Splits];
+                ApplicationArea=#All;
+                SourceExpr=SplitIn }
+
+    { 5157812;2;Field     ;
+                CaptionML=[DEU=Aufteilungsbeschreibung;
+                           ENU=Split Description];
+                ApplicationArea=#All;
+                SourceExpr=SplitDesc;
+                OnAssistEdit=BEGIN
+                               MESSAGE(PercentCodes);
+                             END;
+                              }
+
+    { 5157811;2;Field     ;
+                CaptionML=[DEU=Fälligkeitsformel Aufteilung;
+                           ENU=Split Due Date Formula];
+                ApplicationArea=#All;
+                SourceExpr=DueDateFormula;
+                OnValidate=VAR
+                             InvalidFormulaError@5157802 : TextConst 'DEU=Sie haben eine ungültige Fälligkeitsformel eingegeben. Kalkulationen sind nicht zulässig.;ENU=You have entered an invalid Due Date-Formula.Calculations are not allowed.';
+                           BEGIN
+                             IF DiscountFormula = '' THEN
+                               DiscountFormula := DueDateFormula;
+
+                             IF STRPOS(FORMAT(DueDateFormula),'-') <> 0 THEN
+                               ERROR(FormulaErr);
+                             EVALUATE(TestFormula,DueDateFormula);
+                             IF STRLEN(DELCHR(FORMAT(DueDateFormula),'=','01234567890+')) > 1 THEN
+                               ERROR(InvalidFormulaError);
+                           END;
+                            }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Rest bei Aufteilung;
+                           ENU=Remainder of division];
+                OptionCaptionML=[DEU=Erste Position,Letzte Position;
+                                 ENU=First Position,Last Position];
+                ApplicationArea=#All;
+                SourceExpr=RateRest }
+
+    { 5157808;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Installment Template" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Installment Description";
+                OnAssistEdit=BEGIN
+                               ShowPercentCodes;
+                             END;
+                              }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Due Date Formula" }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rate of Amount";
+                OnValidate=BEGIN
+                             CalcPercentValues;
+                           END;
+                            }
+
+    { 5157821;1;Group      }
+
+    { 5157820;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157803;3;Group     ;
+                CaptionML=[DEU=Prozent;
+                           ENU=Percent];
+                GroupType=Group }
+
+    { 5157802;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(PercentSum,0,'<Sign><Integer Thousand><Decimals,3>');
+                Importance=Promoted;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      SplitIn@5157807 : Integer;
+      SplitDesc@5157806 : Text[30];
+      DueDateFormula@5157805 : Text[30];
+      DiscountFormula@5157804 : Text[30];
+      RateRest@5157803 : 'First,Last';
+      OPPInstallmentTools@5157802 : Codeunit 5483207;
+      PercentCodes@5157809 : TextConst 'DEU=%1: Nummer der Rate\%2: Max. Anzahl der Raten (Anzahl Aufteilungen)\%3: Belegnummer\%4: Urspr. Buchungstext;ENU=%1: Number of Rate\%2Max. Number of Rate (No. of Splits)\%3: Document No.\%4: Orig. Description';
+      FormulaErr@5157808 : TextConst 'DEU=Sie dürfen keine "-" Formeln eintragen.;ENU=You can''t enter "-" Formulas.';
+      PercentSum@5157810 : Decimal;
+      TestFormula@5157811 : DateFormula;
+
+    LOCAL PROCEDURE CalcPercentValues@5157802();
+    VAR
+      InstallmentTemplateLines@5157802 : Record 5483209;
+    BEGIN
+      PercentSum := 0;
+      InstallmentTemplateLines.SETRANGE("Installment Template Type","Installment Template Type");
+      InstallmentTemplateLines.SETRANGE("Installment Template","Installment Template");
+      IF InstallmentTemplateLines.FINDSET THEN
+        REPEAT
+          PercentSum := PercentSum + InstallmentTemplateLines."Rate of Amount";
+        UNTIL InstallmentTemplateLines.NEXT = 0;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

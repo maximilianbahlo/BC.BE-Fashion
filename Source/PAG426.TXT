@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,33 @@
     DataCaptionFields=Vendor No.;
     PageType=List;
     CardPageID=Vendor Bank Account Card;
+    ActionList=ACTIONS
+    {
+      { 5157803 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157804 ;1   ;Action    ;
+                      Name=OPP Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
+                                 ENU=Insert or modify the application fields for OPplus.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -29,6 +56,10 @@
                            ENU=Specifies a code to identify this vendor bank account.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Vendor No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Bank an, bei der dieses Bankkonto des Kreditors geführt wird.;
@@ -124,6 +155,16 @@
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.13   OPplus Payment
+                      - Vendor action added
+      -----------------------------------------------------
+    }
     END.
   }
 }

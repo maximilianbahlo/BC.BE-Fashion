@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04;
+    Version List=NAVW114.04,NAVDACH14.04,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -145,6 +145,17 @@
                                                               ENU=Tax Category] }
     { 20  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
+    { 5157882;;OPP Income Date VAT Post. Grp.;Code20;
+                                                   TableRelation="VAT Product Posting Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt. Prod. Grp. Folgemonat;
+                                                              ENU=Income Date VAT Post. Grp.];
+                                                   Description=TAX }
+    { 5157883;;OPP Shift Post.Type Sal/Prch.;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsart Einkauf/Verkauf drehen;
+                                                              ENU=Shift Posting Type Sales/Purch];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -367,6 +378,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

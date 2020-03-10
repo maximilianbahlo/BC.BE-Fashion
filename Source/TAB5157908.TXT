@@ -1,0 +1,102 @@
+﻿OBJECT Table 5157908 OPP Bundesbank Country Suppl.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Bundesbank Länder Ergänzung;
+               ENU=Bundesbank Country Supplement];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Document            ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dokument;
+                                                              ENU=Document] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      BlobBuffer@5157804 : TEMPORARY Record 99008535;
+      AZVSetup@5157802 : Record 5157906;
+      Text001@5157803 : TextConst 'DEU=%1 nicht vorhanden.;ENU=%1 not found.';
+      FileMgt@5157805 : Codeunit 419;
+      Text002@5157808 : TextConst 'DEU=Keine Länderliste importiert.;ENU=No country list imported.';
+      OPPTriggerMgt@5157806 : Codeunit 5158001;
+
+    PROCEDURE DocShowLocal@5157802();
+    VAR
+      ClientTempFileName@5157806 : Text;
+      ClientNameTxt@5157807 : TextConst 'DEU=laenderverzeichnis.pdf;ENU=countrylist.pdf';
+    BEGIN
+      CALCFIELDS(Document);
+      IF Document.HASVALUE THEN BEGIN
+        BlobBuffer.INIT;
+        BlobBuffer.Blob := Document;
+        BlobBuffer.INSERT;
+        IF OPPTriggerMgt.IsGUIAllowed THEN
+          ClientTempFileName := FileMgt.ClientTempFileName('pdf')
+        ELSE
+          ClientTempFileName := 'Laenderliste.pdf';
+        OPPTriggerMgt.BLOBExportGateway(BlobBuffer,ClientTempFileName,'.PDF');
+        BlobBuffer.DELETE;
+        IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+          IF FileMgt.ClientFileExists(ClientTempFileName) THEN
+            HYPERLINK(ClientTempFileName)
+          ELSE
+            MESSAGE(Text001,ClientNameTxt);
+        END;
+
+      END ELSE
+        MESSAGE(Text002);
+    END;
+
+    PROCEDURE DocShowWeb@5157804();
+    BEGIN
+      AZVSetup.GET;
+      HYPERLINK(AZVSetup."URL Bundesbank Country List");
+    END;
+
+    PROCEDURE DocImport@5157803();
+    BEGIN
+      IF NOT GET THEN BEGIN
+        INIT;
+        INSERT;
+      END;
+      BlobBuffer.INIT;
+      FileMgt.BLOBImport(BlobBuffer,'Laenderverzeichnis.pdf');
+      BlobBuffer.INSERT;
+      Document := BlobBuffer.Blob;
+      BlobBuffer.DELETE;
+      MODIFY;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

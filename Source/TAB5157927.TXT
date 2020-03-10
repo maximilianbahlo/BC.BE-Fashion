@@ -1,0 +1,68 @@
+﻿OBJECT Table 5157927 OPP General Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Account No.         ;Code20        ;TableRelation="Bank Account".No.;
+                                                   OnValidate=BEGIN
+                                                                SetAccountFields;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonummer;
+                                                              ENU=Account No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Name                ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 5   ;   ;Balance             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bank Account Ledger Entry".Amount WHERE (Bank Account No.=FIELD(Account No.)));
+                                                   CaptionML=[DEU=Saldo;
+                                                              ENU=Balance];
+                                                   Editable=No }
+    { 6   ;   ;Currency            ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währung;
+                                                              ENU=Currency] }
+  }
+  KEYS
+  {
+    {    ;User ID,Entry No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE SetAccountFields@1();
+    VAR
+      BankAccount@1000 : Record 270;
+    BEGIN
+      IF BankAccount.GET("Account No.") THEN
+        Name := BankAccount.Name;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,156 @@
+﻿OBJECT Page 5157928 OPP Role Center Usage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verwendung;
+               ENU=Usage];
+    SourceTable=Table5157925;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1001 : Codeunit 1430;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                   COMMIT;
+                 END;
+
+                 RoleCenterNotificationMgt.ShowNotifications;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157822;1;Group     ;
+                CaptionML=[DEU=Start Zahlungsimport;
+                           ENU=Start Payment Import];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5157817 ;    ;Action    ;
+                                  CaptionML=[DEU=Zahlungsimport Einrichtung;
+                                             ENU=Payment Import Setup];
+                                  ToolTipML=[DEU=Öffnet die Zahlungsimport Einrichtung für den Bereich "Import und Ausgleich".;
+                                             ENU=Opens the Payment Import Setup for the section "Import and Application".];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157802;
+                                  Image=TileSettings }
+                  { 5157802 ;    ;Action    ;
+                                  CaptionML=[DEU=Erw. Einrichtung;
+                                             ENU=Ext. Features Setup];
+                                  ToolTipML=[DEU=Öffnet die Erw. Zahlungsimport Einrichtung mit weiteren Feldern.;
+                                             ENU=Opens the Ext. Payment Import Setup with more fields.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157947;
+                                  Image=TileSettings }
+                  { 5157821 ;    ;Action    ;
+                                  CaptionML=[DEU=Erw. Zahlungsimports Buch.-Blatt;
+                                             ENU=Ext. Cash Receipt Journal];
+                                  ToolTipML=[DEU=Öffnet das Erw. Zahlungsimports Buch.-Blatt zur Bearbeitung der importierten Auszüge.;
+                                             ENU=Opens the Ext. Cash Receipt Journal to process the imported statements.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157811;
+                                  Image=TileNew }
+                  { 5157830 ;    ;Action    ;
+                                  CaptionML=[DEU=Offene Zlg. Importjournale;
+                                             ENU=Open Pmt. Import Registers];
+                                  ToolTipML=[DEU=Öffnet die offenen Zahlungsimportjournale zur Verarbeitung.;
+                                             ENU=Opens the open Pmt. Import Register for process.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157818;
+                                  Image=TileCurrency }
+                  { 5157831 ;    ;Action    ;
+                                  CaptionML=[DEU=OPplus Kontoeinstellungen Zlg. Import;
+                                             ENU=OPplus Account Settings Pmt. Import];
+                                  ToolTipML=[DEU=Öffnet die Kontoeinstellungen für den Zahlungsimport. Sie können hier auf Kontenebene Ausgleichsoptionen setzen.;
+                                             ENU=Opens the Account Settings for Pmt. Import. You can setup the application options for the accounts.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157953;
+                                  Image=TileSettings }
+                }
+                 }
+
+    { 5157820;1;Group     ;
+                CaptionML=[DEU=Start Zahlungsexport;
+                           ENU=Start Payment Export];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5157819 ;    ;Action    ;
+                                  CaptionML=[DEU=Zahlungsexport Einrichtung;
+                                             ENU=Payment Export Setup];
+                                  ToolTipML=[DEU=Öffnet die Zahlungsexport Einrichtung für den Bereich.;
+                                             ENU=Opens the Payment Export Setup.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157892;
+                                  Image=TileSettings }
+                  { 5157829 ;    ;Action    ;
+                                  CaptionML=[DEU=Kreditor Zahlungsvorschlag erstellen;
+                                             ENU=Vendor Create Pmt. Proposal];
+                                  ToolTipML=[DEU=Öffnet den Bericht zur Erstellung von Zahlungsvorschlägen für Kreditoren.;
+                                             ENU=Opens the Report for the payment proposal creation with account type vendor.];
+                                  ApplicationArea=#All;
+                                  RunObject=Report 5157892;
+                                  Image=TilePeople }
+                  { 5157818 ;    ;Action    ;
+                                  CaptionML=[DEU=Debitor Zahlungsvorschlag erstellen;
+                                             ENU=Customer Create Pmt. Proposal];
+                                  ToolTipML=[DEU=Öffnet den Bericht zur Erstellung von Zahlungsvorschlägen für Debitoren.;
+                                             ENU=Opens the Report for the payment proposal creation with account type customer.];
+                                  ApplicationArea=#All;
+                                  RunObject=Report 5157895;
+                                  Image=TilePeople }
+                  { 5157804 ;    ;Action    ;
+                                  CaptionML=[DEU=Sachkonto Zahlungsvorschlag erstellen;
+                                             ENU=G/L Acc. Create Pmt. Proposal];
+                                  ToolTipML=[DEU=Öffnet den Bericht zur Erstellung von Zahlungsvorschlägen für Sachkonten.;
+                                             ENU=Opens the Report for the payment proposal creation with account type G/L Account.];
+                                  ApplicationArea=#All;
+                                  RunObject=Report 5157911;
+                                  Image=TilePeople }
+                  { 5157803 ;    ;Action    ;
+                                  CaptionML=[DEU=Mitarbeiter Zahlungsvorschlag erstellen;
+                                             ENU=Empl. Create Pmt. Proposal];
+                                  ToolTipML=[DEU=Öffnet den Bericht zur Erstellung von Zahlungsvorschlägen für Mitarbeiter.;
+                                             ENU=Opens the Report for the payment proposal creation with account type employee.];
+                                  ApplicationArea=#All;
+                                  RunObject=Report 5157914;
+                                  Image=TilePeople }
+                  { 5157832 ;    ;Action    ;
+                                  CaptionML=[DEU=OPplus Kontoeinstellungen Zahlungsexport;
+                                             ENU=OPplus Account Settings Payment Export];
+                                  ToolTipML=[DEU=Öffnet die Kontoeinstellungen für den Zahlungsexport. Sie können hier auf Kontenebene Zahlungsoptionen setzen.;
+                                             ENU=Opens the Account Settings for Pmt. Export. You can setup the payment options for the accounts.];
+                                  ApplicationArea=#All;
+                                  RunObject=Page 5157954;
+                                  Image=TileSettings }
+                }
+                 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,720 @@
+﻿OBJECT Page 5157812 OPP CSV Port Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Karte;
+               ENU=CSV Port Card];
+    SourceTable=Table5157805;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,null,Journale,Details,Felder/Spalten;
+                                ENU=New,Process,null,Registers,Details,Fields/Columns];
+    OnInit=BEGIN
+             IsImport := TRUE;
+             IsExport := TRUE;
+             IsBankImport := TRUE;
+             NotBankImport := TRUE;
+             IsFixcol := TRUE;
+             NotFixCol := TRUE;
+             IsLogFile := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ToggleControls;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157845 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157844 ;1   ;ActionGroup;
+                      CaptionML=[DEU=C&SV Port;
+                                 ENU=C&SV Port] }
+      { 5157843 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=CSV Protokoll;
+                                 ENU=CSV Log File];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Log@5157802 : Record 5157807;
+                                 LogPage@5157803 : Page 5157817;
+                               BEGIN
+                                 Log.RESET;
+                                 Log.SETRANGE("Port Code",Code);
+                                 IF Log.FINDLAST THEN;
+                                 LogPage.SETTABLEVIEW(Log);
+                                 LogPage.RUNMODAL;
+                                 CLEAR(LogPage);
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal;
+                                 ENU=Pmt. Import Register];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=PaymentJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Register@5157803 : Record 5157808;
+                                 RegisterPage@5157802 : Page 5157818;
+                               BEGIN
+                                 Register.RESET;
+                                 Register.SETRANGE("Port Code", Code);
+                                 IF Register.FINDLAST THEN;
+                                 RegisterPage.SETTABLEVIEW(Register);
+                                 RegisterPage.RUNMODAL;
+                                 CLEAR(RegisterPage);
+                               END;
+                                }
+      { 5157804 ;2   ;Separator  }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Kopie anlegen;
+                                 ENU=Copy];
+                      ApplicationArea=#All;
+                      Image=Copy;
+                      OnAction=VAR
+                                 NewCode@5157803 : Code[20];
+                               BEGIN
+                                 NewCode := OPPCSVPortProcedures.CopyInterface(Rec);
+                                 IF NewCode <> '' THEN
+                                   IF Rec.GET(NewCode) THEN;
+                               END;
+                                }
+      { 5157815 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV Port exportieren;
+                                 ENU=Export CSV Port];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.CSVPortImpEx(Rec,Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157803 ;2   ;Separator  }
+      { 5157846 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157839 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Vorschau;
+                                 ENU=Preview];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=IsImport;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.RunPreview(Code);
+                               END;
+                                }
+      { 5157847 ;2   ;Action    ;
+                      CaptionML=[DEU=Import/Export;
+                                 ENU=Import/Export];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
+                                 COMMIT;
+                                 CASE Direction OF
+                                   Direction::Export: OPPCSVPortProcedures.Export(Code);
+                                   Direction::Import: OPPCSVPortProcedures.Import(Code,"File Name",FALSE);
+                                 END;
+                               END;
+                                }
+      { 5157848 ;2   ;Separator  }
+      { 5157814 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten;
+                                 ENU=Fields/Columns];
+                      Image=Table }
+      { 5157832 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle aktiv;
+                                 ENU=All active];
+                      ApplicationArea=#All;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Process;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157812 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle &inaktiv;
+                                 ENU=Mark all columns process&ing only];
+                      ApplicationArea=#All;
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::NoProcess;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157816 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle &validieren;
+                                 ENU=&Validate All Columns];
+                      ApplicationArea=#All;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::UseTrigger;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157817 ;3   ;Action    ;
+                      CaptionML=[DEU=&Nichts validieren;
+                                 ENU=Validate &No Column];
+                      ApplicationArea=#All;
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::NoTrigger;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157824 ;3   ;Action    ;
+                      CaptionML=[DEU=Spaltennr.1,2,3...;
+                                 ENU=Col. Nos. 1,2,3...];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Deflate;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157821 ;3   ;Action    ;
+                      CaptionML=[DEU=Spaltennr. 10, 20, 30...;
+                                 ENU=Col. Nos. 10, 20, 30...];
+                      ApplicationArea=#All;
+                      Image=AllLines;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Inflate;
+                                 OPPCSVPortProcedures.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157826 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten &neu;
+                                 ENU=Fields/Columns &New];
+                      Image=ExtendedDataEntry }
+      { 5157808 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Tabelle neu einlesen;
+                                 ENU=Rebuild From &Table];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=ImportDatabase;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromTable(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157878 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Datei neu einlesen;
+                                 ENU=Rebuild From &File];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromFile(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157827 ;3   ;Action    ;
+                      CaptionML=[DEU=&Benutzerdefiniert neu erstellen;
+                                 ENU=Rebuild &User Defined];
+                      ApplicationArea=#All;
+                      Image=NewSparkle;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromUser(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157828 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten an&hängen;
+                                 ENU=Fields/&Columns Add];
+                      Image=NewOrder }
+      { 5157829 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Tabelle;
+                                 ENU=From &Table];
+                      ApplicationArea=#All;
+                      Image=AddAction;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromTable(Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157830 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Datei anhängen;
+                                 ENU=Append From &File];
+                      ApplicationArea=#All;
+                      Image=AddAction;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromFile(Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157831 ;3   ;Action    ;
+                      CaptionML=[DEU=&Benutzerdefinierte anhängen;
+                                 ENU=Append &User Defined Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 OPPCSVPortProcedures.GetColsFromUser(Rec.Code,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157858;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157857;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157856;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält einen eindeutigen Code für den CSV-Port. Sie müssen im Feld ∙Code∙ stets eine Eingabe machen, bevor Sie die übrigen Felder im Fenster ∙CSV- Port∙ ausfüllen können.;
+                           ENU=This field contains an unique code for the CSV port. You need to specify the Code field before you can fill in the remaining fields of the CSV Port window.];
+                ApplicationArea=#All;
+                SourceExpr=Code;
+                Importance=Promoted }
+
+    { 5157855;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält eine kurze Beschreibung des CSV-Ports.;
+                           ENU=This field contains a short description of the CSV port.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 5157854;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Kompletter Pfad und Dateiname der zu bearbeitenden Datei.;
+                           ENU=This field contains the complete path and file name of the file to be processed.];
+                ApplicationArea=#All;
+                SourceExpr="File Name";
+                OnAssistEdit=VAR
+                               FileSelectionErr@5157802 : TextConst 'DEU=Die Dateiauswahl steht Ihnen im Webclient nicht zur Verfügung.;ENU=You can''t use the file selection in Webclient.';
+                             BEGIN
+                               IF FileMgt.IsWebClient THEN
+                                 ERROR(FileSelectionErr);
+                               IF Direction = Direction::Export THEN
+                                 "File Name" := FileMgt.SaveFileDialog(Text000,"File Name",Text002)
+                               ELSE
+                                 "File Name" := FileMgt.OpenFileDialog(Text001,"File Name",Text002);
+                             END;
+                              }
+
+    { 5157853;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, ob es sich um eine Import- oder eine Exportschnittstelle handelt. Beim Export werden dabei die ausgewählten Felder der zugrundeliegenden Tabelle in die externe Datei geschrieben.;
+                           ENU=Here you can specify if it is an import or export interface. The selected fields of the underlying table will be written into the external file during the export.];
+                ApplicationArea=#All;
+                SourceExpr=Direction;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157852;2;Field     ;
+                ToolTipML=[DEU=Wird im Feld "Bankimport" ein Haken gesetzt, wird die Schnittstelle an die Zahlungsimportdatei gebunden. Importierte Daten gehen immer in die Tabelle "Zahlungsposten". In diesem Fall müssen Sie beachten, dass mindestens die Spalten für die Felder "Bank-ID", "Konto-ID" und "Währungs-ID" definiert sind.;
+                           ENU=If you have placed a check mark in the Bank Import field, the interface will be used for the payment import file. Imported data are always saved in the Pmt. Entries table. In this case, make sure that at least the columns for the Bank ID, Account ID and Currency ID fields have been specified.];
+                ApplicationArea=#All;
+                SourceExpr=BankImport;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157851;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld tragen Sie die Nummer der Tabelle in der NAV-Datenbank ein, die von der aktuellen Schnittstelle gelesen oder bearbeitet werden soll. Um sich die zur Verfügung stehenden Werte anzeigen zu lassen, klicken Sie bitte auf den Lookup-Button rechts im Feld.;
+                           ENU=This field is used to enter the number of the table of the NAV database which is to be imported or processed from the current interface. In order to see the available options, click the lookup button to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr="Table No.";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                ToolTipML=[DEU=Der Name der Grundtabelle wird von der Anwendung automatisch ausgefüllt.;
+                           ENU=The name of the basic table will be automatically filled by the application.];
+                ApplicationArea=#All;
+                SourceExpr="Table Caption" }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie die Sortierung für den Export bestimmen. Über den AssistButton rechts im Feld stehen Ihnen folgende Sortierschlüssel zur Verfügung: "Nummer", "Suchbegriff", "Abstimmbar", "Geschäftsbuchungsgruppe" oder "Produktbuchungsgruppe";
+                           ENU=In this field, you can specify the sorting for the export. Click the AssistButton to the right of the field to see the available sorting keys: "Number", "Search Name", "Adjustable", "Bus. Posting Group" "Prod. Posting Group"];
+                ApplicationArea=#All;
+                SourceExpr=KeyString;
+                Importance=Additional;
+                Editable=notBankImport;
+                OnAssistEdit=VAR
+                               rRef@5157802 : RecordRef;
+                               KeyOptions@5157805 : Text[1024];
+                               kRef@5157806 : KeyRef;
+                               fRef@5157807 : FieldRef;
+                               index@5157808 : Integer;
+                               OptionNumber@5157809 : Integer;
+                               KeyString@5157810 : Text[255];
+                               i@5157803 : Integer;
+                               k@5157804 : Integer;
+                             BEGIN
+                               IF "Table No." > 0 THEN BEGIN
+                                 rRef.OPEN("Table No.");
+
+                                 FOR i := 1 TO rRef.KEYCOUNT DO BEGIN
+                                   kRef := rRef.KEYINDEX(i);
+                                   IF kRef.ACTIVE THEN BEGIN
+                                     FOR k := 1 TO kRef.FIELDCOUNT DO BEGIN
+                                       fRef := kRef.FIELDINDEX(k);
+                                       KeyOptions += fRef.CAPTION;
+                                       IF k < kRef.FIELDCOUNT THEN
+                                         KeyOptions += ' - ';
+                                     END;
+                                     IF i < rRef.KEYCOUNT THEN
+                                       KeyOptions += ',';
+                                   END;
+                                 END;
+
+                                 OptionNumber := STRMENU(KeyOptions,Rec.KeyIndex);
+
+                                 IF OptionNumber > 0 THEN BEGIN
+                                   k := 0;
+                                   FOR i := 1 TO rRef.KEYCOUNT DO BEGIN
+                                     index := i;
+                                     kRef := rRef.KEYINDEX(i);
+                                     IF kRef.ACTIVE THEN BEGIN
+                                       k += 1;
+                                       IF STRPOS(KeyOptions,',') > 0 THEN BEGIN
+                                         KeyString := COPYSTR(KeyOptions,1,STRPOS(KeyOptions,',')-1);
+                                         KeyOptions := COPYSTR(KeyOptions,STRPOS(KeyOptions,',') + 1);
+                                       END ELSE
+                                         KeyString := KeyOptions;
+                                     END;
+                                     IF k = OptionNumber THEN BEGIN
+                                       Rec.KeyString := KeyString;
+                                       Rec.KeyIndex := k;
+                                       rRef.CLOSE;
+                                       EXIT;
+                                     END;
+                                   END;
+                                 END ELSE
+                                   rRef.CLOSE;
+                               END;
+                             END;
+                              }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld kann eingetragen werden, ob die Importdatei (z.B. umsatze.txt) nach dem Import gelöscht werden soll oder nicht. Folgende Optionen stehen zur Verfügung: Fragen - Nachdem die Datei importiert ist erhalten Sie eine Abfrage ob die Datei gelöscht werden soll oder nicht. Ja - Die Datei wird nach dem Import immer gelöscht. Es erfolgt dabei keine Abfrage. Nein - Die Datei wird nach dem Import nicht gelöscht. Es erfolgt dabei keine Abfrage.;
+                           ENU=In this field, you can specify to delete the import file (e. g. sales.txt) after the import or not. The following options are available: Ask ? After the import of the file, a dialog box appears asking the user if the file shall be deleted or not. Yes - The file will be deleted after the import. No separate dialog box appears. No - The file will remain after the import. No separate dialog box appears.];
+                ApplicationArea=#All;
+                SourceExpr="Delete Import File";
+                Enabled=isimport }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Legt fest, ob die mit der gewählten Schnittstelle vorgenommenen Import- bzw. Exportvorgänge protokolliert werden sollen. Das Feld hat keine Auswirkung bei der Bearbeitung von Kontoauszügen und Avisen. Diese werden im Zahlungsjournal automatisch protokolliert.;
+                           ENU=In this field, you can specify to log the imports or exports performed via the selected interface. This field has no impact on the processing of statements and payment advices as they are automatically logged in the Pmt. Journal.];
+                ApplicationArea=#All;
+                SourceExpr=Logfile;
+                Importance=Additional;
+                Enabled=(notbankimport);
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157833;2;Field     ;
+                ToolTipML=[DEU="Dieses Feld ist nur dann aktiv, wenn Imp./Exp. Protokollieren = Ja ist. Aktivieren Sie dieses Feld, wird im CSV-Protokoll immer nur der letzte Vorgang aufgeführt.";
+                           ENU=This field is only active if the Log Imp./Exp. is set to Yes. If you activate this field, only the last import/export will be listed in the CSV log.];
+                ApplicationArea=#All;
+                SourceExpr=LogLastOnly;
+                Importance=Additional;
+                Enabled=islogfile }
+
+    { 5157859;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Zeichensatz der Ziel- bzw. Quelldatei angegeben.;
+                           ENU=This field is used to enter the character set of the target or source file.];
+                ApplicationArea=#All;
+                SourceExpr=Encoding }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld auf Ja setzten, können die Daten auch als XML-Datei exportiert werden.;
+                           ENU=If you select Yes in this field, the data can also be exported as XML file.];
+                ApplicationArea=#All;
+                SourceExpr=XML;
+                Enabled=IsExport }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Wenn Ihre CSV-Datei eine feste Spaltenbreite verwendet, tragen Sie hier bitte "Ja" ein.;
+                           ENU=If your CSV file has a fix column width, select the Yes option.];
+                ApplicationArea=#All;
+                SourceExpr=FixCol;
+                Importance=Additional;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist für die Berechnung der Länge der Ausgabezeile gedacht und kann nicht geändert werden.;
+                           ENU=This field is used for the calculcation of the output line length and cannot be modified.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=LineLen;
+                Importance=Additional;
+                Enabled=isFixcol }
+
+    { 5157866;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Feldtrenner der Ziel- bzw. Quelldatei angegeben. Machen Sie hier keine Angaben, wird das Tabulator-Zeichen eingesetzt.;
+                           ENU=This field is used to enter the field separator of the target or source file. If you leave this field empty, the tab character will be used instead.];
+                ApplicationArea=#All;
+                SourceExpr=Separator;
+                Enabled=notFixcol }
+
+    { 5157865;2;Field     ;
+                ToolTipML=[DEU=Hier wird geregelt, ob Feldinhalte in sog. ∙Delimiter∙ (Feldbegrenzer) eingeschlossen werden sollen. Zur Auswahl stehen keine Begrenzer doppelte Anführungszeichen einfache Anführungszeichen (Hochkommata). Nur beim Export zu beachten: Feldinhalte, die das als Separator (Feldtrenner) definierte Zeichen enthalten, werden immer zwischen doppelten Anführungszeichen ausgegeben.;
+                           ENU=This field is used to specify if field contents shall be included in so called delimiters (field separators). The following options are available: No Delimiters Double quotation marks Single quotation marks (apostrophes) Please consider during exports: Field contents which contain the character defined as separator (field separator) are always placed in double quotation marks.];
+                ApplicationArea=#All;
+                SourceExpr=Delimiter;
+                Enabled=notFixcol }
+
+    { 5157864;1;Part      ;
+                Name=Lines;
+                ApplicationArea=#All;
+                SubPageLink=Code=FIELD(Code);
+                PagePartID=Page5157813;
+                PartType=Page }
+
+    { 5157863;1;Group     ;
+                CaptionML=[DEU=Import;
+                           ENU=Import];
+                Visible=IsImport }
+
+    { 5157862;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Import relevant. Hier legen Sie fest wie viel Zeilen, die am Beginn einer Import-Datei stehen, übersprungen werden sollen.;
+                           ENU=This field is only relevant for the import. Here you can specify the number of lines which are in the beginning of the import file to be skipped by the system.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=SkipLines }
+
+    { 5157861;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Import relevant. Hier legen Sie fest wie viel Zeilen am Ende einer Import-Datei überlesen werden sollen.;
+                           ENU=This field is only relevant for the import. Here you can specify the number of lines which are in the end of the import file to be skipped by the system.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=DropLines }
+
+    { 5157860;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur für den Import relevant. Ist die Option aktiv, legt sie fest, ob Sätze beim Einfügen oder Ändern nach den Regeln der zugrunde liegenden Tabelle validiert werden sollen.;
+                ApplicationArea=#All;
+                SourceExpr="Use Trigger" }
+
+    { 5157870;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur bei der Richtung IMPORT aktiv. Ist die Option aktiv, legt sie fest, ob Sätze beim Einfügen oder Ändern nach den Regeln der zugrunde liegenden Tabelle validiert werden sollen..;
+                ApplicationArea=#All;
+                SourceExpr="OnValidate-Trigger" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur bei der Richtung IMPORT aktiv. Ist das Feld aktiviert, überspringt der Import solche Zeilen, da sich bereits Zeilen mit identischen Werten in der Zieltabelle befinden.;
+                           ENU=This field is only active in the IMPORT direction. If you activate this field, such lines will be skipped during the import as there are already lines with identical values in the target table.];
+                ApplicationArea=#All;
+                SourceExpr=OnFoundSkip;
+                Visible=FALSE;
+                Enabled=isimport;
+                Editable=FALSE }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur bei der Richtung Import aktiv. Hier legen Sie das Verhalten fest, wie sich der Import bei vorhandenen Datensätzen verhalten.;
+                           ENU=This field is only active in the IMPORT direction. Here you can specify how the import behaves with existing records.];
+                ApplicationArea=#All;
+                SourceExpr="Handle Existing Recs";
+                Enabled=isimport }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU=Der Wert von numerischen Feldern kann bei der Ein- bzw. Ausgabe folgendermaßen behandelt werden: "wie gespeichert" - bedeutet wie in der Datei Tabelle vorgefunden "absolut" - bedeutet Absolutbetrag "umkehren" - bedeutet Vorzeichen umkehren;
+                           ENU="The value of numeric fields can be processed as follows: ""As Saved"" = as found in the file table ""Absolute"" = absolute amount ""Change Sign"""];
+                ApplicationArea=#All;
+                SourceExpr=Amounts }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie das Datumsformat der Quelldatei eintragen. Es kann ein gültiger Format-String zur Ausgabe von Datumsfeldern eingetragen werden, wie bspw. │<Year>.<Month>.<Day>╩;
+                           ENU=Here you can enter the date format of the source file. This can be a valid format string for the output of date fields, e. g. │<Year>.<Month>.<Day>╥];
+                ApplicationArea=#All;
+                SourceExpr="Format Date" }
+
+    { 5157837;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie den Dezimaltrenner Komma oder Punkt auswählen. Die Vorbelegung ist Komma.;
+                           ENU=In this field, you can specify the decimal separator Comma or Full Stop. The default value of this field is Full Stop.];
+                ApplicationArea=#All;
+                SourceExpr=DecimalSep }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie eintragen, welches Kennzeichen als Tausendertrennung verwendet werden soll. Die Vorbelegung ist Punkt.;
+                           ENU=In this field, you can specify the character to be used as thousands separator. The default value of this field is Comma.];
+                ApplicationArea=#All;
+                SourceExpr=ThousandSep }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Im CSV-Port hat man die Möglichkeit, Zeilen mit bestimmten Textphrasen zu filtern. Beim Import wird die gesamte Zeile auf den Text geprüft. In Abhängigkeit zum Feld mit dem Namen ∙Filtertext als ∙auslassen∙∙ wird die Zeile dann importiert oder nicht.;
+                           ENU=In the CSV port, you can filter lines with specific text phrases. During the import, the entire line will be checked if it contains the specified text. Depending on the settings of the "Use Filter to Exclude" field, the line will be imported or not.];
+                ApplicationArea=#All;
+                SourceExpr=FilterStr }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU=Beim Import wird die gesamte Zeile auf den Filtertext geprüft. Ist die Phrase vorhanden, wird die Zeile importiert. Wenn der Haken bei ∙Filtertext als ∙auslassen∙∙ gesetzt ist, wird diese Zeile nicht eingelesen.;
+                           ENU=During the import, the entire line will be checked against the filter text. If the specified text phrase is found, the line will be imported. If the "Use Filter to Exclude" field contains a check mark, the line will not be imported.];
+                ApplicationArea=#All;
+                SourceExpr="Filter As Exclude" }
+
+    { 5157840;2;Field     ;
+                ToolTipML=[DEU=Es kommt vor, dass CSV Dateien erstellt werden, in denen das Steuerzeichen LF (Line Feed) nicht in Kombination mit dem Steuerzeichen CR (Carriage Return) auftritt. Dies führt in NAV dazu, dass ein Umbruch an Stellen erkannt wird, der eigentlich keinen darstellt. Ist dies der Fall, so müssen Sie entsprechend diesen Haken setzen.;
+                           ENU=It may happen that CSV files are created in which the control key LF (line feed) does not appear in combination with the control key CR (carriage return). Consequently, the NAV system interprets a line break which actually is no line break. In this case, it is recommended to activate this field.];
+                ApplicationArea=#All;
+                SourceExpr="Delete LF without CR in File";
+                Importance=Additional }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=Es ist möglich, dass innerhalb einer Zeile ein CR LF auftritt, obwohl eigentlich gar kein Umbruch angezeigt wird. Wenn dies der Fall ist, dann müssen Sie diesen Haken setzen.;
+                           ENU=It may happen that a CR LF appears within a line even though no line break is shown. In this case, it is recommended to activate this field.];
+                ApplicationArea=#All;
+                SourceExpr="Delete CRLF within Delimiter";
+                Importance=Additional }
+
+    { 5157834;1;Group     ;
+                CaptionML=[DEU=Export;
+                           ENU=Export];
+                Visible=IsExport;
+                GroupType=Group }
+
+    { 5157874;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur für den Export relevant. Ist dieses Feld markiert, werden in der ersten Zeile der Exportdatei die Feldnamen ausgegeben.;
+                ApplicationArea=#All;
+                SourceExpr=ExportFieldNames;
+                Enabled=Isexport }
+
+    { 5157873;2;Field     ;
+                Name=FormatDate1;
+                ToolTipML=[DEU=Gültige Felder: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>;
+                           ENU=Valid Data: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>];
+                ApplicationArea=#All;
+                SourceExpr="Format Date" }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=Gültige Felder: <Sign>< Integer>< Decimals>< Integer Thousand>;
+                           ENU=Valid Data: <Sign>< Integer>< Decimals>< Integer Thousand>];
+                ApplicationArea=#All;
+                SourceExpr="Format Decimals" }
+
+    { 5157871;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur für den Export relevant. Hier kann die Ausgabe von Wahrheitsfeldern festgelegt werden. Zur Auswahl stehen: ∙'ja/nein∙, ∙yes/no∙, ∙wahr/falsch∙, ∙true/false∙ sowie ∙0/1∙.;
+                ApplicationArea=#All;
+                SourceExpr=BoolFormat }
+
+    { 5157869;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur für den Export relevant. Die Groß-/Kleinschreibung regelt der bei ∙Format Wahrheitsfelder∙ gewählten Werte. Zur Auswahl stehen: alles groß (∙JA/NEIN∙) alles klein (∙ja/nein∙) gemischt (∙Ja/Nein∙).;
+                ApplicationArea=#All;
+                SourceExpr=BoolCase }
+
+    { 5157868;2;Field     ;
+                ToolTipML=DEU=Hier wird die Groß-/Kleinschreibung von Textfeldern / Spalten geregelt. Zur Auswahl stehen: alles groß alles klein unverändert, d.h. wie in Tabelle oder Datei vorgefunden. Dieser Wert kann für einzelne Spalten/Felder überschrieben werden.;
+                ApplicationArea=#All;
+                SourceExpr=TextCase }
+
+    { 5157879;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Hier legen Sie fest wie die Optionswerte ausgegeben werden sollen.;
+                           ENU=This field is only relevant for the export. Here you can specify how the option values will be saved.];
+                ApplicationArea=#All;
+                SourceExpr="Format Optionfields" }
+
+    { 5157867;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist nur für den Export relevant. Ist dieses Feld markiert, werden Zahlenfelder mit dem Wert Null nicht mit der Ziffer ∙0∙, sondern als leere Zeichenfolge ausgegeben.;
+                ApplicationArea=#All;
+                SourceExpr=Zero2Text }
+
+    { 5157806;2;Field     ;
+                Name=Amounts1;
+                ToolTipML=[DEU=Der Wert von numerischen Feldern kann bei der Ein- bzw. Ausgabe folgendermaßen behandelt werden: "wie gespeichert" - bedeutet wie in der Datei Tabelle vorgefunden "absolut" - bedeutet Absolutbetrag "umkehren" - bedeutet Vorzeichen umkehren;
+                           ENU="The value of numeric fields can be processed as follows: ""As Saved"" = as found in the file table ""Absolute"" = absolute amount ""Change Sign"""];
+                ApplicationArea=#All;
+                SourceExpr=Amounts }
+
+    { 5157823;2;Field     ;
+                Name=DecimalSep1;
+                ToolTipML=[DEU=In diesem Feld können Sie den Dezimaltrenner Komma oder Punkt auswählen. Die Vorbelegung ist Komma.;
+                           ENU=In this field, you can specify the decimal separator Comma or Full Stop. The default value of this field is Full Stop.];
+                ApplicationArea=#All;
+                SourceExpr=DecimalSep }
+
+    { 5157825;2;Field     ;
+                Name=ThousandSep1;
+                ToolTipML=[DEU=In diesem Feld können Sie eintragen, welches Kennzeichen als Tausendertrennung verwendet werden soll. Die Vorbelegung ist Punkt.;
+                           ENU=In this field, you can specify the character to be used as thousands separator. The default value of this field is Comma.];
+                ApplicationArea=#All;
+                SourceExpr=ThousandSep }
+
+    { 5157877;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157876;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157875;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPCSVPortProcedures@5157811 : Codeunit 5157804;
+      FileMgt@5157871 : Codeunit 419;
+      Text000@5157802 : TextConst 'DEU=Speichern unter;ENU=Save as';
+      Text001@5157803 : TextConst 'DEU=Datei öffnen;ENU=Open File';
+      Text002@5157804 : TextConst 'DEU=Textdateien (*.txt)|*.txt|CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=Text Files (*.txt)|*.txt|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      ProcessOption@5157805 : 'Process,NoProcess,UseTrigger,NoTrigger,Deflate,Inflate';
+      IsImport@5157806 : Boolean INDATASET;
+      IsExport@5157810 : Boolean INDATASET;
+      IsBankImport@5157807 : Boolean INDATASET;
+      NotBankImport@5157820 : Boolean INDATASET;
+      IsFixcol@5157808 : Boolean INDATASET;
+      NotFixCol@5157821 : Boolean INDATASET;
+      IsLogFile@5157809 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ToggleControls@5157802();
+    BEGIN
+      IsImport := Direction = Direction::Import;
+      IsExport := NOT IsImport;
+      IsBankImport := BankImport;
+      NotBankImport := NOT IsBankImport;
+      IsFixcol := FixCol;
+      NotFixCol := NOT FixCol;
+      IsLogFile := Logfile;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

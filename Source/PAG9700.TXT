@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,10 @@
                  FileManagement@1005 : Codeunit 419;
                  OfficeMgt@1001 : Codeunit 1630;
                  OrigMailBodyText@1000 : Text;
+                 OPPLicInfo@5157803 : Codeunit 5158000;
+                 DocumentMailing@5157804 : Codeunit 260;
+                 OPPVLSetupInfo@5157805 : Codeunit 5157864;
+                 OPPPmtExpSetupInfo@5157806 : Codeunit 5157913;
                BEGIN
                  OriginalFromEmail := OrigEmailItem."From Address";
 
@@ -60,6 +64,14 @@
                  END;
 
                  OrigMailBodyText := EmailItem.GetBodyText;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 IF ((OrigEmailItem."OPP Report Usage" = OPPPmtExpSetupInfo.WhatIsAdviceReport) OR (OrigEmailItem."OPP Report Usage" = OPPPmtExpSetupInfo.WhatIsAdviceReport + 1)) AND (OrigEmailItem."OPP Report Usage" <> 0) THEN
+                   DocumentMailing.CalculateAdviceBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 IF ((OrigEmailItem."OPP Report Usage" = OPPVLSetupInfo.WhatAreBalAckReports(0)) OR (OrigEmailItem."OPP Report Usage" = OPPVLSetupInfo.WhatAreBalAckReports(1))) AND (OrigEmailItem."OPP Report Usage" <> 0)  THEN
+                   DocumentMailing.CalculateBalAckBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 IF (OrigEmailItem."OPP Report Usage" = OPPPmtExpSetupInfo.WhatIsMandateReport) AND (OrigEmailItem."OPP Report Usage" <> 0)  THEN
+                   DocumentMailing.CalculateMandateBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 // gbedv OPP ------------------------------------------------- END
                  IF OrigMailBodyText <> '' THEN
                    BodyText := OrigMailBodyText
                  ELSE
@@ -324,6 +336,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+    }
     END.
   }
 }

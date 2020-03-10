@@ -1,0 +1,145 @@
+﻿OBJECT Page 5157817 OPP CSV Port Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CSV Port Protokoll;
+               ENU=CSV Port Log];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    ModifyAllowed=No;
+    SourceTable=Table5157807;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Das Import- bzw. Exportdatum.;
+                           ENU=The import or export date.];
+                ApplicationArea=#All;
+                SourceExpr="Processed at Date" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Zeigt an, ob es sich um einen Import oder einen Export handelte.;
+                           ENU=Indicates if it was an import or export.];
+                ApplicationArea=#All;
+                SourceExpr=Direction }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Hier sehen sie die bei der Ein- bzw. Ausgabe verwendete Tabelle.;
+                           ENU=Here you can see the table used for the input or output.];
+                ApplicationArea=#All;
+                SourceExpr="Table No." }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Hier sehen sie den Namen der bei der Ein- bzw. Ausgabe verwendeten Tabelle.;
+                           ENU=Here you can see the name of the table used for the input or output.];
+                ApplicationArea=#All;
+                SourceExpr="Table Caption" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Hier sehen sie Pfad und Dateiname der Ein- bzw. Ausgabedatei.;
+                           ENU=Here you can see the path and file name of the input or output file.];
+                ApplicationArea=#All;
+                SourceExpr="File Name" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Anzahl der Sätze / Zeilen, die vom gewählten Import- / Exportvorgang behandelt wurden.;
+                           ENU=Number of records/lines which have been considered by the selected import/export.];
+                ApplicationArea=#All;
+                SourceExpr="Records Total" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Import relevant und zeigt die Anzahl der neu angelegten Sätze.;
+                           ENU=This field shows the number of newly created records. It is only relevant for the import.];
+                ApplicationArea=#All;
+                SourceExpr="Records Inserted" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Import relevant und zeigt die Anzahl der geänderten Sätze.;
+                           ENU=This field shows the number of changed records. It is only relevant for the import.];
+                ApplicationArea=#All;
+                SourceExpr="Records Modified" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Import relevant und zeigt die Anzahl der nicht verarbeiteten Sätze / Zeilen.;
+                           ENU=This field shows the number of unprocessed records/lines. It is only relevant for the import.];
+                ApplicationArea=#All;
+                SourceExpr="Records Skipped" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Die Uhrzeit des gewählten Import- bzw. Exportvorgangs.;
+                           ENU=The time of the selected import or export.];
+                ApplicationArea=#All;
+                SourceExpr="Processed at Time" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Kennung des Benutzers, der den Import- bzw. Exportvorgang angestoßen hat.;
+                           ENU=ID of the user who has initiated the import or export.];
+                ApplicationArea=#All;
+                SourceExpr="User ID" }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Die für den gewählten Import- bzw. Exportvorgang verwendete Schnittstelle.;
+                           ENU=The interface used for the selected import or export.];
+                ApplicationArea=#All;
+                SourceExpr="Port Code" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Die Beschreibung der für den gewählten Import- bzw. Exportvorgang verwendeten Schnittstelle. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=The description of the interface used for the selected import or export. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Port Description" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Die laufende Nummer des gewählten Import- bzw. Export-Vorgangs.;
+                           ENU=The consecutive number of the selected import or export.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 5157811;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157809;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157807;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

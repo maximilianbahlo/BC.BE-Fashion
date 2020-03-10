@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -71,7 +71,18 @@
                 ToolTipML=[DEU=Legt einen Kopf für die Spalte fest.;
                            ENU=Specifies a header for the column.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Column Header" }
+                SourceExpr="Column Header";
+                OnAssistEdit=VAR
+                               OPplusAnalysisSetup@5157802 : Record 5157882;
+                             BEGIN
+                               // gbedv TAX -------------------------------------------------- BEGIN
+                               IF OPPLicInfo.IsAnalysis THEN
+                                 OPplusAnalysisSetup.ShowColumnLayoutText
+                               ELSE
+                                 ERROR(Text5157850);
+                               // gbedv TAX -------------------------------------------------- END
+                             END;
+                              }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Analysespaltenart an, die bestimmt, wie die Beträge in der Spalte berechnet werden.;
@@ -234,6 +245,8 @@
       AccSchedManagement@1000 : Codeunit 8;
       CurrentColumnName@1001 : Code[10];
       DimCaptionsInitialized@1005 : Boolean;
+      Text5157850@5157802 : TextConst 'DEU=Das OPplus Modul Bilanz und Umsatzsteuer ist nicht lizenziert.;ENU=The OPplus Granule Trial Balance and VAT is not licensed.';
+      OPPLicInfo@5157803 : Codeunit 5158000;
 
     LOCAL PROCEDURE CurrentColumnNameOnAfterValida@19064415();
     BEGIN
@@ -249,6 +262,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      BM   01.11.08   Balance Module
+      -----------------------------------------------------
+    }
     END.
   }
 }
