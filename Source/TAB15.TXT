@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -591,6 +591,112 @@
                                                               ENU=VAT Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
+    { 5157802;;OPP Dim. for System Entries;Option ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension für Systembuchung;
+                                                              ENU=Dim. for System Entries];
+                                                   OptionCaptionML=[DEU=Fibu Buch.-Blattzeile (immer),Sachkonto (immer),Sachkonto (wenn Buch.-Blattzeile leer);
+                                                                    ENU=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line)];
+                                                   OptionString=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line);
+                                                   Description=EA }
+    { 5157803;;OPP Check Tax Key   ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuerschlüssel prüfen;
+                                                              ENU=Check Tax Key];
+                                                   Description=EA }
+    { 5157852;;OPP Build Open Entries;Boolean     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offene Posten bilden;
+                                                              ENU=Build Open Entries];
+                                                   Description=GLOE }
+    { 5157853;;OPP Appl. Bal. Debit Acc.;Code20   ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichssaldo Sollkonto;
+                                                              ENU=Application Bal. Debit Account];
+                                                   Description=GLOE }
+    { 5157854;;OPP Appl. Bal. Credit Acc.;Code20  ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichssaldo Habenkonto;
+                                                              ENU=Application Bal. Credit Account];
+                                                   Description=GLOE }
+    { 5157862;;OPP Last Posting at ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Letzte Buchung am;
+                                                              ENU=Last Posting at];
+                                                   Description=VAL }
+    { 5157882;;OPP Acc. Schedule Name 1;Code10    ;TableRelation="Acc. Schedule Name";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemaname 1;
+                                                              ENU=Acc. Schedule Name 1];
+                                                   Description=TAX }
+    { 5157883;;OPP Acc. Schedule Name 2;Code10    ;TableRelation="Acc. Schedule Name";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemaname 2;
+                                                              ENU=Acc. Schedule Name 2];
+                                                   Description=TAX }
+    { 5157884;;OPP Acc. Schedule Name 3;Code10    ;TableRelation="Acc. Schedule Name";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemaname 3;
+                                                              ENU=Acc. Schedule Name 3];
+                                                   Description=TAX }
+    { 5157885;;OPP Acc. Schedule Line 1;Integer   ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 1));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemazeile 1;
+                                                              ENU=Acc. Schedule Line 1];
+                                                   BlankZero=Yes;
+                                                   Description=TAX }
+    { 5157886;;OPP Acc. Schedule Line 2;Integer   ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 2));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemazeile 2;
+                                                              ENU=Acc. Schedule Line 2];
+                                                   BlankZero=Yes;
+                                                   Description=TAX }
+    { 5157887;;OPP Acc. Schedule Line 3;Integer   ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 3));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemazeile 3;
+                                                              ENU=Acc. Schedule Line 3];
+                                                   BlankZero=Yes;
+                                                   Description=TAX }
+    { 5157888;;OPP Account Group 1 ;Code10        ;TableRelation="OPP G/L Account Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontengruppe 1;
+                                                              ENU=Account Group 1];
+                                                   Description=TAX }
+    { 5157889;;OPP Account Group 2 ;Code10        ;TableRelation="OPP G/L Account Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontengruppe 2;
+                                                              ENU=Account Group 2];
+                                                   Description=TAX }
+    { 5157890;;OPP Account Group 3 ;Code10        ;TableRelation="OPP G/L Account Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontengruppe 3;
+                                                              ENU=Account Group 3];
+                                                   Description=TAX }
+    { 5157891;;OPP Acc. Sched. Line Descr. 1;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 1),
+                                                                                                              Line No.=FIELD(OPP Acc. Schedule Line 1)));
+                                                   CaptionML=[DEU=Schemazeile Beschreibung 1;
+                                                              ENU=Acc. Sched. Line Description 1];
+                                                   Description=TAX;
+                                                   Editable=No }
+    { 5157892;;OPP Acc. Sched. Line Descr. 2;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 2),
+                                                                                                              Line No.=FIELD(OPP Acc. Schedule Line 2)));
+                                                   CaptionML=[DEU=Schemazeile Beschreibung 2;
+                                                              ENU=Acc. Sched. Line Description 2];
+                                                   Description=TAX;
+                                                   Editable=No }
+    { 5157893;;OPP Acc. Sched. Line Descr. 3;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(OPP Acc. Schedule Name 3),
+                                                                                                              Line No.=FIELD(OPP Acc. Schedule Line 3)));
+                                                   CaptionML=[DEU=Schemazeile Beschreibung 3;
+                                                              ENU=Acc. Sched. Line Description 3];
+                                                   Description=TAX;
+                                                   Editable=No }
+    { 5157894;;OPP Account Group 4 ;Code10        ;TableRelation="OPP G/L Account Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontengruppe 4;
+                                                              ENU=Account Group 4];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -604,6 +710,10 @@
     {    ;Name                                     }
     {    ;Account Type                             }
     {    ;Account Category                         }
+    {    ;OPP Account Group 1                      }
+    {    ;OPP Account Group 2                      }
+    {    ;OPP Account Group 3                      }
+    {    ;OPP Account Group 4                      }
   }
   FIELDGROUPS
   {
@@ -775,6 +885,18 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen.Ledger Open Entries
+                      - New Field added
+      TAX  01.04.12   Balance and Taxes
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

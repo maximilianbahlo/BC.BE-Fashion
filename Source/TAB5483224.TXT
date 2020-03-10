@@ -1,0 +1,144 @@
+﻿OBJECT Table 5483224 OPP FA Allocation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Dimension Set ID" := 0;
+               "Global Dimension 1 Code" := '';
+               "Global Dimension 2 Code" := '';
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text000,TABLECAPTION);
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Anlagenverteilung;
+               ENU=FA Allocation];
+    LookupPageID=Page5483229;
+    DrillDownPageID=Page5483229;
+  }
+  FIELDS
+  {
+    { 1   ;   ;FA No.              ;Code20        ;TableRelation="Fixed Asset";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagennr.;
+                                                              ENU=FA No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Allocation Type     ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verteilungsart;
+                                                              ENU=Allocation Type];
+                                                   OptionCaptionML=[DEU=,Normal-AfA,Erhöhte AfA,Zuschreibung,Sonder-AfA,Benutzerdef. AfA,,,Gewinn,Verlust,Buchwert (Gewinn),Buchwert (Verlust);
+                                                                    ENU=,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,,,Gain,Loss,Book Value (Gain),Book Value (Loss)];
+                                                   OptionString=,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,,,Gain,Loss,Book Value (Gain),Book Value (Loss) }
+    { 3   ;   ;Valid from          ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gültig ab;
+                                                              ENU=Valid from] }
+    { 4   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Account No.         ;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                IF "Account No." = '' THEN
+                                                                  EXIT;
+                                                                GLAcc.GET("Account No.");
+                                                                GLAcc.CheckGLAcc;
+                                                                IF "Allocation Type" < "Allocation Type"::Gain THEN
+                                                                  GLAcc.TESTFIELD("Direct Posting");
+                                                                Description := GLAcc.Name;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+    { 7   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Global Dimension 1 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 8   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Global Dimension 2 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 9   ;   ;Allocation %        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verteilung %;
+                                                              ENU=Allocation %];
+                                                   DecimalPlaces=1:1;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 10  ;   ;Account Name        ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("G/L Account".Name WHERE (No.=FIELD(Account No.)));
+                                                   CaptionML=[DEU=Kontoname;
+                                                              ENU=Account Name];
+                                                   Editable=No }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;FA No.,Allocation Type,Valid from,Line No.;
+                                                   SumIndexFields=Allocation %;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLAcc@5157803 : Record 15;
+      Text000@5157802 : TextConst 'DEU=Sie können eine %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+      DimMgt@5157804 : Codeunit 408;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@5157803(FieldNumber@5157802 : Integer;VAR ShortcutDimCode@5157803 : Code[20]);
+    BEGIN
+      DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
+    END;
+
+    PROCEDURE ShowDimensions@5157802();
+    BEGIN
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+          "Dimension Set ID",STRSUBSTNO('%1 %2 %3',"FA No.","Allocation Type","Line No."),
+          "Global Dimension 1 Code","Global Dimension 2 Code");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

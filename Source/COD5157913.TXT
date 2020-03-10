@@ -1,0 +1,109 @@
+﻿OBJECT Codeunit 5157913 OPP Pmt. Export Setup Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,PMT;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SetupRead@5157802 : Boolean;
+      PmtExpSetup@5157803 : Record 5157892;
+      OPPLicInfo@5157804 : Codeunit 5158000;
+
+    PROCEDURE SetSetupRead@5157808();
+    BEGIN
+      SetupRead := FALSE;
+      CLEARALL();
+    END;
+
+    PROCEDURE GetSetupInfo@5157803();
+    BEGIN
+      IF SetupRead THEN
+        EXIT;
+      SetupRead := TRUE;
+      IF PmtExpSetup.GET THEN;
+    END;
+
+    PROCEDURE CheckDemand4UpdatePayment@5157878();
+    VAR
+      DoStep2Err@5157802 : TextConst 'DEU=Sie müssen innerhalb eines Upgrade Prozesses erst den Step 2 Bericht ausführen, bevor Sie mit OPplus weiter arbeiten können!;ENU=You have to run the Step 2 report within an upgrade process first before you can continue with OPplus!';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+
+      GetSetupInfo;
+      IF STRPOS(PmtExpSetup."Update Version",'S1') <> 0 THEN
+        ERROR(DoStep2Err);
+      IF PmtExpSetup."Update Version" <> '10.00' THEN
+        OPPLicInfo.Demand4Update(2);
+      OPPLicInfo.CheckOPplusEvents;
+    END;
+
+    PROCEDURE IsSaveIbanInBlocks@5157855() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(PmtExpSetup."Save IBAN in blocks of 4");
+    END;
+
+    PROCEDURE WhatIsAdviceReport@5157870() : Integer;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT(0);
+
+      GetSetupInfo;
+
+      IF PmtExpSetup."Payment Avis Report ID" <> 0 THEN
+        EXIT(PmtExpSetup."Payment Avis Report ID")
+      ELSE
+        EXIT(5157893);
+    END;
+
+    PROCEDURE WhatIsMandateReport@5157893() : Integer;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT(0);
+
+      GetSetupInfo;
+      IF PmtExpSetup."SEPA DD Mandate Report ID" <> 0 THEN
+        EXIT(PmtExpSetup."SEPA DD Mandate Report ID")
+      ELSE
+        EXIT(5157898);
+    END;
+
+    PROCEDURE GetVerifyISOReference@5157802() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(PmtExpSetup."Verify ISO 11649 Reference");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,215 @@
+﻿OBJECT Page 5157995 OPP Advanced Accounting Rule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Kontierungsregel;
+               ENU=Advanced Accounting Rule];
+    SourceTable=Table5157825;
+    SourceTableView=SORTING(No.,Line No.)
+                    ORDER(Ascending);
+    OnNewRecord=BEGIN
+                  INIT;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 5157826;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie die Belegart für die Vorkontierung der Zeile auswählen;
+                           ENU=Here you can select the account type for initial account assignment of the line.];
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Hier wählen Sie die Kontoart, die für diese Zeile verwendet werden soll.;
+                           ENU=Here you can specify the account type to be used for this line.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Hier wählen Sie die Kontonr., die für diese Zeile verwendet werden soll.;
+                           ENU=Here you can select the account number to be used for this line.];
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Buchungsbeschreibung der erw. Kontierungsregel eingetragen.;
+                           ENU=This field is used to enter the posting description of the extended accounting rule.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle kann die Buchungsart eingetragen oder geändert werden.;
+                           ENU=This field is used to enter or to change the posting type.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle kann die Geschäftsbuchungsgruppe eingetragen oder geändert werden.;
+                           ENU=This field is used to enter or to change the business posting group.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle kann die Produktbuchungsgruppe eingetragen oder geändert werden.;
+                           ENU=This field is used to enter or to change the product posting group.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle kann die MwSt.-Geschäftsbuchungsgruppe eingetragen oder geändert werden.;
+                           ENU=This field is used to enter or to change the VAT business posting group.];
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle kann die MwSt.-Produktbuchungsgruppe eingetragen oder geändert werden.;
+                           ENU=This field is used to enter or to change the VAT product posting group.];
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 1 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 1 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 2 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 2 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 3 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 3 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 4 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 4 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 5 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 5 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 6 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 6 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 7 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 7 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 8 in dieser Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=In this field, you can specify the value to use to fill in the shortcut dimension 8 in the respective line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code" }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines" }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie den Betrag eintragen, der beim Aufteilen der Zeile verwendet werden soll.;
+                           ENU=In this field, you can specify the value to use for the distribution of the line.];
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Über dieses Feld können Sie eine prozentuale Ermittlung des Betrags für die Zeile einrichten.;
+                           ENU=This field is used to set up a percentage calculation of the amount for the line.];
+                ApplicationArea=#All;
+                SourceExpr=Percent }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Basis of Calculation" }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier ein bis zu maximal wieviel Zeichen nach dem Schlagwort geschaut werden soll, ob ein Dezimalwert beginnt.;
+                           ENU=In this field, enter the maximum number of characters the system will search for a term to check if a decimal value begins.];
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from" }
+
+    { 5157829;2;Field     ;
+                ToolTipML=[DEU=Wollen Sie statt dem Gegenkonto aus der Importschnittstelle für diese Zeile ein anderes Gegenkonto verwenden, tragen Sie die jeweilige Gegenkontoart ein. Diese Feld kann z.B. für zusätzliche Strafgebühren bei Rücklastschriften verwendet werden.;
+                           ENU=If you want to use another bal. account for this line than the bal. account of the import interface, enter the respective bal. account type here. This field can be used e. g. for additional penalty fees for returned direct debits.];
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type";
+                Importance=Additional }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Wollen Sie statt dem Gegenkonto aus der Importschnittstelle für diese Zeile ein anderes Gegenkonto verwenden, tragen Sie die jeweilige Gegenkontonr. ein. Diese Feld kann z.B. für zusätzliche Strafgebühren bei Rücklastschriften verwendet werden.;
+                           ENU=If you want to use another bal. account for this line than the bal. account of the import interface, enter the respective bal. account number here. This field can be used e. g. for additional penalty fees for returned direct debits.];
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No.";
+                Importance=Additional }
+
+    { 5157831;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Date Formula";
+                Importance=Additional }
+
+  }
+  CODE
+  {
+    VAR
+      PmtImpSetup@5157802 : Record 5157802;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   28.05.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

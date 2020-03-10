@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -474,6 +474,10 @@
                            END;
                             }
 
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP ECB Import" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -525,6 +529,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.12   New Field (ECB Import)
+      -----------------------------------------------------
+    }
     END.
   }
 }

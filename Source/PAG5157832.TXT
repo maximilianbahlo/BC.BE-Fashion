@@ -1,0 +1,221 @@
+﻿OBJECT Page 5157832 OPP BC Code Accounting Rules
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=GV Code Kontierungsregeln;
+               ENU=BC Code Accounting Rules];
+    ApplicationArea=#All;
+    SourceTable=Table5157811;
+    SourceTableView=SORTING(No.)
+                    WHERE(Field No.=CONST(42));
+    PageType=List;
+    UsageCategory=Administration;
+    OnNewRecord=BEGIN
+                  "Field No." := xRec."Field No.";
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5157806 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157807 ;1   ;Action    ;
+                      Name=Edit;
+                      ShortCutKey=Shift+Ctrl+E;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Ausgewählte Zeile im Bearbeitungsmodus öffnen.;
+                                 ENU=Open the selected row in edit mode.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157833;
+                      RunPageOnRec=Yes;
+                      RunPageView=SORTING(No.)
+                                  WHERE(Field No.=CONST(42));
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 5157805 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157996;
+                      RunPageView=SORTING(No.,Line No.)
+                                  ORDER(Ascending);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 5157814;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157813;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Import to Account No. }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld kann zur Kontierungshilfe herangezogen werden, um einen Textschlüssel (z.B. 070 für Schecks) oder den Text im Verwendungszweck oder im Auftraggeber für einen Kontierungsvorschlag zu verwenden.;
+                           ENU=This field can be used for account assignment in order to use a text code (e. g. 070 for checks) or the purpose text as accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr=Catchword }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld kann zur Kontierungshilfe herangezogen werden, um einen Textschlüssel (z.B. 070 für Schecks) oder den Text im Verwendungszweck oder im Auftraggeber für einen Kontierungsvorschlag zu verwenden. Die Kontierung wird nur vorgeschlagen, wenn das Schlagwort 1 und das Schlagwort 2 vorkommen.;
+                           ENU=This field can be used for account assignment in order to use a text code (e. g. 070 for checks) or the purpose text as accounting proposal. The accounting is only proposed if catchword 1 and catchword 2 are included.];
+                ApplicationArea=#All;
+                SourceExpr="Catchword 2" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Wählen Sie hier die Kontoart aus, die bei Verwendung der Kontierungsregel angewandt werden soll.;
+                           ENU=This field is used to select the account type to be used when applying the accounting rule.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account Type" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Wenn hier eine Kontonummer eingetragen ist, dann wird die Kontierung nur vorgeschlagen, wenn das Schlagwort 1 (und ggf. das Schlagwort 2) in Verbindung mit dieser Kontonummer vorkommen.;
+                           ENU=If you enter an account number in this field, the accounting will only be proposed if catchword 1 (and if applicable, catchword 2) is used in connection with this account number.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account No." }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Erfassen Sie in diesem Feld den Code einer Zlg. Import Schnittstelle, wenn Sie erreichen wollen, dass die betreffende Kontierungsregel nur für die ausgewählte Zlg.-Import Schnittstelle gelten soll.;
+                           ENU=This field is used to enter the code of a payment import interface if you want that the respective accounting only applies for the selected payment import interface.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Interface Code" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie eine Belegart für die Vorkontierung auswählen. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=In this field, you can select a document type for pre-accounting. The application will automatically assign this bank document during the import by using this data.];
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld geben Sie eine Kontoart an, wenn Bankbelege mit diesem Textschlüssel generell auf ein bestimmtes Konto gebucht werden. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=This field is used to specify an account type if you want to post bank documents with this text code on a specific account. The application will automatically assign this bank document during the import by using this data.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie eine Kontonummer angeben, wenn Bankbelege mit diesem Textschlüssel generell auf ein bestimmtes Konto gebucht werden. Die angezeigte Übersicht hängt von der im Feld Kontoart gewählten Kontoart ab: Sachkonto, Debitor, Kreditor oder Bankkonto. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=This field is used to specify an account number if bank documents with this text code are posted on a specific account. The contents of the list depend on the option selected in the Account Type field: G/L Account, Customer, Vendor, or Bank Account. The application will use this data to automatically assign the bank document during the import.];
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld dient der Eintragung einer Beschreibung (Buchungstext) welche im Kontierungsvorschlag erscheinen soll (z.B. Mietertrag Firma Meyer). Die Beschreibung der Buchblattzeile wird der Kontobezeichnung entnommen. Hier können Sie wie bei den wiederkehrenden Buchungsblättern des Standards Platzhalter verwenden. Es stehen folgende Codes zur Verfügung: %1 Laufender Tag als Name (z. B. Montag) %2 Laufende Woche als Nummer (z. B. 47) %3 Laufender Monat als Zahl (z.B. 11) %4 Laufender Monat als Name (z. B. November) %5 Name der aktuellen Buchhaltungsperiode (z. B. November) %6 Laufendes Jahr als Nummer (z. B. 2007) %7 vorheriger Monat als Nummer (z. B. 10);
+                           ENU=This field is used to enter a description (posting text) which will be used in the accounting proposal (e. g. rental income Company Meyer). The description of the journal line will be copied from the account name. Here you can use placeholders, as it is the case for recurring journals of the standard: The following codes are available: %1 current day as name (e. g. Monday) %2 current week as number (e. g. 47) %3 current month as number (e. g. 11) %4 current month as name (e. g. November) %5 name of current accounting period (e. g. November) %6 curent year as number (e. g. 2007) %7 previous month as number (e. g. 10)];
+                ApplicationArea=#All;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld kann der Code für die Shortcutdimension 1 eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                           ENU=Here you can specify the code for the shortcut dimension 1. The value of this field will be considered in the accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld kann der Code für die Shortcutdimension 2 eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                           ENU=Here you can specify the code for the shortcut dimension 2. The value of this field will be considered in the accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Belegart für die Vorkontierung der 2. Zeile auswählen.;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 2nd Line" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie eine Kontoart an, wenn bei Bankbelegen mit diesem Schlüssel generell der im Feld Differenzbetrag eingegebene Betrag auf ein bestimmtes Konto gebucht werden soll. Wenn Rücklastgebühren dem Debitor belastet werden, tragen Sie hier den Debitor ein und lassen das Feld Kontonr. 2. Zeile leer.;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 2nd Line" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie eine Kontonummer an, wenn bei Bankbelegen mit diesem Schlüssel generell der im Feld Differenzbetrag eingegebene Betrag auf ein bestimmtes Konto gebucht werden soll. Die angezeigte Übersicht hängt von der im Feld Kontoart 2. Zeile gewählten Kontoart ab: Sachkonto, Debitor, Kreditor oder Bankkonto. Die Anwendung wird für diesen Bankbeleg beim Import dann automatisch eine zweite Zeile mit dieser Kontierung erstellen. Sollen z. B. Rücklastgebühren dem Debitor belastet werden, lassen Sie dieses Feld leer und tragen Sie in das Feld Kontoart 2. Zeile Debitor ein.;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 2nd Line" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=DEU=Dieses Feld dient der Eintragung einer Beschreibung 2. Zeile (Buchungstext) welche im Kontierungsvorschlag erscheinen soll.;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 2nd Line";
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157825;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie einen Betrag an, der bei Bankbelegen mit diesem Textschlüssel automatisch auf ein zweites Konto gebucht werden soll z. B. Gebühren bei Rücklastschriften. Die Anwendung wird für diesen Bankbeleg beim Import dann automatisch eine zweite Zeile mit dieser Kontierung erstellen. Den importierten Betrag der ersten Zeile entsprechend vermindern.;
+                ApplicationArea=#All;
+                SourceExpr="Amount 2nd Line" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 1 für die 2. Zeile eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 2nd Line" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 2 für die 2. Zeile eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 2nd Line" }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, ob und wie viele Kontierungsregel sie über die Funktion Erw. Kontierungsregeln zugeordnet haben. Über diese Funktion können Sie jeder Kontierungsregel beliebig weitere Erw. Kontierungsregeln zuordnen.;
+                           ENU=This field shows if and how many accounting rules you have assigned via the Ext. Account Rules feature, which can be used to assign further extended accounting rules.];
+                ApplicationArea=#All;
+                SourceExpr="No. of Adv. Accounting Rules";
+                Visible=False }
+
+    { 5157828;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157827;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157826;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PmtImpSetup@5157802 : Record 5157802;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

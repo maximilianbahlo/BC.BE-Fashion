@@ -1,0 +1,82 @@
+﻿OBJECT Table 5157918 OPP Payment Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF Date = 0D THEN
+                 Date := TODAY;
+               "User ID" := USERID;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Bemerkungszeile;
+               ENU=Comment Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   OptionCaptionML=[DEU=Bankkonto Mandat;
+                                                                    ENU=Bank Account Mandat];
+                                                   OptionString=Bank Account Mandat }
+    { 2   ;   ;No.                 ;Code35        ;TableRelation=IF (Table Name=CONST(Bank Account Mandat)) "OPP Bank Account Mandate" WHERE (Mandate ID=FIELD(No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 5   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Comment             ;Text80        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 7   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+  }
+  KEYS
+  {
+    {    ;Table Name,No.,Line No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  05.05.15   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

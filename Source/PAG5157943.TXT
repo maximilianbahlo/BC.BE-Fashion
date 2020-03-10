@@ -1,0 +1,85 @@
+﻿OBJECT Page 5157943 OPP Role Center Info Pmt. Imp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsimport;
+               ENU=Payment Import];
+    SourceTable=Table5157925;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1001 : Codeunit 1430;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                   COMMIT;
+                 END;
+
+                 RoleCenterNotificationMgt.ShowNotifications;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157826;1;Group     ;
+                CaptionML=[DEU=Zahlungsimport Info;
+                           ENU=Payment Import Info];
+                GroupType=CueGroup }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Offene Imp. Journale;
+                           ENU=Open Imp. Registers];
+                ToolTipML=[DEU=Gibt die Anzahl der Zlg. Importjournale mit nicht vearbeiteten Kontoauszügen an.;
+                           ENU=Specifies the number of Pmt. Importregisters with not complete processed statements.];
+                ApplicationArea=#All;
+                SourceExpr="Open Pmt. Imp. Journal";
+                DrillDownPageID=OPP Open Pmt. Import Registers;
+                Image=Receipt }
+
+    { 5157804;2;Field     ;
+                CaptionML=[DEU=Offene Imp. Zeilen;
+                           ENU=Open Imp. Lines];
+                ToolTipML=[DEU=Gibt die Anzahl der nicht verarbeiteten Zlg. Importjournalzeilen an.;
+                           ENU=Specifies the number of not complete processed Pmt. Importregister lines.];
+                ApplicationArea=#All;
+                SourceExpr="Open Pmt. Imp. Journal Lines";
+                DrillDownPageID=OPP Pmt. Import Lines;
+                Image=Receipt }
+
+    { 5157802;2;Field     ;
+                CaptionML=[DEU=Offener Imp. Betrag;
+                           ENU=Open Imp. Amount];
+                ToolTipML=[DEU=Gibt den Betrag der nicht vearbeiteten Kontoauszügen an.;
+                           ENU=Specifies the amount of not complete processed Pmt. Importregisters.];
+                ApplicationArea=#All;
+                SourceExpr="Open Pmt. Imp. Amount";
+                DrillDownPageID=OPP Pmt. Import Lines;
+                Image=Cash }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

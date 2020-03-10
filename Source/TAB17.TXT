@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -239,6 +239,98 @@
     { 8005;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified DateTime];
                                                    Editable=No }
+    { 5157802;;OPP Pmt. Import Entry No.;Integer  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Imp. Zahlungsbeleg;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157803;;OPP Orig. Currency Code;Code10     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Währungscode;
+                                                              ENU=Orig. Currency Code];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157804;;OPP Original Amount (FCY);Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag (FW);
+                                                              ENU=Original Amount (FCY)];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157805;;OPP Posted at       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gebucht am;
+                                                              ENU=Posted on];
+                                                   Description=EA }
+    { 5157806;;OPP Applying Entry  ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsposten;
+                                                              ENU=Applying Entry];
+                                                   Description=GLOE }
+    { 5157807;;OPP Amount to Apply ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsbetrag;
+                                                              ENU=Amount to Apply];
+                                                   Description=GLOE }
+    { 5157852;;OPP Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Description=GLOE }
+    { 5157853;;OPP Remaining Amount;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Detailed Gen. Ledg. Entry".Amount WHERE (Gen. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                 Posting Date=FIELD(OPP Date Filter)));
+                                                   CaptionML=[DEU=Restbetrag;
+                                                              ENU=Remaining Amount];
+                                                   Description=GLOE;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 5157854;;OPP Applies-to Doc. Type;Option    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich-mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund];
+                                                   Description=GLOE }
+    { 5157855;;OPP Applies-to Doc. No.;Code20     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich-mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.];
+                                                   Description=GLOE }
+    { 5157856;;OPP Open            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offen;
+                                                              ENU=Open];
+                                                   Description=GLOE }
+    { 5157857;;OPP Closed by Entry No.;Integer    ;TableRelation="G/L Entry";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
+                                                              ENU=Closed by Entry No.];
+                                                   Description=GLOE }
+    { 5157858;;OPP Closed at Date  ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen am;
+                                                              ENU=Closed at Date];
+                                                   Description=GLOE }
+    { 5157859;;OPP Closed by Amount;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen mit Betrag;
+                                                              ENU=Closed by Amount];
+                                                   Description=GLOE;
+                                                   AutoFormatType=1 }
+    { 5157860;;OPP Applies-to ID   ;Code50        ;OnValidate=BEGIN
+                                                                TESTFIELD("OPP Open",TRUE);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichs ID;
+                                                              ENU=Applies-to ID];
+                                                   Description=GLOE }
+    { 5157861;;OPP Positive        ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Positiv;
+                                                              ENU=Positive];
+                                                   Description=GLOE }
+    { 5157862;;OPP Entry Comment   ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("OPP Ledger Entry Comment Line" WHERE (Table Name=CONST(G/L Account),
+                                                                                                            No.=FIELD(G/L Account No.),
+                                                                                                            Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Postenbemerkung;
+                                                              ENU=Entry Comment];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157882;;OPP Invoice Entrance Date;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -258,6 +350,12 @@
                                                    SumIndexFields=Amount }
     {    ;Gen. Bus. Posting Group,Gen. Prod. Posting Group }
     {    ;VAT Bus. Posting Group,VAT Prod. Posting Group }
+    {    ;G/L Account No.,OPP Applies-to ID,OPP Open,OPP Positive;
+                                                   KeyGroups=GLOE }
+    {    ;Document No.,Document Type,G/L Account No.;
+                                                   KeyGroups=GLOE }
+    {    ;OPP Closed by Entry No.                 ;KeyGroups=GLOE }
+    {    ;G/L Account No.,OPP Open,Posting Date   ;KeyGroups=GLOE }
   }
   FIELDGROUPS
   {
@@ -486,6 +584,23 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Field added
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - New Fields added
+                      - New Keys added
+      VAL  01.11.08   Views and Lists
+                      - New Field added
+      TAX  01.11.08   Tax and Balance
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

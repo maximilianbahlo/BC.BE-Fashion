@@ -1,0 +1,277 @@
+﻿OBJECT Page 5157982 OPP Bank Account Mandate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankkonto Mandat;
+               ENU=Bank Account Mandate];
+    SourceTable=Table5157913;
+    RefreshOnActivate=Yes;
+    OnAfterGetRecord=BEGIN
+                       SETRANGE("Mandate ID");
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF GETFILTER("Account No.") <> '' THEN
+                    "Account No." := GETFILTER("Account No.")
+                  ELSE
+                    "Account No." := xRec."Account No.";
+                  IF GETFILTER("Account Type") <> '' THEN BEGIN
+                    IF EVALUATE("Account Type",GETFILTER("Account Type")) THEN;
+                  END ELSE
+                    "Account Type" := xRec."Account Type";
+                  IF GETFILTER(Code) <> '' THEN
+                    Code := GETFILTER(Code)
+                  ELSE
+                    Code := xRec.Code;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5157826 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157825 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=Mandat drucken;
+                                 ENU=Print Mandate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      OnAction=VAR
+                                 BankAccMandate@5157805 : Record 5157913;
+                                 MandateLetter@5157804 : Report 5157898;
+                                 PmtExpSetup@5157895 : Record 5157892;
+                               BEGIN
+                                 PmtExpSetup.GET;
+                                 BankAccMandate.SETCURRENTKEY("Account Type","Account No.",Code,"Mandate ID");
+                                 BankAccMandate.SETRANGE("Account Type","Account Type");
+                                 BankAccMandate.SETRANGE("Account No.","Account No.");
+                                 BankAccMandate.SETRANGE(Code,Code);
+                                 IF "Mandate ID" <> '' THEN
+                                   BankAccMandate.SETRANGE("Mandate ID","Mandate ID");
+
+                                 IF PmtExpSetup."SEPA DD Mandate Report ID" <> 0 THEN BEGIN
+                                   REPORT.RUNMODAL(PmtExpSetup."SEPA DD Mandate Report ID",TRUE,FALSE,BankAccMandate);
+                                 END ELSE BEGIN
+                                   CLEAR(MandateLetter);
+                                   MandateLetter.SETTABLEVIEW(BankAccMandate);
+                                   MandateLetter.RUN;
+                                 END;
+                               END;
+                                }
+      { 5157832 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandat senden;
+                                 ENU=Send Mandate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 OPPPmtSendingTools@5157802 : Codeunit 5157912;
+                                 OPPPmtExpSetupInfo@5157803 : Codeunit 5157913;
+                               BEGIN
+                                 OPPPmtSendingTools.SendMandate(Rec,OPPPmtExpSetupInfo.WhatIsMandateReport);
+                               END;
+                                }
+      { 5157815 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandatshistorie;
+                                 ENU=Mandate History];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157983;
+                      RunPageView=SORTING(Mandate ID,Version No.);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
+                      Image=History }
+      { 5157830 ;1   ;Action    ;
+                      CaptionML=[DEU=Mandatsbenutzung;
+                                 ENU=Bank Acc. Mandate Usage];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157936;
+                      RunPageView=SORTING(Mandate ID,Entry No.);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
+                      Image=ElectronicNumber }
+      { 5157829 ;1   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157933;
+                      RunPageLink=Table Name=CONST(Bank Account Mandat),
+                                  No.=FIELD(Mandate ID);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld gibt die Kontoart des Mandates an. Es kann sich um Debitor oder Kreditor handeln.;
+                           ENU=This field shows the account type of the mandate (customer or vendor).];
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld gibt die Kontonr. des Mandates an.;
+                           ENU=This field shows the account number of the mandate.];
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld gibt den Namen des Kontos an.;
+                           ENU=This field shows the name of the account.];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld steht der Code des zugehörigen Bankkontos.;
+                           ENU=This field shows the code of the associated bank account.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld steht die IBAN des entsprechenden Mandats.;
+                           ENU=This field shows the IBAN of the corresponding mandate.];
+                ApplicationArea=#All;
+                SourceExpr=IBAN }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld steht der SWIFT-Code des entsprechenden Mandats.;
+                           ENU=This field shows the SWIFT code of the corresponding mandate.];
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code" }
+
+    { 5157827;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eine abweichende Gläubiger Indentifikationsnummer eintragen.;
+                           ENU=Here you can enter an alternative creditor ID.];
+                ApplicationArea=#All;
+                SourceExpr="Alt. Creditor Identifier" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Mandatsreferenz erfasst. Endweder wird dieses Feld aus der Nummernserie oder der Kontonummer gebildet (je nach Einrichtung in der ZV-Einrichtung).;
+                           ENU=This field is used to enter the mandate ID. It contains the number series or the account number (depending on the settings specified in the Payment Setup).];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Hier wird das Mandatsdatum des jeweiligen Mandates angegeben. Es kann erst ab diesem Datum aktiv genutzt werden.;
+                           ENU=This field shows the mandate date of the corresponding mandate. It can be actively used as of this date.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Date" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU="In diesem Feld tragen Sie ein, welches SEPA Verfahren angewendet werden soll. Folgende Optionen stehen zur Auswahl * CORE = Basislastschrift * B2B = Firmenlastschrift";
+                           ENU="Here you can enter the SEPA type you want to use. The following options are available: * CORE = Basic direct debit * B2B = Company direct debit"];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Type" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld tragen Sie ein, ob das Mandat für eine einmalige oder für wiederkehrende SEPA Lastschriften gilt. Folgende Optionen stehen zur Verfügung: "Einmalig" oder "Wiederkehrend".;
+                           ENU=Here you can specify to apply the mandate only once or for recurring SEPA direct debits. The following options are available: "One-off" or "Recurrent".];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird der abweichende Kontoinhaber in die SEPA-Datei übertragen.;
+                           ENU=If this field is activated, the alternative account owner will be transferred into the SEPA file.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate On Behalf of Owner" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=In der Mandatshistorie wird gespeichert, wann das Mandat zuletzt genutzt wurde.;
+                           ENU=This field shows the date on which the mandate has been used the last time.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Last Used";
+                Editable=FALSE }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Hier tragen Sie den Mandatsstatus ein. Sie können wählen zwischen "leer", "erstmalig", "wiederkehrend" und "letztmalig".;
+                           ENU=Here you can enter the mandate status. The following options are available: "Blank", "First", "Recurring", and "Final".];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Status" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie definieren, bis zu welchem Betrag das Mandat gültig ist.;
+                           ENU=Here you can specify the maximum amount to be applicable for the mandate.];
+                ApplicationArea=#All;
+                SourceExpr="Maximum Amount" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Hier definieren Sie, wie oft das Mandat genutzt werden darf.;
+                           ENU=Here you can specify for the mandate the maximum number of use.];
+                ApplicationArea=#All;
+                SourceExpr="Maximum Usage" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Datum wird festgelegt, ab wann das Mandat gültig ist.;
+                           ENU=Here you can specify for the mandate the first day of validity.];
+                ApplicationArea=#All;
+                SourceExpr="Valid from Date" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Datum wird festgelegt, bis wann das Mandat gültig ist.;
+                           ENU=Here you can specify for the mandate the last day of validity.];
+                ApplicationArea=#All;
+                SourceExpr="Valid to Date" }
+
+    { 5157824;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157828;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Table Name,No.,Line No.);
+                SubPageLink=Table Name=CONST(Bank Account Mandat),
+                            No.=FIELD(Mandate ID);
+                PagePartID=Page5157934;
+                PartType=Page }
+
+    { 5157823;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157822;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,251 @@
+﻿OBJECT Report 5157811 OPP Pmt. Import via BESR
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Import via BESR;
+               ENU=Pmt. Import via BESR];
+    ApplicationArea=#All;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CLEARALL;
+                  PmtImportInterface.PreparePmtImport;
+                  IF InitReport('',TRUE) <> '' THEN
+                    ProcessFile;
+                END;
+
+    OnPostReport=BEGIN
+                   IF ServerFilename <> '' THEN
+                     FinishReport;
+                 END;
+
+    UseRequestPage=No;
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Zlg. Import via BESR;
+                 ENU=Pmt. Import via BESR];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5157807 : TextConst 'DEU=%1 kann nicht geöffnet werden.;ENU=%1 could not be opened.';
+      Text002@5157854 : TextConst 'DEU=Importiere Belege...\\;ENU=Importing Statement...\\';
+      Text003@5157853 : TextConst 'DEU=Dateiname        #1##################\;ENU=Filename    #1##################\';
+      Text004@5157852 : TextConst 'DEU=Schnittstelle    #2##################\\;ENU=Interface   #2##################\\';
+      Text005@5157851 : TextConst 'DEU=Datensatz\;ENU=Records\';
+      Text006@5157850 : TextConst 'DEU="  gelesen   #3##################";ENU="  read      #3##################"';
+      PmtImportLine@5157849 : Record 5157809;
+      PmtImportRegister@5157847 : Record 5157808;
+      PmtImportInterface@5157842 : Record 5157810;
+      CompanyBuffer@5157821 : TEMPORARY Record 5157998;
+      TempBlob@5157815 : TEMPORARY Record 99008535;
+      FileMgt@5157805 : Codeunit 419;
+      OPPPmtImpTools@5157808 : Codeunit 5157802;
+      OPPImportTools@5157803 : Codeunit 5157833;
+      OPPTriggerMgt@5157806 : Codeunit 5158001;
+      UserInterface@5157812 : Boolean;
+      Process@5157818 : Boolean;
+      AnsiConvert@5157823 : Boolean;
+      ImportNo@5157817 : Code[20];
+      xAccount@5157816 : Code[30];
+      Window@5157819 : Dialog;
+      LineNo@5157820 : Integer;
+      StmtLineNo@5157814 : Integer;
+      InterfacesInserted@5157811 : Integer;
+      CompanyCounter@5157822 : Integer;
+      PortCode@5157804 : Text[30];
+      ServerFilename@5157802 : Text[1024];
+      ImportFileName@5157813 : Text[1024];
+      Line@5157834 : Text[1024];
+      Text100@5157810 : TextConst 'DEU=Aus V11-Datei importieren;ENU=Import from V11 File';
+      Text101@5157809 : TextConst 'DEU=V11-Dateien (*.v11)|*.v11|Alle Dateien (*.*)|*.*;ENU=V11 Files (*.v11)|*.v11|All Files (*.*)|*.*';
+      BESRTxt@5157826 : TextConst 'DEU=BESR;ENU=BESR';
+      ExtTxt@5157827 : TextConst 'DEU=*.v11;ENU=*.v11';
+
+    PROCEDURE InitReport@5157804(FileName@5157804 : Text[1024];Verbose@5157803 : Boolean) : Text[255];
+    BEGIN
+      UserInterface := GUIALLOWED AND Verbose;
+      PortCode := BESRTxt;
+
+      ServerFilename := OPPTriggerMgt.BLOBImportGateway(TempBlob,FileName,Text100,Text101,ExtTxt,TRUE,0);
+      IF FileName <> '' THEN
+        ImportFileName := FileMgt.GetFileName(FileName)
+      ELSE
+        ImportFileName := FileMgt.GetFileName(ServerFilename);
+
+      IF NOT TempBlob.Blob.HASVALUE THEN
+        ERROR(Text000,ImportFileName);
+
+      IF UserInterface THEN BEGIN
+        Window.OPEN(Text002 + Text003 + Text004 + Text005 + Text006);
+        Window.UPDATE(1,ImportFileName);
+        Window.UPDATE(2,PortCode);
+      END;
+
+      EXIT(ImportFileName);
+    END;
+
+    PROCEDURE FinishReport@5157802() : Integer;
+    BEGIN
+      IF UserInterface THEN
+        Window.CLOSE;
+
+      CompanyBuffer.RESET;
+      IF NOT CompanyBuffer.FINDFIRST THEN BEGIN
+        CompanyBuffer.Text1 := COMPANYNAME;
+        CompanyBuffer.INSERT;
+      END;
+
+      CompanyBuffer.FINDSET;
+      REPEAT
+        PmtImportRegister.CHANGECOMPANY(CompanyBuffer.Text1);
+        PmtImportRegister.RESET;
+        PmtImportRegister.SETRANGE("Port Code",PortCode);
+        PmtImportRegister.MODIFYALL("In Progress",FALSE);
+      UNTIL CompanyBuffer.NEXT = 0;
+
+      IF (InterfacesInserted > 0) AND UserInterface THEN
+        OPPPmtImpTools.AskSetupNewInterfaces(InterfacesInserted,0);
+
+      EXIT(InterfacesInserted);
+    END;
+
+    PROCEDURE ProcessFile@5157807();
+    VAR
+      Stream@5157802 : InStream;
+      Max@5157803 : Integer;
+    BEGIN
+      Max := MAXSTRLEN(Line);
+      TempBlob.Blob.CREATEINSTREAM(Stream);
+      WHILE NOT Stream.EOS DO BEGIN
+        Stream.READTEXT(Line,Max);
+        ProcessLine;
+      END;
+      CLEAR(Stream);
+    END;
+
+    LOCAL PROCEDURE ProcessLine@5157806();
+    VAR
+      PmtImportInterfaceOld@5157802 : Record 5157810;
+      PmtImportInterfaceNew@5157803 : Record 5157810;
+      Amt@5157804 : Decimal;
+      Fee@5157805 : Decimal;
+    BEGIN
+      LineNo += 1;
+      IF UserInterface THEN
+        Window.UPDATE(3,LineNo);
+
+      IF COPYSTR(Line,1,3) = '999' THEN
+        EXIT;
+
+      IF COPYSTR(Line,4,9) <> xAccount THEN BEGIN
+        xAccount := COPYSTR(Line,4,9);
+        IF OPPImportTools.InsertPmtImportInterface(PmtImportInterface,FALSE,PortCode + '_' + UPPERCASE(xAccount),PortCode,'',0,PortCode) THEN BEGIN
+          // specific
+          // Handle old Interfaces, inserted without No. Serie
+          IF PmtImportInterfaceOld.GET(xAccount) THEN BEGIN
+            PmtImportInterfaceNew.GET(PmtImportInterface.Code);
+            PmtImportInterfaceNew.TRANSFERFIELDS(PmtImportInterfaceOld);
+            PmtImportInterfaceNew.Code := PmtImportInterface.Code;
+            PmtImportInterfaceNew."Interface Account No." := PmtImportInterface."Interface Account No.";
+            PmtImportInterfaceNew."Interface Bank-ID" := PmtImportInterface."Interface Bank-ID";
+            PmtImportInterfaceNew."Interface Currency-ID" := PmtImportInterface."Interface Currency-ID";
+            PmtImportInterfaceNew.MODIFY;
+            PmtImportInterface.GET(PmtImportInterface.Code);
+            PmtImportInterfaceOld.DELETE;
+          END ELSE
+            InterfacesInserted += 1;
+        END;
+        Process := PmtImportInterface."Import to Company" <> '';
+        IF Process THEN BEGIN
+          AnsiConvert := PmtImportInterface."Convert ANSI To ASCII";
+          CompanyBuffer.SETRANGE(Text1,PmtImportInterface."Import to Company");
+          IF NOT CompanyBuffer.FINDFIRST THEN BEGIN
+            CompanyCounter += 1;
+            CompanyBuffer.Number := CompanyCounter;
+            CompanyBuffer.Text1 := PmtImportInterface."Import to Company";
+            CompanyBuffer.INSERT;
+          END;
+          ImportNo := OPPImportTools.InsertPmtImportRegister(PmtImportInterface,ImportFileName,PortCode);
+        END;
+      END;
+
+      IF Process THEN BEGIN
+        IF AnsiConvert THEN
+          Line := OPPPmtImpTools.Ansi2Ascii(Line);
+
+        OPPImportTools.InsertPmtImportLine(PmtImportLine,PmtImportInterface,ImportNo,0D,StmtLineNo,'');
+        PmtImportLine."Business Case Code" := COPYSTR(Line,1,3);
+        PmtImportLine."Reason Row 1" := COPYSTR(Line,13,27);
+        IF EVALUATE(Amt,COPYSTR(Line,40,10)) THEN
+          Amt := Amt / 100;
+        IF EVALUATE(Fee,COPYSTR(Line,97, 4)) THEN
+          Fee := Fee / 100;
+        PmtImportLine.Amount := Amt;
+        PmtImportLine.Fees := Fee;
+        PmtImportLine.Reference := COPYSTR(Line,50,10);
+        PmtImportLine."Posting Date" := FormatDate(COPYSTR(Line,66,6));
+        PmtImportLine."Value Date" := FormatDate(COPYSTR(Line,72,6));
+
+        PmtImportLine."Reason Row 2" := DELCHR(COPYSTR(PmtImportLine."Reason Row 1",7,12),'<','0');
+        PmtImportLine."Reason Row 3" := DELCHR(COPYSTR(PmtImportLine."Reason Row 1",19,8),'<','0');
+        PmtImportLine.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE FormatDate@5157813(TextVar@5157802 : Text[6]) : Date;
+    VAR
+      myYear@5157803 : Integer;
+      myMonth@5157804 : Integer;
+      myDay@5157805 : Integer;
+    BEGIN
+      IF EVALUATE(myYear,COPYSTR(TextVar,1,2)) THEN;
+      IF EVALUATE(myMonth,COPYSTR(TextVar,3,2)) THEN;
+      IF EVALUATE(myDay,COPYSTR(TextVar,5,2)) THEN ;
+      IF myYear < 79 THEN
+        myYear := myYear + 2000
+      ELSE
+        myYear := myYear + 1900;
+
+      IF (myMonth = 2) AND (myDay > 28) THEN
+        EXIT(CALCDATE('<CM>',DMY2DATE(1,myMonth,myYear)));
+      EXIT(DMY2DATE(myDay,myMonth,myYear));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,639 @@
+﻿OBJECT Page 5483224 OPP Create FA from Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlage aus Vorlage anlegen;
+               ENU=Create FA from Template];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 FAIsCreated := FALSE;
+                 CalledFromGL := NOT CalledFromPurchase;
+                 IF CalledFromPurchase THEN
+                   Qty := 1;
+               END;
+
+    OnQueryClosePage=VAR
+                       ConfirmQst@5483220 : TextConst 'DEU=Es wurde noch keine Anlage erstellt.\Wollen Sie die Anlage jetzt erstellen?;ENU=Fixed Asset has not been created.\Do you want to create the Fixed Asset now?';
+                     BEGIN
+                       IF NOT FAIsCreated THEN BEGIN
+                         IF CONFIRM(ConfirmQst,TRUE) THEN
+                           CreateFA
+                         ELSE
+                           EXIT(TRUE);
+                       END ELSE
+                         EXIT(TRUE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5483232 ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 5483231 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlage erstellen;
+                                 ENU=Create Fixed Asset];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FixedAssets;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateFA;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5483230; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5483229;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5483228;2;Field     ;
+                CaptionML=[DEU=Anlagenvorlagen Code;
+                           ENU=Fixed Asset Template Code];
+                ApplicationArea=#All;
+                SourceExpr=FATemplateCode;
+                TableRelation="OPP Fixed Asset Template";
+                OnValidate=BEGIN
+                             OnValidateTemplateCode;
+                           END;
+                            }
+
+    { 5483223;2;Field     ;
+                CaptionML=[DEU=Startdatum Normal-AfA;
+                           ENU=Depreciation Starting Date];
+                ApplicationArea=#All;
+                SourceExpr=DeprStartingDate }
+
+    { 5483221;2;Field     ;
+                CaptionML=[DEU=Anlagenbeschreibung;
+                           ENU=Fixed Asset Description];
+                ApplicationArea=#All;
+                SourceExpr=FADescription1 }
+
+    { 5483233;2;Field     ;
+                CaptionML=[DEU=Anlagenbeschreibung 2;
+                           ENU=Fixed Asset Description 2];
+                ApplicationArea=#All;
+                SourceExpr=FADescription2 }
+
+    { 5483234;2;Field     ;
+                CaptionML=[DEU=Seriennr. / Dimensionen;
+                           ENU=Serial No. / Dimensions];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNo;
+                Visible=CalledFromGL;
+                OnAssistEdit=BEGIN
+                               ShowDimensions(FADimSetID,FASerialNo);
+                             END;
+                              }
+
+    { 5483222;2;Field     ;
+                CaptionML=[DEU=Unteranlage zu;
+                           ENU=FA Component to;
+                           FRA=Composant];
+                ApplicationArea=#All;
+                SourceExpr=FAComponentTo;
+                TableRelation="Fixed Asset" }
+
+    { 5483227;2;Field     ;
+                CaptionML=[DEU=über Nummernserie;
+                           ENU=over No. Series];
+                ApplicationArea=#All;
+                SourceExpr=FACreateNoSeries;
+                OnValidate=BEGIN
+                             OnValidateCreateNoSeries;
+                           END;
+                            }
+
+    { 5483226;2;Field     ;
+                CaptionML=[DEU=Nummernserie;
+                           ENU=No. Series];
+                ApplicationArea=#All;
+                SourceExpr=FANoSeries;
+                TableRelation="No. Series";
+                Editable=FACreateNoSeries }
+
+    { 5483225;2;Field     ;
+                CaptionML=[DEU=mit fester Nummer;
+                           ENU=with fix Number];
+                ApplicationArea=#All;
+                SourceExpr=FACreateNo;
+                OnValidate=BEGIN
+                             OnValidateCreateNo;
+                           END;
+                            }
+
+    { 5483224;2;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr=FANo;
+                Editable=FACreateNo }
+
+    { 5483220;2;Field     ;
+                CaptionML=[DEU=Anlagenkarte anzeigen;
+                           ENU=Show FA Card];
+                ApplicationArea=#All;
+                SourceExpr=ShowFACard }
+
+    { 5483235;1;Group     ;
+                CaptionML=[DEU=Mehrfachanlage;
+                           ENU=Insert multiple Fixed Assets];
+                Visible=CalledFromPurchase;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 5483236;2;Field     ;
+                CaptionML=[DEU=Anzahl;
+                           ENU=Quantity];
+                ApplicationArea=#All;
+                SourceExpr=Qty;
+                Visible=CalledFromPurchase }
+
+    { 5483238;2;Field     ;
+                CaptionML=[DEU=Einzelbetrag (Ohne MwSt.);
+                           ENU=Amount (excl. VAT)];
+                ApplicationArea=#All;
+                SourceExpr=Amt;
+                Visible=CalledFromPurchase }
+
+    { 5483239;1;Group     ;
+                CaptionML=[DEU=Seriennummern / Dimensionen 1-20;
+                           ENU=Serial No. / Dimensions 1-20];
+                Visible=CalledFromPurchase;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5483240;2;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=1;
+                           ENU=1];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[1];
+                OnValidate=BEGIN
+                             IF Qty < 1 THEN
+                               ERROR(QtyErr,1);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[1],FASerialNoArray[1]);
+                             END;
+                              }
+
+    { 5483241;2;Field     ;
+                CaptionML=[DEU=2;
+                           ENU=2];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[2];
+                OnValidate=BEGIN
+                             IF Qty < 2 THEN
+                               ERROR(QtyErr,2);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[2],FASerialNoArray[2]);
+                             END;
+                              }
+
+    { 5483242;2;Field     ;
+                CaptionML=[DEU=3;
+                           ENU=3];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[3];
+                OnValidate=BEGIN
+                             IF Qty < 3 THEN
+                               ERROR(QtyErr,3);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[3],FASerialNoArray[3]);
+                             END;
+                              }
+
+    { 5483244;2;Field     ;
+                CaptionML=[DEU=4;
+                           ENU=4];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[4];
+                OnValidate=BEGIN
+                             IF Qty < 4 THEN
+                               ERROR(QtyErr,4);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[4],FASerialNoArray[4]);
+                             END;
+                              }
+
+    { 5483245;2;Field     ;
+                CaptionML=[DEU=5;
+                           ENU=5];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[5];
+                OnValidate=BEGIN
+                             IF Qty < 5 THEN
+                               ERROR(QtyErr,5);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[5],FASerialNoArray[5]);
+                             END;
+                              }
+
+    { 5483246;2;Field     ;
+                CaptionML=[DEU=6;
+                           ENU=6];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[6];
+                OnValidate=BEGIN
+                             IF Qty < 6 THEN
+                               ERROR(QtyErr,6);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[6],FASerialNoArray[6]);
+                             END;
+                              }
+
+    { 5483247;2;Field     ;
+                CaptionML=[DEU=7;
+                           ENU=7];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[7];
+                OnValidate=BEGIN
+                             IF Qty < 7 THEN
+                               ERROR(QtyErr,7);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[7],FASerialNoArray[4]);
+                             END;
+                              }
+
+    { 5483248;2;Field     ;
+                CaptionML=[DEU=8;
+                           ENU=8];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[8];
+                OnValidate=BEGIN
+                             IF Qty < 8 THEN
+                               ERROR(QtyErr,8);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[8],FASerialNoArray[8]);
+                             END;
+                              }
+
+    { 5483249;2;Field     ;
+                CaptionML=[DEU=9;
+                           ENU=9];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[9];
+                OnValidate=BEGIN
+                             IF Qty < 9 THEN
+                               ERROR(QtyErr,9);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[9],FASerialNoArray[9]);
+                             END;
+                              }
+
+    { 5483250;2;Field     ;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[10];
+                OnValidate=BEGIN
+                             IF Qty < 10 THEN
+                               ERROR(QtyErr,10);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[10],FASerialNoArray[10]);
+                             END;
+                              }
+
+    { 5483251;2;Field     ;
+                CaptionML=[DEU=11;
+                           ENU=11];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[11];
+                OnValidate=BEGIN
+                             IF Qty < 11 THEN
+                               ERROR(QtyErr,11);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[11],FASerialNoArray[11]);
+                             END;
+                              }
+
+    { 5483252;2;Field     ;
+                CaptionML=[DEU=12;
+                           ENU=12];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[12];
+                OnValidate=BEGIN
+                             IF Qty < 12 THEN
+                               ERROR(QtyErr,12);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[12],FASerialNoArray[12]);
+                             END;
+                              }
+
+    { 5483253;2;Field     ;
+                CaptionML=[DEU=13;
+                           ENU=13];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[13];
+                OnValidate=BEGIN
+                             IF Qty < 13 THEN
+                               ERROR(QtyErr,13);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[13],FASerialNoArray[13]);
+                             END;
+                              }
+
+    { 5483254;2;Field     ;
+                CaptionML=[DEU=14;
+                           ENU=14];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[14];
+                OnValidate=BEGIN
+                             IF Qty < 14 THEN
+                               ERROR(QtyErr,14);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[14],FASerialNoArray[14]);
+                             END;
+                              }
+
+    { 5483255;2;Field     ;
+                CaptionML=[DEU=15;
+                           ENU=15];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[15];
+                OnValidate=BEGIN
+                             IF Qty < 15 THEN
+                               ERROR(QtyErr,15);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[15],FASerialNoArray[15]);
+                             END;
+                              }
+
+    { 5483256;2;Field     ;
+                CaptionML=[DEU=16;
+                           ENU=16];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[16];
+                OnValidate=BEGIN
+                             IF Qty < 16 THEN
+                               ERROR(QtyErr,16);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[16],FASerialNoArray[16]);
+                             END;
+                              }
+
+    { 5483257;2;Field     ;
+                CaptionML=[DEU=17;
+                           ENU=17];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[17];
+                OnValidate=BEGIN
+                             IF Qty < 17 THEN
+                               ERROR(QtyErr,17);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[17],FASerialNoArray[17]);
+                             END;
+                              }
+
+    { 5483258;2;Field     ;
+                CaptionML=[DEU=18;
+                           ENU=18];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[18];
+                OnValidate=BEGIN
+                             IF Qty < 18 THEN
+                               ERROR(QtyErr,18);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[18],FASerialNoArray[18]);
+                             END;
+                              }
+
+    { 5483259;2;Field     ;
+                CaptionML=[DEU=19;
+                           ENU=19];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[19];
+                OnValidate=BEGIN
+                             IF Qty < 19 THEN
+                               ERROR(QtyErr,19);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[19],FASerialNoArray[19]);
+                             END;
+                              }
+
+    { 5483260;2;Field     ;
+                CaptionML=[DEU=20;
+                           ENU=20];
+                ApplicationArea=#All;
+                SourceExpr=FASerialNoArray[20];
+                OnValidate=BEGIN
+                             IF Qty < 20 THEN
+                               ERROR(QtyErr,20);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               ShowDimensions(DimArray[20],FASerialNoArray[20]);
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      FAT@5483220 : Record 5483221;
+      OPPFATools@5483221 : Codeunit 5483220;
+      FACreateNoSeries@5483222 : Boolean;
+      FACreateNo@5483223 : Boolean;
+      ShowFACard@5483224 : Boolean;
+      FAIsCreated@5483231 : Boolean;
+      CalledFromPurchase@5483239 : Boolean INDATASET;
+      CalledFromGL@5483253 : Boolean INDATASET;
+      FATemplateCode@5483225 : Code[20];
+      FANo@5483226 : Code[20];
+      FANoSeries@5483227 : Code[20];
+      FAComponentTo@5483228 : Code[20];
+      FirstFANo@5483240 : Code[20];
+      DeprStartingDate@5483229 : Date;
+      FADescription1@5483230 : Text[30];
+      FADescription2@5483232 : Text[30];
+      FASerialNo@5483233 : Text[30];
+      FADimSetID@5483254 : Integer;
+      Qty@5483241 : Integer;
+      Amt@5483242 : Decimal;
+      NoSeriesErr@5483244 : TextConst 'DEU=Bei Mehrfachanlage muss eine Nummernserie verwendet werden.;ENU=Use No. Series when inserting multiple Fixed Asstes.';
+      WithQuantityErr@5157802 : TextConst 'DEU=Bei Mehrfachanlage darf die Anlagen Vorlage nicht Bestandsgeführt sein.;ENU=Do not use With Quantity when inserting multiple Fixed Assets.';
+      SerialNoErr@5157803 : TextConst 'DEU=Bei Mehrfachanlage kann keine Seriennummer angegeben werden.;ENU=Do not use Serial No. when inserting multiple Fixed Assets.';
+      FASerialNoArray@5483243 : ARRAY [20] OF Text[30];
+      QtyErr@5157805 : TextConst 'DEU=Anzahl muss gösser oder gleich %1 sein.;ENU=Quantity must be greater than or equal to %1.';
+      DimArray@5483245 : ARRAY [20] OF Integer;
+      SerialNoTxt@5483256 : TextConst 'DEU=Tragen Sie hier Dimensionen für Anlage mit Seriennummer %1 ein.;ENU=Add Dimensions for Fixed Asset with Serial No. %1.';
+
+    LOCAL PROCEDURE CreateFA@5483248();
+    VAR
+      FA@5483220 : Record 5600;
+      i@5483221 : Integer;
+      DimSetID@5483222 : Integer;
+    BEGIN
+      IF Qty = 0 THEN
+        Qty := 1;
+      IF Qty > 1 THEN BEGIN
+        IF FACreateNo OR NOT FACreateNoSeries THEN
+          ERROR(NoSeriesErr);
+        IF FAT."With Quantity" THEN
+          ERROR(WithQuantityErr);
+        IF FASerialNo <> '' THEN
+          ERROR(SerialNoErr);
+        ShowFACard := FALSE;
+      END ELSE BEGIN
+        IF CalledFromGL THEN BEGIN
+          FASerialNoArray[1] := FASerialNo;
+          DimArray[1] := FADimSetID;
+        END;
+      END;
+      FOR i := 1 TO Qty DO BEGIN
+        IF i < 21 THEN BEGIN
+          FASerialNo := FASerialNoArray[i];
+          DimSetID := DimArray[i];
+        END ELSE BEGIN
+          FASerialNo := '';
+          DimSetID := 0;
+        END;
+        OPPFATools.CreateFAFromTemplate(FAT,FA,FACreateNoSeries,FACreateNo,FATemplateCode,FANo,FAComponentTo,FANoSeries,DeprStartingDate,FADescription1,FADescription2,FASerialNo,
+                                     DimSetID);
+        IF i = 1 THEN
+          FirstFANo := FA."No.";
+      END;
+
+      FAIsCreated := TRUE;
+      COMMIT;
+      IF ShowFACard THEN
+        PAGE.RUNMODAL(PAGE::"Fixed Asset Card",FA);
+      CurrPage.CLOSE;
+    END;
+
+    PROCEDURE GetNewFANo@5483221() : Code[20];
+    BEGIN
+      EXIT(FANo);
+    END;
+
+    PROCEDURE GetFirstFANoAndAmt@5483245(VAR _FirstFA@5483220 : Code[20];VAR _Amt@5483221 : Decimal);
+    BEGIN
+      _FirstFA := FirstFANo;
+      _Amt := Amt;
+    END;
+
+    LOCAL PROCEDURE OnValidateTemplateCode@5483222();
+    BEGIN
+      FAT.GET(FATemplateCode);
+      FANoSeries := FAT."No. Series";
+      FADescription1  := FAT.Description;
+      FADescription2  := FAT."Description 2";
+      FANo := '';
+
+      IF FANoSeries <> '' THEN BEGIN
+        FACreateNoSeries := TRUE;
+        FACreateNo := FALSE;
+      END ELSE BEGIN
+        FACreateNoSeries := FALSE;
+        FACreateNo := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE OnValidateCreateNoSeries@5483223();
+    BEGIN
+      IF FACreateNoSeries THEN BEGIN
+        FACreateNo := FALSE;
+        FANo := '';
+      END ELSE
+       FANoSeries := '';
+    END;
+
+    LOCAL PROCEDURE OnValidateCreateNo@5483224();
+    BEGIN
+      IF FACreateNo THEN BEGIN
+        FACreateNoSeries := FALSE;
+        FANoSeries := '';
+      END ELSE
+        FANo := '';
+    END;
+
+    PROCEDURE SetPurchase@5483246();
+    BEGIN
+      CalledFromPurchase := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowDimensions@5483252(VAR DimSetID@5483220 : Integer;SerialNo@5483221 : Text);
+    VAR
+      DimMgt@5483222 : Codeunit 408;
+      TableID@5483223 : ARRAY [10] OF Integer;
+      No@5483224 : ARRAY [10] OF Code[20];
+      GlobDim1@5483225 : Code[20];
+      GlobDim2@5483226 : Code[20];
+    BEGIN
+      IF DimSetID = 0 THEN BEGIN
+        TableID[1] := 5483221;
+        No[1] := FAT."No.";
+        DimSetID := DimMgt.GetDefaultDimID(TableID,No,'',GlobDim1,GlobDim2,0,0);
+      END;
+      COMMIT;
+      DimSetID :=
+        DimMgt.EditDimensionSet2(DimSetID,STRSUBSTNO(SerialNoTxt,SerialNo),GlobDim1,GlobDim2);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

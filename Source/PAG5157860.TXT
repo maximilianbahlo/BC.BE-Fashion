@@ -1,0 +1,314 @@
+﻿OBJECT Page 5157860 OPP Open G/L Accounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Offene Sachposten;
+               ENU=Open G/L Accounts];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table15;
+    DataCaptionExpr="No." + ' ' + Name;
+    SourceTableView=SORTING(No.)
+                    WHERE(Account Type=CONST(Posting),
+                          OPP Build Open Entries=CONST(Yes));
+    PageType=List;
+    UsageCategory=Tasks;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             ApplicationButtonEnable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ApplicationButtonEnable := "OPP Build Open Entries";
+                       AccountNo := "No.";
+                       IF AccNo <> "No." THEN BEGIN
+                         CLEAR(Total);
+                         AccNo := "No.";
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157818 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157819 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 5157817 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Account;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 GenJnlLIne."Account Type" := GenJnlLIne."Account Type"::"G/L Account";
+                                 GenJnlLIne."Account No." := "No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157832 ;2   ;Action    ;
+                      CaptionML=[DEU=Posten inkl. &Restbetrag;
+                                 ENU=Entries incl. &Rem. Amount];
+                      RunObject=Page 5157858;
+                      RunPageView=SORTING(G/L Account No.,Posting Date);
+                      RunPageLink=G/L Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=OverdueEntries;
+                      PromotedCategory=Process }
+      { 5157820 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157821 ;1   ;Action    ;
+                      Name=RepGLAccOpenEntries;
+                      CaptionML=[DEU=Sachkonto - Offene Posten;
+                                 ENU=G/L Account - Open Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"OPP G/L Account - Open Entries","No.");
+                               END;
+                                }
+      { 5157829 ;1   ;Action    ;
+                      Name=RepGLAccApplication;
+                      CaptionML=[DEU=Automatischer Ausgleich OP-führender Sachkonten;
+                                 ENU=G/L Acc. Application];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"OPP G/L Acc. Application","No.");
+                               END;
+                                }
+      { 5157828 ;1   ;Action    ;
+                      Name=RepExtGLTotalBalance;
+                      CaptionML=[DEU=Erw. Sachkonto - Summen Saldenliste;
+                                 ENU=Ext. G/L Total-Balance];
+                      ApplicationArea=#All;
+                      Visible=OPplusTAXEnabled;
+                      Enabled=OPplusTAXEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"OPP Ext. G/L Total-Balance","No.");
+                               END;
+                                }
+      { 5157830 ;1   ;Action    ;
+                      Name=RepExtDetailTrialBalance;
+                      CaptionML=[DEU=Erw. Sachkonto - Kontoblatt;
+                                 ENU=Ext. Detail Trial Balance];
+                      ApplicationArea=#All;
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"OPP Ext. Detail Trial Balance","No.");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157804;1;Group     ;
+                CaptionML=[DEU=Sachkonto;
+                           ENU=G/L Account];
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=Name }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                TableRelation="G/L Account";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"G/L Account List",Rec) = ACTION::LookupOK THEN BEGIN
+                             GET(Rec."No.");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 5157813;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157812;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Income/Balance";
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type";
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Editable=FALSE }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Net Change";
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Balance at Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157825;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=Balance;
+                Editable=FALSE }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Net Change";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Add.-Currency Balance at Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Balance";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157802;1;Part      ;
+                Name=Entries;
+                CaptionML=[DEU=Posten;
+                           ENU=Entries];
+                ApplicationArea=#All;
+                SubPageView=SORTING(G/L Account No.,Posting Date);
+                SubPageLink=G/L Account No.=FIELD(No.),
+                            OPP Open=CONST(Yes),
+                            Posting Date=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter);
+                PagePartID=Page5157861 }
+
+    { 5157816;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157815;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157814;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      AccNo@5157803 : Code[20];
+      Total@5157804 : Decimal;
+      ApplicationButtonEnable@5157802 : Boolean INDATASET;
+      AccountNo@5157805 : Code[20];
+      OPPLicInfo@5157807 : Codeunit 5158000;
+      OPplusVALEnabled@5157808 : Boolean INDATASET;
+      OPplusTAXEnabled@5157806 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CalcSum@5157802();
+    BEGIN
+      Total := CurrPage.Entries.PAGE.CalcSum;
+    END;
+
+    LOCAL PROCEDURE SetupOPplus@5157806();
+    BEGIN
+      OPplusVALEnabled := FALSE;
+      OPplusTAXEnabled := FALSE;
+      IF OPPLicInfo.IsVaL THEN
+        OPplusVALEnabled := TRUE;
+      IF OPPLicInfo.IsAnalysis THEN
+        OPplusTAXEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE RunReport@5157803(ReportNumber@5157802 : Integer;GLAccountNumber@5157803 : Code[20]);
+    VAR
+      GLAccount@5157804 : Record 15;
+    BEGIN
+      GLAccount.SETRANGE("No.",GLAccountNumber);
+      REPORT.RUNMODAL(ReportNumber,TRUE,TRUE,GLAccount);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE  01.10.14   G/L Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

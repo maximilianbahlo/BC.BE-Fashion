@@ -1,0 +1,175 @@
+﻿OBJECT Page 5157946 OPP Payment Export Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsexport Informationen;
+               ENU=Payment Export Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157926;
+    SourceTableView=SORTING(Info Type,Entry No.)
+                    WHERE(Info Type=CONST(Payment Export));
+    PageType=ListPart;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 BuildTempValues;
+                 SETRANGE("User ID",USERID);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157804;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Value Type" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Value;
+                OnDrillDown=VAR
+                              ActivitiesCueOPplus@1000000000 : Record 5157925;
+                              PaymentProposals@1000000002 : Page 5157893;
+                              PaymentMethod@1000000001 : Record 289;
+                              PaymentTypeCode@1000000003 : Record 5157893;
+                              PmtSchemaOrdererBank@1000000004 : Record 5157912;
+                              PmtTransactionSchema@1000000005 : Record 5157917;
+                              BankAccountMandate@1000000008 : Record 5157913;
+                              TargetCalendar@1000000009 : Page 5157984;
+                              RegPaymentProposals@1000000010 : Page 5157894;
+                              StandingOrders@1000000011 : Page 5157938;
+                            BEGIN
+                              CASE "Value Type" OF
+                                ActivitiesCueOPplus.FIELDCAPTION("Payment Proposal"):
+                                  BEGIN
+                                    CLEAR(PaymentProposals);
+                                    PaymentProposals.RUN;
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Payment Method"):
+                                  BEGIN
+                                    PAGE.RUN(0,PaymentMethod);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Payment Type Code"):
+                                  BEGIN
+                                    PAGE.RUN(0,PaymentTypeCode);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Pmt. Schema Orderer Bank"):
+                                  BEGIN
+                                    PAGE.RUN(0,PmtSchemaOrdererBank);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Pmt. Transaction Schema"):
+                                  BEGIN
+                                    PAGE.RUN(0,PmtTransactionSchema);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Bank Account Mandate"):
+                                  BEGIN
+                                    PAGE.RUN(0,BankAccountMandate);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("TARGET Calendar"):
+                                  BEGIN
+                                    TargetCalendar.RUN();
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Reg. Payment Proposal"):
+                                  BEGIN
+                                    CLEAR(RegPaymentProposals);
+                                    RegPaymentProposals.RUN;
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Standing Order"):
+                                  BEGIN
+                                    CLEAR(StandingOrders);
+                                    StandingOrders.RUN;
+                                  END;
+                              END;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE BuildTempValues@1000000000();
+    VAR
+      ActivitiesCueOPplus@1000000000 : Record 5157925;
+      i@1000000001 : Integer;
+    BEGIN
+      SETRANGE("User ID",USERID);
+      DELETEALL;
+      COMMIT;
+      ActivitiesCueOPplus.GET;
+      ActivitiesCueOPplus.CALCFIELDS("Payment Proposal","Payment Method","Payment Type Code","Pmt. Schema Orderer Bank",
+                                     "Pmt. Transaction Schema","Bank Account Mandate","TARGET Calendar",
+                                     "Reg. Payment Proposal","Standing Order");
+
+      FOR i := 1 TO 8 DO BEGIN
+        INIT;
+        "Info Type" := "Info Type"::"Payment Export";
+        "Entry No." := i;
+        "User ID" := USERID;
+        CASE i OF
+          1:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Payment Proposal");
+              Value := ActivitiesCueOPplus."Payment Proposal";
+            END;
+          2:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Payment Method");
+              Value := ActivitiesCueOPplus."Payment Method";
+            END;
+          3:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Payment Type Code");
+              Value := ActivitiesCueOPplus."Payment Type Code";
+            END;
+          4:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Pmt. Schema Orderer Bank");
+              Value := ActivitiesCueOPplus."Pmt. Schema Orderer Bank";
+            END;
+          5:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Pmt. Transaction Schema");
+              Value := ActivitiesCueOPplus."Pmt. Transaction Schema";
+            END;
+          6:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Bank Account Mandate");
+              Value := ActivitiesCueOPplus."Bank Account Mandate";
+            END;
+          7:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("TARGET Calendar");
+              Value := ActivitiesCueOPplus."TARGET Calendar";
+            END;
+          8:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Reg. Payment Proposal");
+              Value := ActivitiesCueOPplus."Reg. Payment Proposal";
+            END;
+          9:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Standing Order");
+              Value := ActivitiesCueOPplus."Standing Order";
+            END;
+        END;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
