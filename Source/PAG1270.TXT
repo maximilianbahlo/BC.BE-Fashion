@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     UsageCategory=Administration;
     AdditionalSearchTermsML=[DEU=Elektronischer Beleg,E-Rechnung,Eingehender Beleg,Belegaustausch,Rechnungsimport,Lexmark,Optische Zeichenerkennung;
                              ENU=electronic document,e-invoice,incoming document,document exchange,import invoice,lexmark,optical character recognition];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verschlüsselung,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verschlüsselung,Navigieren;
                                 ENU=New,Process,Report,Encryption,Navigate];
     ShowFilter=No;
     OnOpenPage=BEGIN

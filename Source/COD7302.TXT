@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
       NextLineNo@1002 : Integer;
       LogErrors@1001 : Boolean;
       Text006@1013 : TextConst 'DEU="Sie müssen in der Belegart %2 mit der %3 = %4 und der %5 = %6 einen %1 angeben.";ENU="You must enter a %1 in %2 %3 = %4, %5 = %6."';
-      Text007@1014 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
+      Text007@1014 : TextConst 'DEU=Abgebrochen.;ENU=Cancelled.';
       Text008@1004 : TextConst 'DEU=Für Name;ENU=Destination Name';
       Text009@1008 : TextConst 'DEU=Verkaufsauftrag;ENU=Sales Order';
       Text010@1023 : TextConst 'DEU="%1 kann nicht geändert werden, weil diese Artikel Buch.-Blattzeile aus Lagerposten erstellt wird.\%2 %3 ist mit %4 eingerichtet, daher müssen Änderungen in %5 vorgenommen werden. ";ENU="You cannot change the %1 because this item journal line is created from warehouse entries.\%2 %3 is set up with %4 and therefore changes must be made in a %5. "';

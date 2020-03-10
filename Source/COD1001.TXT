@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -31,7 +31,12 @@
     PROCEDURE InsertPlLineFromLedgEntry@2(JobLedgEntry@1003 : Record 169);
     VAR
       JobPlanningLine@1002 : Record 1003;
+      IsHandled@1000 : Boolean;
     BEGIN
+      OnBeforeInsertPlLineFromLedgEntry(JobLedgEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF JobLedgEntry."Line Type" = JobLedgEntry."Line Type"::" " THEN
         EXIT;
       CLEARALL;
@@ -469,6 +474,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckItemQuantityPurchCredit@25(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPlLineFromLedgEntry@27(VAR JobLedgerEntry@1000 : Record 169;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

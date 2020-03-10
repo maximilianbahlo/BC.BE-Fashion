@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -64,7 +64,17 @@
       PhysInvtCountMgt@1007 : Codeunit 7380;
       WhseSNRequired@1003 : Boolean;
       WhseLNRequired@1004 : Boolean;
+      HideDialog@1008 : Boolean;
+      SuppressCommit@1009 : Boolean;
+      IsHandled@1010 : Boolean;
     BEGIN
+      HideDialog := FALSE;
+      SuppressCommit := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCode(WhseJnlLine,HideDialog,SuppressCommit,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseJnlLine DO BEGIN
         LOCKTABLE;
         SETRANGE("Journal Template Name","Journal Template Name");
@@ -75,53 +85,21 @@
 
         IF NOT FIND('=><') THEN BEGIN
           "Line No." := 0;
-          COMMIT;
+          IF NOT SuppressCommit THEN
+            COMMIT;
           EXIT;
         END;
 
-        Window.OPEN(
-          Text001 +
-          Text002 +
-          Text003);
-
-        Window.UPDATE(1,"Journal Batch Name");
+        IF NOT HideDialog THEN BEGIN
+          Window.OPEN(
+            Text001 +
+            Text002 +
+            Text003);
+          Window.UPDATE(1,"Journal Batch Name");
+        END;
         CheckItemAvailability(WhseJnlLine);
 
-        // Check Lines
-        LineCount := 0;
-        StartLineNo := "Line No.";
-        ItemTrackingMgt.InitCollectItemTrkgInformation;
-        REPEAT
-          LineCount := LineCount + 1;
-          Window.UPDATE(2,LineCount);
-          WMSMgt.CheckWhseJnlLine(WhseJnlLine,4,"Qty. (Absolute, Base)",FALSE);
-          IF "Entry Type" IN ["Entry Type"::"Positive Adjmt.","Entry Type"::Movement] THEN
-            UpdateTempBinContentBuffer(WhseJnlLine,"To Bin Code",TRUE);
-          IF "Entry Type" IN ["Entry Type"::"Negative Adjmt.","Entry Type"::Movement] THEN
-            UpdateTempBinContentBuffer(WhseJnlLine,"From Bin Code",FALSE);
-
-          ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",WhseSNRequired,WhseLNRequired,FALSE);
-          IF WhseSNRequired OR WhseLNRequired THEN BEGIN
-            IF WhseSNRequired THEN
-              TESTFIELD("Qty. per Unit of Measure",1);
-            IF WhseJnlTemplate.Type <> WhseJnlTemplate.Type::"Physical Inventory" THEN
-              CreateTrackingSpecification(WhseJnlLine,TempHandlingSpecification)
-            ELSE BEGIN
-              OnCheckWhseJnlLine(WhseJnlLine);
-              IF WhseSNRequired THEN
-                TESTFIELD("Serial No.");
-              IF WhseLNRequired THEN
-                TESTFIELD("Lot No.");
-            END;
-          END;
-          ItemTrackingMgt.CollectItemTrkgInfWhseJnlLine(WhseJnlLine);
-          OnAfterCollectTrackingInformation(WhseJnlLine);
-          IF NEXT = 0 THEN
-            FIND('-');
-        UNTIL "Line No." = StartLineNo;
-        ItemTrackingMgt.CheckItemTrkgInfBeforePost;
-        CheckBin;
-        NoOfRecords := LineCount;
+        CheckLines(TempHandlingSpecification,WhseSNRequired,WhseLNRequired,HideDialog);
 
         // Find next register no.
         WhseRegNo := FindWhseRegNo;
@@ -171,8 +149,10 @@
               END;
 
           LineCount := LineCount + 1;
-          Window.UPDATE(3,LineCount);
-          Window.UPDATE(4,ROUND(LineCount / NoOfRecords * 10000,1));
+          IF NOT HideDialog THEN BEGIN
+            Window.UPDATE(3,LineCount);
+            Window.UPDATE(4,ROUND(LineCount / NoOfRecords * 10000,1));
+          END;
 
           IF Quantity < 0 THEN
             WMSMgt.CalcCubageAndWeight(
@@ -259,12 +239,57 @@
 
         OnAfterPostJnlLines(WhseJnlBatch,WhseJnlLine,WhseRegNo);
 
-        Window.CLOSE;
-        COMMIT;
+        IF NOT HideDialog THEN
+          Window.CLOSE;
+        IF NOT SuppressCommit THEN
+          COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
       OnAfterCode(WhseJnlLine,WhseJnlBatch,WhseRegNo);
+    END;
+
+    LOCAL PROCEDURE CheckLines@24(VAR TempTrackingSpecification@1004 : TEMPORARY Record 336;VAR WhseSNRequired@1002 : Boolean;VAR WhseLNRequired@1003 : Boolean;HideDialog@1001 : Boolean);
+    VAR
+      ItemTrackingMgt@1000 : Codeunit 6500;
+    BEGIN
+      WITH WhseJnlLine DO BEGIN
+        LineCount := 0;
+        StartLineNo := "Line No.";
+        ItemTrackingMgt.InitCollectItemTrkgInformation;
+        REPEAT
+          LineCount := LineCount + 1;
+          IF NOT HideDialog THEN
+            Window.UPDATE(2,LineCount);
+          WMSMgt.CheckWhseJnlLine(WhseJnlLine,4,"Qty. (Absolute, Base)",FALSE);
+          IF "Entry Type" IN ["Entry Type"::"Positive Adjmt.","Entry Type"::Movement] THEN
+            UpdateTempBinContentBuffer(WhseJnlLine,"To Bin Code",TRUE);
+          IF "Entry Type" IN ["Entry Type"::"Negative Adjmt.","Entry Type"::Movement] THEN
+            UpdateTempBinContentBuffer(WhseJnlLine,"From Bin Code",FALSE);
+
+          ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",WhseSNRequired,WhseLNRequired,FALSE);
+          IF WhseSNRequired OR WhseLNRequired THEN BEGIN
+            IF WhseSNRequired THEN
+              TESTFIELD("Qty. per Unit of Measure",1);
+            IF WhseJnlTemplate.Type <> WhseJnlTemplate.Type::"Physical Inventory" THEN
+              CreateTrackingSpecification(WhseJnlLine,TempTrackingSpecification)
+            ELSE BEGIN
+              OnCheckWhseJnlLine(WhseJnlLine);
+              IF WhseSNRequired THEN
+                TESTFIELD("Serial No.");
+              IF WhseLNRequired THEN
+                TESTFIELD("Lot No.");
+            END;
+          END;
+          ItemTrackingMgt.CollectItemTrkgInfWhseJnlLine(WhseJnlLine);
+          OnAfterCollectTrackingInformation(WhseJnlLine);
+          IF NEXT = 0 THEN
+            FIND('-');
+        UNTIL "Line No." = StartLineNo;
+        ItemTrackingMgt.CheckItemTrkgInfBeforePost;
+        CheckBin;
+        NoOfRecords := LineCount;
+      END;
     END;
 
     LOCAL PROCEDURE CreateTrackingSpecification@1(WhseJnlLine@1000 : Record 7311;VAR TempHandlingSpecification@1001 : TEMPORARY Record 336);
@@ -608,6 +633,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPostJnlLines@20(VAR WhseJnlBatch@1000 : Record 7310;VAR WhseJnlLine@1001 : Record 7311;WhseRegNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@23(VAR WarehouseJournalLine@1000 : Record 7311;VAR HideDialog@1003 : Boolean;VAR SuppressCommit@1002 : Boolean;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

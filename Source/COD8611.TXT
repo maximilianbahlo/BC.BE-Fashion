@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1913,17 +1913,26 @@
       ConfigPackageDataOtherFields@1001 : Record 8615;
       TableRelationsMetadata@1000 : Record 2000000141;
     BEGIN
+      TableRelationsMetadata.SETRANGE("Table ID",ConfigPackageData."Table ID");
+      TableRelationsMetadata.SETRANGE("Related Table ID",TableID);
+      TableRelationsMetadata.SETRANGE("Related Field No.",FieldNo);
+      IF TableRelationsMetadata.FINDFIRST THEN BEGIN
+        ConfigPackageDataOtherFields.GET(
+          ConfigPackageData."Package Code",ConfigPackageData."Table ID",ConfigPackageData."No.",TableRelationsMetadata."Field No.");
+        EXIT(ConfigPackageDataOtherFields.Value);
+      END;
+
       TableRelationsMetadata.SETRANGE("Table ID",TableID);
       TableRelationsMetadata.SETRANGE("Field No.",FieldNo);
       TableRelationsMetadata.SETRANGE("Related Table ID",ConfigPackageData."Table ID");
+      TableRelationsMetadata.SETRANGE("Related Field No.");
       IF TableRelationsMetadata.FINDFIRST THEN BEGIN
-        ConfigPackageDataOtherFields.SETRANGE("Package Code",ConfigPackageData."Package Code");
-        ConfigPackageDataOtherFields.SETRANGE("Table ID",ConfigPackageData."Table ID");
-        ConfigPackageDataOtherFields.SETRANGE("No.",ConfigPackageData."No.");
-        ConfigPackageDataOtherFields.SETRANGE("Field ID",TableRelationsMetadata."Related Field No.");
-        ConfigPackageDataOtherFields.FINDFIRST;
+        ConfigPackageDataOtherFields.GET(
+          ConfigPackageData."Package Code",ConfigPackageData."Table ID",
+          ConfigPackageData."No.",TableRelationsMetadata."Related Field No.");
         EXIT(ConfigPackageDataOtherFields.Value);
       END;
+
       EXIT(ConfigPackageData.Value);
     END;
 

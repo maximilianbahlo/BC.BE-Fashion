@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 8   ;   ;Canceled            ;Boolean       ;CaptionML=[DEU=Storniert;
+    { 8   ;   ;Canceled            ;Boolean       ;CaptionML=[DEU=Abgebrochen;
                                                               ENU=Canceled] }
   }
   KEYS
@@ -70,7 +70,12 @@
     PROCEDURE ToggleCanceledCheckmark@2();
     VAR
       MasterCanceledCheckmark@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      OnBeforeToggleCanceledCheckmark(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF FIND('-') THEN BEGIN
         IF ConfirmToggleCanceledCheckmark(COUNT) THEN BEGIN
           MasterCanceledCheckmark := NOT Canceled;
@@ -112,6 +117,11 @@
         EXIT(CONFIRM(Text005,TRUE,TABLECAPTION));
 
       EXIT(CONFIRM(Text006,TRUE,TABLECAPTION,FIELDCAPTION(Canceled)));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToggleCanceledCheckmark@4(VAR LoggedSegment@1000 : Record 5075;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

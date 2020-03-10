@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -323,7 +323,7 @@
       LastLineNo@1012 : Integer;
       HideValidationDialog@1008 : Boolean;
       Text004@1009 : TextConst 'DEU="%1 = %2 ist weniger als %3 = %4.\Möchten Sie die %5 wirklich löschen?";ENU="%1 = %2 is less than the %3 = %4.\Do you really want to delete the %5?"';
-      Text005@1010 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
+      Text005@1010 : TextConst 'DEU=Abgebrochen.;ENU=Cancelled.';
       Text006@1011 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=Nothing to handle.';
 
     [External]

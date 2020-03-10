@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
+    Editable=No;
     CaptionML=[DEU=Belegzeilenverfolgung;
                ENU=Document Line Tracking];
     SourceTable=Table265;
@@ -233,6 +234,8 @@
       DocLineQuantity@1048 : Decimal;
       DocExists@1049 : Boolean;
       ShowEnable@19017131 : Boolean INDATASET;
+      UseBlanketOrderNo@1038 : Boolean;
+      UseOrderNo@1060 : Boolean;
 
     [External]
     PROCEDURE SetDoc@1000(NewSourceDocType@1000 : 'SalesOrder,PurchaseOrder,BlanketSalesOrder,BlanketPurchaseOrder,SalesShipment,PurchaseReceipt,SalesInvoice,PurchaseInvoice,SalesReturnOrder,PurchaseReturnOrder,SalesCreditMemo,PurchaseCreditMemo,ReturnReceipt,ReturnShipment';NewDocNo@1001 : Code[20];NewSourceDocLineNo@1002 : Integer;NewDocBlanketOrderNo@1003 : Code[20];NewDocBlanketOrderLineNo@1004 : Integer;NewDocOrderNo@1005 : Code[20];NewDocOrderLineNo@1006 : Integer);
@@ -244,6 +247,9 @@
       SourceDocBlanketOrderLineNo := NewDocBlanketOrderLineNo;
       SourceDocOrderNo := NewDocOrderNo;
       SourceDocOrderLineNo := NewDocOrderLineNo;
+
+      UseBlanketOrderNo := ((SourceDocBlanketOrderNo <> '') AND (SourceDocBlanketOrderLineNo <> 0));
+      UseOrderNo := ((SourceDocOrderNo <> '') AND (SourceDocOrderLineNo <> 0));
 
       Rec := Rec;
     END;
@@ -307,28 +313,24 @@
 
     LOCAL PROCEDURE FindRecordsForSalesOrder@1();
     BEGIN
-      FindSalesBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesOrderLines(SourceDocNo,SourceDocLineNo);
-      FindSalesOrderLinesArchive(SourceDocNo,SourceDocLineNo);
-      FindSalesShipmentLinesByOrder(SourceDocNo,SourceDocLineNo);
-      FindSalesInvoiceLinesByOrder(SourceDocNo,SourceDocLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToSalesBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      FindRecordsRelatedToSalesOrder(SourceDocNo,SourceDocLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForPurchOrder@3();
     BEGIN
-      FindPurchBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchOrderLines(SourceDocNo,SourceDocLineNo);
-      FindPurchOrderLinesArchive(SourceDocNo,SourceDocLineNo);
-      FindPurchReceiptLinesByOrder(SourceDocNo,SourceDocLineNo);
-      FindPurchInvoiceLinesByOrder(SourceDocNo,SourceDocLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToPurchaseBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      FindRecordsRelatedToPurchaseOrder(SourceDocNo,SourceDocLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForBlanketSalesOrder@4();
     BEGIN
-      FindSalesBlanketOrderLines(SourceDocNo,SourceDocLineNo);
-      FindSalesBlanketOrderLinesArchive(SourceDocNo,SourceDocLineNo);
+      FindRecordsRelatedToSalesBlanketOrder(SourceDocNo,SourceDocLineNo);
+
       FindSalesOrderLinesByBlanketOrder(SourceDocNo,SourceDocLineNo);
       FindSalesOrderLinesArchiveByBlanketOrder(SourceDocNo,SourceDocLineNo);
       FindSalesShipmentLinesByBlanketOrder(SourceDocNo,SourceDocLineNo);
@@ -337,8 +339,8 @@
 
     LOCAL PROCEDURE FindRecordsForBlanketPurchOrder@5();
     BEGIN
-      FindPurchBlanketOrderLines(SourceDocNo,SourceDocLineNo);
-      FindPurchBlanketOrderLinesArchive(SourceDocNo,SourceDocLineNo);
+      FindRecordsRelatedToPurchaseBlanketOrder(SourceDocNo,SourceDocLineNo);
+
       FindPurchOrderLinesByBlanketOrder(SourceDocNo,SourceDocLineNo);
       FindPurchOrderLinesArchiveByBlanketOrder(SourceDocNo,SourceDocLineNo);
       FindPurchReceiptLinesByBlanketOrder(SourceDocNo,SourceDocLineNo);
@@ -347,90 +349,116 @@
 
     LOCAL PROCEDURE FindRecordsForSalesShipment@6();
     BEGIN
-      FindSalesBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesShipmentLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesInvoiceLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToSalesBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      IF UseOrderNo THEN
+        FindRecordsRelatedToSalesOrder(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForPurchaseReceipt@7();
     BEGIN
-      FindPurchBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchReceiptLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchInvoiceLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToPurchaseBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      IF UseOrderNo THEN
+        FindRecordsRelatedToPurchaseOrder(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForSalesInvoice@9();
     BEGIN
-      FindSalesBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesShipmentLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesInvoiceLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToSalesBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      IF UseOrderNo THEN
+        FindRecordsRelatedToSalesOrder(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForPurchInvoice@11();
     BEGIN
-      FindPurchBlanketOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchBlanketOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchReceiptLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchInvoiceLinesByOrder(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToPurchaseBlanketOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+
+      IF UseOrderNo THEN
+        FindRecordsRelatedToPurchaseOrder(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForSalesReturnOrder@13();
     BEGIN
-      FindSalesReturnOrderLines(SourceDocNo,SourceDocLineNo);
-      FindSalesReturnOrderLinesArchive(SourceDocNo,SourceDocLineNo);
-      FindReturnReceiptLines(SourceDocNo,SourceDocLineNo);
-      FindSalesCreditMemoLines(SourceDocNo,SourceDocLineNo);
+      FindRecordsRelatedToSalesReturnOrder(SourceDocNo,SourceDocLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForPurchReturnOrder@14();
     BEGIN
-      FindPurchReturnOrderLines(SourceDocNo,SourceDocLineNo);
-      FindPurchReturnOrderLinesArchive(SourceDocNo,SourceDocLineNo);
-      FindReturnShipmentLines(SourceDocNo,SourceDocLineNo);
-      FindPurchCreditMemoLines(SourceDocNo,SourceDocLineNo);
+      FindRecordsRelatedToPurchaseReturn(SourceDocNo,SourceDocLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForSalesCreditMemo@15();
     BEGIN
-      FindSalesReturnOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesReturnOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindReturnReceiptLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindSalesCreditMemoLines(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseOrderNo THEN
+        FindRecordsRelatedToSalesReturnOrder(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForPurchCreditMemo@16();
     BEGIN
-      FindPurchReturnOrderLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchReturnOrderLinesArchive(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindReturnShipmentLines(SourceDocOrderNo,SourceDocOrderLineNo);
-      FindPurchCreditMemoLines(SourceDocOrderNo,SourceDocOrderLineNo);
+      IF UseOrderNo THEN
+        FindRecordsRelatedToPurchaseReturn(SourceDocOrderNo,SourceDocOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForReturnReceipt@17();
     BEGIN
-      FindSalesReturnOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesReturnOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindReturnReceiptLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindSalesCreditMemoLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToSalesReturnOrder(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
     END;
 
     LOCAL PROCEDURE FindRecordsForReturnShipment@18();
     BEGIN
-      FindPurchReturnOrderLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchReturnOrderLinesArchive(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindReturnShipmentLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
-      FindPurchCreditMemoLines(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+      IF UseBlanketOrderNo THEN
+        FindRecordsRelatedToPurchaseReturn(SourceDocBlanketOrderNo,SourceDocBlanketOrderLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToPurchaseBlanketOrder@44(DocNo@1002 : Code[20];DocLineNo@1001 : Integer);
+    BEGIN
+      FindPurchBlanketOrderLines(DocNo,DocLineNo);
+      FindPurchBlanketOrderLinesArchive(DocNo,DocLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToPurchaseOrder@45(DocNo@1002 : Code[20];DocLineNo@1001 : Integer);
+    BEGIN
+      FindPurchOrderLines(DocNo,DocLineNo);
+      FindPurchOrderLinesArchive(DocNo,DocLineNo);
+      FindPurchReceiptLinesByOrder(DocNo,DocLineNo);
+      FindPurchInvoiceLinesByOrder(DocNo,DocLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToPurchaseReturn@26(DocNo@1001 : Code[20];DocLineNo@1000 : Integer);
+    BEGIN
+      FindPurchReturnOrderLines(DocNo,DocLineNo);
+      FindPurchReturnOrderLinesArchive(DocNo,DocLineNo);
+      FindReturnShipmentLines(DocNo,DocLineNo);
+      FindPurchCreditMemoLines(DocNo,DocLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToSalesBlanketOrder@2(DocNo@1001 : Code[20];DocLineNo@1000 : Integer);
+    BEGIN
+      FindSalesBlanketOrderLines(DocNo,DocLineNo);
+      FindSalesBlanketOrderLinesArchive(DocNo,DocLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToSalesOrder@28(DocNo@1001 : Code[20];DocLineNo@1000 : Integer);
+    BEGIN
+      FindSalesOrderLines(DocNo,DocLineNo);
+      FindSalesOrderLinesArchive(DocNo,DocLineNo);
+      FindSalesShipmentLinesByOrder(DocNo,DocLineNo);
+      FindSalesInvoiceLinesByOrder(DocNo,DocLineNo);
+    END;
+
+    LOCAL PROCEDURE FindRecordsRelatedToSalesReturnOrder@30(DocNo@1001 : Code[20];DocLineNo@1000 : Integer);
+    BEGIN
+      FindSalesReturnOrderLines(DocNo,DocLineNo);
+      FindSalesReturnOrderLinesArchive(DocNo,DocLineNo);
+      FindReturnReceiptLines(DocNo,DocLineNo);
+      FindSalesCreditMemoLines(DocNo,DocLineNo);
     END;
 
     LOCAL PROCEDURE InsertIntoDocEntry@1002(DocTableID@1000 : Integer;DocType@1001 : Option;DocTableName@1002 : Text[50];DocNoOfRecords@1003 : Integer);
@@ -458,73 +486,7 @@
       DocLineQuantity := 0;
       DocLineUnit := '';
 
-      CASE SourceDocType OF
-        SourceDocType::SalesOrder:
-          IF SalesLine.FINDFIRST THEN
-            AssignLineFields(
-              FORMAT(SalesLine."Document Type"),SalesLine."Document No.",'',FORMAT(SalesLine.Type),
-              SalesLine."No.",SalesLine.Description,SalesLine.Quantity,SalesLine."Unit of Measure Code")
-          ELSE
-            IF SalesLineArchive.FINDFIRST THEN
-              AssignLineFields(
-                FORMAT(SalesLineArchive."Document Type"),SalesLineArchive."Document No.",ArchivedTxt,
-                FORMAT(SalesLineArchive.Type),SalesLineArchive."No.",SalesLineArchive.Description,
-                SalesLineArchive.Quantity,SalesLineArchive."Unit of Measure Code");
-        SourceDocType::BlanketSalesOrder:
-          IF BlanketSalesOrderLine.FINDFIRST THEN
-            AssignLineFields(
-              FORMAT(BlanketSalesOrderLine."Document Type"),BlanketSalesOrderLine."Document No.",'',
-              FORMAT(BlanketSalesOrderLine.Type),BlanketSalesOrderLine."No.",BlanketSalesOrderLine.Description,
-              BlanketSalesOrderLine.Quantity,BlanketSalesOrderLine."Unit of Measure Code")
-          ELSE
-            IF BlanketSalesOrderLineArchive.FINDFIRST THEN
-              AssignLineFields(
-                FORMAT(BlanketSalesOrderLineArchive."Document Type"),BlanketSalesOrderLineArchive."Document No.",ArchivedTxt,
-                FORMAT(BlanketSalesOrderLineArchive.Type),BlanketSalesOrderLineArchive."No.",BlanketSalesOrderLineArchive.Description,
-                BlanketSalesOrderLineArchive.Quantity,BlanketSalesOrderLineArchive."Unit of Measure Code");
-        SourceDocType::PurchaseOrder:
-          IF PurchLine.FINDFIRST THEN
-            AssignLineFields(
-              FORMAT(PurchLine."Document Type"),PurchLine."Document No.",'',FORMAT(PurchLine.Type),
-              PurchLine."No.",PurchLine.Description,PurchLine.Quantity,PurchLine."Unit of Measure Code")
-          ELSE
-            IF PurchLineArchive.FINDFIRST THEN
-              AssignLineFields(
-                FORMAT(PurchLineArchive."Document Type"),PurchLineArchive."Document No.",ArchivedTxt,FORMAT(PurchLineArchive.Type),
-                PurchLineArchive."No.",PurchLineArchive.Description,PurchLineArchive.Quantity,PurchLineArchive."Unit of Measure Code");
-        SourceDocType::BlanketPurchaseOrder:
-          IF BlanketPurchOrderLine.FINDFIRST THEN
-            AssignLineFields(
-              FORMAT(BlanketPurchOrderLine."Document Type"),BlanketPurchOrderLine."Document No.",'',
-              FORMAT(BlanketPurchOrderLine.Type),BlanketPurchOrderLine."No.",BlanketPurchOrderLine.Description,
-              BlanketPurchOrderLine.Quantity,BlanketPurchOrderLine."Unit of Measure Code")
-          ELSE
-            IF BlanketPurchOrderLineArchive.FINDFIRST THEN
-              AssignLineFields(
-                FORMAT(BlanketPurchOrderLineArchive."Document Type"),BlanketPurchOrderLineArchive."Document No.",ArchivedTxt,
-                FORMAT(BlanketPurchOrderLineArchive.Type),BlanketPurchOrderLineArchive."No.",BlanketPurchOrderLineArchive.Description,
-                BlanketPurchOrderLineArchive.Quantity,BlanketPurchOrderLineArchive."Unit of Measure Code");
-        SourceDocType::SalesShipment:
-          IF SalesShptLine.FINDFIRST THEN
-            AssignLineFields(
-              SalesShptLine.TABLECAPTION,SalesShptLine."Document No.",'',FORMAT(SalesShptLine.Type),
-              SalesShptLine."No.",SalesShptLine.Description,SalesShptLine.Quantity,SalesShptLine."Unit of Measure Code");
-        SourceDocType::PurchaseReceipt:
-          IF PurchRcptLine.FINDFIRST THEN
-            AssignLineFields(
-              PurchRcptLine.TABLECAPTION,PurchRcptLine."Document No.",'',FORMAT(PurchRcptLine.Type),
-              PurchRcptLine."No.",PurchRcptLine.Description,PurchRcptLine.Quantity,PurchRcptLine."Unit of Measure Code");
-        SourceDocType::SalesInvoice:
-          IF SalesInvLine.FINDFIRST THEN
-            AssignLineFields(
-              SalesInvLine.TABLECAPTION,SalesInvLine."Document No.",'',FORMAT(SalesInvLine.Type),
-              SalesInvLine."No.",SalesInvLine.Description,SalesInvLine.Quantity,SalesInvLine."Unit of Measure Code");
-        SourceDocType::PurchaseInvoice:
-          IF PurchInvLine.FINDFIRST THEN
-            AssignLineFields(
-              PurchInvLine.TABLECAPTION,PurchInvLine."Document No.",'',FORMAT(PurchInvLine.Type),
-              PurchInvLine."No.",PurchInvLine.Description,PurchInvLine.Quantity,PurchInvLine."Unit of Measure Code");
-      END;
+      AssignLineFieldFromDocument(SourceDocType);
 
       DocumentCaption := DELCHR(DocArchive + ' ' + DocType + ' ' + DocNo,'<',' ');
     END;
@@ -584,6 +546,130 @@
         END;
     END;
 
+    LOCAL PROCEDURE AssignLineFieldFromDocument@48(SourceDocType@1000 : 'SalesOrder,PurchaseOrder,BlanketSalesOrder,BlanketPurchaseOrder,SalesShipment,PurchaseReceipt,SalesInvoice,PurchaseInvoice,SalesReturnOrder,PurchaseReturnOrder,SalesCreditMemo,PurchaseCreditMemo,ReturnReceipt,ReturnShipment');
+    BEGIN
+      CASE SourceDocType OF
+        SourceDocType::SalesOrder:
+          BEGIN
+            WITH SalesLine DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+                EXIT;
+              END;
+            WITH SalesLineArchive DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",ArchivedTxt,FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+              END;
+          END;
+        SourceDocType::BlanketSalesOrder:
+          BEGIN
+            WITH BlanketSalesOrderLine DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+                EXIT;
+              END;
+            WITH BlanketSalesOrderLineArchive DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",ArchivedTxt,FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+              END;
+          END;
+        SourceDocType::PurchaseOrder,SourceDocType::PurchaseReturnOrder:
+          BEGIN
+            WITH PurchLine DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+                EXIT;
+              END;
+            WITH PurchLineArchive DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",ArchivedTxt,FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+              END;
+          END;
+        SourceDocType::BlanketPurchaseOrder:
+          BEGIN
+            WITH BlanketPurchOrderLine DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+                EXIT;
+              END;
+            WITH BlanketPurchOrderLineArchive DO
+              IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+                FINDFIRST;
+                AssignLineFields(
+                  FORMAT("Document Type"),"Document No.",ArchivedTxt,FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+              END;
+          END;
+        SourceDocType::SalesShipment:
+          WITH SalesShptLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::PurchaseReceipt:
+          WITH PurchRcptLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::SalesInvoice:
+          WITH SalesInvLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::PurchaseInvoice:
+          WITH PurchInvLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::ReturnShipment:
+          WITH ReturnShipmentLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::PurchaseCreditMemo:
+          WITH PurchCrMemoLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::SalesReturnOrder:
+          WITH SalesLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::ReturnReceipt:
+          WITH ReturnReceiptLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+        SourceDocType::SalesCreditMemo:
+          WITH SalesCrMemoLine DO
+            IF FilteredRecordExist(GETFILTERS,ISEMPTY) THEN BEGIN
+              FINDFIRST;
+              AssignLineFields(TABLECAPTION,"Document No.",'',FORMAT(Type),"No.",Description,Quantity,"Unit of Measure Code");
+            END;
+      END;
+    END;
+
     LOCAL PROCEDURE AssignLineFields@21(NewDocType@1000 : Text[30];NewDocNo@1001 : Code[20];NewDocArchive@1002 : Text[30];NewDocLineType@1003 : Text[30];NewDocLineItemNo@1004 : Code[20];NewDocLineDescription@1005 : Text[100];NewDocLineQuantity@1006 : Decimal;NewDocLineUnit@1007 : Code[10]);
     BEGIN
       DocType := NewDocType;
@@ -592,7 +678,7 @@
       DocLineType := NewDocLineType;
       DocLineNo := NewDocLineItemNo;
       DocLineDescription := NewDocLineDescription;
-      DocLineQuantity := NewDocLineQuantity;
+      DocLineQuantity := NewDocLineQuantity; // 5
       DocLineUnit := NewDocLineUnit;
     END;
 
@@ -602,8 +688,7 @@
         PurchCrMemoLine.RESET;
         PurchCrMemoLine.SETRANGE("Order No.",OrderNo);
         PurchCrMemoLine.SETRANGE("Order Line No.",OrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Cr. Memo Line",3,PostedPurchaseCreditMemoLinesTxt,PurchCrMemoLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purch. Cr. Memo Line",3,PostedPurchaseCreditMemoLinesTxt,PurchCrMemoLine.COUNT);
       END;
     END;
 
@@ -614,8 +699,7 @@
         PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
         PurchLine.SETRANGE("Document No.",DocNo);
         PurchLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line",1,PurchaseOrderLinesTxt,PurchLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line",1,PurchaseOrderLinesTxt,PurchLine.COUNT);
       END;
     END;
 
@@ -626,8 +710,7 @@
         PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
         PurchLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         PurchLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line",1,PurchaseOrderLinesTxt,PurchLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line",1,PurchaseOrderLinesTxt,PurchLine.COUNT);
       END;
     END;
 
@@ -638,8 +721,7 @@
         BlanketPurchOrderLine.SETRANGE("Document Type",BlanketPurchOrderLine."Document Type"::"Blanket Order");
         BlanketPurchOrderLine.SETRANGE("Document No.",DocNo);
         BlanketPurchOrderLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line",4,BlanketPurchaseOrderLinesTxt,BlanketPurchOrderLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line",4,BlanketPurchaseOrderLinesTxt,BlanketPurchOrderLine.COUNT);
       END;
     END;
 
@@ -650,8 +732,7 @@
         PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::"Return Order");
         PurchLine.SETRANGE("Document No.",DocNo);
         PurchLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line",5,PurchaseReturnOrderLinesTxt,PurchLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line",5,PurchaseReturnOrderLinesTxt,PurchLine.COUNT);
       END;
     END;
 
@@ -662,8 +743,7 @@
         PurchLineArchive.SETRANGE("Document Type",PurchLineArchive."Document Type"::Order);
         PurchLineArchive.SETRANGE("Document No.",DocNo);
         PurchLineArchive.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line Archive",1,ArchivedPurchaseOrderLinesTxt,PurchLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line Archive",1,ArchivedPurchaseOrderLinesTxt,PurchLineArchive.COUNT);
       END;
     END;
 
@@ -686,8 +766,7 @@
         PurchLineArchive.SETRANGE("Document Type",PurchLineArchive."Document Type"::"Return Order");
         PurchLineArchive.SETRANGE("Document No.",DocNo);
         PurchLineArchive.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line Archive",5,ArchivedPurchaseReturnOrderLinesTxt,PurchLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line Archive",5,ArchivedPurchaseReturnOrderLinesTxt,PurchLineArchive.COUNT);
       END;
     END;
 
@@ -698,8 +777,7 @@
         PurchLineArchive.SETRANGE("Document Type",PurchLineArchive."Document Type"::Order);
         PurchLineArchive.SETRANGE("Blanket Order No.",BlanketOrderNo);
         PurchLineArchive.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purchase Line Archive",1,ArchivedPurchaseOrderLinesTxt,PurchLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purchase Line Archive",1,ArchivedPurchaseOrderLinesTxt,PurchLineArchive.COUNT);
       END;
     END;
 
@@ -710,8 +788,7 @@
         PurchRcptLine.SETCURRENTKEY("Order No.","Order Line No.");
         PurchRcptLine.SETRANGE("Order No.",OrderNo);
         PurchRcptLine.SETRANGE("Order Line No.",OrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Rcpt. Line",0,PostedPurchaseReceiptLinesTxt,PurchRcptLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purch. Rcpt. Line",0,PostedPurchaseReceiptLinesTxt,PurchRcptLine.COUNT);
       END;
     END;
 
@@ -721,8 +798,7 @@
         PurchRcptLine.RESET;
         PurchRcptLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         PurchRcptLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Rcpt. Line",0,PostedPurchaseReceiptLinesTxt,PurchRcptLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purch. Rcpt. Line",0,PostedPurchaseReceiptLinesTxt,PurchRcptLine.COUNT);
       END;
     END;
 
@@ -732,8 +808,7 @@
         PurchInvLine.RESET;
         PurchInvLine.SETRANGE("Order No.",OrderNo);
         PurchInvLine.SETRANGE("Order Line No.",OrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Inv. Line",0,PostedPurchaseInvoiceLinesTxt,PurchInvLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purch. Inv. Line",0,PostedPurchaseInvoiceLinesTxt,PurchInvLine.COUNT);
       END;
     END;
 
@@ -743,8 +818,7 @@
         PurchInvLine.RESET;
         PurchInvLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         PurchInvLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Purch. Inv. Line",0,PostedPurchaseInvoiceLinesTxt,PurchInvLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Purch. Inv. Line",0,PostedPurchaseInvoiceLinesTxt,PurchInvLine.COUNT);
       END;
     END;
 
@@ -754,8 +828,7 @@
         ReturnReceiptLine.RESET;
         ReturnReceiptLine.SETRANGE("Return Order No.",ReturnOrderNo);
         ReturnReceiptLine.SETRANGE("Return Order Line No.",ReturnOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Return Receipt Line",5,PostedReturnReceiptLinesTxt,ReturnReceiptLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Return Receipt Line",5,PostedReturnReceiptLinesTxt,ReturnReceiptLine.COUNT);
       END;
     END;
 
@@ -765,8 +838,7 @@
         ReturnShipmentLine.RESET;
         ReturnShipmentLine.SETRANGE("Return Order No.",ReturnOrderNo);
         ReturnShipmentLine.SETRANGE("Return Order Line No.",ReturnOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Return Shipment Line",5,PostedReturnShipmentLinesTxt,ReturnShipmentLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Return Shipment Line",5,PostedReturnShipmentLinesTxt,ReturnShipmentLine.COUNT);
       END;
     END;
 
@@ -776,8 +848,7 @@
         SalesCrMemoLine.RESET;
         SalesCrMemoLine.SETRANGE("Order No.",OrderNo);
         SalesCrMemoLine.SETRANGE("Order Line No.",OrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Cr.Memo Line",3,PostedSalesCreditMemoLinesTxt,SalesCrMemoLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Cr.Memo Line",3,PostedSalesCreditMemoLinesTxt,SalesCrMemoLine.COUNT);
       END;
     END;
 
@@ -788,8 +859,7 @@
         SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
         SalesLine.SETRANGE("Document No.",DocNo);
         SalesLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line",1,SalesOrderLinesTxt,SalesLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line",1,SalesOrderLinesTxt,SalesLine.COUNT);
       END;
     END;
 
@@ -800,8 +870,7 @@
         SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
         SalesLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         SalesLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line",1,SalesOrderLinesTxt,SalesLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line",1,SalesOrderLinesTxt,SalesLine.COUNT);
       END;
     END;
 
@@ -812,8 +881,7 @@
         BlanketSalesOrderLine.SETRANGE("Document Type",BlanketSalesOrderLine."Document Type"::"Blanket Order");
         BlanketSalesOrderLine.SETRANGE("Document No.",DocNo);
         BlanketSalesOrderLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line",4,BlanketSalesOrderLinesTxt,BlanketSalesOrderLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line",4,BlanketSalesOrderLinesTxt,BlanketSalesOrderLine.COUNT);
       END;
     END;
 
@@ -824,8 +892,7 @@
         SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::"Return Order");
         SalesLine.SETRANGE("Document No.",DocNo);
         SalesLine.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line",5,SalesReturnOrderLinesTxt,SalesLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line",5,SalesReturnOrderLinesTxt,SalesLine.COUNT);
       END;
     END;
 
@@ -836,8 +903,7 @@
         SalesLineArchive.SETRANGE("Document Type",SalesLineArchive."Document Type"::Order);
         SalesLineArchive.SETRANGE("Document No.",DocNo);
         SalesLineArchive.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line Archive",1,ArchivedSalesOrderLinesTxt,SalesLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line Archive",1,ArchivedSalesOrderLinesTxt,SalesLineArchive.COUNT);
       END;
     END;
 
@@ -848,8 +914,7 @@
         BlanketSalesOrderLineArchive.SETRANGE("Document Type",BlanketSalesOrderLineArchive."Document Type"::"Blanket Order");
         BlanketSalesOrderLineArchive.SETRANGE("Document No.",DocNo);
         BlanketSalesOrderLineArchive.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line Archive",4,ArchivedBlanketSalesOrderLinesTxt,BlanketSalesOrderLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line Archive",4,ArchivedBlanketSalesOrderLinesTxt,BlanketSalesOrderLineArchive.COUNT);
       END;
     END;
 
@@ -860,8 +925,7 @@
         SalesLineArchive.SETRANGE("Document Type",SalesLineArchive."Document Type"::"Return Order");
         SalesLineArchive.SETRANGE("Document No.",DocNo);
         SalesLineArchive.SETRANGE("Line No.",DocLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line Archive",5,ArchivedSalesReturnOrderLinesTxt,SalesLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line Archive",5,ArchivedSalesReturnOrderLinesTxt,SalesLineArchive.COUNT);
       END;
     END;
 
@@ -872,8 +936,7 @@
         SalesLineArchive.SETRANGE("Document Type",SalesLineArchive."Document Type"::Order);
         SalesLineArchive.SETRANGE("Blanket Order No.",BlanketOrderNo);
         SalesLineArchive.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Line Archive",1,ArchivedSalesOrderLinesTxt,SalesLineArchive.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Line Archive",1,ArchivedSalesOrderLinesTxt,SalesLineArchive.COUNT);
       END;
     END;
 
@@ -883,8 +946,7 @@
         SalesShptLine.RESET;
         SalesShptLine.SETRANGE("Order No.",OrderNo);
         SalesShptLine.SETRANGE("Order Line No.",OrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Shipment Line",0,PostedSalesShipmentLinesTxt,SalesShptLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Shipment Line",0,PostedSalesShipmentLinesTxt,SalesShptLine.COUNT);
       END;
     END;
 
@@ -894,8 +956,7 @@
         SalesShptLine.RESET;
         SalesShptLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         SalesShptLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Shipment Line",0,PostedSalesShipmentLinesTxt,SalesShptLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Shipment Line",0,PostedSalesShipmentLinesTxt,SalesShptLine.COUNT);
       END;
     END;
 
@@ -916,9 +977,16 @@
         SalesInvLine.RESET;
         SalesInvLine.SETRANGE("Blanket Order No.",BlanketOrderNo);
         SalesInvLine.SETRANGE("Blanket Order Line No.",BlanketOrderLineNo);
-        InsertIntoDocEntry(
-          DATABASE::"Sales Invoice Line",0,PostedSalesInvoiceLinesTxt,SalesInvLine.COUNT);
+        InsertIntoDocEntry(DATABASE::"Sales Invoice Line",0,PostedSalesInvoiceLinesTxt,SalesInvLine.COUNT);
       END;
+    END;
+
+    LOCAL PROCEDURE FilteredRecordExist@24(Filters@1000 : Text;IsEmpty@1001 : Boolean) : Boolean;
+    BEGIN
+      IF Filters = '' THEN
+        EXIT(FALSE);
+
+      EXIT(NOT IsEmpty);
     END;
 
     BEGIN

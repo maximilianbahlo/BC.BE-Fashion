@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -136,10 +136,6 @@
     { 14  ;   ;EU Service          ;Boolean       ;CaptionML=[DEU=EU-Service;
                                                               ENU=EU Service] }
     { 15  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
-                                                   OnValidate=BEGIN
-                                                                CheckVATClauseCode;
-                                                              END;
-
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
     { 16  ;   ;Certificate of Supply Required;Boolean;
@@ -149,17 +145,6 @@
                                                               ENU=Tax Category] }
     { 20  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 5157882;;OPP Income Date VAT Post. Grp.;Code20;
-                                                   TableRelation="VAT Product Posting Group";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=MwSt. Prod. Grp. Folgemonat;
-                                                              ENU=Income Date VAT Post. Grp.];
-                                                   Description=TAX }
-    { 5157883;;OPP Shift Post.Type Sal/Prch.;Boolean;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Buchungsart Einkauf/Verkauf drehen;
-                                                              ENU=Shift Posting Type Sales/Purch];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -177,7 +162,6 @@
       Text001@1001 : TextConst 'DEU="Das %1 = %2 wurde bereits für %3 = %4 in der %5 für die %6 = %7 und die %8 = %9 verwendet.";ENU="%1 = %2 has already been used for %3 = %4 in %5 for %6 = %7 and %8 = %9."';
       GLSetup@1002 : Record 98;
       PostingSetupMgt@1005 : Codeunit 48;
-      DuplicateEntryErr@1003 : TextConst 'DEU=Einem weiteren Posten mit demselben/derselben %1 im selben/in derselben %2 ist ein(e) andere(r/s) %3 zugeordnet. Verwenden Sie denselben/dieselbe/dasselbe %3, oder entfernen Sie ihn/sie/es.;ENU=Another entry with the same %1 in the same %2 has a different %3 assigned. Use the same %3 or remove it.';
       YouCannotDeleteErr@1004 : TextConst '@@@="%1 = Location Code; %2 = Posting Group";DEU=Sie können %1 %2 nicht löschen.;ENU=You cannot delete %1 %2.';
 
     [External]
@@ -228,24 +212,6 @@
           FIELDCAPTION("VAT Prod. Posting Group"),VATPostingSetup."VAT Prod. Posting Group");
     END;
 
-    LOCAL PROCEDURE CheckVATClauseCode@11();
-    VAR
-      VATPostingSetup@1000 : Record 325;
-    BEGIN
-      IF "VAT Clause Code" = '' THEN
-        EXIT;
-      VATPostingSetup.SETRANGE("VAT Bus. Posting Group","VAT Bus. Posting Group");
-      VATPostingSetup.SETFILTER("VAT Prod. Posting Group",'<>%1',"VAT Prod. Posting Group");
-      VATPostingSetup.SETRANGE("VAT Identifier","VAT Identifier");
-      VATPostingSetup.SETFILTER("VAT Clause Code",'<>%1',"VAT Clause Code");
-      IF NOT VATPostingSetup.ISEMPTY THEN
-        ERROR(
-          DuplicateEntryErr,
-          FIELDCAPTION("VAT Identifier"),
-          FIELDCAPTION("VAT Bus. Posting Group"),
-          FIELDCAPTION("VAT Clause Code"));
-    END;
-
     LOCAL PROCEDURE GetVATPtc@3() : Decimal;
     VAR
       VATPostingSetup@1000 : Record 325;
@@ -260,7 +226,14 @@
 
     [External]
     PROCEDURE GetSalesAccount@4(Unrealized@1000 : Boolean) : Code[20];
+    VAR
+      SalesVATAccountNo@1002 : Code[20];
+      IsHandled@1001 : Boolean;
     BEGIN
+      OnBeforeGetSalesAccount(Rec,Unrealized,SalesVATAccountNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(SalesVATAccountNo);
+
       IF Unrealized THEN BEGIN
         IF "Sales VAT Unreal. Account" = '' THEN
           PostingSetupMgt.SendVATPostingSetupNotification(Rec,FIELDCAPTION("Sales VAT Unreal. Account"));
@@ -275,7 +248,14 @@
 
     [External]
     PROCEDURE GetPurchAccount@5(Unrealized@1000 : Boolean) : Code[20];
+    VAR
+      PurchVATAccountNo@1001 : Code[20];
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeGetPurchAccount(Rec,Unrealized,PurchVATAccountNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(PurchVATAccountNo);
+
       IF Unrealized THEN BEGIN
         IF "Purch. VAT Unreal. Account" = '' THEN
           PostingSetupMgt.SendVATPostingSetupNotification(Rec,FIELDCAPTION("Purch. VAT Unreal. Account"));
@@ -376,17 +356,17 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetPurchAccount@9(VAR VATPostingSetup@1000 : Record 325;Unrealized@1001 : Boolean;VAR PurchVATAccountNo@1002 : Code[20];VAR IsHandled@1003 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSalesAccount@7(VAR VATPostingSetup@1000 : Record 325;Unrealized@1001 : Boolean;VAR SalesVATAccountNo@1002 : Code[20];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
     { 2101;   ;Canceled            ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Cancelled Document" WHERE (Source ID=CONST(112),
                                                                                                  Cancelled Doc. No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Storniert;
+                                                   CaptionML=[DEU=Abgebrochen;
                                                               ENU=Canceled] }
     { 2102;   ;Currency Symbol     ;Text10        ;CaptionML=[DEU=Währungssymbol;
                                                               ENU=Currency Symbol] }
@@ -138,7 +138,7 @@
       AmountTxt@1004 : TextConst '@@@="%1=Currency symbol %2= amount";DEU=%1%2;ENU=%1%2';
       FormatTxt@1013 : TextConst '@@@={LOCKED} Do not translate;DEU=<Precision,2:2><Standard Format,0>;ENU=<Precision,2:2><Standard Format,0>';
       PaidTxt@1005 : TextConst 'DEU=Bezahlt;ENU=Paid';
-      CanceledTxt@1007 : TextConst 'DEU=Storniert;ENU=Canceled';
+      CanceledTxt@1007 : TextConst 'DEU=Abgebrochen;ENU=Canceled';
       SortByDueDate@1008 : Boolean;
       DraftTxt@1014 : TextConst 'DEU=Entwurf;ENU=Draft';
       DisplayNoLbl@1015 : TextConst '@@@="%1 = The posted invoice number";DEU=Nr. %1;ENU=No. %1';

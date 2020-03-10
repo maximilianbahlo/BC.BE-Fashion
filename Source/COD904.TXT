@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -177,6 +177,8 @@
               KeepWhseRqst := TRUE; // if lines are incompletely picked.
           UNTIL (AssemblyLine2.NEXT = 0) OR KeepWhseRqst;
 
+        OnDeleteLineOnBeforeDeleteWhseRqst(AssemblyLine2,KeepWhseRqst);
+
         IF NOT KeepWhseRqst THEN BEGIN
           IF Location."Require Shipment" THEN
             DeleteWhsePickRqst(AssemblyLine,FALSE)
@@ -227,6 +229,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeWhseRequestInsert@12(VAR WarehouseRequest@1000 : Record 5765;AssemblyLine@1001 : Record 901;AssemblyHeader@1002 : Record 900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteLineOnBeforeDeleteWhseRqst@8(VAR AssemblyLine@1000 : Record 901;VAR KeepWhseRequest@1001 : Boolean);
     BEGIN
     END;
 

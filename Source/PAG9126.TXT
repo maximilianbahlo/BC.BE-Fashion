@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       LotNosByBinCode.SETRANGE(Item_No,GETRANGEMIN("Item No."));
       LotNosByBinCode.SETRANGE(Variant_Code,GETRANGEMIN("Variant Code"));
       LotNosByBinCode.SETRANGE(Location_Code,GETRANGEMIN("Location Code"));
+      LotNosByBinCode.SETFILTER(Lot_No,'<>%1','');
       LotNosByBinCode.OPEN;
 
       DELETEALL;
@@ -82,8 +83,13 @@
         "Bin Code" := LotNosByBinCode.Bin_Code;
         "Location Code" := LotNosByBinCode.Location_Code;
         "Lot No." := LotNosByBinCode.Lot_No;
-        "Qty. (Base)" := LotNosByBinCode.Sum_Qty_Base;
-        INSERT;
+        IF FIND THEN BEGIN
+          "Qty. (Base)" += LotNosByBinCode.Sum_Qty_Base;
+          MODIFY;
+        END ELSE BEGIN
+          "Qty. (Base)" := LotNosByBinCode.Sum_Qty_Base;
+          INSERT;
+        END;
       END;
     END;
 

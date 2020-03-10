@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table11003;
     DataCaptionFields=Data Export Code;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Datensatzdefinition,DTD-Datei;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Datensatzdefinition,DTD-Datei;
                                 ENU=New,Process,Report,Record Definition,DTD File];
     OnOpenPage=BEGIN
                  MoveFiltersToFilterGroup(2);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen/Drucken,Zeile,Konto;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Buchen/Drucken,Zeile,Konto;
                                 ENU=New,Process,Report,Post/Print,Line,Account];
     OnInit=BEGIN
              TotalBalanceVisible := TRUE;
@@ -280,10 +280,6 @@
                            END;
                             }
 
-    { 5157802;2;Field     ;
-                SourceExpr="OPP Invoice Entrance Date";
-                Visible=FALSE }
-
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
                            ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
@@ -420,20 +416,6 @@
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Method Code" }
-
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
@@ -774,16 +756,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
     AdditionalSearchTermsML=[DEU=Allgemeine Sachkontokategorien;
                              ENU=general ledger account categories];
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Allgemein;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Allgemein;
                                 ENU=New,Process,Report,General];
     ShowFilter=No;
     OnOpenPage=BEGIN

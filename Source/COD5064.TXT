@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -466,6 +466,7 @@
 
     LOCAL PROCEDURE GetInboundOutboundInteraction@26(SenderAddress@1000 : Text;VAR SegLine@1001 : Record 5077;VAR QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
     BEGIN
+      OnBeforeGetInboundOutboundInteraction(SenderAddress,SegLine);
       // Check if in- or out-bound and store sender and recipients in segment line(s)
       IF IsSalesperson(SenderAddress,SegLine."Salesperson Code") THEN BEGIN
         SegLine."Information Flow" := SegLine."Information Flow"::Outbound;
@@ -484,6 +485,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterInsertInteractionLogEntry@6();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetInboundOutboundInteraction@9(SenderAddress@1000 : Text;VAR SegmentLine@1001 : Record 5077);
     BEGIN
     END;
 

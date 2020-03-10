@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,FN9.02;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -130,16 +130,6 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 5079200;;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079201;;Source Document Line No.;Integer   ;CaptionML=[DEU=Herkunftsbelegzeilennr.;
-                                                              ENU=Source Document Line No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079202;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -227,6 +217,7 @@
       "Tax Area Code" := PurchLine."Tax Area Code";
       "Tax Liable" := PurchLine."Tax Liable";
       "Tax Group Code" := PurchLine."Tax Group Code";
+      OnAfterCopyFromPurchLine(Rec,PurchLine);
     END;
 
     [External]
@@ -247,6 +238,7 @@
       "Tax Area Code" := SalesLine."Tax Area Code";
       "Tax Liable" := SalesLine."Tax Liable";
       "Tax Group Code" := SalesLine."Tax Group Code";
+      OnAfterCopyFromSalesLine(Rec,SalesLine);
     END;
 
     [External]
@@ -291,6 +283,8 @@
       "VAT Prod. Posting Group" := GLAcc."VAT Prod. Posting Group";
       IF CompressPrepayment THEN
         Description := GLAcc.Name;
+
+      OnAfterFillFromGLAcc(Rec,GLAcc);
     END;
 
     [External]
@@ -350,12 +344,22 @@
       "VAT Amount (ACY)" := ROUND("Amount (ACY)" * VATPostingSetup."VAT %" / 100,Currency."Amount Rounding Precision");
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromPurchLine@16(VAR PrepaymentInvLineBuffer@1000 : Record 461;PurchaseLine@1001 : Record 39);
     BEGIN
-    {
-      Fashion
+    END;
 
-      BEDAV SF 15.03.16 new fields 5079200..5079202
-    }
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromSalesLine@15(VAR PrepaymentInvLineBuffer@1000 : Record 461;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillFromGLAcc@17(VAR PrepaymentInvLineBuffer@1000 : Record 461;GLAccount@1001 : Record 15);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

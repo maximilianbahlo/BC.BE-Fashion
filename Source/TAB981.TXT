@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -138,7 +138,7 @@
     PROCEDURE PopulateTable@1();
     VAR
       CustLedgerEntry@1000 : Record 21;
-      Customer@1001 : Record 18;
+      Customer@1001 : Record 18 SECURITYFILTERING(Filtered);
       PaymentRegistrationSetup@1002 : Record 980;
     BEGIN
       PaymentRegistrationSetup.GET(USERID);
@@ -151,25 +151,26 @@
       CustLedgerEntry.SETRANGE(Open,TRUE);
       IF CustLedgerEntry.FINDSET THEN BEGIN
         REPEAT
-          CustLedgerEntry.CALCFIELDS("Remaining Amount");
-          Customer.GET(CustLedgerEntry."Customer No.");
+          IF Customer.GET(CustLedgerEntry."Customer No.") THEN BEGIN
+            CustLedgerEntry.CALCFIELDS("Remaining Amount");
 
-          INIT;
-          "Ledger Entry No." := CustLedgerEntry."Entry No.";
-          "Source No." := CustLedgerEntry."Customer No.";
-          Name := Customer.Name;
-          "Document No." := CustLedgerEntry."Document No.";
-          "Document Type" := CustLedgerEntry."Document Type";
-          Description := CustLedgerEntry.Description;
-          "Due Date" := CustLedgerEntry."Due Date";
-          "Remaining Amount" := CustLedgerEntry."Remaining Amount";
-          "Original Remaining Amount" := CustLedgerEntry."Remaining Amount";
-          "Pmt. Discount Date" := CustLedgerEntry."Pmt. Discount Date";
-          "Rem. Amt. after Discount" := "Remaining Amount" - CustLedgerEntry."Remaining Pmt. Disc. Possible";
-          "Payment Method Code" := GetO365DefalutPaymentMethodCode;
-          "Bal. Account Type" := PaymentRegistrationSetup."Bal. Account Type";
-          "Bal. Account No." := PaymentRegistrationSetup."Bal. Account No.";
-          INSERT;
+            INIT;
+            "Ledger Entry No." := CustLedgerEntry."Entry No.";
+            "Source No." := CustLedgerEntry."Customer No.";
+            Name := Customer.Name;
+            "Document No." := CustLedgerEntry."Document No.";
+            "Document Type" := CustLedgerEntry."Document Type";
+            Description := CustLedgerEntry.Description;
+            "Due Date" := CustLedgerEntry."Due Date";
+            "Remaining Amount" := CustLedgerEntry."Remaining Amount";
+            "Original Remaining Amount" := CustLedgerEntry."Remaining Amount";
+            "Pmt. Discount Date" := CustLedgerEntry."Pmt. Discount Date";
+            "Rem. Amt. after Discount" := "Remaining Amount" - CustLedgerEntry."Remaining Pmt. Disc. Possible";
+            "Payment Method Code" := GetO365DefalutPaymentMethodCode;
+            "Bal. Account Type" := PaymentRegistrationSetup."Bal. Account Type";
+            "Bal. Account No." := PaymentRegistrationSetup."Bal. Account No.";
+            INSERT;
+          END;
         UNTIL CustLedgerEntry.NEXT = 0;
       END;
 

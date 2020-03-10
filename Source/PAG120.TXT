@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                    COPYFILTER("Budget Name",GLBudgetName.Name);
                    GLBudgetName.FINDFIRST;
                  END;
-                 CurrPage.EDITABLE := NOT GLBudgetName.Blocked AND IsEditable;
+                 CurrPage.EDITABLE := NOT GLBudgetName.Blocked;
                  GLSetup.GET;
                  GlobalDimension1CodeEnable := GLSetup."Global Dimension 1 Code" <> '';
                  GlobalDimension2CodeEnable := GLSetup."Global Dimension 2 Code" <> '';
@@ -57,14 +57,8 @@
                  BudgetDimension2CodeVisible := GLBudgetName."Budget Dimension 2 Code" <> '';
                  BudgetDimension3CodeVisible := GLBudgetName."Budget Dimension 3 Code" <> '';
                  BudgetDimension4CodeVisible := GLBudgetName."Budget Dimension 4 Code" <> '';
+                 IsEditable := TRUE;
                END;
-
-    OnClosePage=VAR
-                  UpdateAnalysisView@1000 : Codeunit 410;
-                BEGIN
-                  IF LowestModifiedEntryNo < 2147483647 THEN
-                    UpdateAnalysisView.SetLastBudgetEntryNo(LowestModifiedEntryNo - 1);
-                END;
 
     OnNewRecord=BEGIN
                   IF GETFILTER("Budget Name") <> '' THEN
@@ -105,14 +99,24 @@
                 END;
 
     OnModifyRecord=BEGIN
-                     IF "Entry No." < LowestModifiedEntryNo THEN
+                     IF "Entry No." < LowestModifiedEntryNo THEN BEGIN
                        LowestModifiedEntryNo := "Entry No.";
+                       UpdateAnalysisView.SetLastBudgetEntryNo(LowestModifiedEntryNo - 1);
+                     END;
                      EXIT(TRUE);
                    END;
 
-    OnDeleteRecord=BEGIN
-                     IF "Entry No." < LowestModifiedEntryNo THEN
-                       LowestModifiedEntryNo := "Entry No.";
+    OnDeleteRecord=VAR
+                     GLBudgetEntry@1001 : Record 96;
+                   BEGIN
+                     IF "Entry No." < LowestModifiedEntryNo THEN BEGIN
+                       CurrPage.SETSELECTIONFILTER(GLBudgetEntry);
+                       GLBudgetEntry.SETCURRENTKEY("Entry No.");
+                       GLBudgetEntry.ASCENDING(TRUE);
+                       GLBudgetEntry.FINDFIRST;
+                       LowestModifiedEntryNo := GLBudgetEntry."Entry No.";
+                       UpdateAnalysisView.SetLastBudgetEntryNo(LowestModifiedEntryNo - 1);
+                     END;
                      EXIT(IsEditable);
                    END;
 
@@ -282,6 +286,7 @@
     VAR
       GLSetup@1000 : Record 98;
       GLBudgetName@1001 : Record 95;
+      UpdateAnalysisView@1005 : Codeunit 410;
       DimensionSetIDFilter@1002 : Page 481;
       LowestModifiedEntryNo@1004 : Integer;
       GlobalDimension1CodeVisible@19028123 : Boolean INDATASET;

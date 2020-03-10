@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=12.08.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -31,9 +31,10 @@
       Selection@1004 : ' ,Shipment,Receipt';
       IsHandled@1005 : Boolean;
     BEGIN
-      OnBeforePost(TransHeader,IsHandled);  // beterna CLI 12.08.19
+      OnBeforePost(TransHeader,IsHandled);
       IF IsHandled THEN
         EXIT;
+
       WITH TransHeader DO BEGIN
         TransLine.SETRANGE("Document No.","No.");
         IF TransLine.FIND('-') THEN
@@ -74,15 +75,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePost@3(VAR TransHeader@1000 : Record 5740;VAR IsHandled@5079200 : Boolean);
+    LOCAL PROCEDURE OnBeforePost@3(VAR TransHeader@1000 : Record 5740;VAR IsHandled@1001 : Boolean);
     BEGIN
-      // beterna CLI 12.08.19 Parameter IsHandled ergΣnzt
     END;
 
     BEGIN
-    {
-      beterna CLI 12.08.19 Parameter IsHandled in Event OnBeforePost ergΣnzt
-    }
     END.
   }
 }

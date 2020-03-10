@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,Navigate,Suchen,Einrichtung,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Buchen,Navigieren,Suchen,Einrichtung,Zeile;
                                 ENU=New,Process,Report,Posting,Navigate,Search,Setup,Line];
     OnOpenPage=BEGIN
                  PaymentRegistrationMgt.RunSetup;
@@ -51,7 +51,7 @@
                       Image=Navigate }
       { 30      ;2   ;Action    ;
                       Name=Navigate;
-                      CaptionML=[DEU=Navigate;
+                      CaptionML=[DEU=Navigieren;
                                  ENU=Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];

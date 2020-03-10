@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       CampaignNo@1016 : Code[20];
       NextInteractLogEntryNo@1015 : Integer;
     BEGIN
+      OnBeforeLogSegment(SegmentHeader,Deliver,Followup);
       LoggedSegment.LOCKTABLE;
       LoggedSegment.SETCURRENTKEY("Segment No.");
       LoggedSegment.SETRANGE("Segment No.",SegmentHeader."No.");
@@ -53,6 +54,7 @@
       LoggedSegment.Description := SegmentHeader.Description;
       LoggedSegment."Creation Date" := TODAY;
       LoggedSegment."User ID" := USERID;
+      OnBeforeLoggedSegmentInsert(LoggedSegment);
       LoggedSegment.INSERT;
 
       SegmentLine.LOCKTABLE;
@@ -63,6 +65,7 @@
       IF SegmentLine.FINDSET THEN
         REPEAT
           SegmentLine."Campaign Entry No." := GetCampaignEntryNo(SegmentLine,LoggedSegment."Entry No.");
+          OnBeforeCampaignEntryNoModify(SegmentLine);
           SegmentLine.MODIFY;
         UNTIL SegmentLine.NEXT = 0;
 
@@ -93,6 +96,7 @@
             OnBeforeDeliverySorterInsert(TempDeliverySorter,SegmentLine);
             TempDeliverySorter.INSERT;
           END;
+          OnBeforeInteractLogEntryInsert(InteractLogEntry,SegmentLine);
           InteractLogEntry.INSERT;
           Attachment.LOCKTABLE;
           IF Attachment.GET(SegmentLine."Attachment No.") AND (NOT Attachment."Read Only") THEN BEGIN
@@ -116,10 +120,13 @@
         SegmentHeader.Description := COPYSTR(STRSUBSTNO(Text002,SegmentNo),1,50);
         SegmentHeader.INSERT(TRUE);
         SegmentHeader.ReuseLogged(LoggedSegment."Entry No.");
+        OnAfterInsertFollowUpSegment(SegmentHeader);
       END;
 
       IF Deliver THEN
         AttachmentManagement.Send(TempDeliverySorter);
+
+      OnAfterLogSegment(TempDeliverySorter,LoggedSegment,SegmentHeader,SegmentNo,NextInteractLogEntryNo);
     END;
 
     [External]
@@ -133,7 +140,10 @@
       AttachmentManagement@1007 : Codeunit 5052;
       FileMgt@1009 : Codeunit 419;
       FileName@1015 : Text;
+      FileExported@1003 : Boolean;
     BEGIN
+      OnBeforeLogInteraction(SegmentLine,AttachmentTemp,InterLogEntryCommentLineTmp,Deliver,Postponed);
+
       IF NOT Postponed THEN
         TestFields(SegmentLine);
       IF (SegmentLine."Campaign No." <> '') AND (NOT Postponed) THEN
@@ -150,6 +160,7 @@
           COPY(AttachmentTemp);
           "Read Only" := TRUE;
           WizSaveAttachment;
+          OnBeforeAttachmentInsert(SegmentLine,AttachmentTemp,Attachment);
           INSERT(TRUE);
         END;
 
@@ -159,10 +170,11 @@
             FileName := Attachment.ConstDiskFileName;
             IF FileName <> '' THEN BEGIN
               FileMgt.DeleteServerFile(FileName);
-              AttachmentTemp.ExportAttachmentToServerFile(FileName);
+              FileExported := AttachmentTemp.ExportAttachmentToServerFile(FileName);
             END;
           END;
         SegmentLine."Attachment No." := Attachment."No.";
+        OnAfterHandleAttachmentFile(SegmentLine,Attachment,FileExported);
       END;
 
       IF SegmentLine."Line No." = 0 THEN BEGIN
@@ -172,11 +184,13 @@
         InteractLogEntry."Entry No." := NextInteractLogEntryNo;
         InteractLogEntry.CopyFromSegment(SegmentLine);
         InteractLogEntry.Postponed := Postponed;
+        OnLogInteractionOnBeforeInteractionLogEntryInsert(InteractLogEntry);
         InteractLogEntry.INSERT
       END ELSE BEGIN
         InteractLogEntry.GET(SegmentLine."Line No.");
         InteractLogEntry.CopyFromSegment(SegmentLine);
         InteractLogEntry.Postponed := Postponed;
+        OnLogInteractionOnBeforeInteractionLogEntryModify(InteractLogEntry);
         InteractLogEntry.MODIFY;
         InterLogEntryCommentLine.SETRANGE("Entry No.",InteractLogEntry."Entry No.");
         InterLogEntryCommentLine.DELETEALL;
@@ -187,6 +201,7 @@
           InterLogEntryCommentLine.INIT;
           InterLogEntryCommentLine := InterLogEntryCommentLineTmp;
           InterLogEntryCommentLine."Entry No." := InteractLogEntry."Entry No.";
+          OnLogInteractionOnBeforeInterLogEntryCommentLineInsert(InterLogEntryCommentLine);
           InterLogEntryCommentLine.INSERT;
         UNTIL InterLogEntryCommentLineTmp.NEXT = 0;
 
@@ -198,9 +213,11 @@
         TempDeliverySorter.Subject := InteractLogEntry.Subject;
         TempDeliverySorter."Send Word Docs. as Attmt." := FALSE;
         TempDeliverySorter."Language Code" := SegmentLine."Language Code";
+        OnLogInteractionOnBeforeTempDeliverySorterInsert(TempDeliverySorter);
         TempDeliverySorter.INSERT;
         AttachmentManagement.Send(TempDeliverySorter);
       END;
+      OnAfterLogInteraction(SegmentLine,InteractLogEntry);
     END;
 
     [External]
@@ -585,7 +602,77 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInsertFollowUpSegment@24(VAR SegmentHeader@1000 : Record 5076);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterHandleAttachmentFile@28(VAR SegmentLine@1000 : Record 5077;Attachment@1001 : Record 5062;FileExported@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLogInteraction@33(VAR SegmentLine@1000 : Record 5077;VAR InteractionLogEntry@1001 : Record 5065);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLogSegment@25(VAR TempDeliverySorter@1000 : TEMPORARY Record 5074;VAR LoggedSegment@1001 : Record 5075;SegmentHeader@1002 : Record 5076;SegmentNo@1003 : Code[20];LastInteractLogEntryNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAttachmentInsert@27(SegmentLine@1000 : Record 5077;VAR AttachmentTemp@1001 : Record 5062;VAR Attachment@1002 : Record 5062);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCampaignEntryNoModify@22(VAR SegmentLine@1000 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeDeliverySorterInsert@8(VAR TempDeliverySorter@1000 : TEMPORARY Record 5074;SegmentLine@1001 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInteractLogEntryInsert@23(VAR InteractionLogEntry@1001 : Record 5065;SegmentLine@1000 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLogInteraction@26(VAR SegmentLine@1000 : Record 5077;VAR Attachment@1001 : Record 5062;VAR InterLogEntryCommentLine@1002 : Record 5123;Deliver@1003 : Boolean;Postponed@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLogSegment@14(SegmentHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLoggedSegmentInsert@17(VAR LoggedSegment@1000 : Record 5075);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogInteractionOnBeforeInteractionLogEntryInsert@29(VAR InteractionLogEntry@1000 : Record 5065);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogInteractionOnBeforeInteractionLogEntryModify@30(VAR InteractionLogEntry@1000 : Record 5065);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogInteractionOnBeforeInterLogEntryCommentLineInsert@31(VAR InterLogEntryCommentLine@1000 : Record 5123);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogInteractionOnBeforeTempDeliverySorterInsert@32(VAR DeliverySorter@1000 : Record 5074);
     BEGIN
     END;
 

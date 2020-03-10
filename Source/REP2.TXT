@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00.01;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -382,12 +382,6 @@
                                           TestFixedAsset("Gen. Journal Line");
                                       END;
 
-                                    // gbedv OPP ------------------------------------------------- BEGIN
-                                    IF OPPLicInfo.IsBasics THEN
-                                      OPPExtAppTools.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    IF OPPLicInfo.IsAnalysis THEN
-                                      OPPAnalysisTools.ErrorCheckGenJnlLine("Gen. Journal Line",ErrorCounter,ErrorText);
-                                    // gbedv OPP ------------------------------------------------- END
                                     IF ("Account No." <> '') AND
                                        NOT "System-Created Entry" AND
                                        (Amount = 0) AND
@@ -942,9 +936,6 @@
       NetChangeinJnlCap@9374 : TextConst 'DEU=Bewegung im Buch.-Blatt;ENU=Net Change in Jnl.';
       BalafterPostingCap@5926 : TextConst 'DEU=Saldo nach Buchung;ENU=Balance after Posting';
       DimensionAllocationsCap@4488 : TextConst 'DEU=Zuordnung von Dimensionen;ENU=Allocation Dimensions';
-      OPPExtAppTools@5157803 : Codeunit 5157824;
-      OPPAnalysisTools@5157804 : Codeunit 5157882;
-      OPPLicInfo@5157822 : Codeunit 5158000;
 
     LOCAL PROCEDURE CheckRecurringLine@5(GenJnlLine2@1000 : Record 81);
     BEGIN
@@ -1063,10 +1054,6 @@
       NextGenJnlLine.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
       IF NextGenJnlLine.NEXT = 0 THEN;
       MakeRecurringTexts(NextGenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF "Gen. Journal Batch"."OPP Do not force Doc. Balance" THEN
-        GenJnlTemplate."Force Doc. Balance" := FALSE;
-      // gbedv EA -------------------------------------------------- END
       WITH GenJnlLine DO
         IF NOT EmptyLine THEN BEGIN
           DocBalance := CalculateDocBalance(GenJnlLine);
@@ -1255,8 +1242,6 @@
     END;
 
     LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
-    VAR
-      OPPExtFeatures@5157802 : Codeunit 5157830;
     BEGIN
       WITH GenJnlLine DO
         IF NOT GLAcc.GET("Account No.") THEN
@@ -1308,10 +1293,7 @@
                     Text037,
                     FIELDCAPTION("VAT Calculation Type"),VATPostingSetup."VAT Calculation Type"))
           END;
-          // gbedv OPP ------------------------------------------------- BEGIN
-          IF OPPLicInfo.IsBasics THEN
-            OPPExtFeatures.ErrorCheckGLAcc("Gen. Journal Line",GLAcc,ErrorCounter,ErrorText);
-          // gbedv OPP ------------------------------------------------- END
+
           IF GLAcc."Reconciliation Account" THEN
             ReconcileGLAccNo("Account No.",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
 
@@ -1872,7 +1854,6 @@
     LOCAL PROCEDURE WarningIfNegativeAmt@3(GenJnlLine@1000 : Record 81);
     VAR
       IsHandled@1001 : Boolean;
-      RaiseWarning@5157802 : Boolean;
     BEGIN
       IsHandled := FALSE;
       OnBeforeWarningIfNegativeAmt(GenJnlLine,IsHandled);
@@ -1888,7 +1869,6 @@
     LOCAL PROCEDURE WarningIfPositiveAmt@16(GenJnlLine@1000 : Record 81);
     VAR
       IsHandled@1001 : Boolean;
-      RaiseWarning@5157802 : Boolean;
     BEGIN
       IsHandled := FALSE;
       OnBeforeWarningIfPositiveAmt(GenJnlLine,IsHandled);
@@ -2212,16 +2192,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      TAX  01.11.08   Tax and Balance
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

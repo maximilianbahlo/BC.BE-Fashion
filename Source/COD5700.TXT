@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -115,7 +115,12 @@
     PROCEDURE GetRespCenter@2(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[10]) : Code[10];
     VAR
       AccType@1002 : Text[50];
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeGetRespCenter(DocType,AccRespCenter,IsHandled,UserRespCenter);
+      IF IsHandled THEN
+        EXIT(UserRespCenter);
+
       CASE DocType OF
         DocType::Sales:
           BEGIN
@@ -154,8 +159,15 @@
     END;
 
     [External]
-    PROCEDURE CheckRespCenter2@7(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[20];UserCode@1002 : Code[50]) : Boolean;
+    PROCEDURE CheckRespCenter2@7(DocType@1000 : 'Sales,Purchase,Service';AccRespCenter@1001 : Code[10];UserCode@1002 : Code[50]) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
+      Result@1004 : Boolean;
     BEGIN
+      OnBeforeCheckRespCenter2(DocType,AccRespCenter,UserCode,IsHandled,Result);
+      IF IsHandled THEN
+        EXIT(Result);
+
       CASE DocType OF
         DocType::Sales:
           UserRespCenter := GetSalesFilter2(UserCode);
@@ -251,13 +263,18 @@
     END;
 
     [External]
-    PROCEDURE IsPostingDateValidWithSetup@11(PostingDate@1000 : Date;VAR SetupRecordID@1005 : RecordID) : Boolean;
+    PROCEDURE IsPostingDateValidWithSetup@11(PostingDate@1000 : Date;VAR SetupRecordID@1005 : RecordID) Result : Boolean;
     VAR
       GLSetup@1004 : Record 98;
       UserSetup@1003 : Record 91;
       AllowPostingFrom@1002 : Date;
       AllowPostingTo@1001 : Date;
+      IsHandled@1006 : Boolean;
     BEGIN
+      OnBeforeIsPostingDateValidWithSetup(PostingDate,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+
       IF USERID <> '' THEN
         IF UserSetup.GET(USERID) THEN BEGIN
           UserSetup.CheckAllowedPostingDates(1);
@@ -274,10 +291,7 @@
       END;
       IF AllowPostingTo = 0D THEN
         AllowPostingTo := DMY2DATE(31,12,9999);
-      IF (PostingDate < AllowPostingFrom) OR (PostingDate > AllowPostingTo) THEN
-        EXIT(FALSE);
-
-      EXIT(TRUE);
+      EXIT(PostingDate IN [AllowPostingFrom..AllowPostingTo]);
     END;
 
     [Integration]
@@ -296,7 +310,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckRespCenter2@22(DocType@1001 : 'Sales,Purchase,Service';AccRespCenter@1000 : Code[10];UserCode@1004 : Code[50];VAR IsHandled@1002 : Boolean;VAR Result@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetRespCenter@19(DocType@1001 : 'Sales,Purchase,Service';AccRespCenter@1000 : Code[10];VAR IsHandled@1002 : Boolean;VAR UserRespCenter@1003 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetSalesFilter2@18(UserCode@1000 : Code[50];VAR UserLocation@1002 : Code[10];VAR UserRespCenter@1001 : Code[10];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIsPostingDateValidWithSetup@20(PostingDate@1000 : Date;VAR Result@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

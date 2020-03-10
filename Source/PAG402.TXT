@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.07.19;
-    Time=10:16:50;
-    Version List=NAVW114.00,FN14.00;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -262,20 +262,6 @@
                            LookupAdjmtValueEntries(0);
                          END;
                           }
-
-    { 5079201;2;Field     ;
-                CaptionML=[DEU=Gesamtmenge (inkl. Storno);
-                           ENU=Total Quantity (Incl. Cancel)];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=TotalSalesLine[1].Quantity+SumQtyCanceled_G;
-                Editable=FALSE }
-
-    { 5079202;2;Field     ;
-                CaptionML=[DEU=Gesamtwert (inkl. Storno);
-                           ENU=Total Amount (Incl. Cancel)];
-                SourceExpr=TotalAmount1[1]+SumAmountCanceled_G;
-                Editable=FALSE }
 
     { 119 ;2   ;Field     ;
                 Name=NoOfVATLines_General;
@@ -827,8 +813,6 @@
       SalesSetup@1012 : Record 311;
       SalesPost@1013 : Codeunit 80;
       VATLinesForm@1032 : Page 9401;
-      SumQtyCanceled_G@5079205 : Decimal;
-      SumAmountCanceled_G@5079206 : Decimal;
       TotalAmount1@1014 : ARRAY [3] OF Decimal;
       TotalAmount2@1015 : ARRAY [3] OF Decimal;
       VATAmount@1016 : ARRAY [3] OF Decimal;
@@ -864,7 +848,6 @@
       SalesLine@1003 : Record 37;
       TempSalesLine@1002 : TEMPORARY Record 37;
       SalesPostPrepayments@1001 : Codeunit 442;
-      SalesLineFunctions_LC@5079200 : Codeunit 5079401;
     BEGIN
       CurrPage.CAPTION(STRSUBSTNO(Text000,"Document Type"));
 
@@ -951,11 +934,6 @@
       TempVATAmountLine4.MODIFYALL(Modified,FALSE);
 
       PrevTab := -1;
-      // Fashion...
-      CLEAR(SumQtyCanceled_G);
-      CLEAR(SumAmountCanceled_G);
-      SalesLineFunctions_LC.CalcSumQtiesCanceled_FN(Rec,SumQtyCanceled_G,SumAmountCanceled_G);
-      // ...Fashion
 
       UpdateHeaderInfo(2,TempVATAmountLine2);
     END;
@@ -1220,9 +1198,6 @@
     END;
 
     BEGIN
-    {
-      beterna KWE 24.07.2019 - Fkt. "CalcSumQtiesCanceled_FN" in COD5079401 ausgelagert
-    }
     END.
   }
 }

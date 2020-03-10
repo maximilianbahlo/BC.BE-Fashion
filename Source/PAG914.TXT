@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     PopulateAllFields=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren,Zeile;
                                 ENU=New,Process,Report,Navigate,Line];
     OnAfterGetRecord=BEGIN
                        UpdateAvailWarning;

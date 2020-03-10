@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -102,6 +102,8 @@
         RequisitionLine.SETRANGE("User ID",USERID);
         IF NOT RequisitionLine.FINDFIRST THEN
           ERROR(Text004);
+
+        OnAfterTransformUnplannedDemandToRequisitionLines(RequisitionLine);
         COMMIT;
       END;
     END;
@@ -451,6 +453,7 @@
             TempReqLine.Quantity := ROUND(AvailableQtyBase / TempReqLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
             TempReqLine."Quantity (Base)" := AvailableQtyBase;
 
+            OnInsertAltSupplyLocationOnBeforeTempReqLineInsert(TempReqLine);
             TempReqLine.INSERT;
           END;
         UNTIL Location.NEXT = 0;
@@ -522,7 +525,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransformUnplannedDemandToRequisitionLines@22(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeReqLineModify@21(VAR RequisitionLine@1000 : Record 246;RequisitionLine2@1001 : Record 246;ProdOrderComponent@1002 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertAltSupplyLocationOnBeforeTempReqLineInsert@18(VAR RequisitionLine@1000 : Record 246);
     BEGIN
     END;
 

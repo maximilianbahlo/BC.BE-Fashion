@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -463,6 +463,7 @@
         SETRANGE(Type,Type::Item);
         SETFILTER("Action Message",'<>%1',"Action Message"::" ");
       END;
+      OnAfterSetReqLineFilters("Requisition Line");
     END;
 
     LOCAL PROCEDURE CheckCopyToWksh@4(ToReqWkshTempl@1000 : Code[10];ToReqWkshName@1001 : Code[10]);
@@ -647,6 +648,11 @@
           SETRANGE("Ref. Order Type","Ref. Order Type"::Purchase);
       END;
       EXIT(PurchaseExists);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReqLineFilters@14(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
     END;
 
     [Integration(TRUE,TRUE)]

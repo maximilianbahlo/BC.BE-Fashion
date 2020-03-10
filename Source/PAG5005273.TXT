@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
                                 }
       { 1140038 ;1   ;Action    ;
                       Name=Navigate;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Alle Posten und Belege suchen, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];

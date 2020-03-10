@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.07.19;
-    Time=14:40:22;
-    Version List=NAVW114.00,FN14.00,FK,SAL,Scan,WHS;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     PopulateAllFields=Yes;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Freigeben,Buchen,Lieferung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Freigeben,Buchen,Lieferung;
                                 ENU=New,Process,Report,Print/Send,Release,Posting,Shipment];
     OnOpenPage=BEGIN
                  ErrorIfUserIsNotWhseEmployee;
@@ -27,24 +27,6 @@
     OnNextRecord=BEGIN
                    EXIT(FindNextAllowedRec(Steps));
                  END;
-
-    OnAfterGetRecord=VAR
-                       WhseShpmtHeaderFunctions_LC@5079204 : Codeunit 5079426;
-                       TotalOrderAmtLCY_L@5079200 : Decimal;
-                       TotalOrderAmtWorkdateLCY_L@5079201 : Decimal;
-                       OtherAllocatedAmtLCY_L@5079202 : Decimal;
-                       NotAllocOrdersDueLCY_L@5079203 : Decimal;
-                     BEGIN
-                       // Fashion...
-                       // beterna CLI 30.07.19...
-                       // DeliveryStatus_G := CalcDeliveryStatus_FN(Rec,TotalOrderAmtLCY_L,TotalOrderAmtWorkdateLCY_L,OtherAllocatedAmtLCY_L,
-                       //                    NotAllocOrdersDueLCY_L) * 100;
-                       DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec,TotalOrderAmtLCY_L,TotalOrderAmtWorkdateLCY_L,OtherAllocatedAmtLCY_L,
-                                           NotAllocOrdersDueLCY_L) * 100;
-                       // ...beterna CLI 30.07.19
-                       StatusAttention_G := Status = Status::Open;  // Fashion
-                       // ...Fashion
-                     END;
 
     ActionList=ACTIONS
     {
@@ -64,23 +46,6 @@
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupWhseShptHeader(Rec);
-                               END;
-                                }
-      { 5079204 ;2   ;Action    ;
-                      ShortCutKey=F7;
-                      CaptionML=[DEU=Statistik;
-                                 ENU=Statistics];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Statistics;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 WhseDocStatistics_LP@5079220 : Page 5232534;
-                               BEGIN
-                                 // Fashion...
-                                 WhseDocStatistics_LP.CallCalculateValues("No.",DATABASE::"Warehouse Shipment Header");
-                                 WhseDocStatistics_LP.RUNMODAL;
-                                 // ...Fashion
                                END;
                                 }
       { 31      ;2   ;Action    ;
@@ -131,52 +96,49 @@
                       RunObject=Page 7340;
                       RunPageView=SORTING(Whse. Shipment No.);
                       RunPageLink=Whse. Shipment No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=PostedReceipt;
-                      PromotedCategory=Process }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Pakete;
-                                 ENU=Packages];
-                      Description=FN;
-                      RunObject=Page 5232552;
-                      RunPageView=SORTING(Shipment No.);
-                      RunPageLink=Shipment No.=FIELD(No.);
-                      Image=ShowList }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Druckauftrag;
-                                 ENU=Printjob];
-                      Description=FN;
-                      RunObject=Page 5079320;
-                      RunPageView=SORTING(No.);
-                      RunPageLink=Document Type=CONST(Whs. Shipment),
-                                  Source Document No.=FIELD(No.);
-                      Image=ShowList }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=WA-Nebenkosten;
-                                 ENU=Whse. Additional Costs];
-                      Description=FN;
-                      RunObject=Page 5079269;
-                      RunPageLink=Warehouse Shipment No.=FIELD(No.);
-                      Image=ViewPage }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Debitor;
-                                 ENU=Customer];
-                      Description=FN }
-      { 5079225 ;2   ;Action    ;
-                      CaptionML=[DEU=Bemerkung;
-                                 ENU=Comment];
-                      ToolTipML=[DEU=Bemerkung;
-                                 ENU=Comment];
-                      RunObject=Page 124;
-                      RunPageLink=Table Name=CONST(Customer),
-                                  No.=FIELD(Destination No.);
-                      Image=ViewComments }
+                      Image=PostedReceipt }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079236 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Freigeben;
-                                 ENU=Release];
-                      Description=FN }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 34      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Filter zum Holen von Herk.-Belegen verwenden;
+                                 ENU=Use Filters to Get Src. Docs.];
+                      ToolTipML=[DEU=Ruft die Zeilen des freigegebenen Herkunftsbelegs ab, die definieren, welche Artikel empfangen oder geliefert werden.;
+                                 ENU=retrieve the released source document lines that define which items to receive or ship.];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=UseFilters;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GetSourceDocOutbound@1001 : Codeunit 5752;
+                               BEGIN
+                                 TESTFIELD(Status,Status::Open);
+                                 GetSourceDocOutbound.GetOutboundDocs(Rec);
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Herkunftsbelege holen;
+                                 ENU=Get Source Documents];
+                      ToolTipML=[DEU="Öffnet die Liste der freigegebenen Herkunftsbelege, wie z. B. Verkaufsaufträge, um den Beleg auszuwählen, für den Artikel versendet werden. ";
+                                 ENU="Open the list of released source documents, such as sales orders, to select the document to ship items for. "];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GetSourceDocOutbound@1001 : Codeunit 5752;
+                               BEGIN
+                                 TESTFIELD(Status,Status::Open);
+                                 GetSourceDocOutbound.GetSingleOutboundDoc(Rec);
+                               END;
+                                }
+      { 44      ;2   ;Separator  }
       { 45      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Freigeben;
@@ -194,9 +156,7 @@
                                BEGIN
                                  CurrPage.UPDATE(TRUE);
                                  IF Status = Status::Open THEN
-                                 BEGIN                                              // Fashion
                                    ReleaseWhseShptDoc.Release(Rec);
-                                 END;                                               // Fashion
                                END;
                                 }
       { 46      ;2   ;Action    ;
@@ -215,79 +175,7 @@
                                  ReleaseWhseShptDoc.Reopen(Rec);
                                END;
                                 }
-      { 9       ;1   ;ActionGroup;
-                      CaptionML=[DEU=F&unktion;
-                                 ENU=F&unctions];
-                      Image=Action }
-      { 5079226 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Mengen für manuelles Paket vorschlagen;
-                                 ENU=Propose quantities for manual package];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewItem;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ScanMgt_LC@5079200 : Codeunit 5407507;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(ScanMgt_LC);
-                                 ScanMgt_LC.PropposalQtyManualPackage(Rec,TRUE);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079208 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Manuelles Paket errichten;
-                                 ENU=Create manual Package];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NewItem;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ScanMgt_LC@5079200 : Codeunit 5407507;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(ScanMgt_LC);
-                                 ScanMgt_LC.CreateManualPackage(Rec,TRUE,TRUE);
-                                 // Fashion...
-                               END;
-                                }
-      { 34      ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Filter zum Holen von Herk.-Belegen verwenden;
-                                 ENU=Use Filters to Get Src. Docs.];
-                      ToolTipML=[DEU=Ruft die Zeilen des freigegebenen Herkunftsbelegs ab, die definieren, welche Artikel empfangen oder geliefert werden.;
-                                 ENU=retrieve the released source document lines that define which items to receive or ship.];
-                      ApplicationArea=#Warehouse;
-                      Promoted=Yes;
-                      Image=UseFilters;
-                      PromotedCategory=Category6;
-                      OnAction=VAR
-                                 GetSourceDocOutbound@1001 : Codeunit 5752;
-                               BEGIN
-                                 TESTFIELD(Status,Status::Open);
-                                 GetSourceDocOutbound.GetOutboundDocs(Rec);
-                               END;
-                                }
-      { 23      ;2   ;Action    ;
-                      ShortCutKey=Shift+F11;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Herkunftsbelege holen;
-                                 ENU=Get Source Documents];
-                      ToolTipML=[DEU="Öffnet die Liste der freigegebenen Herkunftsbelege, wie z. B. Verkaufsaufträge, um den Beleg auszuwählen, für den Artikel versendet werden. ";
-                                 ENU="Open the list of released source documents, such as sales orders, to select the document to ship items for. "];
-                      ApplicationArea=#Warehouse;
-                      Promoted=Yes;
-                      Image=GetSourceDoc;
-                      PromotedCategory=Category6;
-                      OnAction=VAR
-                                 GetSourceDocOutbound@1001 : Codeunit 5752;
-                               BEGIN
-                                 TESTFIELD(Status,Status::Open);
-                                 GetSourceDocOutbound.GetSingleOutboundDoc(Rec);
-                               END;
-                                }
+      { 17      ;2   ;Separator  }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Menge zu liefern autom. ausfüllen;
                                  ENU=Autofill Qty. to Ship];
@@ -295,8 +183,9 @@
                                  ENU=Have the system enter the outstanding quantity in the Qty. to Ship field.];
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=AutofillQtyToHandle;
-                      PromotedCategory=Category6;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  AutofillQtyToHandle;
                                END;
@@ -307,13 +196,12 @@
                       ToolTipML=[DEU="Der Wert im Feld ""Zu liefern"" wird vom System gelöscht. ";
                                  ENU="Have the system clear the value in the Qty. To Ship field. "];
                       ApplicationArea=#Warehouse;
-                      Promoted=Yes;
                       Image=DeleteQtyToHandle;
-                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  DeleteQtyToHandle;
                                END;
                                 }
+      { 51      ;2   ;Separator  }
       { 24      ;2   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Kommissionierung erstellen;
@@ -321,100 +209,14 @@
                       ToolTipML=[DEU=Eine Kommissionierung für die zu liefernden Artikel erstellen.;
                                  ENU=Create a warehouse pick for the items to be shipped.];
                       ApplicationArea=#Warehouse;
+                      Promoted=Yes;
                       Image=CreateInventoryPickup;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CurrPage.UPDATE(TRUE);
                                  CurrPage.WhseShptLines.PAGE.PickCreate;
                                END;
                                 }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=Druckauftrag erstellen;
-                                 ENU=Create printjob];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Category6;
-                      OnAction=VAR
-                                 Text001_L@5079200 : TextConst 'DEU=Wollen Sie für den Warenausgang %1 Etiketten erstellen?;ENU=Would you like to create labels for whs. shipment %1?';
-                                 Text002_L@5079201 : TextConst 'DEU=Druckauftrag %1 erstellt.;ENU=Printjob %1 created.';
-                                 CreatePrintJob_LC@5079202 : Codeunit 5079245;
-                                 PrintJobHeader_LT@5079203 : Record 5079320;
-                               BEGIN
-                                 // Fashion...
-                                 IF NOT CONFIRM(STRSUBSTNO(Text001_L,"No.")) THEN
-                                   EXIT;
-
-                                 CLEAR(CreatePrintJob_LC);
-                                 CreatePrintJob_LC.PrintjobFromWhsShipment(PrintJobHeader_LT,Rec);
-                                 PrintJobHeader_LT.RESET;
-                                 PrintJobHeader_LT.SETRANGE("Document Type",PrintJobHeader_LT."Document Type"::"Whs. Shipment");
-                                 PrintJobHeader_LT.SETRANGE("Source Document No.","No.");
-                                 IF NOT PrintJobHeader_LT.ISEMPTY THEN
-                                   MESSAGE(Text002_L,PrintJobHeader_LT."No.");
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=Kreditlimit berechnen;
-                                 ENU=%Calculate Credit Limit];
-                      Description=FN;
-                      Image=CalculateCost;
-                      OnAction=VAR
-                                 WhseShipmentReleFunctions_LC@5079201 : Codeunit 5138677;
-                               BEGIN
-                                 // Fashion...
-                                 WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(Rec);
-                                 // ...Fashion^
-                               END;
-                                }
-      { 5079261 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorauszahlungsrechnung erstellen/buchen;
-                                 ENU=Create/Post Prepayment Invoice];
-                      Promoted=Yes;
-                      Image=PrepaymentPost;
-                      OnAction=VAR
-                                 PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
-                               BEGIN
-                                 //BEDAV SF 15.03.16
-                                 CLEAR(PrepaymentFNMgt_LC);
-                                 PrepaymentFNMgt_LC.CalculateandPostPrepaymentsSO(Rec,TRUE);
-                                 CurrPage.UPDATE(FALSE);
-                               END;
-                                }
-      { 5079267 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorauszahlungsgutschrift erstellen/buchen;
-                                 ENU=Create/Post Prepayment Cr.Memo];
-                      Promoted=Yes;
-                      Image=PrepaymentPost;
-                      OnAction=VAR
-                                 PrepaymentFNMgt_LC@5079200 : Codeunit 5407527;
-                               BEGIN
-                                 //BEDAV SF 15.03.16
-                                 CLEAR(PrepaymentFNMgt_LC);
-                                 PrepaymentFNMgt_LC.CalculatePostPrepaymentsCRMemo(Rec,TRUE);
-                                 CurrPage.UPDATE(FALSE);
-                               END;
-                                }
-      { 5079273 ;2   ;Action    ;
-                      CaptionML=[DEU=Versandlabel erstellen;
-                                 ENU=Create Shipping Label];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=BarCode;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalMgt_LC@63000 : Codeunit 5232715;
-                               BEGIN
-                                 SalMgt_LC.CreateShipment_WhseShipment(Rec,'',TRUE); // ... BEDAV BSF 31.03.16 ...
-                               END;
-                                }
-      { 5079245 ;2   ;Action    ;
-                      Name=SetCustomerBlockReason;
-                      CaptionML=[DEU=Debitorensperrgrund setzen/ändern;
-                                 ENU=Set/modify customer block reason];
-                      Promoted=Yes;
-                      Image=VoidCheck;
-                      PromotedCategory=Process }
       { 8       ;1   ;ActionGroup;
                       CaptionML=[DEU=Bu&chung;
                                  ENU=P&osting];
@@ -451,11 +253,7 @@
                                  PostShipmentPrintYesNo;
                                END;
                                 }
-      { 5079209 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Drucken;
-                                 ENU=Print];
-                      Description=FN }
-      { 57      ;2   ;Action    ;
+      { 57      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
@@ -463,50 +261,10 @@
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
-                      Visible=False;
                       Image=Print;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WhseDocPrint.PrintShptHeader(Rec);
-                               END;
-                                }
-      { 5079210 ;2   ;Action    ;
-                      CaptionML=[DEU=Kommissionierschein;
-                                 ENU=Picking Document];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=PrintForm;
-                      PromotedCategory=Category7;
-                      OnAction=VAR
-                                 WhsShipHeader_LT@5079200 : Record 7320;
-                                 PickingDocument_LR@5079201 : Report 5079409;
-                               BEGIN
-                                 // Fashion...
-                                 CLEAR(WhsShipHeader_LT);
-                                 CLEAR(PickingDocument_LR);
-                                 WhsShipHeader_LT.SETRANGE("No.","No.");
-                                 PickingDocument_LR.SETTABLEVIEW(WhsShipHeader_LT);
-                                 PickingDocument_LR.RUNMODAL;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Lieferinformation;
-                                 ENU=Delivery Information];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=PrintForm;
-                      PromotedCategory=Category7;
-                      OnAction=VAR
-                                 WhsShipHeader_LT@5079201 : Record 7320;
-                                 DeliveryInformation_LR@5079200 : Report 5079408;
-                               BEGIN
-                                 // Fashion...
-                                 WhsShipHeader_LT.RESET;
-                                 WhsShipHeader_LT.SETRANGE("No.","No.");
-                                 DeliveryInformation_LR.SETTABLEVIEW(WhsShipHeader_LT);
-                                 DeliveryInformation_LR.RUNMODAL;
-                                 // ...Fashion
                                END;
                                 }
     }
@@ -544,52 +302,6 @@
                          END;
                           }
 
-    { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Status des Warenausgangs an und wird automatisch ausgefüllt.;
-                           ENU=Specifies the status of the shipment and is filled in by the program.];
-                ApplicationArea=#Warehouse;
-                SourceExpr=Status }
-
-    { 5079251;2;Field     ;
-                SourceExpr="Destination No." }
-
-    { 5079250;2;Field     ;
-                SourceExpr="Customer Name" }
-
-    { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
-                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipment Date";
-                Importance=Promoted }
-
-    { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt ein Buchungsdatum an. Wenn Sie ein Datum eintragen, wird bei der Buchung das Buchungsdatum der Herkunftsbelege aktualisiert.;
-                           ENU=Specifies a posting date. If you enter a date, the posting date of the source documents is updated during posting.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Posting Date" }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipping Agent Code";
-                ShowMandatory=TRUE }
-
-    { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
-                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipping Agent Service Code";
-                Importance=Promoted }
-
-    { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
-                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Shipment Method Code";
-                Editable=false }
-
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zonencode dieses Lieferungskopfs an.;
                            ENU=Specifies the code of the zone on this shipment header.];
@@ -609,6 +321,39 @@
                 SourceExpr="Document Status";
                 Importance=Promoted }
 
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Warenausgangs an und wird automatisch ausgefüllt.;
+                           ENU=Specifies the status of the shipment and is filled in by the program.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Status }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Buchungsdatum an. Wenn Sie ein Datum eintragen, wird bei der Buchung das Buchungsdatum der Herkunftsbelege aktualisiert.;
+                           ENU=Specifies a posting date. If you enter a date, the posting date of the source documents is updated during posting.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Posting Date" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Assigned User ID";
+                Importance=Promoted }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Assignment Date";
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the time when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Assignment Time";
+                Editable=FALSE }
+
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die Lieferungen sortiert werden.;
                            ENU=Specifies the method by which the shipments are sorted.];
@@ -619,22 +364,6 @@
                            END;
                             }
 
-    { 5079229;2;Field     ;
-                SourceExpr="Per Order one Whs.Shipment";
-                Editable=false }
-
-    { 5079270;2;Field     ;
-                SourceExpr="Charge forward";
-                Editable=false }
-
-    { 5079243;2;Field     ;
-                SourceExpr="Customer Block Reason Code";
-                Importance=Additional;
-                Editable=FALSE }
-
-    { 5079244;2;Field     ;
-                SourceExpr="Customer Block Reason Descript" }
-
     { 97  ;1   ;Part      ;
                 Name=WhseShptLines;
                 ApplicationArea=#Warehouse;
@@ -643,54 +372,9 @@
                 PagePartID=Page7336;
                 PartType=Page }
 
-    { 5079240;1;Group     ;
-                CaptionML=[DEU=Lieferadresse;
-                           ENU=Shipmentaddress];
-                GroupType=Group }
-
-    { 5079239;2;Field     ;
-                SourceExpr="Ship-to Name";
-                Editable=false }
-
-    { 5079238;2;Field     ;
-                SourceExpr="Ship-to Name 2";
-                Editable=false }
-
-    { 5079237;2;Field     ;
-                SourceExpr="Ship-to Address";
-                Editable=false }
-
-    { 5079235;2;Field     ;
-                SourceExpr="Ship-to Address 2";
-                Editable=false }
-
-    { 5079233;2;Field     ;
-                SourceExpr="Ship-to Contact";
-                Editable=false }
-
-    { 5079232;2;Field     ;
-                SourceExpr="Ship-to Post Code";
-                Editable=false }
-
-    { 5079234;2;Field     ;
-                SourceExpr="Ship-to City";
-                Editable=false }
-
-    { 5079231;2;Field     ;
-                SourceExpr="Ship-to County";
-                Editable=false }
-
-    { 5079230;2;Field     ;
-                SourceExpr="Ship-to Country/Region Code";
-                Editable=false }
-
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
-
-    { 5079272;2;Field     ;
-                SourceExpr="Ship. Consolidation No.";
-                Editable=false }
 
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
@@ -699,181 +383,34 @@
                 SourceExpr="External Document No.";
                 Importance=Promoted }
 
-    { 5079215;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Currency Code";
-                Editable=FALSE }
-
-    { 5079271;2;Field     ;
-                SourceExpr="Collective Delivery";
-                Editable=false }
-
-    { 5079279;2;Group     ;
-                Name=1 Step Multipicking;
-                CaptionML=[DEU=1 Stufiges Multipicking;
-                           ENU=1 Step Multipicking];
-                GroupType=Group }
-
-    { 5079280;3;Field     ;
-                SourceExpr="1 Step Multip. Doc. No." }
-
-    { 5079276;2;Group     ;
-                Name=2 Step Multipicking;
-                CaptionML=[DEU=2 Stufiges Multipicking;
-                           ENU=2 Step Multipicking];
-                GroupType=Group }
-
-    { 5079275;3;Field     ;
-                SourceExpr="2 Step Multip. Whse. Act. Doc.";
-                Editable=false }
-
-    { 5079274;3;Field     ;
-                SourceExpr="2 Step Multip. P. W. Act. Doc.";
-                Editable=false }
-
-    { 5079278;3;Field     ;
-                SourceExpr="2 Step Multip. Pick From Bin";
-                Editable=false }
-
-    { 5079255;1;Group     ;
-                CaptionML=[DEU=Vorauszahlung;
-                           ENU=Prepayment];
-                GroupType=Group }
-
-    { 5079256;2;Field     ;
-                SourceExpr="Prepayment Necessary";
-                Editable=false }
-
-    { 5079257;2;Field     ;
-                SourceExpr="Prepayment Invoice Posted";
-                Editable=false }
-
-    { 5079259;2;Field     ;
-                SourceExpr="Prepayment Invoice No." }
-
-    { 5079258;2;Field     ;
-                SourceExpr="Prepayment Cr. Memo Posted";
-                Editable=false }
-
-    { 5079260;2;Field     ;
-                SourceExpr="Prepayment Cr. Memo No." }
-
-    { 5079262;2;Field     ;
-                SourceExpr="Advance Prepayments" }
-
-    { 5079263;2;Field     ;
-                SourceExpr="Advance Prepayments from";
-                Editable=false }
-
-    { 5079264;2;Field     ;
-                SourceExpr="Advance Prepayments at";
-                Editable=false }
-
-    { 5079224;1;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information] }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Total Quantity" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Total Qty. To Ship" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Total Qty. Shipped" }
-
-    { 5079266;2;Field     ;
-                SourceExpr="Pickinglist Printed";
-                Editable=FALSE }
-
-    { 5079212;2;Field     ;
-                SourceExpr="First Printdate Pickinglist";
-                Editable=FALSE }
-
-    { 5079213;2;Field     ;
-                SourceExpr="No. Printed";
-                Editable=FALSE }
-
-    { 5079220;1;Group     ;
-                CaptionML=[DEU=Kreditlimit;
-                           ENU=Credit Limit] }
-
-    { 5079221;2;Field     ;
-                SourceExpr="Credit Limit Exceeding %" }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Due Balance" }
-
-    { 5079223;2;Field     ;
-                SourceExpr=Blocked }
-
-    { 5079206;1;Group     ;
-                CaptionML=[DEU=MDE;
-                           ENU=MDE];
-                GroupType=Group }
-
-    { 5079268;2;Field     ;
-                SourceExpr="Shipping No. Series";
-                Importance=Additional }
-
-    { 5079269;2;Field     ;
-                SourceExpr="Shipping No.";
-                Editable=false }
-
-    { 5079254;2;Field     ;
-                SourceExpr="Zone for Picking" }
-
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
-                           ENU=Specifies the ID of the user who is responsible for the document.];
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Assigned User ID";
-                Importance=Promoted;
-                Editable=false }
+                SourceExpr="Shipment Date";
+                Importance=Promoted }
 
-    { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date when the user was assigned the activity.];
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Assignment Date";
-                Importance=Additional;
-                Editable=FALSE }
+                SourceExpr="Shipping Agent Code" }
 
-    { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the time when the user was assigned the activity.];
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
                 ApplicationArea=#Warehouse;
-                SourceExpr="Assignment Time";
-                Importance=Additional;
-                Enabled=false }
+                SourceExpr="Shipping Agent Service Code";
+                Importance=Promoted }
 
-    { 5079242;2;Field     ;
-                SourceExpr="Scan Started" }
-
-    { 5079241;2;Field     ;
-                SourceExpr="Scan Complete" }
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Shipment Method Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079227;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page5232583;
-                ProviderID=97;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 5079228;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page9090;
-                ProviderID=97;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1901796907;1;Part   ;
                 ApplicationArea=#Warehouse;
@@ -900,8 +437,6 @@
   {
     VAR
       WhseDocPrint@1000 : Codeunit 5776;
-      DeliveryStatus_G@5079200 : Decimal;
-      StatusAttention_G@5079201 : Boolean INDATASET;
 
     LOCAL PROCEDURE AutofillQtyToHandle@1();
     BEGIN
@@ -929,20 +464,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FK,SAL,Scan,WHS
-
-      BEDAV LT 27.04.15 Field "Per Order one Whs.Shipment"
-      BEDAV DP 21.12.15 ShowMandatory ergänzt
-      BEDAV SF 26.02.16 Frachtkosten anzeigen
-      BEDAV SF 15.03.16 Felder ein --> Vorauszahlung
-      BEDAV BSF 31.03.16 Versandlabel erstellen
-      BEDAV FD 26.01.17 Customer Block Reason Code eingeblendet
-                        Action zum Setzen/Ändern der Debitorensperre --> Event-Subscriber in "Customer Block Reason Mgt."
-      beterna KWE 10.07.19 - MDE Actions entfernt
-      beterna KWE 24.07.2019 - Fkt. "StatusOnFormat_FN" in OnAfterGetRecord() verschoben
-      beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "OnAfterGetRecord" angepasst
-    }
     END.
   }
 }

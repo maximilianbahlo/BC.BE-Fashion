@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -386,19 +386,22 @@
     PROCEDURE WriteCellValue@28(ExcelBuffer@1000 : Record 370);
     VAR
       Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
+      CellTextValue@1002 : Text;
     BEGIN
       WITH ExcelBuffer DO BEGIN
         GetCellDecorator(Bold,Italic,Underline,"Double Underline",Decorator);
 
+        CellTextValue := "Cell Value as Text";
+        OnWriteCellValueOnBeforeSetCellValue(Rec,CellTextValue);
         CASE "Cell Type" OF
           "Cell Type"::Number:
-            XlWrkShtWriter.SetCellValueNumber("Row No.",xlColID,"Cell Value as Text",NumberFormat,Decorator);
+            XlWrkShtWriter.SetCellValueNumber("Row No.",xlColID,CellTextValue,NumberFormat,Decorator);
           "Cell Type"::Text:
-            XlWrkShtWriter.SetCellValueText("Row No.",xlColID,"Cell Value as Text",Decorator);
+            XlWrkShtWriter.SetCellValueText("Row No.",xlColID,CellTextValue,Decorator);
           "Cell Type"::Date:
-            XlWrkShtWriter.SetCellValueDate("Row No.",xlColID,"Cell Value as Text",NumberFormat,Decorator);
+            XlWrkShtWriter.SetCellValueDate("Row No.",xlColID,CellTextValue,NumberFormat,Decorator);
           "Cell Type"::Time:
-            XlWrkShtWriter.SetCellValueTime("Row No.",xlColID,"Cell Value as Text",NumberFormat,Decorator);
+            XlWrkShtWriter.SetCellValueTime("Row No.",xlColID,CellTextValue,NumberFormat,Decorator);
           ELSE
             ERROR(Text039)
         END;
@@ -837,6 +840,7 @@
       ExcelBuffer.NumberFormat := NumFormat;
       ExcelBuffer."Cell Type" := CellType;
       ExcelBuffer.INSERT;
+      OnAfterAddColumnToBuffer(ExcelBuffer,Value,IsFormula,CommentText,IsBold,IsItalics,IsUnderline,NumFormat,CellType);
     END;
 
     [External]
@@ -1115,7 +1119,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAddColumnToBuffer@8(VAR ExcelBuffer@1008 : Record 370;Value@1007 : Variant;IsFormula@1006 : Boolean;CommentText@1005 : Text;IsBold@1004 : Boolean;IsItalics@1003 : Boolean;IsUnderline@1002 : Boolean;NumFormat@1001 : Text[30];CellType@1000 : Option);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeParseCellValue@7(VAR ExcelBuffer@1000 : Record 370;VAR Value@1002 : Text;VAR FormatString@1001 : Text;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnWriteCellValueOnBeforeSetCellValue@39(VAR ExcelBuffer@1000 : Record 370;VAR CellTextValue@1001 : Text);
     BEGIN
     END;
 

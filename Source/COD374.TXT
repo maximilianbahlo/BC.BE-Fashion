@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -47,8 +47,15 @@
               ApplyCheckLedgEntry.LOOKUPMODE(TRUE);
               IF ApplyCheckLedgEntry.RUNMODAL = ACTION::LookupOK THEN;
               CLEAR(ApplyCheckLedgEntry);
+
+              OnAfterApplyCheckLedgEntry(BankAccReconLine);
             END;
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApplyCheckLedgEntry@1(VAR BankAccReconciliationLine@1000 : Record 274);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Service Order;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Logistik,Buchen,Drucken/Senden,Bestellung,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Logistik,Buchen,Drucken/Senden,Bestellung,Navigieren;
                                 ENU=New,Process,Report,Warehouse,Posting,Print/Send,Order,Navigate];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;

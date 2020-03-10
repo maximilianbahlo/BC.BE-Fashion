@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -407,12 +407,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFAJnlLineInsert@2(VAR TempFAJournalLine@1000 : TEMPORARY Record 5621;FAJournalLine@1001 : Record 5621);
+    LOCAL PROCEDURE OnBeforeFAJnlLineInsert@2(VAR TempFAJournalLine@1000 : TEMPORARY Record 5621;VAR FAJournalLine@1001 : Record 5621);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@4(VAR TempGenJournalLine@1000 : TEMPORARY Record 81;GenJournalLine@1001 : Record 81);
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@4(VAR TempGenJournalLine@1000 : TEMPORARY Record 81;VAR GenJournalLine@1001 : Record 81);
     BEGIN
     END;
 

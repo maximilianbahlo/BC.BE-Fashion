@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -626,40 +626,45 @@
 
     LOCAL PROCEDURE PostWhseJnlLine@7302(ItemJnlLine@1000 : Record 83;OriginalQuantity@1001 : Decimal;OriginalQuantityBase@1006 : Decimal;VAR TempTrackingSpecification@1003 : TEMPORARY Record 336);
     VAR
-      WhseJnlLine@1002 : Record 7311;
-      TempWhseJnlLine2@1005 : TEMPORARY Record 7311;
-      ItemTrackingMgt@1004 : Codeunit 6500;
+      ItemJnlTemplateType@1007 : Option;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         Quantity := OriginalQuantity;
         "Quantity (Base)" := OriginalQuantityBase;
         GetLocation("Location Code");
+        ItemJnlTemplateType := ItemJnlTemplate.Type;
+        OnPostWhseJnlLineOnBeforeCreateWhseJnlLines(ItemJnlLine,ItemJnlTemplateType);
         IF NOT ("Entry Type" IN ["Entry Type"::Consumption,"Entry Type"::Output]) THEN
-          IF Location."Bin Mandatory" THEN
-            IF WMSMgmt.CreateWhseJnlLine(ItemJnlLine,ItemJnlTemplate.Type,WhseJnlLine,FALSE) THEN BEGIN
-              ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine,TempWhseJnlLine2,TempTrackingSpecification,FALSE);
-              IF TempWhseJnlLine2.FINDSET THEN
-                REPEAT
-                  WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine2,1,0,FALSE);
-                  WhseJnlPostLine.RUN(TempWhseJnlLine2);
-                UNTIL TempWhseJnlLine2.NEXT = 0;
-              OnAfterPostWhseJnlLine(ItemJnlLine,SuppressCommit);
-            END;
+          PostWhseJnlLines(ItemJnlLine,TempTrackingSpecification,ItemJnlTemplateType,FALSE);
 
         IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
           GetLocation("New Location Code");
-          IF Location."Bin Mandatory" THEN
-            IF WMSMgmt.CreateWhseJnlLine(ItemJnlLine,ItemJnlTemplate.Type,WhseJnlLine,TRUE) THEN BEGIN
-              ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine,TempWhseJnlLine2,TempTrackingSpecification,TRUE);
-              IF TempWhseJnlLine2.FINDSET THEN
-                REPEAT
-                  WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine2,1,0,TRUE);
-                  WhseJnlPostLine.RUN(TempWhseJnlLine2);
-                UNTIL TempWhseJnlLine2.NEXT = 0;
-              OnAfterPostWhseJnlLine(ItemJnlLine,SuppressCommit);
-            END;
+          PostWhseJnlLines(ItemJnlLine,TempTrackingSpecification,ItemJnlTemplateType,TRUE);
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE PostWhseJnlLines@40(ItemJnlLine@1000 : Record 83;VAR TempTrackingSpecification@1007 : TEMPORARY Record 336;ItemJnlTemplateType@1003 : Option;ToTransfer@1001 : Boolean);
+    VAR
+      WhseJnlLine@1005 : Record 7311;
+      TempWhseJnlLine@1004 : TEMPORARY Record 7311;
+      ItemTrackingMgt@1006 : Codeunit 6500;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      WITH ItemJnlLine DO
+        IF Location."Bin Mandatory" THEN
+          IF WMSMgmt.CreateWhseJnlLine(ItemJnlLine,ItemJnlTemplateType,WhseJnlLine,ToTransfer) THEN BEGIN
+            ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine,TempWhseJnlLine,TempTrackingSpecification,ToTransfer);
+            IF TempWhseJnlLine.FINDSET THEN
+              REPEAT
+                WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine,1,0,ToTransfer);
+                IsHandled := FALSE;
+                OnBeforeWhseJnlPostLineRun(ItemJnlLine,TempWhseJnlLine,IsHandled);
+                IF NOT IsHandled THEN
+                  WhseJnlPostLine.RUN(TempWhseJnlLine);
+              UNTIL TempWhseJnlLine.NEXT = 0;
+            OnAfterPostWhseJnlLine(ItemJnlLine,SuppressCommit);
+          END;
     END;
 
     LOCAL PROCEDURE CheckWMSBin@8(ItemJnlLine@1000 : Record 83);
@@ -909,6 +914,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeWhseJnlPostLineRun@43(ItemJournalLine@1000 : Record 83;VAR TempWarehouseJournalLine@1001 : TEMPORARY Record 7311;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostLinesBeforePostWhseJnlLine@22(VAR ItemJournalLine@1000 : Record 83;CommitIsSuppressed@1001 : Boolean);
     BEGIN
     END;
@@ -935,6 +945,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnHandleNonRecurringLineOnInsertNewLine@41(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostWhseJnlLineOnBeforeCreateWhseJnlLines@42(ItemJournalLine@1000 : Record 83;VAR ItemJnlTemplateType@1001 : Option);
     BEGIN
     END;
 

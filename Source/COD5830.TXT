@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1059,6 +1059,7 @@
         "Source ID" := NewSourceID;
         Description := NewDescription;
 
+        OnInsertEntryOnBeforeInsert(AvailabilityCalcOverview);
         INSERT;
       END;
       Item.COPY(CopyOfItem);
@@ -1160,6 +1161,7 @@
           IF DemandType = DemandType::" " THEN
             "Matches Criteria" := CopyOfAvailCalcOverview."Matches Criteria";
 
+          OnUpdateRunningTotalsOnBeforeModify(AvailabilityCalcOverview);
           MODIFY;
         UNTIL NEXT = 0;
         GET(FirstEntryNo);
@@ -1226,6 +1228,16 @@
         WindowUpdateDateTime := CURRENTDATETIME;
         Window.UPDATE(1,ROUND(i / NoOfRecords * 10000,1));
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertEntryOnBeforeInsert@8(VAR AvailabilityCalcOverview@1000 : Record 5830);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateRunningTotalsOnBeforeModify@18(VAR AvailabilityCalcOverview@1000 : Record 5830);
+    BEGIN
     END;
 
     BEGIN

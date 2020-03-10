@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -64,7 +64,6 @@
     [External]
     PROCEDURE SignContractQuote@2(FromServContractHeader@1000 : Record 5965);
     VAR
-      FromServContractLine@1008 : Record 5964;
       ToServContractHeader@1007 : Record 5965;
       FiledServContractHeader2@1009 : Record 5970;
       RecordLinkManagement@1001 : Codeunit 447;
@@ -180,13 +179,8 @@
           ToServContractLine.MODIFY;
         UNTIL ToServContractLine.NEXT = 0;
 
-      FromServContractLine.RESET;
-      FromServContractLine.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
-      FromServContractLine.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
-      FromServContractLine.DELETEALL;
-      FromServContractHeader.DELETE;
-
       CopyServHours(ToServContractHeader);
+      DeleteServContractHeader(FromServContractHeader);
 
       Window.CLOSE;
 
@@ -929,7 +923,6 @@
           ToServCommentLine.Date := FromServCommentLine.Date;
           ToServCommentLine.INSERT;
         UNTIL FromServCommentLine.NEXT = 0;
-      FromServCommentLine.DELETEALL;
     END;
 
     LOCAL PROCEDURE CopyServHours@13(ToServContractHeader@1001 : Record 5965);
@@ -947,8 +940,6 @@
           ToServHour."Service Contract No." := ToServContractHeader."Contract No.";
           ToServHour.INSERT;
         UNTIL FromServHour.NEXT = 0;
-
-      FromServHour.DELETEALL;
     END;
 
     LOCAL PROCEDURE CopyContractServDiscounts@10(FromServContractHeader@1001 : Record 5965;ToServContractHeader@1000 : Record 5965);
@@ -965,8 +956,42 @@
           ToContractServDisc."Contract Type" := FromContractServDisc."Contract Type"::Contract;
           ToContractServDisc."Contract No." := ToServContractHeader."Contract No.";
           IF ToContractServDisc.INSERT THEN;
-          FromContractServDisc.DELETE;
         UNTIL FromContractServDisc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE DeleteServContractHeader@30(FromServContractHeader@1000 : Record 5965);
+    VAR
+      FromContractServDisc@1005 : Record 5972;
+      FromServContractLine@1002 : Record 5964;
+      FromServCommentLine@1003 : Record 5906;
+      FromServHour@1004 : Record 5910;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      OnBeforeDeleteServContractHeader(FromServContractHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      FromServContractLine.RESET;
+      FromServContractLine.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
+      FromServContractLine.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
+      FromServContractLine.DELETEALL;
+      FromServContractHeader.DELETE;
+
+      FromServCommentLine.RESET;
+      FromServCommentLine.SETRANGE("Table Name",FromServCommentLine."Table Name"::"Service Contract");
+      FromServCommentLine.SETRANGE("Table Subtype",FromServContractHeader."Contract Type");
+      FromServCommentLine.SETRANGE("No.",FromServContractHeader."Contract No.");
+      FromServCommentLine.DELETEALL;
+
+      FromContractServDisc.RESET;
+      FromContractServDisc.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
+      FromContractServDisc.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
+      FromContractServDisc.DELETEALL;
+
+      FromServHour.RESET;
+      FromServHour.SETRANGE("Service Contract Type",FromServHour."Service Contract Type"::Quote);
+      FromServHour.SETRANGE("Service Contract No.",FromServContractHeader."Contract No.");
+      FromServHour.DELETEALL;
     END;
 
     [Integration]
@@ -1036,6 +1061,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCheckServContractQuote@27(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteServContractHeader@24(ServiceContractHeader@1000 : Record 5965;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

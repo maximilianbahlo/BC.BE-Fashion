@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
                       PromotedCategory=Process }
       { 6       ;2   ;Action    ;
                       Name=InvoicesHomeItemCanceled;
-                      CaptionML=[DEU=Storniert;
+                      CaptionML=[DEU=Abgebrochen;
                                  ENU=Canceled];
                       ToolTipML=[DEU=Registrieren Sie Ihre Verkäufe, und vereinfachen Sie für Ihre Debitoren den Zahlungsvorgang gemäß den Zahlungsbedingungen, indem Sie ihnen ein Verkaufsrechnungsdokument senden.;
                                  ENU=Register your sales, and make it easy for your customer to pay you according to the payment terms by sending them a sales invoice document.];

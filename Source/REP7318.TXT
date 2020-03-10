@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
 
                    WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::Pick);
                    WhseActivHeader.SETRANGE("No.",FirstActivityNo,LastActivityNo);
+                   OnBeforeSortWhseActivHeaders(WhseActivHeader,FirstActivityNo,LastActivityNo,HideNothingToHandleErr);
                    IF WhseActivHeader.FIND('-') THEN BEGIN
                      REPEAT
                        IF SortActivity > 0 THEN
@@ -42,7 +43,8 @@
                          REPORT.RUN(REPORT::"Picking List",FALSE,FALSE,WhseActivHeader);
                      END;
                    END ELSE
-                     ERROR(NothingToHandleErr);
+                     IF NOT HideNothingToHandleErr THEN
+                       ERROR(NothingToHandleErr);
 
                    OnAfterPostReport(FirstActivityNo,LastActivityNo);
                  END;
@@ -272,6 +274,7 @@
       EverythingHandled@1017 : Boolean;
       WhseWkshLineFound@1020 : Boolean;
       HideValidationDialog@1022 : Boolean;
+      HideNothingToHandleErr@1000 : Boolean;
       DoNotFillQtytoHandle@1014 : Boolean;
       BreakbulkFilter@1029 : Boolean;
       SingleActivCreatedMsg@1011 : TextConst '@@@="%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=Concatenates ExpiredItemMessageText";DEU=%1 mit der Aktivitätsnummer %2 wurde erstellt.%3;ENU=%1 activity no. %2 has been created.%3';
@@ -331,6 +334,12 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
+    PROCEDURE SetHideNothingToHandleError@8(HideNothingToHandleError@1000 : Boolean);
+    BEGIN
+      HideNothingToHandleErr := HideNothingToHandleError;
+    END;
+
     LOCAL PROCEDURE GetLocation@7(LocationCode@1000 : Code[10]);
     BEGIN
       IF Location.Code <> LocationCode THEN BEGIN
@@ -363,6 +372,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePrintPickingList@2(VAR WarehouseActivityHeader@1000 : Record 5766;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSortWhseActivHeaders@6(VAR WhseActivHeader@1003 : Record 5766;FirstActivityNo@1001 : Code[20];LastActivityNo@1000 : Code[20];VAR HideNothingToHandleError@1002 : Boolean);
     BEGIN
     END;
 

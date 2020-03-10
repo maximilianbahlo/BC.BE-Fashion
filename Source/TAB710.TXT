@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -63,6 +63,9 @@
     VAR
       DataTypeNotValidErr@1000 : TextConst 'DEU=Der angegebene Variantentyp ist nicht gültig.;ENU=The specified variant type is not valid.';
       NoDetailsMsg@1001 : TextConst 'DEU=Das Protokoll enthält keine weiteren Details.;ENU=The log does not contain any more details.';
+      ConfirmDeletingEntriesQst@1004 : TextConst 'DEU=Möchten Sie Protokolleinträge wirklich löschen?;ENU=Are you sure that you want to delete log entries?';
+      DeletingMsg@1003 : TextConst 'DEU=Posten werden gelöscht...;ENU=Deleting Entries...';
+      DeletedMsg@1002 : TextConst 'DEU=Die Einträge wurden aus dem Protokoll gelöscht.;ENU=The entries were deleted from the log.';
 
     [External]
     PROCEDURE LogActivity@1(RelatedVariant@1000 : Variant;NewStatus@1001 : Option;NewContext@1004 : Text[30];ActivityDescription@1002 : Text;ActivityMessage@1003 : Text);
@@ -159,6 +162,22 @@
     PROCEDURE LogActivityForUser@8(RelatedVariant@1000 : Variant;NewStatus@1001 : Option;NewContext@1004 : Text[30];ActivityDescription@1002 : Text;ActivityMessage@1003 : Text;UserCode@1007 : Code[50]);
     BEGIN
       LogActivityImplementation(RelatedVariant,NewStatus,NewContext,ActivityDescription,ActivityMessage,UserCode);
+    END;
+
+    [External]
+    PROCEDURE DeleteEntries@7(DaysOld@1000 : Integer);
+    VAR
+      Window@1001 : Dialog;
+    BEGIN
+      IF NOT CONFIRM(ConfirmDeletingEntriesQst) THEN
+        EXIT;
+      Window.OPEN(DeletingMsg);
+      IF DaysOld > 0 THEN
+        SETFILTER("Activity Date",'<=%1',CREATEDATETIME(TODAY - DaysOld,TIME));
+      DELETEALL;
+      Window.CLOSE;
+      SETRANGE("Activity Date");
+      MESSAGE(DeletedMsg);
     END;
 
     BEGIN

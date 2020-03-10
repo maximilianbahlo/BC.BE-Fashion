@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -80,9 +80,12 @@
       FieldRef@1001 : FieldRef;
     BEGIN
       FieldRef := RecRef.FIELD("Field ID");
-      Value := FieldRef.VALUE;
-      "Record ID" := RecRef.RECORDID;
-      MODIFY;
+
+      IF (Value <> FORMAT(FieldRef.VALUE)) OR (FORMAT("Record ID") <> FORMAT(RecRef.RECORDID)) THEN BEGIN
+        Value := FieldRef.VALUE;
+        "Record ID" := RecRef.RECORDID;
+        MODIFY;
+      END;
     END;
 
     BEGIN

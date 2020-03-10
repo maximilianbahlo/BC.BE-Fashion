@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.08.19;
-    Time=13:30:19;
-    Version List=NAVW114.03,FN7.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -137,10 +137,9 @@
 
                                                    CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf,Artikelgruppe;
-                                                                    ENU=Item,Family,Sales Header,Item Group];
-                                                   OptionString=Item,Family,Sales Header,Item Group;
-                                                   Description=FN: Option Item Group added }
+                                                   OptionCaptionML=[DEU=Artikel,Fertigungsfamilie,Verkaufskopf;
+                                                                    ENU=Item,Family,Sales Header];
+                                                   OptionString=Item,Family,Sales Header }
     { 10  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Item)) Item WHERE (Type=CONST(Inventory))
                                                                  ELSE IF (Source Type=CONST(Family)) Family
                                                                  ELSE IF (Status=CONST(Simulated),
@@ -216,53 +215,8 @@
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }
-    { 20  ;   ;Starting Time       ;Time          ;OnValidate=VAR
-                                                                IsHandled@1000 : Boolean;
-                                                              BEGIN
-                                                                ProdOrderLine.SETCURRENTKEY(Status,"Prod. Order No.","Planning Level Code");
-                                                                ProdOrderLine.ASCENDING(FALSE);
-                                                                ProdOrderLine.SETRANGE(Status,Status);
-                                                                ProdOrderLine.SETRANGE("Prod. Order No.","No.");
-                                                                ProdOrderLine.SETFILTER("Item No.",'<>%1','');
-                                                                ProdOrderLine.SETFILTER("Planning Level Code",'>%1',0);
-                                                                IF ProdOrderLine.FIND('-') THEN BEGIN
-                                                                  "Starting Date-Time" := CREATEDATETIME("Starting Date","Starting Time");
-                                                                  MODIFY;
-                                                                  MultiLevelMessage;
-                                                                  EXIT;
-                                                                END;
-                                                                "Due Date" := 0D;
-                                                                ProdOrderLine.SETRANGE("Planning Level Code");
-                                                                IF ProdOrderLine.FIND('-') THEN
-                                                                  REPEAT
-                                                                    ProdOrderLine."Starting Time" := "Starting Time";
-                                                                    ProdOrderLine."Starting Date" := "Starting Date";
-                                                                    ProdOrderLine.MODIFY;
-                                                                    CalcProdOrder.SetParameter(TRUE);
-                                                                    CalcProdOrder.Recalculate(ProdOrderLine,0,TRUE);
-                                                                    IsHandled := FALSE;
-                                                                    OnBeforeUpdateProdOrderLineDueDate(ProdOrderLine,IsHandled);
-                                                                    IF NOT IsHandled THEN
-                                                                      IF ProdOrderLine."Planning Level Code" > 0 THEN
-                                                                        ProdOrderLine."Due Date" := ProdOrderLine."Ending Date"
-                                                                      ELSE
-                                                                        ProdOrderLine."Due Date" :=
-                                                                          LeadTimeMgt.PlannedDueDate(
-                                                                            ProdOrderLine."Item No.",ProdOrderLine."Location Code",ProdOrderLine."Variant Code",
-                                                                            ProdOrderLine."Ending Date",'',2);
-
-                                                                    IF "Due Date" = 0D THEN
-                                                                      "Due Date" := ProdOrderLine."Due Date";
-                                                                    "Starting Date-Time" := CREATEDATETIME("Starting Date","Starting Time");
-                                                                    ProdOrderLine.MODIFY(TRUE);
-                                                                    ProdOrderLine.CheckEndingDate(CurrFieldNo <> 0);
-                                                                  UNTIL ProdOrderLine.NEXT = 0
-                                                                ELSE BEGIN
-                                                                  "Ending Date" := "Starting Date";
-                                                                  "Ending Time" := "Starting Time";
-                                                                END;
-                                                                AdjustStartEndingDate;
-                                                                MODIFY;
+    { 20  ;   ;Starting Time       ;Time          ;OnValidate=BEGIN
+                                                                UpdateStartingEndingTime(0);
                                                               END;
 
                                                    CaptionML=[DEU=Startzeit;
@@ -274,50 +228,7 @@
                                                    CaptionML=[DEU=Startdatum;
                                                               ENU=Starting Date] }
     { 22  ;   ;Ending Time         ;Time          ;OnValidate=BEGIN
-                                                                ProdOrderLine.SETCURRENTKEY(Status,"Prod. Order No.","Planning Level Code");
-                                                                ProdOrderLine.ASCENDING(TRUE);
-                                                                ProdOrderLine.SETRANGE(Status,Status);
-                                                                ProdOrderLine.SETRANGE("Prod. Order No.","No.");
-                                                                ProdOrderLine.SETFILTER("Item No.",'<>%1','');
-                                                                ProdOrderLine.SETFILTER("Planning Level Code",'>%1',0);
-                                                                IF ProdOrderLine.FIND('-') THEN BEGIN
-                                                                  "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time");
-                                                                  MODIFY;
-                                                                  MultiLevelMessage;
-                                                                  EXIT;
-                                                                END;
-                                                                "Due Date" := 0D;
-                                                                ProdOrderLine.SETRANGE("Planning Level Code");
-                                                                IF ProdOrderLine.FIND('-') THEN
-                                                                  REPEAT
-                                                                    ProdOrderLine."Ending Time" := "Ending Time";
-                                                                    ProdOrderLine."Ending Date" := "Ending Date";
-                                                                    ProdOrderLine.MODIFY;
-                                                                    CalcProdOrder.SetParameter(TRUE);
-                                                                    CalcProdOrder.Recalculate(ProdOrderLine,1,TRUE);
-                                                                    IF ProdOrderLine."Planning Level Code" > 0 THEN
-                                                                      ProdOrderLine."Due Date" := ProdOrderLine."Ending Date"
-                                                                    ELSE
-                                                                      ProdOrderLine."Due Date" :=
-                                                                        LeadTimeMgt.PlannedDueDate(
-                                                                          ProdOrderLine."Item No.",
-                                                                          ProdOrderLine."Location Code",
-                                                                          ProdOrderLine."Variant Code",
-                                                                          ProdOrderLine."Ending Date",
-                                                                          '',
-                                                                          2);
-                                                                    IF "Due Date" = 0D THEN
-                                                                      "Due Date" := ProdOrderLine."Due Date";
-                                                                    "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time");
-                                                                    ProdOrderLine.MODIFY(TRUE);
-                                                                    ProdOrderLine.CheckEndingDate(CurrFieldNo <> 0);
-                                                                  UNTIL ProdOrderLine.NEXT = 0
-                                                                ELSE BEGIN
-                                                                  "Starting Date" := "Ending Date";
-                                                                  "Starting Time" := "Ending Time";
-                                                                END;
-                                                                AdjustStartEndingDate;
-                                                                MODIFY;
+                                                                UpdateStartingEndingTime(1);
                                                               END;
 
                                                    CaptionML=[DEU=Endzeit;
@@ -590,90 +501,6 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5138661;;Remaining Qty. (Base);Decimal      ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Prod. Order Line"."Remaining Qty. (Base)" WHERE (Status=FIELD(Status),
-                                                                                                                     Prod. Order No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Restmenge (Basis);
-                                                              ENU=Remaining Qty. (Base)];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5138662;;Finished Qty. (Base);Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Prod. Order Line"."Finished Qty. (Base)" WHERE (Status=FIELD(Status),
-                                                                                                                    Prod. Order No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Fertig gestellte Menge (Basis);
-                                                              ENU=Finished Qty. (Base)];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5138663;;Split               ;Boolean       ;CaptionML=[DEU=Aufgeteilt;
-                                                              ENU=Splitted];
-                                                   Description=FN }
-    { 5138664;;Source No. Fashion  ;Code20        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Family_LT@5079201 : Record 99000773;
-                                                                SalesHeader_LT@5079202 : Record 36;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Source No." <> xRec."Source No." THEN
-                                                                  CheckProdOrderStatus(FIELDCAPTION("Source No."));
-
-                                                                IF "Source No." = '' THEN
-                                                                  EXIT;
-
-                                                                CASE "Source Type" OF
-                                                                  "Source Type"::Item:
-                                                                    BEGIN
-                                                                      Item_LT.GET("Source No.");
-                                                                      Item_LT.TESTFIELD(Blocked,FALSE);
-                                                                      Description := Item_LT.Description;
-                                                                      "Description 2" := Item_LT."Description 2";
-                                                                      "Routing No." := Item_LT."Routing No.";
-                                                                      "Inventory Posting Group" := Item_LT."Inventory Posting Group";
-                                                                      "Gen. Prod. Posting Group" := Item_LT."Gen. Prod. Posting Group";
-                                                                      "Unit Cost" := Item_LT."Unit Cost";
-                                                                      CreateDim(DATABASE::Item,"Source No.");
-                                                                    END;
-                                                                  "Source Type"::Family:
-                                                                    BEGIN
-                                                                      Family_LT.GET("Source No.");
-                                                                      Description := Family_LT.Description;
-                                                                      "Description 2" := Family_LT."Description 2";
-                                                                      "Routing No." := Family_LT."Routing No.";
-                                                                      "Inventory Posting Group" := '';
-                                                                      "Gen. Prod. Posting Group" := '';
-                                                                      "Unit Cost" := 0;
-                                                                    END;
-                                                                  "Source Type"::"Sales Header":
-                                                                    BEGIN
-                                                                      IF Status = Status::Simulated THEN
-                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Quote,"Source No.")
-                                                                      ELSE
-                                                                        SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,"Source No.");
-                                                                      Description := SalesHeader_LT."Ship-to Name";
-                                                                      "Description 2" := SalesHeader_LT."Ship-to Name 2";
-                                                                      "Routing No." := '';
-                                                                      "Inventory Posting Group" := '';
-                                                                      "Gen. Prod. Posting Group" := '';
-                                                                      "Gen. Bus. Posting Group" := SalesHeader_LT."Gen. Bus. Posting Group";
-                                                                      "Unit Cost" := 0;
-                                                                      "Location Code" := SalesHeader_LT."Location Code";
-                                                                      "Due Date" := SalesHeader_LT."Shipment Date";
-                                                                      "Ending Date" := SalesHeader_LT."Shipment Date";
-                                                                    END;
-                                                                END;
-                                                                VALIDATE(Description);
-                                                                InitRecord;
-                                                                UpdateDatetime;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Herkunftsnr. Fashion;
-                                                              ENU=Source No. Fashion];
-                                                   Description=FN }
-    { 5138665;;Ingredients completed;Boolean      ;CaptionML=[DEU=Zutaten komplett;
-                                                              ENU=Ingredients completed];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -1093,6 +920,90 @@
       UpdateEndDate := TRUE;
     END;
 
+    LOCAL PROCEDURE UpdateStartingEndingTime@31(Direction@1000 : 'Forward,Backward');
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      ProdOrderLine.SETCURRENTKEY(Status,"Prod. Order No.","Planning Level Code");
+      ProdOrderLine.ASCENDING(Direction = Direction::Backward);
+      ProdOrderLine.SETRANGE(Status,Status);
+      ProdOrderLine.SETRANGE("Prod. Order No.","No.");
+      ProdOrderLine.SETFILTER("Item No.",'<>%1','');
+      ProdOrderLine.SETFILTER("Planning Level Code",'>%1',0);
+      IF ProdOrderLine.FIND('-') THEN BEGIN
+        CASE Direction OF
+          Direction::Forward:
+            "Starting Date-Time" := CREATEDATETIME("Starting Date","Starting Time");
+          Direction::Backward:
+            "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time");
+        END;
+        MODIFY;
+        MultiLevelMessage;
+        EXIT;
+      END;
+      "Due Date" := 0D;
+      ProdOrderLine.SETRANGE("Planning Level Code");
+      IF ProdOrderLine.FIND('-') THEN
+        REPEAT
+          CASE Direction OF
+            Direction::Forward:
+              BEGIN
+                ProdOrderLine."Starting Time" := "Starting Time";
+                ProdOrderLine."Starting Date" := "Starting Date";
+              END;
+            Direction::Backward:
+              BEGIN
+                ProdOrderLine."Ending Time" := "Ending Time";
+                ProdOrderLine."Ending Date" := "Ending Date";
+              END;
+          END;
+          ProdOrderLine.MODIFY;
+          CalcProdOrder.SetParameter(TRUE);
+          CASE Direction OF
+            Direction::Forward:
+              CalcProdOrder.Recalculate(ProdOrderLine,0,TRUE);
+            Direction::Backward:
+              CalcProdOrder.Recalculate(ProdOrderLine,1,TRUE);
+          END;
+          IsHandled := FALSE;
+          OnBeforeUpdateProdOrderLineDueDate(ProdOrderLine,IsHandled);
+          IF NOT IsHandled THEN
+            IF ProdOrderLine."Planning Level Code" > 0 THEN
+              ProdOrderLine."Due Date" := ProdOrderLine."Ending Date"
+            ELSE
+              ProdOrderLine."Due Date" :=
+                LeadTimeMgt.PlannedDueDate(
+                  ProdOrderLine."Item No.",ProdOrderLine."Location Code",ProdOrderLine."Variant Code",
+                  ProdOrderLine."Ending Date",'',2);
+          IF "Due Date" = 0D THEN
+            "Due Date" := ProdOrderLine."Due Date";
+          CASE Direction OF
+            Direction::Forward:
+              "Starting Date-Time" := CREATEDATETIME("Starting Date","Starting Time");
+            Direction::Backward:
+              "Ending Date-Time" := CREATEDATETIME("Ending Date","Ending Time");
+          END;
+          ProdOrderLine.MODIFY(TRUE);
+          ProdOrderLine.CheckEndingDate(CurrFieldNo <> 0);
+        UNTIL ProdOrderLine.NEXT = 0
+      ELSE
+        CASE Direction OF
+          Direction::Forward:
+            BEGIN
+              "Ending Date" := "Starting Date";
+              "Ending Time" := "Starting Time";
+            END;
+          Direction::Backward:
+            BEGIN
+              "Starting Date" := "Ending Date";
+              "Starting Time" := "Ending Time";
+            END;
+        END;
+
+      AdjustStartEndingDate;
+      MODIFY;
+    END;
+
     LOCAL PROCEDURE UpdateEndingDate@17(VAR ProdOrderLine@1000 : Record 5406);
     BEGIN
       IF ProdOrderLine.FINDSET(TRUE) THEN
@@ -1241,12 +1152,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen aufgrund Nichtverwendung gelöscht:
-                                                    - SpltProdOrder_FN
-                                                    - GetPeriodCapacity_FN
-    }
     END.
   }
 }

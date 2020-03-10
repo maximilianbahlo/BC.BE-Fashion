@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=14:07:31;
-    Version List=NAVW114.03,FN11.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -138,6 +138,7 @@
       ErrorOccured@1005 : Boolean;
       VersionCode@1008 : Code[20];
       IsHandled@1021 : Boolean;
+      SkipTransfer@1004 : Boolean;
     BEGIN
       IsHandled := FALSE;
       OnBeforeTransferBOM(ProdOrder,ProdOrderLine,ProdBOMNo,Level,LineQtyPerUOM,ItemQtyPerUOM,Blocked,ErrorOccured,IsHandled);
@@ -195,9 +196,15 @@
 
             CASE ProdBOMLine[Level].Type OF
               ProdBOMLine[Level].Type::Item:
-                TransferBOMProcessItem(Level,LineQtyPerUOM,ItemQtyPerUOM,ErrorOccured);
+                BEGIN
+                  SkipTransfer := FALSE;
+                  OnTransferBOMOnBeforeProcessItem(ProdBOMLine[Level],ReqQty,SkipTransfer);
+                  IF NOT SkipTransfer THEN
+                    TransferBOMProcessItem(Level,LineQtyPerUOM,ItemQtyPerUOM,ErrorOccured);
+                END;
               ProdBOMLine[Level].Type::"Production BOM":
                 BEGIN
+                  OnTransferBOMOnBeforeProcessProdBOM(ProdBOMLine[Level],LineQtyPerUOM,ItemQtyPerUOM,ReqQty);
                   TransferBOM(ProdBOMLine[Level]."No.",Level + 1,ReqQty,1);
                   ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
                   IF Level > 1 THEN
@@ -236,6 +243,7 @@
           NextProdOrderCompLineNo := ProdOrderComp."Line No." + 10000
         ELSE
           NextProdOrderCompLineNo := 10000;
+
         ProdOrderComp.INIT;
         ProdOrderComp.SetIgnoreErrors;
         ProdOrderComp.BlockDynamicTracking(Blocked);
@@ -263,7 +271,8 @@
         ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
         ProdOrderComp.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
         ProdOrderComp.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
-        OnTransferBOMProcessItemOnBeforeGetPlanningParameters(ProdOrderComp,ProdBOMLine[Level]);  // beterna CLI 09.08.19
+
+        OnTransferBOMProcessItemOnBeforeGetPlanningParameters(ProdOrderComp,ProdBOMLine[Level]);
         GetPlanningParameters.AtSKU(
           ComponentSKU,ProdOrderComp."Item No.",ProdOrderComp."Variant Code",ProdOrderComp."Location Code");
 
@@ -281,6 +290,7 @@
         ProdOrderComp.GetDefaultBin;
         OnAfterTransferBOMComponent(ProdOrderLine,ProdBOMLine[Level],ProdOrderComp,LineQtyPerUOM,ItemQtyPerUOM);
         ProdOrderComp.INSERT(TRUE);
+        OnAfterProdOrderCompInsert(ProdOrderComp,ProdBOMLine[Level]);
       END ELSE BEGIN
         ProdOrderComp.SetIgnoreErrors;
         ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No."); // Reset key
@@ -876,6 +886,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterProdOrderCompInsert@48(VAR ProdOrderComponent@1000 : Record 5407;ProductionBOMLine@1001 : Record 99000772);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalculate@37(VAR ItemLedgerEntry@1000 : Record 32;VAR CapacityLedgerEntry@1001 : Record 5832);
     BEGIN
     END;
@@ -951,16 +966,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnBeforeProcessItem@47(ProdBOMLine@1001 : Record 99000772;ReqQty@1002 : Decimal;VAR SkipTransfer@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnBeforeProcessProdBOM@44(ProdBOMLine@1004 : Record 99000772;LineQtyPerUOM@1001 : Decimal;ItemQtyPerUOM@1000 : Decimal;VAR ReqQty@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnTransferBOMProcessItemOnBeforeGetPlanningParameters@45(VAR ProdOrderComponent@1000 : Record 5407;ProductionBOMLine@1001 : Record 99000772);
     BEGIN
     END;
 
     BEGIN
-    {
-      beterna CLI 25.07.19 Code-Isolierung: FN-Code ausgelagert
-      beterna CLI 26.07.19 Code-Isolierung: Event "OnInitProdOrderComp_FN" angelegt, Code ausgelagert
-      beterna CLI 09.08.19 Code-Isolierung: FN-Event "OnInitProdOrderComp_FN" durch Event "OnTransferBOMProcessItemOnBeforeGetPlanningParameters" aus zukünftigem Release ersetzt
-    }
     END.
   }
 }

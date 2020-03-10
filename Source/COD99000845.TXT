@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1187,6 +1187,9 @@
             ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
         152: // Assembly Line
           AutoReserveAssemblyLine(
+            ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
+        ELSE
+          OnAfterAutoReserveOneLine(
             ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate,Search,NextStep);
       END;
     END;
@@ -3531,7 +3534,13 @@
       ServiceHeader@1007 : Record 5900;
       Job@1013 : Record 167;
       AsmHeader@1011 : Record 900;
+      IsHandled@1014 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeLookupDocument(SourceType,SourceSubtype,SourceID,SourceBatchName,SourceProdOrderLine,SourceRefNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE SourceType OF
         DATABASE::"Sales Line":
           BEGIN
@@ -4047,6 +4056,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAutoReserveOneLine@161(ReservSummEntryNo@1006 : Integer;VAR RemainingQtyToReserve@1005 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCalcReservation@128(VAR ReservEntry@1000 : Record 337;VAR ItemLedgEntry@1001 : Record 32;VAR ResSummEntryNo@1002 : Integer;VAR QtyThisLine@1003 : Decimal;VAR QtyThisLineBase@1004 : Decimal);
     BEGIN
     END;
@@ -4128,6 +4142,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateReservation@129(VAR TrkgSpec@1000 : Record 336;VAR ReservEntry@1001 : Record 337;VAR ItemLedgEntry@1002 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupDocument@165(SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceBatchName@1002 : Code[10];SourceProdOrderLine@1001 : Integer;SourceRefNo@1000 : Integer;VAR IsHandled@1006 : Boolean);
     BEGIN
     END;
 

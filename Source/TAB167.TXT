@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -959,9 +959,10 @@
     END;
 
     [External]
-    PROCEDURE CalcRecognizedProfitAmount@11() : Decimal;
+    PROCEDURE CalcRecognizedProfitAmount@11() Result : Decimal;
     BEGIN
-      EXIT("Calc. Recog. Sales Amount" - "Calc. Recog. Costs Amount");
+      Result := "Calc. Recog. Sales Amount" - "Calc. Recog. Costs Amount";
+      OnAfterCalcRecognizedProfitAmount(Result);
     END;
 
     [External]
@@ -1220,7 +1221,12 @@
       Job@1000 : Record 167;
       Confirmed@1001 : Boolean;
       WIPQst@1002 : Text;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeRecalculateJobWIP(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Job.GET("No.");
       IF Job."WIP Method" = '' THEN
         EXIT;
@@ -1290,6 +1296,11 @@
     BEGIN
     END;
 
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterCalcRecognizedProfitAmount@44(VAR Result@1001 : Decimal);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterChangeJobCompletionStatus@1002(VAR Job@1000 : Record 167;VAR xJob@1001 : Record 167);
     BEGIN
@@ -1302,6 +1313,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCopyDefaultDimensionsFromCustomer@36(VAR Job@1000 : Record 167;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRecalculateJobWIP@43(VAR Job@1000 : Record 167;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

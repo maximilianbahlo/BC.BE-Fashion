@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -584,7 +584,12 @@
     VAR
       JobPlanningLineInvoice@1001 : Record 1022;
       RecordFound@1000 : Boolean;
+      IsHandled@1007 : Boolean;
     BEGIN
+      OnBeforeFindInvoices(TempJobPlanningLineInvoice,JobNo,JobTaskNo,JobPlanningLineNo,DetailLevel,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE DetailLevel OF
         DetailLevel::All:
           BEGIN
@@ -932,6 +937,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTestSalesHeader@27(VAR SalesHeader@1000 : Record 36;Job@1001 : Record 167);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindInvoices@45(VAR TempJobPlanningLineInvoice@1000 : TEMPORARY Record 1022;JobNo@1001 : Code[20];JobTaskNo@1002 : Code[20];JobPlanningLineNo@1003 : Integer;DetailLevel@1004 : Option;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 

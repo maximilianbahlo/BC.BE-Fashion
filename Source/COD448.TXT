@@ -2,15 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     TableNo=472;
     Permissions=TableData 472=rimd;
-    OnRun=BEGIN
+    OnRun=VAR
+            Skip@1000 : Boolean;
+          BEGIN
+            OnBeforeRun(Rec,Skip);
+            IF Skip THEN
+              EXIT;
+
             SELECTLATESTVERSION;
             GET(ID);
             IF NOT IsReadyToStart THEN
@@ -235,6 +241,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterExecuteJob@13(VAR JobQueueEntry@1000 : Record 472;WasSuccess@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@14(VAR JobQueueEntry@1000 : Record 472;VAR Skip@1001 : Boolean);
     BEGIN
     END;
 

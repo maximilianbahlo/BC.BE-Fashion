@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -761,6 +761,7 @@
       VATAmount@1009 : Decimal;
       VATDifference@1010 : Decimal;
       PrepmtAmtToInvTotal@1013 : Decimal;
+      RemainderExists@1012 : Boolean;
     BEGIN
       Currency.Initialize(SalesHeader."Currency Code");
 
@@ -775,10 +776,13 @@
             IF PrepmtAmt <> 0 THEN BEGIN
               VATAmountLine.GET(
                 "Prepayment VAT Identifier","Prepmt. VAT Calc. Type","Prepayment Tax Group Code",FALSE,PrepmtAmt >= 0);
+              OnUpdateVATOnLinesOnAfterVATAmountLineGet(VATAmountLine);
               IF VATAmountLine.Modified THEN BEGIN
-                IF NOT TempVATAmountLineRemainder.GET(
-                     "Prepayment VAT Identifier","Prepmt. VAT Calc. Type","Prepayment Tax Group Code",FALSE,PrepmtAmt >= 0)
-                THEN BEGIN
+                RemainderExists :=
+                  TempVATAmountLineRemainder.GET(
+                    "Prepayment VAT Identifier","Prepmt. VAT Calc. Type","Prepayment Tax Group Code",FALSE,PrepmtAmt >= 0);
+                OnUpdateVATOnLinesOnAfterGetRemainder(TempVATAmountLineRemainder,RemainderExists);
+                IF NOT RemainderExists THEN BEGIN
                   TempVATAmountLineRemainder := VATAmountLine;
                   TempVATAmountLineRemainder.INIT;
                   TempVATAmountLineRemainder.INSERT;
@@ -1591,6 +1595,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostPrepmtInvLineBuffer@54(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateVATOnLinesOnAfterGetRemainder@79(VAR VATAmountLineRemainder@1000 : Record 290;VAR RemainderExists@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateVATOnLinesOnAfterVATAmountLineGet@81(VAR VATAmountLine@1000 : Record 290);
     BEGIN
     END;
 

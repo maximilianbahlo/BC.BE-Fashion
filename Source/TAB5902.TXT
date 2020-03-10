@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -2701,6 +2701,7 @@
     PROCEDURE AutoReserve@39();
     VAR
       ServiceMgtSetup@1003 : Record 5911;
+      ReservationEntry@1005 : Record 337;
       ReservMgt@1002 : Codeunit 99000845;
       ConfirmManagement@1004 : Codeunit 27;
       QtyToReserve@1000 : Decimal;
@@ -2713,6 +2714,10 @@
       ReserveServLine.ReservQuantity(Rec,QtyToReserve,QtyToReserveBase);
       IF QtyToReserveBase <> 0 THEN BEGIN
         ReservMgt.SetServLine(Rec);
+        IF ReplaceServItemAction THEN BEGIN
+          ReserveServLine.FindReservEntry(Rec,ReservationEntry);
+          ReservMgt.SetSerialLotNo(ReservationEntry."Serial No.",ReservationEntry."Lot No.");
+        END;
         ReservMgt.AutoReserve(FullAutoReservation,'',"Order Date",QtyToReserve,QtyToReserveBase);
         FIND;
         ServiceMgtSetup.GET;

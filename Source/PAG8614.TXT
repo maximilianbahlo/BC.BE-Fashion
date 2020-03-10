@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Config. Package Card];
     SourceTable=Table8623;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Paket;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten,Paket;
                                 ENU=New,Process,Report,Manage,Package];
     OnOpenPage=VAR
                  ConfigPackage@1000 : Record 8623;

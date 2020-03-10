@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       IF ProdHeader.Status <> ProdHeader.Status::Released THEN
         EXIT;
 
+      OnBeforeRelease(ProdHeader);
       WITH ProdHeader DO BEGIN
         ProdOrderLine.SETCURRENTKEY(Status,"Prod. Order No.");
         ProdOrderLine.SETRANGE(Status,Status);
@@ -208,6 +209,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDeleteLine@1000(ProdOrderLine@1000 : Record 5406;KeepWhseRqst@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRelease@11(VAR ProductionOrder@1000 : Record 5405);
     BEGIN
     END;
 

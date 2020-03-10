@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -357,7 +357,7 @@
                   LotSize := ParentBOMBuffer."Lot Size";
                   IF LotSize = 0 THEN
                     LotSize := 1;
-                  CalcRoutingLineCosts(RoutingLine,LotSize,ParentBOMBuffer."Scrap %",BOMBuffer);
+                  CalcRoutingLineCosts(RoutingLine,LotSize,ParentBOMBuffer."Scrap %",BOMBuffer,ParentItem);
                   BOMBuffer.RoundCosts(
                     ParentBOMBuffer."Qty. per Top Item" *
                     UOMMgt.GetQtyPerUnitOfMeasure(ParentItem,ParentBOMBuffer."Unit of Measure Code") / LotSize);
@@ -888,7 +888,7 @@
       ShowTotalAvailability := NewShowTotalAvailability;
     END;
 
-    LOCAL PROCEDURE CalcRoutingLineCosts@7(RoutingLine@1002 : Record 99000764;LotSize@1003 : Decimal;ScrapPct@1004 : Decimal;VAR BOMBuffer@1005 : Record 5870);
+    LOCAL PROCEDURE CalcRoutingLineCosts@7(RoutingLine@1002 : Record 99000764;LotSize@1003 : Decimal;ScrapPct@1004 : Decimal;VAR BOMBuffer@1005 : Record 5870;ParentItem@1009 : Record 27);
     VAR
       CalcStdCost@1001 : Codeunit 5812;
       CostCalculationMgt@1000 : Codeunit 5836;
@@ -896,7 +896,7 @@
       SubcontractedCapCost@1007 : Decimal;
       CapOverhead@1008 : Decimal;
     BEGIN
-      OnBeforeCalcRoutingLineCosts(RoutingLine,LotSize,ScrapPct);
+      OnBeforeCalcRoutingLineCosts(RoutingLine,LotSize,ScrapPct,ParentItem);
 
       CalcStdCost.SetProperties(WORKDATE,FALSE,FALSE,FALSE,'',FALSE);
       CalcStdCost.CalcRtngLineCost(
@@ -981,7 +981,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCalcRoutingLineCosts@45(VAR RoutingLine@1003 : Record 99000764;VAR LotSize@1002 : Decimal;VAR ScrapPct@1001 : Decimal);
+    LOCAL PROCEDURE OnBeforeCalcRoutingLineCosts@45(VAR RoutingLine@1003 : Record 99000764;VAR LotSize@1002 : Decimal;VAR ScrapPct@1001 : Decimal;ParentItem@1000 : Record 27);
     BEGIN
     END;
 

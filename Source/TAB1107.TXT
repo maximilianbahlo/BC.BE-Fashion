@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -320,7 +320,14 @@
     END;
 
     LOCAL PROCEDURE LookupGroupFilter@4(VAR SelectionFilter@1000 : Text) : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeLookupGroupFilter(Base,SelectionFilter,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE Base OF
         Base::"G/L Budget Entries":
           EXIT(LookupGLBudgetFilter(SelectionFilter));
@@ -368,6 +375,11 @@
         EXIT(TRUE);
       END;
       EXIT(FALSE)
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupGroupFilter@3(SourceBase@1000 : Integer;VAR SelectionFilter@1001 : Text;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

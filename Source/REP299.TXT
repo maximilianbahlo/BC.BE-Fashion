@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -32,7 +32,13 @@
                                   ReserveSalesLine@1000 : Codeunit 99000832;
                                   ApprovalsMgmt@1002 : Codeunit 1535;
                                   PostSalesDelete@1003 : Codeunit 363;
+                                  IsHandled@1004 : Boolean;
                                 BEGIN
+                                  IsHandled := FALSE;
+                                  OnBeforeSalesHeaderOnAfterGetRecord("Sales Header",IsHandled);
+                                  IF IsHandled THEN
+                                    CurrReport.SKIP;
+
                                   Window.UPDATE(1,"No.");
 
                                   AllLinesDeleted := TRUE;
@@ -174,6 +180,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteSalesHeader@1(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderOnAfterGetRecord@2(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

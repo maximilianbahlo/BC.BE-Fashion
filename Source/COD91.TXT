@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -133,6 +133,7 @@
         Receive := "Document Type" = "Document Type"::Order;
         Invoice := TRUE;
       END;
+      OnRunPreviewOnBeforePurchPostRun(PurchaseHeader);
       PurchPost.SetPreviewMode(TRUE);
       Result := PurchPost.RUN(PurchaseHeader);
     END;
@@ -144,6 +145,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeRunPurchPost@8(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunPreviewOnBeforePurchPostRun@9(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.07.19;
-    Time=09:33:34;
-    Version List=NAVW114.00,FN14.00;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,15 +35,10 @@
                       ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
                                  ENU=Open the card for the selected record.];
                       ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 30;
+                      RunPageLink=No.=FIELD(Item No.);
                       Image=ViewDetails;
-                      RunPageMode=View;
-                      OnAction=VAR
-                                 ItemFunctions_LC@5079200 : Codeunit 5079410;
-                               BEGIN
-                                 // beterna KWE 22.07.2019 - Aufruf angepasst
-                                 ItemFunctions_LC.OpenItemDetailsPage(Item);
-                               END;
-                                }
+                      RunPageMode=View }
     }
   }
   CONTROLS
@@ -116,9 +111,6 @@
     END;
 
     BEGIN
-    {
-      beterna KWE 22.07.2019 - Action11() Aufruf angepasst
-    }
     END.
   }
 }

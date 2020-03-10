@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     SourceTableView=SORTING(Title);
     PageType=List;
     UsageCategory=Lists;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dynamics 365 for Sales;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Dynamics 365 for Sales;
                                 ENU=New,Process,Report,Dynamics 365 for Sales];
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTable=Table21;
     DataCaptionFields=Customer No.;
     PageType=Worksheet;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Posten;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile,Posten;
                                 ENU=New,Process,Report,Line,Entry];
     OnInit=BEGIN
              AppliesToIDVisible := TRUE;
@@ -60,7 +60,7 @@
                        IF ApplnType = ApplnType::"Applies-to Doc. No." THEN BEGIN
                          IF OK THEN BEGIN
                            RaiseError := ApplyingCustLedgEntry."Posting Date" < "Posting Date";
-                           OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError);
+                           OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError,CalcType);
                            IF RaiseError THEN BEGIN
                              OK := FALSE;
                              ERROR(
@@ -975,7 +975,7 @@
     BEGIN
       IF CalcType = CalcType::GenJnlLine THEN BEGIN
         RaiseError := ApplyingCustLedgEntry."Posting Date" < "Posting Date";
-        OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError);
+        OnBeforeEarlierPostingDateError(ApplyingCustLedgEntry,Rec,RaiseError,CalcType);
         IF RaiseError THEN
           ERROR(
             EarlierPostingDateErr,ApplyingCustLedgEntry."Document Type",ApplyingCustLedgEntry."Document No.",
@@ -1458,6 +1458,12 @@
       END;
     END;
 
+    [External]
+    PROCEDURE GetCalcType@24() : Integer;
+    BEGIN
+      EXIT(CalcType);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCalcApplnAmount@18(CustLedgerEntry@1000 : Record 21;VAR AppliedAmount@1001 : Decimal;VAR ApplyingAmount@1002 : Decimal);
     BEGIN
@@ -1489,7 +1495,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeEarlierPostingDateError@19(ApplyingCustLedgerEntry@1000 : Record 21;CustLedgerEntry@1001 : Record 21;VAR RaiseError@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeEarlierPostingDateError@19(ApplyingCustLedgerEntry@1000 : Record 21;CustLedgerEntry@1001 : Record 21;VAR RaiseError@1002 : Boolean;CalcType@1003 : Option);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Invoice));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Rechnung,Buchen,Anzeigen,Genehmigung anfordern,Eingehender Beleg,Freigeben,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigen,Rechnung,Buchen,Anzeigen,Genehmigung anfordern,Eingehender Beleg,Freigeben,Navigieren;
                                 ENU=New,Process,Report,Approve,Invoice,Posting,View,Request Approval,Incoming Document,Release,Navigate];
     OnInit=VAR
              PurchasesPayablesSetup@1001 : Record 312;
@@ -83,29 +83,6 @@
                       CaptionML=[DEU=R&echnung;
                                  ENU=&Invoice];
                       Image=Invoice }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 CurrPage.UPDATE(FALSE);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 57      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -1713,16 +1690,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

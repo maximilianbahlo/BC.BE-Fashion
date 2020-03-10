@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
     UsageCategory=Tasks;
     AdditionalSearchTermsML=[DEU=Ausgleich rückgängig machen;
                              ENU=undo application];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigate,Posten;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren,Posten;
                                 ENU=New,Process,Report,Navigate,Entry];
     OnOpenPage=BEGIN
                  Apply.SetCalledFromApplicationWorksheet(TRUE);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -251,6 +251,7 @@
         "Dimension Set ID" := ServiceContractHeader."Dimension Set ID";
         MODIFY(TRUE);
       END;
+      OnAfterCreateServiceHeader(ServiceHeader,ServiceContractHeader);
     END;
 
     LOCAL PROCEDURE CreateServiceItemLine@9(ServiceHeader@1000 : Record 5900;ServiceContractLine@1001 : Record 5964;VAR NextLineNo@1003 : Integer);
@@ -320,6 +321,11 @@
             SalesPersonCodeToAssign := ''
           ELSE
             SalesPersonCodeToAssign := SalesPersonCodeToCheck;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateServiceHeader@7(VAR ServiceHeader@1001 : Record 5900;ServiceContractHeader@1000 : Record 5965);
+    BEGIN
     END;
 
     [Integration]

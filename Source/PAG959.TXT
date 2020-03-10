@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     SourceTable=Table955;
     DataCaptionFields=Time Sheet No.;
     PageType=Worksheet;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Anzeigen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren,Anzeigen;
                                 ENU=New,Process,Report,Navigate,Show];
     OnOpenPage=BEGIN
                  IF "Time Sheet No." <> '' THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.08.19;
-    Time=14:52:07;
-    Version List=NAVW114.03,FN11.00;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -99,7 +99,6 @@
     [External]
     PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
     VAR
-      FashionSetup_LT@5079200 : Record 5079200;
       IsHandled@1002 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -114,39 +113,15 @@
         TESTFIELD("Qty. per Unit of Measure");
         Item.GET("Item No.");
 
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Retail Price Group" <> '' THEN
-          FindSalesPrice(TempSalesPrice,'','',FashionSetup_LT."Retail Price Group",'',
-                         "Item No.","Variant Code","Unit of Measure Code",'',"Posting Date",FALSE)
-        ELSE
-          FindSalesPrice(TempSalesPrice,'','','','',
-                         "Item No.","Variant Code","Unit of Measure Code",'',"Posting Date",FALSE);
-        // statt:
-        // FindSalesPrice(
-          // TempSalesPrice,'','','','',"Item No.","Variant Code",
-          // "Unit of Measure Code",'',"Posting Date",FALSE);
-        // ...Fashion
-
+        FindSalesPrice(
+          TempSalesPrice,'','','','',"Item No.","Variant Code",
+          "Unit of Measure Code",'',"Posting Date",FALSE);
         CalcBestUnitPrice(TempSalesPrice);
         IF FoundSalesPrice OR
            NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
                 (CalledByFieldNo = FIELDNO("Variant Code")))
         THEN
-        BEGIN   // Fashion
-          IF ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Sale THEN BEGIN // Fashion Preis bei Verkauf übergeben
-            VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
-          END;  // Fashion
-
-        // Fashion...
-          IF TempSalesPrice."Price Includes VAT" AND
-             (TempSalesPrice."Currency Code" = '') THEN BEGIN
-            VALIDATE("Gross Sales Price (LCY)",TempSalesPrice."Origin Price incl. VAT");
-            VALIDATE("Realized Gross Sales Price (L.",TempSalesPrice."Origin Price incl. VAT");
-          END;
-        END;
-        // ...Fashion
-
+          VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
         OnAfterFindItemJnlLinePrice(ItemJnlLine,TempSalesPrice,CalledByFieldNo);
       END;
     END;
@@ -363,14 +338,6 @@
         IF FoundSalesPrice THEN
           REPEAT
             IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN BEGIN
-              // Fashion...
-              IF SalesPrice."Price Includes VAT" THEN BEGIN
-                "Origin Price incl. VAT" := "Unit Price";
-                ConvertPriceToUoM("Unit of Measure Code","Origin Price incl. VAT");
-                ConvertPriceLCYToFCY("Currency Code","Origin Price incl. VAT");
-              END;
-              // ...Fashion
-
               ConvertPriceToVAT(
                 "Price Includes VAT",Item."VAT Prod. Posting Group",
                 "VAT Bus. Posting Gr. (Price)","Unit Price");
@@ -819,8 +786,6 @@
     VAR
       IsHandled@1003 : Boolean;
     BEGIN
-      // ShipmentDateFromSalesLine_G := SalesLine."Shipment Date"; //BEDAV LT 17.04.15
-
       WITH SalesLine DO
         IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
           IsHandled := FALSE;
@@ -1050,8 +1015,6 @@
     END;
 
     LOCAL PROCEDURE SalesHeaderStartDate@31(VAR SalesHeader@1000 : Record 36;VAR DateCaption@1001 : Text[30]) : Date;
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       WITH SalesHeader DO
         IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
@@ -1825,11 +1788,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV LT 17.04.15 Preisfindung abw. WA-Datum auf Zeile beachten
-      BEDAV USC 24.07.15 Änderung in Fkt. GetSalesPrice_FN (Fehler ID 446)
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

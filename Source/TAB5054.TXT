@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -220,6 +220,32 @@
             EXIT(MarketingSetup."Bus. Rel. Code for Vendors");
           END;
       END;
+    END;
+
+    PROCEDURE UpdateEmptyNoForContact@8(EntityNo@1000 : Code[20];PrimaryContactNo@1001 : Code[20];LinkToTableOption@1002 : Option) : Boolean;
+    VAR
+      PersonContact@1005 : Record 5050;
+      CompanyContact@1004 : Record 5050;
+      ContactBusinessRelation@1003 : Record 5054;
+    BEGIN
+      IF (EntityNo = '') OR (PrimaryContactNo = '') THEN
+        EXIT(FALSE);
+
+      IF NOT PersonContact.GET(PrimaryContactNo) THEN
+        EXIT(FALSE);
+
+      IF PersonContact.Type <> PersonContact.Type::Person THEN
+        EXIT(FALSE);
+
+      IF CompanyContact.GET(PersonContact."Company No.") THEN
+        IF ContactBusinessRelation.FindByContact(LinkToTableOption,CompanyContact."No.") THEN
+          IF ContactBusinessRelation."No." = '' THEN BEGIN
+            ContactBusinessRelation."No." := EntityNo;
+            ContactBusinessRelation.MODIFY;
+            EXIT(TRUE);
+          END;
+
+      EXIT(FALSE);
     END;
 
     BEGIN

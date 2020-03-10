@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
       AssertEncryptionPossible;
       IF Text = '' THEN
         EXIT('');
-      EXIT(ENCRYPT(Text));
+      EXIT(SYSTEM.ENCRYPT(Text));
     END;
 
     [External]
@@ -48,7 +48,7 @@
       AssertEncryptionPossible;
       IF Text = '' THEN
         EXIT('');
-      EXIT(DECRYPT(Text))
+      EXIT(SYSTEM.DECRYPT(Text))
     END;
 
     [Internal]

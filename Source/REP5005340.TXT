@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -41,7 +41,8 @@
                                  WHERE(Document Type=CONST(Order));
                OnAfterGetRecord=BEGIN
                                   Window.UPDATE(1,"No.");
-                                  TESTFIELD("Buy-from Vendor No.");
+                                  IF "Buy-from Vendor No." = '' THEN
+                                    CurrReport.SKIP;
                                   Vendor.GET("Buy-from Vendor No.");
                                   IF Vendor."Delivery Reminder Terms" = '' THEN
                                     CurrReport.SKIP;

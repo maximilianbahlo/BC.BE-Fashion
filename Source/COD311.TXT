@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.19;
-    Time=08:22:21;
-    Version List=NAVW114.03,FN14.00;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -121,13 +121,6 @@
       IF NOT ShowWarningForThisItem(ItemJnlLine."Item No.") THEN
         EXIT(FALSE);
 
-      // beterna CLI 09.05.19...
-      IsHandled := FALSE;
-      OnItemJnlLineBeforeItemNetChange_FN(ItemJnlLine,IsHandled);
-      IF IsHandled THEN
-        EXIT(FALSE);
-      // ...beterna CLI 09.05.19
-
       CASE ItemJnlLine."Entry Type" OF
         ItemJnlLine."Entry Type"::Purchase,ItemJnlLine."Entry Type"::"Positive Adjmt.":
           ItemNetChange := ItemJnlLine.Quantity;
@@ -159,7 +152,6 @@
       OldSalesLine@1002 : Record 37;
       CompanyInfo@1004 : Record 79;
       LookAheadDate@1005 : Date;
-      IsHandled_L@5079200 : Boolean;
     BEGIN
       IF SalesLine."Drop Shipment" THEN
         EXIT(FALSE);
@@ -200,14 +192,6 @@
 
       IF SalesLine."Document Type" = SalesLine."Document Type"::Order THEN
         UseOrderPromise := TRUE;
-
-      // beterna CLI 09.05.19...
-      IsHandled_L := FALSE;
-      OnSalesLineShowWarning_FN(SalesLine,OldSalesLine,IsHandled_L);
-      IF IsHandled_L THEN
-        EXIT(FALSE);
-      // ...beterna CLI 09.05.19
-
       EXIT(
         ShowWarning(
           SalesLine."No.",
@@ -655,24 +639,7 @@
         DATABASE::Item);
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnItemJnlLineBeforeItemNetChange_FN@5079202(VAR ItemJnlLine@5079200 : Record 83;VAR IsHandled@5079201 : Boolean);
     BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnSalesLineShowWarning_FN@5079200(VAR SalesLine@5079200 : Record 37;VAR OldSalesLine@5079201 : Record 37;VAR IsHandled@5079202 : Boolean);
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV TK 30.06.2015 Ticket 464
-      BEDAV USC 22.09.15 Ticket 539 - Testfield eingebaut
-      beterna CLI 09.05.19 Code-Isolierung: FN-Code ausgelagert, Events "OnItemJnlLineBeforeItemNetChange_FN" und "OnSalesLineShowWarning_FN" hinzugefügt
-      beterna CLI 13.08.19 Merge BC140RTM auf BC140CU2
-    }
     END.
   }
 }

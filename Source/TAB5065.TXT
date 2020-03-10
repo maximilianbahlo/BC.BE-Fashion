@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -113,7 +113,7 @@
                                                    OptionCaptionML=[DEU=" ,In Bearbeitung,Fehler";
                                                                     ENU=" ,In Progress,Error"];
                                                    OptionString=[ ,In Progress,Error] }
-    { 26  ;   ;Canceled            ;Boolean       ;CaptionML=[DEU=Storniert;
+    { 26  ;   ;Canceled            ;Boolean       ;CaptionML=[DEU=Abgebrochen;
                                                               ENU=Canceled] }
     { 27  ;   ;Correspondence Type ;Option        ;CaptionML=[DEU=Korrespondenzart;
                                                               ENU=Correspondence Type];
@@ -325,15 +325,15 @@
       EmailMessageUrl@1002 : Text;
       IsHandled@1007 : Boolean;
     BEGIN
-      IsHandled := FALSE;
-      OnBeforeOpenAttachment(Rec,IsHandled);
-      IF IsHandled THEN
-        EXIT;
-
       IF "Attachment No." = 0 THEN
         EXIT;
 
       Attachment.GET("Attachment No.");
+
+      IsHandled := FALSE;
+      OnBeforeOpenAttachment(Rec,IsHandled,Attachment);
+      IF IsHandled THEN
+        EXIT;
 
       IF Attachment."Storage Type" <> Attachment."Storage Type"::"Exchange Storage" THEN BEGIN
         SegLine."Contact No." := "Contact No.";
@@ -348,7 +348,7 @@
         SegLine."Language Code" := "Interaction Language Code";
         IF WordManagement.IsWordDocumentExtension(Attachment."File Extension") THEN
           WordManagement.Activate(WordApplicationHandler,5065);
-        OnOpenAttachmentOnBeforeShowAttachment(Rec,SegLine);
+        OnOpenAttachmentOnBeforeShowAttachment(Rec,SegLine,Attachment);
         Attachment.ShowAttachment(SegLine,FORMAT("Entry No.") + ' ' + Description,FALSE,FALSE);
       END ELSE BEGIN
         Attachment.CALCFIELDS("Email Message Url");
@@ -362,6 +362,8 @@
         END;
         Attachment.DisplayInOutlook;
       END;
+
+      OnAfterOpenAttachment(Rec,Attachment,SegLine);
     END;
 
     [Internal]
@@ -391,7 +393,12 @@
       CampaignEntry@1000 : Record 5072;
       LoggedSeg@1001 : Record 5075;
       Attachment@1002 : Record 5062;
+      IsHandled@1005 : Boolean;
     BEGIN
+      OnBeforeSetCanceledCheckmark(Rec,CanceledCheckmark,RemoveUniqueAttachment,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Canceled AND NOT CanceledCheckmark THEN BEGIN
         IF "Logged Segment Entry No." <> 0 THEN BEGIN
           LoggedSeg.GET("Logged Segment Entry No.");
@@ -644,6 +651,8 @@
             PAGE.RUN(PAGE::"Service Quote",ServHeader);
           END;
       END;
+
+      OnAfterShowDocument(Rec);
     END;
 
     [External]
@@ -696,12 +705,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeOpenAttachment@16(VAR InteractionLogEntry@1000 : Record 5065;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterShowDocument@17(VAR InteractionLogEntry@1000 : Record 5065);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnOpenAttachmentOnBeforeShowAttachment@23(VAR InteractionLogEntry@1000 : Record 5065;SegmentLine@1001 : Record 5077);
+    LOCAL PROCEDURE OnBeforeOpenAttachment@16(VAR InteractionLogEntry@1000 : Record 5065;VAR IsHandled@1001 : Boolean;VAR Attachment@1002 : Record 5062);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetCanceledCheckmark@18(VAR InteractionLogEntry@1003 : Record 5065;CanceledCheckmark@1000 : Boolean;RemoveUniqueAttachment@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterOpenAttachment@19(VAR InteractionLogEntry@1001 : Record 5065;Attachment@1000 : Record 5062;VAR SegmentLine@1002 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenAttachmentOnBeforeShowAttachment@23(VAR InteractionLogEntry@1000 : Record 5065;SegmentLine@1001 : Record 5077;VAR Attachment@1002 : Record 5062);
     BEGIN
     END;
 

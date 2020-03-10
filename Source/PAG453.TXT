@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -25,9 +25,11 @@
                        CustPostingGr.GET("Customer Posting Group");
                        GLAcc.GET(CustPostingGr.GetInterestAccount);
                        VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
+                       OnAfterGetVATPostingSetup(VATPostingSetup);
                        VATInterest := VATPostingSetup."VAT %";
                        GLAcc.GET(CustPostingGr.GetAdditionalFeeAccount);
                        VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
+                       OnAfterGetVATPostingSetup(VATPostingSetup);
                        Interest := (FinChrgMemoTotal - "Additional Fee" * (VATPostingSetup."VAT %" / 100 + 1)) /
                          (VATInterest / 100 + 1);
                        VatAmount := Interest * VATInterest / 100 +
@@ -128,6 +130,11 @@
       CreditLimitLCYExpendedPct@1002 : Decimal;
       Interest@1004 : Decimal;
       VatAmount@1003 : Decimal;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetVATPostingSetup@1(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+    END;
 
     BEGIN
     END.

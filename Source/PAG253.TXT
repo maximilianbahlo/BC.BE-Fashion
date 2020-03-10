@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite,Buchen/Drucken,Zeile,Konto;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Seite,Buchen/Drucken,Zeile,Konto;
                                 ENU=New,Process,Report,Page,Post/Print,Line,Account];
     OnInit=VAR
              ClientTypeManagement@1000 : Codeunit 4030;
@@ -130,19 +130,6 @@
                                  VALIDATE("Incoming Document Entry No.",IncomingDocument.SelectIncomingDocument("Incoming Document Entry No.",RECORDID));
                                END;
                                 }
-      { 5157805 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP SinglePmtBankAccount;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
-                               BEGIN
-                                 OPPSinglePmtTools.GetSinglePmtFromJnlLine(Rec);
-                               END;
-                                }
       { 41      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Konto;
                                  ENU=A&ccount];
@@ -197,19 +184,6 @@
                       RunObject=Codeunit 225;
                       Promoted=Yes;
                       Enabled=ApplyEntriesActionEnabled;
-                      Image=ApplyEntries;
-                      PromotedCategory=Process }
-      { 5157807 ;2   ;Action    ;
-                      Name=OPP ApplyEntries;
-                      ShortCutKey=Shift+F12;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Erw. Ausgleich;
-                                 ENU=Ext. Application];
-                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
-                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
-                      ApplicationArea=#All;
-                      RunObject=Codeunit 5157803;
-                      Promoted=Yes;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 100     ;2   ;Action    ;
@@ -747,25 +721,11 @@
                 SourceExpr="Inv. Discount (LCY)";
                 Visible=FALSE }
 
-    { 5157801;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Method Code" }
-
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -1152,16 +1112,6 @@
       // Hide amount, account type columns and set default account type to Customer.
       // Show a new column named document amount where user will enter amount for the line
       // By DEFAULT this page opens up in simple page layout.
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-                      - New MenuItem Ext. Application
-      -----------------------------------------------------
     }
     END.
   }

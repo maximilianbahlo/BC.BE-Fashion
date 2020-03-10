@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -200,6 +200,7 @@
                 END;
               ProdBOMLine[Level].Type::"Production BOM":
                 BEGIN
+                  OnTransferBOMOnBeforeTransferProductionBOM(ReqQty,ProdBOMLine[Level],LineQtyPerUOM,ItemQtyPerUOM);
                   TransferBOM(ProdBOMLine[Level]."No.",Level + 1,ReqQty,1);
                   ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
                   ProdBOMLine[Level].SETRANGE(
@@ -593,7 +594,7 @@
         "Ref. Order Type" := ReqLine."Ref. Order Type";
         "Ref. Order Status" := ReqLine."Ref. Order Status";
         "Ref. Order No." := ReqLine."Ref. Order No.";
-        OnBeforeInsertPlanningComponent(ReqLine,ProdBOMLine,PlanningComponent);
+        OnBeforeInsertPlanningComponent(ReqLine,ProdBOMLine,PlanningComponent,LineQtyPerUOM,ItemQtyPerUOM);
         INSERT;
       END;
     END;
@@ -985,7 +986,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertPlanningComponent@50(VAR ReqLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;VAR PlanningComponent@1002 : Record 99000829);
+    LOCAL PROCEDURE OnBeforeInsertPlanningComponent@50(VAR ReqLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;VAR PlanningComponent@1002 : Record 99000829;LineQtyPerUOM@1003 : Decimal;ItemQtyPerUOM@1004 : Decimal);
     BEGIN
     END;
 
@@ -1016,6 +1017,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnTransferBOMOnBeforeTransferPlanningComponent@22(VAR RequisitionLine@1000 : Record 246;VAR ProductionBOMLine@1001 : Record 99000772;Blocked@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferBOMOnBeforeTransferProductionBOM@33(VAR ReqQty@1000 : Decimal;ProductionBOMLine@1001 : Record 99000772;LineQtyPerUOM@1002 : Decimal;ItemQtyPerUOM@1003 : Decimal);
     BEGIN
     END;
 

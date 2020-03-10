@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=11.07.19;
-    Time=12:09:33;
-    Version List=NAVW114.01,FN14.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -47,9 +47,6 @@
                                      ICPartner.GET(InboxTransaction2."IC Partner Code")
                                   THEN
                                     ICPartner.TESTFIELD(Blocked,FALSE);
-
-                                  OnBeforeHandledInboxTransactionInsert_FN(InboxTransaction2); // beterna SKe 05.07.2019 FN Event
-
                                   HandledInboxTransaction2.TRANSFERFIELDS(InboxTransaction2);
                                   CASE InboxTransaction2."Line Action" OF
                                     InboxTransaction2."Line Action"::Accept:
@@ -59,6 +56,7 @@
                                     InboxTransaction2."Line Action"::Cancel:
                                       HandledInboxTransaction2.Status := HandledInboxTransaction2.Status::Cancelled;
                                   END;
+                                  OnBeforeHandledInboxTransactionInsert(HandledInboxTransaction2);
                                   IF NOT HandledInboxTransaction2.INSERT THEN
                                     ERROR(
                                       Text001,InboxTransaction2.FIELDCAPTION("Transaction No."),
@@ -427,12 +425,6 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeHandledInboxTransactionInsert_FN@5079200(VAR ICInboxTransaction_PT@5079200 : Record 418);
-    BEGIN
-      // beterna SKe 05.07.2019 FN Event
-    END;
-
-    [Integration]
     LOCAL PROCEDURE OnAfterMoveICInboxSalesHeaderToHandled@2(VAR ICInboxSalesHeader@1000 : Record 434;VAR HandledICInboxSalesHeader@1001 : Record 438);
     BEGIN
     END;
@@ -442,10 +434,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandledInboxTransactionInsert@4(VAR HandledICInboxTrans@1000 : Record 420);
     BEGIN
-    {
-      Fashion IC
-    }
+    END;
+
+    BEGIN
     END.
   }
   RDLDATA

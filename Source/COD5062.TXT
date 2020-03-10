@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -82,12 +82,15 @@
           SegCriteriaLine.Action := SegCriteriaLine.Action::"Remove Contacts (Reduce)";
         REPORT::"Remove Contacts - Refine":
           SegCriteriaLine.Action := SegCriteriaLine.Action::"Remove Contacts (Refine)";
+        ELSE
+          OnInsertCriteriaActionOnCalledFromReportNoElseCase(SegCriteriaLine,CalledFromReportNo);
       END;
       SegCriteriaLine."Allow Existing Contacts" := AllowExistingContacts;
       SegCriteriaLine."Expand Contact" := ExpandContact;
       SegCriteriaLine."Allow Company with Persons" := AllowCompanyWithPersons;
       SegCriteriaLine."Ignore Exclusion" := IgnoreExclusion;
       SegCriteriaLine."Entire Companies" := EntireCompanies;
+      OnBeforeInsertCriteriaActionOnBeforeSegCriteriaLineInsert(SegCriteriaLine);
       SegCriteriaLine.INSERT;
     END;
 
@@ -96,7 +99,13 @@
     VAR
       SegCriteriaLine@1004 : Record 5097;
       NextLineNo@1005 : Integer;
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertCriteriaFilter(SegmentNo,TableNo,Filter,View,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Filter = '' THEN
         EXIT;
 
@@ -112,6 +121,7 @@
       SegCriteriaLine.Type := SegCriteriaLine.Type::Filter;
       SegCriteriaLine."Table No." := TableNo;
       SegCriteriaLine.View := View;
+      OnBeforeInsertCriteriaFilterOnBeforeSegCriteriaLineInsert(SegCriteriaLine);
       SegCriteriaLine.INSERT;
 
       SegCriteriaLine.RESET;
@@ -120,6 +130,7 @@
       SegCriteriaLine.SETRANGE(Type,SegCriteriaLine.Type::Action);
       SegCriteriaLine.FINDLAST;
       SegCriteriaLine."No. of Filters" := SegCriteriaLine."No. of Filters" + 1;
+      OnBeforeInsertCriteriaFilterOnBeforeSegCriteriaLineModify(SegCriteriaLine);
       SegCriteriaLine.MODIFY;
     END;
 
@@ -198,7 +209,32 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertCriteriaAction@8(SegmentNo@1006 : Code[20];CalledFromReportNo@1005 : Integer;AllowExistingContacts@1004 : Boolean;ExpandContact@1003 : Boolean;AllowCompanyWithPersons@1002 : Boolean;IgnoreExclusion@1001 : Boolean;EntireCompanies@1000 : Boolean;VAR IsHandled@1007 : Boolean);
+    LOCAL PROCEDURE OnBeforeInsertCriteriaAction@8(SegmentNo@1006 : Code[20];VAR CalledFromReportNo@1005 : Integer;VAR AllowExistingContacts@1004 : Boolean;VAR ExpandContact@1003 : Boolean;VAR AllowCompanyWithPersons@1002 : Boolean;VAR IgnoreExclusion@1001 : Boolean;VAR EntireCompanies@1000 : Boolean;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertCriteriaActionOnBeforeSegCriteriaLineInsert@9(VAR SegCriteriaLine@1000 : Record 5097);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertCriteriaActionOnCalledFromReportNoElseCase@10(VAR SegCriteriaLine@1000 : Record 5097;CalledFromReportNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertCriteriaFilter@11(SegmentNo@1003 : Code[20];VAR TableNo@1002 : Integer;VAR Filter@1001 : Text[250];VAR View@1000 : Text[250];VAR Handled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertCriteriaFilterOnBeforeSegCriteriaLineInsert@12(VAR SegCriteriaLine@1000 : Record 5097);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertCriteriaFilterOnBeforeSegCriteriaLineModify@13(VAR SegCriteriaLine@1000 : Record 5097);
     BEGIN
     END;
 

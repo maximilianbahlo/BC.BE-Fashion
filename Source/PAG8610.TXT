@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     UsageCategory=Lists;
     AdditionalSearchTermsML=[DEU=Schnellstartimplementierung - Migrationseinrichtungsfragebogen;
                              ENU=rapid start implementation migrate setup questionnaire];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Excel;
                                 ENU=New,Process,Report,Excel];
     ActionList=ACTIONS
     {

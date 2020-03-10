@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.01,INV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -89,22 +89,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Ident Numbers Type";
-                Visible=False }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the description of the item.];
@@ -130,10 +114,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Shelf No.";
-                Visible=False }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob es notwendig ist, den Artikel unter Verwendung der Seriennummern oder der Chargennummern zu erfassen.;
@@ -206,38 +186,6 @@
                 SourceExpr="Person Recorded";
                 Visible=FALSE }
 
-    { 5079213;2;Field     ;
-                SourceExpr="Has Error";
-                Editable=false }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Error Text";
-                Editable=False }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Loc. Code (Phys. Invt. File)";
-                Editable="Has Error" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Quantity (Phys. Invt. File)";
-                Editable="Has Error" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="EAN-Code (Phys. Invt. File)";
-                Editable="Has Error" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Orig. Data (Phys. Invt. File)";
-                Editable="Has Error" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="User Recorded";
-                Editable="Has Error" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Recording Fingerprint";
-                Editable=false }
-
   }
   CODE
   {
@@ -252,20 +200,7 @@
       CLEAR(CopyPhysInvtRecording);
     END;
 
-    PROCEDURE FindLastRecord@5079202();
     BEGIN
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-    END;
-
-    BEGIN
-    {
-      Fashion INV
-      BEDAV RB 28.01.2016 div. Felder hinzugefügt
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005356) ⁿbernommen
-      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    }
     END.
   }
 }

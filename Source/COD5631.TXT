@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -155,7 +155,6 @@
       Text017@1035 : TextConst 'DEU=%1 + %2 muss -%3 sein.;ENU=%1 + %2 must be -%3.';
       Text018@1036 : TextConst 'DEU=Sie können die Hauptanlage %1 erst verkaufen, nachdem die Unteranlagen verkauft wurden.;ENU=You cannot dispose Main Asset %1 until Components are disposed.';
       Text019Err@1037 : TextConst 'DEU=Sie können keine Abschreibung buchen, da die Berechnung verschiedene Geschäftsjahre umfasst, was nicht unterstützt wird.;ENU=You cannot post depreciation, because the calculation is across different fiscal year periods, which is not supported.';
-      OPPLicInfo@5483221 : Codeunit 5158000;
 
     [External]
     PROCEDURE CheckFAJnlLine@2(VAR FAJnlLine2@1000 : Record 5621);
@@ -276,7 +275,6 @@
     LOCAL PROCEDURE CheckFAIntegration@5();
     VAR
       GLIntegration@1000 : Boolean;
-      OPPFATools@5157802 : Codeunit 5483220;
     BEGIN
       IF GenJnlPosting AND FA."Budgeted Asset" THEN
         GenJnlLine.FIELDERROR("Account No.",STRSUBSTNO(Text006,FA.FIELDCAPTION("Budgeted Asset")));
@@ -389,16 +387,11 @@
     END;
 
     LOCAL PROCEDURE CheckConsistency@9();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
       IF GenJnlPosting THEN
         WITH GenJnlLine DO BEGIN
-          // gbedv FA ------------------------------------------------- BEGIN
-          IF OPPLicInfo.IsFA THEN BEGIN
-            IF NOT FA."OPP With Quantity" THEN
-              IF "Journal Template Name" = '' THEN
-                Quantity := 0;
-          END ELSE
-          // gbedv FA ------------------------------------------------- END
           IF "Journal Template Name" = '' THEN
             Quantity := 0;
           FieldErrorText :=
@@ -415,16 +408,13 @@
               "Insurance No." <> '':
                 FIELDERROR("Insurance No.",FieldErrorText);
               Quantity <> 0:
-                // gbedv FA ------------------------------------------------- BEGIN
-                IF OPPLicInfo.IsFA THEN BEGIN
-                  IF ("FA Posting Type" <> "FA Posting Type"::Maintenance) AND
-                     ("FA Posting Type" <> "FA Posting Type"::Disposal)
-                  THEN
-                    FIELDERROR(Quantity,FieldErrorText);
-                END ELSE
-                // gbedv FA ------------------------------------------------- END
-                IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
-                  FIELDERROR(Quantity,FieldErrorText);
+                BEGIN
+                  IsHandled := FALSE;
+                  OnCheckConsistencyOnBeforeCheckQuantity(GenJnlLine,IsHandled);
+                  IF NOT IsHandled THEN
+                    IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
+                      FIELDERROR(Quantity,FieldErrorText);
+                END;
             END;
           IF ("FA Posting Type" <> "FA Posting Type"::Maintenance) AND
              ("Maintenance Code" <> '')
@@ -480,13 +470,6 @@
               "Salvage Value" <> 0:
                 FIELDERROR("Salvage Value",FieldErrorText);
               Quantity <> 0:
-                // gbedv FA ------------------------------------------------- BEGIN
-                IF OPPLicInfo.IsFA THEN BEGIN
-                  IF NOT (FA."OPP With Quantity" AND ("FA Posting Type" = "FA Posting Type"::Disposal)) THEN
-                    IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
-                      FIELDERROR(Quantity,FieldErrorText);
-                END ELSE
-                // gbedv FA ------------------------------------------------- END
                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                   FIELDERROR(Quantity,FieldErrorText);
               "Insurance No." <> '':
@@ -591,16 +574,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCheckConsistencyOnBeforeCheckQuantity@11(VAR GenJournalLine@1000 : Record 81;VAR IsHandled@1001 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

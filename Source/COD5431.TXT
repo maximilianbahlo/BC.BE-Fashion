@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -162,7 +162,12 @@
     LOCAL PROCEDURE CheckPreconditions@12();
     VAR
       ForecastEntry@1004 : Record 99000852;
+      IsHandled@1000 : Boolean;
     BEGIN
+      OnBeforeCheckPreconditions(Item,MPS,MRP,FromDate,ToDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT MPS AND NOT MRP THEN
         ERROR(Text000);
 
@@ -308,6 +313,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPlanThisItemMPS@7(Item@1000 : Record 27;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckPreconditions@8(VAR Item@1000 : Record 27;MPS@1001 : Boolean;MRP@1002 : Boolean;FromDate@1003 : Date;ToDate@1004 : Date;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 

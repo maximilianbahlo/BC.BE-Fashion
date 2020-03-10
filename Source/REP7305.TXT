@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -764,7 +764,13 @@
     PROCEDURE SetQuantity@10(VAR PostedWhseRcptLine@1001 : Record 7319;SourceType@1002 : Integer;VAR QtyToHandleBase@1003 : Decimal);
     VAR
       WhseItemTrackingLine@1000 : Record 6550;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetQuantity(PostedWhseRcptLine,SourceType,QtyToHandleBase,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseItemTrackingLine DO BEGIN
         RESET;
         SETCURRENTKEY("Serial No.","Lot No.");
@@ -1037,6 +1043,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeProcessWhseMovWkshLines@1(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetQuantity@29(VAR PostedWhseRcptLine@1002 : Record 7319;SourceType@1001 : Integer;VAR QtyToHandleBase@1000 : Decimal;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -45,6 +45,13 @@
         WhseActivityRegister.RUN(WhseActivLine);
         CLEAR(WhseActivityRegister);
       END;
+
+      OnAfterCode(WhseActivLine);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@3(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
     END;
 
     [Integration]

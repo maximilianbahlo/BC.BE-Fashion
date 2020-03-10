@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN7.02;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
     AdditionalSearchTermsML=[DEU=Beschaffungsplanung,Nettobedarf,Prod.-Programmplanung;
                              ENU=supply planning,mrp,mps];
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Vorbereiten,Zeile,Artikel,Artikelverfügbarkeit nach;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Vorbereiten,Zeile,Artikel,Artikelverfügbarkeit nach;
                                 ENU=New,Process,Report,Prepare,Line,Item,Item Availability by];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
@@ -433,15 +433,6 @@
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;

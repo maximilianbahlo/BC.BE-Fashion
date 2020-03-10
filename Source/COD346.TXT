@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -21,12 +21,20 @@
 
     [External]
     PROCEDURE GetPurchaseLineCaptionClass@12(VAR PurchaseLine@1000 : Record 39;FieldNumber@1001 : Integer) : Text;
+    VAR
+      Caption@1003 : Text;
+      IsHandled@1002 : Boolean;
     BEGIN
       IF (GlobalPurchaseHeader."Document Type" <> PurchaseLine."Document Type") OR
          (GlobalPurchaseHeader."No." <> PurchaseLine."Document No.")
       THEN
         IF NOT GlobalPurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.") THEN
           CLEAR(GlobalPurchaseHeader);
+
+      OnGetPurchaseLineCaptionClass(GlobalPurchaseHeader,PurchaseLine,FieldNumber,IsHandled,Caption);
+      IF IsHandled THEN
+        EXIT(Caption);
+
       CASE FieldNumber OF
         PurchaseLine.FIELDNO("No."):
           EXIT(STRSUBSTNO('3,%1',GetFieldCaption(DATABASE::"Purchase Line",FieldNumber)));
@@ -43,6 +51,11 @@
       IF (GlobalField.TableNo <> TableNumber) OR (GlobalField."No." <> FieldNumber) THEN
         GlobalField.GET(TableNumber,FieldNumber);
       EXIT(GlobalField."Field Caption");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchaseLineCaptionClass@2(PurchaseHeader@1002 : Record 38;VAR PurchaseLine@1001 : Record 39;FieldNumber@1000 : Integer;VAR IsHandled@1003 : Boolean;VAR Caption@1004 : Text);
+    BEGIN
     END;
 
     [EventSubscriber(Table,38,OnAfterChangePricesIncludingVAT,"",Skip,Skip)]

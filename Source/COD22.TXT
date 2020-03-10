@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -819,7 +819,7 @@
         END;
       END;
 
-      OnAfterUpdateProdOrderLine(ProdOrderLine,ReTrack);
+      OnAfterUpdateProdOrderLine(ProdOrderLine,ReTrack,ItemJnlLine);
     END;
 
     LOCAL PROCEDURE InsertCapLedgEntry@23(VAR CapLedgEntry@1000 : Record 5832;Qty@1001 : Decimal;InvdQty@1002 : Decimal);
@@ -2896,7 +2896,7 @@
               "Invoiced Quantity" := "Invoiced Quantity" + ValueEntry."Invoiced Quantity";
               IF ABS("Invoiced Quantity") > ABS(Quantity) THEN
                 ERROR(Text030,"Entry No.");
-              VerifyInvoicedQty(ItemLedgEntry);
+              VerifyInvoicedQty(ItemLedgEntry,ValueEntry);
               ModifyEntry := TRUE;
             END;
 
@@ -3127,13 +3127,14 @@
               ValueEntry."Item Ledger Entry No.",
               OldValueEntry."Valuation Date",
               ItemJnlLine."Applies-to Entry" <> 0)
-          END ELSE BEGIN
-            ValueEntry."Valuation Date" := ValueEntry."Posting Date";
-            SetValuationDateAllValueEntrie(
-              ValueEntry."Item Ledger Entry No.",
-              ValueEntry."Posting Date",
-              ItemJnlLine."Applies-to Entry" <> 0)
-          END
+          END ELSE
+            IF ValueEntry."Valuation Date" <= ValueEntry."Posting Date" THEN BEGIN
+              ValueEntry."Valuation Date" := ValueEntry."Posting Date";
+              SetValuationDateAllValueEntrie(
+                ValueEntry."Item Ledger Entry No.",
+                ValueEntry."Posting Date",
+                ItemJnlLine."Applies-to Entry" <> 0)
+            END
         END ELSE
           IF OldValueEntry."Valuation Date" < ValueEntry."Valuation Date" THEN BEGIN
             UpdateAvgCostAdjmtEntryPoint(OldItemLedgEntry,OldValueEntry."Valuation Date");
@@ -3289,7 +3290,7 @@
       IsHandled := FALSE;
       OnBeforeRetrieveCostPerUnit(ItemJnlLine,SKU,SKUExists,UnitCost,IsHandled);
       IF IsHandled THEN
-        EXIT;
+        EXIT(UnitCost);
 
       WITH ItemJnlLine DO BEGIN
         IF (Item."Costing Method" = Item."Costing Method"::Standard) AND
@@ -3528,6 +3529,7 @@
       ToValueEntry."Global Dimension 1 Code" := FromValueEntry."Global Dimension 1 Code";
       ToValueEntry."Global Dimension 2 Code" := FromValueEntry."Global Dimension 2 Code";
       ToValueEntry."Dimension Set ID" := FromValueEntry."Dimension Set ID";
+      OnAfterMoveValEntryDimToValEntryDim(ToValueEntry,FromValueEntry);
     END;
 
     LOCAL PROCEDURE AutoTrack@5850(VAR ItemLedgEntryRec@1000 : Record 32;IsReserved@1002 : Boolean);
@@ -3600,7 +3602,7 @@
         ItemTrackingCode.TESTFIELD("SN Specific Tracking",TRUE);
       END;
 
-      OnBeforeSetupSplitJnlLine(ItemJnlLine2,TrackingSpecExists);
+      OnBeforeSetupSplitJnlLine(ItemJnlLine2,TrackingSpecExists,TempTrackingSpecification);
 
       IF NOT ItemJnlLine2.Correction AND (ItemJnlLine2."Quantity (Base)" <> 0) AND TrackingSpecExists THEN BEGIN
         IF DisableItemTracking THEN BEGIN
@@ -3824,7 +3826,7 @@
       IF SignFactor * ItemJnlLine2.Quantity > 0 THEN BEGIN        // Only expiration dates on supply.
         IF NOT (ItemJnlLine2."Entry Type" = ItemJnlLine2."Entry Type"::Transfer) THEN
           IF ItemTrackingCode."Man. Expir. Date Entry Reqd." THEN BEGIN
-            IF ItemJnlLine2."Phys. Inventory" THEN
+            IF ItemJnlLine2."Phys. Inventory" AND (ExistingExpirationDate <> 0D) THEN
               TempTrackingSpecification."Expiration Date" := ExistingExpirationDate;
             IF NOT TempTrackingSpecification.Correction THEN
               TempTrackingSpecification.TESTFIELD("Expiration Date");
@@ -3992,6 +3994,7 @@
           OldItemLedgEntry."Entry No.",0,NewItemLedgEntry."Posting Date",
           -OldItemLedgEntry.Quantity,FALSE);
       END;
+      OnAfterUndoQuantityPosting(NewItemLedgEntry);
     END;
 
     [External]
@@ -4128,7 +4131,8 @@
       NewValueEntry."Expected Cost Posted to G/L" := 0;
       NewValueEntry."Exp. Cost Posted to G/L (ACY)" := 0;
 
-      OnBeforeInsertCorrValueEntry(NewValueEntry,OldValueEntry,ItemJnlLine,Sign,CalledFromAdjustment);
+      OnBeforeInsertCorrValueEntry(
+        NewValueEntry,OldValueEntry,ItemJnlLine,Sign,CalledFromAdjustment,ItemLedgEntry,ValueEntryNo,InvtPost);
 
       IF NewValueEntry.Inventoriable AND NOT Item."Inventory Value Zero" THEN
         PostInventoryToGL(NewValueEntry);
@@ -5007,7 +5011,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE VerifyInvoicedQty@89(ItemLedgerEntry@1000 : Record 32);
+    LOCAL PROCEDURE VerifyInvoicedQty@89(ItemLedgerEntry@1000 : Record 32;ValueEntry@1006 : Record 5802);
     VAR
       ItemLedgEntry2@1001 : Record 32;
       ItemApplnEntry@1002 : Record 339;
@@ -5019,7 +5023,7 @@
         EXIT;
 
       IsHandled := FALSE;
-      OnBeforeVerifyInvoicedQty(ItemLedgerEntry,IsHandled);
+      OnBeforeVerifyInvoicedQty(ItemLedgerEntry,IsHandled,ValueEntry);
       IF IsHandled THEN
         EXIT;
 
@@ -5329,7 +5333,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertCorrValueEntry@111(VAR NewValueEntry@1000 : Record 5802;OldValueEntry@1001 : Record 5802;VAR ItemJournalLine@1002 : Record 83;Sign@1003 : Integer;CalledFromAdjustment@1004 : Boolean);
+    LOCAL PROCEDURE OnBeforeInsertCorrValueEntry@111(VAR NewValueEntry@1000 : Record 5802;OldValueEntry@1001 : Record 5802;VAR ItemJournalLine@1002 : Record 83;Sign@1003 : Integer;CalledFromAdjustment@1004 : Boolean;VAR ItemLedgerEntry@1005 : Record 32;VAR ValueEntryNo@1006 : Integer;VAR InventoryPostingToGL@1007 : Codeunit 5802);
     BEGIN
     END;
 
@@ -5504,12 +5508,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSetupSplitJnlLine@159(VAR ItemJnlLine2@1000 : Record 83;TrackingSpecExists@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeSetupSplitJnlLine@159(VAR ItemJnlLine2@1000 : Record 83;TrackingSpecExists@1001 : Boolean;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeVerifyInvoicedQty@184(ItemLedgerEntry@1000 : Record 32;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeVerifyInvoicedQty@184(ItemLedgerEntry@1000 : Record 32;VAR IsHandled@1001 : Boolean;ValueEntry@1002 : Record 5802);
     BEGIN
     END;
 
@@ -5539,6 +5543,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterMoveValEntryDimToValEntryDim@218(VAR ToValueEntry@1000 : Record 5802;FromValueEntry@1001 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostItem@215(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
@@ -5554,7 +5563,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateProdOrderLine@175(VAR ProdOrderLine@1000 : Record 5406;ReTrack@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterUndoQuantityPosting@216(VAR ItemLedgerEntry@1000 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateProdOrderLine@175(VAR ProdOrderLine@1000 : Record 5406;ReTrack@1001 : Boolean;VAR ItemJournalLine@1002 : Record 83);
     BEGIN
     END;
 

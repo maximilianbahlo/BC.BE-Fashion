@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Bank Account Card];
     SourceTable=Table270;
     PageType=Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice,Bankkonto,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Bankauszugsservice,Bankkonto,Navigieren;
                                 ENU=New,Process,Report,Bank Statement Service,Bank Account,Navigate];
     OnOpenPage=VAR
                  Contact@1001 : Record 5050;
@@ -39,28 +39,6 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 42      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -777,7 +755,7 @@
   {
     VAR
       Text001@1000 : TextConst 'DEU=Möglicherweise wird %1 in einem Auszug verwendet.\\Möchten Sie ''Saldo letzter Auszug'' ändern?;ENU=There may be a statement using the %1.\\Do you want to change Balance Last Statement?';
-      Text002@1001 : TextConst 'DEU=Storniert.;ENU=Canceled.';
+      Text002@1001 : TextConst 'DEU=Abgebrochen.;ENU=Canceled.';
       ContactActionVisible@1002 : Boolean INDATASET;
       Linked@1004 : Boolean;
       OnlineBankAccountLinkingErr@1003 : TextConst 'DEU=Das Bankkonto muss mit einem Onlinebankkonto verknüpft werden.\\Wählen Sie den Link zur Onlinebankkontoaktion.;ENU=You must link the bank account to an online bank account.\\Choose the Link to Online Bank Account action.';
@@ -801,16 +779,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

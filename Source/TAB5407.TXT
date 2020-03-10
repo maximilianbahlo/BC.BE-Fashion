@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.08.19;
-    Time=13:14:28;
-    Version List=NAVW114.03,FN8.02;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -228,7 +228,6 @@
     { 21  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=VAR
                                                                 ItemVariant@1000 : Record 5401;
-                                                                ProdOrderComponentFunction_LC@5079200 : Codeunit 5138726;
                                                               BEGIN
                                                                 IF Item."No." <> "Item No." THEN
                                                                   Item.GET("Item No.");
@@ -247,7 +246,6 @@
                                                                 UpdateUnitCost;
                                                                 VALIDATE("Expected Quantity");
                                                                 GetUpdateFromSKU;
-                                                                ProdOrderComponentFunction_LC.GetVariant_FN(Rec);  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -678,83 +676,6 @@
                                                               ENU=Pick Qty. (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=VAR
-                                                                ProdOrderComponentFunction_LC@5079200 : Codeunit 5138726;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF ("Item No."<>'') THEN BEGIN
-                                                                  ProdOrderComponentFunction_LC.GetItem_FN(Item,Rec);
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN PDM }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                                ProdOrderComponentFunction_LC@5079201 : Codeunit 5138726;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                ProdOrderComponentFunction_LC.GetVariant_FN(Rec);
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run];
-                                                   Description=FN PDM }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                ProdOrderComponentFunction_LC@5079200 : Codeunit 5138726;
-                                                              BEGIN
-                                                                ProdOrderComponentFunction_LC.GetVariant_FN(Rec);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN PDM }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ProdOrderComponentFunction_LC@5079200 : Codeunit 5138726;
-                                                              BEGIN
-                                                                ProdOrderComponentFunction_LC.GetVariant_FN(Rec);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour];
-                                                   Description=FN PDM BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ProdOrderComponentFunction_LC@5079200 : Codeunit 5138726;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  ProdOrderComponentFunction_LC.GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN PDM }
-    { 5138661;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN PDM;
-                                                   Editable=No }
     { 99000754;;Direct Unit Cost   ;Decimal       ;CaptionML=[DEU=EK-Preis;
                                                               ENU=Direct Unit Cost];
                                                    DecimalPlaces=2:5 }
@@ -864,9 +785,11 @@
     BEGIN
       ProdOrderLine.GET(Status,"Prod. Order No.","Prod. Order Line No.");
 
-      "Due Date" := ProdOrderLine."Starting Date";
-      "Due Time" := ProdOrderLine."Starting Time";
-      UpdateDatetime;
+      IF "Due Date" = 0D THEN BEGIN
+        "Due Date" := ProdOrderLine."Starting Date";
+        "Due Time" := ProdOrderLine."Starting Time";
+        UpdateDatetime;
+      END;
 
       ProdOrderRtngLine.RESET;
       ProdOrderRtngLine.SETRANGE(Status,Status);
@@ -903,6 +826,7 @@
       IF Item."Rounding Precision" = 0 THEN
         Item."Rounding Precision" := UOMMgt.QtyRndPrecision;
 
+      OnGetNeededQtyOnBeforeCalcBasedOn(Rec);
       IF CalcBasedOn = CalcBasedOn::"Actual Output" THEN BEGIN
         ProdOrderLine.GET(Status,"Prod. Order No.","Prod. Order Line No.");
 
@@ -947,6 +871,7 @@
         END;
         EXIT(ROUND(CompQtyBase / "Qty. per Unit of Measure",Item."Rounding Precision",'>'));
       END;
+      OnGetNeededQtyOnAfterCalcBasedOn(Rec);
       EXIT(ROUND("Remaining Quantity",Item."Rounding Precision"));
     END;
 
@@ -1117,6 +1042,8 @@
         "Due Date-Time" := CREATEDATETIME("Due Date","Due Time")
       ELSE
         "Due Date-Time" := 0DT;
+
+      OnAfterUpdateDateTime(Rec);
     END;
 
     LOCAL PROCEDURE GetGLSetup@11();
@@ -1169,11 +1096,14 @@
       ProdOrderLine@1001 : Record 5406;
       WMSManagement@1002 : Codeunit 7302;
     BEGIN
+      OnBeforeGetDefaultConsumptionBin(Rec,ProdOrderRtngLine,BinCode);
+
       ProdOrderLine.GET(Status,"Prod. Order No.","Prod. Order Line No.");
       IF "Location Code" = ProdOrderLine."Location Code" THEN
         IF FindFirstRtngLine(ProdOrderRtngLine,ProdOrderLine) THEN
           BinCode := GetBinCodeFromRtngLine(ProdOrderRtngLine);
 
+      OnGetDefaultConsumptionBinOnAfterGetBinCodeFromRtngLine(Rec,ProdOrderRtngLine,BinCode);
       IF BinCode <> '' THEN
         EXIT;
 
@@ -1234,6 +1164,7 @@
         "Flushing Method"::Backward:
           BinCode := Location."Open Shop Floor Bin Code";
       END;
+      OnAfterGetBinCodeFromLocation(Rec,Location,BinCode);
     END;
 
     LOCAL PROCEDURE UpdateBin@23(VAR ProdOrderComp@1000 : Record 5407;FieldNo@1001 : Integer;FieldCaption@1002 : Text[30]);
@@ -1478,6 +1409,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterGetBinCodeFromLocation@60(VAR ProdOrderComponent@1000 : Record 5407;Location@1002 : Record 14;VAR BinCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateUnitCost@28(VAR ProdOrderComp@1000 : Record 5407;GeneralLedgerSetup@1001 : Record 98);
     BEGIN
     END;
@@ -1489,6 +1425,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterRoundExpectedQuantity@41(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateDateTime@51(VAR ProdOrderComponent@1000 : Record 5407);
     BEGIN
     END;
 
@@ -1508,7 +1449,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetDefaultConsumptionBin@57(VAR ProdOrderComponent@1000 : Record 5407;VAR ProdOrderRoutingLine@1001 : Record 5409;VAR BinCode@1002 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnDeleteOnBeforeGetProdOrderLine@14(VAR ProdOrderComponent@1000 : Record 5407;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDefaultConsumptionBinOnAfterGetBinCodeFromRtngLine@58(VAR ProdOrderComponent@1000 : Record 5407;VAR ProdOrderRoutingLine@1001 : Record 5409;VAR BinCode@1003 : Code[20]);
     BEGIN
     END;
 
@@ -1523,12 +1474,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnGetNeededQtyOnAfterCalcBasedOn@54(VAR ProdOrderComponent@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetNeededQtyOnAfterLastOperationFound@46(VAR ProdOrderComponent@1000 : Record 5407;VAR ProdOrderRoutingLine@1001 : Record 5409);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnGetNeededQtyOnBeforeAddOutputQtyBase@48(VAR CapacityLedgerEntry@1000 : Record 5832;VAR OutputQtyBase@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetNeededQtyOnBeforeCalcBasedOn@55(VAR ProdOrderComponent@1000 : Record 5407);
     BEGIN
     END;
 
@@ -1558,15 +1519,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen in COD5138726 "Prod. Order Component Function" ausgelagert, Funktionsaufrufe angepasst:
-                                                      - GetVariant_FN
-                                                      - GetEANValues_FN
-                                                      - GetItem_FN
-    }
     END.
   }
 }

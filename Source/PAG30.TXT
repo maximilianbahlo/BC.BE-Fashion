@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table27;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderverkaufspreise und -rabatte,Genehmigen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Artikel,Historie,Sonderverkaufspreise und -rabatte,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Item,History,Special Sales Prices & Discounts,Approve,Request Approval];
     OnInit=BEGIN
              InitControls;
@@ -26,6 +26,9 @@
                  EnableControls;
                  SetNoFieldVisible;
                  IsSaaS := PermissionManager.SoftwareAsAService;
+                 DescriptionFieldVisible := TRUE;
+
+                 OnAfterOnOpenPage;
                END;
 
     OnNewRecord=BEGIN
@@ -130,6 +133,20 @@
                       RunPageView=SORTING(Item No.,Variant Code,Unit of Measure Code);
                       RunPageLink=Item No.=FIELD(No.);
                       Image=BarCode }
+      { 106     ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Comments;
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Item),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
       { 1901458458;2 ;Action    ;
                       Name=Attachments;
                       CaptionML=[DEU=Anhänge;
@@ -938,16 +955,6 @@
                                   Drop Shipment Filter=FIELD(Drop Shipment Filter),
                                   Variant Filter=FIELD(Variant Filter);
                       Image=Turnover }
-      { 106     ;2   ;Action    ;
-                      CaptionML=[DEU=Be&merkungen;
-                                 ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
-                                 ENU=View or add comments for the record.];
-                      ApplicationArea=#Comments;
-                      RunObject=Page 124;
-                      RunPageLink=Table Name=CONST(Item),
-                                  No.=FIELD(No.);
-                      Image=ViewComments }
       { 84      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Einkauf;
                                  ENU=&Purchases];
@@ -1315,6 +1322,7 @@
                            ENU=Specifies a description of the item.];
                 ApplicationArea=#All;
                 SourceExpr=Description;
+                Visible=DescriptionFieldVisible;
                 ShowMandatory=TRUE }
 
     { 20  ;2   ;Field     ;
@@ -2414,6 +2422,7 @@
       EnabledApprovalWorkflowsExist@1025 : Boolean;
       EventFilter@1026 : Text;
       NoFieldVisible@1016 : Boolean;
+      DescriptionFieldVisible@1037 : Boolean;
       NewMode@1029 : Boolean;
       CanRequestApprovalForFlow@1032 : Boolean;
       CanCancelApprovalForFlow@1034 : Boolean;
@@ -2629,6 +2638,11 @@
       DocumentNoVisibility@1000 : Codeunit 1400;
     BEGIN
       NoFieldVisible := DocumentNoVisibility.ItemNoIsVisible;
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnAfterOnOpenPage@10();
+    BEGIN
     END;
 
     [Integration]

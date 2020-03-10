@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -285,7 +285,7 @@
         IF (ProdOrderRtngLine."Flushing Method" <> ProdOrderRtngLine."Flushing Method"::Manual) OR
            (PresetOutputQuantity = PresetOutputQuantity::"Zero on All Operations") OR
            ((PresetOutputQuantity = PresetOutputQuantity::"Zero on Last Operation") AND
-            (ProdOrderRtngLine."Next Operation No." = '')) OR
+            IsLastOperation(ProdOrderRtngLine)) OR
            ((ProdOrderRtngLine."Prod. Order No." = '') AND
             (PresetOutputQuantity <> PresetOutputQuantity::"Expected Quantity")) OR
            (ProdOrderRtngLine."Routing Status" = ProdOrderRtngLine."Routing Status"::Finished)
@@ -327,7 +327,7 @@
         ItemJnlLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         ItemJnlLine.VALIDATE("Setup Time",0);
         ItemJnlLine.VALIDATE("Run Time",0);
-        IF ("Location Code" <> '') AND (ProdOrderRtngLine."Next Operation No." = '') THEN
+        IF ("Location Code" <> '') AND IsLastOperation(ProdOrderRtngLine) THEN
           ItemJnlLine.CheckWhse("Location Code",QtyToPost);
         IF ItemJnlLine.SubcontractingWorkCenterUsed THEN
           ItemJnlLine.VALIDATE("Output Quantity",0)
@@ -345,11 +345,28 @@
         ItemJnlLine.INSERT;
         OnAfterInsertOutputJnlLine(ItemJnlLine);
 
-        IF ProdOrderRtngLine."Next Operation No." = '' THEN // Last or no Routing Line
+        IF IsLastOperation(ProdOrderRtngLine) THEN
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
       END;
 
       NextLineNo += 10000;
+
+      RecursiveInsertOutputJnlLine(ProdOrderRtngLine,ProdOrderLine);
+    END;
+
+    LOCAL PROCEDURE RecursiveInsertOutputJnlLine@27(ProdOrderRoutingLine@1003 : Record 5409;ProdOrderLine@1002 : Record 5406);
+    VAR
+      AdditionalProdOrderLine@1001 : Record 5406;
+      DoRecursion@1000 : Boolean;
+    BEGIN
+      DoRecursion := FALSE;
+      OnBeforeRecursiveInsertOutputJnlLine(ProdOrderRoutingLine,ProdOrderLine,DoRecursion,AdditionalProdOrderLine);
+      IF DoRecursion AND AdditionalProdOrderLine.HASFILTER THEN
+        IF AdditionalProdOrderLine.FINDSET THEN BEGIN
+          REPEAT
+            InsertOutputJnlLine(ProdOrderRoutingLine,AdditionalProdOrderLine);
+          UNTIL AdditionalProdOrderLine.NEXT = 0;
+        END;
     END;
 
     [External]
@@ -359,6 +376,12 @@
       PostingDate := WORKDATE;
       CalcBasedOn := CalcBasedOn::"Expected Output";
       PresetOutputQuantity := MfgSetup."Preset Output Quantity";
+    END;
+
+    LOCAL PROCEDURE IsLastOperation@24(ProdOrderRoutingLine@1000 : Record 5409) Result : Boolean;
+    BEGIN
+      Result := ProdOrderRoutingLine."Next Operation No." = '';
+      OnAfterIsLastOperation(ProdOrderRoutingLine,Result);
     END;
 
     [External]
@@ -501,6 +524,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterIsLastOperation@25(ProdOrderRoutingLine@1000 : Record 5409;VAR IsLastOperation@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSetTemplateAndBatchName@18(VAR ItemJournalTemplate@1001 : Record 82;VAR User@1000 : Text);
     BEGIN
     END;
@@ -517,6 +545,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteAllItemJnlLine@13(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRecursiveInsertOutputJnlLine@26(ProdOrderRoutingLine@1000 : Record 5409;ProdOrderLine@1001 : Record 5406;VAR DoRecursion@1002 : Boolean;VAR AdditionalProdOrderLine@1003 : Record 5406);
     BEGIN
     END;
 

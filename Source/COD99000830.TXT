@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -337,6 +337,8 @@
               QtyToInvoiceThisLine := NewReservEntry."Quantity (Base)";
           END;
         END;
+
+      OnTransferReservEntryOnNewItemTracking(NewReservEntry,InsertReservEntry,TransferQty);
 
       IF InsertReservEntry."Item Ledger Entry No." <> 0 THEN BEGIN
         NewReservEntry."Item Ledger Entry No." := InsertReservEntry."Item Ledger Entry No.";
@@ -961,6 +963,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnTransferReservEntryOnBeforeUpdateItemTracking@35(VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferReservEntryOnNewItemTracking@41(VAR NewReservEntry@1000 : Record 337;VAR InsertReservEntry@1001 : Record 337;TransferQty@1002 : Decimal);
     BEGIN
     END;
 

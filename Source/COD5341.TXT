@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -392,8 +392,11 @@
       CRMInvoice@1000 : Record 5355;
       SalesInvoiceHeader@1005 : Record 112;
       SalesInvoiceLine@1016 : Record 113;
+      CRMConnectionSetup@1019 : Record 5330;
       CRMIntegrationTableSynch@1017 : Codeunit 5340;
+      DocumentTotals@1020 : Codeunit 57;
       SourceLinesRecordRef@1018 : RecordRef;
+      TaxAmount@1021 : Decimal;
     BEGIN
       SourceRecordRef.SETTABLE(SalesInvoiceHeader);
       DestinationRecordRef.SETTABLE(CRMInvoice);
@@ -407,10 +410,20 @@
         CRMInvoice.TotalLineItemDiscountAmount := SalesInvoiceLine."Line Discount Amount";
       END;
 
-      CRMInvoice.FreightAmount := 0;
-      CRMInvoice.DiscountPercentage := 0;
-      CRMInvoice.TotalTax := CRMInvoice.TotalAmount - CRMInvoice.TotalAmountLessFreight;
-      CRMInvoice.TotalDiscountAmount := CRMInvoice.DiscountAmount + CRMInvoice.TotalLineItemDiscountAmount;
+      CRMConnectionSetup.GET;
+
+      IF CRMConnectionSetup."Is S.Order Integration Enabled" THEN BEGIN
+        DocumentTotals.CalculatePostedSalesInvoiceTotals(SalesInvoiceHeader,TaxAmount,SalesInvoiceLine);
+        CRMInvoice.TotalAmount := SalesInvoiceHeader."Amount Including VAT";
+        CRMInvoice.TotalTax := TaxAmount;
+        CRMInvoice.TotalDiscountAmount := SalesInvoiceHeader."Invoice Discount Amount"
+      END ELSE BEGIN
+        CRMInvoice.FreightAmount := 0;
+        CRMInvoice.DiscountPercentage := 0;
+        CRMInvoice.TotalTax := CRMInvoice.TotalAmount - CRMInvoice.TotalAmountLessFreight;
+        CRMInvoice.TotalDiscountAmount := CRMInvoice.DiscountAmount + CRMInvoice.TotalLineItemDiscountAmount;
+      END;
+
       CRMInvoice.MODIFY;
       CRMSynchHelper.UpdateCRMInvoiceStatus(CRMInvoice,SalesInvoiceHeader);
 

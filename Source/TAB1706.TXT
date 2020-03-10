@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -298,6 +298,7 @@
         "Dimension Set ID" := InvoicePostBuffer."Dimension Set ID";
         "Global Dimension 1 Code" := InvoicePostBuffer."Global Dimension 1 Code";
         "Global Dimension 2 Code" := InvoicePostBuffer."Global Dimension 2 Code";
+        OnBeforeDeferralPostBufferInsert(Rec,DeferralPostBuffer,InvoicePostBuffer);
         INSERT;
       END;
     END;
@@ -319,6 +320,11 @@
       IF DeferralPostingBuffer.FINDLAST THEN
         EXIT(DeferralPostingBuffer."Entry No.");
       EXIT(0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeferralPostBufferInsert@10(VAR ToDeferralPostingBuffer@1000 : Record 1706;FromDeferralPostingBuffer@1001 : Record 1706;InvoicePostBuffer@1002 : Record 49);
+    BEGIN
     END;
 
     BEGIN

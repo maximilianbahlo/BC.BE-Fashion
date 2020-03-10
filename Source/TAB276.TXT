@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -102,6 +102,8 @@
             PAGE.RUN(0,CheckLedgEntry);
           END;
       END;
+
+      OnAfterDisplayApplication(Rec);
     END;
 
     [External]
@@ -116,6 +118,11 @@
         EXIT(BankAcc."Currency Code");
 
       EXIT('');
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDisplayApplication@3(VAR BankAccountStatementLine@1000 : Record 276);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -207,27 +207,33 @@
     END;
 
     [External]
-    PROCEDURE VATAmountText@3() : Text[30];
+    PROCEDURE VATAmountText@3() Result : Text[30];
     VAR
       TempVATAmountLine@1003 : TEMPORARY Record 290;
       FullCount@1000 : Integer;
+      VATPercentage@1001 : Decimal;
     BEGIN
+      VATPercentage := 0;
       FullCount := COUNT;
       IF FullCount = 1 THEN BEGIN
         FINDFIRST;
         IF "VAT %" <> 0 THEN
-          EXIT(STRSUBSTNO(Text000,"VAT %"));
-      END;
-      IF FullCount > 1 THEN BEGIN
-        TempVATAmountLine.COPY(Rec,TRUE);
-        TempVATAmountLine.FINDFIRST;
-        IF TempVATAmountLine."VAT %" <> 0 THEN BEGIN
-          TempVATAmountLine.SETRANGE("VAT %",TempVATAmountLine."VAT %");
-          IF TempVATAmountLine.COUNT = FullCount THEN
-            EXIT(STRSUBSTNO(Text000,TempVATAmountLine."VAT %"));
+          VATPercentage := "VAT %";
+      END ELSE
+        IF FullCount > 1 THEN BEGIN
+          TempVATAmountLine.COPY(Rec,TRUE);
+          TempVATAmountLine.FINDFIRST;
+          IF TempVATAmountLine."VAT %" <> 0 THEN BEGIN
+            TempVATAmountLine.SETRANGE("VAT %",TempVATAmountLine."VAT %");
+            IF TempVATAmountLine.COUNT = FullCount THEN
+              VATPercentage := TempVATAmountLine."VAT %";
+          END;
         END;
-      END;
-      EXIT(Text001);
+      IF VATPercentage = 0 THEN
+        Result := Text001
+      ELSE
+        Result := STRSUBSTNO(Text000,VATPercentage);
+      OnAfterVATAmountText(VATPercentage,FullCount,Result);
     END;
 
     [External]
@@ -799,6 +805,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSalesTaxCalculateReverseCalculateTax@39(VAR VATAmountLine@1000 : Record 290;Currency@1001 : Record 4);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterVATAmountText@40(VATPercentage@1000 : Decimal;FullCount@1001 : Integer;VAR Result@1002 : Text[30]);
     BEGIN
     END;
 

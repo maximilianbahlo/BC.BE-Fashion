@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
           SalesLine."Document Type"::"Credit Memo":
             ExtTextHeader.SETRANGE("Sales Credit Memo",TRUE);
         END;
-        OnSalesCheckIfAnyExtTextAutoText(ExtTextHeader,SalesHeader,SalesLine);
+        OnSalesCheckIfAnyExtTextAutoText(ExtTextHeader,SalesHeader,SalesLine,Unconditionally);
         EXIT(ReadLines(ExtTextHeader,SalesHeader."Document Date",SalesHeader."Language Code"));
       END;
     END;
@@ -111,7 +111,7 @@
         ExtTextHeader.SETRANGE("Table Name",ReminderLine.Type);
         ExtTextHeader.SETRANGE("No.",ReminderLine."No.");
         ExtTextHeader.SETRANGE(Reminder,TRUE);
-        OnReminderCheckIfAnyExtTextAutoText(ExtTextHeader,ReminderHeader,ReminderLine);
+        OnReminderCheckIfAnyExtTextAutoText(ExtTextHeader,ReminderHeader,ReminderLine,Unconditionally);
         EXIT(ReadLines(ExtTextHeader,ReminderHeader."Document Date",ReminderHeader."Language Code"));
       END;
     END;
@@ -143,7 +143,7 @@
         ExtTextHeader.SETRANGE("Table Name",FinChrgMemoLine.Type);
         ExtTextHeader.SETRANGE("No.",FinChrgMemoLine."No.");
         ExtTextHeader.SETRANGE("Finance Charge Memo",TRUE);
-        OnFinChrgMemoCheckIfAnyExtTextAutoText(ExtTextHeader,FinChrgMemoHeader,FinChrgMemoLine);
+        OnFinChrgMemoCheckIfAnyExtTextAutoText(ExtTextHeader,FinChrgMemoHeader,FinChrgMemoLine,Unconditionally);
         EXIT(ReadLines(ExtTextHeader,FinChrgMemoHeader."Document Date",FinChrgMemoHeader."Language Code"));
       END;
     END;
@@ -197,7 +197,7 @@
           PurchLine."Document Type"::"Credit Memo":
             ExtTextHeader.SETRANGE("Purchase Credit Memo",TRUE);
         END;
-        OnPurchCheckIfAnyExtTextAutoText(ExtTextHeader,PurchHeader,PurchLine);
+        OnPurchCheckIfAnyExtTextAutoText(ExtTextHeader,PurchHeader,PurchLine,Unconditionally);
         EXIT(ReadLines(ExtTextHeader,PurchHeader."Document Date",PurchHeader."Language Code"));
       END;
     END;
@@ -249,7 +249,12 @@
     PROCEDURE InsertSalesExtTextRetLast@34(VAR SalesLine@1000 : Record 37;VAR LastInsertedSalesLine@1002 : Record 37);
     VAR
       ToSalesLine@1001 : Record 37;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeInsertSalesExtText(SalesLine,TempExtTextLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ToSalesLine.RESET;
       ToSalesLine.SETRANGE("Document Type",SalesLine."Document Type");
       ToSalesLine.SETRANGE("Document No.",SalesLine."Document No.");
@@ -288,7 +293,12 @@
     PROCEDURE InsertReminderExtText@13(VAR ReminderLine@1000 : Record 296);
     VAR
       ToReminderLine@1001 : Record 296;
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeInsertReminderExtText(ReminderLine,TempExtTextLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ToReminderLine.RESET;
       ToReminderLine.SETRANGE("Reminder No.",ReminderLine."Reminder No.");
       ToReminderLine := ReminderLine;
@@ -325,7 +335,12 @@
     PROCEDURE InsertFinChrgMemoExtText@16(VAR FinChrgMemoLine@1000 : Record 303);
     VAR
       ToFinChrgMemoLine@1001 : Record 303;
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeInsertFinChrgMemoExtText(FinChrgMemoLine,TempExtTextLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ToFinChrgMemoLine.RESET;
       ToFinChrgMemoLine.SETRANGE("Finance Charge Memo No.",FinChrgMemoLine."Finance Charge Memo No.");
       ToFinChrgMemoLine := FinChrgMemoLine;
@@ -368,7 +383,12 @@
     PROCEDURE InsertPurchExtTextRetLast@35(VAR PurchLine@1000 : Record 39;VAR LastInsertedPurchLine@1002 : Record 39);
     VAR
       ToPurchLine@1001 : Record 39;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeInsertPurchExtText(PurchLine,TempExtTextLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ToPurchLine.RESET;
       ToPurchLine.SETRANGE("Document Type",PurchLine."Document Type");
       ToPurchLine.SETRANGE("Document No.",PurchLine."Document No.");
@@ -473,7 +493,7 @@
       EXIT(MakeUpdateRequired);
     END;
 
-    LOCAL PROCEDURE ReadLines@10(VAR ExtTextHeader@1000 : Record 279;DocDate@1001 : Date;LanguageCode@1002 : Code[10]) Result : Boolean;
+    PROCEDURE ReadLines@10(VAR ExtTextHeader@1000 : Record 279;DocDate@1001 : Date;LanguageCode@1002 : Code[10]) Result : Boolean;
     VAR
       ExtTextLine@1003 : Record 280;
       IsHandled@1004 : Boolean;
@@ -597,7 +617,7 @@
             ExtTextHeader.SETRANGE("Service Credit Memo",TRUE);
         END;
         ServHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
-        OnServCheckIfAnyExtTextAutoText(ExtTextHeader,ServHeader,ServiceLine);
+        OnServCheckIfAnyExtTextAutoText(ExtTextHeader,ServHeader,ServiceLine,Unconditionally);
         EXIT(ReadLines(ExtTextHeader,ServHeader."Order Date",ServHeader."Language Code"));
       END;
     END;
@@ -619,10 +639,21 @@
     END;
 
     [External]
+    PROCEDURE GetTempExtTextLine@41(VAR ToTempExtendedTextLine@1000 : TEMPORARY Record 280);
+    BEGIN
+      ToTempExtendedTextLine.COPY(TempExtTextLine,TRUE);
+    END;
+
+    [External]
     PROCEDURE InsertServExtText@18(VAR ServiceLine@1000 : Record 5902);
     VAR
       ToServiceLine@1001 : Record 5902;
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeInsertServExtText(ServiceLine,TempExtTextLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ToServiceLine.RESET;
       ToServiceLine.SETRANGE("Document Type",ServiceLine."Document Type");
       ToServiceLine.SETRANGE("Document No.",ServiceLine."Document No.");
@@ -699,7 +730,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnFinChrgMemoCheckIfAnyExtTextAutoText@24(VAR ExtendedTextHeader@1000 : Record 279;VAR FinanceChargeMemoHeader@1001 : Record 302;VAR FinanceChargeMemoLine@1002 : Record 303);
+    LOCAL PROCEDURE OnFinChrgMemoCheckIfAnyExtTextAutoText@24(VAR ExtendedTextHeader@1000 : Record 279;VAR FinanceChargeMemoHeader@1001 : Record 302;VAR FinanceChargeMemoLine@1002 : Record 303;Unconditionally@1003 : Boolean);
     BEGIN
     END;
 
@@ -714,22 +745,47 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPurchCheckIfAnyExtTextAutoText@27(VAR ExtendedTextHeader@1000 : Record 279;VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1002 : Record 39);
+    LOCAL PROCEDURE OnPurchCheckIfAnyExtTextAutoText@27(VAR ExtendedTextHeader@1000 : Record 279;VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1002 : Record 39;Unconditionally@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnReminderCheckIfAnyExtTextAutoText@26(VAR ExtendedTextHeader@1000 : Record 279;VAR ReminderHeader@1001 : Record 295;VAR ReminderLine@1002 : Record 296);
+    LOCAL PROCEDURE OnReminderCheckIfAnyExtTextAutoText@26(VAR ExtendedTextHeader@1000 : Record 279;VAR ReminderHeader@1001 : Record 295;VAR ReminderLine@1002 : Record 296;Unconditionally@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSalesCheckIfAnyExtTextAutoText@25(VAR ExtendedTextHeader@1000 : Record 279;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37);
+    LOCAL PROCEDURE OnSalesCheckIfAnyExtTextAutoText@25(VAR ExtendedTextHeader@1000 : Record 279;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;Unconditionally@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnServCheckIfAnyExtTextAutoText@28(VAR ExtendedTextHeader@1000 : Record 279;VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1002 : Record 5902);
+    LOCAL PROCEDURE OnServCheckIfAnyExtTextAutoText@28(VAR ExtendedTextHeader@1000 : Record 279;VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1002 : Record 5902;Unconditionally@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSalesExtText@36(VAR SalesLine@1000 : Record 37;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertReminderExtText@37(VAR ReminderLine@1000 : Record 296;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFinChrgMemoExtText@38(VAR FinChrgMemoLine@1002 : Record 303;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchExtText@39(VAR PurchLine@1000 : Record 39;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertServExtText@40(VAR ServiceLine@1000 : Record 5902;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

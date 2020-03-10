@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -267,6 +267,7 @@
         "FA Reclassification Entry" := TRUE;
         FAJnlNextLineNo := FAJnlNextLineNo + 10000;
         "Line No." := FAJnlNextLineNo;
+        OnBeforeFAJnlLineInsert(FAJnlLine,FAReclassJnlLine,Sign);
         INSERT(TRUE);
       END;
     END;
@@ -308,7 +309,7 @@
         "FA Reclassification Entry" := TRUE;
         GenJnlNextLineNo := GenJnlNextLineNo + 10000;
         "Line No." := GenJnlNextLineNo;
-        OnBeforeGenJnlLineInsert(GenJnlLine,FAReclassJnlLine);
+        OnBeforeGenJnlLineInsert(GenJnlLine,FAReclassJnlLine,Sign);
         INSERT(TRUE);
         IF BalAccount THEN BEGIN
           FAInsertGLAcc.GetBalAcc(GenJnlLine);
@@ -422,7 +423,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@6(VAR GenJournalLine@1000 : Record 81;VAR FAReclassJournalLine@1001 : Record 5624);
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@6(VAR GenJournalLine@1000 : Record 81;VAR FAReclassJournalLine@1001 : Record 5624;Sign@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFAJnlLineInsert@10(VAR FAJournalLine@1000 : Record 5621;VAR FAReclassJournalLine@1001 : Record 5624;Sign@1002 : Integer);
     BEGIN
     END;
 

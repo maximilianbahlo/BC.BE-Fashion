@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -630,6 +630,8 @@
 
       InsertProspectReservEntryFromItemEntryRelationAndSourceData(
         ItemEntryRelation,ToSalesInvLine."Document Type",ToSalesInvLine."Document No.",ToSalesInvLine."Line No.");
+
+      OnAfterCopyHandledItemTrkgToInvLine(FromSalesLine,ToSalesInvLine);
     END;
 
     [External]
@@ -3115,6 +3117,11 @@
           UNTIL TempTrackingSpecNotInvoiced.NEXT = 0;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyHandledItemTrkgToInvLine@141(FromSalesLine@1000 : Record 37;VAR ToSalesLine@1001 : Record 37);
+    BEGIN
     END;
 
     [Integration]

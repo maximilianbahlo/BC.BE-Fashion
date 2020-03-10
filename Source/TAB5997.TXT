@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -72,7 +72,8 @@
                                                                       BEGIN
                                                                         Item.GET("No.");
                                                                         Item.TESTFIELD(Blocked,FALSE);
-                                                                        Item.TESTFIELD("Inventory Posting Group");
+                                                                        IF Item.Type = Item.Type::Inventory THEN
+                                                                          Item.TESTFIELD("Inventory Posting Group");
                                                                         Item.TESTFIELD("Gen. Prod. Posting Group");
                                                                         Description := Item.Description;
                                                                         "Unit of Measure Code" := Item."Sales Unit of Measure";

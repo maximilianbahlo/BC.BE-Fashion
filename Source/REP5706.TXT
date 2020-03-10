@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -44,6 +44,8 @@
                                   SETFILTER("Variant Filter",VariantFilter);
 
                                   Location.SETFILTER(Code,GETFILTER("Location Filter"));
+
+                                  OnItemOnAfterGetRecordOnAfterSetLocationFilter(Location,Item);
 
                                   IF ReplacePreviousSKUs THEN BEGIN
                                     StockkeepingUnit.RESET;
@@ -224,6 +226,11 @@
       StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
       OnBeforeStockkeepingUnitInsert(StockkeepingUnit,Item2);
       StockkeepingUnit.INSERT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnItemOnAfterGetRecordOnAfterSetLocationFilter@4(VAR Location@1001 : Record 14;VAR Item@1000 : Record 27);
+    BEGIN
     END;
 
     BEGIN

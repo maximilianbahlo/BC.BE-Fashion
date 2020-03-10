@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=14:28:31;
-    Version List=NAVW114.01,FN14.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
             Code;
             Rec := PhysInvtOrderHeader;
 
-            OnAfterOnRun(Rec,PstdPhysInvtOrderHdr); // beterna SKe 09.08.2019 NAVW114.04 Event
+            OnAfterOnRun(Rec,PstdPhysInvtOrderHdr);
           END;
 
   }
@@ -70,8 +70,6 @@
       SourceCodeSetup@1000 : Record 242;
       InventorySetup@1001 : Record 313;
       PhysInvtCountMgt@1002 : Codeunit 7380;
-      PstPhysInvOrderLine_LT@5079200 : Record 5880;
-      PhysInventoryManagement_LT@5079201 : Record 5407531;
     BEGIN
       WITH PhysInvtOrderHeader DO BEGIN
         TESTFIELD(Status,Status::Finished);
@@ -97,7 +95,7 @@
 
         IF ModifyHeader THEN BEGIN
           MODIFY;
-          // COMMIT;  // Fashion BEDAV CLI 12.10.15
+          COMMIT;
         END;
 
         CheckDim;
@@ -278,16 +276,8 @@
           "Entry Type" := "Entry Type"::"Positive Adjmt."
         ELSE
           "Entry Type" := "Entry Type"::"Negative Adjmt.";
-        // Fashion...
-        // statt:
-        // "Item No." := PhysInvtOrderLine."Item No.";
-        // "Variant Code":= PhysInvtOrderLine."Variant Code";
-        VALIDATE("Item No.",PhysInvtOrderLine."Item No.");
-        VALIDATE("Variant Code",PhysInvtOrderLine."Variant Code");
-
-        "Gross Sales Price (LCY)" := PhysInvtOrderLine."Gross Sales Price (LCY)";
-        "Valuation Price" := "Gross Sales Price (LCY)";
-        // ...Fashion
+        "Item No." := PhysInvtOrderLine."Item No.";
+        "Variant Code" := PhysInvtOrderLine."Variant Code";
         Description := PhysInvtOrderLine.Description;
         "Item Category Code" := PhysInvtOrderLine."Item Category Code";
         "Location Code" := PhysInvtOrderLine."Location Code";
@@ -318,8 +308,9 @@
         VALIDATE("Unit Cost",PhysInvtOrderLine."Unit Cost");
         "Phys Invt Counting Period Code" := PhysInvtOrderLine."Phys Invt Counting Period Code";
         "Phys Invt Counting Period Type" := PhysInvtOrderLine."Phys Invt Counting Period Type";
-        "Retail Consigment Type" := PhysInvtOrderLine."Retail Consigment Type";  // Fashion BEDAV CZ 12.02.16
         PhysInvtTrackingMgt.TransferResEntryToItemJnlLine(PhysInvtOrderLine,ItemJnlLine,Qty,Positive);
+
+        OnBeforeItemJnlPostLine(ItemJnlLine,PhysInvtOrderLine);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
       END;
     END;
@@ -523,7 +514,11 @@
     [Integration]
     LOCAL PROCEDURE OnAfterOnRun@5(VAR PhysInvtOrderHeader@1000 : Record 5875;VAR PstdPhysInvtOrderHdr@1001 : Record 5879);
     BEGIN
-      // beterna SKe 09.08.2019 NAVW114.04 Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeItemJnlPostLine@4(VAR ItemJournalLine@1000 : Record 83;PhysInvtOrderLine@1001 : Record 5876);
+    BEGIN
     END;
 
     [Integration]
@@ -532,17 +527,6 @@
     END;
 
     BEGIN
-    {
-      Fashion INV,KONSI
-
-      BEDAV SF 22.04.15 auf geb. Inventurterminverwaltung auch den geb. Inv.Auftrag schreiben
-      BEDAV CLI 12.10.15 Ticket #553 -> Commit auskommentiert
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV TK 18.04.2016 Ticket 574
-      beterna CLI 25.10.2018 - Ticket #574: Code von TK 18.04.16 ein-/auskommentiert
-      beterna SKe 08.04.2019 - KONSI entfernt (EPIC #12679).
-      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (COD5005359) ⁿbernommen
-    }
     END.
   }
 }

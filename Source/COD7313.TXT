@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -313,6 +313,7 @@
             WhseActivLine."Zone Code" := '';
           END
         END;
+        OnCreateNewWhseActivityOnAfterAssignBinZone(WhseActivLine);
         IF WhseActivLine."Bin Code" <> '' THEN BEGIN
           WhseActivLine."Special Equipment Code" :=
             GetSpecEquipmentCode(WhseActivLine."Bin Code");
@@ -558,6 +559,7 @@
         NewBinContent."Qty. per Unit of Measure" := PutAwayItemUOM."Qty. per Unit of Measure";
         NewBinContent."Bin Ranking" := Bin."Bin Ranking";
         NewBinContent."Cross-Dock Bin" := Bin."Cross-Dock Bin";
+        OnCreateBinContentOnBeforeNewBinContentInsert(NewBinContent,PostedWhseRcptLine);
         NewBinContent.INSERT;
       END;
     END;
@@ -994,6 +996,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCodeOnAfterCreateNewWhseActivity@44(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateBinContentOnBeforeNewBinContentInsert@46(VAR BinContent@1000 : Record 7302;PostedWhseReceiptLine@1001 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateNewWhseActivityOnAfterAssignBinZone@52(VAR WhseActivLine@1000 : Record 5767);
     BEGIN
     END;
 

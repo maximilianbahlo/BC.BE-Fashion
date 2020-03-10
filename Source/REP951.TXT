@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -82,6 +82,7 @@
                                           ResJnlLine.VALIDATE(Quantity,QtyToPost);
                                           ResJnlLine."Source Code" := ResJnlTemplate."Source Code";
                                           ResJnlLine."Reason Code" := ResJnlBatch."Reason Code";
+                                          OnBeforeResJnlLineInsert(ResJnlLine,TimeSheetHeader,TempTimeSheetLine,TimeSheetDetail,ResJnlTemplate,ResJnlBatch);
                                           ResJnlLine.INSERT;
                                         END;
                                       UNTIL TimeSheetDetail.NEXT = 0;
@@ -173,6 +174,11 @@
               TempTimeSheetLine.INSERT;
             UNTIL TimeSheetLine.NEXT = 0;
         UNTIL TimeSheetHeader.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeResJnlLineInsert@4(VAR ResJournalLine@1000 : Record 207;TimeSheetHeader@1001 : Record 950;TimeSheetLine@1002 : Record 951;TimeSheetDetail@1003 : Record 952;ResJournalTemplate@1004 : Record 206;ResJournalBatch@1005 : Record 236);
+    BEGIN
     END;
 
     BEGIN

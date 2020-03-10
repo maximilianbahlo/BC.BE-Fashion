@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.07.19;
-    Time=14:38:32;
-    Version List=NAVW114.03,FN9.02;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -155,7 +155,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  SourceType_G := SourceType_G::"Sales Header";  // Fashion
                                   VerifyItemNotBlocked("No.");
                                   IF "Location Code" = "Warehouse Request"."Location Code" THEN
                                     CASE RequestType OF
@@ -165,17 +164,6 @@
                                             "Sales Line","Warehouse Request",WhseReceiptHeader,WhseHeaderCreated,OneHeaderCreated);
                                           IF NOT OneHeaderCreated AND NOT WhseHeaderCreated THEN
                                             CreateReceiptHeader;
-
-                                          // Fashion...
-                                          IF CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader) THEN
-                                            WhseReceiptHeader.TESTFIELD("Source Type",DATABASE::"Sales Line")
-                                          ELSE BEGIN
-                                            WhseReceiptHeader."Source Type" := DATABASE::"Sales Line";
-                                            AddWhsReceiptHeaderFields_FN;  // BEDAV LT 16.03.16
-                                            WhseReceiptHeader.MODIFY;
-                                          END;
-                                          // ...Fashion
-
                                           IF NOT WhseActivityCreate.SalesLine2ReceiptLine(WhseReceiptHeader,"Sales Line") THEN
                                             ErrorOccured := TRUE;
                                           LineCreated := TRUE;
@@ -193,15 +181,6 @@
                                             "Sales Line","Warehouse Request",WhseShptHeader,WhseHeaderCreated,OneHeaderCreated);
                                           IF NOT OneHeaderCreated AND NOT WhseHeaderCreated THEN
                                             CreateShptHeader;
-
-                                         // Fashion...
-                                         IF OneHeaderCreated AND ("Warehouse Request"."Destination No." <> '') THEN BEGIN
-                                           WhseShptHeader."Destination Type" := "Warehouse Request"."Destination Type";
-                                           WhseShptHeader."Destination No." := "Warehouse Request"."Destination No.";
-                                           WhseShptHeader.MODIFY;
-                                         END;
-                                         // ...Fashion
-
                                           IF NOT WhseActivityCreate.FromSalesLine2ShptLine(WhseShptHeader,"Sales Line") THEN
                                             ErrorOccured := TRUE;
                                           LineCreated := TRUE;
@@ -214,15 +193,6 @@
                                   UpdateReceiptHeaderStatus;
                                   CheckFillQtyToHandle;
                                 END;
-
-                                // Fashion...
-                                CASE RequestType OF
-                                  RequestType::Ship :
-                                    WhseShptHeader.SortWhseDoc();
-                                  RequestType::Receive :
-                                    WhseReceiptHeader.SortWhseDoc();
-                                END;
-                                // ...Fashion
 
                                 OnAfterProcessDocumentLine(WhseShptHeader,"Warehouse Request",LineCreated);
                               END;
@@ -261,7 +231,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  SourceType_G := SourceType_G::"Purchase Header";  // Fashion
                                   VerifyItemNotBlocked("No.");
                                   IF "Location Code" = "Warehouse Request"."Location Code" THEN
                                     CASE RequestType OF
@@ -269,17 +238,6 @@
                                         IF WhseActivityCreate.CheckIfPurchLine2ReceiptLine("Purchase Line") THEN BEGIN
                                           IF NOT OneHeaderCreated AND NOT WhseHeaderCreated THEN
                                             CreateReceiptHeader;
-
-                                          // Fashion...
-                                          IF CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader) THEN
-                                            WhseReceiptHeader.TESTFIELD("Source Type",DATABASE::"Purchase Line")
-                                          ELSE BEGIN
-                                            WhseReceiptHeader."Source Type" := DATABASE::"Purchase Line";
-                                            AddWhsReceiptHeaderFields_FN;  // BEDAV LT 16.03.16
-                                            WhseReceiptHeader.MODIFY;
-                                          END;
-                                          // ...Fashion
-
                                           IF NOT WhseActivityCreate.PurchLine2ReceiptLine(WhseReceiptHeader,"Purchase Line") THEN
                                             ErrorOccured := TRUE;
                                           LineCreated := TRUE;
@@ -300,15 +258,6 @@
                                   UpdateReceiptHeaderStatus;
                                   CheckFillQtyToHandle;
                                 END;
-
-                                // Fashion...
-                                CASE RequestType OF
-                                  RequestType::Ship :
-                                    WhseShptHeader.SortWhseDoc();
-                                  RequestType::Receive :
-                                    WhseReceiptHeader.SortWhseDoc();
-                                END;
-                                // ...Fashion
 
                                 OnAfterProcessDocumentLine(WhseShptHeader,"Warehouse Request",LineCreated);
                               END;
@@ -354,7 +303,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  SourceType_G := SourceType_G::"Transfer Header";  // Fashion
                                   CASE RequestType OF
                                     RequestType::Receive:
                                       IF WhseActivityCreate.CheckIfTransLine2ReceiptLine("Transfer Line") THEN BEGIN
@@ -362,17 +310,6 @@
                                           "Transfer Line","Warehouse Request",WhseReceiptHeader,WhseHeaderCreated,OneHeaderCreated);
                                         IF NOT OneHeaderCreated AND NOT WhseHeaderCreated THEN
                                           CreateReceiptHeader;
-
-                                        // Fashion...
-                                        IF CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader) THEN
-                                          WhseReceiptHeader.TESTFIELD("Source Type",DATABASE::"Transfer Line")
-                                        ELSE BEGIN
-                                          WhseReceiptHeader."Source Type" := DATABASE::"Transfer Line";
-                                          AddWhsReceiptHeaderFields_FN;  // BEDAV LT 16.03.16
-                                          WhseReceiptHeader.MODIFY;
-                                        END;
-                                        // ...Fashion
-
                                         IF NOT WhseActivityCreate.TransLine2ReceiptLine(WhseReceiptHeader,"Transfer Line") THEN
                                           ErrorOccured := TRUE;
                                         LineCreated := TRUE;
@@ -395,15 +332,6 @@
                                   UpdateReceiptHeaderStatus;
                                   CheckFillQtyToHandle;
                                 END;
-
-                                // Fashion...
-                                CASE RequestType OF
-                                  RequestType::Ship :
-                                    WhseShptHeader.SortWhseDoc();
-                                  RequestType::Receive :
-                                    WhseReceiptHeader.SortWhseDoc();
-                                END;
-                                // ...Fashion
 
                                 OnAfterProcessDocumentLine(WhseShptHeader,"Warehouse Request",LineCreated);
                               END;
@@ -464,48 +392,6 @@
                DataItemLink=Document Type=FIELD(Document Type),
                             Document No.=FIELD(No.) }
 
-    { 5079200;1;DataItem;                    ;
-               DataItemTable=Table5079418;
-               OnPreDataItem=BEGIN
-                               // Fashion...
-                               IF "Warehouse Request"."Source Type" <> DATABASE::"Advice Line" THEN
-                                 CurrReport.BREAK;
-                               // ...Fashion
-                             END;
-
-               DataItemLink=No.=FIELD(Source No.) }
-
-    { 5079201;2;DataItem;                    ;
-               DataItemTable=Table5079407;
-               OnPreDataItem=BEGIN
-                               // Fashion...
-                               SETFILTER("Outstanding Quantity",'>0')
-                               // ...Fashion
-                             END;
-
-               OnAfterGetRecord=BEGIN
-                                  // Fashion...
-                                  SourceType_G := SourceType_G::"Advice Header";
-                                  IF WhseActivityCreate.CheckIfAdviceLine2RecptLine_FN("Advice Line") THEN BEGIN
-                                    IF NOT OneHeaderCreated AND NOT WhseHeaderCreated THEN
-                                      CreateReceiptHeader;
-
-                                    IF CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader) THEN
-                                      WhseReceiptHeader.TESTFIELD("Source Type",DATABASE::"Advice Line")
-                                    ELSE BEGIN
-                                      WhseReceiptHeader."Source Type" := DATABASE::"Advice Line";
-                                      AddWhsReceiptHeaderFields_FN;  // BEDAV LT 16.03.16
-                                      WhseReceiptHeader.MODIFY;
-                                    END;
-
-                                    WhseActivityCreate.AdviceLine2ReceiptLine_FN(WhseReceiptHeader,"Advice Line");
-                                    LineCreated := TRUE;
-                                  END;
-                                  // ...Fashion
-                                END;
-
-               DataItemLink=Document No.=FIELD(No.) }
-
   }
   REQUESTPAGE
   {
@@ -564,7 +450,6 @@
       ErrorOccured@1021 : Boolean;
       Text005@1022 : TextConst 'DEU=Mindestens eine der Zeilen im aktuellen Element vom Typ ''%1'' erfordert einen speziellen Lagerdurchlauf. Für die entsprechenden Zeilen wurde Folgendes als leer festgelegt: %2.;ENU=One or more of the lines on this %1 require special warehouse handling. The %2 for such lines has been set to blank.';
       CustomerIsBlockedMsg@1025 : TextConst 'DEU=%1 Quelldokumente wurden nicht berücksichtigt, da der Debitor gesperrt ist.;ENU=%1 source documents were not included because the customer is blocked.';
-      SourceType_G@5079210 : 'Sales Header,Purchase Header,Transfer Header,Advice Header';
 
     [External]
     PROCEDURE SetHideDialog@6(NewHideDialog@1000 : Boolean);
@@ -618,7 +503,6 @@
 
     LOCAL PROCEDURE CreateShptHeader@10();
     VAR
-      WhseShpmtHeaderFunctions_LC@5079200 : Codeunit 5079426;
       IsHandled@1000 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -633,31 +517,6 @@
         WhseShptHeader."Bin Code" := Location."Shipment Bin Code";
       WhseShptHeader."External Document No." := "Warehouse Request"."External Document No.";
       WhseShptLine.LOCKTABLE;
-
-      // Fashion...
-      IF "Warehouse Request"."Destination No." <> '' THEN BEGIN
-        WhseShptHeader."Destination Type" := "Warehouse Request"."Destination Type";
-        WhseShptHeader."Destination No." := "Warehouse Request"."Destination No.";
-      END;
-
-      CASE SourceType_G OF
-        SourceType_G::"Sales Header" :
-          // beterna CLI 30.07.19...
-          // WhseShptHeader.FillWhseShpmtHeaderFields_FN(WhseShptHeader,"Sales Line");
-          WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFields_FN(WhseShptHeader,"Sales Line");
-          // ...beterna CLI 30.07.19
-        SourceType_G::"Purchase Header" :
-          ;
-        SourceType_G::"Transfer Header" :
-          // beterna CLI 30.07.19...
-          // WhseShptHeader.FillWhseShpmtHeaderFieldsTrans_FN(WhseShptHeader,"Transfer Line");
-          WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFieldsTrans_FN(WhseShptHeader,"Transfer Line");
-          // ...beterna CLI 30.07.19
-        SourceType_G::"Advice Header" :
-          ;
-      END;
-      // ...Fashion
-
       OnBeforeWhseShptHeaderInsert(WhseShptHeader,"Warehouse Request");
       WhseShptHeader.INSERT(TRUE);
       ActivitiesCreated := ActivitiesCreated + 1;
@@ -666,7 +525,7 @@
       OnAfterCreateShptHeader(WhseShptHeader,"Warehouse Request","Sales Line");
     END;
 
-    PROCEDURE CreateReceiptHeader@9();
+    LOCAL PROCEDURE CreateReceiptHeader@9();
     VAR
       IsHandled@1000 : Boolean;
     BEGIN
@@ -677,11 +536,7 @@
 
       WhseReceiptHeader.INIT;
       WhseReceiptHeader."No." := '';
-      // Fashion...
-      // WhseReceiptHeader."Location Code" := "Warehouse Request"."Location Code";  // BEDAV FD 15.03.16
-      WhseReceiptHeader.VALIDATE("Location Code","Warehouse Request"."Location Code");  // BEDAV FD 15.03.16
-      // Ausgelagert in AddWhsReceiptHeaderFields und Aufruf bei Herkunftstabellen-OnAfterGetRecord
-      // ...Fashion
+      WhseReceiptHeader."Location Code" := "Warehouse Request"."Location Code";
       IF Location.Code = WhseReceiptHeader."Location Code" THEN
         WhseReceiptHeader."Bin Code" := Location."Receipt Bin Code";
       WhseReceiptHeader."Vendor Shipment No." := "Warehouse Request"."External Document No.";
@@ -689,7 +544,7 @@
       WhseReceiptHeader.INSERT(TRUE);
       ActivitiesCreated := ActivitiesCreated + 1;
       WhseHeaderCreated := TRUE;
-      // Fashion : COMMIT;
+      COMMIT;
 
       OnAfterCreateRcptHeader(WhseReceiptHeader,"Warehouse Request","Purchase Line");
     END;
@@ -763,94 +618,6 @@
         MESSAGE(STRSUBSTNO(Text001,ActivitiesCreated,WhseShptHeader.TABLECAPTION) + SpecialHandlingMessage);
       IF ActivitiesCreated > 1 THEN
         MESSAGE(STRSUBSTNO(Text004,ActivitiesCreated) + SpecialHandlingMessage);
-    END;
-
-    PROCEDURE "####Fashion####"@5079220();
-    BEGIN
-    END;
-
-    PROCEDURE CheckIfWhseRcptLinesExist_FN@5079221(WhseReceiptHeader_PT@5079200 : Record 7316) : Boolean;
-    VAR
-      WhseReceiptLine_LT@5079201 : Record 7317;
-    BEGIN
-      // Fashion...
-      WhseReceiptLine_LT.RESET;
-      WhseReceiptLine_LT.SETRANGE("No.",WhseReceiptHeader_PT."No.");
-      EXIT(NOT WhseReceiptLine_LT.ISEMPTY);
-      // ...Fashion
-    END;
-
-    PROCEDURE SetWhseRequest_FN@5079201(VAR WarehouseRequest_PT@5079200 : Record 5765);
-    BEGIN
-      // Fashion BEDAV CZ 12.02.16
-      "Warehouse Request" := WarehouseRequest_PT;
-    END;
-
-    LOCAL PROCEDURE AddWhsReceiptHeaderFields_FN@5079200();
-    VAR
-      PurchHeader_LT@5079203 : Record 38;
-      AdviceHeader_LT@5079202 : Record 5079418;
-      SalesHeader_LT@5079201 : Record 36;
-      TransferHeader_LT@5079200 : Record 5740;
-    BEGIN
-      // Fashion BEDAV FD 15.03.16...
-      CASE "Warehouse Request"."Source Type" OF
-        DATABASE::"Purchase Line":
-          BEGIN
-            IF "Warehouse Request"."Source Subtype" = 1 THEN BEGIN  // BEDAV FD 21.03.16 "Source SubType" statt "Source Type"
-              PurchHeader_LT.GET("Warehouse Request"."Source Subtype",
-                                 "Warehouse Request"."Source No.");
-              WhseReceiptHeader."Destination Type" := WhseReceiptHeader."Destination Type"::Vendor;
-              WhseReceiptHeader.VALIDATE("Destination No.",PurchHeader_LT."Buy-from Vendor No.");
-              WhseReceiptHeader."Currency Code" := PurchHeader_LT."Currency Code";
-              WhseReceiptHeader."Transport Method" := PurchHeader_LT."Transport Method";
-            END;
-          END;
-        DATABASE::"Advice Line":
-          BEGIN
-            AdviceHeader_LT.GET("Warehouse Request"."Source No.");
-            WhseReceiptHeader.VALIDATE("Vendor No.",AdviceHeader_LT."Buy-from Vendor No.");
-            WhseReceiptHeader."Destination Type" := WhseReceiptHeader."Destination Type"::Vendor;
-            WhseReceiptHeader.VALIDATE("Destination No.",AdviceHeader_LT."Buy-from Vendor No.");
-            WhseReceiptHeader."Currency Code" := AdviceHeader_LT."Currency Code";
-            WhseReceiptHeader."Vendor Invoice No." := AdviceHeader_LT."Vendor Invoice No.";
-            WhseReceiptHeader."Vendor Shipment No." := AdviceHeader_LT."Vendor Shipment No.";
-
-            WhseReceiptHeader."Transport Method" := AdviceHeader_LT."Transport Method";
-            WhseReceiptHeader."Transport Reference" := AdviceHeader_LT."Transport Reference";
-            WhseReceiptHeader."Est. Time of Departure ETD" := AdviceHeader_LT."Est. Time of Departure ETD";
-            WhseReceiptHeader."Port of Departure" := AdviceHeader_LT."Port of Departure";
-            WhseReceiptHeader."Port of Arrival" := AdviceHeader_LT."Port of Arrival";
-            WhseReceiptHeader."Estimated Time of Arrival ETA" := AdviceHeader_LT."Estimated Time of Arrival ETA";
-            WhseReceiptHeader."Bill of Lading No." := AdviceHeader_LT."Bill of Lading No.";
-            WhseReceiptHeader."Container Type" := AdviceHeader_LT."Container Type";
-            WhseReceiptHeader."Container No." := AdviceHeader_LT."Container No.";
-            WhseReceiptHeader."No. of Boxes" := AdviceHeader_LT."No. of Boxes";
-            WhseReceiptHeader."Type of shipment" := AdviceHeader_LT."Type of shipment";
-            WhseReceiptHeader."Unit Volume" := AdviceHeader_LT."Unit Volume";
-            WhseReceiptHeader.Weight := AdviceHeader_LT.Weight;
-            WhseReceiptHeader."Customs Registration No." := AdviceHeader_LT."Customs Registration No.";
-            WhseReceiptHeader."Transport Method" := AdviceHeader_LT."Transport Method";
-          END;
-        DATABASE::"Sales Line":
-          BEGIN
-            SalesHeader_LT.GET("Warehouse Request"."Source Subtype","Warehouse Request"."Source No.");
-            WhseReceiptHeader."Destination Type" := WhseReceiptHeader."Destination Type"::Customer;
-            WhseReceiptHeader.VALIDATE("Destination No.",SalesHeader_LT."Sell-to Customer No.");
-            WhseReceiptHeader."Currency Code" := SalesHeader_LT."Currency Code";
-            WhseReceiptHeader."Vendor Shipment No." := SalesHeader_LT."External Document No.";
-            WhseReceiptHeader."Vendor Invoice No." := SalesHeader_LT."External Document No.";
-          END;
-        DATABASE::"Transfer Line":
-          BEGIN
-            TransferHeader_LT.GET("Warehouse Request"."Source No.");
-            WhseReceiptHeader."Destination Type" := WhseReceiptHeader."Destination Type"::Location;
-            WhseReceiptHeader."Destination No." := TransferHeader_LT."Transfer-to Code";
-            WhseReceiptHeader."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
-            WhseReceiptHeader."Expected Receipt Date" := TransferHeader_LT."Receipt Date";
-          END;
-      END;
-      // ...Fashion BEDAV FD 15.03.16
     END;
 
     LOCAL PROCEDURE CheckFillQtyToHandle@15();
@@ -968,16 +735,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CZ 12.02.16 Setzen WhseRequest bei Erstellung aus WE aus IN DESADV
-      BEDAV SF 09.03.16 Zuweisung Felder von AVIS auf phys. WE
-      BEDAV FD 15.03.16 - Zuweisung weitere Felder vom Avis auf phys. WE
-                        - WE-Vorbelegung aus unterschiedlichen Belegarten
-      BEDAV LT 16.03.16 WE Kopf Felder ergänzen
-      beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "CreateShptHeader" angepasst
-    }
     END.
   }
   RDLDATA

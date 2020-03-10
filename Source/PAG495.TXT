@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Currency Card];
     SourceTable=Table4;
     PageType=Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren;
                                 ENU=New,Process,Report,Navigate];
     OnOpenPage=BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
@@ -308,10 +308,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Max. Payment Tolerance Amount" }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP ECB Import" }
-
     { 1907140501;1;Group  ;
                 CaptionML=[DEU=Rundung;
                            ENU=Rounding] }
@@ -442,16 +438,6 @@
       CRMIsCoupledToRecord@1000 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

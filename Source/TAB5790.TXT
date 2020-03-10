@@ -4,22 +4,10 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN12.00,SAL;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    OnDelete=VAR
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-               RecRefToCheck_LTR@5079200 : RecordRef;
-             BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
-             END;
-
     CaptionML=[DEU=Zusteller Transportart;
                ENU=Shipping Agent Services];
     LookupPageID=Page5790;
@@ -49,107 +37,6 @@
     { 7600;   ;Base Calendar Code  ;Code10        ;TableRelation="Base Calendar";
                                                    CaptionML=[DEU=Basiskalendercode;
                                                               ENU=Base Calendar Code] }
-    { 5079200;;Hang/Lie Goods      ;Option        ;InitValue=Lie Goods;
-                                                   CaptionML=[DEU=Hänge-/Liegeware;
-                                                              ENU=Hang/Lie Goods];
-                                                   OptionCaptionML=[DEU=Hängeware,Liegeware;
-                                                                    ENU=Hang Goods,Lie Goods];
-                                                   OptionString=Hang Goods,Lie Goods;
-                                                   Description=FN }
-    { 5079202;;Free of Charge      ;Boolean       ;CaptionML=[DEU=Versand erfolgt frei;
-                                                              ENU=Free of Charge];
-                                                   Description=FN }
-    { 5079203;;Our Account No.     ;Code10        ;CaptionML=[DEU=Unsere Kundenr.;
-                                                              ENU=Our Account No.];
-                                                   Description=FN }
-    { 5079204;;Bill of Lading      ;Boolean       ;CaptionML=[DEU=Frachtpapiere;
-                                                              ENU=Bill of Lading];
-                                                   Description=FN }
-    { 5079206;;Bill of Lading Form ;Option        ;CaptionML=[DEU=Frachtpapier Formular;
-                                                              ENU=Bill of Lading Form];
-                                                   OptionCaptionML=[DEU=" ,Allgemein,Nedlloyd,Fashionet";
-                                                                    ENU=" ,General,Nedlloyd,Fashionet"];
-                                                   OptionString=[ ,General,Nedlloyd,Fashionet];
-                                                   Description=FN }
-    { 5079207;;DPD Label           ;Boolean       ;CaptionML=[DEU=DPD-Aufkleber;
-                                                              ENU=DPD Label];
-                                                   Description=FN }
-    { 5079208;;Country/Region Code ;Code10        ;TableRelation=Country/Region;
-                                                   CaptionML=[DEU=Länder-/Regionscode;
-                                                              ENU=Country/Region Code;
-                                                              FRA=Code pays/région];
-                                                   Description=FN }
-    { 5079209;;Entry Point Code    ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Bestimmungshafen Code;
-                                                              ENU=Entry Point Code];
-                                                   Description=FN }
-    { 5079210;;Exit Point Code     ;Code10        ;TableRelation="Entry/Exit Point";
-                                                   CaptionML=[DEU=Abgangshafen Code;
-                                                              ENU=Exit Point Code];
-                                                   Description=FN }
-    { 5079300;;DHL ProductCode     ;Code10        ;CaptionML=[DEU=DHL ProductCode;
-                                                              ENU=DHL ProductCode];
-                                                   Description=FN SAL }
-    { 5079301;;DHL allow partially delivery;Boolean;
-                                                   CaptionML=[DEU=DHL Teillieferung erlaubt;
-                                                              ENU=DHL allow partially delivery];
-                                                   Description=FN SAL }
-    { 5079302;;DHL Multipack       ;Boolean       ;CaptionML=[DEU=DHL Mehrpaketsendung;
-                                                              ENU=DHL Multipack];
-                                                   Description=FN SAL }
-    { 5079303;;DHL Teilnahme       ;Code2         ;CaptionML=[DEU=DHL Teilnahme;
-                                                              ENU=DHL Teilnahme];
-                                                   Description=FN SAL }
-    { 5079304;;DHL Go Green        ;Boolean       ;CaptionML=[DEU=DHL Go Green;
-                                                              ENU=DHL Go Green];
-                                                   Description=FN SAL }
-    { 5079305;;DHL Notification    ;Option        ;CaptionML=[DEU=DHL Versandbestätigung;
-                                                              ENU=DHL Notification];
-                                                   OptionCaptionML=[DEU=Nein,Ja,Wenn Mail vorhanden;
-                                                                    ENU=No,Yes,If Mail Address];
-                                                   OptionString=No,Yes,If Mail Address;
-                                                   Description=FN SAL }
-    { 5079306;;DHL Return Label    ;Boolean       ;CaptionML=[DEU=DHL Retoure beigelegt;
-                                                              ENU=DHL Return Label];
-                                                   Description=FN SAL }
-    { 5079307;;DHL Export Doc.     ;Boolean       ;CaptionML=[DEU=DHL Export Dokument;
-                                                              ENU=DHL Export Document];
-                                                   Description=FN SAL }
-    { 5079308;;DHL Notice of non Deliverabil.;Boolean;
-                                                   CaptionML=[DEU=DHL Unzustellbarkeitsnachricht;
-                                                              ENU=DHL Notice of non Deliverability];
-                                                   Description=FN SAL }
-    { 5079309;;DHL Add. Insurance  ;Boolean       ;CaptionML=[DEU=DHL Transportversicherung;
-                                                              ENU=DHL Add. Insurance];
-                                                   Description=FN SAL }
-    { 5079310;;Insurance Amount    ;Decimal       ;CaptionML=[DEU=Transportversicherungsbetrag;
-                                                              ENU=Insurance Amount];
-                                                   Description=FN SAL }
-    { 5079332;;UPS Multipack       ;Boolean       ;CaptionML=[DEU=UPS Mehrpaketsendung;
-                                                              ENU=UPS Multipack];
-                                                   Description=FN SAL }
-    { 5079333;;UPS Service Code    ;Code2         ;CaptionML=[DEU=UPS Service Code;
-                                                              ENU=UPS Service Code];
-                                                   Description=FN SAL }
-    { 5079334;;UPS Return Shipment ;Boolean       ;CaptionML=[DEU=UPS Return Shipment;
-                                                              ENU=UPS Return Shipment];
-                                                   Description=FN SAL }
-    { 5079335;;UPS Ret. Ship. Code ;Code2         ;CaptionML=[DEU=UPS Return Shipment Code;
-                                                              ENU=UPS Return Shipment Code];
-                                                   Description=FN SAL }
-    { 5079350;;DPD Ship. Service   ;Text30        ;CaptionML=[DEU=DPD Ship. Service;
-                                                              ENU=DPD Ship. Service];
-                                                   Description=FN SAL }
-    { 5079351;;PCH ServiceGroupID  ;Code10        ;CaptionML=[ENU=PCH ServiceGroupID;
-                                                              DES=PCH ServiceGroupID];
-                                                   Description=FN SAL }
-    { 5079353;;PCH Basic Sevice Code;Text50       ;CaptionML=[ENU=PCH Basic Sevice Code;
-                                                              DES=PCH Basic Sevice Code];
-                                                   Description=FN SAL }
-    { 5079354;;PCH Retoure         ;Boolean       ;CaptionML=[DEU=PCH Rücklieferung;
-                                                              ENU=PCH Retoure;
-                                                              DES=PCH Rücklieferung];
-                                                   Description=FN SAL }
   }
   KEYS
   {
@@ -165,13 +52,6 @@
       Text000@1000 : TextConst 'DEU=Die %1 kann nicht negativ sein.;ENU=The %1 cannot be negative.';
 
     BEGIN
-    {
-      Fashion SAL
-
-      BEDAV MTH 07.08.15 Felder 5079208..5079210
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-      BEDAV BSF 31.03.16 - neue Felder für DHL, UPS, DPD
-    }
     END.
   }
 }

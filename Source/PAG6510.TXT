@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     DataCaptionFields=Item No.,Variant Code,Description;
     PageType=Worksheet;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile;
                                 ENU=New,Process,Report,Line];
     OnInit=BEGIN
              WarrantyDateEditable := TRUE;
@@ -2085,8 +2085,8 @@
 
       IF CreateLotNo THEN BEGIN
         TESTFIELD("Lot No.",'');
-        Item.TESTFIELD("Lot Nos.");
-        VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
+        AssignNewLotNo;
+        OnAfterAssignNewTrackingNo(Rec,xRec,FIELDNO("Lot No."));
       END;
 
       Item.TESTFIELD("Serial Nos.");
@@ -2095,7 +2095,7 @@
         VALIDATE("Quantity Handled (Base)",0);
         VALIDATE("Quantity Invoiced (Base)",0);
         VALIDATE("Serial No.",NoSeriesMgt.GetNextNo(Item."Serial Nos.",WORKDATE,TRUE));
-        OnAfterAssignNewTrackingNo(Rec);
+        OnAfterAssignNewTrackingNo(Rec,xRec,FIELDNO("Serial No."));
         VALIDATE("Quantity (Base)",QtySignFactor);
         "Entry No." := NextEntryNo;
         IF TestTempSpecificationExists THEN
@@ -2127,11 +2127,10 @@
 
       GetItem("Item No.");
 
-      Item.TESTFIELD("Lot Nos.");
       VALIDATE("Quantity Handled (Base)",0);
       VALIDATE("Quantity Invoiced (Base)",0);
-      VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
-      OnAfterAssignNewTrackingNo(Rec);
+      AssignNewLotNo;
+      OnAfterAssignNewTrackingNo(Rec,xRec,FIELDNO("Lot No."));
       "Qty. per Unit of Measure" := QtyPerUOM;
       VALIDATE("Quantity (Base)",QtyToCreate);
       "Entry No." := NextEntryNo;
@@ -2142,6 +2141,18 @@
       ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
         TempItemTrackLineInsert,CurrentSignFactor * SourceQuantityArray[1] < 0,CurrentSignFactor,0);
       CalculateSums;
+    END;
+
+    LOCAL PROCEDURE AssignNewLotNo@86();
+    VAR
+      IsHandled@1000 : Boolean;
+    BEGIN
+      OnBeforeAssignNewLotNo(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      Item.TESTFIELD("Lot Nos.");
+      VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
     END;
 
     LOCAL PROCEDURE CreateCustomizedSN@22();
@@ -2190,16 +2201,15 @@
 
       IF CreateLotNo THEN BEGIN
         TESTFIELD("Lot No.",'');
-        Item.TESTFIELD("Lot Nos.");
-        VALIDATE("Lot No.",NoSeriesMgt.GetNextNo(Item."Lot Nos.",WORKDATE,TRUE));
-        OnAfterAssignNewTrackingNo(Rec);
+        AssignNewLotNo;
+        OnAfterAssignNewTrackingNo(Rec,xRec,FIELDNO("Lot No."));
       END;
 
       FOR i := 1 TO QtyToCreate DO BEGIN
         VALIDATE("Quantity Handled (Base)",0);
         VALIDATE("Quantity Invoiced (Base)",0);
         VALIDATE("Serial No.",CustomizedSN);
-        OnAfterAssignNewTrackingNo(Rec);
+        OnAfterAssignNewTrackingNo(Rec,xRec,FIELDNO("Serial No."));
         VALIDATE("Quantity (Base)",QtySignFactor);
         "Entry No." := NextEntryNo;
         IF TestTempSpecificationExists THEN
@@ -2568,24 +2578,23 @@
       THEN
         EXIT;
 
-      WarehouseShipmentLine.SETRANGE("Source Type","Source Type");
-      WarehouseShipmentLine.SETRANGE("Source Subtype","Source Subtype");
-      WarehouseShipmentLine.SETRANGE("Source No.","Source ID");
-      WarehouseShipmentLine.SETRANGE("Source Line No.","Source Ref. No.");
-      IF WarehouseShipmentLine.FINDSET THEN BEGIN
-        IF NOT (Location.RequirePicking("Location Code") AND Location.RequirePutaway("Location Code")) THEN BEGIN
-          WarehouseEntry.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",TRUE);
-          WarehouseEntry.SETFILTER(
-            "Reference Document",'%1|%2',
-            WarehouseEntry."Reference Document"::"Put-away",WarehouseEntry."Reference Document"::Pick);
-          IF NOT WarehouseEntry.ISEMPTY THEN
-            EXIT;
-        END;
-        REPEAT
-          WarehouseShipmentLine.DeleteWhseItemTrackingLines;
-          WarehouseShipmentLine.CreateWhseItemTrackingLines;
-        UNTIL WarehouseShipmentLine.NEXT = 0;
+      WarehouseShipmentLine.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",TRUE);
+      IF WarehouseShipmentLine.ISEMPTY THEN
+        EXIT;
+
+      WarehouseShipmentLine.FINDSET;
+      IF NOT (Location.RequirePicking("Location Code") AND Location.RequirePutaway("Location Code")) THEN BEGIN
+        WarehouseEntry.SetSourceFilter("Source Type","Source Subtype","Source ID","Source Ref. No.",TRUE);
+        WarehouseEntry.SETFILTER(
+          "Reference Document",'%1|%2',
+          WarehouseEntry."Reference Document"::"Put-away",WarehouseEntry."Reference Document"::Pick);
+        IF NOT WarehouseEntry.ISEMPTY THEN
+          EXIT;
       END;
+      REPEAT
+        WarehouseShipmentLine.DeleteWhseItemTrackingLines;
+        WarehouseShipmentLine.CreateWhseItemTrackingLines;
+      UNTIL WarehouseShipmentLine.NEXT = 0;
     END;
 
     LOCAL PROCEDURE IsOrderToOrderBindingToTransfer@59() : Boolean;
@@ -2644,7 +2653,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAssignNewTrackingNo@66(VAR TrkgSpec@1000 : Record 336);
+    LOCAL PROCEDURE OnAfterAssignNewTrackingNo@66(VAR TrkgSpec@1000 : Record 336;xTrkgSpec@1001 : Record 336;FieldID@1002 : Integer);
     BEGIN
     END;
 
@@ -2680,6 +2689,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeAddToGlobalRecordSet@67(VAR TrackingSpecification@1000 : Record 336;EntriesExist@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAssignNewLotNo@52(VAR TrackingSpecification@1000 : Record 336;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

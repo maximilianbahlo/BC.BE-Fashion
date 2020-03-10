@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN8.02;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                ENU=Purch. Receipt Lines];
     SourceTable=Table121;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile;
                                 ENU=New,Process,Report,Line];
     OnInit=BEGIN
              CurrPage.LOOKUPMODE := TRUE;
@@ -253,12 +253,6 @@
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Posting Date" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -290,6 +284,7 @@
     BEGIN
       ItemChargeAssgntPurch := NewItemChargeAssgntPurch;
       UnitCost := NewUnitCost;
+      OnAfterInitialize(ItemChargeAssgntPurch,UnitCost);
     END;
 
     LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
@@ -327,6 +322,11 @@
     BEGIN
       IF NOT IsFirstDocLine THEN
         DocumentNoHideValue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitialize@3(VAR ItemChargeAssignmentPurch@1001 : Record 5805;VAR UnitCost@1000 : Decimal);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -123,36 +123,8 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(6650),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 14.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Return Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-                               END;
-                                }
       { 48      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
@@ -169,7 +141,7 @@
                                END;
                                 }
       { 49      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
@@ -179,6 +151,26 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  Navigate;
+                               END;
+                                }
+      { 37      ;1   ;Action    ;
+                      Name=Update Document;
+                      CaptionML=[DEU=Beleg aktualisieren;
+                                 ENU=Update Document];
+                      ToolTipML=[DEU=Fügen Sie neue Informationen hinzu, die für den Beleg relevant sind, wie z. B. das Land oder die Region. Sie können nur einige Felder bearbeiten, da der Beleg bereits gebucht wurde.;
+                                 ENU=Add new information that is relevant to the document, such as the country or region. You can only edit a few fields because the document has already been posted.];
+                      ApplicationArea=#PurchReturnOrder;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PostedReturnShptUpdate@1000 : Page 1352;
+                               BEGIN
+                                 PostedReturnShptUpdate.LOOKUPMODE := TRUE;
+                                 PostedReturnShptUpdate.SetRec(Rec);
+                                 PostedReturnShptUpdate.RUNMODAL;
                                END;
                                 }
     }
@@ -534,7 +526,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Ship-to County" }
+                SourceExpr="Ship-to County";
+                Editable=FALSE }
 
     { 27  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -549,7 +542,8 @@
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#PurchReturnOrder;
-                SourceExpr="Ship-to Country/Region Code" }
+                SourceExpr="Ship-to Country/Region Code";
+                Editable=FALSE }
 
     { 42  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -623,9 +617,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

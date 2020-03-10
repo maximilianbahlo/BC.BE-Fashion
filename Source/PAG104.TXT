@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     DataCaptionFields=Schedule Name;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einfügen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Einfügen;
                                 ENU=New,Process,Report,Insert];
     OnOpenPage=VAR
                  OriginalSchedName@1000 : Code[10];

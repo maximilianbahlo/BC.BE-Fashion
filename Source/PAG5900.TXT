@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Order));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Logistik,Drucken/Senden,Freigeben,Buchen,Auftrag,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Logistik,Drucken/Senden,Freigeben,Buchen,Auftrag,Navigieren;
                                 ENU=New,Process,Report,Warehouse,Print/Send,Release,Posting,Order,Navigate];
     OnOpenPage=BEGIN
                  IF UserMgt.GetServiceFilter <> '' THEN BEGIN

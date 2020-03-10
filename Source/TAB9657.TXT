@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
     VAR
       EmailBodyIsAlreadyDefinedErr@1000 : TextConst '@@@="%1 = Usage, for example Sales Invoice";DEU=Ein E-Mail-Text ist bereits definiert für %1.;ENU=An email body is already defined for %1.';
       CannotBeUsedAsAnEmailBodyErr@1001 : TextConst '@@@="%1 = Report ID,%2 = Type";DEU=Der Bericht %1 verwendet %2, der nicht als E-Mail-Text verwendet werden kann.;ENU=Report %1 uses the %2, which cannot be used as an email body.';
+      TargetEmailAddressErr@1002 : TextConst '@@@=%1 - RecordID;DEU=Es wurde keine Ziel-E-Mail-Adresse in %1 angegeben.;ENU=The target email address has not been specified in %1.';
 
     [External]
     PROCEDURE InitUsage@3();
@@ -170,6 +171,18 @@
     PROCEDURE LookupEmailBodyDescription@7();
     BEGIN
       VALIDATE("Email Body Layout Code",LookupCustomReportLayout("Custom Report Layout Code"));
+    END;
+
+    PROCEDURE CheckEmailSendTo@17();
+    VAR
+      ErrorMessageManagement@1001 : Codeunit 28;
+      ErrorMessage@1002 : Text[1024];
+    BEGIN
+      IF "Send To Email" <> '' THEN
+        EXIT;
+
+      ErrorMessage := STRSUBSTNO(TargetEmailAddressErr,RECORDID);
+      ErrorMessageManagement.LogError(Rec,ErrorMessage,'')
     END;
 
     BEGIN

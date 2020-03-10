@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -320,7 +320,7 @@
         CollectAffectedLedgerEntries(TempVendorLedgerEntry,DtldVendLedgEntry2);
         GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine,DtldVendLedgEntry2);
         AdjustExchangeRates.AdjustExchRateVend(GenJnlLine,TempVendorLedgerEntry);
-        OnAfterPostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2);
+        OnAfterPostUnapplyVendLedgEntry(GenJnlLine,VendLedgEntry,DtldVendLedgEntry2,GenJnlPostLine);
 
         IF PreviewMode THEN
           GenJnlPostPreview.ThrowError;
@@ -506,7 +506,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostUnapplyVendLedgEntry@24(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25;DetailedVendorLedgEntry@1002 : Record 380);
+    LOCAL PROCEDURE OnAfterPostUnapplyVendLedgEntry@24(GenJournalLine@1000 : Record 81;VendorLedgerEntry@1001 : Record 25;DetailedVendorLedgEntry@1002 : Record 380;VAR GenJnlPostLine@1003 : Codeunit 12);
     BEGIN
     END;
 

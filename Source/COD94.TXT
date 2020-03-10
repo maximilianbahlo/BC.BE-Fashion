@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     TableNo=38;
     OnRun=VAR
             ConfirmManagement@1000 : Codeunit 27;
+            SkipMessage@1001 : Boolean;
           BEGIN
             IF IsOnRunHandled(Rec) THEN
               EXIT;
@@ -22,7 +23,9 @@
             BlanketPurchOrderToOrder.RUN(Rec);
             BlanketPurchOrderToOrder.GetPurchOrderHeader(PurchOrderHeader);
 
-            MESSAGE(Text001,PurchOrderHeader."No.","No.");
+            OnAfterCreatePurchOrder(PurchOrderHeader,SkipMessage);
+            IF NOT SkipMessage THEN
+              MESSAGE(Text001,PurchOrderHeader."No.","No.");
           END;
 
   }
@@ -39,6 +42,11 @@
       IsHandled := FALSE;
       OnBeforeRun(PurchaseHeader,IsHandled);
       EXIT(IsHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatePurchOrder@1(VAR PurchaseHeader@1000 : Record 38;VAR SkipMessage@1001 : Boolean);
+    BEGIN
     END;
 
     [Integration]

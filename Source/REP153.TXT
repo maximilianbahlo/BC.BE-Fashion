@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -13,15 +13,9 @@
     ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
     OnInitReport=VAR
-                   Customer@1001 : Record 18;
-                   ReportSelections@1003 : Record 77;
-                   CustomLayoutReporting@1002 : Codeunit 8800;
-                   RecRef@1000 : RecordRef;
+                   CustomerLayoutStatement@1000 : Codeunit 8810;
                  BEGIN
-                   RecRef.OPEN(DATABASE::Customer);
-                   CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
-                   CustomLayoutReporting.ProcessReportForData(ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),
-                     DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+                   CustomerLayoutStatement.RunReport;
                  END;
 
     UseRequestPage=No;
@@ -44,8 +38,6 @@
   }
   CODE
   {
-    VAR
-      StatementFileNameTxt@1000 : TextConst '@@@=Shortened form of ''Customer Statement'';DEU=Kontoauszug;ENU=Statement';
 
     BEGIN
     END.

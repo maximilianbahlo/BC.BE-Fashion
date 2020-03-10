@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
 
     LOCAL PROCEDURE InitPost@2(BankAccRecon@1000 : Record 273);
     BEGIN
+      OnBeforeInitPost(BankAccRecon);
       WITH BankAccRecon DO
         CASE "Statement Type" OF
           "Statement Type"::"Bank Reconciliation":
@@ -81,6 +82,7 @@
       AppliedAmount@1002 : Decimal;
       TotalTransAmtNotAppliedErr@1003 : Text;
     BEGIN
+      OnBeforePost(BankAccRecon,BankAccReconLine);
       WITH BankAccRecon DO BEGIN
         // Run through lines
         BankAccReconLine.FilterBankRecLines(BankAccRecon);
@@ -113,6 +115,7 @@
               "Statement Type"::"Payment Application":
                 PostPaymentApplications(BankAccReconLine,AppliedAmount);
             END;
+            OnBeforeAppliedAmountCheck(BankAccReconLine,AppliedAmount);
             BankAccReconLine.TESTFIELD("Applied Amount",AppliedAmount);
             TotalAmount += BankAccReconLine."Statement Amount";
             TotalAppliedAmount += AppliedAmount;
@@ -152,6 +155,7 @@
       BankAccReconLine@1001 : Record 274;
       AppliedPmtEntry@1002 : Record 1294;
     BEGIN
+      OnBeforeFinalizePost(BankAccRecon);
       WITH BankAccRecon DO BEGIN
         // Delete statement
         IF BankAccReconLine.LinesExist(BankAccRecon) THEN
@@ -185,7 +189,13 @@
     END;
 
     LOCAL PROCEDURE CloseBankAccLedgEntry@7(BankAccReconLine@1000 : Record 274;VAR AppliedAmount@1001 : Decimal);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeCloseBankAccLedgEntry(BankAccReconLine,AppliedAmount,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       BankAccLedgEntry.RESET;
       BankAccLedgEntry.SETCURRENTKEY("Bank Account No.",Open);
       BankAccLedgEntry.SETRANGE("Bank Account No.",BankAccReconLine."Bank Account No.");
@@ -200,6 +210,7 @@
           BankAccLedgEntry."Remaining Amount" := 0;
           BankAccLedgEntry.Open := FALSE;
           BankAccLedgEntry."Statement Status" := BankAccLedgEntry."Statement Status"::Closed;
+          OnCloseBankAccLedgEntryOnBeforeBankAccLedgEntryModify(BankAccLedgEntry,BankAccReconLine);
           BankAccLedgEntry.MODIFY;
 
           CheckLedgEntry.RESET;
@@ -579,12 +590,42 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeAppliedAmountCheck@29(VAR BankAccReconciliationLine@1000 : Record 274;VAR AppliedAmount@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeBankAccStmtInsert@10(VAR BankAccStatement@1000 : Record 275;BankAccReconciliation@1001 : Record 273);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCloseBankAccLedgEntry@19(VAR BankAccReconciliationLine@1000 : Record 274;VAR AppliedAmount@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFinalizePost@27(VAR BankAccReconciliation@1000 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitPost@20(VAR BankAccReconciliation@1000 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePost@24(VAR BankAccReconciliation@1000 : Record 273;VAR BankAccReconciliationLine@1001 : Record 274);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostedPmtReconInsert@13(VAR PostedPaymentReconHdr@1000 : Record 1295;BankAccReconciliation@1001 : Record 273);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCloseBankAccLedgEntryOnBeforeBankAccLedgEntryModify@15(VAR BankAccountLedgerEntry@1000 : Record 271;BankAccReconciliationLine@1001 : Record 274);
     BEGIN
     END;
 

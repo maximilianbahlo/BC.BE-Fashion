@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -78,6 +78,8 @@
       "Job Task No." := JobPlanningLine."Job Task No.";
       "Job Planning Line No." := JobPlanningLine."Line No.";
       "Quantity Transferred" := JobPlanningLine."Qty. to Transfer to Invoice";
+
+      OnAfterInitFromJobPlanningLine(Rec,JobPlanningLine);
     END;
 
     [External]
@@ -90,6 +92,11 @@
       "Document No." := SalesHeader."No.";
       "Line No." := LineNo;
       "Transferred Date" := PostingDate
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitFromJobPlanningLine@2(VAR JobPlanningLineInvoice@1000 : Record 1022;JobPlanningLine@1001 : Record 1003);
+    BEGIN
     END;
 
     BEGIN

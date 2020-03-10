@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -47,7 +47,14 @@
       Res@1002 : Record 156;
 
     LOCAL PROCEDURE FindResUnitCost@1(VAR NearestResCost@1000 : Record 202);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindResUnitCost(NearestResCost,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH NearestResCost DO BEGIN
         IF GET(Type::Resource,Code,"Work Type Code") THEN
           EXIT;
@@ -67,6 +74,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterFindResUnitCost@2(VAR ResourceCost@1001 : Record 202;Resource@1000 : Record 156);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindResUnitCost@3(VAR ResourceCost@1000 : Record 202;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

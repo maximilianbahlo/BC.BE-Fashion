@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -278,6 +278,7 @@
       InvoiceFrom := ServContrHeader."Next Invoice Date";
       InvoiceTo := CALCDATE(DateFormula,InvoiceFrom);
       InvoiceTo := CALCDATE('<-CM-1D>',InvoiceTo);
+      OnAfterSetInvoiceDates(ServContrHeader,InvoiceFrom,InvoiceTo);
       IF ServContrHeader."Expiration Date" <> 0D THEN
         InvoiceTo := FirstDate(InvoiceTo,ServContrHeader."Expiration Date");
       InsertServLedgEntry(InvoiceFrom,InvoiceTo);
@@ -330,6 +331,11 @@
           ContAmt := ContAmt + ROUND(ServContractMgt.CalcContractLineAmount(ServContractLine."Line Amount",DateFrom,DateTo));
         UNTIL ServContractLine.NEXT = 0;
       EXIT(ROUND(ContAmt));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetInvoiceDates@1(VAR ServiceContractHeader@1000 : Record 5965;VAR InvoiceFrom@1001 : Date;VAR InvoiceTo@1002 : Date);
+    BEGIN
     END;
 
     BEGIN

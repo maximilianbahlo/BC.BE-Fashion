@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -396,9 +396,7 @@
               DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
               DATABASE::Campaign,"Campaign No.");
           "Line No." := GenJnlLine2."Line No." + 10000;
-          // gbedv FA ------------------------------------------------- BEGIN
-          OnBeforeInsertGenJnlLineGenJnlPosting(GenJnlLine);
-          // gbedv FA ------------------------------------------------- END
+          OnBeforeGenJnlLineInsert(GenJnlLine,FAJnlLine,GenJnlPosting,DuplicateInGenJnl);
           INSERT(TRUE);
         END;
 
@@ -416,9 +414,7 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
-          // gbedv FA ------------------------------------------------- BEGIN
-          OnBeforeInsertFaJnlLineGenJnlPosting(FAJnlLine,GenJnlLine);
-          // gbedv FA ------------------------------------------------- END
+          OnBeforeFAJnlLineInsert(GenJnlLine,FAJnlLine,GenJnlPosting,DuplicateInGenJnl);
           INSERT(TRUE);
         END;
 
@@ -440,11 +436,8 @@
               DATABASE::Job,"Job No.",
               DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
               DATABASE::Campaign,"Campaign No.");
-
           "Line No." := GenJnlLine2."Line No." + 10000;
-          // gbedv FA ------------------------------------------------- BEGIN
-          OnBeforeInsertGenJnlLineFAJnlPosting(GenJnlLine,FAJnlLine);
-          // gbedv FA ------------------------------------------------- END
+          OnBeforeGenJnlLineInsert(GenJnlLine,FAJnlLine,GenJnlPosting,DuplicateInGenJnl);
           INSERT(TRUE);
         END;
 
@@ -462,47 +455,22 @@
           IF DeprBook."Use Default Dimension" THEN
             CreateDim(DATABASE::"Fixed Asset","FA No.");
           "Line No." := FAJnlLine2."Line No." + 10000;
-          // gbedv FA ------------------------------------------------- BEGIN
-          OnBeforeInsertFaJnlLineFAJnlPosting(FAJnlLine);
-          // gbedv FA ------------------------------------------------- END
+          OnBeforeFAJnlLineInsert(GenJnlLine,FAJnlLine,GenJnlPosting,DuplicateInGenJnl);
           INSERT(TRUE);
         END;
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertGenJnlLineGenJnlPosting@5157804(VAR GenJnlLine@5157803 : Record 81);
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@13(VAR GenJournalLine@1000 : Record 81;VAR FAJournalLine@1001 : Record 5621;GenJnlPosting@1002 : Boolean;DuplicateInGenJnl@1003 : Boolean);
     BEGIN
-      // gbedv FA ------------------------------------------------- BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertGenJnlLineFAJnlPosting@5157808(VAR GenJnlLine@5157803 : Record 81;FAJnlLine@5157802 : Record 5621);
+    LOCAL PROCEDURE OnBeforeFAJnlLineInsert@14(VAR GenJournalLine@1000 : Record 81;VAR FAJournalLine@1001 : Record 5621;GenJnlPosting@1002 : Boolean;DuplicateInGenJnl@1003 : Boolean);
     BEGIN
-      // gbedv FA ------------------------------------------------- BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeInsertFaJnlLineGenJnlPosting@5157810(VAR FAJnlLine@5157802 : Record 5621;VAR GenJnlLine@5157803 : Record 81);
-    BEGIN
-      // gbedv FA ------------------------------------------------- BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeInsertFaJnlLineFAJnlPosting@5157809(VAR FAJnlLine@5157802 : Record 5621);
-    BEGIN
-      // gbedv FA ------------------------------------------------- BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=13:19:44;
-    Version List=NAVW114.01,FN9.02;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -58,11 +58,9 @@
       SourceDocSelection@1003 : Page 5793;
       IsHandled@1002 : Boolean;
     BEGIN
-      // beterna CLI 09.08.19...
       OnBeforeGetSingleInboundDoc(WhseReceiptHeader,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 09.08.19
 
       CLEAR(GetSourceDocuments);
       WhseReceiptHeader.FIND;
@@ -291,11 +289,6 @@
     END;
 
     BEGIN
-    {
-      beterna CLI 25.07.19 - Code-Isolierung: FN-Code ausgelagert
-                           - Event OnBeforeGetSingleInboundDoc_FN erstellt
-      beterna CLI 09.08.19 - Event OnBeforeGetSingleInboundDoc_FN durch Standard-Event aus zukünftigem update ersetzt
-    }
     END.
   }
 }

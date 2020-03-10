@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -635,7 +635,8 @@
               OnBeforeSalesInvLineInsert(SalesInvLine,SalesInvHeader,xSalesLine,SuppressCommit);
               SalesInvLine.INSERT(TRUE);
               OnAfterSalesInvLineInsert(
-                SalesInvLine,SalesInvHeader,xSalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,SalesHeader);
+                SalesInvLine,SalesInvHeader,xSalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,
+                SalesHeader,TempItemChargeAssgntSales);
               CreatePostedDeferralScheduleFromSalesDoc(xSalesLine,SalesInvLine.GetDocumentType,
                 SalesInvHeader."No.",SalesInvLine."Line No.",SalesInvHeader."Posting Date");
             END;
@@ -921,7 +922,11 @@
           ELSE
             PostItemJnlLineTracking(SalesLine,TempWhseTrackingSpecification,PostWhseJnlLine,QtyToBeInvoiced,TempHandlingSpecification);
 
-          PostItemJnlLineWhseLine(TempWhseJnlLine,TempWhseTrackingSpecification);
+          IsHandled := FALSE;
+          OnPostItemJnlLineOnBeforePostItemJnlLineWhseLine(
+            ItemJnlLine,TempWhseJnlLine,TempWhseTrackingSpecification,TempTrackingSpecification,IsHandled);
+          IF NOT IsHandled THEN
+            PostItemJnlLineWhseLine(TempWhseJnlLine,TempWhseTrackingSpecification);
 
           OnAfterPostItemJnlLineWhseLine(SalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit);
 
@@ -2061,6 +2066,8 @@
         OnBeforeFillDeferralPostingBuffer(
           SalesLine,InvoicePostBuffer,TempInvoicePostBuffer,UseDate,InvDefLineNo,DeferralLineNo,SuppressCommit);
         FillDeferralPostingBuffer(SalesHeader,SalesLine,InvoicePostBuffer,AmtToDefer,AmtToDeferACY,DeferralAccount,SalesAccount);
+        OnAfterFillDeferralPostingBuffer(
+          SalesLine,InvoicePostBuffer,TempInvoicePostBuffer,UseDate,InvDefLineNo,DeferralLineNo,SuppressCommit);
       END;
     END;
 
@@ -2141,7 +2148,7 @@
             TempVATAmountLineRemainder.INIT;
             TempVATAmountLineRemainder.INSERT;
           END;
-          "Line Amount" := GetLineAmountToHandle(SalesLineQty) + GetPrepmtDiffToLineAmount(SalesLine);
+          "Line Amount" := GetLineAmountToHandleInclPrepmt(SalesLineQty) + GetPrepmtDiffToLineAmount(SalesLine);
           IF SalesLineQty <> Quantity THEN
             "Line Discount Amount" :=
               ROUND("Line Discount Amount" * SalesLineQty / Quantity,Currency."Amount Rounding Precision");
@@ -3707,8 +3714,9 @@
           "Qty. to Invoice" := GetQtyToInvoice(SalesLine,SalesHeader.Ship)
         ELSE
           GetLineDataFromOrder(TempPrepmtDeductLCYSalesLine);
-        CalcPrepaymentToDeduct;
-        "Line Amount" := GetLineAmountToHandle("Qty. to Invoice");
+        IF ("Prepmt Amt to Deduct" = 0) OR ("Document Type" = "Document Type"::Invoice) THEN
+          CalcPrepaymentToDeduct;
+        "Line Amount" := GetLineAmountToHandleInclPrepmt("Qty. to Invoice");
         "Attached to Line No." := PrepmtLineNo;
         "VAT Base Amount" := PrepmtVATBaseToDeduct;
         INSERT;
@@ -5489,9 +5497,12 @@
         SalesShptLine."Item Charge Base Amount" :=
           ROUND(CostBaseAmount / SalesLine.Quantity * SalesShptLine.Quantity);
       END;
-      OnBeforeSalesShptLineInsert(SalesShptLine,SalesShptHeader,SalesLine,SuppressCommit,PostedWhseShptLine);
+      OnBeforeSalesShptLineInsert(
+        SalesShptLine,SalesShptHeader,SalesLine,SuppressCommit,PostedWhseShptLine,SalesHeader,WhseShip,WhseReceive,
+        ItemLedgShptEntryNo);
       SalesShptLine.INSERT(TRUE);
-      OnAfterSalesShptLineInsert(SalesShptLine,SalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,SalesInvHeader);
+      OnAfterSalesShptLineInsert(
+        SalesShptLine,SalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,SalesInvHeader);
 
       CheckCertificateOfSupplyStatus(SalesShptHeader,SalesShptLine);
 
@@ -6627,6 +6638,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFillDeferralPostingBuffer@349(VAR SalesLine@1001 : Record 37;VAR InvoicePostBuffer@1002 : Record 49;VAR TempInvoicePostBuffer@1003 : TEMPORARY Record 49;UseDate@1006 : Date;InvDefLineNo@1005 : Integer;DeferralLineNo@1004 : Integer;CommitIsSuppressed@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInvoicePostingBufferAssignAmounts@378(SalesLine@1000 : Record 37;VAR TotalAmount@1001 : Decimal;VAR TotalAmountLCY@1002 : Decimal);
     BEGIN
     END;
@@ -6717,7 +6733,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSalesInvLineInsert@174(VAR SalesInvLine@1000 : Record 113;SalesInvHeader@1002 : Record 112;SalesLine@1001 : Record 37;ItemLedgShptEntryNo@1003 : Integer;WhseShip@1004 : Boolean;WhseReceive@1005 : Boolean;CommitIsSuppressed@1006 : Boolean;VAR SalesHeader@1007 : Record 36);
+    LOCAL PROCEDURE OnAfterSalesInvLineInsert@174(VAR SalesInvLine@1000 : Record 113;SalesInvHeader@1002 : Record 112;SalesLine@1001 : Record 37;ItemLedgShptEntryNo@1003 : Integer;WhseShip@1004 : Boolean;WhseReceive@1005 : Boolean;CommitIsSuppressed@1006 : Boolean;VAR SalesHeader@1007 : Record 36;VAR TempItemChargeAssgntSales@1008 : TEMPORARY Record 5809);
     BEGIN
     END;
 
@@ -6872,7 +6888,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;CommitIsSuppressed@1003 : Boolean;PostedWhseShipmentLine@1004 : Record 7323);
+    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;CommitIsSuppressed@1003 : Boolean;PostedWhseShipmentLine@1004 : Record 7323;SalesHeader@1005 : Record 36;WhseShip@1006 : Boolean;WhseReceive@1007 : Boolean;ItemLedgShptEntryNo@1008 : Integer);
     BEGIN
     END;
 
@@ -6927,7 +6943,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostInvPostBuffer@148(VAR GenJnlLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;SalesHeader@1003 : Record 36;CommitIsSuppressed@1002 : Boolean;VAR GenJnlPostLine@1004 : Codeunit 12;PreviewMode@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforePostInvPostBuffer@148(VAR GenJnlLine@1000 : Record 81;VAR InvoicePostBuffer@1001 : Record 49;VAR SalesHeader@1003 : Record 36;CommitIsSuppressed@1002 : Boolean;VAR GenJnlPostLine@1004 : Codeunit 12;PreviewMode@1005 : Boolean);
     BEGIN
     END;
 
@@ -6993,6 +7009,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPostGLAndCustomer@218(VAR SalesHeader@1000 : Record 36;VAR GenJnlPostLine@1001 : Codeunit 12;TotalSalesLine@1003 : Record 37;TotalSalesLineLCY@1004 : Record 37;CommitIsSuppressed@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostResJnlLine@347(SalesHeader@1000 : Record 36;SalesLine@1002 : Record 37;JobTaskSalesLine@1003 : Record 37;ResJnlLine@1004 : Record 207);
     BEGIN
     END;
 
@@ -7208,6 +7229,8 @@
         IF JobTaskSalesLine."Job Contract Entry No." > 0 THEN
           PostJobContractLine(SalesHeader,JobTaskSalesLine);
       END;
+
+      OnAfterPostResJnlLine(SalesHeader,SalesLine,JobTaskSalesLine,ResJnlLine);
     END;
 
     LOCAL PROCEDURE ValidatePostingAndDocumentDate@199(VAR SalesHeader@1000 : Record 36);
@@ -7556,6 +7579,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineOnAfterCopyDocumentFields@34(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37;WarehouseReceiptHeader@1002 : Record 7316;WarehouseShipmentHeader@1003 : Record 7320);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemJnlLineOnBeforePostItemJnlLineWhseLine@348(VAR ItemJnlLine@1000 : Record 83;VAR TempWhseJnlLine@1001 : TEMPORARY Record 7311;VAR TempWhseTrackingSpecification@1008 : TEMPORARY Record 336;VAR TempTrackingSpecification@1139 : TEMPORARY Record 336;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

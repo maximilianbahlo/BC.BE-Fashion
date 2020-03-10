@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                              ENU=permission,office 365 admin center];
     CardPageID=User Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren;
                                 ENU=New,Process,Report,Navigate];
     OnInit=VAR
              PermissionManager@1000 : Codeunit 9002;
@@ -203,10 +203,10 @@
                                 }
       { 34      ;1   ;Action    ;
                       Name=Get Users from Office 365;
-                      CaptionML=[DEU=Benutzer von Office 365 abrufen;
-                                 ENU=Get Users from Office 365];
-                      ToolTipML=[DEU=Erhält aktualisierte Informationen über Benutzer aus dem Office-Portal.;
-                                 ENU=Gets updated information about users from the Office portal.];
+                      CaptionML=[DEU=Get New Users from Office 365;
+                                 ENU=Get New Users from Office 365];
+                      ToolTipML=[DEU=Ruft neue Benutzer oder neue Benutzerinformationen vom Office 365-Portal ab. Beachten Sie, dass vorhandene, nicht geänderte Benutzer nicht aktualisiert werden.;
+                                 ENU=Retrieve new users or new user information from the Office 365 portal. Note that existing, unchanged users will not be updated.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=SoftwareAsAService;

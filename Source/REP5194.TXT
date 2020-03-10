@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
                                   Cont.TRANSFERFIELDS(Vendor);
                                   Cont."No." := '';
                                   Cont.SetSkipDefault;
+                                  OnBeforeContactInsert(Vendor,Cont);
                                   Cont.INSERT(TRUE);
                                   DuplMgt.MakeContIndex(Cont);
 
@@ -101,6 +102,11 @@
       DuplMgt@1006 : Codeunit 5060;
       Window@1005 : Dialog;
       DuplicateContactExist@1007 : Boolean;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeContactInsert@1(Vendor@1000 : Record 23;VAR Contact@1001 : Record 5050);
+    BEGIN
+    END;
 
     BEGIN
     END.

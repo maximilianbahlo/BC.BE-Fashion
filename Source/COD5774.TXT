@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -131,7 +131,12 @@
       ProdOrder@1002 : Record 5405;
       WarehouseRequest@1003 : Record 5765;
       WhsePickRequest@1004 : Record 7325;
+      IsHandled@1005 : Boolean;
     BEGIN
+      OnBeforeReleaseLine(ProdOrderComp,OldProdOrderComp,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ProdOrderComp DO BEGIN
         GetLocation("Location Code");
         IF Location."Require Pick" THEN
@@ -353,6 +358,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateWhsePickRequest@13(VAR WhsePickRequest@1000 : Record 7325;ProdOrderComp@1002 : Record 5407;ProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseLine@18(VAR ProdOrderComp@1001 : Record 5407;VAR OldProdOrderComp@1000 : Record 5407;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

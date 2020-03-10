@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -589,20 +589,6 @@
 
                                                    CaptionML=[DEU=Standard-Anlagen-AfA-Buch;
                                                               ENU=Default FA Depreciation Book] }
-    { 5483220;;OPP Scrapped at Date;Date          ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verschrottungsdatum;
-                                                              ENU=Scrapped at Date];
-                                                   Description=FA }
-    { 5483221;;OPP Quantity        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("FA Ledger Entry".Quantity WHERE (FA No.=FIELD(FA No.),
-                                                                                                     Depreciation Book Code=FIELD(Depreciation Book Code),
-                                                                                                     FA Posting Date=FIELD(FA Posting Date Filter)));
-                                                   CaptionML=[DEU=Menge;
-                                                              ENU=Quantity];
-                                                   DecimalPlaces=0:0;
-                                                   BlankZero=Yes;
-                                                   Description=FA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -806,10 +792,12 @@
             UNTIL NEXT = 0;
           TempFALedgEntry.SETRANGE("FA No.",TempFALedgEntry."FA No.");
           TempFALedgEntry.SETRANGE("Depreciation Book Code",TempFALedgEntry."Depreciation Book Code");
+          PAGE.RUN(0,TempFALedgEntry);
         END;
-      END ELSE
+      END ELSE BEGIN
         SetBookValueFiltersOnFALedgerEntry(FALedgEntry);
-      PAGE.RUN(0,FALedgEntry);
+        PAGE.RUN(0,FALedgEntry);
+      END;
     END;
 
     [External]
@@ -868,17 +856,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New FlowField added
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

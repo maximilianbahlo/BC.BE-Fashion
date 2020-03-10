@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -22,11 +22,11 @@
     BEGIN
       UpgradeTagMgt.RegisterUpgradeTag(GetTimeRegistrationUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetPhysInvntOrdersUpgradeTag,TempUpgradeTags);
-      UpgradeTagMgt.RegisterUpgradeTag(GetSalesInvoiceEntityAggregateUpgradeTag,TempUpgradeTags);
-      UpgradeTagMgt.RegisterUpgradeTag(GetPurchInvEntityAggregateUpgradeTag,TempUpgradeTags);
-      UpgradeTagMgt.RegisterUpgradeTag(GetSalesOrderEntityBufferUpgradeTag,TempUpgradeTags);
-      UpgradeTagMgt.RegisterUpgradeTag(GetSalesQuoteEntityBufferUpgradeTag,TempUpgradeTags);
-      UpgradeTagMgt.RegisterUpgradeTag(GetSalesCrMemoEntityBufferUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetNewSalesInvoiceEntityAggregateUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetNewPurchInvEntityAggregateUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetNewSalesOrderEntityBufferUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetNewSalesQuoteEntityBufferUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetNewSalesCrMemoEntityBufferUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetCleanupDataExchUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetDefaultDimensionAPIUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetBalAccountNoOnJournalAPIUpgradeTag,TempUpgradeTags);
@@ -37,6 +37,8 @@
       UpgradeTagMgt.RegisterUpgradeTag(GetReportSelectionForGLVATReconciliationTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetVerifyIntegrationIDsUpgradeTag,TempUpgradeTags);
       UpgradeTagMgt.RegisterUpgradeTag(GetAddingIDToJobsUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetSalesOrderShipmentMethodUpgradeTag,TempUpgradeTags);
+      UpgradeTagMgt.RegisterUpgradeTag(GetSalesCrMemoShipmentMethodUpgradeTag,TempUpgradeTags);
     END;
 
     [EventSubscriber(Codeunit,9999,OnGetPerDatabaseUpgradeTags)]
@@ -84,6 +86,36 @@
     PROCEDURE GetSalesCrMemoEntityBufferUpgradeTag@15() : Code[250];
     BEGIN
       EXIT('298839-SalesCrMemoAddingMultipleAddresses-20190213');
+    END;
+
+    [External]
+    PROCEDURE GetNewSalesInvoiceEntityAggregateUpgradeTag@71() : Code[250];
+    BEGIN
+      EXIT('MS-317081-SalesInvoiceAddingMultipleAddresses-20190731');
+    END;
+
+    [External]
+    PROCEDURE GetNewPurchInvEntityAggregateUpgradeTag@72() : Code[250];
+    BEGIN
+      EXIT('MS-317081-PurchInvoiceAddingMultipleAddresses-20190731');
+    END;
+
+    [External]
+    PROCEDURE GetNewSalesOrderEntityBufferUpgradeTag@73() : Code[250];
+    BEGIN
+      EXIT('MS-317081-SalesOrderAddingMultipleAddresses-20190731');
+    END;
+
+    [External]
+    PROCEDURE GetNewSalesQuoteEntityBufferUpgradeTag@74() : Code[250];
+    BEGIN
+      EXIT('MS-317081-SalesQuoteAddingMultipleAddresses-20190731');
+    END;
+
+    [External]
+    PROCEDURE GetNewSalesCrMemoEntityBufferUpgradeTag@75() : Code[250];
+    BEGIN
+      EXIT('MS-317081-SalesCrMemoAddingMultipleAddresses-20190731');
     END;
 
     [External]
@@ -171,6 +203,16 @@
     PROCEDURE GetVerifyIntegrationIDsUpgradeTag@18() : Code[250];
     BEGIN
       EXIT('MS-316383-VerifyIntegrationIDsAndTable-20190627');
+    END;
+
+    PROCEDURE GetSalesOrderShipmentMethodUpgradeTag@23() : Code[250];
+    BEGIN
+      EXIT('MS-313998-SalesOrderShipmentMethod-20190606');
+    END;
+
+    PROCEDURE GetSalesCrMemoShipmentMethodUpgradeTag@24() : Code[250];
+    BEGIN
+      EXIT('MS-313998-SalesCrMemoShipmentMethod-20190606');
     END;
 
     BEGIN

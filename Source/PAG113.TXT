@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     LinksAllowed=No;
     DataCaptionExpr=BudgetName;
     PageType=ListPlus;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Periode,Spalte,Budget;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Periode,Spalte,Budget;
                                 ENU=New,Process,Report,Period,Column,Budget];
     OnInit=BEGIN
              BudgetDim4FilterEnable := TRUE;

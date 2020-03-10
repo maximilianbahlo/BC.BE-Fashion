@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -89,6 +89,7 @@
         SETCURRENTKEY("FA No.","Depreciation Book Code","FA Posting Date");
         SETRANGE("FA No.",FANo);
         SETRANGE("Depreciation Book Code",DeprBookCode);
+        OnCheckNormalPostingOnAfterSetFALedgerEntryFilters(FALedgEntry,FANo,DeprBookCode);
         IF FIND('-') THEN BEGIN
           IF "FA Posting Type" <> "FA Posting Type"::"Acquisition Cost" THEN
             CreateAcquisitionCostError;
@@ -361,6 +362,11 @@
       DepreciationCalculation@1000 : Codeunit 5616;
     BEGIN
       EXIT(DepreciationCalculation.FADeprBookName(DeprBookCode));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckNormalPostingOnAfterSetFALedgerEntryFilters@14(VAR FALedgerEntry@1000 : Record 5601;FANo@1001 : Code[20];DepreciationBookCode@1002 : Code[10]);
+    BEGIN
     END;
 
     [Integration]

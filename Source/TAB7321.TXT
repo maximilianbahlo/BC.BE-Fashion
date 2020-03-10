@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.07.19;
-    Time=12:10:34;
-    Version List=NAVW114.03,FN12.00,MDE,Scan,WHS;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     OnDelete=VAR
                ItemTrackingMgt@1001 : Codeunit 6500;
-               WhseShptLineFunctions_LC@5079200 : Codeunit 5138701;
                OrderStatus@1000 : Option;
              BEGIN
                TestReleased;
@@ -37,7 +36,6 @@
                  WhseShptHeader.VALIDATE("Document Status",OrderStatus);
                  WhseShptHeader.MODIFY;
                END;
-               WhseShptLineFunctions_LC.DeletePackageLines_FN(Rec);  // Fashion
              END;
 
     OnRename=BEGIN
@@ -99,18 +97,11 @@
                                                                       FIELDCAPTION("Bin Code"),
                                                                       "Location Code",
                                                                       "Bin Code",0);
-
-                                                                    // Fashion WHS...
-                                                                    // IF Location."Directed Put-away and Pick" THEN BEGIN
-                                                                    // ...Fashion WHS
-
-                                                                    Bin.GET("Location Code","Bin Code");
-                                                                    "Zone Code" := Bin."Zone Code";
-                                                                    CheckBin(0,0);
-
-                                                                    // Fashion WHS...
-                                                                    // END;
-                                                                    // ...Fashion WHS
+                                                                    IF Location."Directed Put-away and Pick" THEN BEGIN
+                                                                      Bin.GET("Location Code","Bin Code");
+                                                                      "Zone Code" := Bin."Zone Code";
+                                                                      CheckBin(0,0);
+                                                                    END;
                                                                   END;
                                                               END;
 
@@ -122,11 +113,7 @@
                                                                 IF xRec."Zone Code" <> "Zone Code" THEN BEGIN
                                                                   IF "Zone Code" <> '' THEN BEGIN
                                                                     GetLocation("Location Code");
-
-                                                                    // Fashion WHS...
-                                                                    // Location.TESTFIELD("Directed Put-away and Pick");
-                                                                    // ...Fashion WHS
-
+                                                                    Location.TESTFIELD("Directed Put-away and Pick");
                                                                   END;
                                                                   "Bin Code" := '';
                                                                 END;
@@ -145,7 +132,6 @@
                                                                 IF Quantity <= 0 THEN
                                                                   FIELDERROR(Quantity,Text003);
                                                                 TestReleased;
-                                                                "Qty. (Base)" := CalcBaseQty(Quantity);  // Fashion
                                                                 CheckSourceDocLineQty;
 
                                                                 IF Quantity < "Qty. Picked" THEN
@@ -213,7 +199,6 @@
                                                    Editable=No }
     { 21  ;   ;Qty. to Ship        ;Decimal       ;OnValidate=VAR
                                                                 ATOLink@1001 : Record 904;
-                                                                WhseShptLineFunctions_LC@5079200 : Codeunit 5138701;
                                                                 Confirmed@1000 : Boolean;
                                                                 IsHandled@1002 : Boolean;
                                                               BEGIN
@@ -255,8 +240,6 @@
 
                                                                 IF "Assemble to Order" THEN
                                                                   ATOLink.UpdateQtyToAsmFromWhseShptLine(Rec);
-
-                                                                WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Zu liefern;
@@ -264,7 +247,6 @@
                                                    DecimalPlaces=0:5;
                                                    MinValue=0 }
     { 22  ;   ;Qty. to Ship (Base) ;Decimal       ;OnValidate=BEGIN
-                                                                TESTFIELD("Qty. per Unit of Measure",1);  // Fashion
                                                                 VALIDATE("Qty. to Ship",CalcQty("Qty. to Ship (Base)"));
                                                               END;
 
@@ -333,17 +315,6 @@
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
     { 31  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF ItemVariant_GT.GET("Item No.","Variant Code") THEN BEGIN
-                                                                  Description := ItemVariant_GT.Description;
-                                                                  VALIDATE(Colour,ItemVariant_GT.Colour);
-                                                                  "Size Run" := ItemVariant_GT."Size Run";
-                                                                  VALIDATE(Size,ItemVariant_GT.Size);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code];
                                                    Editable=No }
@@ -403,238 +374,6 @@
                                                    CaptionML=[DEU=Auftragsmontage;
                                                               ENU=Assemble to Order];
                                                    Editable=No }
-    { 5079200;;Allocation Document No.;Code20     ;CaptionML=[DEU=Zuteilungsbelegnr.;
-                                                              ENU=Allocation Document No.];
-                                                   Description=FN }
-    { 5079202;;Sales Order Outst. Qty.;Decimal    ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line"."Outstanding Quantity" WHERE (Document Type=CONST(Order),
-                                                                                                              Document No.=FIELD(Source No.),
-                                                                                                              Line No.=FIELD(Source Line No.)));
-                                                   CaptionML=[DEU=Restauftragsmenge;
-                                                              ENU=Sales Order Outst. Qty.];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WhseShptLineFunctions_LC@5079200 : Codeunit 5138701;
-                                                              BEGIN
-                                                                WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                SizesAss_LT@5079200 : Record 5079208;
-                                                                WhseShptLineFunctions_LC@5079201 : Codeunit 5138701;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
-
-                                                                IF Size <> '' THEN BEGIN
-                                                                  SizesAss_LT.RESET;
-                                                                  SizesAss_LT.GET("Size Run",Size);
-                                                                  "Size Sequence" := SizesAss_LT.Sequence;
-                                                                END ELSE BEGIN
-                                                                  "Size Sequence" := 0;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ColAss_LT@5079200 : Record 5079216;
-                                                                WhseShptLineFunctions_LC@5079202 : Codeunit 5138701;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
-
-                                                                IF Colour <> '' THEN BEGIN
-                                                                  ColAss_LT.RESET;
-                                                                  ColAss_LT.GET("Item No.",Colour);
-                                                                  "Colour Description" := ColAss_LT."Colour Description";
-                                                                END ELSE BEGIN
-                                                                  "Colour Description" := '';
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(Item No.),
-                                                                                 Colour Code=FIELD(Colour),
-                                                                                 Size Run=FIELD(Size Run),
-                                                                                 Size=FIELD(Size));
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN }
-    { 5079224;;Item Category Code  ;Code20        ;TableRelation="Item Category";
-                                                   CaptionML=[DEU=Artikelkategoriencode;
-                                                              ENU=Item Category Code];
-                                                   Description=FN, beterna USC 01.03.18 Code10 => Code20 }
-    { 5079226;;Header Status       ;Option        ;CaptionML=[DEU=Kopf Status;
-                                                              ENU=Header Status];
-                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
-                                                                    ENU=Open,Released];
-                                                   OptionString=Open,Released;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079227;;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN BEDAV USC 15.10.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5079228;;Size Sequence       ;Integer       ;CaptionML=[DEU=Größenreihenfolge;
-                                                              ENU=Size Sequence];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079229;;Comment             ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Sales Comment Line" WHERE (Document Type=CONST(Order),
-                                                                                                 No.=FIELD(Source No.),
-                                                                                                 Document Line No.=FIELD(Source Line No.)));
-                                                   CaptionML=[DEU=Bemerkung;
-                                                              ENU=Comment];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079230;;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
-                                                              ENU=Unit Price];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=2 }
-    { 5079231;;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
-                                                              ENU=Line Discount %];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079232;;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
-                                                              ENU=Amount];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079233;;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
-                                                              ENU=Amount (LCY)];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079234;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079235;;Latest Shipment Date;Date          ;CaptionML=[DEU=Spätestes Warenausg.-Datum;
-                                                              ENU=Latest Shipment Date];
-                                                   Description=FN }
-    { 5079236;;Amount Qty. to Ship ;Decimal       ;CaptionML=[DEU=Betrag zu liefern;
-                                                              ENU=Amount Qty. to Ship];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079237;;Amount (LCY) Qty. to Ship;Decimal  ;CaptionML=[DEU=Betrag (MW) zu liefern;
-                                                              ENU=Amount (LCY) Qty. to Ship];
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079238;;Quantity in Package ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Package Line".Quantity WHERE (Shipment No.=FIELD(No.),
-                                                                                                  Shipment Line No.=FIELD(Line No.)));
-                                                   CaptionML=[DEU=Menge gepackt;
-                                                              ENU=Quantity in Package];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079239;;Line Discount Amount;Decimal       ;CaptionML=[DEU=Zeilenrabattbetrag;
-                                                              ENU=Line Discount Amount];
-                                                   Description=FN;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079240;;Line Amount         ;Decimal       ;CaptionML=[DEU=Zeilenbetrag;
-                                                              ENU=Line Amount];
-                                                   Description=FN;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079241;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
-                                                              ENU=Gross Sales Price (LCY)];
-                                                   Description=FN;
-                                                   AutoFormatType=2;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079242;;Inv. Discount Amount;Decimal       ;CaptionML=[DEU=Rechnungsrabattbetrag;
-                                                              ENU=Inv. Discount Amount];
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5079243;;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
-                                                   CaptionML=[DEU=MwSt.-Klauselcode;
-                                                              ENU=VAT Clause Code];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079244;;Suggested Retail Price;Decimal     ;CaptionML=[DEU=Empfohlener VK Preis;
-                                                              ENU=Suggested Retail Price];
-                                                   Description=FN }
-    { 5079245;;Currency Code Sug. Ret. Price;Code10;
-                                                   CaptionML=[DEU=Empfohlener VK-Währungscode;
-                                                              ENU=Currency Code Suggested Retail Price];
-                                                   Description=FN }
-    { 5079246;;Customer Price Group;Code10        ;TableRelation="Customer Price Group";
-                                                   CaptionML=[DEU=Debitorenpreisgruppe;
-                                                              ENU=Customer Price Group];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5232650;;Zone for Picking    ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
-                                                   CaptionML=[DEU=Zone für Kommissionierung;
-                                                              ENU=Zone for Picking];
-                                                   Description=FN WHS }
-    { 5232651;;Assigned User ID    ;Code50        ;TableRelation="Warehouse Employee" WHERE (Location Code=FIELD(Location Code));
-                                                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
-                                                              ENU=Assigned User ID];
-                                                   Description=FN WHS }
-    { 5407507;;Item No. 2          ;Code20        ;OnLookup=VAR
-                                                              Item_LT@62300 : Record 27;
-                                                            BEGIN
-                                                              // Fashion...
-                                                              Item_LT.RESET;
-                                                              Item_LT.GET("Item No.");
-                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN;
-                                                              // ...Fashion
-                                                            END;
-
-                                                   CaptionML=[DEU=Artikelnr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN Scan }
-    { 5407508;;Quantity for manual Package;Decimal;OnValidate=VAR
-                                                                ScanMgt_LC@5079200 : Codeunit 5407507;
-                                                              BEGIN
-                                                                // Fashion Scan...
-                                                                ScanMgt_LC.CheckQtyManualPackage(Rec);
-                                                                // ...Fashion Scan
-                                                              END;
-
-                                                   CaptionML=[DEU=Menge für manuelles Paket;
-                                                              ENU=Quantity for manual Package];
-                                                   DecimalPlaces=0:2;
-                                                   MinValue=0;
-                                                   BlankZero=Yes;
-                                                   Description=FN Scan }
-    { 5407509;;Qty. Packed TMP     ;Decimal       ;CaptionML=[DEU=Menge gepackt TMP;
-                                                              ENU=Qty. Packed TMP];
-                                                   Description=FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet }
-    { 5407510;;Total Volumen       ;Decimal       ;CaptionML=[DEU=Gesamtvolumen cm²;
-                                                              ENU=Total Volumen];
-                                                   Description=FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet }
-    { 5407511;;Total Gross Weight  ;Decimal       ;CaptionML=[DEU="Gesamtgewicht kg ";
-                                                              ENU=Total Gross Weight];
-                                                   Description=FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet }
   }
   KEYS
   {
@@ -647,29 +386,14 @@
     {    ;No.,Due Date                            ;MaintainSQLIndex=No }
     {    ;No.,Destination Type,Destination No.    ;MaintainSQLIndex=No }
     {    ;Source Type,Source Subtype,Source No.,Source Line No.,Assemble to Order;
-                                                   SumIndexFields=Qty. Outstanding,Qty. Outstanding (Base),Amount,Amount (LCY),Amount Qty. to Ship,Amount (LCY) Qty. to Ship;
+                                                   SumIndexFields=Qty. Outstanding,Qty. Outstanding (Base);
                                                    MaintainSIFTIndex=No }
     {    ;No.,Source Type,Source Subtype,Source No.,Source Line No.;
-                                                   SumIndexFields=Quantity,Qty. to Ship,Qty. Shipped;
                                                    MaintainSQLIndex=No }
     {    ;Item No.,Location Code,Variant Code,Due Date;
                                                    SumIndexFields=Qty. Outstanding (Base),Qty. Picked (Base),Qty. Shipped (Base);
                                                    MaintainSIFTIndex=No }
     {    ;Bin Code,Location Code                  ;SumIndexFields=Cubage,Weight;
-                                                   MaintainSIFTIndex=No }
-    {    ;Item No.,Location Code,Size Run,Size,Colour,Header Status,Shipment Date;
-                                                   SumIndexFields=Qty. Outstanding,Qty. Outstanding (Base),Qty. to Ship;
-                                                   MaintainSIFTIndex=No }
-    {    ;Header Status                           ;SumIndexFields=Qty. to Ship;
-                                                   MaintainSIFTIndex=No }
-    {    ;Source No.,Source Line No.,Source Subtype,Source Type;
-                                                   MaintainSIFTIndex=No }
-    {    ;Item No.,Variant Code,Location Code      }
-    {    ;Allocation Document No.                 ;SumIndexFields=Quantity }
-    {    ;Item No.,Location Code,Variant Code,Header Status,Shipment Date;
-                                                   SumIndexFields=Qty. Outstanding,Qty. Outstanding (Base),Qty. to Ship }
-    {    ;Destination No.,Destination Type,Source Type,Source Subtype,Header Status;
-                                                   SumIndexFields=Amount (LCY);
                                                    MaintainSIFTIndex=No }
   }
   FIELDGROUPS
@@ -686,7 +410,6 @@
       Text002@1004 : TextConst 'DEU=darf nicht größer als %1 Einheiten sein;ENU=must not be greater than %1 units';
       Text003@1005 : TextConst 'DEU=muss größer als 0 sein;ENU=must be greater than zero';
       Text005@1007 : TextConst 'DEU=Die kommissionierte Menge ist nicht ausreichend, um alle Zeilen zu liefern.;ENU=The picked quantity is not enough to ship all lines.';
-      ItemVariant_GT@5079200 : Record 5401;
       UOMMgt@1015 : Codeunit 5402;
       HideValidationDialog@1008 : Boolean;
       Text007@1010 : TextConst '@@@="Qty. Picked = 2 is greater than Qty. Shipped = 0. If you delete the Warehouse Shipment Line, the items will remain in the shipping area until you put them away.\Related Item Tracking information defined during pick will be deleted.\Do you still want to delete the Warehouse Shipment Line?";DEU="''%1 = %2'' ist größer als ''%3 = %4''. Wenn Sie ''%5'' löschen, verbleiben die Artikel im Versandbereich, bis sie eingelagert werden.\Entsprechende Artikelverfolgungsinformationen, die bei der Kommissionierung eingegeben wurden, werden gelöscht.\Möchten Sie ''%5'' wirklich löschen?";ENU="%1 = %2 is greater than %3 = %4. If you delete the %5, the items will remain in the shipping area until you put them away.\Related Item Tracking information defined during pick will be deleted.\Do you still want to delete the %5?"';
@@ -863,8 +586,7 @@
           REPEAT
             GetLocation("Location Code");
             IF Location."Require Pick" THEN
-            // VALIDATE("Qty. to Ship (Base)","Qty. Picked (Base)" - "Qty. Shipped (Base)") <= Fashion
-              VALIDATE("Qty. to Ship (Base)","Qty. (Base)" - "Qty. Shipped (Base)")       // Fashion
+              VALIDATE("Qty. to Ship (Base)","Qty. Picked (Base)" - "Qty. Shipped (Base)")
             ELSE
               VALIDATE("Qty. to Ship (Base)","Qty. Outstanding (Base)");
             MODIFY;
@@ -930,7 +652,6 @@
         WhseShipmentCreatePick.SetWhseShipmentLine(WhseShptLine,WhseShptHeader);
         WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
         WhseShipmentCreatePick.USEREQUESTPAGE(NOT HideValidationDialog);
-        COMMIT;  // Fashion BEDAV CLI 18.12.15
         WhseShipmentCreatePick.RUNMODAL;
         WhseShipmentCreatePick.GetResultMessage;
         CLEAR(WhseShipmentCreatePick);
@@ -1195,31 +916,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:   Item No.,Location Code,Size Run,Size,Colour,Header Status,Shipment Date
-                      Header Status
-                      Source No.,Source Line No.,Source Subtype,Source Type
-                      Item No.,Variant Code,Location Code  => Zuteilung
-                      Allocation Document No.  => Zuteilung
-                      Item No.,Location Code,Variant Code,Header Status,Shipment Date
-                      Destination No.,Destination Type,Source Type,Source Subtype,Header Status  => CalcDeliveryStatus
-
-      Fashion MDE,Scan,WHS
-
-      BEDAV LT 06.01.15 UpdateAmountsToShip_FN nur bei Auftrag
-      BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV CLI 18.12.15 Anpassung Fkt. CreatePickDoc
-      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-      beterna USC 13.03.2018 - #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-      beterna CLI 19.10.2018 - #1210 Berechnung Betrag auf WA-Zeile in Fkt. "FillWhseShpmtLineFields_FN" angepasst
-      beterna CLI 09.12.2018 - Feld 5079225Product Group Code im zuge Upgrade auf BC130 gelöscht
-      beterna CLI 30.07.2019 - Code-Isolierung: FN-Funktionen in COD5138701 "Whse. Shpt. Line Functions" ausgelagert:
-                                  - FillWhseShpmtLineFields_FN
-                                  - UpdateAmountsToShip_FN
-                                  - DeletePackageLines_FN
-                             - Funktion "GetVariant_FN" wegen Nichtverwendung im Code gelöscht
-    }
     END.
   }
 }

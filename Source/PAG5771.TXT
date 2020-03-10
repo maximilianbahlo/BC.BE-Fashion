@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -468,6 +468,8 @@
       WhseActivLine@1000 : Record 5767;
     BEGIN
       WhseActivLine.COPY(Rec);
+      WhseActivLine.SETRANGE("Activity Type","Activity Type");
+      WhseActivLine.SETRANGE("No.","No.");
       AutofillQtyToHandle(WhseActivLine);
     END;
 
@@ -477,6 +479,8 @@
       WhseActivLine@1000 : Record 5767;
     BEGIN
       WhseActivLine.COPY(Rec);
+      WhseActivLine.SETRANGE("Activity Type","Activity Type");
+      WhseActivLine.SETRANGE("No.","No.");
       DeleteQtyToHandle(WhseActivLine);
     END;
 

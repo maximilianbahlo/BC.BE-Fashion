@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -69,7 +69,7 @@
                                Item.COPYFILTER("Lot No. Filter",WhseEntry."Lot No.");
                                Item.COPYFILTER("Serial No. Filter",WhseEntry."Serial No.");
 
-                               IF NOT WhseEntry.FIND('-') THEN
+                               IF WhseEntry.ISEMPTY THEN
                                  CurrReport.BREAK;
 
                                FillProspectReservationEntryBuffer(Item,ItemJnlLine."Journal Template Name",ItemJnlLine."Journal Batch Name");
@@ -80,6 +80,7 @@
 
                OnAfterGetRecord=VAR
                                   ReservationEntry@1000 : Record 337;
+                                  SNLotNumbersByBin@1006 : Query 7300;
                                 BEGIN
                                   WITH AdjmtBinQuantityBuffer DO BEGIN
                                     Location.RESET;
@@ -87,41 +88,28 @@
                                     Location.SETRANGE("Directed Put-away and Pick",TRUE);
                                     IF Location.FINDSET THEN
                                       REPEAT
-                                        WhseEntry.SETRANGE("Location Code",Location.Code);
-                                        WhseEntry.SETRANGE("Bin Code",Location."Adjustment Bin Code");
-                                        IF WhseEntry.FINDSET THEN
-                                          REPEAT
-                                            IF WhseEntry."Qty. (Base)" <> 0 THEN BEGIN
-                                              RESET;
-                                              SETRANGE("Item No.",WhseEntry."Item No.");
-                                              SETRANGE("Variant Code",WhseEntry."Variant Code");
-                                              SETRANGE("Location Code",WhseEntry."Location Code");
-                                              SETRANGE("Bin Code",WhseEntry."Bin Code");
-                                              SETRANGE("Unit of Measure Code",WhseEntry."Unit of Measure Code");
-                                              IF WhseEntry."Lot No." <> '' THEN
-                                                SETRANGE("Lot No.",WhseEntry."Lot No.");
-                                              IF WhseEntry."Serial No." <> '' THEN
-                                                SETRANGE("Serial No.",WhseEntry."Serial No.");
-                                              IF FINDSET THEN BEGIN
-                                                "Qty. to Handle (Base)" := "Qty. to Handle (Base)" + WhseEntry."Qty. (Base)";
-                                                MODIFY;
-                                              END ELSE BEGIN
-                                                INIT;
-                                                "Item No." := WhseEntry."Item No.";
-                                                "Variant Code" := WhseEntry."Variant Code";
-                                                "Location Code" := WhseEntry."Location Code";
-                                                "Bin Code" := WhseEntry."Bin Code";
-                                                "Unit of Measure Code" := WhseEntry."Unit of Measure Code";
-                                                "Base Unit of Measure" := Item."Base Unit of Measure";
-                                                "Lot No." := WhseEntry."Lot No.";
-                                                "Serial No." := WhseEntry."Serial No.";
-                                                "Qty. to Handle (Base)" := WhseEntry."Qty. (Base)";
-                                                "Qty. Outstanding (Base)" := WhseEntry."Qty. (Base)";
-                                                OnBeforeAdjmtBinQuantityBufferInsert(AdjmtBinQuantityBuffer,WhseEntry);
-                                                INSERT;
-                                              END;
-                                            END;
-                                          UNTIL WhseEntry.NEXT = 0;
+                                        SNLotNumbersByBin.SETRANGE(Location_Code,Location.Code);
+                                        SNLotNumbersByBin.SETRANGE(Bin_Code,Location."Adjustment Bin Code");
+                                        SNLotNumbersByBin.SETRANGE(Item_No,Item."No.");
+                                        SNLotNumbersByBin.SETFILTER(Variant_Code,Item.GETFILTER("Variant Filter"));
+                                        SNLotNumbersByBin.SETFILTER(Lot_No,Item.GETFILTER("Lot No. Filter"));
+                                        SNLotNumbersByBin.SETFILTER(Serial_No,Item.GETFILTER("Serial No. Filter"));
+                                        SNLotNumbersByBin.OPEN;
+
+                                        WHILE SNLotNumbersByBin.READ DO BEGIN
+                                          INIT;
+                                          "Item No." := SNLotNumbersByBin.Item_No;
+                                          "Variant Code" := SNLotNumbersByBin.Variant_Code;
+                                          "Location Code" := SNLotNumbersByBin.Location_Code;
+                                          "Bin Code" := SNLotNumbersByBin.Bin_Code;
+                                          "Unit of Measure Code" := SNLotNumbersByBin.Unit_of_Measure_Code;
+                                          "Base Unit of Measure" := Item."Base Unit of Measure";
+                                          "Lot No." := SNLotNumbersByBin.Lot_No;
+                                          "Serial No." := SNLotNumbersByBin.Serial_No;
+                                          "Qty. to Handle (Base)" := SNLotNumbersByBin.Sum_Qty_Base;
+                                          OnBeforeAdjmtBinQuantityBufferInsert(AdjmtBinQuantityBuffer,WhseEntry);
+                                          INSERT;
+                                        END;
                                       UNTIL Location.NEXT = 0;
 
                                     RESET;
@@ -152,7 +140,6 @@
                                             ReservationEntry.CALCSUMS("Qty. to Handle (Base)");
                                             IF ReservationEntry."Qty. to Handle (Base)" <> 0 THEN BEGIN
                                               "Qty. to Handle (Base)" += ReservationEntry."Qty. to Handle (Base)";
-                                              "Qty. Outstanding (Base)" += ReservationEntry."Qty. to Handle (Base)";
                                               MODIFY;
                                             END;
                                           UNTIL ItemJnlLine.NEXT = 0;
@@ -162,56 +149,34 @@
                                 END;
 
                OnPostDataItem=VAR
-                                ItemUOM@1001 : Record 5404;
                                 QtyInUOM@1000 : Decimal;
                               BEGIN
                                 WITH AdjmtBinQuantityBuffer DO BEGIN
                                   RESET;
                                   IF FINDSET THEN
                                     REPEAT
-                                      IF "Location Code" <> '' THEN
-                                        SETRANGE("Location Code","Location Code");
+                                      SETRANGE("Location Code","Location Code");
                                       SETRANGE("Variant Code","Variant Code");
                                       SETRANGE("Unit of Measure Code","Unit of Measure Code");
 
-                                      WhseQtyBase := 0;
                                       SETFILTER("Qty. to Handle (Base)",'>0');
-                                      IF FINDSET THEN BEGIN
-                                        REPEAT
-                                          WhseQtyBase := WhseQtyBase - "Qty. to Handle (Base)";
-                                        UNTIL NEXT = 0
-                                      END;
+                                      CALCSUMS("Qty. to Handle (Base)");
+                                      QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)",UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"));
+                                      IF QtyInUOM <> 0 THEN
+                                        InsertItemJnlLine(AdjmtBinQuantityBuffer,QtyInUOM,-"Qty. to Handle (Base)","Unit of Measure Code",1);
 
-                                      ItemUOM.GET("Item No.","Unit of Measure Code");
-                                      QtyInUOM := ROUND(WhseQtyBase / ItemUOM."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
-                                      IF (QtyInUOM <> 0) AND FINDFIRST THEN
-                                        InsertItemJnlLine(
-                                          "Item No.","Variant Code","Location Code",
-                                          QtyInUOM,WhseQtyBase,"Unit of Measure Code",1);
-
-                                      WhseQtyBase := 0;
                                       SETFILTER("Qty. to Handle (Base)",'<0');
-                                      IF FINDSET THEN
-                                        REPEAT
-                                          WhseQtyBase := WhseQtyBase - "Qty. to Handle (Base)";
-                                        UNTIL NEXT = 0;
-                                      QtyInUOM := ROUND(WhseQtyBase / ItemUOM."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
-                                      IF (QtyInUOM <> 0) AND FINDFIRST THEN
-                                        InsertItemJnlLine(
-                                          "Item No.","Variant Code","Location Code",
-                                          QtyInUOM,WhseQtyBase,"Unit of Measure Code",0);
+                                      CALCSUMS("Qty. to Handle (Base)");
+                                      QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)",UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"));
+                                      IF QtyInUOM <> 0 THEN
+                                        InsertItemJnlLine(AdjmtBinQuantityBuffer,QtyInUOM,-"Qty. to Handle (Base)","Unit of Measure Code",0);
 
-                                      WhseQtyBase := 0;
+                                      // rounding residue
                                       SETRANGE("Qty. to Handle (Base)");
-                                      IF FINDSET THEN
-                                        REPEAT
-                                          WhseQtyBase := WhseQtyBase - "Qty. to Handle (Base)";
-                                        UNTIL NEXT = 0;
-                                      QtyInUOM := ROUND(WhseQtyBase / ItemUOM."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
-                                      IF ((QtyInUOM = 0) AND (WhseQtyBase < 0)) AND FINDFIRST THEN
-                                        InsertItemJnlLine(
-                                          "Item No.","Variant Code","Location Code",
-                                          WhseQtyBase,WhseQtyBase,"Base Unit of Measure",1);
+                                      CALCSUMS("Qty. to Handle (Base)");
+                                      QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)",UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"));
+                                      IF (QtyInUOM = 0) AND ("Qty. to Handle (Base)" > 0) THEN
+                                        InsertItemJnlLine(AdjmtBinQuantityBuffer,-"Qty. to Handle (Base)",-"Qty. to Handle (Base)","Base Unit of Measure",1);
 
                                       FINDLAST;
                                       SETRANGE("Location Code");
@@ -291,7 +256,6 @@
       Window@1019 : Dialog;
       PostingDate@1020 : Date;
       NextDocNo@1021 : Code[20];
-      WhseQtyBase@1007 : Decimal;
       NextLineNo@1023 : Integer;
       HideValidationDialog@1028 : Boolean;
 
@@ -312,9 +276,11 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertItemJnlLine@6(ItemNo@1000 : Code[20];VariantCode2@1001 : Code[10];LocationCode2@1003 : Code[10];Quantity2@1002 : Decimal;QuantityBase2@1005 : Decimal;UOM2@1009 : Code[10];EntryType2@1011 : 'Negative Adjmt.,Positive Adjmt.');
+    LOCAL PROCEDURE InsertItemJnlLine@6(VAR TempBinContentBuffer@1004 : TEMPORARY Record 7330;Quantity2@1002 : Decimal;QuantityBase2@1005 : Decimal;UOM2@1009 : Code[10];EntryType2@1011 : 'Negative Adjmt.,Positive Adjmt.');
     BEGIN
-      OnBeforeFunctionInsertItemJnlLine(ItemNo,VariantCode2,LocationCode2,Quantity2,QuantityBase2,UOM2,EntryType2);
+      OnBeforeFunctionInsertItemJnlLine(
+        TempBinContentBuffer."Item No.",TempBinContentBuffer."Variant Code",TempBinContentBuffer."Location Code",
+        Quantity2,QuantityBase2,UOM2,EntryType2);
 
       WITH ItemJnlLine DO BEGIN
         IF NextLineNo = 0 THEN BEGIN
@@ -341,9 +307,9 @@
             QuantityBase2 := -QuantityBase2;
           END;
           VALIDATE("Document No.",NextDocNo);
-          VALIDATE("Item No.",ItemNo);
-          VALIDATE("Variant Code",VariantCode2);
-          VALIDATE("Location Code",LocationCode2);
+          VALIDATE("Item No.",TempBinContentBuffer."Item No.");
+          VALIDATE("Variant Code",TempBinContentBuffer."Variant Code");
+          VALIDATE("Location Code",TempBinContentBuffer."Location Code");
           VALIDATE("Source Code",SourceCodeSetup."Item Journal");
           VALIDATE("Unit of Measure Code",UOM2);
           "Posting No. Series" := ItemJnlBatch."Posting No. Series";
@@ -355,10 +321,13 @@
           INSERT(TRUE);
           OnAfterInsertItemJnlLine(ItemJnlLine);
 
-          CreateReservationEntry(ItemJnlLine,Item,LocationCode2,EntryType2,UOM2);
+          CreateReservationEntry(ItemJnlLine,TempBinContentBuffer,EntryType2,UOM2);
         END;
       END;
-      OnAfterFunctionInsertItemJnlLine(ItemNo,VariantCode2,LocationCode2,Quantity2,QuantityBase2,UOM2,EntryType2,ItemJnlLine);
+
+      OnAfterFunctionInsertItemJnlLine(
+        TempBinContentBuffer."Item No.",TempBinContentBuffer."Variant Code",TempBinContentBuffer."Location Code",
+        Quantity2,QuantityBase2,UOM2,EntryType2,ItemJnlLine);
     END;
 
     [External]
@@ -395,43 +364,33 @@
         UNTIL ReservationEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreateReservationEntry@35(VAR ItemJournalLine@1000 : Record 83;VAR Item@1001 : Record 27;LocationCode@1002 : Code[10];EntryType@1003 : 'Negative Adjmt.,Positive Adjmt.';UOMCode@1006 : Code[10]);
+    LOCAL PROCEDURE CreateReservationEntry@35(VAR ItemJournalLine@1000 : Record 83;VAR TempBinContentBuffer@1001 : TEMPORARY Record 7330;EntryType@1003 : 'Negative Adjmt.,Positive Adjmt.';UOMCode@1006 : Code[10]);
     VAR
-      Location@1004 : Record 14;
       WarehouseEntry@1005 : Record 7312;
       WarehouseEntry2@1007 : Record 7312;
       CreateReservEntry@1009 : Codeunit 99000830;
       OrderLineNo@1008 : Integer;
     BEGIN
-      IF LocationCode = '' THEN
-        EXIT;
-
-      Location.GET(LocationCode);
-      IF NOT Location."Directed Put-away and Pick" THEN
-        EXIT;
-
-      WarehouseEntry.SETCURRENTKEY(
-        "Item No.","Bin Code","Location Code","Variant Code","Unit of Measure Code","Lot No.","Serial No.","Entry Type");
-      WarehouseEntry.SETRANGE("Item No.",ItemJournalLine."Item No.");
-      WarehouseEntry.SETRANGE("Bin Code",Location."Adjustment Bin Code");
-      WarehouseEntry.SETRANGE("Location Code",ItemJournalLine."Location Code");
-      WarehouseEntry.SETRANGE("Variant Code",ItemJournalLine."Variant Code");
-      WarehouseEntry.SETRANGE("Unit of Measure Code",UOMCode);
-      WarehouseEntry.SETFILTER("Lot No.",Item.GETFILTER("Lot No. Filter"));
-      WarehouseEntry.SETFILTER("Serial No.",Item.GETFILTER("Serial No. Filter"));
-      WarehouseEntry.SETFILTER("Entry Type",'%1|%2',EntryType,WarehouseEntry."Entry Type"::Movement);
-      IF NOT WarehouseEntry.FINDSET THEN
-        EXIT;
-
+      TempBinContentBuffer.FINDSET;
       REPEAT
-        TempReservationEntryBuffer.RESET;
-        WarehouseEntry.SETRANGE("Lot No.",WarehouseEntry."Lot No.");
-        WarehouseEntry.SETRANGE("Serial No.",WarehouseEntry."Serial No.");
-        WarehouseEntry.CALCSUMS("Qty. (Base)",Quantity);
-        UpdateWarehouseEntryQtyByReservationEntryBuffer(WarehouseEntry,WarehouseEntry."Lot No.",WarehouseEntry."Serial No.");
-
-        WarehouseEntry2.SETCURRENTKEY(
+        WarehouseEntry.SETCURRENTKEY(
           "Item No.","Bin Code","Location Code","Variant Code","Unit of Measure Code","Lot No.","Serial No.","Entry Type");
+        WarehouseEntry.SETRANGE("Item No.",TempBinContentBuffer."Item No.");
+        WarehouseEntry.SETRANGE("Bin Code",TempBinContentBuffer."Bin Code");
+        WarehouseEntry.SETRANGE("Location Code",TempBinContentBuffer."Location Code");
+        WarehouseEntry.SETRANGE("Variant Code",TempBinContentBuffer."Variant Code");
+        WarehouseEntry.SETRANGE("Unit of Measure Code",UOMCode);
+        WarehouseEntry.SETRANGE("Lot No.",TempBinContentBuffer."Lot No.");
+        WarehouseEntry.SETRANGE("Serial No.",TempBinContentBuffer."Serial No.");
+        WarehouseEntry.SETFILTER("Entry Type",'%1|%2',EntryType,WarehouseEntry."Entry Type"::Movement);
+        IF NOT WarehouseEntry.FINDFIRST THEN
+          EXIT;
+
+        TempReservationEntryBuffer.RESET;
+        WarehouseEntry.CALCSUMS("Qty. (Base)",Quantity);
+        UpdateWarehouseEntryQtyByReservationEntryBuffer(
+          WarehouseEntry,WarehouseEntry."Lot No.",WarehouseEntry."Serial No.");
+
         WarehouseEntry2.COPYFILTERS(WarehouseEntry);
         CASE EntryType OF
           EntryType::"Positive Adjmt.":
@@ -440,7 +399,8 @@
             WarehouseEntry2.SETRANGE("Entry Type",WarehouseEntry2."Entry Type"::"Positive Adjmt.");
         END;
         WarehouseEntry2.CALCSUMS("Qty. (Base)",Quantity);
-        UpdateWarehouseEntryQtyByReservationEntryBuffer(WarehouseEntry2,WarehouseEntry."Lot No.",WarehouseEntry."Serial No.");
+        UpdateWarehouseEntryQtyByReservationEntryBuffer(
+          WarehouseEntry2,WarehouseEntry."Lot No.",WarehouseEntry."Serial No.");
 
         IF ABS(WarehouseEntry2."Qty. (Base)") > ABS(WarehouseEntry."Qty. (Base)") THEN BEGIN
           WarehouseEntry."Qty. (Base)" := 0;
@@ -457,18 +417,17 @@
           CreateReservEntry.CreateReservEntryFor(
             DATABASE::"Item Journal Line",ItemJournalLine."Entry Type",ItemJournalLine."Journal Template Name",
             ItemJournalLine."Journal Batch Name",OrderLineNo,ItemJournalLine."Line No.",ItemJournalLine."Qty. per Unit of Measure",
-            ABS(WarehouseEntry.Quantity),ABS(WarehouseEntry."Qty. (Base)"),WarehouseEntry."Serial No.",WarehouseEntry."Lot No.");
-          IF WarehouseEntry."Qty. (Base)" < 0 THEN             // Only Date on positive adjustments
+            ABS(WarehouseEntry.Quantity),ABS(WarehouseEntry."Qty. (Base)"),
+            WarehouseEntry."Serial No.",WarehouseEntry."Lot No.");
+
+          IF WarehouseEntry."Qty. (Base)" < 0 THEN
             CreateReservEntry.SetDates(WarehouseEntry."Warranty Date",WarehouseEntry."Expiration Date");
+
           CreateReservEntry.CreateEntry(
             ItemJournalLine."Item No.",ItemJournalLine."Variant Code",ItemJournalLine."Location Code",ItemJournalLine.Description,
             0D,0D,0,TempReservationEntryBuffer."Reservation Status"::Prospect);
         END;
-
-        WarehouseEntry.FIND('+');
-        WarehouseEntry.SETFILTER("Lot No.",Item.GETFILTER("Lot No. Filter"));
-        WarehouseEntry.SETFILTER("Serial No.",Item.GETFILTER("Serial No. Filter"));
-      UNTIL WarehouseEntry.NEXT = 0;
+      UNTIL TempBinContentBuffer.NEXT = 0;
     END;
 
     LOCAL PROCEDURE UpdateWarehouseEntryQtyByReservationEntryBuffer@45(VAR WarehouseEntry@1000 : Record 7312;LotNo@1001 : Code[50];SerialNo@1002 : Code[50]);
@@ -481,10 +440,7 @@
       IF SerialNo <> '' THEN
         TempReservationEntryBuffer.SETRANGE("Serial No.",SerialNo);
 
-      IF WarehouseEntry."Qty. (Base)" > 0 THEN
-        TempReservationEntryBuffer.SETRANGE(Positive,FALSE)
-      ELSE
-        TempReservationEntryBuffer.SETRANGE(Positive,TRUE);
+      TempReservationEntryBuffer.SETRANGE(Positive,WarehouseEntry."Qty. (Base)" < 0);
       TempReservationEntryBuffer.CALCSUMS("Quantity (Base)",Quantity);
 
       WarehouseEntry."Qty. (Base)" += TempReservationEntryBuffer."Quantity (Base)";

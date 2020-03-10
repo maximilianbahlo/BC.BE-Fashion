@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -134,10 +134,13 @@
 
       TypeHelper.TransferFieldsWithValidate(TempFieldBuffer,SalesOrderEntityBuffer,TargetRecordRef);
 
-      TargetRecordRef.SETTABLE(SalesHeader);
+      // SetTable does not transfer globals, which will affect the logic in OnInsert trigger. We have to insert here and modify latter.
+      TargetRecordRef.INSERT(TRUE);
+
+      SalesHeader.GET(TargetRecordRef.RECORDID);
       SalesHeader.CopySellToAddressToBillToAddress;
       SalesHeader.SetDefaultPaymentServices;
-      SalesHeader.INSERT(TRUE);
+      SalesHeader.MODIFY(TRUE);
 
       SalesOrderEntityBuffer."No." := SalesHeader."No.";
       SalesOrderEntityBuffer.FIND;

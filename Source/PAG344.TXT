@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00.01,INS;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Navigate;
+    CaptionML=[DEU=Navigieren;
                ENU=Navigate];
     ApplicationArea=#Basic,#Suite,#FixedAssets,#Service,#CostAccounting;
     SaveValues=No;
@@ -22,7 +22,7 @@
     AdditionalSearchTermsML=[DEU=Finden,Suchen,Analysieren;
                              ENU=find,search,analyze];
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Suchen nach;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Suchen nach;
                                 ENU=New,Process,Report,Find By];
     OnInit=BEGIN
              SourceNameEnable := TRUE;
@@ -292,7 +292,7 @@
                 Name=SerialNoFilter;
                 CaptionML=[DEU=Seriennummer;
                            ENU=Serial No.];
-                ToolTipML=[DEU=Legt das Buchungsdatum des Belegs fest, an dem Sie das Fenster "Navigate" vom Beleg aus geöffnet haben. Die Belegnummer des Postens wird im Feld "Belegnr." angezeigt.;
+                ToolTipML=[DEU=Legt das Buchungsdatum des Belegs fest, an dem Sie das Fenster "Navigieren" vom Beleg aus geöffnet haben. Die Belegnummer des Postens wird im Feld "Belegnr." angezeigt.;
                            ENU=Specifies the posting date of the document when you have opened the Navigate window from the document. The entry's document number is shown in the Document No. field.];
                 ApplicationArea=#ItemTracking;
                 SourceExpr=SerialNoFilter;
@@ -368,7 +368,7 @@
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Zugehörige Posten;
                            ENU=Related Entries];
-                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der die Funktion "Navigate" Posten mit der ausgewählten Belegnummer und/oder dem Buchungsdatum gefunden hat.;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der die Funktion "Navigieren" Posten mit der ausgewählten Belegnummer und/oder dem Buchungsdatum gefunden hat.;
                            ENU=Specifies the name of the table where the Navigate facility has found entries with the selected document number and/or posting date.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Name" }
@@ -377,7 +377,7 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Anzahl Posten;
                            ENU=No. of Entries];
-                ToolTipML=[DEU=Gibt die Anzahl der Belege an, die die Funktion "Navigate" in der Tabelle mit den ausgewählten Posten gefunden hat.;
+                ToolTipML=[DEU=Gibt die Anzahl der Belege an, die die Funktion "Navigieren" in der Tabelle mit den ausgewählten Posten gefunden hat.;
                            ENU=Specifies the number of documents that the Navigate facility has found in the table with the selected entries.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Records";
@@ -454,7 +454,7 @@
       Text013@1013 : TextConst 'DEU=Es gibt keine geb. Datensätze mit dieser Belegnummer.;ENU=There are no posted records with this document number.';
       Text014@1014 : TextConst 'DEU=Es gibt keine Datensätze mit dieser Kombination aus Belegnummer und Buchungsdatum.;ENU=There are no posted records with this combination of document number and posting date.';
       Text015@1015 : TextConst 'DEU=Die Suche ergibt zu viele externe Belege. Geben Sie eine Kontaktnummer an.;ENU=The search results in too many external documents. Specify a business contact no.';
-      Text016@1016 : TextConst 'DEU=Das Suchergebnis ist in zu vielen externen Belegen. Verwenden Sie Navigate an den relevanten Posten.;ENU=The search results in too many external documents. Use Navigate from the relevant ledger entries.';
+      Text016@1016 : TextConst 'DEU=Das Suchergebnis ist in zu vielen externen Belegen. Verwenden Sie Navigieren an den relevanten Posten.;ENU=The search results in too many external documents. Use Navigate from the relevant ledger entries.';
       Text017@1017 : TextConst 'DEU=Gebuchte Rücksendung;ENU=Posted Return Receipt';
       Text018@1018 : TextConst 'DEU=Gebuchte Rücklieferung;ENU=Posted Return Shipment';
       Text019@1019 : TextConst 'DEU=Geb. Umlag.-Ausgang;ENU=Posted Transfer Shipment';
@@ -682,66 +682,17 @@
       SourceNo2@1005 : Code[20];
       PostingDate@1000 : Date;
       IsSourceUpdated@1001 : Boolean;
+      HideDialog@1006 : Boolean;
     BEGIN
-      Window.OPEN(Text002);
+      OnBeforeFindRecords(HideDialog);
+      IF NOT HideDialog THEN
+        Window.OPEN(Text002);
       RESET;
       DELETEALL;
       "Entry No." := 0;
 
-      // posted documents
-      FindIncomingDocumentRecords;
-      FindEmployeeRecords;
-      FindSalesShipmentHeader;
-      FindSalesInvoiceHeader;
-      FindReturnRcptHeader;
-      FindSalesCrMemoHeader;
-      FindServShipmentHeader;
-      FindServInvoiceHeader;
-      FindServCrMemoHeader;
-      FindIssuedReminderHeader;
-      FindIssuedFinChrgMemoHeader;
-      FindPurchRcptHeader;
-      FindPurchInvoiceHeader;
-      FindReturnShptHeader;
-      FindPurchCrMemoHeader;
-      FindProdOrderHeader;
-      FindPostedAssemblyHeader;
-      FindTransShptHeader;
-      FindTransRcptHeader;
-      FindPstdPhysInvtOrderHdr;
-      FindPostedWhseShptLine;
-      FindPostedWhseRcptLine;
-      IF IssuedDeliveryReminderHeader.READPERMISSION THEN BEGIN
-        IssuedDeliveryReminderHeader.RESET;
-        IssuedDeliveryReminderHeader.SETFILTER("No.",DocNoFilter);
-        IssuedDeliveryReminderHeader.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(Rec,
-          DATABASE::"Issued Deliv. Reminder Header",0,IssuedDeliveryReminderHeader.TABLECAPTION,IssuedDeliveryReminderHeader.COUNT);
-      END;
-
-      // ledger entries
-      FindGLEntries;
-      FindVATEntries;
-      FindCustEntries;
-      FindReminderEntries;
-      FindVendEntries;
-      FindInvtEntries;
-      FindResEntries;
-      FindJobEntries;
-      FindBankEntries;
-      FindFAEntries;
-      FindCapEntries;
-      FindWhseEntries;
-      FindServEntries;
-      FindCostEntries;
-      IF DelivReminLedgerEntries.READPERMISSION THEN BEGIN
-        DelivReminLedgerEntries.RESET;
-        DelivReminLedgerEntries.SETCURRENTKEY("Reminder No.","Posting Date");
-        DelivReminLedgerEntries.SETFILTER("Reminder No.",DocNoFilter);
-        DelivReminLedgerEntries.SETFILTER("Posting Date",PostingDateFilter);
-        InsertIntoDocEntry(
-          Rec,DATABASE::"Delivery Reminder Ledger Entry",0,DelivReminLedgerEntries.TABLECAPTION,DelivReminLedgerEntries.COUNT);
-      END;
+      FindPostedDocuments;
+      FindLedgerEntries;
 
       OnAfterNavigateFindRecords(Rec,DocNoFilter,PostingDateFilter);
       DocExists := FINDFIRST;
@@ -751,155 +702,11 @@
         IF (NoOfRecords(DATABASE::"Cust. Ledger Entry") + NoOfRecords(DATABASE::"Vendor Ledger Entry") <= 1) AND
            (GetDocumentCount <= 1)
         THEN BEGIN
-          // Service Management
-          IF NoOfRecords(DATABASE::"Service Ledger Entry") = 1 THEN BEGIN
-            ServLedgerEntry.FINDFIRST;
-            IF ServLedgerEntry.Type = ServLedgerEntry.Type::"Service Contract" THEN
-              SetSource(
-                ServLedgerEntry."Posting Date",FORMAT(ServLedgerEntry."Document Type"),ServLedgerEntry."Document No.",
-                2,ServLedgerEntry."Service Contract No.")
-            ELSE
-              SetSource(
-                ServLedgerEntry."Posting Date",FORMAT(ServLedgerEntry."Document Type"),ServLedgerEntry."Document No.",
-                2,ServLedgerEntry."Service Order No.")
-          END;
-          IF NoOfRecords(DATABASE::"Warranty Ledger Entry") = 1 THEN BEGIN
-            WarrantyLedgerEntry.FINDFIRST;
-            SetSource(
-              WarrantyLedgerEntry."Posting Date",'',WarrantyLedgerEntry."Document No.",
-              2,WarrantyLedgerEntry."Service Order No.")
-          END;
+          SetSourceForService;
+          SetSourceForSales;
+          SetSourceForPurchase;
+          SetSourceForServiceDoc;
 
-          // Sales
-          IF NoOfRecords(DATABASE::"Cust. Ledger Entry") = 1 THEN BEGIN
-            CustLedgEntry.FINDFIRST;
-            SetSource(
-              CustLedgEntry."Posting Date",FORMAT(CustLedgEntry."Document Type"),CustLedgEntry."Document No.",
-              1,CustLedgEntry."Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Detailed Cust. Ledg. Entry") = 1 THEN BEGIN
-            DtldCustLedgEntry.FINDFIRST;
-            SetSource(
-              DtldCustLedgEntry."Posting Date",FORMAT(DtldCustLedgEntry."Document Type"),DtldCustLedgEntry."Document No.",
-              1,DtldCustLedgEntry."Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Sales Invoice Header") = 1 THEN BEGIN
-            SalesInvHeader.FINDFIRST;
-            SetSource(
-              SalesInvHeader."Posting Date",FORMAT("Table Name"),SalesInvHeader."No.",
-              1,SalesInvHeader."Bill-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Sales Cr.Memo Header") = 1 THEN BEGIN
-            SalesCrMemoHeader.FINDFIRST;
-            SetSource(
-              SalesCrMemoHeader."Posting Date",FORMAT("Table Name"),SalesCrMemoHeader."No.",
-              1,SalesCrMemoHeader."Bill-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Return Receipt Header") = 1 THEN BEGIN
-            ReturnRcptHeader.FINDFIRST;
-            SetSource(
-              ReturnRcptHeader."Posting Date",FORMAT("Table Name"),ReturnRcptHeader."No.",
-              1,ReturnRcptHeader."Sell-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Sales Shipment Header") = 1 THEN BEGIN
-            SalesShptHeader.FINDFIRST;
-            SetSource(
-              SalesShptHeader."Posting Date",FORMAT("Table Name"),SalesShptHeader."No.",
-              1,SalesShptHeader."Sell-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Posted Whse. Shipment Line") = 1 THEN BEGIN
-            PostedWhseShptLine.FINDFIRST;
-            SetSource(
-              PostedWhseShptLine."Posting Date",FORMAT("Table Name"),PostedWhseShptLine."Posted Source No.",
-              1,PostedWhseShptLine."Destination No.");
-          END;
-          IF NoOfRecords(DATABASE::"Issued Reminder Header") = 1 THEN BEGIN
-            IssuedReminderHeader.FINDFIRST;
-            SetSource(
-              IssuedReminderHeader."Posting Date",FORMAT("Table Name"),IssuedReminderHeader."No.",
-              1,IssuedReminderHeader."Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Issued Fin. Charge Memo Header") = 1 THEN BEGIN
-            IssuedFinChrgMemoHeader.FINDFIRST;
-            SetSource(
-              IssuedFinChrgMemoHeader."Posting Date",FORMAT("Table Name"),IssuedFinChrgMemoHeader."No.",
-              1,IssuedFinChrgMemoHeader."Customer No.");
-          END;
-
-          IF NoOfRecords(DATABASE::"Service Invoice Header") = 1 THEN BEGIN
-            ServInvHeader.FINDFIRST;
-            SetSource(
-              ServInvHeader."Posting Date",FORMAT("Table Name"),ServInvHeader."No.",
-              1,ServInvHeader."Bill-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Service Cr.Memo Header") = 1 THEN BEGIN
-            ServCrMemoHeader.FINDFIRST;
-            SetSource(
-              ServCrMemoHeader."Posting Date",FORMAT("Table Name"),ServCrMemoHeader."No.",
-              1,ServCrMemoHeader."Bill-to Customer No.");
-          END;
-          IF NoOfRecords(DATABASE::"Service Shipment Header") = 1 THEN BEGIN
-            ServShptHeader.FINDFIRST;
-            SetSource(
-              ServShptHeader."Posting Date",FORMAT("Table Name"),ServShptHeader."No.",
-              1,ServShptHeader."Customer No.");
-          END;
-
-          // Purchase
-          IF NoOfRecords(DATABASE::"Vendor Ledger Entry") = 1 THEN BEGIN
-            VendLedgEntry.FINDFIRST;
-            SetSource(
-              VendLedgEntry."Posting Date",FORMAT(VendLedgEntry."Document Type"),VendLedgEntry."Document No.",
-              2,VendLedgEntry."Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Detailed Vendor Ledg. Entry") = 1 THEN BEGIN
-            DtldVendLedgEntry.FINDFIRST;
-            SetSource(
-              DtldVendLedgEntry."Posting Date",FORMAT(DtldVendLedgEntry."Document Type"),DtldVendLedgEntry."Document No.",
-              2,DtldVendLedgEntry."Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Purch. Inv. Header") = 1 THEN BEGIN
-            PurchInvHeader.FINDFIRST;
-            SetSource(
-              PurchInvHeader."Posting Date",FORMAT("Table Name"),PurchInvHeader."No.",
-              2,PurchInvHeader."Pay-to Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Purch. Cr. Memo Hdr.") = 1 THEN BEGIN
-            PurchCrMemoHeader.FINDFIRST;
-            SetSource(
-              PurchCrMemoHeader."Posting Date",FORMAT("Table Name"),PurchCrMemoHeader."No.",
-              2,PurchCrMemoHeader."Pay-to Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Return Shipment Header") = 1 THEN BEGIN
-            ReturnShptHeader.FINDFIRST;
-            SetSource(
-              ReturnShptHeader."Posting Date",FORMAT("Table Name"),ReturnShptHeader."No.",
-              2,ReturnShptHeader."Buy-from Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Purch. Rcpt. Header") = 1 THEN BEGIN
-            PurchRcptHeader.FINDFIRST;
-            SetSource(
-              PurchRcptHeader."Posting Date",FORMAT("Table Name"),PurchRcptHeader."No.",
-              2,PurchRcptHeader."Buy-from Vendor No.");
-          END;
-          IF NoOfRecords(DATABASE::"Posted Whse. Receipt Line") = 1 THEN BEGIN
-            PostedWhseRcptLine.FINDFIRST;
-            SetSource(
-              PostedWhseRcptLine."Posting Date",FORMAT("Table Name"),PostedWhseRcptLine."Posted Source No.",
-              2,'');
-          END;
-          IF NoOfRecords(DATABASE::"Pstd. Phys. Invt. Order Hdr") = 1 THEN BEGIN
-            PstdPhysInvtOrderHdr.FINDFIRST;
-            SetSource(
-              PstdPhysInvtOrderHdr."Posting Date",FORMAT("Table Name"),PstdPhysInvtOrderHdr."No.",
-              3,'');
-          END;
-          IF NoOfRecords(DATABASE::"Issued Deliv. Reminder Header") = 1 THEN BEGIN
-            IssuedDeliveryReminderHeader.FINDFIRST;
-            SetSource(
-              IssuedDeliveryReminderHeader."Posting Date",FORMAT("Table Name"),IssuedDeliveryReminderHeader."No.",
-              2,IssuedDeliveryReminderHeader."Vendor No.");
-          END;
           IsSourceUpdated := FALSE;
           OnFindRecordsOnAfterSetSource(
             Rec,PostingDate,DocType2,DocNo2,SourceType2,SourceNo2,DocNoFilter,PostingDateFilter,IsSourceUpdated);
@@ -923,7 +730,34 @@
       IF UpdateForm THEN
         UpdateFormAfterFindRecords;
 
-      Window.CLOSE;
+      IF NOT HideDialog THEN
+        Window.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FindLedgerEntries@73();
+    BEGIN
+      FindGLEntries;
+      FindVATEntries;
+      FindCustEntries;
+      FindReminderEntries;
+      FindVendEntries;
+      FindInvtEntries;
+      FindResEntries;
+      FindJobEntries;
+      FindBankEntries;
+      FindFAEntries;
+      FindCapEntries;
+      FindWhseEntries;
+      FindServEntries;
+      FindCostEntries;
+      IF DelivReminLedgerEntries.READPERMISSION THEN BEGIN
+        DelivReminLedgerEntries.RESET;
+        DelivReminLedgerEntries.SETCURRENTKEY("Reminder No.","Posting Date");
+        DelivReminLedgerEntries.SETFILTER("Reminder No.",DocNoFilter);
+        DelivReminLedgerEntries.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(
+          Rec,DATABASE::"Delivery Reminder Ledger Entry",0,DelivReminLedgerEntries.TABLECAPTION,DelivReminLedgerEntries.COUNT);
+      END;
     END;
 
     LOCAL PROCEDURE FindCustEntries@42();
@@ -1147,6 +981,39 @@
         JobWIPGLEntry.SETFILTER("Document No.",DocNoFilter);
         JobWIPGLEntry.SETFILTER("Posting Date",PostingDateFilter);
         InsertIntoDocEntry(Rec,DATABASE::"Job WIP G/L Entry",0,JobWIPGLEntry.TABLECAPTION,JobWIPGLEntry.COUNT);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedDocuments@75();
+    BEGIN
+      FindIncomingDocumentRecords;
+      FindEmployeeRecords;
+      FindSalesShipmentHeader;
+      FindSalesInvoiceHeader;
+      FindReturnRcptHeader;
+      FindSalesCrMemoHeader;
+      FindServShipmentHeader;
+      FindServInvoiceHeader;
+      FindServCrMemoHeader;
+      FindIssuedReminderHeader;
+      FindIssuedFinChrgMemoHeader;
+      FindPurchRcptHeader;
+      FindPurchInvoiceHeader;
+      FindReturnShptHeader;
+      FindPurchCrMemoHeader;
+      FindProdOrderHeader;
+      FindPostedAssemblyHeader;
+      FindTransShptHeader;
+      FindTransRcptHeader;
+      FindPstdPhysInvtOrderHdr;
+      FindPostedWhseShptLine;
+      FindPostedWhseRcptLine;
+      IF IssuedDeliveryReminderHeader.READPERMISSION THEN BEGIN
+        IssuedDeliveryReminderHeader.RESET;
+        IssuedDeliveryReminderHeader.SETFILTER("No.",DocNoFilter);
+        IssuedDeliveryReminderHeader.SETFILTER("Posting Date",PostingDateFilter);
+        InsertIntoDocEntry(Rec,
+          DATABASE::"Issued Deliv. Reminder Header",0,IssuedDeliveryReminderHeader.TABLECAPTION,IssuedDeliveryReminderHeader.COUNT);
       END;
     END;
 
@@ -1458,6 +1325,165 @@
       SourceTypeEnable := SourceType2 <> 0;
       SourceNoEnable := SourceType2 <> 0;
       SourceNameEnable := SourceType2 <> 0;
+    END;
+
+    LOCAL PROCEDURE SetSourceForPurchase@84();
+    BEGIN
+      IF NoOfRecords(DATABASE::"Vendor Ledger Entry") = 1 THEN BEGIN
+        VendLedgEntry.FINDFIRST;
+        SetSource(
+          VendLedgEntry."Posting Date",FORMAT(VendLedgEntry."Document Type"),VendLedgEntry."Document No.",
+          2,VendLedgEntry."Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Detailed Vendor Ledg. Entry") = 1 THEN BEGIN
+        DtldVendLedgEntry.FINDFIRST;
+        SetSource(
+          DtldVendLedgEntry."Posting Date",FORMAT(DtldVendLedgEntry."Document Type"),DtldVendLedgEntry."Document No.",
+          2,DtldVendLedgEntry."Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Purch. Inv. Header") = 1 THEN BEGIN
+        PurchInvHeader.FINDFIRST;
+        SetSource(
+          PurchInvHeader."Posting Date",FORMAT("Table Name"),PurchInvHeader."No.",
+          2,PurchInvHeader."Pay-to Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Purch. Cr. Memo Hdr.") = 1 THEN BEGIN
+        PurchCrMemoHeader.FINDFIRST;
+        SetSource(
+          PurchCrMemoHeader."Posting Date",FORMAT("Table Name"),PurchCrMemoHeader."No.",
+          2,PurchCrMemoHeader."Pay-to Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Return Shipment Header") = 1 THEN BEGIN
+        ReturnShptHeader.FINDFIRST;
+        SetSource(
+          ReturnShptHeader."Posting Date",FORMAT("Table Name"),ReturnShptHeader."No.",
+          2,ReturnShptHeader."Buy-from Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Purch. Rcpt. Header") = 1 THEN BEGIN
+        PurchRcptHeader.FINDFIRST;
+        SetSource(
+          PurchRcptHeader."Posting Date",FORMAT("Table Name"),PurchRcptHeader."No.",
+          2,PurchRcptHeader."Buy-from Vendor No.");
+      END;
+      IF NoOfRecords(DATABASE::"Posted Whse. Receipt Line") = 1 THEN BEGIN
+        PostedWhseRcptLine.FINDFIRST;
+        SetSource(
+          PostedWhseRcptLine."Posting Date",FORMAT("Table Name"),PostedWhseRcptLine."Posted Source No.",
+          2,'');
+      END;
+      IF NoOfRecords(DATABASE::"Pstd. Phys. Invt. Order Hdr") = 1 THEN BEGIN
+        PstdPhysInvtOrderHdr.FINDFIRST;
+        SetSource(
+          PstdPhysInvtOrderHdr."Posting Date",FORMAT("Table Name"),PstdPhysInvtOrderHdr."No.",
+          3,'');
+      END;
+      IF NoOfRecords(DATABASE::"Issued Deliv. Reminder Header") = 1 THEN BEGIN
+        IssuedDeliveryReminderHeader.FINDFIRST;
+        SetSource(
+          IssuedDeliveryReminderHeader."Posting Date",FORMAT("Table Name"),IssuedDeliveryReminderHeader."No.",
+          2,IssuedDeliveryReminderHeader."Vendor No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE SetSourceForSales@83();
+    BEGIN
+      IF NoOfRecords(DATABASE::"Cust. Ledger Entry") = 1 THEN BEGIN
+        CustLedgEntry.FINDFIRST;
+        SetSource(
+          CustLedgEntry."Posting Date",FORMAT(CustLedgEntry."Document Type"),CustLedgEntry."Document No.",
+          1,CustLedgEntry."Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Detailed Cust. Ledg. Entry") = 1 THEN BEGIN
+        DtldCustLedgEntry.FINDFIRST;
+        SetSource(
+          DtldCustLedgEntry."Posting Date",FORMAT(DtldCustLedgEntry."Document Type"),DtldCustLedgEntry."Document No.",
+          1,DtldCustLedgEntry."Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Sales Invoice Header") = 1 THEN BEGIN
+        SalesInvHeader.FINDFIRST;
+        SetSource(
+          SalesInvHeader."Posting Date",FORMAT("Table Name"),SalesInvHeader."No.",
+          1,SalesInvHeader."Bill-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Sales Cr.Memo Header") = 1 THEN BEGIN
+        SalesCrMemoHeader.FINDFIRST;
+        SetSource(
+          SalesCrMemoHeader."Posting Date",FORMAT("Table Name"),SalesCrMemoHeader."No.",
+          1,SalesCrMemoHeader."Bill-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Return Receipt Header") = 1 THEN BEGIN
+        ReturnRcptHeader.FINDFIRST;
+        SetSource(
+          ReturnRcptHeader."Posting Date",FORMAT("Table Name"),ReturnRcptHeader."No.",
+          1,ReturnRcptHeader."Sell-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Sales Shipment Header") = 1 THEN BEGIN
+        SalesShptHeader.FINDFIRST;
+        SetSource(
+          SalesShptHeader."Posting Date",FORMAT("Table Name"),SalesShptHeader."No.",
+          1,SalesShptHeader."Sell-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Posted Whse. Shipment Line") = 1 THEN BEGIN
+        PostedWhseShptLine.FINDFIRST;
+        SetSource(
+          PostedWhseShptLine."Posting Date",FORMAT("Table Name"),PostedWhseShptLine."Posted Source No.",
+          1,PostedWhseShptLine."Destination No.");
+      END;
+      IF NoOfRecords(DATABASE::"Issued Reminder Header") = 1 THEN BEGIN
+        IssuedReminderHeader.FINDFIRST;
+        SetSource(
+          IssuedReminderHeader."Posting Date",FORMAT("Table Name"),IssuedReminderHeader."No.",
+          1,IssuedReminderHeader."Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Issued Fin. Charge Memo Header") = 1 THEN BEGIN
+        IssuedFinChrgMemoHeader.FINDFIRST;
+        SetSource(
+          IssuedFinChrgMemoHeader."Posting Date",FORMAT("Table Name"),IssuedFinChrgMemoHeader."No.",
+          1,IssuedFinChrgMemoHeader."Customer No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE SetSourceForService@82();
+    BEGIN
+      IF NoOfRecords(DATABASE::"Service Ledger Entry") = 1 THEN BEGIN
+        ServLedgerEntry.FINDFIRST;
+        IF ServLedgerEntry.Type = ServLedgerEntry.Type::"Service Contract" THEN
+          SetSource(
+            ServLedgerEntry."Posting Date",FORMAT(ServLedgerEntry."Document Type"),ServLedgerEntry."Document No.",
+            2,ServLedgerEntry."Service Contract No.")
+        ELSE
+          SetSource(
+            ServLedgerEntry."Posting Date",FORMAT(ServLedgerEntry."Document Type"),ServLedgerEntry."Document No.",
+            2,ServLedgerEntry."Service Order No.")
+      END;
+      IF NoOfRecords(DATABASE::"Warranty Ledger Entry") = 1 THEN BEGIN
+        WarrantyLedgerEntry.FINDFIRST;
+        SetSource(
+          WarrantyLedgerEntry."Posting Date",'',WarrantyLedgerEntry."Document No.",
+          2,WarrantyLedgerEntry."Service Order No.")
+      END;
+    END;
+
+    LOCAL PROCEDURE SetSourceForServiceDoc@79();
+    BEGIN
+      IF NoOfRecords(DATABASE::"Service Invoice Header") = 1 THEN BEGIN
+        ServInvHeader.FINDFIRST;
+        SetSource(
+          ServInvHeader."Posting Date",FORMAT("Table Name"),ServInvHeader."No.",
+          1,ServInvHeader."Bill-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Service Cr.Memo Header") = 1 THEN BEGIN
+        ServCrMemoHeader.FINDFIRST;
+        SetSource(
+          ServCrMemoHeader."Posting Date",FORMAT("Table Name"),ServCrMemoHeader."No.",
+          1,ServCrMemoHeader."Bill-to Customer No.");
+      END;
+      IF NoOfRecords(DATABASE::"Service Shipment Header") = 1 THEN BEGIN
+        ServShptHeader.FINDFIRST;
+        SetSource(
+          ServShptHeader."Posting Date",FORMAT("Table Name"),ServShptHeader."No.",
+          1,ServShptHeader."Customer No.");
+      END;
     END;
 
     LOCAL PROCEDURE ShowRecords@6();
@@ -2011,6 +2037,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeFindRecords@52(VAR HideDialog@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeNavigateShowRecords@30(TableID@1003 : Integer;DocNoFilter@1002 : Text;PostingDateFilter@1001 : Text;ItemTrackingSearch@1000 : Boolean;VAR TempDocumentEntry@1004 : TEMPORARY Record 265;VAR IsHandled@1005 : Boolean;SalesInvoiceHeader@1011 : Record 112;SalesCrMemoHeader@1010 : Record 114;PurchInvHeader@1009 : Record 122;PurchCrMemoHdr@1008 : Record 124;ServiceInvoiceHeader@1007 : Record 5992;ServiceCrMemoHeader@1006 : Record 5994);
     BEGIN
     END;
@@ -2026,15 +2057,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

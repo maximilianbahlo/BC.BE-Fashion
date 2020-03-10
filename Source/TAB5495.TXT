@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -101,6 +101,14 @@
                                                    DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Zahlungsbedingungscode;
                                                               ENU=Payment Terms Code] }
+    { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   OnValidate=BEGIN
+                                                                UpdateShipmentMethodId;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shipment Method Code;
+                                                              ENU=Shipment Method Code] }
     { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
@@ -292,6 +300,14 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsbedingungskennung;
                                                               ENU=Payment Terms Id] }
+    { 9636;   ;Shipment Method Id  ;GUID          ;TableRelation="Shipment Method".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateShipmentMethodCode;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Shipment Method Id;
+                                                              ENU=Shipment Method Id] }
     { 9638;   ;Bill-to Customer Id ;GUID          ;TableRelation=Customer.Id;
                                                    OnValidate=BEGIN
                                                                 UpdateBillToCustomerNo;
@@ -375,6 +391,22 @@
       "Payment Terms Id" := PaymentTerms.Id;
     END;
 
+    [External]
+    PROCEDURE UpdateShipmentMethodId@58();
+    VAR
+      ShipmentMethod@1000 : Record 10;
+    BEGIN
+      IF "Shipment Method Code" = '' THEN BEGIN
+        CLEAR("Shipment Method Id");
+        EXIT;
+      END;
+
+      IF NOT ShipmentMethod.GET("Shipment Method Code") THEN
+        EXIT;
+
+      "Shipment Method Id" := ShipmentMethod.Id;
+    END;
+
     LOCAL PROCEDURE UpdateSellToCustomerNo@1();
     VAR
       Customer@1000 : Record 18;
@@ -423,6 +455,18 @@
       VALIDATE("Payment Terms Code",PaymentTerms.Code);
     END;
 
+    LOCAL PROCEDURE UpdateShipmentMethodCode@59();
+    VAR
+      ShipmentMethod@1000 : Record 10;
+    BEGIN
+      IF NOT ISNULLGUID("Shipment Method Id") THEN BEGIN
+        ShipmentMethod.SETRANGE(Id,"Shipment Method Id");
+        ShipmentMethod.FINDFIRST;
+      END;
+
+      VALIDATE("Shipment Method Code",ShipmentMethod.Code);
+    END;
+
     [External]
     PROCEDURE UpdateReferencedRecordIds@5();
     BEGIN
@@ -430,6 +474,7 @@
       UpdateBillToCustomerId;
       UpdateCurrencyId;
       UpdatePaymentTermsId;
+      UpdateShipmentMethodId;
 
       UpdateGraphContactId;
     END;

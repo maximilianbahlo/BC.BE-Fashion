@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=12.08.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01,FN14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -135,7 +135,7 @@
         WhseEntry."Phys Invt Counting Period Code" := "Phys Invt Counting Period Code";
         WhseEntry."Phys Invt Counting Period Type" := "Phys Invt Counting Period Type";
 
-        OnInitWhseEntryCopyFromWhseJnlLine(WhseEntry,WhseJnlLine,OnMovement);
+        OnInitWhseEntryCopyFromWhseJnlLine(WhseEntry,WhseJnlLine,OnMovement,Sign);
 
         IF Sign > 0 THEN BEGIN
           IF BinCode <> Location."Adjustment Bin Code" THEN BEGIN
@@ -151,8 +151,6 @@
           IF BinCode <> Location."Adjustment Bin Code" THEN
             DeleteFromBinContent(WhseEntry);
         END;
-
-        OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
       END;
     END;
 
@@ -254,10 +252,8 @@
 
     LOCAL PROCEDURE InsertWhseEntry@7(VAR WhseEntry@1000 : Record 7312);
     VAR
-      WhseEntry2@1001 : Record 7312;
       ItemTrackingCode@1002 : Record 6502;
       ExistingExpDate@1003 : Date;
-      IsHandled@5079200 : Boolean;
     BEGIN
       WITH WhseEntry DO BEGIN
         GetItem("Item No.");
@@ -282,36 +278,39 @@
         OnBeforeInsertWhseEntry(WhseEntry);
         INSERT;
         InsertWhseReg("Entry No.");
-
-        // beterna SKe 30.07.2019 ... FN IsHandled-Pattern
-        IsHandled := FALSE;
-        OnBeforeModifyBin_FN(WhseEntry,Bin,IsHandled);
-        IF NOT IsHandled THEN BEGIN
-          IF Quantity > 0 THEN BEGIN
-            IF Bin.Empty THEN BEGIN
-              Bin.Empty := FALSE;
-              Bin.MODIFY;
-            END;
-          END ELSE BEGIN
-            WhseEntry2.SETCURRENTKEY("Bin Code","Location Code");
-            WhseEntry2.SETRANGE("Bin Code","Bin Code");
-            WhseEntry2.SETRANGE("Location Code","Location Code");
-            WhseEntry2.CALCSUMS("Qty. (Base)");
-            IF WhseEntry2."Qty. (Base)" = 0 THEN BEGIN
-              IF NOT Bin.Empty THEN BEGIN
-                Bin.Empty := TRUE;
-                Bin.MODIFY;
-              END;
-            END ELSE
-              IF Bin.Empty THEN BEGIN
-                Bin.Empty := FALSE;
-                Bin.MODIFY;
-              END;
-          END;
-        END;
+        UpdateBinEmpty(WhseEntry);
       END;
 
       OnAfterInsertWhseEntry(WhseEntry);
+    END;
+
+    LOCAL PROCEDURE UpdateBinEmpty@21(NewWarehouseEntry@1000 : Record 7312);
+    VAR
+      WarehouseEntry@1002 : Record 7312;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      OnBeforeUpdateBinEmpty(NewWarehouseEntry,Bin,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH NewWarehouseEntry DO
+        IF Quantity > 0 THEN
+          ModifyBinEmpty(FALSE)
+        ELSE BEGIN
+          WarehouseEntry.SETCURRENTKEY("Bin Code","Location Code");
+          WarehouseEntry.SETRANGE("Bin Code","Bin Code");
+          WarehouseEntry.SETRANGE("Location Code","Location Code");
+          WarehouseEntry.CALCSUMS("Qty. (Base)");
+          ModifyBinEmpty(WarehouseEntry."Qty. (Base)" = 0);
+        END;
+    END;
+
+    LOCAL PROCEDURE ModifyBinEmpty@27(NewEmpty@1000 : Boolean);
+    BEGIN
+      IF Bin.Empty <> NewEmpty THEN BEGIN
+        Bin.Empty := NewEmpty;
+        Bin.MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE InsertToBinContent@13(WhseEntry@1000 : Record 7312);
@@ -335,7 +334,6 @@
         BinContent."Variant Code" := "Variant Code";
         BinContent."Unit of Measure Code" := "Unit of Measure Code";
         BinContent."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-        BinContent."Registering Date" := WhseEntry."Registering Date";  // beterna CLI 12.08.19 Fashion
         BinContent.Fixed := WhseIntegrationMgt.IsOpenShopFloorBin("Location Code","Bin Code");
         IF NOT Location."Directed Put-away and Pick" THEN BEGIN
           IF WMSMgt.CheckDefaultBin("Item No.","Variant Code","Location Code","Bin Code") THEN BEGIN
@@ -347,7 +345,6 @@
             BinContent.Default := TRUE;
           BinContent.Fixed := BinContent.Default;
         END;
-        OnBeforeInsertInsertToBinContent_FN(BinContent,WhseEntry); // beterna SKe 24.07.2019 FN Event
         BinContent.INSERT;
       END;
     END;
@@ -472,7 +469,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnInitWhseEntryCopyFromWhseJnlLine@11(VAR WarehouseEntry@1000 : Record 7312;WarehouseJournalLine@1001 : Record 7311;OnMovement@1002 : Boolean);
+    LOCAL PROCEDURE OnInitWhseEntryCopyFromWhseJnlLine@11(VAR WarehouseEntry@1000 : Record 7312;WarehouseJournalLine@1001 : Record 7311;OnMovement@1002 : Boolean;Sign@1003 : Integer);
     BEGIN
     END;
 
@@ -492,6 +489,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateBinEmpty@23(WarehouseEntry@1000 : Record 7312;Bin@1001 : Record 7354;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnDeleteFromBinContentOnAfterSetFiltersForWhseEntry@18(VAR WarehouseEntry2@1000 : Record 7312;VAR BinContent@1002 : Record 7302;WarehouseEntry@1001 : Record 7312);
     BEGIN
     END;
@@ -504,23 +506,6 @@
     [Integration]
     LOCAL PROCEDURE OnDeleteFromBinContentOnBeforeFieldError@22(BinContent@1000 : Record 7302;WarehouseEntry@1001 : Record 7312;VAR IsHandled@1002 : Boolean);
     BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079200(VAR WarehouseEntry@5079200 : Record 7312);
-    BEGIN
-    END;
-
-    [Business]
-    LOCAL PROCEDURE OnBeforeInsertInsertToBinContent_FN@5079203(BinContent@5079200 : Record 7302;WarehouseEntry@5079201 : Record 7312);
-    BEGIN
-      // beterna SKe 24.07.2019 FN Event
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnBeforeModifyBin_FN@5079202(WhseEntry@5079200 : Record 7312;Bin@5079202 : Record 7354;VAR IsHandled@5079201 : Boolean);
-    BEGIN
-      // beterna SKe 30.07.2019 FN Event
     END;
 
     BEGIN

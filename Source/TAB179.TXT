@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -227,7 +227,7 @@
       InsertFromMaintenanceLedgEntry(Number,RevType,NextLineNo);
       InsertFromVATEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
       InsertFromGLEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
-      OnAfterInsertReversalEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
+      OnAfterInsertReversalEntry(TempRevertTransactionNo,Number,RevType,NextLineNo,TempReversalEntry);
       IF TempReversalEntry.FIND('-') THEN;
     END;
 
@@ -1384,7 +1384,7 @@
     END;
 
     [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OnAfterInsertReversalEntry@63(VAR TempRevertTransactionNo@1000 : Record 2000000026;Number@1002 : Integer;RevType@1001 : 'Transaction,Register';VAR NextLineNo@1003 : Integer);
+    LOCAL PROCEDURE OnAfterInsertReversalEntry@63(VAR TempRevertTransactionNo@1000 : Record 2000000026;Number@1002 : Integer;RevType@1001 : 'Transaction,Register';VAR NextLineNo@1003 : Integer;VAR TempReversalEntry@1004 : TEMPORARY Record 179);
     BEGIN
     END;
 

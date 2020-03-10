@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     DataCaptionExpr=CaptionText;
     PageType=Worksheet;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile;
                                 ENU=New,Process,Report,Line];
     OnOpenPage=BEGIN
                  FormIsOpen := TRUE;
@@ -907,6 +907,8 @@
           ReservMgt.SetServLine(ServiceLine);
         DATABASE::"Job Planning Line":
           ReservMgt.SetJobPlanningLine(JobPlanningLine);
+        ELSE
+          OnUpdateReservMgt(ReservEntry,ReservMgt);
       END;
       ReservMgt.SetSerialLotNo(ReservEntry."Serial No.",ReservEntry."Lot No.");
     END;
@@ -2125,6 +2127,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnGetSerialLotNoOnAfterSetTrackingFields@53(VAR ReservationEntry@1000 : Record 337;TempReservationEntry@1001 : TEMPORARY Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateReservMgt@54(VAR ReservationEntry@1000 : Record 337;VAR ReservationManagement@1001 : Codeunit 99000845);
     BEGIN
     END;
 

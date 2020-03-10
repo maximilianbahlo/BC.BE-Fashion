@@ -2,35 +2,118 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
-    OnRun=VAR
-            Customer@1000 : Record 18;
-            RecRef@1001 : RecordRef;
-          BEGIN
-            RecRef.OPEN(DATABASE::Customer);
-            CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
-            CustomLayoutReporting.ProcessReportForData(ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),
-              DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+    OnRun=BEGIN
           END;
 
   }
   CODE
   {
     VAR
-      ReportSelections@1001 : Record 77;
-      CustomLayoutReporting@1000 : Codeunit 8800;
       StatementFileNameTxt@1002 : TextConst '@@@=Shortened form of ''Customer Statement'';DEU=Auszug;ENU=Statement';
+      StatementReportNotFoundErr@1000 : TextConst 'DEU=Es wurde kein Kontoauszugsbericht eingerichtet.;ENU=No customer statement report has been set up.';
+      RunCustomerStatementsTxt@1005 : TextConst 'DEU=Führen Sie Kontoauszüge aus der Aufgabenwarteschlange aus.;ENU=Run Customer Statements from Job Queue.';
+      DuplicateJobQueueRecordErr@1004 : TextConst 'DEU=Debitorenaufstellungen sind bereits für die Ausführung in der Warteschlange geplant.;ENU=Customer statements are already scheduled to run in the job queue.';
+      ConfirmRunRepInBackgroundQst@1003 : TextConst 'DEU=Möchten Sie, dass der Eintrag in der Aufgabenwarteschlange sofort ausgeführt wird?;ENU=Do you want to set the job queue entry up to run immediately?';
+
+    PROCEDURE RunReport@2();
+    VAR
+      Customer@1001 : Record 18;
+      ReportSelections@1003 : Record 77;
+      CustomLayoutReporting@1002 : Codeunit 8800;
+      RecRef@1000 : RecordRef;
+    BEGIN
+      RecRef.OPEN(DATABASE::Customer);
+      CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
+      CustomLayoutReporting.ProcessReportForData(
+        ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+    END;
+
+    PROCEDURE RunReportWithParameters@6(Parameters@1004 : Text);
+    VAR
+      Customer@1001 : Record 18;
+      ReportSelections@1003 : Record 77;
+      CustomLayoutReporting@1002 : Codeunit 8800;
+      RecRef@1000 : RecordRef;
+    BEGIN
+      RecRef.OPEN(DATABASE::Customer);
+      CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
+      CustomLayoutReporting.SetPredefinedRequestParameters(Parameters);
+      CustomLayoutReporting.ProcessReportForData(
+        ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+    END;
+
+    PROCEDURE RunReportWithoutRequestPage@5();
+    VAR
+      Customer@1001 : Record 18;
+      ReportSelections@1003 : Record 77;
+      CustomLayoutReporting@1002 : Codeunit 8800;
+      RecRef@1000 : RecordRef;
+    BEGIN
+      RecRef.OPEN(DATABASE::Customer);
+      CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
+      CustomLayoutReporting.SetIgnoreRequestParameters(TRUE);
+      CustomLayoutReporting.ProcessReportForData(
+        ReportSelections.Usage::"C.Statement",RecRef,Customer.FIELDNAME("No."),DATABASE::Customer,Customer.FIELDNAME("No."),TRUE);
+    END;
+
+    PROCEDURE EnqueueReport@1105();
+    VAR
+      JobQueueEntry@1110 : Record 472;
+      LocalReportSelections@1120 : Record 77;
+      CustomLayoutReporting@1001 : Codeunit 8800;
+      RequestParameters@1130 : Text;
+      RunImmediately@1140 : Boolean;
+      LocalRepId@1000 : Integer;
+    BEGIN
+      LocalReportSelections.SETRANGE(Usage,LocalReportSelections.Usage::"C.Statement");
+      IF NOT LocalReportSelections.FINDFIRST THEN
+        ERROR(StatementReportNotFoundErr);
+
+      LocalRepId := LocalReportSelections."Report ID";
+      RequestParameters := CustomLayoutReporting.RunRequestPage(LocalRepId);
+      IF RequestParameters = '' THEN
+        EXIT;
+
+      RunImmediately := CONFIRM(ConfirmRunRepInBackgroundQst);
+      CheckReportRunningInBackground;
+      WITH JobQueueEntry DO BEGIN
+        INIT;
+        Scheduled := FALSE;
+        Status := Status::"On Hold";
+        Description := RunCustomerStatementsTxt;
+        "Object ID to Run" := CODEUNIT::"Customer Statement via Queue";
+        "Object Type to Run" := "Object Type to Run"::Codeunit;
+        INSERT(TRUE); // it is required due to MODIFY called inside SetReportParameters
+        SetXmlContent(RequestParameters);
+        IF RunImmediately THEN
+          SetStatus(Status::Ready);
+      END;
+    END;
+
+    PROCEDURE CheckReportRunningInBackground@1();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      SetJobQueueEntryFilter(JobQueueEntry);
+      IF JobQueueEntry.FINDFIRST THEN
+        IF JobQueueEntry.DoesExistLocked THEN
+          ERROR(DuplicateJobQueueRecordErr);
+    END;
+
+    LOCAL PROCEDURE SetJobQueueEntryFilter@3(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Customer Statement via Queue");
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      JobQueueEntry.SETRANGE("User ID",USERID);
+    END;
 
     BEGIN
-    {
-      // Wrapper codeunit to call 8800 - allows menus and objects to invoke a CU directly to get the per-customer
-      // layout support for statements.
-    }
     END.
   }
 }

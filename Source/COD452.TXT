@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,6 @@
   {
     VAR
       HideDialog@1008 : Boolean;
-      GlobalReportUsage@5157803 : Integer;
-      GlobalDocumentVariant@5157805 : Variant;
-      OPPVLSetupInfo@5157806 : Codeunit 5157864;
-      OPPPmtSendingTools@5157807 : Codeunit 5157912;
-      OPPPmtExpSetupInfo@5157808 : Codeunit 5157913;
 
     [Internal]
     PROCEDURE VANDocumentReport@5(HeaderDoc@1000 : Variant;TempDocumentSendingProfile@1002 : TEMPORARY Record 60);
@@ -194,12 +189,6 @@
         EXIT;
       END;
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (GlobalReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport,OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1),
-                                OPPPmtExpSetupInfo.WhatIsMandateReport]) AND (GlobalReportUsage <> 0)
-      THEN
-        DocumentMailing.SetGlobalRec(GlobalDocumentVariant);
-      // gbedv OPP ------------------------------------------------- END
       DocumentMailing.EmailFile(
         AttachmentFilePath,AttachmentFileName,ServerEmailBodyFilePath,PostedDocumentNo,
         SendEmailAddress,DocumentType,HideDialog,ReportUsage);
@@ -216,27 +205,12 @@
       XMLPath@1006 : Text[250];
       ClientFileName@1003 : Text[250];
       ReportUsage@1010 : Integer;
-      DocumentText@5157803 : Text;
     BEGIN
       GetBillToCustomer(Customer,DocumentVariant);
 
       IF SendToEmailAddress = '' THEN
         SendToEmailAddress := DocumentMailing.GetToAddressFromCustomer(Customer."No.");
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (GlobalReportUsage = OPPPmtExpSetupInfo.WhatIsAdviceReport) AND (GlobalReportUsage <> 0) THEN BEGIN
-        OPPPmtSendingTools.CreateHTMLFile(DocumentVariant,ReportUsage,ClientFileName,XMLPath,DocumentText,'');
-        GlobalDocumentVariant := DocumentVariant;
-        SendAttachment(
-          DocumentText,
-          SendToEmailAddress,
-          XMLPath,
-          ClientFileName,
-          'HTML',
-          DocumentSendingProfile."Send To"::"Electronic Document",
-          ServerEmailBodyFilePath,ReportUsage);
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- END
       DocumentSendingProfile.GET(Customer."Document Sending Profile");
       IF DocumentSendingProfile.Usage = DocumentSendingProfile.Usage::"Job Quote" THEN
         ReportUsage := ReportSelections.Usage::JQ;
@@ -251,9 +225,6 @@
         GetDocumentType(DocumentVariant),
         DocumentSendingProfile."Send To"::"Electronic Document",
         ServerEmailBodyFilePath,ReportUsage);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     [Internal]
@@ -267,27 +238,12 @@
       XMLPath@1006 : Text[250];
       ClientFileName@1005 : Text[250];
       ReportUsage@1004 : Integer;
-      DocumentText@5157802 : Text;
     BEGIN
       GetBuyFromVendor(Vendor,DocumentVariant);
 
       IF SendToEmailAddress = '' THEN
         SendToEmailAddress := DocumentMailing.GetToAddressFromVendor(Vendor."No.");
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (GlobalReportUsage = OPPPmtExpSetupInfo.WhatIsAdviceReport) AND (GlobalReportUsage <> 0) THEN BEGIN
-        OPPPmtSendingTools.CreateHTMLFile(DocumentVariant,ReportUsage,ClientFileName,XMLPath,DocumentText,'');
-        GlobalDocumentVariant := DocumentVariant;
-        SendAttachment(
-          DocumentText,
-          SendToEmailAddress,
-          XMLPath,
-          ClientFileName,
-          'HTML',
-          DocumentSendingProfile."Send To"::"Electronic Document",
-          ServerEmailBodyFilePath,ReportUsage);
-      END ELSE BEGIN
-      // gbedv OPP ------------------------------------------------- END
       DocumentSendingProfile.GET(Vendor."Document Sending Profile");
 
       IF DocumentSendingProfile.Usage = DocumentSendingProfile.Usage::"Job Quote" THEN
@@ -303,9 +259,6 @@
         GetDocumentType(DocumentVariant),
         DocumentSendingProfile."Send To"::"Electronic Document",
         ServerEmailBodyFilePath,ReportUsage);
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     [Internal]
@@ -322,24 +275,7 @@
       END;
     END;
 
-    PROCEDURE SetGlobalReportUsage@5157803(ReportUsage@5157802 : Integer);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      GlobalReportUsage := ReportUsage;
-      // gbedv OPP ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
     END.
   }
 }

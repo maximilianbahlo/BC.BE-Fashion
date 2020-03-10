@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -58,8 +58,8 @@
     LOCAL PROCEDURE FindRecordByDescriptionAndView@32(VAR Result@1001 : Text;Type@1004 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';SearchText@1000 : Text;RecordView@1013 : Text) : Integer;
     VAR
       RecRef@1014 : RecordRef;
-      SearchFieldRef@1010 : ARRAY [3] OF FieldRef;
-      SearchFieldNo@1011 : ARRAY [3] OF Integer;
+      SearchFieldRef@1010 : ARRAY [4] OF FieldRef;
+      SearchFieldNo@1011 : ARRAY [4] OF Integer;
       KeyNoMaxStrLen@1005 : Integer;
       RecWithoutQuote@1008 : Text;
       RecFilterFromStart@1007 : Text;
@@ -197,7 +197,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE GetRecRefAndFieldsNoByType@33(RecRef@1004 : RecordRef;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR SearchFieldNo@1003 : ARRAY [3] OF Integer);
+    LOCAL PROCEDURE GetRecRefAndFieldsNoByType@33(RecRef@1004 : RecordRef;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR SearchFieldNo@1003 : ARRAY [4] OF Integer);
     VAR
       GLAccount@1005 : Record 15;
       Item@1006 : Record 27;
@@ -206,6 +206,7 @@
       ItemCharge@1009 : Record 5800;
       StandardText@1000 : Record 7;
     BEGIN
+      OnBeforeGetRecRefAndFieldsNoByType(RecRef,Type,SearchFieldNo);
       CASE Type OF
         Type::"G/L Account":
           BEGIN
@@ -250,6 +251,7 @@
             SearchFieldNo[3] := 0;
           END;
       END;
+      OnAfterGetRecRefAndFieldsNoByType(RecRef,Type,SearchFieldNo);
     END;
 
     LOCAL PROCEDURE GetGLAccountTableRelationView@36() : Text;
@@ -269,7 +271,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterFindRecordByDescriptionAndView@2(VAR Result@1003 : Text;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1006 : ARRAY [3] OF FieldRef;SearchFieldNo@1005 : ARRAY [3] OF Integer;SearchText@1001 : Text;VAR MatchCount@1007 : Integer);
+    LOCAL PROCEDURE OnAfterFindRecordByDescriptionAndView@2(VAR Result@1003 : Text;Type@1002 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1006 : ARRAY [4] OF FieldRef;SearchFieldNo@1005 : ARRAY [4] OF Integer;SearchText@1001 : Text;VAR MatchCount@1007 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetRecRefAndFieldsNoByType@8(RecRef@1002 : RecordRef;Type@1001 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR SearchFieldNo@1000 : ARRAY [4] OF Integer);
     BEGIN
     END;
 
@@ -279,7 +286,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindRecordByDescriptionAndView@5(VAR Result@1006 : Text;Type@1005 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1003 : ARRAY [3] OF FieldRef;SearchText@1001 : Text;RecordView@1002 : Text;VAR MatchCount@1000 : Integer;VAR IsHandled@1007 : Boolean);
+    LOCAL PROCEDURE OnBeforeFindRecordByDescriptionAndView@5(VAR Result@1006 : Text;Type@1005 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1004 : RecordRef;SearchFieldRef@1003 : ARRAY [4] OF FieldRef;SearchText@1001 : Text;RecordView@1002 : Text;VAR MatchCount@1000 : Integer;VAR IsHandled@1007 : Boolean);
     BEGIN
     END;
 
@@ -290,6 +297,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFindRecordStartingWithSearchString@3(Type@1000 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR RecRef@1001 : RecordRef;RecFilterFromStart@1002 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetRecRefAndFieldsNoByType@7(RecRef@1002 : RecordRef;Type@1001 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';VAR SearchFieldNo@1000 : ARRAY [4] OF Integer);
     BEGIN
     END;
 

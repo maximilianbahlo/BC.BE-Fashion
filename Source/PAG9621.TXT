@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -705,7 +705,7 @@
       TimeFieldDescMsg@1048 : TextConst 'DEU=Speichert Zeit eines Ereignisses;ENU=Stores time of an event';
       DateTimeFieldDescMsg@1049 : TextConst 'DEU=Speichert Datum und Uhrzeit eines Ereignisses;ENU=Stores Date and Time of an event';
       FieldTypeEnumValue@1042 : Integer;
-      PageIdNotFoundErr@1013 : TextConst 'DEU=Wechseln Sie zur Kartendetailseite, und beginnen Sie mit der Felderstellung.;ENU=Please navigate to a card details page and begin process for field creation.';
+      PageIdNotFoundErr@1013 : TextConst 'DEU=Navigieren Sie zur Kartendetailseite, und beginnen Sie mit der Felderstellung.;ENU=Please navigate to a card details page and begin process for field creation.';
 
     LOCAL PROCEDURE SaveNewFieldDefinition@2();
     VAR

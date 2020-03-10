@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -43,6 +43,11 @@
       UserNotTenantAdminMsg@1016 : TextConst '@@@={Locked};DEU=User is not a tenant admin.;ENU=User is not a tenant admin.';
       CompanyAdminRoleTemplateIdTok@1009 : TextConst '@@@={Locked};DEU=62e90394-69f5-4237-9190-012177145e10;ENU=62e90394-69f5-4237-9190-012177145e10';
       NoMixPlans@1017 : ARRAY [3] OF GUID;
+      UserSetupCategoryTxt@1018 : TextConst '@@@={Locked};DEU=User Setup;ENU=User Setup';
+      DevicePlanFoundMsg@1019 : TextConst '@@@={Locked};DEU=Device plan %1 found for user %2.;ENU=Device plan %1 found for user %2.';
+      NotBCUserMsg@1020 : TextConst '@@@={Locked};DEU=User %1 is not a Business Central user.;ENU=User %1 is not a Business Central user.';
+      DeviceGroupNameTxt@1021 : TextConst '@@@={Locked};DEU=Dynamics 365 Business Central Device Users;ENU=Dynamics 365 Business Central Device Users';
+      DeviceUserCannotBeFirstUserErr@1022 : TextConst 'DEU=The device user cannot be the first user to log into the system.;ENU=The device user cannot be the first user to log into the system.';
 
     [Internal]
     PROCEDURE Run@3(ForUserSecurityId@1000 : GUID);
@@ -70,6 +75,7 @@
     PROCEDURE RefreshUserPlanAssignments@8(ForUserSecurityId@1000 : GUID);
     VAR
       User@1002 : Record 2000000120;
+      UserPlan@1003 : Record 9005;
       GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";
     BEGIN
       IF NOT User.GET(ForUserSecurityId) THEN
@@ -80,6 +86,10 @@
 
       IF NOT GetGraphUserFromObjectId(ForUserSecurityId,GraphUser) THEN
         EXIT;
+
+      IF UserPlan.ISEMPTY THEN
+        IF IsDeviceRole(GraphUser) THEN
+          ERROR(DeviceUserCannotBeFirstUserErr);
 
       UpdateUserFromAzureGraph(User,GraphUser);
       UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
@@ -115,27 +125,24 @@
       UsersPerPage := 100;
       GraphUserPage := Graph.GetUsersPage(UsersPerPage);
       REPEAT
-        FOREACH GraphUser IN GraphUserPage.CurrentPage() DO BEGIN
-          i += 1;
-          IF GUIALLOWED THEN BEGIN
-            Window.UPDATE(1,i);
-            Window.UPDATE(2,GraphUser.DisplayName);
+        FOREACH GraphUser IN GraphUserPage.CurrentPage() DO
+          IF NOT GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
+            IF GUIALLOWED THEN BEGIN
+              Window.UPDATE(1,i);
+              Window.UPDATE(2,GraphUser.DisplayName);
+            END;
+            IF CreateNewUserFromGraphUser(GraphUser) THEN
+              i += 1;
           END;
-          IF GetUserFromAuthenticationObjectId(GraphUser.ObjectId,User) THEN BEGIN
-            UpdateUserFromAzureGraph(User,GraphUser);
-            UpdateUserPlansFromAzureGraph(User."User Security ID",GraphUser);
-          END ELSE
-            CreateNewUserFromGraphUser(GraphUser);
-        END;
       UNTIL (NOT GraphUserPage.GetNextPage());
       IF GUIALLOWED THEN BEGIN
         Window.CLOSE;
-        MESSAGE(NoOfUsersRetrievedMsg,i)
+        MESSAGE(NoOfUsersRetrievedMsg,i);
       END;
     END;
 
     [Internal]
-    PROCEDURE CreateNewUserFromGraphUser@47(GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo");
+    PROCEDURE CreateNewUserFromGraphUser@47(GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
     VAR
       UserAccountHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
       NewUserSecurityId@1002 : GUID;
@@ -144,9 +151,12 @@
         EnsureAuthenticationEmailIsNotInUse(GraphUser.UserPrincipalName);
         COMMIT;
         NewUserSecurityId := UserAccountHelper.CreateUserFromAzureADObjectId(GraphUser.ObjectId);
-        IF NOT ISNULLGUID(NewUserSecurityId) THEN
+        IF NOT ISNULLGUID(NewUserSecurityId) THEN BEGIN
           InitializeAsNewUser(NewUserSecurityId,GraphUser);
+          EXIT(TRUE);
+        END;
       END;
+      EXIT(FALSE);
     END;
 
     LOCAL PROCEDURE RemoveUnassignedUserPlans@42(VAR TempO365Plan@1006 : TEMPORARY Record 9004;ForUserSecurityId@1003 : GUID);
@@ -238,29 +248,79 @@
       AssignedPlan@1004 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.ServicePlanInfo";
       DirectoryRole@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.RoleInfo";
       ServicePlanIdValue@1009 : Variant;
-      IsSystemRole@1005 : Boolean;
       HaveAssignedPlans@1003 : Boolean;
+      DevicesPlanId@1006 : GUID;
+      DevicesPlanName@1007 : Text;
+      SystemRoleAdded@1010 : Boolean;
     BEGIN
       TempPlan.RESET;
       TempPlan.DELETEALL;
 
       // Loop through assigned Azzure AD Plans
-      FOREACH AssignedPlan IN GraphUser.AssignedPlans DO BEGIN
-        HaveAssignedPlans := TRUE;
+      FOREACH AssignedPlan IN GraphUser.AssignedPlans DO
         IF AssignedPlan.CapabilityStatus = 'Enabled' THEN BEGIN
           ServicePlanIdValue := AssignedPlan.ServicePlanId;
-          IF IncludePlansWithoutEntitlement OR IsNavServicePlan(ServicePlanIdValue) THEN
+          IF IncludePlansWithoutEntitlement OR IsNavServicePlan(ServicePlanIdValue) THEN BEGIN
             AddToTempPlan(ServicePlanIdValue,AssignedPlan.ServicePlanName,TempPlan);
+            HaveAssignedPlans := TRUE;
+          END;
         END;
-      END;
 
       // If there are no Azure AD Plans, loop through Azure AD Roles
       IF NOT HaveAssignedPlans THEN
-        FOREACH DirectoryRole IN Graph.GetUserRoles(GraphUser) DO BEGIN
-          EVALUATE(IsSystemRole,FORMAT(DirectoryRole.IsSystem));
-          IF IncludePlansWithoutEntitlement OR IsSystemRole THEN
-            AddToTempPlan(DirectoryRole.RoleTemplateId,DirectoryRole.DisplayName,TempPlan);
-        END;
+        IF NOT ISNULL(GraphUser.Roles) THEN
+          FOREACH DirectoryRole IN GraphUser.Roles DO
+            IF IncludePlansWithoutEntitlement OR IsNavServicePlan(DirectoryRole.RoleTemplateId) THEN BEGIN
+              AddToTempPlan(DirectoryRole.RoleTemplateId,DirectoryRole.DisplayName,TempPlan);
+              SystemRoleAdded := TRUE;
+            END;
+
+      // If there are no Azure AD Plans and no system roles assigned, then check if its a device user
+      IF HaveAssignedPlans OR SystemRoleAdded THEN
+        EXIT;
+
+      IF IsDeviceRole(GraphUser) THEN BEGIN
+        GetDevicesPlanInfo(DevicesPlanId,DevicesPlanName);
+        SENDTRACETAG('00009L6',UserSetupCategoryTxt,VERBOSITY::Normal,
+          STRSUBSTNO(DevicePlanFoundMsg,DevicesPlanName,GraphUser.DisplayName),DATACLASSIFICATION::CustomerContent);
+        AddToTempPlan(DevicesPlanId,DevicesPlanName,TempPlan);
+      END ELSE
+        SENDTRACETAG('00009L7',UserSetupCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(NotBCUserMsg,GraphUser.DisplayName),
+          DATACLASSIFICATION::CustomerContent);
+    END;
+
+    LOCAL PROCEDURE IsDeviceRole@39(VAR GraphUser@1001 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
+    VAR
+      GroupInfo@1000 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.GroupInfo";
+    BEGIN
+      IF ISNULL(GraphUser) THEN
+        EXIT(FALSE);
+
+      IF ISNULL(GraphUser.Groups) THEN
+        EXIT(FALSE);
+
+      FOREACH GroupInfo IN GraphUser.Groups DO
+        IF UPPERCASE(GroupInfo.DisplayName) = UPPERCASE(DeviceGroupNameTxt) THEN
+          EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetDevicesPlanInfo@40(VAR PlanId@1000 : GUID;VAR PlanName@1001 : Text);
+    VAR
+      MembershipEntitlement@1002 : Record 2000000195;
+      Plan@1003 : Record 9004;
+    BEGIN
+      IF IsTest THEN BEGIN
+        PlanId := Plan.GetDevicePlanId;
+        EXIT;
+      END;
+
+      MembershipEntitlement.SETRANGE(Type,MembershipEntitlement.Type::"Azure AD Device Plan");
+      IF MembershipEntitlement.FINDFIRST THEN BEGIN
+        EVALUATE(PlanId,MembershipEntitlement.ID);
+        PlanName := MembershipEntitlement.Name;
+      END;
     END;
 
     [TryFunction]
@@ -305,14 +365,17 @@
           EXIT(TRUE);
       END;
 
+      IF IsDeviceRole(GraphUser) THEN
+        EXIT(TRUE);
+
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE IsNavServicePlan@26(ServicePlanId@1001 : DotNet "'mscorlib, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Guid") : Boolean;
+    LOCAL PROCEDURE IsNavServicePlan@26(ServicePlanId@1001 : GUID) : Boolean;
     VAR
       Plan@1000 : Record 9004;
     BEGIN
-      EXIT(Plan.GET(ServicePlanId.ToString('D')));
+      EXIT(Plan.GET(ServicePlanId));
     END;
 
     [Internal]

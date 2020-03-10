@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     AdditionalSearchTermsML=[DEU=Kapazität,Auftrag,Projekt;
                              ENU=capacity,job,project];
     CardPageID=Resource Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ressource,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Ressource,Navigieren;
                                 ENU=New,Process,Report,Resource,Navigate];
     OnOpenPage=VAR
                  CRMIntegrationManagement@1000 : Codeunit 5330;

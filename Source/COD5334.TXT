@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
         ResetCRMNAVConnectionData;
 
       ResetDefaultCRMPricelevel(CRMConnectionSetup);
+      OnAfterResetConfiguration(CRMConnectionSetup);
 
       IF ConnectionName <> '' THEN
         TempCRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
@@ -2100,6 +2101,11 @@
       IntegrationTableMapping.SetIntegrationTableFilter(
         GetTableFilterFromView(DATABASE::"CRM Product",CRMProduct.TABLECAPTION,CRMProduct.GETVIEW));
       IntegrationTableMapping.MODIFY;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResetConfiguration@53(CRMConnectionSetup@1000 : Record 5330);
+    BEGIN
     END;
 
     [Integration]

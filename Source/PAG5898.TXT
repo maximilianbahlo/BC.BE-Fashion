@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
                          REPEAT
                            IF NOT PstdPhysInvtOrderLine.EmptyLine THEN BEGIN
                              NoAllLines := NoAllLines + 1;
+                             OnBeforeCalcAmounts(PstdPhysInvtOrderLine);
                              ExpAmountAllLines +=
                                PstdPhysInvtOrderLine."Qty. Expected (Base)" * PstdPhysInvtOrderLine."Unit Amount";
                              RecAmountAllLines +=
@@ -252,6 +253,11 @@
       DiffAmountPosDiffLines@1016 : Decimal;
       DiffAmountNegDiffLines@1017 : Decimal;
       PlaceHolderLbl@1018 : TextConst '@@@={Locked};DEU=Placeholder;ENU=Placeholder';
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcAmounts@1(VAR PstdPhysInvtOrderLine@1000 : Record 5880);
+    BEGIN
+    END;
 
     BEGIN
     END.

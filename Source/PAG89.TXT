@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     AdditionalSearchTermsML=[DEU=Projekte;
                              ENU=projects];
     CardPageID=Job Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Projekt;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren,Projekt;
                                 ENU=New,Process,Report,Navigate,Job];
     ActionList=ACTIONS
     {

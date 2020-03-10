@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     SourceTable=Table8618;
     PageType=List;
     UsageCategory=Lists;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
     OnOpenPage=VAR
                  FilterValue@1000 : Text;

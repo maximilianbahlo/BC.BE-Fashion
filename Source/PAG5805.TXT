@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=Worksheet;
     AutoSplitKey=Yes;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel Zu-/Abschlag;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Artikel Zu-/Abschlag;
                                 ENU=New,Process,Report,Item Charge];
     OnOpenPage=BEGIN
                  FILTERGROUP(2);
@@ -586,12 +586,18 @@
       PurchLine2 := NewPurchLine;
       DataCaption := PurchLine2."No." + ' ' + PurchLine2.Description;
       AssgntAmount := NewLineAmt;
+      OnAfterInitialize(PurchLine2,AssgntAmount);
     END;
 
     LOCAL PROCEDURE QtytoAssignOnAfterValidate@19000177();
     BEGIN
       CurrPage.UPDATE(FALSE);
       UpdateQtyAssgnt;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitialize@4(VAR PurchaseLine@1001 : Record 39;VAR AssgntAmount@1000 : Decimal);
+    BEGIN
     END;
 
     BEGIN

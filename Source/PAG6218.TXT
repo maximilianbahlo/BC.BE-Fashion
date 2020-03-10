@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -30,6 +30,15 @@
                            ENU=Specifies the name of the record.];
                 ApplicationArea=#Suite;
                 SourceExpr=FieldName }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Feldbezeichnung;
+                           ENU=Field Caption];
+                ToolTipML=[DEU=Gibt die Bezeichnung des Felds an (der Name, der in der Benutzeroberfläche angezeigt wird).;
+                           ENU=Specifies the caption of the field, that is, the name that will be shown in the user interface.];
+                ApplicationArea=#Suite;
+                SourceExpr="Field Caption";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table11002;
     PageType=List;
     UsageCategory=Administration;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Exportieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Exportieren;
                                 ENU=New,Process,Report,Export];
     ActionList=ACTIONS
     {

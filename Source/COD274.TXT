@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.07.19;
-    Time=11:40:12;
-    Version List=NAVW114.00,FN14.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
           ResJnlLine."Line No." := 1;
           CLEAR(ResJnlPostBatch);
           IF ResJnlPostBatch.RUN(ResJnlLine) THEN BEGIN
-            OnAfterPostJournalBatch_FN(ResJnlBatch);
+            OnAfterPostJournalBatch(ResJnlBatch);
             MARK(FALSE);
             IF ResReg.GET(ResJnlLine."Line No.") THEN BEGIN
               ResReg.SETRECFILTER;
@@ -78,20 +78,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR ResJournalBatch@1000 : Record 236;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterPostJournalBatch@3(VAR ResJournalBatch@1000 : Record 236);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostJournalBatch_FN@5079200(VAR ResJournalBatch@1000 : Record 236);
+    LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR ResJournalBatch@1000 : Record 236;VAR HideDialog@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-      beterna KWE 19.07.2019 - Event "OnAfterPostJournalBatch_FN" angelegt
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -317,6 +317,7 @@
     LOCAL PROCEDURE CalcUsageTotalCostCosts@30(VAR JobTask@1001 : Record 1001);
     BEGIN
       JobTask."Recognized Costs Amount" := JobTask."Usage (Total Cost)";
+      OnAfterCalcUsageTotalCostCosts(JobTask);
     END;
 
     LOCAL PROCEDURE CalcContractInvoicedPrice@24(VAR JobTask@1001 : Record 1001);
@@ -335,7 +336,14 @@
     END;
 
     LOCAL PROCEDURE CalcPercentageofCompletion@27(VAR JobTask@1001 : Record 1001;JobWIPTotal@1000 : Record 1021);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
+      OnBeforeCalcPercentageOfCompletion(
+        JobTask,JobWIPTotal,JobWIPTotalChanged,WIPAmount,RecognizedAllocationPercentage,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF JobWIPTotal."Schedule (Total Cost)" = 0 THEN
         EXIT;
 
@@ -1044,6 +1052,16 @@
       JobWIPEntry.SETRANGE("Job No.",JobNo);
       IF NOT JobWIPEntry.ISEMPTY THEN
         ERROR(CannotModifyAssociatedEntriesErr,JobTask.TABLECAPTION);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcUsageTotalCostCosts@36(VAR JobTask@1000 : Record 1001);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPercentageOfCompletion@21(VAR JobTask@1000 : Record 1001;JobWIPTotal@1005 : Record 1021;VAR JobWIPTotalChanged@1001 : Boolean;VAR WIPAmount@1002 : Decimal;VAR RecognizedAllocationPercentage@1003 : Decimal;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     [Integration]

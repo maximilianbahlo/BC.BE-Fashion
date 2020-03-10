@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -344,30 +344,22 @@
     { [{A2F63261-B74E-469C-AB97-C6ABBFA719FA}];4 ;RmtInf              ;Element ;Text    ;
                                                   MinOccurs=Zero;
                                                   Export::OnBeforePassVariable=BEGIN
-                                                                                 RemittanceText1 := '';
-                                                                                 RemittanceText2 := '';
+                                                                                 RemittanceText := '';
+
                                                                                  TempPaymentExportRemittanceText.SETRANGE("Pmt. Export Data Entry No.",PaymentExportData."Entry No.");
                                                                                  IF NOT TempPaymentExportRemittanceText.FINDSET THEN
                                                                                    currXMLport.SKIP;
-                                                                                 RemittanceText1 := TempPaymentExportRemittanceText.Text;
+                                                                                 RemittanceText := TempPaymentExportRemittanceText.Text;
                                                                                  IF TempPaymentExportRemittanceText.NEXT = 0 THEN
                                                                                    EXIT;
-                                                                                 RemittanceText2 := TempPaymentExportRemittanceText.Text;
+                                                                                 RemittanceText := COPYSTR(
+                                                                                     STRSUBSTNO('%1; %2',RemittanceText,TempPaymentExportRemittanceText.Text),1,140);
                                                                                END;
                                                                                 }
 
     { [{12BAE668-51DE-4E4E-8E1A-7F416DB3D93D}];5 ;Ustrd               ;Element ;Text    ;
-                                                  VariableName=RemittanceText1;
+                                                  VariableName=RemittanceText;
                                                   MinOccurs=Zero }
-
-    { [{D04F8739-098D-421F-B17B-ED3A77B8AA6A}];5 ;Ustrd               ;Element ;Text    ;
-                                                  VariableName=RemittanceText2;
-                                                  MinOccurs=Zero;
-                                                  Export::OnBeforePassVariable=BEGIN
-                                                                                 IF RemittanceText2 = '' THEN
-                                                                                   currXMLport.SKIP;
-                                                                               END;
-                                                                                }
 
   }
   EVENTS

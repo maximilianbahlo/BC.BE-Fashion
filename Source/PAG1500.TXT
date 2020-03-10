@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     UsageCategory=Lists;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Flow;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten,Flow;
                                 ENU=New,Process,Report,Manage,Flow];
     OnOpenPage=VAR
                  PermissionManager@1000 : Codeunit 9002;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     UsageCategory=Tasks;
     AdditionalSearchTermsML=[DEU=Schnellstartimplementierung - Migrationseinrichtungstabelle;
                              ENU=rapid start implementation migrate setup worksheet];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Excel,Anzeigen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Excel,Anzeigen;
                                 ENU=New,Process,Report,Excel,Show];
     OnOpenPage=VAR
                  ConfigPackageManagement@1000 : Codeunit 8611;

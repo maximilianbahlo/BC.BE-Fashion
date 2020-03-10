@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=14:09:09;
-    Version List=NAVW114.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
             Code;
             Rec := PhysInvtRecordHeader;
 
-            OnAfterOnRun(Rec); // beterna SKe 09.08.2019 NAVW114.04 Event
+            OnAfterOnRun(Rec);
           END;
 
   }
@@ -58,11 +58,11 @@
               PhysInvtOrderLine."Qty. Recorded (Base)" -= PhysInvtRecordLine."Quantity (Base)";
               PhysInvtOrderLine."No. Finished Rec.-Lines" -= 1;
               PhysInvtOrderLine."On Recording Lines" := PhysInvtOrderLine."No. Finished Rec.-Lines" <> 0;
+              OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine);
               PhysInvtOrderLine.MODIFY;
 
               PhysInvtRecordLine."Order Line No." := 0;
               PhysInvtRecordLine."Recorded Without Order" := FALSE;
-              OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine); // beterna SKe 09.08.2019 NAVW114.04 Event
               PhysInvtRecordLine.MODIFY;
             END;
           UNTIL PhysInvtRecordLine.NEXT = 0;
@@ -75,13 +75,11 @@
     [Integration]
     LOCAL PROCEDURE OnAfterOnRun@3(VAR PhysInvtRecordHeader@1000 : Record 5877);
     BEGIN
-      // beterna SKe 09.08.2019 NAVW114.04 Event
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@2(VAR PhysInvtOrderLine@1000 : Record 5876);
     BEGIN
-      // beterna SKe 09.08.2019 NAVW114.04 Event
     END;
 
     BEGIN

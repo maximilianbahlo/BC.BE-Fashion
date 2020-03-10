@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -92,20 +92,22 @@
                     SkipRecord := FALSE;
                     IsLastOperation := ProdOrderRtngLine."Next Operation No." = '';
                     OnBeforeInsertOutputJnlLineWithRtngLine(Rec,ProdOrderLine,SkipRecord,IsLastOperation,ProdOrderRtngLine);
-                    InsertOutputJnlLine(
-                      Rec,NextLineNo,LineSpacing,
-                      ProdOrderLine."Line No.",
-                      ProdOrderLine."Item No.",
-                      ProdOrderLine."Variant Code",
-                      ProdOrderLine."Location Code",
-                      ProdOrderLine."Bin Code",
-                      ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.",
-                      ProdOrderRtngLine."Operation No.",
-                      ProdOrderLine."Unit of Measure Code",
-                      BaseQtyToPost / ProdOrderLine."Qty. per Unit of Measure",
-                      IsLastOperation);
-                    IF IsLastOperation THEN
-                      ItemTrackingMgt.CopyItemTracking(ProdOrderLine.RowID1,LastItemJnlLine.RowID1,FALSE);
+                    IF NOT SkipRecord THEN BEGIN
+                      InsertOutputJnlLine(
+                        Rec,NextLineNo,LineSpacing,
+                        ProdOrderLine."Line No.",
+                        ProdOrderLine."Item No.",
+                        ProdOrderLine."Variant Code",
+                        ProdOrderLine."Location Code",
+                        ProdOrderLine."Bin Code",
+                        ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.",
+                        ProdOrderRtngLine."Operation No.",
+                        ProdOrderLine."Unit of Measure Code",
+                        BaseQtyToPost / ProdOrderLine."Qty. per Unit of Measure",
+                        IsLastOperation);
+                      IF IsLastOperation THEN
+                        ItemTrackingMgt.CopyItemTracking(ProdOrderLine.RowID1,LastItemJnlLine.RowID1,FALSE);
+                    END;
                   END;
                 UNTIL ProdOrderRtngLine.NEXT = 0;
               END ELSE

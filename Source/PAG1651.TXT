@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Währungswechselkurs-Dienst;
                ENU=Currency Exch. Rate Service];
     SourceTable=Table1650;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
     OnOpenPage=VAR
                  PermissionManager@1000 : Codeunit 9002;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTableTemporary=Yes;
     CardPageID=Vendor Template Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Masterdaten;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Berichte,Masterdaten;
                                 ENU=New,Process,Reports,Master Data];
     OnOpenPage=BEGIN
                  IF Vendor."No." <> '' THEN

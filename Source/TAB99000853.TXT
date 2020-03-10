@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -883,6 +883,7 @@
     PROCEDURE TransferToTrackingEntry@9(VAR TrkgReservEntry@1000 : Record 337;UseSecondaryFields@1001 : Boolean);
     VAR
       ReqLine@1002 : Record 246;
+      IsHandled@1003 : Boolean;
     BEGIN
       CASE "Source Type" OF
         0:
@@ -957,8 +958,12 @@
           TrkgReservEntry.SetSource(DATABASE::"Service Line","Source Order Status","Source ID","Source Ref. No.",'',0);
         DATABASE::"Job Planning Line":
           TrkgReservEntry.SetSource(DATABASE::"Job Planning Line","Source Order Status","Source ID","Source Ref. No.",'',0);
-        ELSE
-          ERROR(Text000,"Source Type");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnTransferToTrackingEntrySourceTypeElseCase(Rec,TrkgReservEntry,UseSecondaryFields,IsHandled);
+          IF NOT IsHandled THEN
+            ERROR(Text000,"Source Type");
+        END;
       END;
 
       TrkgReservEntry."Item No." := "Item No.";
@@ -1123,6 +1128,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferToTrackingEntry@26(VAR ReservationEntry@1000 : Record 337;InventoryProfile@1001 : Record 99000853;UseSecondaryFields@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTransferToTrackingEntrySourceTypeElseCase@29(VAR InventoryProfile@1000 : Record 99000853;VAR ReservationEntry@1001 : Record 337;UseSecondaryFields@1002 : Boolean;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

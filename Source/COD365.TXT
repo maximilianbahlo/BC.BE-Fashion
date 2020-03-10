@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01,NAVDACH14.01;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -339,15 +339,15 @@
     END;
 
     [External]
-    PROCEDURE SalesHeaderShipTo@8(VAR AddrArray@1000 : ARRAY [8] OF Text[100];CustAddr@1002 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36) : Boolean;
+    PROCEDURE SalesHeaderShipTo@8(VAR AddrArray@1000 : ARRAY [8] OF Text[100];CustAddr@1002 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36) Result : Boolean;
     VAR
       CountryRegion@1003 : Record 9;
       SellToCountry@1004 : Code[50];
       Handled@1005 : Boolean;
     BEGIN
-      OnBeforeSalesHeaderShipTo(AddrArray,CustAddr,SalesHeader,Handled);
+      OnBeforeSalesHeaderShipTo(AddrArray,CustAddr,SalesHeader,Handled,Result);
       IF Handled THEN
-        EXIT;
+        EXIT(Result);
 
       WITH SalesHeader DO BEGIN
         FormatAddr(
@@ -418,7 +418,13 @@
 
     [External]
     PROCEDURE SalesShptShipTo@14(VAR AddrArray@1000 : ARRAY [8] OF Text[100];VAR SalesShptHeader@1001 : Record 110);
+    VAR
+      Handled@1002 : Boolean;
     BEGIN
+      OnBeforeSalesShptShipTo(AddrArray,SalesShptHeader,Handled);
+      IF Handled THEN
+        EXIT;
+
       WITH SalesShptHeader DO
         FormatAddr(
           AddrArray,"Ship-to Name","Ship-to Name 2","Ship-to Contact","Ship-to Address","Ship-to Address 2",
@@ -1186,7 +1192,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesHeaderShipTo@83(VAR AddrArray@1002 : ARRAY [8] OF Text[100];CustAddr@1003 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeSalesHeaderShipTo@83(VAR AddrArray@1002 : ARRAY [8] OF Text[100];CustAddr@1003 : ARRAY [8] OF Text[100];VAR SalesHeader@1001 : Record 36;VAR Handled@1000 : Boolean;VAR Result@1004 : Boolean);
     BEGIN
     END;
 
@@ -1197,6 +1203,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSalesCrMemoBillTo@78(VAR AddrArray@1002 : ARRAY [8] OF Text[100];VAR SalesCrMemoHeader@1001 : Record 114;VAR Handled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesShptShipTo@84(VAR AddrArray@1000 : ARRAY [8] OF Text[100];VAR SalesShipmentHeader@1001 : Record 110;VAR Handled@1002 : Boolean);
     BEGIN
     END;
 
