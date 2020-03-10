@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -287,6 +287,17 @@
     PROCEDURE GetLoadedItemNo@2() : Code[20];
     BEGIN
       EXIT(loadedItemNo)
+    END;
+
+    [External]
+    PROCEDURE SetLoadedCustno@7(NewCustomerNo@1000 : Code[20]);
+    BEGIN
+      IF loadedCustNo = NewCustomerNo THEN
+        EXIT;
+      loadedCustNo := NewCustomerNo;
+      RESET;
+      DELETEALL;
+      CurrPage.UPDATE(FALSE);
     END;
 
     [External]

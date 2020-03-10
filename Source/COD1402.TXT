@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -286,6 +286,7 @@
     LOCAL PROCEDURE TestGenPostingSetup@20(PurchCrMemoLine@1000 : Record 125);
     VAR
       GenPostingSetup@1001 : Record 252;
+      Item@1002 : Record 27;
     BEGIN
       WITH GenPostingSetup DO BEGIN
         GET(PurchCrMemoLine."Gen. Bus. Posting Group",PurchCrMemoLine."Gen. Prod. Posting Group");
@@ -296,8 +297,9 @@
         TESTFIELD("Purch. Line Disc. Account");
         TestGLAccount("Purch. Line Disc. Account",PurchCrMemoLine);
         IF PurchCrMemoLine.Type = PurchCrMemoLine.Type::Item THEN BEGIN
-          TESTFIELD("COGS Account");
-          TestGLAccount("COGS Account",PurchCrMemoLine);
+          Item.GET(PurchCrMemoLine."No.");
+          IF Item.IsInventoriableType THEN
+            TestGLAccount(GetCOGSAccount,PurchCrMemoLine);
         END;
       END;
     END;

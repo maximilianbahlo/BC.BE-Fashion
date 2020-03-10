@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -1060,6 +1060,12 @@
         NewDateTime += 60000 * (NoOfMinutes MOD 1000)
       END;
       EXIT(NewDateTime);
+    END;
+
+    [External]
+    PROCEDURE AddHoursToDateTime@78(SourceDateTime@1001 : DateTime;NoOfHours@1000 : Integer) : DateTime;
+    BEGIN
+      EXIT(AddMinutesToDateTime(SourceDateTime,NoOfHours * 60));
     END;
 
     [External]

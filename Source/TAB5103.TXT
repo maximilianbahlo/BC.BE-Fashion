@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -213,8 +213,9 @@
               UPPERCASE(AttachmentRecord."File Extension") +
               ' (*.' + AttachmentRecord."File Extension" + ')|*.' + AttachmentRecord."File Extension";
             ExportToFile := "Interaction Template Code" + '.' + AttachmentRecord."File Extension";
-            DOWNLOAD(
-              AttachmentRecord."Storage Pointer" + '\' + FORMAT(AttachmentRecord."No.") + '.',Text005,'',FileFilter,ExportToFile);
+            FileMgt.DownloadHandler(
+              AttachmentRecord."Storage Pointer" + '\' + FORMAT(AttachmentRecord."No.") + '.' + AttachmentRecord."File Extension",
+              Text005,'',FileFilter,ExportToFile);
           END;
       END;
     END;

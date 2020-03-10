@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -45,8 +45,7 @@
       WhseSourceFilterSelection.SETTABLEVIEW(WhseGetSourceFilterRec);
       WhseSourceFilterSelection.RUNMODAL;
 
-      WhseReceiptHeader."Document Status" := WhseReceiptHeader.GetHeaderStatus(0);
-      WhseReceiptHeader.MODIFY;
+      UpdateReceiptHeaderStatus(WhseReceiptHeader);
 
       OnAfterGetInboundDocs(WhseReceiptHeader);
     END;
@@ -83,8 +82,7 @@
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
 
-      WhseReceiptHeader."Document Status" := WhseReceiptHeader.GetHeaderStatus(0);
-      WhseReceiptHeader.MODIFY;
+      UpdateReceiptHeaderStatus(WhseReceiptHeader);
 
       OnAfterGetSingleInboundDoc(WhseReceiptHeader);
     END;
@@ -234,6 +232,15 @@
     BEGIN
       GetSourceDocuments.GetLastReceiptHeader(WarehouseReceiptHeader);
       PAGE.RUN(PAGE::"Warehouse Receipt",WarehouseReceiptHeader);
+    END;
+
+    LOCAL PROCEDURE UpdateReceiptHeaderStatus@26(VAR WarehouseReceiptHeader@1000 : Record 7316);
+    BEGIN
+      WITH WarehouseReceiptHeader DO BEGIN
+        FIND;
+        "Document Status" := GetHeaderStatus(0);
+        MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE ShowDialog@11(WhseReceiptCreated@1000 : Boolean);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -234,7 +234,13 @@
     VAR
       ItemLedgEntry@1003 : Record 32;
       ValueEntry@1000 : Record 5802;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcActualMaterialCosts(InvtAdjmtEntryOrder,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemLedgEntry DO BEGIN
         SETCURRENTKEY("Order Type","Order No.","Order Line No.","Entry Type");
         SETRANGE("Order Type",InvtAdjmtEntryOrder."Order Type");
@@ -280,7 +286,13 @@
     VAR
       CapLedgEntry@1002 : Record 5832;
       ShareOfTotalCapCost@1001 : Decimal;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcActualCapacityCosts(InvtAdjmtEntryOrder,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ShareOfTotalCapCost := CalcShareOfCapCost(InvtAdjmtEntryOrder);
 
       WITH CapLedgEntry DO BEGIN
@@ -410,6 +422,16 @@
     LOCAL PROCEDURE HasNewCost@54(NewCost@1000 : Decimal;NewCostACY@1001 : Decimal) : Boolean;
     BEGIN
       EXIT((NewCost <> 0) OR (NewCostACY <> 0));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcActualCapacityCosts@12(VAR InventoryAdjmtEntryOrder@1000 : Record 5896;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcActualMaterialCosts@9(VAR InventoryAdjmtEntryOrder@1000 : Record 5896;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

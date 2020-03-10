@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -12,30 +12,30 @@
                ENU=Calculate Bins];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
-                  BinCreateFilter.TESTFIELD(Code);
-                  IF BinCreateFilter.GET(BinCreateFilter.Code) THEN;
-                  BinCreateWkshLine.SETRANGE("Worksheet Template Name",CurrTemplateName);
-                  BinCreateWkshLine.SETRANGE(Name,CurrWorksheetName);
-                  BinCreateWkshLine.SETRANGE("Location Code",CurrLocationCode);
-                  IF BinCreateWkshLine.FINDLAST THEN
-                    LineNo := BinCreateWkshLine."Line No." + 10000
+                  BinTemplateFilter.TESTFIELD(Code);
+                  IF BinTemplateFilter.GET(BinTemplateFilter.Code) THEN;
+                  BinCreationWkshLine.SETRANGE("Worksheet Template Name",CurrTemplateName);
+                  BinCreationWkshLine.SETRANGE(Name,CurrWorksheetName);
+                  BinCreationWkshLine.SETRANGE("Location Code",CurrLocationCode);
+                  IF BinCreationWkshLine.FINDLAST THEN
+                    LineNo := BinCreationWkshLine."Line No." + 10000
                   ELSE
                     LineNo := 10000;
-                  BinCreateWkshLine.INIT;
-                  WITH BinCreateWkshLine DO BEGIN
+                  BinCreationWkshLine.INIT;
+                  WITH BinCreationWkshLine DO BEGIN
                     "Worksheet Template Name" := CurrTemplateName;
                     Name := CurrWorksheetName;
                     "Location Code" := CurrLocationCode;
-                    Dedicated := BinCreateFilter.Dedicated;
-                    "Zone Code" := BinCreateFilter."Zone Code";
-                    Description := BinCreateFilter."Bin Description";
-                    "Bin Type Code" := BinCreateFilter."Bin Type Code";
-                    "Warehouse Class Code" := BinCreateFilter."Warehouse Class Code";
-                    "Block Movement" := BinCreateFilter."Block Movement";
-                    "Special Equipment Code" := BinCreateFilter."Special Equipment Code";
-                    "Bin Ranking" := BinCreateFilter."Bin Ranking";
-                    "Maximum Cubage" := BinCreateFilter."Maximum Cubage";
-                    "Maximum Weight" := BinCreateFilter."Maximum Weight";
+                    Dedicated := BinTemplateFilter.Dedicated;
+                    "Zone Code" := BinTemplateFilter."Zone Code";
+                    Description := BinTemplateFilter."Bin Description";
+                    "Bin Type Code" := BinTemplateFilter."Bin Type Code";
+                    "Warehouse Class Code" := BinTemplateFilter."Warehouse Class Code";
+                    "Block Movement" := BinTemplateFilter."Block Movement";
+                    "Special Equipment Code" := BinTemplateFilter."Special Equipment Code";
+                    "Bin Ranking" := BinTemplateFilter."Bin Ranking";
+                    "Maximum Cubage" := BinTemplateFilter."Maximum Cubage";
+                    "Maximum Weight" := BinTemplateFilter."Maximum Weight";
                   END;
                 END;
 
@@ -134,33 +134,35 @@
                   ToolTipML=[DEU="Gibt den Code für den Lagerplatz an. ";
                              ENU="Specifies the code for the bin. "];
                   ApplicationArea=#Warehouse;
-                  SourceExpr=BinCreateFilter.Code;
+                  SourceExpr=BinTemplateFilter.Code;
                   OnValidate=BEGIN
-                               IF  BinCreateFilter.Code <> '' THEN BEGIN
-                                 BinCreateFilter.GET(BinCreateFilter.Code);
-                                 BinCreateFilter.TESTFIELD("Location Code");
+                               IF  BinTemplateFilter.Code <> '' THEN BEGIN
+                                 BinTemplateFilter.GET(BinTemplateFilter.Code);
+                                 BinTemplateFilter.TESTFIELD("Location Code");
                                END ELSE BEGIN
-                                 BinCreateFilter.Code := '';
-                                 BinCreateFilter.Description := '';
-                                 BinCreateFilter."Location Code" := '';
-                                 BinCreateFilter."Zone Code" := '';
+                                 BinTemplateFilter.Code := '';
+                                 BinTemplateFilter.Description := '';
+                                 BinTemplateFilter."Location Code" := '';
+                                 BinTemplateFilter."Zone Code" := '';
                                END;
                              END;
 
-                  OnLookup=BEGIN
+                  OnLookup=VAR
+                             BinTemplates@1001 : Page 7367;
+                           BEGIN
                              IF CurrLocationCode <> '' THEN BEGIN
-                               BinCreateFilter.FILTERGROUP := 2;
-                               BinCreateFilter.SETRANGE("Location Code",CurrLocationCode);
-                               BinCreateFilter.FILTERGROUP := 0;
+                               BinTemplateFilter.FILTERGROUP := 2;
+                               BinTemplateFilter.SETRANGE("Location Code",CurrLocationCode);
+                               BinTemplateFilter.FILTERGROUP := 0;
                              END;
-                             CLEAR(BinTemplateForm);
-                             BinTemplateForm.SETTABLEVIEW(BinCreateFilter);
-                             BinTemplateForm.EDITABLE(FALSE);
-                             BinTemplateForm.LOOKUPMODE(TRUE);
-                             IF BinTemplateForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                               BinTemplateForm.GETRECORD(BinCreateFilter);
-                               BinCreateFilter.VALIDATE(Code);
-                               BinCreateFilter.TESTFIELD("Location Code");
+                             CLEAR(BinTemplates);
+                             BinTemplates.SETTABLEVIEW(BinTemplateFilter);
+                             BinTemplates.EDITABLE(FALSE);
+                             BinTemplates.LOOKUPMODE(TRUE);
+                             IF BinTemplates.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               BinTemplates.GETRECORD(BinTemplateFilter);
+                               BinTemplateFilter.VALIDATE(Code);
+                               BinTemplateFilter.TESTFIELD("Location Code");
                              END;
                            END;
                             }
@@ -171,7 +173,7 @@
                   ToolTipML=[DEU=Gibt die Beschreibung für den Lagerplatz an.;
                              ENU=Specifies the description of the bin.];
                   ApplicationArea=#Warehouse;
-                  SourceExpr=BinCreateFilter.Description }
+                  SourceExpr=BinTemplateFilter.Description }
 
       { 33  ;2   ;Field     ;
                   CaptionML=[DEU=Lagerortcode;
@@ -179,7 +181,7 @@
                   ToolTipML=[DEU="Gibt den Lagerort an, an dem die Lageraktivität erfolgt. ";
                              ENU="Specifies the location where the warehouse activity takes place. "];
                   ApplicationArea=#Warehouse;
-                  SourceExpr=BinCreateFilter."Location Code";
+                  SourceExpr=BinTemplateFilter."Location Code";
                   Editable=FALSE }
 
       { 35  ;2   ;Field     ;
@@ -188,7 +190,7 @@
                   ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
                              ENU=Specifies the zone code where the bin on this line is located.];
                   ApplicationArea=#Warehouse;
-                  SourceExpr=BinCreateFilter."Zone Code";
+                  SourceExpr=BinTemplateFilter."Zone Code";
                   Editable=FALSE }
 
       { 6   ;2   ;Group     ;
@@ -325,9 +327,8 @@
   {
     VAR
       Bin@1027 : Record 7354;
-      BinCreateFilter@1016 : Record 7335;
-      BinCreateWkshLine@1013 : Record 7338;
-      BinTemplateForm@1020 : Page 7367;
+      BinTemplateFilter@1016 : Record 7335;
+      BinCreationWkshLine@1013 : Record 7338;
       CurrTemplateName@1011 : Code[10];
       CurrWorksheetName@1010 : Code[10];
       CurrLocationCode@1000 : Code[10];
@@ -349,22 +350,24 @@
 
     LOCAL PROCEDURE BinCreateWksh@1();
     BEGIN
+      OnBeforeBinCreateWksh(BinCreationWkshLine,BinTemplateFilter);
+
       LenFieldSeparator := 0;
       IF FieldSeparator <> '' THEN
         LenFieldSeparator := 2;
 
-      IF (STRLEN(Rack + Section + Level) + LenFieldSeparator) > MAXSTRLEN(BinCreateWkshLine."Bin Code") THEN
-        ERROR(Text000,MAXSTRLEN(BinCreateWkshLine."Bin Code"));
+      IF (STRLEN(Rack + Section + Level) + LenFieldSeparator) > MAXSTRLEN(BinCreationWkshLine."Bin Code") THEN
+        ERROR(Text000,MAXSTRLEN(BinCreationWkshLine."Bin Code"));
 
-      BinCreateWkshLine."Line No." := LineNo;
-      BinCreateWkshLine."Bin Code" := Rack + FieldSeparator + Section + FieldSeparator + Level;
+      BinCreationWkshLine."Line No." := LineNo;
+      BinCreationWkshLine."Bin Code" :=
+        COPYSTR(Rack + FieldSeparator + Section + FieldSeparator + Level,1,MAXSTRLEN(BinCreationWkshLine."Bin Code"));
       IF NOT CheckOnBin THEN
-        BinCreateWkshLine.INSERT(TRUE)
+        BinCreationWkshLine.INSERT(TRUE)
       ELSE BEGIN
-        IF Bin.GET(BinCreateWkshLine."Location Code",BinCreateWkshLine."Bin Code") THEN
-          EXIT
-          ;
-        BinCreateWkshLine.INSERT(TRUE);
+        IF Bin.GET(BinCreationWkshLine."Location Code",BinCreationWkshLine."Bin Code") THEN
+          EXIT;
+        BinCreationWkshLine.INSERT(TRUE);
       END;
       LineNo := LineNo + 10000;
     END;
@@ -375,6 +378,11 @@
       CurrTemplateName := TemplateName;
       CurrWorksheetName := WorksheetName;
       CurrLocationCode := LocationCode;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBinCreateWksh@3(VAR BinCreationWorksheetLine@1000 : Record 7338;BinTemplate@1001 : Record 7335);
+    BEGIN
     END;
 
     BEGIN

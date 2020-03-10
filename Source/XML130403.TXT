@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.11.17;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    CaptionML=[DEU=CAL Export Test Result;
+               ENU=CAL Export Test Result];
     Direction=Export;
   }
   ELEMENTS

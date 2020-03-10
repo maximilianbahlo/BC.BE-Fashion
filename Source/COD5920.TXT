@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -26,8 +26,8 @@
       ItemUnitOfMeasure@1020 : Record 5404;
       TempReservEntry@1014 : TEMPORARY Record 337;
       GLSetup@1021 : Record 98;
-      ServiceItemTEMP@1200 : TEMPORARY Record 5940;
-      ServiceItemCompTEMP@1201 : TEMPORARY Record 5941;
+      TempServiceItem@1200 : TEMPORARY Record 5940;
+      TempServiceItemComp@1201 : TEMPORARY Record 5941;
       ResSkillMgt@1013 : Codeunit 5931;
       NoSeriesMgt@1007 : Codeunit 396;
       ServLogMgt@1008 : Codeunit 5906;
@@ -238,8 +238,8 @@
           TempReservEntry.SETRANGE("Source Ref. No.",SalesLine."Line No.");
           TrackingLinesExist := TempReservEntry.FINDSET;
 
-          ServiceItemTEMP.DELETEALL;
-          ServiceItemCompTEMP.DELETEALL;
+          TempServiceItem.DELETEALL;
+          TempServiceItemComp.DELETEALL;
 
           GLSetup.GET;
           ServMgtSetup.GET;
@@ -314,9 +314,9 @@
             OnCreateServItemOnSalesLineShpt(ServItem,SalesHeader,SalesLine);
 
             ServItem.MODIFY;
-            CLEAR(ServiceItemTEMP);
-            ServiceItemTEMP := ServItem;
-            IF ServiceItemTEMP.INSERT THEN;
+            CLEAR(TempServiceItem);
+            TempServiceItem := ServItem;
+            IF TempServiceItem.INSERT THEN;
             ResSkillMgt.AssignServItemResSkills(ServItem);
             IF SalesLine."BOM Item No." <> '' THEN BEGIN
               CLEAR(BOMComp);
@@ -335,13 +335,17 @@
                       FOR Index := 1 TO ROUND(BOMComp2."Quantity per",1) DO BEGIN
                         NextLineNo := NextLineNo + 10000;
                         InsertServItemComponent(ServItemComponent,BOMComp,BOMComp2,SalesHeader,SalesShipmentLine);
-                        CLEAR(ServiceItemCompTEMP);
-                        ServiceItemCompTEMP := ServItemComponent;
-                        ServiceItemCompTEMP.INSERT;
+                        CLEAR(TempServiceItemComp);
+                        TempServiceItemComp := ServItemComponent;
+                        TempServiceItemComp.INSERT;
                       END;
                     UNTIL BOMComp2.NEXT = 0;
                 UNTIL BOMComp.NEXT = 0;
             END;
+
+            OnCreateServItemOnSalesLineShptOnAfterAddServItemComponents(
+              SalesHeader,SalesLine,SalesShipmentLine,ServItem,TempServiceItem,TempServiceItemComp);
+
             CLEAR(ServLogMgt);
             ServLogMgt.ServItemAutoCreated(ServItem);
             TrackingLinesExist := TempReservEntry.NEXT = 1;
@@ -522,17 +526,17 @@
     PROCEDURE ReturnServItemComp@1206(VAR ServItemTmp@1200 : TEMPORARY Record 5940;VAR ServItemCmpTmp@1201 : TEMPORARY Record 5941);
     BEGIN
       ServItemTmp.DELETEALL;
-      IF ServiceItemTEMP.FIND('-') THEN
+      IF TempServiceItem.FIND('-') THEN
         REPEAT
-          ServItemTmp := ServiceItemTEMP;
+          ServItemTmp := TempServiceItem;
           ServItemTmp.INSERT;
-        UNTIL ServiceItemTEMP.NEXT = 0;
+        UNTIL TempServiceItem.NEXT = 0;
       ServItemCmpTmp.DELETEALL;
-      IF ServiceItemCompTEMP.FIND('-') THEN
+      IF TempServiceItemComp.FIND('-') THEN
         REPEAT
-          ServItemCmpTmp := ServiceItemCompTEMP;
+          ServItemCmpTmp := TempServiceItemComp;
           ServItemCmpTmp.INSERT;
-        UNTIL ServiceItemCompTEMP.NEXT = 0;
+        UNTIL TempServiceItemComp.NEXT = 0;
     END;
 
     [External]
@@ -646,6 +650,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreateServItemOnServItemLineOnBeforeServItemModify@14(VAR ServiceItem@1000 : Record 5940;ServiceHeader@1002 : Record 5900;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateServItemOnSalesLineShptOnAfterAddServItemComponents@15(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR SalesShipmentLine@1002 : Record 111;VAR ServiceItem@1003 : Record 5940;VAR TempServiceItem@1004 : TEMPORARY Record 5940;VAR TempServiceItemComp@1005 : TEMPORARY Record 5941);
     BEGIN
     END;
 

@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -43,8 +43,6 @@
         WhseJnlRegisterBatch.RUN(WhseJnlLine);
         OnAfterRegisterBatch(WhseJnlLine);
 
-        OnAfterRegisterBatch_FN(WhseJnlLine);
-
         IF WarehouseReg.GET(WhseJnlRegisterBatch.GetWhseRegNo) THEN BEGIN
           WarehouseReg.SETRECFILTER;
           REPORT.RUN(WhseJnlTemplate."Registering Report ID",FALSE,FALSE,WarehouseReg);
@@ -74,20 +72,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterRegisterBatch_FN@5079200(VAR WarehouseJournalLine@5079200 : Record 7311);
-    BEGIN
-    END;
-
-    [Integration]
     LOCAL PROCEDURE OnAfterRegisterBatch@2(VAR WarehouseJournalLine@1000 : Record 7311);
     BEGIN
     END;
 
     BEGIN
-    {
-      COMMIT; //BEDAV TK 16.10.2016 Ticket 559
-      beterna KWE 22.07.2019 - Event "OnAfterRegisterBatch_FN" angelegt
-    }
     END.
   }
 }

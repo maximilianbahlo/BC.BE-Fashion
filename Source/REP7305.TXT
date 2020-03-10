@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -232,27 +232,8 @@
                                   LOCKTABLE;
 
                                   CheckBin("Location Code","From Bin Code",FALSE);
-                                  IF NOT PostedWhseRcptLine.GET("Whse. Document No.","Whse. Document Line No.") THEN BEGIN
-                                    PostedWhseRcptLine.INIT;
-                                    PostedWhseRcptLine."No." := "Whse. Document No.";
-                                    PostedWhseRcptLine."Line No." := "Whse. Document Line No.";
-                                    PostedWhseRcptLine."Item No." := "Item No.";
-                                    PostedWhseRcptLine.Description := Description;
-                                    PostedWhseRcptLine."Description 2" := "Description 2";
-                                    PostedWhseRcptLine."Location Code" := "Location Code";
-                                    PostedWhseRcptLine."Zone Code" := "From Zone Code";
-                                    PostedWhseRcptLine."Bin Code" := "From Bin Code";
-                                    PostedWhseRcptLine."Shelf No." := "Shelf No.";
-                                    PostedWhseRcptLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-                                    PostedWhseRcptLine."Due Date" := "Due Date";
-                                    PostedWhseRcptLine."Unit of Measure Code" := "Unit of Measure Code";
-                                    SourceType := DATABASE::"Whse. Internal Put-away Line";
-                                  END ELSE
-                                    SourceType := DATABASE::"Posted Whse. Receipt Line";
 
-                                  PostedWhseRcptLine.TESTFIELD("Qty. per Unit of Measure");
-                                  PostedWhseRcptLine.Quantity := "Qty. to Handle";
-                                  PostedWhseRcptLine."Qty. (Base)" := "Qty. to Handle (Base)";
+                                  InitPostedWhseReceiptLineFromPutAway(PostedWhseRcptLine,"Whse. Put-away Worksheet Line",SourceType);
 
                                   CreatePutAway.SetCrossDockValues(PostedWhseRcptLine."Qty. Cross-Docked" <> 0);
                                   CreatePutAwayFromDiffSource(PostedWhseRcptLine,SourceType);
@@ -367,35 +348,14 @@
                                         ("Qty. (Base)" - ("Qty. Put Away (Base)" + "Put-away Qty. (Base)")) /
                                         "Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
 
-                                    IF QtyToPutAway > 0 THEN
-                                      WITH PostedWhseReceiptLine DO BEGIN
-                                        INIT;
-                                        "No." := "Whse. Internal Put-away Line"."No.";
-                                        "Line No." := "Whse. Internal Put-away Line"."Line No.";
-                                        "Location Code" := "Whse. Internal Put-away Line"."Location Code";
-                                        "Bin Code" := "Whse. Internal Put-away Line"."From Bin Code";
-                                        "Zone Code" := "Whse. Internal Put-away Line"."From Zone Code";
-                                        "Item No." := "Whse. Internal Put-away Line"."Item No.";
-                                        "Shelf No." := "Whse. Internal Put-away Line"."Shelf No.";
-                                        Quantity := QtyToPutAway;
-                                        "Qty. (Base)" :=
-                                          "Whse. Internal Put-away Line"."Qty. (Base)" -
-                                          ("Whse. Internal Put-away Line"."Qty. Put Away (Base)" +
-                                           "Whse. Internal Put-away Line"."Put-away Qty. (Base)");
-                                        "Qty. Put Away" := "Whse. Internal Put-away Line"."Qty. Put Away";
-                                        "Qty. Put Away (Base)" := "Whse. Internal Put-away Line"."Qty. Put Away (Base)";
-                                        "Put-away Qty." := "Whse. Internal Put-away Line"."Put-away Qty.";
-                                        "Put-away Qty. (Base)" := "Whse. Internal Put-away Line"."Put-away Qty. (Base)";
-                                        "Unit of Measure Code" := "Whse. Internal Put-away Line"."Unit of Measure Code";
-                                        "Qty. per Unit of Measure" := "Whse. Internal Put-away Line"."Qty. per Unit of Measure";
-                                        "Variant Code" := "Whse. Internal Put-away Line"."Variant Code";
-                                        Description := "Whse. Internal Put-away Line".Description;
-                                        "Description 2" := "Whse. Internal Put-away Line"."Description 2";
-                                        "Due Date" := "Whse. Internal Put-away Line"."Due Date";
-                                        CreatePutAwayFromDiffSource(PostedWhseReceiptLine,DATABASE::"Whse. Internal Put-away Line");
-                                        CreatePutAway.GetQtyHandledBase(TempWhseItemTrkgLine);
-                                        UpdateWhseItemTrkgLines(PostedWhseReceiptLine,DATABASE::"Whse. Internal Put-away Line",TempWhseItemTrkgLine);
-                                      END;
+                                    IF QtyToPutAway > 0 THEN BEGIN
+                                      InitPostedWhseReceiptLineFromInternalPutAway(PostedWhseReceiptLine,"Whse. Internal Put-away Line",QtyToPutAway);
+
+                                      CreatePutAwayFromDiffSource(PostedWhseReceiptLine,DATABASE::"Whse. Internal Put-away Line");
+                                      CreatePutAway.GetQtyHandledBase(TempWhseItemTrkgLine);
+
+                                      UpdateWhseItemTrkgLines(PostedWhseReceiptLine,DATABASE::"Whse. Internal Put-away Line",TempWhseItemTrkgLine);
+                                    END;
                                   END;
                                 END;
                                  }
@@ -760,6 +720,66 @@
       BreakbulkFilter := BreakbulkFilter2;
     END;
 
+    LOCAL PROCEDURE InitPostedWhseReceiptLineFromPutAway@33(VAR PostedWhseReceiptLine@1000 : Record 7319;WhseWorksheetLine@1001 : Record 7326;VAR SourceType@1002 : Integer);
+    BEGIN
+      WITH PostedWhseReceiptLine DO BEGIN
+        IF NOT GET(WhseWorksheetLine."Whse. Document No.",WhseWorksheetLine."Whse. Document Line No.") THEN BEGIN
+          INIT;
+          "No." := WhseWorksheetLine."Whse. Document No.";
+          "Line No." := WhseWorksheetLine."Whse. Document Line No.";
+          "Item No." := WhseWorksheetLine."Item No.";
+          Description := WhseWorksheetLine.Description;
+          "Description 2" := WhseWorksheetLine."Description 2";
+          "Location Code" := WhseWorksheetLine."Location Code";
+          "Zone Code" := WhseWorksheetLine."From Zone Code";
+          "Bin Code" := WhseWorksheetLine."From Bin Code";
+          "Shelf No." := WhseWorksheetLine."Shelf No.";
+          "Qty. per Unit of Measure" := WhseWorksheetLine."Qty. per Unit of Measure";
+          "Due Date" := WhseWorksheetLine."Due Date";
+          "Unit of Measure Code" := WhseWorksheetLine."Unit of Measure Code";
+          SourceType := DATABASE::"Whse. Internal Put-away Line";
+        END ELSE
+          SourceType := DATABASE::"Posted Whse. Receipt Line";
+
+        TESTFIELD("Qty. per Unit of Measure");
+        Quantity := WhseWorksheetLine."Qty. to Handle";
+        "Qty. (Base)" := WhseWorksheetLine."Qty. to Handle (Base)";
+      END;
+
+      OnAfterInitPostedWhseReceiptLineFromPutAway(PostedWhseReceiptLine,WhseWorksheetLine);
+    END;
+
+    LOCAL PROCEDURE InitPostedWhseReceiptLineFromInternalPutAway@36(VAR PostedWhseReceiptLine@1000 : Record 7319;WhseInternalPutAwayLine@1001 : Record 7332;QtyToPutAway@1002 : Decimal);
+    BEGIN
+      WITH PostedWhseReceiptLine DO BEGIN
+        INIT;
+        "No." := WhseInternalPutAwayLine."No.";
+        "Line No." := WhseInternalPutAwayLine."Line No.";
+        "Location Code" := WhseInternalPutAwayLine."Location Code";
+        "Bin Code" := WhseInternalPutAwayLine."From Bin Code";
+        "Zone Code" := WhseInternalPutAwayLine."From Zone Code";
+        "Item No." := WhseInternalPutAwayLine."Item No.";
+        "Shelf No." := WhseInternalPutAwayLine."Shelf No.";
+        Quantity := QtyToPutAway;
+        "Qty. (Base)" :=
+          WhseInternalPutAwayLine."Qty. (Base)" -
+          (WhseInternalPutAwayLine."Qty. Put Away (Base)" +
+           WhseInternalPutAwayLine."Put-away Qty. (Base)");
+        "Qty. Put Away" := WhseInternalPutAwayLine."Qty. Put Away";
+        "Qty. Put Away (Base)" := WhseInternalPutAwayLine."Qty. Put Away (Base)";
+        "Put-away Qty." := WhseInternalPutAwayLine."Put-away Qty.";
+        "Put-away Qty. (Base)" := WhseInternalPutAwayLine."Put-away Qty. (Base)";
+        "Unit of Measure Code" := WhseInternalPutAwayLine."Unit of Measure Code";
+        "Qty. per Unit of Measure" := WhseInternalPutAwayLine."Qty. per Unit of Measure";
+        "Variant Code" := WhseInternalPutAwayLine."Variant Code";
+        Description := WhseInternalPutAwayLine.Description;
+        "Description 2" := WhseInternalPutAwayLine."Description 2";
+        "Due Date" := WhseInternalPutAwayLine."Due Date";
+      END;
+
+      OnAfterInitPostedWhseReceiptLineFromInternalPutAway(PostedWhseReceiptLine,WhseInternalPutAwayLine);
+    END;
+
     [External]
     PROCEDURE SetQuantity@10(VAR PostedWhseRcptLine@1001 : Record 7319;SourceType@1002 : Integer;VAR QtyToHandleBase@1003 : Decimal);
     VAR
@@ -788,7 +808,9 @@
           PostedWhseRcptLine.Quantity :=
             ROUND(PostedWhseRcptLine."Qty. (Base)" / PostedWhseRcptLine."Qty. per Unit of Measure",UOMMgt.QtyRndPrecision);
         END;
-      END
+      END;
+
+      OnAfterSetQuantity(PostedWhseRcptLine,WhseItemTrackingLine);
     END;
 
     [External]
@@ -817,6 +839,7 @@
             IF TempWhseItemTrkgLine.FIND('-') THEN
               "Quantity Handled (Base)" += TempWhseItemTrkgLine."Quantity (Base)";
             "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
+            OnBeforeWhseItemTrackingLineModify(WhseItemTrackingLine,TempWhseItemTrkgLine);
             MODIFY;
           UNTIL NEXT = 0;
       END
@@ -835,6 +858,7 @@
           "Qty. to Handle" += WhseWorksheetLine."Qty. to Handle";
           "Qty. Handled (Base)" += WhseWorksheetLine."Qty. Handled (Base)";
           "Qty. Handled" += WhseWorksheetLine."Qty. Handled (Base)";
+          OnBeforeTempWhseWorksheetLineMovementModify(TempWhseWorksheetLineMovement,WhseWorksheetLine);
           MODIFY;
         END ELSE BEGIN
           TempWhseWorksheetLineMovement := WhseWorksheetLine;
@@ -1001,6 +1025,16 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitPostedWhseReceiptLineFromPutAway@34(VAR PostedWhseReceiptLine@1000 : Record 7319;WhseWorksheetLine@1001 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitPostedWhseReceiptLineFromInternalPutAway@39(VAR PostedWhseReceiptLine@1000 : Record 7319;WhseInternalPutAwayLine@1001 : Record 7332);
+    BEGIN
+    END;
+
     [Integration(TRUE,TRUE)]
     LOCAL PROCEDURE OnAfterOpenPage@16(VAR Location@1000 : Record 14);
     BEGIN
@@ -1023,6 +1057,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetProdOrder@27(ProductionOrder@1000 : Record 5405;VAR SortActivity@1001 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetQuantity@35(VAR PostedWhseReceiptLine@1000 : Record 7319;WhseItemTrackingLine@1001 : Record 6550);
     BEGIN
     END;
 
@@ -1053,6 +1092,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSortWhseDocsForPrints@21(WhseDoc@1000 : 'Whse. Mov.-Worksheet,Posted Receipt,Internal Pick,Internal Put-away,Production,Put-away Worksheet,Assembly,Service Order';FirstActivityNo@1001 : Code[20];LastActivityNo@1002 : Code[20];SortActivity@1003 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';PrintDoc@1004 : Boolean;VAR HideNothingToHandleErr@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseWorksheetLineMovementModify@37(VAR TempWhseWorksheetLineMovement@1000 : TEMPORARY Record 7326;WhseWorksheetLine@1001 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseItemTrackingLineModify@32(VAR WhseItemTrackingLine@1000 : Record 6550;TempWhseItemTrackingLine@1001 : TEMPORARY Record 6550);
     BEGIN
     END;
 

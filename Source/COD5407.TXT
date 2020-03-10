@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -232,6 +232,7 @@
             END;
             OnCopyFromProdOrderRoutingLine(ToProdOrderRtngLine,FromProdOrderRtngLine);
             ToProdOrderRtngLine.INSERT;
+            OnAfterToProdOrderRtngLineInsert(ToProdOrderRtngLine,FromProdOrderRtngLine);
           UNTIL NEXT = 0;
           DELETEALL;
         END;
@@ -874,6 +875,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterToProdOrderLineModify@27(VAR ToProdOrderLine@1000 : Record 5406;VAR FromProdOrderLine@1001 : Record 5406;VAR NewStatus@1002 : 'Quote,Planned,Firm Planned,Released,Finished');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterToProdOrderRtngLineInsert@41(VAR ToProdOrderRoutingLine@1000 : Record 5409;VAR FromProdOrderRoutingLine@1001 : Record 5409);
     BEGIN
     END;
 

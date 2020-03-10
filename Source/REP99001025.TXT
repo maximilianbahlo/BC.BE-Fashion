@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
                                   CheckReservationExist;
 
                                   IF CalcLines THEN BEGIN
-                                    OnBeforeCalcProdOrderLines("Production Order",Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled);
+                                    OnBeforeCalcProdOrderLines("Production Order",Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled,ErrorOccured);
                                     IF NOT IsHandled THEN
                                       IF NOT CreateProdOrderLines.Copy("Production Order",Direction,'',FALSE) THEN
                                         ErrorOccured := TRUE;
@@ -108,7 +108,7 @@
                                             CheckRoutingStatus(ProdOrderLine."Routing No.",ProdOrderLine."Routing Version Code");
                                           ProdOrderLine."Due Date" := "Due Date";
                                           IsHandled := FALSE;
-                                          OnBeforeCalcProdOrderLine(ProdOrderLine,Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled);
+                                          OnBeforeCalcProdOrderLine(ProdOrderLine,Direction,CalcLines,CalcRoutings,CalcComponents,IsHandled,ErrorOccured);
                                           IF NOT IsHandled THEN
                                             IF NOT CalcProdOrder.Calculate(ProdOrderLine,Direction,CalcRoutings,CalcComponents,FALSE,FALSE) THEN
                                               ErrorOccured := TRUE;
@@ -379,12 +379,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCalcProdOrderLine@9(VAR ProdOrderLine@1000 : Record 5406;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeCalcProdOrderLine@9(VAR ProdOrderLine@1000 : Record 5406;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean;VAR ErrorOccured@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCalcProdOrderLines@8(VAR ProductionOrder@1000 : Record 5405;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeCalcProdOrderLines@8(VAR ProductionOrder@1000 : Record 5405;Direction@1006 : 'Forward,Backward';CalcLines@1002 : Boolean;CalcRoutings@1003 : Boolean;CalcComponents@1004 : Boolean;VAR IsHandled@1005 : Boolean;VAR ErrorOccured@1001 : Boolean);
     BEGIN
     END;
 

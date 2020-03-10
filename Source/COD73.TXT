@@ -2,14 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
     TableNo=39;
-    OnRun=BEGIN
+    OnRun=VAR
+            IsHandled@1000 : Boolean;
+          BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
             TESTFIELD(Type,Type::Item);
             TESTFIELD("Quantity Received",0);
             TESTFIELD("Return Qty. Shipped",0);
@@ -161,6 +168,11 @@
         IF TransferExtendedText.PurchCheckIfAnyExtText(ToPurchLine,FALSE) THEN
           TransferExtendedText.InsertPurchExtText(ToPurchLine);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@4(VAR PurchaseLine@1000 : Record 39;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     [Integration]

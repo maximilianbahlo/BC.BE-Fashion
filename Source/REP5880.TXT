@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.19;
-    Time=16:25:38;
-    Version List=NAVW114.03,FN10.06;
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -16,13 +16,7 @@
   {
     { 8129;    ;DataItem;                    ;
                DataItemTable=Table27;
-               OnPreDataItem=VAR
-                               PhysInventoryManagement_LT@5079205 : Record 5407531;
-                               Text001_L@5079200 : TextConst 'DEU=Der Inventurauftrag wurde aus der Inventurterminverwaltung als Bestandsabgleich erstellt. Es werden keine Zeilen berechnet.;ENU=No Lines Calcucalted.';
-                               PhysInventoryMgt_LC@5079201 : Codeunit 5407530;
-                               FashionSetup_LT@5079202 : Record 5079200;
-                               Location_LT@5079203 : Record 14;
-                             BEGIN
+               OnPreDataItem=BEGIN
                                PhysInvtOrderHeader.TESTFIELD("No.");
                                PhysInvtOrderHeader.TESTFIELD(Status,PhysInvtOrderHeader.Status::Open);
 
@@ -44,47 +38,11 @@
 
                                IF PhysInvtOrderHeader."Location Code" <> '' THEN
                                  SETRANGE("Location Filter",PhysInvtOrderHeader."Location Code");
-                               // Fashion ...
-                               // statt:
-                               // IF PhysInvtOrderHeader."Location Code" <> '' THEN
-                               //  SETRANGE("Location Filter",PhysInvtOrderHeader."Location Code");
-                               IF PhysInvtOrderHeader."Created by Phys. Inv. Mgt." THEN BEGIN
-                                 PhysInventoryManagement_LT.RESET;
-                                 PhysInventoryManagement_LT.SETRANGE("Document No.",PhysInvtOrderHeader."No.");
-                                 IF PhysInventoryManagement_LT.FINDFIRST AND
-                                    (PhysInventoryManagement_LT."Phys. Inventory Type" <> PhysInventoryManagement_LT."Phys. Inventory Type"::"Phys. Inventory")
-                                 THEN BEGIN
-                                   IF GUIALLOWED THEN
-                                     MESSAGE(Text001_L);
-                                   CurrReport.BREAK;
-                                 END;
-
-                                 Item.SETFILTER("Location Filter",PhysInvtOrderHeader."Location Code");
-                               END;
-
-                               // Achtung: Wenn Kennzeichen gesetzt, so ist keine Identnummernverfolgung möglich und auch keine Stellplatzführung!!
-                               FashionSetup_LT.GET;
-                               Location_LT.GET(PhysInvtOrderHeader."Location Code");
-                               IF FashionSetup_LT."Use Phys. Inventory Query" AND
-                                  NOT Location_LT."Bin Mandatory"
-                               THEN BEGIN
-                                 IF NOT HideValidationDialog THEN
-                                   Window.CLOSE;
-
-                                 CLEAR(PhysInventoryMgt_LC);
-                                 PhysInventoryMgt_LC.CalcPhysInvOrderByQuery(PhysInvtOrderHeader,Item);
-
-                                 // BEDAV DAN 21.10.16..
-                                 //CurrReport.QUIT;
-                                 HideValidationDialog := TRUE; //Sonst Fehler im OnPostDataItem
-                                 CurrReport.BREAK;
-                                 // ..BEDAV DAN 21.10.16
-                               END;
-                               // ...Fashion
                              END;
 
                OnAfterGetRecord=VAR
                                   Bin@1000 : Record 7354;
+                                  IsHandled@1001 : Boolean;
                                 BEGIN
                                   IF NOT HideValidationDialog THEN
                                     Window.UPDATE(1,"No.");
@@ -104,13 +62,7 @@
                                       COPYFILTER("Location Filter",ItemLedgEntry."Location Code");
                                     IF GETFILTER("Date Filter") <> '' THEN
                                       COPYFILTER("Date Filter",ItemLedgEntry."Posting Date");
-
-                                    //beterna MTH 15.11.17...
-                                    ItemLedgEntry.SETRANGE(Open,TRUE);
-                                    IF NOT ItemLedgEntry.ISEMPTY THEN BEGIN
-                                      ItemLedgEntry.FIND('-');
-                                    //IF ItemLedgEntry.FIND('-') THEN
-                                    //...beterna MTH 15.11.17
+                                    IF ItemLedgEntry.FIND('-') THEN
                                       REPEAT
                                         IF (LastItemNo <> ItemLedgEntry."Item No.") OR
                                            (LastVariantCode <> ItemLedgEntry."Variant Code") OR
@@ -135,15 +87,20 @@
                                                   LastBinCode := WhseEntry."Bin Code";
                                                   Bin.SETRANGE("Location Code",WhseEntry."Location Code");
                                                   Bin.SETRANGE(Code,WhseEntry."Bin Code");
-                                                  IF (NOT Bin.ISEMPTY) AND
-                                                     (PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-                                                        ItemLedgEntry."Item No.",ItemLedgEntry."Variant Code",
-                                                        ItemLedgEntry."Location Code",
-                                                        WhseEntry."Bin Code",
-                                                        ErrorText,
-                                                        PhysInvtOrderLine) = 0)
-                                                  THEN
-                                                    CreateNewPhysInvtOrderLine;
+                                                  IsHandled := FALSE;
+                                                  OnBeforeCreateNewPhysInvtOrderLineForWhseEntry(
+                                                    Item,WhseEntry,ItemLedgEntry,PhysInvtOrderHeader,PhysInvtOrderLine,ErrorText,
+                                                    NextLineNo,InvtCountCode,CycleSourceType,CalcQtyExpected,LastItemLedgEntryNo,LineCount,IsHandled);
+                                                  IF NOT IsHandled THEN
+                                                    IF (NOT Bin.ISEMPTY) AND
+                                                       (PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+                                                          ItemLedgEntry."Item No.",ItemLedgEntry."Variant Code",
+                                                          ItemLedgEntry."Location Code",
+                                                          WhseEntry."Bin Code",
+                                                          ErrorText,
+                                                          PhysInvtOrderLine) = 0)
+                                                    THEN
+                                                      CreateNewPhysInvtOrderLine;
                                                 END;
                                               UNTIL WhseEntry.NEXT = 0;
                                           END ELSE
@@ -159,7 +116,6 @@
                                             END;
                                         END;
                                       UNTIL ItemLedgEntry.NEXT = 0;
-                                    END;    //beterna MTH 15.11.17
                                   END ELSE
                                     ItemsBlocked := TRUE;
                                 END;
@@ -241,7 +197,6 @@
       ZeroQty@1021 : Boolean;
       CalcQtyExpected@1022 : Boolean;
       ItemsBlocked@1024 : Boolean;
-      LocationFilter_G@5079202 : Code[20];
 
     [External]
     PROCEDURE SetPhysInvtOrderHeader@1000(NewPhysInvtOrderHeader@1000 : Record 5875);
@@ -278,43 +233,28 @@
         InvtCountCode,CycleSourceType);
       PhysInvtOrderLine.CalcQtyAndLastItemLedgExpected(QtyExp,LastItemLedgEntryNo);
       IF (QtyExp <> 0) OR ZeroQty THEN BEGIN
-        // Fashion...
-        PhysInvtOrderLine."Entry Type" := PhysInvtOrderLine."Entry Type"::"Negative Adjmt."; // <- zur Berechnung initial setzen
-        PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
-        // PhysInvtOrderLine.CalcCosts; // beterna SKe 06.09.2019 auskommentiert: kann an dieser Stelle noch nicht gemacht werden, da keine
-        // Erfassung existiert. Muss ggf. über ein Event nachgezogen werden.
-        // ...Fashion
         PhysInvtOrderLine.INSERT(TRUE);
         PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
         IF CalcQtyExpected THEN
           PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
+        OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine,CalcQtyExpected);
         PhysInvtOrderLine.MODIFY;
         NextLineNo := NextLineNo + 10000;
         LineCount := LineCount + 1;
       END;
     END;
 
-    PROCEDURE SetCalcExpectedQty_FN@5079202(CalcQtyExpected_P@5079201 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateNewPhysInvtOrderLineForWhseEntry@8(Item@1000 : Record 27;WarehouseEntry@1001 : Record 7312;ItemLedgerEntry@1002 : Record 32;PhysInvtOrderHeader@1004 : Record 5875;VAR PhysInvtOrderLine@1003 : Record 5876;VAR ErrorText@1007 : Text[250];VAR NextLineNo@1008 : Integer;InvtCountCode@1005 : Code[10];CycleSourceType@1006 : ' ,Item,SKU';CalcQtyExpected@1009 : Boolean;VAR LastItemLedgEntryNo@1010 : Integer;VAR LineCount@1011 : Integer;VAR IsHandled@1012 : Boolean);
     BEGIN
-      // Fashion
-      CalcQtyExpected := CalcQtyExpected_P;
     END;
 
-    PROCEDURE SetLocationCode_FN@5079201(LocationCode_P@5079200 : Code[20]);
+    [Integration]
+    LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@1(VAR PhysInvtOrderLine@1000 : Record 5876;CalcQtyExpected@1001 : Boolean);
     BEGIN
-      // Fashion
-      LocationFilter_G := LocationCode_P;
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV DAN 21.10.16 #763 Anpassung für Verwendung Query
-      beterna DAN 15.11.17 FN-Anpassung für Identnummern zurückgebaut
-      beterna MTH 15.11.17 Performance
-      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (REP5005360) ⁿbernommen
-      beterna KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst
-    }
     END.
   }
   RDLDATA

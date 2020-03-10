@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
               PhysInvtOrderLine."Qty. Recorded (Base)" -= PhysInvtRecordLine."Quantity (Base)";
               PhysInvtOrderLine."No. Finished Rec.-Lines" -= 1;
               PhysInvtOrderLine."On Recording Lines" := PhysInvtOrderLine."No. Finished Rec.-Lines" <> 0;
-              OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine);
+              OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine,PhysInvtRecordLine);
               PhysInvtOrderLine.MODIFY;
 
               PhysInvtRecordLine."Order Line No." := 0;
@@ -78,7 +78,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@2(VAR PhysInvtOrderLine@1000 : Record 5876);
+    LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@2(VAR PhysInvtOrderLine@1000 : Record 5876;PhysInvtRecordLine@1001 : Record 5878);
     BEGIN
     END;
 

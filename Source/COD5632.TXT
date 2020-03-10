@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01,OPP365.14.00;
+    Version List=NAVW114.01;
   }
   PROPERTIES
   {
@@ -48,7 +48,6 @@
       ErrorEntryNo@1028 : Integer;
       ResultOnDisposal@1029 : Integer;
       Text003@1031 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
-      OPPLicInfo@5483222 : Codeunit 5158000;
 
     [External]
     PROCEDURE FAJnlPostLine@11(FAJnlLine@1000 : Record 5621;CheckLine@1001 : Boolean);
@@ -98,9 +97,6 @@
           EXIT;
         IF "FA Posting Date" = 0D THEN
           "FA Posting Date" := "Posting Date";
-        // gbedv FA ------------------------------------------------- BEGIN
-        IF NOT OPPLicInfo.IsFA THEN
-        // gbedv FA ------------------------------------------------- END
         IF "Journal Template Name" = '' THEN
           Quantity := 0;
         DuplicateDeprBook.DuplicateGenJnlLine(GenJnlLine,FAAmount);
@@ -582,15 +578,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=08:12:30;
-    Version List=NAVW114.00,FN14.00;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,9 +49,8 @@
 
                                                    CaptionML=[DEU=Beschaffungszeit;
                                                               ENU=Lead Time Calculation] }
-    { 7   ;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 7   ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 5700;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
@@ -98,9 +97,6 @@
     END;
 
     BEGIN
-    {
-      beterna KWE 09.08.2019 - Vendor Item No. - OnValidate() in COD5407647 ausgelagert
-    }
     END.
   }
 }

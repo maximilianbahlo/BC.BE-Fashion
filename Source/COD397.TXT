@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -38,7 +38,16 @@
     END;
 
     LOCAL PROCEDURE CreateAndSendMessage@1001(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1007 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean;RunModal@1000 : Boolean) : Boolean;
+    VAR
+      MailSent@1008 : Boolean;
+      IsHandled@1009 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateAndSendMessage(
+        ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,MailSent,IsHandled);
+      IF IsHandled THEN
+        EXIT(MailSent);
+
       Initialize;
 
       CreateMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,ShowNewMailDialogOnSend,RunModal);
@@ -349,6 +358,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateMessage@23(VAR ToAddresses@1004 : Text;VAR CcAddresses@1003 : Text;VAR BccAddresses@1002 : Text;VAR Subject@1001 : Text;VAR Body@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateAndSendMessage@25(ToAddresses@1006 : Text;CcAddresses@1005 : Text;BccAddresses@1004 : Text;Subject@1003 : Text;Body@1002 : Text;AttachFilename@1001 : Text;ShowNewMailDialogOnSend@1000 : Boolean;VAR MailSent@1007 : Boolean;VAR IsHandled@1008 : Boolean);
     BEGIN
     END;
 

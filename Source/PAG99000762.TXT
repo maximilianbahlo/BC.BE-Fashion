@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -86,12 +86,12 @@
                            ENU=This Period] }
 
     { 8   ;4   ;Field     ;
-                CaptionML=[DEU=Soll;
-                           ENU=Expected];
+                CaptionML=[DEU=SOLL;
+                           ENU=EXPECTED];
                 ToolTipML=[DEU=Gibt die erwartete Gesamtanzahl für den Zeitraum an.;
                            ENU=Specifies the overall expected number for the period.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr=WorkCtrDateName[1] }
+                SourceExpr='' }
 
     { 13  ;4   ;Field     ;
                 CaptionML=[DEU=Total Kapazität;
@@ -129,6 +129,12 @@
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[1] }
 
+    { 11  ;4   ;Field     ;
+                CaptionML=[DEU=IST;
+                           ENU=ACTUAL];
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 36  ;4   ;Field     ;
                 CaptionML=[DEU=Bedarf;
                            ENU=Need];
@@ -160,6 +166,10 @@
                 CaptionML=[DEU=Dieses Jahr;
                            ENU=This Year] }
 
+    { 17  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 14  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
@@ -187,6 +197,10 @@
                 SourceExpr=WorkCtrExpCost[2];
                 ShowCaption=No }
 
+    { 22  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 37  ;4   ;Field     ;
                 ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
@@ -208,6 +222,10 @@
     { 1903867101;3;Group  ;
                 CaptionML=[DEU=Vorjahr;
                            ENU=Last Year] }
+
+    { 23  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 15  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
@@ -236,6 +254,10 @@
                 SourceExpr=WorkCtrExpCost[3];
                 ShowCaption=No }
 
+    { 24  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 42  ;4   ;Field     ;
                 ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
@@ -257,6 +279,10 @@
     { 1901313501;3;Group  ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total] }
+
+    { 6   ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 16  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
@@ -284,6 +310,10 @@
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[4];
                 ShowCaption=No }
+
+    { 1   ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 46  ;4   ;Field     ;
                 ApplicationArea=#Manufacturing;
@@ -335,12 +365,12 @@
                            ENU=This Period] }
 
     { 86  ;4   ;Field     ;
-                CaptionML=[DEU=Produzierte Menge;
-                           ENU=Quantity Produced];
+                CaptionML=[DEU=PRODUZIERTE MENGE;
+                           ENU=QUANTITY PRODUCED];
                 ToolTipML=[DEU=Gibt die produzierte Menge der betreffenden Periode an.;
                            ENU=Specifies the quantity produced for the period in question.];
                 ApplicationArea=#Manufacturing;
-                SourceExpr=WorkCtrDateName[1] }
+                SourceExpr='' }
 
     { 64  ;4   ;Field     ;
                 CaptionML=[DEU=Istmeldung;
@@ -368,6 +398,12 @@
                 ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrScrapPct[1] }
+
+    { 4   ;4   ;Field     ;
+                CaptionML=[DEU=KAPAZITÄT;
+                           ENU=CAPACITY];
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 99  ;4   ;Field     ;
                 CaptionML=[DEU=Bearbeitungszeit;
@@ -400,6 +436,12 @@
                 CaptionML=[DEU=Dieses Jahr;
                            ENU=This Year] }
 
+    { 7   ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die produzierte Menge der betreffenden Periode an.;
+                           ENU=Specifies the quantity produced for the period in question.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 68  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
@@ -420,6 +462,10 @@
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrScrapPct[2];
                 ShowCaption=No }
+
+    { 25  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 100 ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
@@ -446,6 +492,12 @@
                 CaptionML=[DEU=Vorjahr;
                            ENU=Last Year] }
 
+    { 9   ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die produzierte Menge der betreffenden Periode an.;
+                           ENU=Specifies the quantity produced for the period in question.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 71  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
@@ -466,6 +518,10 @@
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrScrapPct[3];
                 ShowCaption=No }
+
+    { 26  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 104 ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
@@ -492,6 +548,12 @@
                 CaptionML=[DEU=Gesamt;
                            ENU=Total] }
 
+    { 10  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die produzierte Menge der betreffenden Periode an.;
+                           ENU=Specifies the quantity produced for the period in question.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
+
     { 74  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
@@ -512,6 +574,10 @@
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrScrapPct[4];
                 ShowCaption=No }
+
+    { 27  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
+                SourceExpr='' }
 
     { 107 ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;

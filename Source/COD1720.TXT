@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -404,6 +404,8 @@
               AdjustedStartDate := AccountingPeriod."Starting Date";
           END;
       END;
+
+      OnAfterSetStartDate(DeferralTemplate,StartDate);
     END;
 
     [External]
@@ -901,6 +903,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateScheduleFromGL@33(VAR GenJournalLine@1000 : Record 81;VAR PostedDeferralHeader@1001 : Record 1704);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetStartDate@39(DeferralTemplate@1000 : Record 1700;VAR StartDate@1001 : Date);
     BEGIN
     END;
 

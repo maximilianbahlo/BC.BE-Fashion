@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -42,11 +42,9 @@
     [External]
     PROCEDURE RunCheck@1(VAR ItemJnlLine@1000 : Record 83);
     VAR
-      InvtPeriod@1004 : Record 5814;
       WorkCenter@1005 : Record 99000754;
       Item@1001 : Record 27;
       GenJnlPostPreview@1002 : Codeunit 19;
-      UserSetupManagement@1003 : Codeunit 5700;
       IsHandled@1006 : Boolean;
     BEGIN
       GLSetup.GET;
@@ -63,19 +61,7 @@
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
 
-        TESTFIELD("Posting Date");
-        TESTFIELD("Document No.");
-        IF "Posting Date" <> NORMALDATE("Posting Date") THEN
-          FIELDERROR("Posting Date",Text000);
-
-        UserSetupManagement.CheckAllowedPostingDate("Posting Date");
-
-        IF NOT InvtPeriod.IsValidDate("Posting Date") THEN
-          InvtPeriod.ShowError("Posting Date");
-
-        IF "Document Date" <> 0D THEN
-          IF "Document Date" <> NORMALDATE("Document Date") THEN
-            FIELDERROR("Document Date",Text000);
+        CheckDates(ItemJnlLine);
 
         TESTFIELD("Gen. Prod. Posting Group");
 
@@ -400,6 +386,32 @@
       END;
     END;
 
+    LOCAL PROCEDURE CheckDates@16(ItemJnlLine@1000 : Record 83);
+    VAR
+      InventoryPeriod@1002 : Record 5814;
+      UserSetupManagement@1001 : Codeunit 5700;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      WITH ItemJnlLine DO BEGIN
+        TESTFIELD("Posting Date");
+        TESTFIELD("Document No.");
+        IF "Posting Date" <> NORMALDATE("Posting Date") THEN
+          FIELDERROR("Posting Date",Text000);
+
+        IsHandled := FALSE;
+        OnBeforeCheckAllowedPostingDate(ItemJnlLine,IsHandled);
+        IF NOT IsHandled THEN
+          UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+
+        IF NOT InventoryPeriod.IsValidDate("Posting Date") THEN
+          InventoryPeriod.ShowError("Posting Date");
+
+        IF "Document Date" <> 0D THEN
+          IF "Document Date" <> NORMALDATE("Document Date") THEN
+            FIELDERROR("Document Date",Text000);
+      END;
+    END;
+
     LOCAL PROCEDURE CheckDimensions@5(ItemJnlLine@1000 : Record 83);
     VAR
       TableID@1002 : ARRAY [10] OF Integer;
@@ -493,6 +505,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAssignInvtPutAwayRequired@10(ItemJournalLine@1002 : Record 83;Location@1001 : Record 14;VAR InvtPutAwayLocation@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckAllowedPostingDate@17(ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

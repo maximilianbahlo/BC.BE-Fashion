@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -293,11 +293,41 @@
                 AvailToPromise.EarliestAvailabilityDate(
                   Item,Quantity,NeededDate,Quantity,"Requested Shipment Date",AvailQty,
                   CompanyInfo."Check-Avail. Time Bucket",CompanyInfo."Check-Avail. Period Calc.");
+
+              IF (FeasibleDate <> 0D) AND (FeasibleDate < "Requested Shipment Date") THEN
+                IF GetRequestedDeliveryDateFromOrderPromisingLineSource(OrderPromisingLine) <> 0D THEN
+                  FeasibleDate := "Requested Shipment Date";
               VALIDATE("Earliest Shipment Date",FeasibleDate);
             END;
         END;
         MODIFY;
       END;
+    END;
+
+    LOCAL PROCEDURE GetRequestedDeliveryDateFromOrderPromisingLineSource@30(OrderPromisingLine@1000 : Record 99000880) : Date;
+    VAR
+      SalesLine@1001 : Record 37;
+      ServiceLine@1002 : Record 5902;
+      JobPlanningLine@1003 : Record 1003;
+    BEGIN
+      WITH OrderPromisingLine DO
+        CASE "Source Type" OF
+          "Source Type"::Sales:
+            IF SalesLine.GET("Source Subtype","Source ID","Source Line No.") THEN
+              EXIT(SalesLine."Requested Delivery Date");
+          "Source Type"::"Service Order":
+            IF ServiceLine.GET("Source Subtype","Source ID","Source Line No.") THEN
+              EXIT(ServiceLine."Requested Delivery Date");
+          "Source Type"::Job:
+            BEGIN
+              JobPlanningLine.SETRANGE(Status,"Source Subtype");
+              JobPlanningLine.SETRANGE("Job No.","Source ID");
+              JobPlanningLine.SETRANGE("Job Contract Entry No.","Source Line No.");
+              IF JobPlanningLine.FINDFIRST THEN
+                EXIT(JobPlanningLine."Requested Delivery Date");
+            END;
+        END;
+      EXIT(0D);
     END;
 
     [External]

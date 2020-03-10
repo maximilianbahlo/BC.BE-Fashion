@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -95,6 +95,22 @@
       END;
 
       OnAfterReopen(PurchHeader);
+    END;
+
+    PROCEDURE UpdateExternalDocNoForReleasedOrder@13(PurchHeader@1000 : Record 38);
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order:
+            WhseRqst.Type := WhseRqst.Type::Inbound;
+          "Document Type"::"Return Order":
+            WhseRqst.Type := WhseRqst.Type::Outbound;
+        END;
+
+        FilterWarehouseRequest(WhseRqst,PurchHeader,WhseRqst."Document Status"::Released);
+        IF NOT WhseRqst.ISEMPTY THEN
+          WhseRqst.MODIFYALL("External Document No.","Vendor Shipment No.");
+      END;
     END;
 
     LOCAL PROCEDURE CreateWhseRqst@3(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1003 : Record 39;WhseType@1002 : 'Inbound,Outbound');

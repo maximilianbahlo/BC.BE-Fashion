@@ -2,23 +2,33 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
   PROPERTIES
   {
     ReplicateData=No;
+    CaptionML=[DEU=Semi-Manual Test Wizard;
+               ENU=Semi-Manual Test Wizard];
   }
   FIELDS
   {
-    { 1   ;   ;Codeunit number     ;Integer       ;BlankZero=Yes }
-    { 2   ;   ;Codeunit name       ;Text250        }
-    { 3   ;   ;Step number         ;Integer        }
-    { 4   ;   ;Step heading        ;Text250        }
-    { 5   ;   ;Manual detailed steps;BLOB          }
-    { 6   ;   ;Total steps         ;Integer        }
-    { 7   ;   ;Skip current step   ;Boolean        }
+    { 1   ;   ;Codeunit number     ;Integer       ;CaptionML=[DEU=Codeunit number;
+                                                              ENU=Codeunit number];
+                                                   BlankZero=Yes }
+    { 2   ;   ;Codeunit name       ;Text250       ;CaptionML=[DEU=Codeunit name;
+                                                              ENU=Codeunit name] }
+    { 3   ;   ;Step number         ;Integer       ;CaptionML=[DEU=Step number;
+                                                              ENU=Step number] }
+    { 4   ;   ;Step heading        ;Text250       ;CaptionML=[DEU=Step heading;
+                                                              ENU=Step heading] }
+    { 5   ;   ;Manual detailed steps;BLOB         ;CaptionML=[DEU=Manual detailed steps;
+                                                              ENU=Manual detailed steps] }
+    { 6   ;   ;Total steps         ;Integer       ;CaptionML=[DEU=Total steps;
+                                                              ENU=Total steps] }
+    { 7   ;   ;Skip current step   ;Boolean       ;CaptionML=[DEU=Skip current step;
+                                                              ENU=Skip current step] }
   }
   KEYS
   {
@@ -30,7 +40,7 @@
   CODE
   {
     VAR
-      InvalidCodeunitErr@1000 : TextConst '@@@={Locked};ENU=Codeunit %1 does not seem to be valid for a manual test.';
+      InvalidCodeunitErr@1000 : TextConst '@@@={Locked};DEU=Codeunit %1 does not seem to be valid for a manual test.;ENU=Codeunit %1 does not seem to be valid for a manual test.';
 
     PROCEDURE Initialize@1(CodeunitId@1000 : Integer;CodeunitName@1001 : Text[250]);
     VAR

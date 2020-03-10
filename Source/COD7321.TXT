@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
       Text000@1009 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=Nothing to handle.';
 
     LOCAL PROCEDURE Code@11();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
       WhseActivHeader.TESTFIELD("No.");
       WhseActivHeader.TESTFIELD("Location Code");
@@ -52,6 +54,11 @@
 
       GetSourceDocHeader;
       UpdateWhseActivHeader(WhseRequest);
+
+      IsHandled := FALSE;
+      OnBeforeCreatePutAwayLines(WhseRequest,WhseActivHeader,LineCreated,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       CASE WhseRequest."Source Document" OF
         WhseRequest."Source Document"::"Purchase Order":
@@ -100,7 +107,14 @@
     END;
 
     LOCAL PROCEDURE GetSourceDocHeader@12();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetSourceDocHeader(WhseRequest,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE WhseRequest."Source Document" OF
         WhseRequest."Source Document"::"Purchase Order":
           BEGIN
@@ -186,7 +200,7 @@
 
         REPEAT
           IsHandled := FALSE;
-          OnBeforeCreatePutAwayLinesFromPurchaseLoop(WhseActivHeader,PurchHeader,IsHandled);
+          OnBeforeCreatePutAwayLinesFromPurchaseLoop(WhseActivHeader,PurchHeader,IsHandled,PurchLine);
           IF NOT IsHandled THEN
             IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
               IF "Document Type" = "Document Type"::Order THEN
@@ -252,7 +266,7 @@
           SETFILTER("Qty. to Receive",'>%1',0)
         ELSE
           SETFILTER("Return Qty. to Ship",'<%1',0);
-        OnBeforeFindPurchLine(PurchLine);
+        OnBeforeFindPurchLine(PurchLine,WhseActivHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -275,7 +289,7 @@
 
         REPEAT
           IsHandled := FALSE;
-          OnBeforeCreatePutAwayLinesFromSalesLoop(WhseActivHeader,SalesHeader,IsHandled);
+          OnBeforeCreatePutAwayLinesFromSalesLoop(WhseActivHeader,SalesHeader,IsHandled,SalesLine);
           IF NOT IsHandled THEN
             IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
               IF "Document Type" = "Document Type"::Order THEN
@@ -341,7 +355,7 @@
           SETFILTER("Qty. to Ship",'<%1',0)
         ELSE
           SETFILTER("Return Qty. to Receive",'>%1',0);
-        OnBeforeFindSalesLine(SalesLine);
+        OnBeforeFindSalesLine(SalesLine,WhseActivHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -364,7 +378,7 @@
 
         REPEAT
           IsHandled := FALSE;
-          OnBeforeCreatePutAwayLinesFromTransferLoop(WhseActivHeader,TransferHeader,IsHandled);
+          OnBeforeCreatePutAwayLinesFromTransferLoop(WhseActivHeader,TransferHeader,IsHandled,TransferLine);
           IF NOT IsHandled THEN
             IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",1,"Document No.","Line No.",0,0) THEN BEGIN
               RemQtyToPutAway := "Qty. to Receive";
@@ -418,7 +432,7 @@
         IF NOT CheckLineExist THEN
           SETRANGE("Transfer-to Code",WhseActivHeader."Location Code");
         SETFILTER("Qty. to Receive",'>%1',0);
-        OnBeforeFindTransLine(TransferLine);
+        OnBeforeFindTransLine(TransferLine,WhseActivHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -441,7 +455,7 @@
 
         REPEAT
           IsHandled := FALSE;
-          OnBeforeCreatePutAwayLinesFromProdLoop(WhseActivHeader,ProdOrder,IsHandled);
+          OnBeforeCreatePutAwayLinesFromProdLoop(WhseActivHeader,ProdOrder,IsHandled,ProdOrderLine);
           IF NOT IsHandled THEN
             IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Prod. Order Line",Status,"Prod. Order No.","Line No.",0,0) THEN BEGIN
               RemQtyToPutAway := "Remaining Quantity";
@@ -495,7 +509,7 @@
         IF NOT CheckLineExist THEN
           SETRANGE("Location Code",WhseActivHeader."Location Code");
         SETFILTER("Remaining Quantity",'>%1',0);
-        OnBeforeFindProdOrderLine(ProdOrderLine);
+        OnBeforeFindProdOrderLine(ProdOrderLine,WhseActivHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -518,7 +532,7 @@
 
         REPEAT
           IsHandled := FALSE;
-          OnBeforeCreatePutAwayLinesFromCompLoop(WhseActivHeader,ProdOrder,IsHandled);
+          OnBeforeCreatePutAwayLinesFromCompLoop(WhseActivHeader,ProdOrder,IsHandled,ProdOrderComp);
           IF NOT IsHandled THEN
             IF NOT
                NewWhseActivLine.ActivityExists(
@@ -575,7 +589,7 @@
         SETRANGE("Flushing Method","Flushing Method"::Manual);
         SETRANGE("Planning Level Code",0);
         SETFILTER("Remaining Quantity",'<0');
-        OnBeforeFindProdOrderComp(ProdOrderComp);
+        OnBeforeFindProdOrderComp(ProdOrderComp,WhseActivHeader);
         EXIT(FIND('-'));
       END;
     END;
@@ -703,12 +717,20 @@
       TransferLine@1003 : Record 5741;
       ProdOrderLine@1004 : Record 5406;
       ProdOrderComp@1005 : Record 5407;
+      IsFound@1006 : Boolean;
+      IsHandled@1007 : Boolean;
     BEGIN
       WhseRequest := NewWhseRequest;
       IF Location.RequireReceive(WhseRequest."Location Code") AND
          (WhseRequest."Source Document" <> WhseRequest."Source Document"::"Prod. Output")
       THEN
         EXIT(FALSE);
+
+      IsHandled := FALSE;
+      IsFound := FALSE;
+      OnBeforeCheckSourceDoc(NewWhseRequest,IsFound,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsFound);
 
       GetSourceDocHeader;
       CheckLineExist := TRUE;
@@ -732,11 +754,18 @@
 
     [External]
     PROCEDURE AutoCreatePutAway@14(VAR WhseActivHeaderNew@1000 : Record 5766);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
       WhseActivHeader := WhseActivHeaderNew;
       CheckLineExist := FALSE;
       AutoCreation := TRUE;
       GetLocation(WhseRequest."Location Code");
+
+      IsHandled := FALSE;
+      OnBeforeAutoCreatePutAwayLines(WhseRequest,WhseActivHeader,LineCreated,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       CASE WhseRequest."Source Document" OF
         WhseRequest."Source Document"::"Purchase Order":
@@ -783,6 +812,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeAutoCreatePutAwayLines@43(WarehouseRequest@1000 : Record 5765;VAR WarehouseActivityHeader@1001 : Record 5766;VAR LineCreated@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeNewWhseActivLineInsertFromPurchase@23(VAR WarehouseActivityLine@1000 : Record 5767;PurchaseLine@1001 : Record 39);
     BEGIN
     END;
@@ -808,27 +842,32 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindPurchLine@31(VAR PurchaseLine@1000 : Record 39);
+    LOCAL PROCEDURE OnBeforeFindPurchLine@31(VAR PurchaseLine@1000 : Record 39;WarehouseActivityHeader@1001 : Record 5766);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindSalesLine@32(VAR SalesLine@1000 : Record 37);
+    LOCAL PROCEDURE OnBeforeFindSalesLine@32(VAR SalesLine@1000 : Record 37;WarehouseActivityHeader@1001 : Record 5766);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindTransLine@33(VAR TransferLine@1000 : Record 5741);
+    LOCAL PROCEDURE OnBeforeFindTransLine@33(VAR TransferLine@1000 : Record 5741;WarehouseActivityHeader@1001 : Record 5766);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindProdOrderLine@34(VAR ProdOrderLine@1000 : Record 5406);
+    LOCAL PROCEDURE OnBeforeFindProdOrderLine@34(VAR ProdOrderLine@1000 : Record 5406;WarehouseActivityHeader@1001 : Record 5766);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindProdOrderComp@35(VAR ProdOrderComp@1000 : Record 5407);
+    LOCAL PROCEDURE OnBeforeFindProdOrderComp@35(VAR ProdOrderComp@1000 : Record 5407;WarehouseActivityHeader@1001 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSourceDocHeader@42(VAR WarehouseRequest@1000 : Record 5765;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -838,27 +877,37 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromCompLoop@1003(VAR WarehouseActivityHeader@1002 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeCheckSourceDoc@44(WarehouseRequest@1000 : Record 5765;VAR IsFound@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromProdLoop@1000(VAR WarehouseActivityHeader@1000 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLines@41(WarehouseRequest@1000 : Record 5765;VAR WarehouseActivityHeader@1001 : Record 5766;VAR LineCreated@1002 : Boolean;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromPurchaseLoop@1008(VAR WarehouseActivityHeader@1000 : Record 5766;PurchaseHeader@1001 : Record 38;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromCompLoop@1003(VAR WarehouseActivityHeader@1002 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1000 : Boolean;ProdOrderComponent@1003 : Record 5407);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromSalesLoop@1006(VAR WarehouseActivityHeader@1002 : Record 5766;SalesHeader@1001 : Record 36;VAR IsHandled@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromProdLoop@1000(VAR WarehouseActivityHeader@1000 : Record 5766;ProductionOrder@1001 : Record 5405;VAR IsHandled@1002 : Boolean;ProdOrderLine@1003 : Record 5406);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromTransferLoop@1001(VAR WarehouseActivityHeader@1002 : Record 5766;TransferHeader@1001 : Record 5740;VAR IsHandled@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromPurchaseLoop@1008(VAR WarehouseActivityHeader@1000 : Record 5766;PurchaseHeader@1001 : Record 38;VAR IsHandled@1002 : Boolean;PurchaseLine@1003 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromSalesLoop@1006(VAR WarehouseActivityHeader@1002 : Record 5766;SalesHeader@1001 : Record 36;VAR IsHandled@1000 : Boolean;SalesLine@1003 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePutAwayLinesFromTransferLoop@1001(VAR WarehouseActivityHeader@1002 : Record 5766;TransferHeader@1001 : Record 5740;VAR IsHandled@1000 : Boolean;TransferLine@1003 : Record 5741);
     BEGIN
     END;
 

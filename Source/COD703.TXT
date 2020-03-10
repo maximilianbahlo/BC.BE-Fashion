@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -281,7 +281,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFindNoFromTypedValue@6(Type@1001 : Option;Value@1000 : Code[20];VAR FoundNo@1002 : Code[20]);
+    LOCAL PROCEDURE OnBeforeFindNoFromTypedValue@6(VAR Type@1001 : Option;VAR Value@1000 : Code[20];VAR FoundNo@1002 : Code[20]);
     BEGIN
     END;
 

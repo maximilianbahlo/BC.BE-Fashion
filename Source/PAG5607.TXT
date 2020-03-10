@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,9 +26,6 @@
                    INIT;
                    INSERT;
                  END;
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -137,14 +134,6 @@
                       PromotedIsBig=Yes;
                       Image=JournalSetup;
                       PromotedCategory=Category7 }
-      { 5483221 ;1   ;Action    ;
-                      Name=OPP FASetup;
-                      CaptionML=[DEU=OPplus Anlagen Setup;
-                                 ENU=OPplus FA Setup];
-                      ApplicationArea=#All;
-                      Visible=OPPFAEnabled;
-                      Enabled=OPPFAEnabled;
-                      Image=Setup }
     }
   }
   CONTROLS
@@ -228,24 +217,8 @@
   }
   CODE
   {
-    VAR
-      OPPFAEnabled@5483220 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FASetup@5157802 : Record 5603);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

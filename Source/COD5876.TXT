@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -37,6 +37,8 @@
 
     [External]
     PROCEDURE Code@1();
+    VAR
+      IsHandled@1000 : Boolean;
     BEGIN
       InvtSetup.GET;
       WITH PhysInvtRecordHeader DO BEGIN
@@ -90,12 +92,14 @@
                   PhysInvtRecordLine.TESTFIELD("Location Code");
                 PhysInvtRecordLine.TESTFIELD("Bin Code",'');
               END;
-              NoOfOrderLines :=
-                PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-                  PhysInvtRecordLine."Item No.",PhysInvtRecordLine."Variant Code",
-                  PhysInvtRecordLine."Location Code",PhysInvtRecordLine."Bin Code",
-                  ErrorText,
-                  PhysInvtOrderLine);
+              IsHandled := FALSE;
+              OnBeforeGetSamePhysInvtOrderLine(PhysInvtOrderLine,PhysInvtRecordLine,NoOfOrderLines,ErrorText,IsHandled);
+              IF NOT IsHandled THEN
+                NoOfOrderLines :=
+                  PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+                    PhysInvtRecordLine."Item No.",PhysInvtRecordLine."Variant Code",
+                    PhysInvtRecordLine."Location Code",PhysInvtRecordLine."Bin Code",
+                    ErrorText,PhysInvtOrderLine);
               IF NoOfOrderLines > 1 THEN
                 ERROR(ErrorText);
               IF NoOfOrderLines = 0 THEN BEGIN
@@ -109,9 +113,9 @@
                 PhysInvtOrderLine.VALIDATE("Location Code",PhysInvtRecordLine."Location Code");
                 PhysInvtOrderLine.VALIDATE("Bin Code",PhysInvtRecordLine."Bin Code");
                 PhysInvtOrderLine."Recorded Without Order" := TRUE;
-                PhysInvtOrderLine.INSERT(TRUE);
+                OnBeforePhysInvtOrderLineInsert(PhysInvtOrderLine,PhysInvtRecordLine);
                 PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
-                PhysInvtOrderLine.MODIFY;
+                PhysInvtOrderLine.INSERT(TRUE);
                 NextOrderLineNo := NextOrderLineNo + 10000;
               END;
 
@@ -138,7 +142,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetSamePhysInvtOrderLine@4(VAR PhysInvtOrderLine@1000 : Record 5876;PhysInvtRecordLine@1001 : Record 5878;VAR NoOfOrderLines@1002 : Integer;VAR ErrorText@1003 : Text;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@2(VAR PhysInvtOrderLine@1000 : Record 5876;PhysInvtRecordLine@1001 : Record 5878);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePhysInvtOrderLineInsert@5(VAR PhysInvtOrderLine@1000 : Record 5876;PhysInvtRecordLine@1001 : Record 5878);
     BEGIN
     END;
 

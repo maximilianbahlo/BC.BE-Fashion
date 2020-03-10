@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -294,6 +294,7 @@
         SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
         SalesLine.SETRANGE("Document No.",SalesHeader."No.");
         SalesLine.FINDFIRST;
+        OnCalcSalesDiscOnBeforeRun(SalesHeader,SalesLine);
         CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
         SalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
         COMMIT;
@@ -311,6 +312,7 @@
         PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
         PurchLine.SETRANGE("Document No.",PurchHeader."No.");
         PurchLine.FINDFIRST;
+        OnCalcPurchDiscOnBeforeRun(PurchHeader,PurchLine);
         CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
         PurchHeader.GET(PurchHeader."Document Type",PurchHeader."No.");
         COMMIT;
@@ -328,10 +330,26 @@
         ServLine.SETRANGE("Document Type",ServHeader."Document Type");
         ServLine.SETRANGE("Document No.",ServHeader."No.");
         ServLine.FINDFIRST;
+        OnCalcServDiscOnBeforeRun(ServHeader,ServLine);
         CODEUNIT.RUN(CODEUNIT::"Service-Calc. Discount",ServLine);
         ServHeader.GET(ServHeader."Document Type",ServHeader."No.");
         COMMIT;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcSalesDiscOnBeforeRun@1(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcPurchDiscOnBeforeRun@8(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcServDiscOnBeforeRun@9(ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

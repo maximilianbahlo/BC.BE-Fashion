@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -33,10 +33,6 @@
       WhseActivHeader@1000 : Record 5766;
       WhseActivLine@1010 : Record 5767;
       TempWhseActivLine@1016 : TEMPORARY Record 5767;
-      PostedInvtPutAwayHdr@1008 : Record 7340;
-      PostedInvtPutAwayLine@1009 : Record 7341;
-      PostedInvtPickHdr@1013 : Record 7342;
-      PostedInvtPickLine@1011 : Record 7343;
       WhseSetup@1028 : Record 5769;
       WhseRequest@1029 : Record 5765;
       PurchHeader@1030 : Record 38;
@@ -44,9 +40,6 @@
       SalesHeader@1031 : Record 36;
       TransHeader@1032 : Record 5740;
       TransLine@1038 : Record 5741;
-      ProdOrder@1020 : Record 5405;
-      ProdOrderLine@1019 : Record 5406;
-      ProdOrderComp@1021 : Record 5407;
       SourceCodeSetup@1007 : Record 242;
       ItemTrackingMgt@1023 : Codeunit 6500;
       WhseJnlRegisterLine@1012 : Codeunit 7301;
@@ -67,8 +60,6 @@
 
     LOCAL PROCEDURE Code@3();
     VAR
-      WhseProdRelease@1000 : Codeunit 5774;
-      WhseOutputRelease@1001 : Codeunit 7325;
       TransferOrderPostPrint@1003 : Codeunit 5707;
       ItemTrackingRequired@1002 : Boolean;
       Selection@1004 : ' ,Shipment,Receipt';
@@ -133,38 +124,10 @@
         LineCount := 0;
         WhseActivLine.LOCKTABLE;
         IF WhseActivLine.FIND('-') THEN BEGIN
-          IF Type = Type::"Invt. Put-away" THEN BEGIN
-            PostedInvtPutAwayHdr.LOCKTABLE;
-            PostedInvtPutAwayLine.LOCKTABLE;
-          END ELSE BEGIN
-            PostedInvtPickHdr.LOCKTABLE;
-            PostedInvtPickLine.LOCKTABLE;
-          END;
+          LockPostedTables(WhseActivHeader);
 
-          IF "Source Document" = "Source Document"::"Prod. Consumption" THEN BEGIN
-            PostConsumption;
-            WhseProdRelease.Release(ProdOrder);
-          END ELSE
-            IF (Type = Type::"Invt. Put-away") AND
-               ("Source Document" = "Source Document"::"Prod. Output")
-            THEN BEGIN
-              PostOutput;
-              WhseOutputRelease.Release(ProdOrder);
-            END ELSE
-              PostSourceDoc;
+          PostWhseActivityLine(WhseActivHeader,WhseActivLine);
 
-          CreatePostedActivHeader(WhseActivHeader);
-          REPEAT
-            LineCount := LineCount + 1;
-            IF NOT HideDialog THEN BEGIN
-              Window.UPDATE(3,LineCount);
-              Window.UPDATE(4,ROUND(LineCount / NoOfRecords * 10000,1));
-            END;
-
-            IF Location."Bin Mandatory" THEN
-              PostWhseJnlLine(WhseActivLine);
-            CreatePostedActivLine(WhseActivLine);
-          UNTIL WhseActivLine.NEXT = 0;
           OnCodeOnAfterCreatePostedWhseActivDocument(WhseActivHeader);
         END;
 
@@ -534,6 +497,48 @@
         END;
     END;
 
+    LOCAL PROCEDURE PostWhseActivityLine@50(WhseActivHeader@1001 : Record 5766;VAR WhseActivLine@1002 : Record 5767);
+    VAR
+      ProdOrder@1003 : Record 5405;
+      PostedInvtPutAwayHeader@1007 : Record 7340;
+      PostedInvtPickHeader@1008 : Record 7342;
+      WhseProdRelease@1005 : Codeunit 5774;
+      WhseOutputProdRelease@1004 : Codeunit 7325;
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforePostWhseActivLine(WhseActivHeader,WhseActivLine,PostedSourceNo,PostedSourceType,PostedSourceSubType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH WhseActivHeader DO BEGIN
+        IF "Source Document" = "Source Document"::"Prod. Consumption" THEN BEGIN
+          PostConsumption(ProdOrder);
+          WhseProdRelease.Release(ProdOrder);
+        END ELSE
+          IF (Type = Type::"Invt. Put-away") AND ("Source Document" = "Source Document"::"Prod. Output") THEN BEGIN
+            PostOutput(ProdOrder);
+            WhseOutputProdRelease.Release(ProdOrder);
+          END ELSE
+            PostSourceDoc;
+
+        CreatePostedActivHeader(WhseActivHeader,PostedInvtPutAwayHeader,PostedInvtPickHeader);
+
+        REPEAT
+          LineCount := LineCount + 1;
+          IF NOT HideDialog THEN BEGIN
+            Window.UPDATE(3,LineCount);
+            Window.UPDATE(4,ROUND(LineCount / NoOfRecords * 10000,1));
+          END;
+
+          IF Location."Bin Mandatory" THEN
+            PostWhseJnlLine(WhseActivLine);
+
+          CreatePostedActivLine(WhseActivLine,PostedInvtPutAwayHeader,PostedInvtPickHeader);
+        UNTIL WhseActivLine.NEXT = 0;
+      END;
+    END;
+
     LOCAL PROCEDURE PostWhseJnlLine@5(WhseActivLine@1000 : Record 5767);
     VAR
       TempWhseJnlLine@1001 : TEMPORARY Record 7311;
@@ -637,27 +642,27 @@
       OnAfterCreateWhseJnlLine(WhseJnlLine,WhseActivLine);
     END;
 
-    LOCAL PROCEDURE CreatePostedActivHeader@2(WhseActivHeader@1000 : Record 5766);
+    LOCAL PROCEDURE CreatePostedActivHeader@2(WhseActivHeader@1000 : Record 5766;VAR PostedInvtPutAwayHeader@1003 : Record 7340;VAR PostedInvtPickHeader@1004 : Record 7342);
     VAR
       WhseComment@1002 : Record 5770;
       WhseComment2@1001 : Record 5770;
     BEGIN
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" THEN BEGIN
-        PostedInvtPutAwayHdr.INIT;
-        PostedInvtPutAwayHdr.TRANSFERFIELDS(WhseActivHeader);
-        PostedInvtPutAwayHdr."No." := '';
-        PostedInvtPutAwayHdr."Invt. Put-away No." := WhseActivHeader."No.";
-        PostedInvtPutAwayHdr."Source No." := PostedSourceNo;
-        PostedInvtPutAwayHdr."Source Type" := PostedSourceType;
-        PostedInvtPutAwayHdr.INSERT(TRUE);
+        PostedInvtPutAwayHeader.INIT;
+        PostedInvtPutAwayHeader.TRANSFERFIELDS(WhseActivHeader);
+        PostedInvtPutAwayHeader."No." := '';
+        PostedInvtPutAwayHeader."Invt. Put-away No." := WhseActivHeader."No.";
+        PostedInvtPutAwayHeader."Source No." := PostedSourceNo;
+        PostedInvtPutAwayHeader."Source Type" := PostedSourceType;
+        PostedInvtPutAwayHeader.INSERT(TRUE);
       END ELSE BEGIN
-        PostedInvtPickHdr.INIT;
-        PostedInvtPickHdr.TRANSFERFIELDS(WhseActivHeader);
-        PostedInvtPickHdr."No." := '';
-        PostedInvtPickHdr."Invt Pick No." := WhseActivHeader."No.";
-        PostedInvtPickHdr."Source No." := PostedSourceNo;
-        PostedInvtPickHdr."Source Type" := PostedSourceType;
-        PostedInvtPickHdr.INSERT(TRUE);
+        PostedInvtPickHeader.INIT;
+        PostedInvtPickHeader.TRANSFERFIELDS(WhseActivHeader);
+        PostedInvtPickHeader."No." := '';
+        PostedInvtPickHeader."Invt Pick No." := WhseActivHeader."No.";
+        PostedInvtPickHeader."Source No." := PostedSourceNo;
+        PostedInvtPickHeader."Source Type" := PostedSourceType;
+        PostedInvtPickHeader.INSERT(TRUE);
       END;
 
       WhseComment.SETRANGE("Table Name",WhseComment."Table Name"::"Whse. Activity Header");
@@ -670,17 +675,20 @@
           WhseComment2 := WhseComment;
           IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" THEN BEGIN
             WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Invt. Put-Away";
-            WhseComment2."No." := PostedInvtPutAwayHdr."No.";
+            WhseComment2."No." := PostedInvtPutAwayHeader."No.";
           END ELSE BEGIN
             WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Invt. Pick";
-            WhseComment2."No." := PostedInvtPickHdr."No.";
+            WhseComment2."No." := PostedInvtPickHeader."No.";
           END;
           WhseComment2.Type := WhseComment2.Type::" ";
           WhseComment2.INSERT;
         UNTIL WhseComment.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreatePostedActivLine@6(WhseActivLine@1000 : Record 5767);
+    LOCAL PROCEDURE CreatePostedActivLine@6(WhseActivLine@1000 : Record 5767;PostedInvtPutAwayHdr@1003 : Record 7340;PostedInvtPickHeader@1002 : Record 7342);
+    VAR
+      PostedInvtPutAwayLine@1001 : Record 7341;
+      PostedInvtPickLine@1004 : Record 7343;
     BEGIN
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" THEN BEGIN
         PostedInvtPutAwayLine.INIT;
@@ -692,7 +700,7 @@
       END ELSE BEGIN
         PostedInvtPickLine.INIT;
         PostedInvtPickLine.TRANSFERFIELDS(WhseActivLine);
-        PostedInvtPickLine."No." := PostedInvtPickHdr."No.";
+        PostedInvtPickLine."No." := PostedInvtPickHeader."No.";
         PostedInvtPickLine.VALIDATE(Quantity,WhseActivLine."Qty. to Handle");
         OnBeforePostedInvtPickLineInsert(PostedInvtPickLine,WhseActivLine);
         PostedInvtPickLine.INSERT;
@@ -711,7 +719,9 @@
       PostSourceDocument(WhseActivHeader);
     END;
 
-    LOCAL PROCEDURE PostConsumption@15();
+    LOCAL PROCEDURE PostConsumption@15(VAR ProdOrder@1001 : Record 5405);
+    VAR
+      ProdOrderComp@1000 : Record 5407;
     BEGIN
       WITH TempWhseActivLine DO BEGIN
         RESET;
@@ -719,7 +729,7 @@
         ProdOrder.GET("Source Subtype","Source No.");
         REPEAT
           ProdOrderComp.GET("Source Subtype","Source No.","Source Line No.","Source Subline No.");
-          PostConsumptionLine;
+          PostConsumptionLine(ProdOrder,ProdOrderComp);
         UNTIL NEXT = 0;
 
         PostedSourceType := "Source Type";
@@ -728,9 +738,10 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostConsumptionLine@9();
+    LOCAL PROCEDURE PostConsumptionLine@9(ProdOrder@1004 : Record 5405;ProdOrderComp@1001 : Record 5407);
     VAR
       ItemJnlLine@1000 : Record 83;
+      ProdOrderLine@1002 : Record 5406;
       ItemJnlPostLine@1003 : Codeunit 22;
       ReserveProdOrderComp@1006 : Codeunit 99000838;
     BEGIN
@@ -771,7 +782,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostOutput@16();
+    LOCAL PROCEDURE PostOutput@16(VAR ProdOrder@1001 : Record 5405);
+    VAR
+      ProdOrderLine@1000 : Record 5406;
     BEGIN
       WITH TempWhseActivLine DO BEGIN
         RESET;
@@ -779,7 +792,7 @@
         ProdOrder.GET("Source Subtype","Source No.");
         REPEAT
           ProdOrderLine.GET("Source Subtype","Source No.","Source Line No.");
-          PostOutputLine;
+          PostOutputLine(ProdOrder,ProdOrderLine);
         UNTIL NEXT = 0;
         PostedSourceType := "Source Type";
         PostedSourceSubType := "Source Subtype";
@@ -787,7 +800,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostOutputLine@13();
+    LOCAL PROCEDURE PostOutputLine@13(ProdOrder@1003 : Record 5405;ProdOrderLine@1002 : Record 5406);
     VAR
       ItemJnlLine@1001 : Record 83;
       ItemJnlPostLine@1004 : Codeunit 22;
@@ -812,7 +825,7 @@
         ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.Description := Description;
         IF ProdOrderLine."Routing No." <> '' THEN
-          ItemJnlLine.VALIDATE("Operation No.",CalcLastOperationNo);
+          ItemJnlLine.VALIDATE("Operation No.",CalcLastOperationNo(ProdOrderLine));
         ItemJnlLine.VALIDATE("Output Quantity","Qty. to Handle");
         ItemJnlLine."Source Code" := SourceCodeSetup."Output Journal";
         ItemJnlLine."Dimension Set ID" := ProdOrderLine."Dimension Set ID";
@@ -825,7 +838,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalcLastOperationNo@18() : Code[10];
+    LOCAL PROCEDURE CalcLastOperationNo@18(ProdOrderLine@1002 : Record 5406) : Code[10];
     VAR
       ProdOrderRtngLine@1000 : Record 5409;
       ProdOrderRouteManagement@1001 : Codeunit 99000772;
@@ -859,6 +872,22 @@
     BEGIN
       IF Item."No." <> ItemNo THEN
         Item.GET(ItemNo);
+    END;
+
+    LOCAL PROCEDURE LockPostedTables@49(WarehouseActivityHeader@1004 : Record 5766);
+    VAR
+      PostedInvtPutAwayHeader@1000 : Record 7340;
+      PostedInvtPutAwayLine@1001 : Record 7341;
+      PostedInvtPickHeader@1002 : Record 7342;
+      PostedInvtPickLine@1003 : Record 7343;
+    BEGIN
+      IF WarehouseActivityHeader.Type = WarehouseActivityHeader.Type::"Invt. Put-away" THEN BEGIN
+        PostedInvtPutAwayHeader.LOCKTABLE;
+        PostedInvtPutAwayLine.LOCKTABLE;
+      END ELSE BEGIN
+        PostedInvtPickHeader.LOCKTABLE;
+        PostedInvtPickLine.LOCKTABLE;
+      END;
     END;
 
     [External]
@@ -978,6 +1007,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostedInvtPutAwayLineInsert@40(VAR PostedInvtPutAwayLine@1000 : Record 7341;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostWhseActivLine@46(WarehouseActivityHeader@1000 : Record 5766;VAR WarehouseActivityLine@1001 : Record 5767;VAR PostedSourceNo@1002 : Code[20];VAR PostedSourceType@1003 : Integer;VAR PostedSourceSubType@1004 : Integer;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 

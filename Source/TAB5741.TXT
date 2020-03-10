@@ -2,53 +2,40 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05,FN14.02,BC,KONSI,NOS,WHS;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
     OnInsert=VAR
                TransLine2@1000 : Record 5741;
-               TransferLineFunctions_LC@5079200 : Codeunit 5079406;
              BEGIN
                TestStatusOpen;
                TransLine2.RESET;
                TransLine2.SETFILTER("Document No.",TransHeader."No.");
                IF TransLine2.FINDLAST THEN
                  "Line No." := TransLine2."Line No." + 10000;
-
-               IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                 ReserveTransferLine.VerifyQuantity(Rec,xRec);
-               END;  // Fashion
+               ReserveTransferLine.VerifyQuantity(Rec,xRec);
              END;
 
-    OnModify=VAR
-               TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-             BEGIN
-               IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                 IF ItemExists(xRec."Item No.") THEN
-                   ReserveTransferLine.VerifyChange(Rec,xRec);
+    OnModify=BEGIN
+               IF ItemExists(xRec."Item No.") THEN
+                 ReserveTransferLine.VerifyChange(Rec,xRec);
              END;
 
     OnDelete=VAR
                ItemChargeAssgntPurch@1000 : Record 5805;
-               TransferLineFunctions_LC@5079200 : Codeunit 5079406;
              BEGIN
                TestStatusOpen;
 
                TESTFIELD("Quantity Shipped","Quantity Received");
                TESTFIELD("Qty. Shipped (Base)","Qty. Received (Base)");
-
-               IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                 CALCFIELDS("Reserved Qty. Inbnd. (Base)","Reserved Qty. Outbnd. (Base)");
-
+               CALCFIELDS("Reserved Qty. Inbnd. (Base)","Reserved Qty. Outbnd. (Base)");
                TESTFIELD("Reserved Qty. Inbnd. (Base)",0);
                TESTFIELD("Reserved Qty. Outbnd. (Base)",0);
 
-               IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                 ReserveTransferLine.DeleteLine(Rec);
-
+               ReserveTransferLine.DeleteLine(Rec);
                WhseValidateSourceLine.TransLineDelete(Rec);
 
                ItemChargeAssgntPurch.SETCURRENTKEY(
@@ -78,10 +65,6 @@
                                                                              Blocked=CONST(No));
                                                    OnValidate=VAR
                                                                 TempTransferLine@1000 : TEMPORARY Record 5741;
-                                                                SalesReceivablesSetup_LT@5079201 : Record 311;
-                                                                Item_LT@5232651 : Record 27;
-                                                                ConsignmentMgt_LC@5079200 : Codeunit 5407705;
-                                                                TransferLineFunctions_LC@5079202 : Codeunit 5079406;
                                                                 ReturnValue@1001 : Text[50];
                                                               BEGIN
                                                                 TESTFIELD("Quantity Shipped",0);
@@ -89,25 +72,15 @@
                                                                   TestStatusOpen;
                                                                 Item.TryGetItemNo(ReturnValue,"Item No.",TRUE);
                                                                 "Item No." := COPYSTR(ReturnValue,1,MAXSTRLEN("Item No."));
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveTransferLine.VerifyChange(Rec,xRec);
-                                                                  CALCFIELDS("Reserved Qty. Inbnd. (Base)");
-                                                                END;  // Fashion
+                                                                ReserveTransferLine.VerifyChange(Rec,xRec);
+                                                                CALCFIELDS("Reserved Qty. Inbnd. (Base)");
                                                                 TESTFIELD("Reserved Qty. Inbnd. (Base)",0);
                                                                 WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
 
                                                                 TempTransferLine := Rec;
                                                                 INIT;
                                                                 "Item No." := TempTransferLine."Item No.";
-
-                                                                // Fashion WHS...
-                                                                IF "Item No." <> '' THEN BEGIN
-                                                                  Item_LT.GET("Item No.");
-                                                                  "Item No. 2" := Item_LT."No. 2";
-                                                                END ELSE
-                                                                  "Item No. 2" := '';
-                                                                // ...Fashion WHS
-
+                                                                OnValidateItemNoOnCopyFromTempTransLine(Rec,TempTransferLine);
                                                                 IF "Item No." = '' THEN
                                                                   EXIT;
 
@@ -130,61 +103,18 @@
                                                                 VALIDATE("Net Weight",Item."Net Weight");
                                                                 VALIDATE("Unit Volume",Item."Unit Volume");
                                                                 VALIDATE("Units per Parcel",Item."Units per Parcel");
-                                                                VALIDATE("Ident Numbers Type",Item."Ident Numbers Type");   // Fashion
-
                                                                 "Item Category Code" := Item."Item Category Code";
 
-                                                                // Fashion..
-                                                                // beterna USC 29.12.17 #1067...
-                                                                IF Item."VAT Bus. Posting Gr. (Price)" <> '' THEN
-                                                                  "VAT Bus. Posting Gr. (Price)" := Item."VAT Bus. Posting Gr. (Price)"
-                                                                ELSE BEGIN
-                                                                  SalesReceivablesSetup_LT.GET;
-                                                                  "VAT Bus. Posting Gr. (Price)" := SalesReceivablesSetup_LT."VAT Bus. Posting Gr. (Price)";
-                                                                END;
-                                                                // ...beterna USC 29.12.17
-                                                                "VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
+                                                                OnAfterAssignItemValues(Rec,Item);
 
-                                                                IF CurrFieldNo = FIELDNO("Item No.") THEN
-                                                                  TransferLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-                                                                // ..Fashion
-
-                                                                CreateDim(DATABASE::Item,"Item No.",
-                                                                          DATABASE::Location,"Transfer-from Code");  // Fashion DIM vom Lagerort
-
+                                                                CreateDim(DATABASE::Item,"Item No.");
                                                                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
-
-                                                                // Fashion
-                                                                TransferLineFunctions_LC.CreateNewDim_FN(Rec,TransHeader,DATABASE::Item,"Item No.",
-                                                                                DATABASE::Location,"Transfer-to Code");
-
-                                                                DimMgt.UpdateGlobalDimFromDimSetID("New Dimension Set ID","New Shortcut Dimension 1 Code","New Shortcut Dimension 2 Code"); // BEDAV AxS 29.10.15 Ticket 534
-
-                                                                TransferLineFunctions_LC.CreateTransitDim_FN(Rec,TransHeader,DATABASE::Item,"Item No.",
-                                                                                    DATABASE::Location,"In-Transit Code");
-
-                                                                DimMgt.UpdateGlobalDimFromDimSetID("Transit Dimension Set ID","Transit Shortcut Dim. 1 Code","Transit Shortcut Dim. 2 Code"); // BEDAV AxS 29.10.15 Ticket 534
-
-                                                                TransferLineFunctions_LC.GetEAN_FN(Rec);
-
-                                                                TransferLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
-
-                                                                // Fashion KONSI BEDAV CZ 14.03.16...
-                                                                // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
-                                                                ConsignmentMgt_LC.SetConsignmentValuesOnTransferLine(Rec,FIELDNO("Item No."));
-                                                                // ...Fashion KONSI BEDAV CZ 14.03.16
                                                               END;
 
                                                    ValidateTableRelation=No;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
     { 4   ;   ;Quantity            ;Decimal       ;OnValidate=VAR
-                                                                "---FN WHS---"@5232650 : Integer;
-                                                                TransferHeader_LT@5232651 : Record 5740;
-                                                                Location_LT@5232653 : Record 14;
-                                                                Bin_LT@5232654 : Record 7354;
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
                                                                 IsHandled@1000 : Boolean;
                                                               BEGIN
                                                                 IF CurrFieldNo <> 0 THEN
@@ -204,25 +134,9 @@
                                                                 InitOutstandingQty;
                                                                 InitQtyToShip;
                                                                 InitQtyToReceive;
+                                                                CheckItemAvailable(FIELDNO(Quantity));
 
-                                                                // Fashion WHS...
-                                                                // Standard auskommentiert
-                                                                // CheckItemAvailable(FIELDNO(Quantity));
-
-                                                                TransferHeader_LT.GET("Document No.");
-                                                                IF TransferHeader_LT."Transfer-to Zone Code" <> '' THEN BEGIN
-                                                                  Location_LT.GET(TransferHeader_LT."Transfer-to Code");
-                                                                  Location_LT.TESTFIELD("Bin Mandatory",TRUE);
-                                                                  Location_LT.TESTFIELD("Shipment Bin Code");
-                                                                  Bin_LT.GET(Location_LT.Code,Location_LT."Shipment Bin Code");
-                                                                  IF Bin_LT."Zone Code" = TransferHeader_LT."Transfer-to Zone Code" THEN BEGIN
-                                                                    VALIDATE("Transfer-To Bin Code",Location_LT."Shipment Bin Code");
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion WHS
-
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  ReserveTransferLine.VerifyQuantity(Rec,xRec);
+                                                                ReserveTransferLine.VerifyQuantity(Rec,xRec);
 
                                                                 UpdateWithWarehouseShipReceive;
 
@@ -230,7 +144,6 @@
                                                                 OnValidateQuantityOnBeforeTransLineVerifyChange(Rec,xRec,IsHandled);
                                                                 IF NOT IsHandled THEN
                                                                   WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
-                                                                VALIDATE("Qty. to Ship",Quantity - "Quantity Shipped");  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Menge;
@@ -349,7 +262,6 @@
                                                                 Item@1001 : Record 27;
                                                                 ReturnValue@1003 : Text[50];
                                                                 ItemDescriptionIsNo@1000 : Boolean;
-                                                                FashionSetup_LT@5079200 : Record 5079200;
                                                               BEGIN
                                                                 IF (STRLEN(Description) <= MAXSTRLEN(Item."No.")) AND ("Item No." <> '') THEN
                                                                   ItemDescriptionIsNo := Item.GET(Description);
@@ -450,7 +362,6 @@
                                                    OnValidate=VAR
                                                                 UnitOfMeasure@1000 : Record 204;
                                                                 UOMMgt@1001 : Codeunit 5402;
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
                                                               BEGIN
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   TestStatusOpen;
@@ -458,9 +369,7 @@
                                                                 TESTFIELD("Qty. Shipped (Base)",0);
                                                                 TESTFIELD("Quantity Received",0);
                                                                 TESTFIELD("Qty. Received (Base)",0);
-
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  ReserveTransferLine.VerifyChange(Rec,xRec);
+                                                                ReserveTransferLine.VerifyChange(Rec,xRec);
                                                                 WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
                                                                 IF "Unit of Measure Code" = '' THEN
                                                                   "Unit of Measure" := ''
@@ -496,43 +405,21 @@
     { 30  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    OnValidate=VAR
                                                                 ItemVariant@1000 : Record 5401;
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
                                                               BEGIN
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   TestStatusOpen;
-
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  ReserveTransferLine.VerifyChange(Rec,xRec);
+                                                                ReserveTransferLine.VerifyChange(Rec,xRec);
                                                                 WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
 
-                                                                // Fashion commented out..
-                                                                // IF "Variant Code" = '' THEN
-                                                                //   EXIT;
-                                                                // ..Fashion
+                                                                IF "Variant Code" = '' THEN
+                                                                  EXIT;
 
                                                                 GetDefaultBin("Transfer-from Code","Transfer-to Code");
-                                                                IF ItemVariant.GET("Item No.","Variant Code") THEN BEGIN  // Fashion
-                                                                  // ItemVariant.GET("Item No.","Variant Code");  <=Fashion
+                                                                ItemVariant.GET("Item No.","Variant Code");
+                                                                Description := ItemVariant.Description;
+                                                                "Description 2" := ItemVariant."Description 2";
 
-                                                                  IF Description = '' THEN  // Fashion
-                                                                    Description := ItemVariant.Description;
-
-                                                                  IF "Description 2" = '' THEN  // Fashion
-                                                                    "Description 2" := ItemVariant."Description 2";
-                                                                  CheckItemAvailable(FIELDNO("Variant Code"));
-                                                                  // Fashion...
-                                                                  Colour := ItemVariant.Colour;
-                                                                  "Size Run" := ItemVariant."Size Run";
-                                                                  Size := ItemVariant.Size;
-                                                                END;
-
-                                                                IF "Variant Code" <> xRec."Variant Code" THEN
-                                                                  "EAN-Code" := '';
-
-                                                                TransferLineFunctions_LC.GetEAN_FN(Rec);
-
-                                                                TransferLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
+                                                                CheckItemAvailable(FIELDNO("Variant Code"));
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -543,23 +430,8 @@
     { 32  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
     { 33  ;   ;In-Transit Code     ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(Yes));
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 TESTFIELD("Quantity Shipped",0);
-
-                                                                // Fashion
-                                                                CreateDim(DATABASE::Location,"Transfer-from Code",
-                                                                          DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateNewDim_FN(Rec,TransHeader,DATABASE::Location,"Transfer-to Code",
-                                                                               DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateTransitDim_FN(Rec,TransHeader,DATABASE::Location,"In-Transit Code",
-                                                                                    DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=In Transit Code;
@@ -574,9 +446,7 @@
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
     { 36  ;   ;Transfer-from Code  ;Code10        ;TableRelation=Location;
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 TESTFIELD("Quantity Shipped",0);
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   TestStatusOpen;
@@ -586,32 +456,16 @@
                                                                 END;
 
                                                                 CheckItemAvailable(FIELDNO("Transfer-from Code"));
-
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  ReserveTransferLine.VerifyChange(Rec,xRec);
-
+                                                                ReserveTransferLine.VerifyChange(Rec,xRec);
                                                                 UpdateWithWarehouseShipReceive;
                                                                 WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
-
-                                                                // Fashion...
-                                                                CreateDim(DATABASE::Location,"Transfer-from Code",
-                                                                          DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateNewDim_FN(Rec,TransHeader,DATABASE::Location,"Transfer-to Code",
-                                                                                DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateTransitDim_FN(Rec,TransHeader,DATABASE::Location,"In-Transit Code",
-                                                                                    DATABASE::Item,"Item No.");
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Umlag. von Code;
                                                               ENU=Transfer-from Code];
                                                    Editable=No }
     { 37  ;   ;Transfer-to Code    ;Code10        ;TableRelation=Location;
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 TESTFIELD("Quantity Shipped",0);
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   TestStatusOpen;
@@ -620,24 +474,9 @@
                                                                   GetDefaultBin('',"Transfer-to Code");
                                                                 END;
 
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  ReserveTransferLine.VerifyChange(Rec,xRec);
-
+                                                                ReserveTransferLine.VerifyChange(Rec,xRec);
                                                                 UpdateWithWarehouseShipReceive;
                                                                 WhseValidateSourceLine.TransLineVerifyChange(Rec,xRec);
-
-                                                                // Fashion...
-                                                                CreateDim(DATABASE::Location,"Transfer-from Code",
-                                                                          DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateNewDim_FN(Rec,TransHeader,DATABASE::Location,"Transfer-to Code",
-                                                                               DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CreateTransitDim_FN(Rec,TransHeader,DATABASE::Location,"In-Transit Code",
-                                                                                    DATABASE::Item,"Item No.");
-
-                                                                TransferLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Umlag. nach Code;
@@ -888,27 +727,11 @@
                                                                   IF "Transfer-from Bin Code" <> '' THEN BEGIN
                                                                     GetLocation("Transfer-from Code");
                                                                     Location.TESTFIELD("Bin Mandatory");
-
-                                                                    // Fashion WHS...
-                                                                    // Standard auskommentiert
-
-                                                                    // Location.TESTFIELD("Directed Put-away and Pick",FALSE);
-                                                                    // ...Fashion WHS
-
+                                                                    Location.TESTFIELD("Directed Put-away and Pick",FALSE);
                                                                     GetBin("Transfer-from Code","Transfer-from Bin Code");
                                                                     TESTFIELD("Transfer-from Code",Bin."Location Code");
                                                                     HandleDedicatedBin(TRUE);
-
-                                                                    // Fashion WHS...
-                                                                    "Transfer-from Zone Code" := Bin."Zone Code";
-                                                                    // ...Fashion WHS
-
-                                                                  END ELSE
-
-                                                                    // Fashion WHS...
-                                                                    "Transfer-from Zone Code" := '';
-                                                                    // ...Fashion WHS
-
+                                                                  END;
                                                                 END;
                                                               END;
 
@@ -916,317 +739,23 @@
                                                               ENU=Transfer-from Bin Code] }
     { 7301;   ;Transfer-To Bin Code;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Transfer-to Code));
                                                    OnValidate=BEGIN
-                                                                // Fashion WHS...
-                                                                TestStatusOpen;
-                                                                // ...Fashion WHS
-
                                                                 IF "Transfer-To Bin Code" <> xRec."Transfer-To Bin Code" THEN BEGIN
                                                                   TESTFIELD("Transfer-to Code");
                                                                   IF "Transfer-To Bin Code" <> '' THEN BEGIN
                                                                     GetLocation("Transfer-to Code");
                                                                     Location.TESTFIELD("Bin Mandatory");
-
-                                                                    // Fashion WHS...
-                                                                    // Standard auskommentiert
-                                                                    // Location.TESTFIELD("Directed Put-away and Pick",FALSE);
-                                                                    // ...Fashion WHS
-
+                                                                    Location.TESTFIELD("Directed Put-away and Pick",FALSE);
                                                                     GetBin("Transfer-to Code","Transfer-To Bin Code");
                                                                     TESTFIELD("Transfer-to Code",Bin."Location Code");
-
-                                                                    // Fashion WHS...
-                                                                    "Transfer-to Zone Code" := Bin."Zone Code";
-                                                                    // ...Fashion WHS
-
-                                                                  END ELSE
-
-                                                                    // Fashion WHS...
-                                                                    "Transfer-to Zone Code" := '';
-                                                                    // ...Fashion WHS
+                                                                  END;
                                                                 END;
                                                               END;
 
                                                    CaptionML=[DEU=Umlag. nach Lagerplatzcode;
                                                               ENU=Transfer-To Bin Code] }
-    { 5079204;;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                                Text5079201_L@5079201 : TextConst 'DEU=Identnummerntyp darf nicht Standard sein.;ENU=Ident No Type Default is not allowed.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Size Run" <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_L);
-
-                                                                TransferLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                                Text5079201_L@5079201 : TextConst 'DEU=Identnummerntyp darf nicht Standard sein.;ENU=Ident No Type Default is not allowed.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF Size <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_L);
-                                                                TransferLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                                Text5079201_L@5079201 : TextConst 'DEU=Identnummerntyp darf nicht Standard sein.;ENU=Ident No Type Default is not allowed.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF Colour <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_L);
-
-                                                                TransferLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN;
-                                                   OnValidate=VAR
-                                                                EAN_LT@5079203 : Record 5079220;
-                                                                TransferLineBuffer_LT@5079201 : Record 5741;
-                                                                FashionCheckMgt_LC@5079200 : Codeunit 5079310;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF ("EAN-Code" <> '') AND ("EAN-Code" <> xRec."EAN-Code") THEN BEGIN
-                                                                  FashionCheckMgt_LC.CheckEANCode("EAN-Code",TRUE);
-                                                                  EAN_LT.GET("EAN-Code");
-                                                                  CASE EAN_LT."EAN Type" OF
-                                                                    EAN_LT."EAN Type"::"Item Variant" : BEGIN
-                                                                      TransferLineBuffer_LT := Rec;
-                                                                      VALIDATE("Item No.",EAN_LT."Item No.");
-                                                                      VALIDATE("Variant Code",EAN_LT."Variant Code");
-                                                                      "EAN-Code" := TransferLineBuffer_LT."EAN-Code";
-                                                                    END;
-                                                                  END;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN-Code];
-                                                   Description=FN }
-    { 5079223;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079224;;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
-                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
-                                                              ENU=VAT Prod. Posting Group];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079250;;From Replenishment Doc.-No.;Code20 ;CaptionML=[DEU=Aus Nachsortier-Belegnr.;
-                                                              ENU=From Replenishment Doc.-No.];
-                                                   Description=FN NOS;
-                                                   Editable=No }
-    { 5079301;;New Shortcut Dimension 1 Code;Code20;
-                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
-                                                   OnValidate=BEGIN
-                                                                // Fashion
-                                                                ValidateShortcutDimCode(1,"New Shortcut Dimension 1 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Neuer Shortcutdimensionscode 1;
-                                                              ENU=New Shortcut Dimension 1 Code];
-                                                   Description=FN;
-                                                   CaptionClass='5079200,2,1,New' }
-    { 5079302;;New Shortcut Dimension 2 Code;Code20;
-                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
-                                                   OnValidate=BEGIN
-                                                                // Fashion
-                                                                ValidateShortcutDimCode(2,"New Shortcut Dimension 2 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Neuer Shortcutdimensionscode 2;
-                                                              ENU=New Shortcut Dimension 2 Code];
-                                                   Description=FN;
-                                                   CaptionClass='5079200,2,2,New' }
-    { 5079303;;Transit Shortcut Dim. 1 Code;Code20;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
-                                                   OnValidate=BEGIN
-                                                                // Fashion
-                                                                ValidateShortcutDimCode(1,"Transit Shortcut Dim. 1 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Transit Shortcutdimensionscode 1;
-                                                              ENU=Transit Shortcut Dimension 1 Code];
-                                                   Description=FN;
-                                                   CaptionClass='5079200,2,1,Transit' }
-    { 5079304;;Transit Shortcut Dim. 2 Code;Code20;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
-                                                   OnValidate=BEGIN
-                                                                // Fashion
-                                                                ValidateShortcutDimCode(2,"Transit Shortcut Dim. 2 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Transit Shortcutdimensionscode 2;
-                                                              ENU=Transit Shortcut Dimension 2 Code];
-                                                   Description=FN;
-                                                   CaptionClass='5079200,2,2,Transit' }
-    { 5079305;;New Dimension Set ID;Integer       ;TableRelation="Dimension Set Entry";
-                                                   OnLookup=VAR
-                                                              TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                            BEGIN
-                                                              TransferLineFunctions_LC.ShowNewDimensions_FN(Rec,xRec);  // Fashion USC 04.09.14
-                                                            END;
-
-                                                   CaptionML=[DEU=Neue Dimensionssatz-ID;
-                                                              ENU=New Dimension Set ID];
-                                                   Description=FN }
-    { 5079306;;Transit Dimension Set ID;Integer   ;TableRelation="Dimension Set Entry";
-                                                   OnLookup=VAR
-                                                              TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                            BEGIN
-                                                              TransferLineFunctions_LC.ShowTransitDimensions_FN(Rec,xRec);  // Fashion USC 04.09.14
-                                                            END;
-
-                                                   CaptionML=[DEU=Transit Dimensionssatz-ID;
-                                                              ENU=Transit Dimension Set ID];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5232650;;Item No. 2          ;Code20        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig!;ENU=No. 2 is not unique!';
-                                                                TransferLineFunctions_LC@5079202 : Codeunit 5079406;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                IF "Item No. 2" <> '' THEN BEGIN
-                                                                  Item_LT.RESET;
-                                                                  Item_LT.SETCURRENTKEY("No. 2");
-                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
-                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
-                                                                    VALIDATE("Item No.",Item_LT."No.");
-
-                                                                    IF CurrFieldNo = FIELDNO("Item No. 2") THEN
-                                                                      TransferLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-
-                                                                  END ELSE
-                                                                    ERROR(Text001_L);
-                                                                END;
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   OnLookup=VAR
-                                                              Item_LT@5079200 : Record 27;
-                                                            BEGIN
-                                                              // Fashion WHS...
-                                                              IF "Item No." <> '' THEN
-                                                                Item_LT.GET("Item No.");
-
-                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
-                                                              END;
-                                                              // ...Fashion WHS
-                                                            END;
-
-                                                   CaptionML=[DEU=Artikelnr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN WHS }
-    { 5232651;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232652;;Inventory Quantiy   ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Item Ledger Entry Quantity" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Variant Code=FIELD(Variant Code),
-                                                                                                                     Location Code=FIELD(Transfer-from Code)));
-                                                   CaptionML=[DEU=Bestand Menge;
-                                                              ENU=Inventory Quantiy];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232654;;Transfer-from Zone Code;Code10     ;CaptionML=[DEU=Umlag. von Zonencode;
-                                                              ENU=Transfer-from Zone Code];
-                                                   Description=FN WHS }
-    { 5232655;;Transfer-to Zone Code;Code10       ;CaptionML=[DEU=Umlag. an Zonencode;
-                                                              ENU=Transfer-to Zone Code];
-                                                   Description=FN WHS }
-    { 5232656;;New Gross Sales Price (LCY);Decimal;CaptionML=[DEU=Neuer Brutto-VK (MW);
-                                                              ENU=New Gross Sales Price (LCY)];
-                                                   DecimalPlaces=2:2;
-                                                   Description=FN;
-                                                   AutoFormatType=2 }
-    { 5232657;;Tran. Gross Sales Price (LCY);Decimal;
-                                                   CaptionML=[DEU=Transit Brutto-VK (MW);
-                                                              ENU=Transit Gross Sales Price (LCY)];
-                                                   DecimalPlaces=2:2;
-                                                   Description=FN;
-                                                   AutoFormatType=2 }
-    { 5232658;;Gen. Bus. Posting Group;Code20     ;OnValidate=BEGIN
-                                                                TestStatusOpen;
-                                                              END;
-
-                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
-                                                              ENU=Gen. Bus. Posting Group];
-                                                   Description=FN BEDAV CZ 22.04.15, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5232659;;Is Innercompany Posting;Boolean    ;CaptionML=[DEU=Ist Innercompany Buchung;
-                                                              ENU=Is Innercompany Posting];
-                                                   Description=FN BEDAV TJ 08.02.17 }
-    { 5407541;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407542;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407543;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407544;;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
-                                                              ENU=Source Line No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407545;;Source Subline No.  ;Integer       ;CaptionML=[DEU=Herkunftsunterzeilennr.;
-                                                              ENU=Source Subline No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407700;;Retail Consigment Type;Option      ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignationsart;
-                                                              ENU=Retail Consigment Type];
-                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
-                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
-                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
-                                                   Description=FN KONSI BEDAV CZ 12.02.16 }
-    { 99000755;;Planning Flexibility;Option       ;OnValidate=VAR
-                                                                TransferLineFunctions_LC@5079200 : Codeunit 5079406;
-                                                              BEGIN
-                                                                IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                                                                  IF "Planning Flexibility" <> xRec."Planning Flexibility" THEN
-                                                                    ReserveTransferLine.UpdatePlanningFlexibility(Rec);
+    { 99000755;;Planning Flexibility;Option       ;OnValidate=BEGIN
+                                                                IF "Planning Flexibility" <> xRec."Planning Flexibility" THEN
+                                                                  ReserveTransferLine.UpdatePlanningFlexibility(Rec);
                                                               END;
 
                                                    CaptionML=[DEU=Planungsflexibilität;
@@ -1245,10 +774,6 @@
                                                    SumIndexFields=Outstanding Qty. (Base);
                                                    MaintainSIFTIndex=No }
     {    ;Item No.,Variant Code                    }
-    {    ;Item No.                                 }
-    {    ;Document No.,Item No.,Variant Code       }
-    {    ;Item No.,Variant Code,Transfer-to Code,Derived From Line No.,Shipment Date;
-                                                   SumIndexFields=Outstanding Quantity }
     {    ;Transfer-to Code,Receipt Date,Item No.,Variant Code }
     {    ;Transfer-from Code,Shipment Date,Item No.,Variant Code }
   }
@@ -1379,13 +904,9 @@
 
     [External]
     PROCEDURE BlockDynamicTracking@23(SetBlock@1000 : Boolean);
-    VAR
-      TransferLineFunctions_LC@5079200 : Codeunit 5079406;
     BEGIN
       TrackingBlocked := SetBlock;
-
-      IF NOT TransferLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-        ReserveTransferLine.Block(SetBlock);
+      ReserveTransferLine.Block(SetBlock);
     END;
 
     [External]
@@ -1398,7 +919,7 @@
     END;
 
     [External]
-    PROCEDURE CreateDim@26(Type1@1000 : Integer;No1@1001 : Code[20];Type2@5079203 : Integer;No2@5079202 : Code[20]);
+    PROCEDURE CreateDim@26(Type1@1000 : Integer;No1@1001 : Code[20]);
     VAR
       SourceCodeSetup@1002 : Record 242;
       TableID@1003 : ARRAY [10] OF Integer;
@@ -1411,13 +932,6 @@
 
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
-
-      // Fashion...
-      // Für DIM vom Lagerort
-      TableID[2] := Type2;
-      No[2] := No2;
-      // ...Fashion
-
       "Dimension Set ID" :=
         DimMgt.GetRecDefaultDimID(
           Rec,CurrFieldNo,TableID,No,SourceCodeSetup.Transfer,
@@ -1535,16 +1049,11 @@
         EXIT;
 
       IF Location."Directed Put-away and Pick" THEN BEGIN
-
-        // Fashion WHS...
-        // ShowDialog := ShowDialog::Error;
-        // IF Receive THEN
-          // DialogText := Location.GetRequirementText(Location.FIELDNO("Require Receive"))
-        // ELSE
-          // DialogText := Location.GetRequirementText(Location.FIELDNO("Require Shipment"));
-        // ...Fashion WHS
-
-
+        ShowDialog := ShowDialog::Error;
+        IF Receive THEN
+          DialogText := Location.GetRequirementText(Location.FIELDNO("Require Receive"))
+        ELSE
+          DialogText := Location.GetRequirementText(Location.FIELDNO("Require Shipment"));
       END ELSE BEGIN
         IF Receive AND (Location."Require Receive" OR Location."Require Put-away") THEN BEGIN
           IF WhseValidateSourceLine.WhseLinesExist(
@@ -1584,14 +1093,6 @@
             DialogText := Location.GetRequirementText(Location.FIELDNO("Require Pick"));
         END;
       END;
-
-      // Fashion WHS...
-      // keine Message anzeigen, wenn Stellplatzgeführtes Lager und keine gesteuerte Einlagerung gesetzt ist --> sonst Message, bezüglich
-      // der Lagerbelege...
-      IF (ShowDialog = ShowDialog::Message) AND Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
-              CLEAR(ShowDialog);
-      //... Fashion WHS
-
 
       CASE ShowDialog OF
         ShowDialog::Message:
@@ -1691,13 +1192,7 @@
     [External]
     PROCEDURE IsShippedDimChanged@105() : Boolean;
     BEGIN
-      //BEDAV CLI 24.08.16 ...
-      //Statt:
-      //EXIT(("Dimension Set ID" <> xRec."Dimension Set ID") AND
-      EXIT((("Dimension Set ID" <> xRec."Dimension Set ID") OR
-            ("New Dimension Set ID" <> xRec."New Dimension Set ID") OR
-            ("Transit Dimension Set ID" <> xRec."Transit Dimension Set ID")) AND
-      //... BEDAV CLI 24.08.16
+      EXIT(("Dimension Set ID" <> xRec."Dimension Set ID") AND
         (("Quantity Shipped" <> 0) OR ("Qty. Shipped (Base)" <> 0)));
     END;
 
@@ -1772,6 +1267,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterAssignItemValues@31(VAR TransferLine@1000 : Record 5741;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterGetTransHeader@19(VAR TransferLine@1000 : Record 5741;TransferHeader@1001 : Record 5740);
     BEGIN
     END;
@@ -1802,65 +1302,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnValidateItemNoOnCopyFromTempTransLine@32(VAR TransferLine@1000 : Record 5741;TempTransferLine@1001 : TEMPORARY Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnValidateQuantityOnBeforeTransLineVerifyChange@18(VAR TransferLine@1000 : Record 5741;xTransferLine@1001 : Record 5741;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
-    LOCAL PROCEDURE "###Fashion"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE ShowReclasDimensions_FN@5079201();
-    BEGIN
-      // Fashion...
-      DimMgt.EditReclasDimensionSet2(
-        "Dimension Set ID","New Dimension Set ID",STRSUBSTNO('%1 %2 %3',DATABASE::"Transfer Header","Document No.","Line No."),
-        "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","New Shortcut Dimension 1 Code","New Shortcut Dimension 2 Code");
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion Keys:  Document No.,Item No.,Variant Code  => Matrix
-                     Item No.,Variant Code,Transfer-to Code,Derived From Line No.,Shipment Date  => NOS
-
-      Fashion BC,KONSI,NOS,WHS
-
-      Fashion USC 04.09.14 Vorgabe DIM vom Lagerort holen
-                           neue Funktionen CreateNewDim_FN, CreateTransitDim_FN, ShowNewDimensions_FN, ShowTransitDimensions_FN
-
-      BEDAV FL 29.09.14 Neuer Brutto VK-Preis / Transit Brutto VK-Preis füllen
-      BEDAV LT 30.10.14 Validate Item No. 2 --> GetSingleFashionAttributes_FN
-      BEDAV LT 06.01.15 GetVariant_FN -->CalcGrossSalesPrices_FN
-      Fashion BE.Commerce USC 08.04.15 neue Felder 5407541..5407545
-      BEDAV CZ 22.04.15 Geschätsbuchungsgruppe aus dem Kopf
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV HW 30.10.15 +Fkt ShowReclasDimensions_FN
-      BEDAV SF 22.02.16 Zentrale EAN FKT.
-      BEDAV CLI 01.04.16 Ticket 651: Funktion "GetVariant_FN" angepasst
-      BEDAV CLI 24.08.16 Fkt. IsShippedDimChanged erweitert
-      BEDAV TJ 08.02.17 new Field 5232659
-      BEDAV TJ 13.02.17 Fkt. GetIsInnerCompanyPosting
-      beterna USC 29.12.17 #1067 im Validate der "Item No." den Quellcode zur Belegung des "VAT Bus. Posting Gr. (Price)" analog zu T83
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-      beterna CLI 02.11.2018 #1117 Prüfung ob Artikelerstellung aus Beschreibung heraus erlaubt ist
-      beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-      beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen in COD5079406 "Transfer Line Functions" ausgelagert, Funktionsaufrufe angepasst:
-                                                  - GetVariant_FN
-                                                  - GetEAN_FN
-                                                  - GetSingleFashionAttributes_FN
-                                                  - ReservationIsDisabled_FN
-                                                  - CreateNewDim_FN
-                                                  - CreateTransitDim_FN
-                                                  - ShowNewDimensions_FN
-                                                  - ShowTransitDimensions_FN
-                                                  - CalcGrossSalesPrices_FN
-                                                  - ShowReclasDimensions_FN
-      beterna CLI 13.08.19 Fkt. ShowReclasDimensions_FN wieder einegfügt --> löschen
-      beterna KWE 22.08.2019 - "GetTransHeader" FN-Code in COD5407872 ausgelagert
-      beterna CLI 23.09.19 Upgrade BC140 CU3 auf CU4:
-                             - Neue ID fⁿr Funktion ShowReclasDimensions_FN (30 > 5079201)
-    }
     END.
   }
 }

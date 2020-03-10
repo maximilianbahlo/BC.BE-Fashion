@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.08.19;
-    Time=10:09:47;
-    Version List=NAVW114.00,OPP365.14.00,FN14.00;
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -194,20 +194,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
-                                                   CaptionML=[DEU=Storniert;
-                                                              ENU=Canceled];
-                                                   Description=FN }
-    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
-                                                              ENU=Canceled by];
-                                                   Description=FN }
-    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
-                                                              ENU=Canceling Date];
-                                                   Description=FN }
-    { 5157840;;OPP Salesperson Code;Code20        ;TableRelation=Salesperson/Purchaser;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -258,6 +244,8 @@
         DocumentSendingProfile.TrySendToPrinter(
           DummyReportSelections.Usage::Reminder,Rec,
           IssuedReminderHeaderToSend.FIELDNO("Customer No."),ShowRequestForm);
+
+      OnAfterPrintRecords(Rec,ShowRequestForm,SendAsEmail,HideDialog);
     END;
 
     [External]
@@ -294,24 +282,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPrintRecords@6(VAR IssuedReminderHeader@1003 : Record 297;ShowRequestForm@1002 : Boolean;SendAsEmail@1001 : Boolean;HideDialog@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePrintRecords@5(VAR IssuedReminderHeader@1000 : Record 297;ShowRequestForm@1003 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1001 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-
-      beterna KWE 05.08.2019 - Fkt. "CancelReminder_FN", "CallCancelReminder_FN" entfernt
-    }
     END.
   }
 }

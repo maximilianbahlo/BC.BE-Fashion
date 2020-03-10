@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -40,6 +40,10 @@
     { 5   ;   ;Report ID           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Report));
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS("Report Caption");
+                                                                IF ("Report ID" = 0) OR ("Report ID" <> xRec."Report ID") THEN BEGIN
+                                                                  VALIDATE("Custom Report Layout Code",'');
+                                                                  VALIDATE("Email Body Layout Code",'');
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Berichts-ID;

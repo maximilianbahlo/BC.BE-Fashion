@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
                DeletePassword;
              END;
 
+    ObsoleteState=Pending;
+    ObsoleteReason=Changed to AMC Banking 365 Fundamentals Extension;
     CaptionML=[DEU=Einrichtung Bankdaten-Konvertierungsservice;
                ENU=Bank Data Conv. Service Setup];
   }

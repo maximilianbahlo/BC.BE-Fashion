@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -91,6 +91,9 @@
                                                    Editable=No }
     { 19  ;   ;Latest Datetime     ;DateTime      ;CaptionML=[DEU=Letztes Datum/Uhrzeit;
                                                               ENU=Latest Datetime];
+                                                   Editable=No }
+    { 20  ;   ;Access Token Due DateTime;DateTime ;CaptionML=[DEU=Fälligkeitsdatum/-uhrzeit des Zugriffstokens;
+                                                              ENU=Access Token Due DateTime];
                                                    Editable=No }
   }
   KEYS

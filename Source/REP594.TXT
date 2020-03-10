@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -653,18 +653,17 @@
             IF ServiceInvLine.GET("Document No.","Document Line No.") THEN
               IF VATPostingSetup.GET(ServiceInvLine."VAT Bus. Posting Group",ServiceInvLine."VAT Prod. Posting Group") THEN;
         END;
-        IF VATPostingSetup."EU Service" THEN
-          CurrReport.SKIP;
+        EXIT(VATPostingSetup."EU Service");
       END;
     END;
 
-    LOCAL PROCEDURE CalculateTotals@7(ItemLedgEntry@1000 : Record 32) : Boolean;
+    LOCAL PROCEDURE CalculateTotals@7(ItemLedgEntry@1000 : Record 32);
     VAR
       VATPostingSetup@1001 : Record 325;
-      TotalInvoicedQty@1002 : Decimal;
-      TotalCostAmt@1005 : Decimal;
-      TotalAmtExpected@1004 : Decimal;
-      TotalCostAmtExpected@1003 : Decimal;
+      TotalInvoicedQty@1005 : Decimal;
+      TotalCostAmt@1004 : Decimal;
+      TotalAmtExpected@1003 : Decimal;
+      TotalCostAmtExpected@1002 : Decimal;
     BEGIN
       TotalInvoicedQty := 0;
       TotalAmt := 0;
@@ -792,6 +791,8 @@
         END ELSE
           TotalAmt := TotalAmt + ItemLedgEntry.Quantity * Item."Unit Price";
       END;
+
+      OnAfterCalculateTotals(ItemLedgEntry,IntrastatJnlBatch,TotalAmt,TotalCostAmt);
     END;
 
     LOCAL PROCEDURE IsJobService@9(JobLedgEntry@1003 : Record 169) : Boolean;
@@ -870,6 +871,11 @@
           ELSE
             Type := Type::Receipt;
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateTotals@18(VAR ItemLedgerEntry@1000 : Record 32;IntrastatJnlBatch@1001 : Record 262;VAR TotalAmt@1002 : Decimal;VAR TotalCostAmt@1003 : Decimal);
+    BEGIN
     END;
 
     [Integration]

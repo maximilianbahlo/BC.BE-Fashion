@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
                                BatchProcessingMgt@1140000 : Codeunit 1380;
                                BatchPostParameterTypes@1140001 : Codeunit 1370;
                              BEGIN
+                               OnBeforeSalesBatchPostMgt("Sales Header",ShipReq,InvReq);
+
                                BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Print,Print);
                                SalesBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
 
@@ -158,6 +160,11 @@
       ReplacePostingDate := ReplacePostingDateParam;
       ReplaceDocumentDate := ReplaceDocumentDateParam;
       CalcInvDisc := CalcInvDiscParam;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesBatchPostMgt@1(VAR SalesHeader@1000 : Record 36;VAR ShipReq@1001 : Boolean;VAR InvReq@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

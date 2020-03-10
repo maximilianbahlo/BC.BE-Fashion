@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -584,7 +584,7 @@
           Type::Item:
             PostItemLine(PurchHeader,PurchLine,TempDropShptPostBuffer);
           3:
-            ERROR(CannotPurchaseResourcesErr);
+            PostResourceLine(PurchHeader,PurchLine);
           Type::"Charge (Item)":
             PostItemChargeLine(PurchHeader,PurchLine);
         END;
@@ -733,6 +733,7 @@
             TempDropShptPostBuffer."Quantity (Base)" := PurchLine."Qty. to Receive (Base)";
             TempDropShptPostBuffer."Item Shpt. Entry No." :=
               PostAssocItemJnlLine(PurchHeader,PurchLine,TempDropShptPostBuffer.Quantity,TempDropShptPostBuffer."Quantity (Base)");
+            OnBeforeTempDropShptPostBufferInsert(TempDropShptPostBuffer,PurchLine);
             TempDropShptPostBuffer.INSERT;
           END;
         END;
@@ -893,6 +894,8 @@
           ELSE
             Amount := ROUND(Amount);
         END;
+
+        OnPostItemJnlLineOnAfterPrepareItemJnlLine(ItemJnlLine,PurchLine,PurchHeader);
 
         IF PurchLine."Prod. Order No." <> '' THEN
           PostItemJnlLineCopyProdOrder(PurchLine,ItemJnlLine,QtyToBeReceived,QtyToBeInvoiced);
@@ -1592,6 +1595,16 @@
       END;
 
       EXIT(ItemJnlLine."Item Shpt. Entry No.");
+    END;
+
+    LOCAL PROCEDURE PostResourceLine@329(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforePostResourceLine(PurchaseHeader,PurchaseLine,IsHandled);
+      IF NOT IsHandled THEN
+        ERROR(CannotPurchaseResourcesErr);
     END;
 
     LOCAL PROCEDURE InitAssocItemJnlLine@271(VAR ItemJnlLine@1000 : Record 83;SalesOrderHeader@1001 : Record 36;SalesOrderLine@1002 : Record 37;PurchHeader@1003 : Record 38;QtyToBeShipped@1004 : Decimal;QtyToBeShippedBase@1005 : Decimal);
@@ -2815,7 +2828,7 @@
           END;
 
           IF ModifyLine THEN BEGIN
-            OnUpdateBlanketOrderLineOnBeforeInitOutstanding(BlanketOrderPurchLine,PurchLine);
+            OnUpdateBlanketOrderLineOnBeforeInitOutstanding(BlanketOrderPurchLine,PurchLine,Ship,Receive,Invoice);
             BlanketOrderPurchLine.InitOutstanding;
 
             IsHandled := FALSE;
@@ -2860,7 +2873,13 @@
     LOCAL PROCEDURE UpdatePurchaseHeader@163(VendorLedgerEntry@1000 : Record 25);
     VAR
       GenJnlLine@1001 : Record 81;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdatePurchaseHeader(VendorLedgerEntry,PurchInvHeader,PurchCrMemoHeader,GenJnlLineDocType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE GenJnlLineDocType OF
         GenJnlLine."Document Type"::Invoice:
           BEGIN
@@ -3321,7 +3340,7 @@
                 END;
               UNTIL TempItemChargeAssgntPurch.NEXT = 0;
 
-            IF QtyNeeded > 0 THEN
+            IF QtyNeeded <> 0 THEN
               ERROR(CannotInvoiceItemChargeErr,"No.");
           UNTIL NEXT = 0;
 
@@ -4898,15 +4917,21 @@
       PreviewMode := NewPreviewMode;
     END;
 
-    LOCAL PROCEDURE UpdateInvoicedQtyOnPurchRcptLine@107(VAR PurchRcptLine@1000 : Record 121;QtyToBeInvoiced@1001 : Decimal;QtyToBeInvoicedBase@1002 : Decimal);
+    LOCAL PROCEDURE UpdateInvoicedQtyOnPurchRcptLine@107(VAR PurchInvHeader@1003 : Record 122;VAR PurchRcptLine@1000 : Record 121;VAR PurchaseHeader@1004 : Record 38;VAR PurchaseLine@1005 : Record 39;QtyToBeInvoiced@1001 : Decimal;QtyToBeInvoicedBase@1002 : Decimal;TrackingSpecificationExists@1006 : Boolean);
     BEGIN
-      OnBeforeUpdateInvoicedQtyOnPurchRcptLine(PurchRcptLine,QtyToBeInvoiced,QtyToBeInvoicedBase,SuppressCommit);
+      OnBeforeUpdateInvoicedQtyOnPurchRcptLine(
+        PurchRcptLine,QtyToBeInvoiced,QtyToBeInvoicedBase,SuppressCommit,PurchInvHeader,PurchaseHeader,PurchaseLine);
+
       WITH PurchRcptLine DO BEGIN
         "Quantity Invoiced" := "Quantity Invoiced" + QtyToBeInvoiced;
         "Qty. Invoiced (Base)" := "Qty. Invoiced (Base)" + QtyToBeInvoicedBase;
         "Qty. Rcd. Not Invoiced" := Quantity - "Quantity Invoiced";
         MODIFY;
       END;
+
+      OnAfterUpdateInvoicedQtyOnPurchRcptLine(
+        PurchInvHeader,PurchRcptLine,PurchaseLine,TempTrackingSpecification,TrackingSpecificationExists,
+        QtyToBeInvoiced,QtyToBeInvoicedBase,PurchaseHeader,SuppressCommit);
     END;
 
     LOCAL PROCEDURE UpdateInvoicedQtyOnReturnShptLine@280(VAR ReturnShptLine@1000 : Record 6651;QtyToBeInvoiced@1002 : Decimal;QtyToBeInvoicedBase@1001 : Decimal);
@@ -5241,7 +5266,7 @@
       OnBeforePurchRcptLineInsert(PurchRcptLine,PurchRcptHeader,PurchLine,SuppressCommit,PostedWhseRcptLine);
       PurchRcptLine.INSERT(TRUE);
       OnAfterPurchRcptLineInsert(
-        PurchLine,PurchRcptLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,PurchInvHeader);
+        PurchLine,PurchRcptLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,PurchInvHeader,TempTrackingSpecification);
     END;
 
     LOCAL PROCEDURE InsertReturnShipmentHeader@73(VAR PurchHeader@1000 : Record 38;VAR ReturnShptHeader@1001 : Record 6650);
@@ -5643,7 +5668,8 @@
           IF NOT (WhseReceive OR WhseShip OR InvtPickPutaway) THEN
             CheckWarehouse(TempPurchLine);
         END;
-        OnAfterCheckTrackingAndWarehouseForReceive(PurchHeader,Receive,SuppressCommit);
+        OnAfterCheckTrackingAndWarehouseForReceive(
+          PurchHeader,Receive,SuppressCommit,TempWhseShptHeader,TempWhseRcptHeader,TempPurchLine);
         EXIT(Receive);
       END;
     END;
@@ -6252,11 +6278,9 @@
 
             RemQtyToBeInvoiced := RemQtyToBeInvoiced - QtyToBeInvoiced;
             RemQtyToBeInvoicedBase := RemQtyToBeInvoicedBase - QtyToBeInvoicedBase;
-            UpdateInvoicedQtyOnPurchRcptLine(PurchRcptLine,QtyToBeInvoiced,QtyToBeInvoicedBase);
 
-            OnAfterUpdateInvoicedQtyOnPurchRcptLine(
-              PurchInvHeader,PurchRcptLine,PurchLine,TempTrackingSpecification,TrackingSpecificationExists,
-              QtyToBeInvoiced,QtyToBeInvoicedBase);
+            UpdateInvoicedQtyOnPurchRcptLine(
+              PurchInvHeader,PurchRcptLine,PurchHeader,PurchLine,QtyToBeInvoiced,QtyToBeInvoicedBase,TrackingSpecificationExists);
 
             IF PostItemTrackingForReceiptCondition(PurchLine,PurchRcptLine) THEN
               PostItemJnlLine(
@@ -6418,6 +6442,9 @@
             END;
 
             UpdateBlanketOrderLine(TempPurchLine,PurchHeader.Receive,PurchHeader.Ship,PurchHeader.Invoice);
+
+            OnPostUpdateOrderLineOnBeforeInitOutstanding(PurchHeader,TempPurchLine);
+
             InitOutstanding;
 
             IF WhseHandlingRequired(TempPurchLine) OR
@@ -6756,7 +6783,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCheckTrackingAndWarehouseForReceive@217(VAR PurchaseHeader@1000 : Record 38;VAR Receive@1001 : Boolean;CommitIsSupressed@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterCheckTrackingAndWarehouseForReceive@217(VAR PurchaseHeader@1000 : Record 38;VAR Receive@1001 : Boolean;CommitIsSupressed@1002 : Boolean;VAR TempWarehouseShipmentHeader@1003 : TEMPORARY Record 7320;VAR TempWarehouseReceiptHeader@1004 : TEMPORARY Record 7316;VAR TempPurchaseLine@1005 : TEMPORARY Record 39);
     BEGIN
     END;
 
@@ -6861,7 +6888,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPurchRcptLineInsert@211(PurchaseLine@1000 : Record 39;VAR PurchRcptLine@1001 : Record 121;ItemLedgShptEntryNo@1002 : Integer;WhseShip@1003 : Boolean;WhseReceive@1004 : Boolean;CommitIsSupressed@1005 : Boolean;PurchInvHeader@1006 : Record 122);
+    LOCAL PROCEDURE OnAfterPurchRcptLineInsert@211(PurchaseLine@1000 : Record 39;VAR PurchRcptLine@1001 : Record 121;ItemLedgShptEntryNo@1002 : Integer;WhseShip@1003 : Boolean;WhseReceive@1004 : Boolean;CommitIsSupressed@1005 : Boolean;PurchInvHeader@1006 : Record 122;VAR TempTrackingSpecification@1007 : TEMPORARY Record 336);
     BEGIN
     END;
 
@@ -6996,7 +7023,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateInvoicedQtyOnPurchRcptLine@275(PurchInvHeader@1000 : Record 122;PurchRcptLine@1001 : Record 121;PurchaseLine@1002 : Record 39;TempTrackingSpecification@1003 : TEMPORARY Record 336;TrackingSpecificationExists@1004 : Boolean;QtyToBeInvoiced@1005 : Decimal;QtyToBeInvoicedBase@1006 : Decimal);
+    LOCAL PROCEDURE OnAfterUpdateInvoicedQtyOnPurchRcptLine@275(VAR PurchInvHeader@1000 : Record 122;VAR PurchRcptLine@1001 : Record 121;VAR PurchaseLine@1002 : Record 39;VAR TempTrackingSpecification@1003 : TEMPORARY Record 336;TrackingSpecificationExists@1004 : Boolean;VAR QtyToBeInvoiced@1005 : Decimal;VAR QtyToBeInvoicedBase@1006 : Decimal;VAR PurchaseHeader@1007 : Record 38;CommitIsSuppressed@1008 : Boolean);
     BEGIN
     END;
 
@@ -7251,6 +7278,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostResourceLine@331(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostUpdateOrderLine@262(PurchHeader@1000 : Record 38;VAR TempPurchLineGlobal@1001 : TEMPORARY Record 39);
     BEGIN
     END;
@@ -7276,6 +7308,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeTempDropShptPostBufferInsert@325(VAR TempDropShptPostBuffer@1000 : TEMPORARY Record 223;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeTempPrepmtPurchLineInsert@248(VAR TempPrepmtPurchLine@1000 : TEMPORARY Record 39;VAR TempPurchLine@1001 : TEMPORARY Record 39;PurchaseHeader@1002 : Record 38;CompleteFunctionality@1003 : Boolean);
     BEGIN
     END;
@@ -7291,12 +7328,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeUpdatePurchaseHeader@324(VAR VendorLedgerEntry@1000 : Record 25;VAR PurchInvHeader@1001 : Record 122;VAR PurchCrMemoHdr@1002 : Record 124;GenJnlLineDocType@1003 : Option;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeUpdatePurchLineBeforePost@199(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1001 : Record 38;WhseShip@1002 : Boolean;WhseReceive@1003 : Boolean;RoundingLineInserted@1004 : Boolean;CommitIsSupressed@1005 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeUpdateInvoicedQtyOnPurchRcptLine@231(VAR PurchRcptLine@1000 : Record 121;VAR QtyToBeInvoiced@1001 : Decimal;VAR QtyToBeInvoicedBase@1002 : Decimal;CommitIsSupressed@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeUpdateInvoicedQtyOnPurchRcptLine@231(VAR PurchRcptLine@1000 : Record 121;VAR QtyToBeInvoiced@1001 : Decimal;VAR QtyToBeInvoicedBase@1002 : Decimal;CommitIsSupressed@1003 : Boolean;VAR PurchInvHeader@1004 : Record 122;VAR PurchaseHeader@1005 : Record 38;VAR PurchaseLine@1006 : Record 39);
     BEGIN
     END;
 
@@ -7446,12 +7488,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnPostItemJnlLineOnAfterPrepareItemJnlLine@326(VAR ItemJournalLine@1000 : Record 83;PurchaseLine@1001 : Record 39;PurchaseHeader@1002 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostPurchLineOnAfterSetEverythingInvoiced@290(PurchaseLine@1000 : Record 39;VAR EverythingInvoiced@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnPostUpdateInvoiceLineOnAfterPurchOrderLineModify@260(VAR PurchaseLine@1000 : Record 39;VAR TempPurchaseLine@1001 : TEMPORARY Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostUpdateOrderLineOnBeforeInitOutstanding@327(VAR PurchaseHeader@1000 : Record 38;VAR TempPurchaseLine@1001 : TEMPORARY Record 39);
     BEGIN
     END;
 
@@ -7481,7 +7533,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeInitOutstanding@276(VAR BlanketOrderPurchaseLine@1000 : Record 39;PurchaseLine@1001 : Record 39);
+    LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeInitOutstanding@276(VAR BlanketOrderPurchaseLine@1000 : Record 39;PurchaseLine@1001 : Record 39;Ship@1002 : Boolean;Receive@1003 : Boolean;Invoice@1004 : Boolean);
     BEGIN
     END;
 

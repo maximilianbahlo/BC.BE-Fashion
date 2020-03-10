@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -460,6 +460,7 @@
         SalesLine.GET(SalesLine."Document Type"::Order,"Sales Order No.","Sales Order Line No.");
         SalesLine.TESTFIELD("Shipment Date");
         SalesLine.CALCFIELDS("Reserved Qty. (Base)");
+        OnCreateOrdersOnBeforeCreateProdOrder(Rec,SalesLine);
         IF SalesLine."Outstanding Qty. (Base)" > SalesLine."Reserved Qty. (Base)" THEN BEGIN
           IF SKU.GET(SalesLine."Location Code",SalesLine."No.",SalesLine."Variant Code") THEN
             CreateProdOrder := SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order"
@@ -523,6 +524,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnMakeLinesSetOnAfterSetFilters@9(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateOrdersOnBeforeCreateProdOrder@11(VAR SalesPlanningLine@1000 : Record 99000800;VAR SalesLine@1001 : Record 37);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -174,6 +174,7 @@
           ItemJnlLine.VALIDATE(Quantity,ItemJnlLine.Quantity + ROUND(QtyToPost,Item."Rounding Precision",'>'))
         ELSE
           ItemJnlLine.VALIDATE(Quantity,ItemJnlLine.Quantity + ROUND(QtyToPost,0.00001));
+        OnBeforeItemJnlLineModify(ItemJnlLine,"Prod. Order Component");
         ItemJnlLine.MODIFY;
       END ELSE BEGIN
         ItemJnlLine.INIT;
@@ -247,11 +248,13 @@
           TempReservEntry.SetTrackingFilter(ItemLedgerEntry."Serial No.",ItemLedgerEntry."Lot No.");
           IF TempReservEntry.FINDFIRST THEN BEGIN
             TempReservEntry."Quantity (Base)" += ItemLedgerEntry.Quantity;
+            OnAssignItemTrackingOnBeforeTempReservEntryModify(TempReservEntry,ItemLedgerEntry);
             TempReservEntry.MODIFY;
           END ELSE BEGIN
             TempReservEntry."Entry No." := ItemLedgerEntry."Entry No.";
             TempReservEntry.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
             TempReservEntry."Quantity (Base)" := ItemLedgerEntry.Quantity;
+            OnAssignItemTrackingOnBeforeTempReservEntryInsert(TempReservEntry,ItemLedgerEntry);
             TempReservEntry.INSERT;
           END;
         UNTIL ItemLedgerEntry.NEXT = 0;
@@ -281,7 +284,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeItemJnlLineModify@7(VAR ItemJournalLine@1000 : Record 83;ProdOrderComponent@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCreateConsumpJnlLine@5(LocationCode@1002 : Code[10];BinCode@1001 : Code[20];QtyToPost@1000 : Decimal;VAR ItemJournalLine@1003 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignItemTrackingOnBeforeTempReservEntryInsert@9(VAR TempReservationEntry@1000 : TEMPORARY Record 337;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignItemTrackingOnBeforeTempReservEntryModify@8(VAR TempReservationEntry@1000 : TEMPORARY Record 337;ItemLedgerEntry@1001 : Record 32);
     BEGIN
     END;
 

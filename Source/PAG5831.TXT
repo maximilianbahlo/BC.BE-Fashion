@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
 
     { 2   ;1   ;Group     ;
                 Name=General;
-                CaptionML=[DEU=General;
+                CaptionML=[DEU=Allgemein;
                            ENU=General];
                 GroupType=Group }
 
@@ -77,7 +77,7 @@
 
     { 10  ;2   ;Group     ;
                 Name=Manufacturing;
-                CaptionML=[DEU=Manufacturing;
+                CaptionML=[DEU=Produktion;
                            ENU=Manufacturing];
                 GroupType=Group }
 
@@ -125,7 +125,7 @@
 
     { 17  ;2   ;Group     ;
                 Name=Usage;
-                CaptionML=[DEU=Usage;
+                CaptionML=[DEU=Verbrauch;
                            ENU=Usage];
                 GroupType=Group }
 

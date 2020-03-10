@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -82,7 +82,13 @@
       Cont@1002 : Record 5050;
       ContBusRel@1004 : Record 5054;
       NoSeriesMgt@1003 : Codeunit 396;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertNewContact(Vend,LocalCall,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT LocalCall THEN BEGIN
         RMSetup.GET;
         RMSetup.TESTFIELD("Bus. Rel. Code for Vendors");
@@ -142,6 +148,7 @@
             "Company No." := ContComp."No.";
             Type := Type::Person;
             VALIDATE(Name,Vend.Contact);
+            OnInsertNewContactPersonOnBeforeContactModify(Cont,Vend);
             InheritCompanyToPersonData(ContComp);
             MODIFY(TRUE);
             Vend."Primary Contact No." := "No.";
@@ -172,6 +179,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeContactInsert@7(VAR Contact@1000 : Record 5050;Vendor@1001 : Record 23);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewContact@9(VAR Vendor@1000 : Record 23;LocalCall@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertNewContactPersonOnBeforeContactModify@10(VAR Contact@1000 : Record 5050;Vendor@1001 : Record 23);
     BEGIN
     END;
 

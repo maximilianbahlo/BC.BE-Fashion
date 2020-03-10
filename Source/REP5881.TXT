@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -25,6 +25,8 @@
                      ELSE
                        MESSAGE(DifferentOrdersMsg,HeaderCount);
                    END;
+
+                   OnAfterOnPostReport(PhysInvtRecordHeader,HeaderCount);
                  END;
 
   }
@@ -129,6 +131,7 @@
           PhysInvtRecordLine2.SETRANGE("Variant Code","Variant Code");
           PhysInvtRecordLine2.SETRANGE("Location Code","Location Code");
           PhysInvtRecordLine2.SETRANGE("Bin Code","Bin Code");
+          OnCheckOrderLineOnAfterSetFilters(PhysInvtRecordLine2,PhysInvtOrderLine);
           IF PhysInvtRecordLine2.FINDFIRST THEN
             EXIT(FALSE);
         END;
@@ -168,9 +171,31 @@
         "Use Item Tracking" := PhysInvtOrderLine."Use Item Tracking";
         VALIDATE("Unit of Measure Code",PhysInvtOrderLine."Base Unit of Measure Code");
         Recorded := FALSE;
+        OnBeforePhysInvtRecordLineInsert(PhysInvtRecordLine,PhysInvtOrderLine);
         INSERT;
+        OnAfterPhysInvtRecordLineInsert(PhysInvtRecordLine,PhysInvtOrderLine);
         NextLineNo := NextLineNo + 10000;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterOnPostReport@4(VAR PhysInvtRecordHeader@1000 : Record 5877;HeadCount@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPhysInvtRecordLineInsert@10(VAR PhysInvtRecordLine@1000 : Record 5878;PhysInvtOrderLine@1001 : Record 5876);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePhysInvtRecordLineInsert@9(VAR PhysInvtRecordLine@1000 : Record 5878;PhysInvtOrderLine@1001 : Record 5876);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckOrderLineOnAfterSetFilters@7(VAR PhysInvtRecordLine@1000 : Record 5878;PhysInvtOrderLine@1001 : Record 5876);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     PROCEDURE OriginalApplicationVersion@2() ApplicationVersion : Text[248];
     BEGIN
       // Should be 'Build Version' with ! on both sides.
-      ApplicationVersion := 'DE Business Central 14.5';
+      ApplicationVersion := 'DE Business Central 14.6';
     END;
 
     [External]
@@ -40,28 +40,28 @@
     PROCEDURE ApplicationBuild@3() : Text[80];
     BEGIN
       // Should be 'Build Number' with ! on both sides.
-      EXIT('35970');
+      EXIT('36463');
     END;
 
     [External]
     PROCEDURE BuildBranch@10() : Text[250];
     BEGIN
       // Should be 'Build branch' with ! on both sides.
-      EXIT('NAV145');
+      EXIT('NAV14x');
     END;
 
     [External]
     PROCEDURE PlatformProductVersion@11() : Text[80];
     BEGIN
       // Should be 'Platform Product Version' with ! on both sides.
-      EXIT('14.0.35916.0');
+      EXIT('14.0.36457.0');
     END;
 
     [External]
     PROCEDURE PlatformFileVersion@12() : Text[80];
     BEGIN
       // Should be 'Platform File Version' with ! on both sides.
-      EXIT('14.0.35916.0');
+      EXIT('14.0.36457.0');
     END;
 
     [EventSubscriber(Codeunit,2000000001,GetApplicationVersion)]

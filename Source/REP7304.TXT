@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -31,6 +31,10 @@
                DataItemTableView=SORTING(Document Type,Document Subtype,Document No.,Location Code)
                                  WHERE(Status=CONST(Released),
                                        Completely Picked=CONST(No));
+               OnAfterGetRecord=BEGIN
+                                  OnBeforeWhsePickRequestOnAfterGetRecord("Whse. Pick Request",PickWkshTemplate,PickWkshName,LocationCode,LineCreated);
+                                END;
+
                ReqFilterFields=Document Type,Document No. }
 
     { 5944;1   ;DataItem;                    ;
@@ -260,6 +264,11 @@
       IF IsPickToBeMadeForAsmLine(AsmLine) THEN
         IF WhsePickWkshCreate.FromAssemblyLineInATOWhseShpt(PickWkshTemplate,PickWkshName,AsmLine,WhseShptLine) THEN
           LineCreated := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhsePickRequestOnAfterGetRecord@3(VAR WhsePickRequest@1000 : Record 7325;PickWkshTemplate@1005 : Code[10];PickWkshName@1004 : Code[10];LocationCode@1003 : Code[10];VAR LineCreated@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

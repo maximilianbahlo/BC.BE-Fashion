@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -77,6 +77,7 @@
       GenJnlTemplate@1006 : Record 80;
       NoSeriesMgt@1003 : Codeunit 396;
       GenJnlPostBatch@1009 : Codeunit 13;
+      PaymentToleranceManagement@1008 : Codeunit 426;
     BEGIN
       WITH PaymentRegistrationSetup DO BEGIN
         GET(USERID);
@@ -120,9 +121,10 @@
             VALIDATE("Currency Code",BankAcc."Currency Code");
           END;
           CheckCurrencyCode(TempPaymentRegistrationBuffer,GenJournalLine,PaymentRegistrationSetup,LumpPayment);
-          IF LumpPayment THEN
-            "Applies-to ID" := "Document No."
-          ELSE BEGIN
+          IF LumpPayment THEN BEGIN
+            "Applies-to ID" := "Document No.";
+            PaymentToleranceManagement.PmtTolGenJnl(GenJournalLine);
+          END ELSE BEGIN
             VALIDATE("Applies-to Doc. Type",TempPaymentRegistrationBuffer."Document Type");
             VALIDATE("Applies-to Doc. No.",TempPaymentRegistrationBuffer."Document No.");
           END;

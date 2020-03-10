@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -338,7 +338,7 @@
       EXIT(StringConversionManagement.RemoveNonAlphaNumericCharacters(OldValue));
     END;
 
-    LOCAL PROCEDURE GetDateTime@20(TextValue@1001 : Text;UTC@1003 : Boolean) : DateTime;
+    LOCAL PROCEDURE GetDateTime@20(TextValue@1001 : Text;SuppresTimeZone@1003 : Boolean) : DateTime;
     VAR
       DotNetDateTime@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
       CultureInfo@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -348,10 +348,7 @@
       DateTimeValue := 0DT;
       DotNetDateTime := DotNetDateTime.DateTime(1);
 
-      IF UTC THEN
-        DotNetDateTimeStyles := DotNetDateTimeStyles.AssumeLocal
-      ELSE
-        DotNetDateTimeStyles := DotNetDateTimeStyles.None;
+      DotNetDateTimeStyles := DotNetDateTimeStyles.None;
 
       IF "Data Formatting Culture" = '' THEN BEGIN
         CultureInfo := CultureInfo.InvariantCulture;
@@ -373,7 +370,12 @@
         THEN
           EXIT(DateTimeValue);
       END;
-      DateTimeValue := DotNetDateTime;
+
+      IF SuppresTimeZone THEN
+        DateTimeValue := CREATEDATETIME(DMY2DATE(DotNetDateTime.Day,DotNetDateTime.Month,DotNetDateTime.Year),0T)
+      ELSE
+        DateTimeValue := DotNetDateTime;
+
       EXIT(DateTimeValue);
     END;
 

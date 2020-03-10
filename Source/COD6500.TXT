@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -804,7 +804,7 @@
     END;
 
     [External]
-    PROCEDURE SplitWhseJnlLine@29(TempWhseJnlLine@1000 : TEMPORARY Record 7311;VAR TempWhseJnlLine2@1004 : TEMPORARY Record 7311;VAR TempWhseSplitSpecification@1001 : TEMPORARY Record 336;ToTransfer@1010 : Boolean);
+    PROCEDURE SplitWhseJnlLine@29(TempWhseJnlLine@1000 : TEMPORARY Record 7311;VAR TempWhseJnlLine2@1004 : TEMPORARY Record 7311;VAR TempWhseSplitTrackingSpec@1001 : TEMPORARY Record 336;ToTransfer@1010 : Boolean);
     VAR
       NonDistrQtyBase@1006 : Decimal;
       NonDistrCubage@1007 : Decimal;
@@ -817,6 +817,9 @@
       TempWhseJnlLine2.DELETEALL;
 
       CheckWhseItemTrkgSetup(TempWhseJnlLine."Item No.",WhseSNRequired,WhseLNRequired,FALSE);
+
+      OnSplitWhseJnlLineOnAfterCheckWhseItemTrkgSetup(TempWhseJnlLine,TempWhseSplitTrackingSpec,WhseSNRequired,WhseLNRequired);
+
       IF NOT (WhseSNRequired OR WhseLNRequired) THEN BEGIN
         TempWhseJnlLine2 := TempWhseJnlLine;
         TempWhseJnlLine2.INSERT;
@@ -825,7 +828,7 @@
       END;
 
       LineNo := TempWhseJnlLine."Line No.";
-      WITH TempWhseSplitSpecification DO BEGIN
+      WITH TempWhseSplitTrackingSpec DO BEGIN
         RESET;
         CASE TempWhseJnlLine."Source Type" OF
           DATABASE::"Item Journal Line",
@@ -890,13 +893,13 @@
               TempWhseJnlLine2.Weight := NonDistrWeight;
             END;
             OnBeforeTempWhseJnlLine2Insert(
-              TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitSpecification,ToTransfer,WhseSNRequired,WhseLNRequired);
+              TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitTrackingSpec,ToTransfer,WhseSNRequired,WhseLNRequired);
             TempWhseJnlLine2.INSERT;
           UNTIL NEXT = 0
         ELSE BEGIN
           TempWhseJnlLine2 := TempWhseJnlLine;
           OnBeforeTempWhseJnlLine2Insert(
-            TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitSpecification,ToTransfer,FALSE,FALSE);
+            TempWhseJnlLine2,TempWhseJnlLine,TempWhseSplitTrackingSpec,ToTransfer,FALSE,FALSE);
           TempWhseJnlLine2.INSERT;
         END;
       END;
@@ -2410,6 +2413,26 @@
     END;
 
     [External]
+    PROCEDURE CopyItemLedgEntryTrkgToTransferLine@147(VAR ItemLedgEntryBuf@1006 : Record 32;ToTransferLine@1005 : Record 5741);
+    VAR
+      QtyBase@1010 : Decimal;
+      SignFactor@1009 : Integer;
+      EntriesExist@1007 : Boolean;
+    BEGIN
+      IF ToTransferLine.Quantity = 0 THEN
+        EXIT;
+
+      SignFactor := -1;
+
+      WITH ItemLedgEntryBuf DO
+        IF FINDSET THEN
+          REPEAT
+            QtyBase := "Remaining Quantity" * SignFactor;
+            InsertReservEntryForTransferLine(ItemLedgEntryBuf,ToTransferLine,QtyBase,EntriesExist);
+          UNTIL NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE SynchronizeWhseActivItemTrkg@74(WhseActivLine@1000 : Record 5767);
     VAR
       TempTrackingSpec@1002 : TEMPORARY Record 336;
@@ -2966,6 +2989,29 @@
       END;
     END;
 
+    LOCAL PROCEDURE InsertReservEntryForTransferLine@144(ItemLedgEntryBuf@1004 : Record 32;TransferLine@1003 : Record 5741;QtyBase@1002 : Decimal;VAR EntriesExist@1000 : Boolean);
+    VAR
+      ReservEntry@1005 : Record 337;
+      ToReservEntry@1001 : Record 337;
+    BEGIN
+      IF NOT ItemLedgEntryBuf.TrackingExists OR (QtyBase = 0) THEN
+        EXIT;
+
+      WITH ReservEntry DO BEGIN
+        InitReservEntry(ReservEntry,ItemLedgEntryBuf,QtyBase,TransferLine."Shipment Date",EntriesExist);
+        SetSource(DATABASE::"Transfer Line",0,TransferLine."Document No.",TransferLine."Line No.",'',0);
+        "Reservation Status" := "Reservation Status"::Surplus;
+        Description := TransferLine.Description;
+        UpdateItemTracking;
+        INSERT;
+      END;
+
+      // push item tracking to the inbound transfer
+      ToReservEntry := ReservEntry;
+      ToReservEntry."Source Subtype" := 1;
+      SynchronizeItemTrackingByPtrs(ReservEntry,ToReservEntry);
+    END;
+
     LOCAL PROCEDURE InsertReservEntryFromTrackingSpec@39(TrackingSpecification@1000 : Record 336;SourceSubtype@1005 : Option;SourceID@1004 : Code[20];SourceRefNo@1003 : Integer;QtyBase@1001 : Decimal);
     VAR
       ReservEntry@1002 : Record 337;
@@ -3321,6 +3367,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnRetrieveSubcontrItemTrackingOnBeforeCheckLastOperation@132(ProdOrderRoutingLine@1000 : Record 5409;VAR IsLastOperation@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSplitWhseJnlLineOnAfterCheckWhseItemTrkgSetup@142(VAR TempWhseJnlLine@1002 : TEMPORARY Record 7311;VAR TempWhseSplitTrackingSpec@1000 : TEMPORARY Record 336;VAR WhseSNRequired@1001 : Boolean;VAR WhseLNRequired@1003 : Boolean);
     BEGIN
     END;
 

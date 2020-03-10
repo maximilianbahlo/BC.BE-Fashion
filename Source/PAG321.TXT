@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDE14.00;
+    Version List=NAVW114.06,NAVDE14.06;
   }
   PROPERTIES
   {
@@ -244,8 +244,8 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Länge der Berichtsperiode an.;
                            ENU=Specifies the length of the reporting period.];
-                OptionCaptionML=[DEU=,,Monat,Quartal;
-                                 ENU=,,Month,Quarter];
+                OptionCaptionML=[DEU=,Monat,Quartal,,Zweimonatlich;
+                                 ENU=,Month,Quarter,,Bi-Monthly];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Period Type";
                 OnValidate=VAR

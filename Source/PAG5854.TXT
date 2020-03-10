@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -394,7 +394,15 @@
     END;
 
     LOCAL PROCEDURE IsShowRec@3(SalesCrMemoLine2@1000 : Record 115) : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
+      ReturnValue@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeIsShowRec(Rec,SalesCrMemoLine2,ReturnValue,IsHandled);
+      IF IsHandled THEN
+        EXIT(ReturnValue);
+
       WITH SalesCrMemoLine2 DO BEGIN
         IF "Document No." <> SalesCrMemoHeader."No." THEN
           SalesCrMemoHeader.GET("Document No.");
@@ -430,6 +438,11 @@
     BEGIN
       IF NOT IsFirstDocLine THEN
         DocumentNoHideValue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIsShowRec@5(VAR SalesCrMemoLine@1000 : Record 115;VAR SalesCrMemoLine2@1001 : Record 115;VAR ReturnValue@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

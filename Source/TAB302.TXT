@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -825,12 +825,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetNoSeriesCode@30(VAR FinanceChargeMemoHeader@1002 : Record 302;SalesSetup@1001 : Record 311;NoSeriesCode@1000 : Code[20]);
+    LOCAL PROCEDURE OnAfterGetNoSeriesCode@30(VAR FinanceChargeMemoHeader@1002 : Record 302;SalesSetup@1001 : Record 311;VAR NoSeriesCode@1000 : Code[20]);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetIssuingNoSeriesCode@32(VAR FinanceChargeMemoHeader@1000 : Record 302;IssuingNos@1001 : Code[20]);
+    LOCAL PROCEDURE OnAfterGetIssuingNoSeriesCode@32(VAR FinanceChargeMemoHeader@1000 : Record 302;VAR IssuingNos@1001 : Code[20]);
     BEGIN
     END;
 
@@ -840,7 +840,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGetNoSeriesCode@15(VAR FinanceChargeMemoHeader@1000 : Record 302;SalesSetup@1003 : Record 311;NoSeriesCode@1002 : Code[20];IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeGetNoSeriesCode@15(VAR FinanceChargeMemoHeader@1000 : Record 302;SalesSetup@1003 : Record 311;VAR NoSeriesCode@1002 : Code[20];VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

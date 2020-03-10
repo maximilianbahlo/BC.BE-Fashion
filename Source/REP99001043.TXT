@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -103,6 +103,9 @@
                                             ProdBOMVersionList.INSERT(TRUE);
                                           END ELSE
                                             ProdBOMVersionList.INSERT;
+
+                                          OnAfterProdBOMVersionListInsert(ProdBOMVersionList,ProdBOMHeader2);
+
                                           ProdBOMVersionList.MARK(TRUE);
                                           ProdBOMLine3.RESET;
                                           ProdBOMLine3.SETRANGE("Production BOM No.",ProdBOMLine."Production BOM No.");
@@ -139,7 +142,7 @@
                                                 ProdBOMLine2.VALIDATE("Routing Link Code",ProdBOMLine3."Routing Link Code");
                                               CopyPositionFields(ProdBOMLine2,ProdBOMLine3);
                                               ProdBOMLine2."Ending Date" := 0D;
-                                              OnBeforeInsertNewProdBOMLine(ProdBOMLine2,ProdBOMLine3);
+                                              OnBeforeInsertNewProdBOMLine(ProdBOMLine2,ProdBOMLine3,QtyMultiply);
                                               ProdBOMLine2.INSERT;
                                             UNTIL ProdBOMLine3.NEXT = 0;
                                         END ELSE BEGIN
@@ -160,7 +163,7 @@
                                             ProdBOMLine2."Starting Date" := StartingDate;
                                           CopyPositionFields(ProdBOMLine2,ProdBOMLine3);
                                           ProdBOMLine2."Ending Date" := 0D;
-                                          OnBeforeInsertNewProdBOMLine(ProdBOMLine2,ProdBOMLine3);
+                                          OnBeforeInsertNewProdBOMLine(ProdBOMLine2,ProdBOMLine3,QtyMultiply);
                                           ProdBOMLine2.INSERT;
                                           IF DeleteExcComp THEN
                                             ProdBOMLine.DELETE(TRUE)
@@ -485,7 +488,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeInsertNewProdBOMLine@2(VAR ProductionBOMLine@1000 : Record 99000772;FromProductionBOMLine@1001 : Record 99000772);
+    LOCAL PROCEDURE OnAfterProdBOMVersionListInsert@4(VAR ProductionBOMVersion@1000 : Record 99000779;ProductionBOMHeader@1001 : Record 99000771);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewProdBOMLine@2(VAR ProductionBOMLine@1000 : Record 99000772;FromProductionBOMLine@1001 : Record 99000772;QtyMultiply@1002 : Decimal);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05,FN14.00,Bonus,IC,KONSI,LDIFF,WHS;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -21,32 +21,21 @@
                CheckPlanningAssignment;
              END;
 
-    OnModify=VAR
-               ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-             BEGIN
+    OnModify=BEGIN
                OnBeforeVerifyReservedQty(Rec,xRec,0);
-               IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN  // Fashion
-                 ReserveItemJnlLine.VerifyChange(Rec,xRec);
+               ReserveItemJnlLine.VerifyChange(Rec,xRec);
                CheckPlanningAssignment;
              END;
 
-    OnDelete=VAR
-               ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-             BEGIN
-               IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                 ReserveItemJnlLine.DeleteLine(Rec);
+    OnDelete=BEGIN
+               ReserveItemJnlLine.DeleteLine(Rec);
 
-                 CALCFIELDS("Reserved Qty. (Base)");
-                 TESTFIELD("Reserved Qty. (Base)",0);
-               END;  // Fashion
+               CALCFIELDS("Reserved Qty. (Base)");
+               TESTFIELD("Reserved Qty. (Base)",0);
              END;
 
-    OnRename=VAR
-               ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-             BEGIN
-               IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                 ReserveItemJnlLine.RenameLine(Rec,xRec);
-               END;  // Fashion
+    OnRename=BEGIN
+               ReserveItemJnlLine.RenameLine(Rec,xRec);
              END;
 
     CaptionML=[DEU=Artikel Buch.-Blattzeile;
@@ -65,23 +54,9 @@
                                                    OnValidate=VAR
                                                                 ProdOrderLine@1001 : Record 5406;
                                                                 ProdOrderComp@1000 : Record 5407;
-                                                                "###Fashion###"@5079200 : Integer;
-                                                                FashionSetup_LT@5079202 : Record 5079200;
-                                                                SalesReceivablesSetup_LT@5079203 : Record 311;
-                                                                ConsignmentMgt_LC@5079204 : Codeunit 5407705;
-                                                                SalesPriceCalcMgt_LC@5079205 : Codeunit 7000;
-                                                                ItemJournalLineFunctions_LC@5079201 : Codeunit 5079407;
                                                               BEGIN
-                                                                // Fashion...
-                                                                IF (CurrFieldNo = FIELDNO("Item No.")) AND (("Serial No." <> '') OR ("Lot No." <> '')) THEN
-                                                                  ERROR(Text5079206_G);
-                                                                // ...Fashion
-
                                                                 IF "Item No." <> xRec."Item No." THEN BEGIN
                                                                   "Variant Code" := '';
-
-                                                                  ItemJournalLineFunctions_LC.InitFields_FN(Rec);  // Fashion
-
                                                                   "Bin Code" := '';
                                                                   IF CurrFieldNo <> 0 THEN
                                                                     WMSManagement.CheckItemJnlLineFieldChange(Rec,xRec,FIELDCAPTION("Item No."));
@@ -101,18 +76,7 @@
                                                                   CreateDim(
                                                                     DATABASE::Item,"Item No.",
                                                                     DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"Location Code");   // Fashion DIM vom Lagerort
-
-                                                                  // Fashion...
-                                                                  ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                    Rec,
-                                                                    DATABASE::Item,"Item No.",
-                                                                    DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"New Location Code");
-                                                                  // ...Fashion
-
+                                                                    DATABASE::"Work Center","Work Center No.");
                                                                   EXIT;
                                                                 END;
 
@@ -126,43 +90,6 @@
                                                                 Description := Item.Description;
                                                                 "Inventory Posting Group" := Item."Inventory Posting Group";
                                                                 "Item Category Code" := Item."Item Category Code";
-
-                                                                // Fashion...
-                                                                "Item No. 2" := Item."No. 2";
-                                                                // BEDAV TK 06.07.2015...
-                                                                IF Item."VAT Bus. Posting Gr. (Price)" <> '' THEN
-                                                                  "VAT Bus. Posting Gr. (Price)" := Item."VAT Bus. Posting Gr. (Price)"
-                                                                ELSE BEGIN
-                                                                  SalesReceivablesSetup_LT.GET;
-                                                                  "VAT Bus. Posting Gr. (Price)" := SalesReceivablesSetup_LT."VAT Bus. Posting Gr. (Price)";
-                                                                END;
-                                                                // ...BEDAV TK 06.07.2015
-                                                                "VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
-                                                                Season := Item.Season;
-                                                                Brand := Item.Brand;
-                                                                Division := Item.Division;
-                                                                "Main Waregroup" := Item."Main Waregroup";
-                                                                VALIDATE("Ident Numbers Type",Item."Ident Numbers Type");
-
-                                                                // für Standardartikel
-                                                                ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-
-                                                                "Valuation Price" := Item."Unit Price";
-                                                                "Label Price (LCY)" := Item."Label Price (LCY)";
-                                                                "Vendor No." := Item."Vendor No.";
-                                                                "Vendor Item No." := Item."Vendor Item No.";
-                                                                "Purchase Type" := Item."Purchase Type";
-                                                                FDim1 := Item.FDim1;
-                                                                FDim2 := Item.FDim2;
-                                                                FDim3 := Item.FDim3;
-                                                                FDim4 := Item.FDim4;
-                                                                FDim5 := Item.FDim5;
-                                                                FDim6 := Item.FDim6;
-                                                                FDim7 := Item.FDim7;
-                                                                FDim8 := Item.FDim8;
-                                                                FDim9 := Item.FDim9;
-                                                                FDim10 := Item.FDim10;
-                                                                // ...Fashion
 
                                                                 IF ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR
                                                                    ("Item Charge No." <> '')
@@ -263,42 +190,11 @@
                                                                 CheckItemAvailable(FIELDNO("Item No."));
 
                                                                 IF ((NOT ("Order Type" IN ["Order Type"::Production,"Order Type"::Assembly])) OR ("Order No." = '')) AND NOT "Phys. Inventory"
-                                                                THEN BEGIN
+                                                                THEN
                                                                   CreateDim(
                                                                     DATABASE::Item,"Item No.",
                                                                     DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"Location Code");  // Fashion DIM vom Lagerort
-
-                                                                  // Fashion...
-                                                                  ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                    Rec,
-                                                                    DATABASE::Item,"Item No.",
-                                                                    DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"New Location Code");
-                                                                  // ...Fashion
-                                                                END;
-
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                ItemJournalLineFunctions_LC.GetEAN_FN(Rec);  // Fashion
-
-                                                                // Fashion ...
-                                                                // BEDAV CZ 22.04.15 ...
-                                                                IF "Entry Type" IN ["Entry Type"::Transfer] THEN BEGIN
-                                                                  FashionSetup_LT.GET;
-                                                                  "Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Group Tr.";
-                                                                END;
-                                                                // BEDAV CZ 22.04.15
-
-                                                                // BEDAV CZ 14.03.16
-                                                                // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
-                                                                ConsignmentMgt_LC.SetConsignmentValuesOnItemJnlLine(Rec,FIELDNO("Item No."));
-                                                                // ...BEDAV CZ 14.03.16
-                                                                // ... Fashion
+                                                                    DATABASE::"Work Center","Work Center No.");
 
                                                                 OnBeforeVerifyReservedQty(Rec,xRec,FIELDNO("Item No."));
                                                                 ReserveItemJnlLine.VerifyChange(Rec,xRec);
@@ -308,48 +204,36 @@
                                                               ENU=Item No.] }
     { 4   ;   ;Posting Date        ;Date          ;OnValidate=VAR
                                                                 CheckDateConflict@1000 : Codeunit 99000815;
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
                                                               BEGIN
                                                                 TESTFIELD("Posting Date");
                                                                 VALIDATE("Document Date","Posting Date");
-
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  CheckDateConflict.ItemJnlLineCheck(Rec,CurrFieldNo <> 0);
-                                                                END;  // Fashion
-
-                                                                // Fashion...
-                                                                IF xRec."Posting Date" <> "Posting Date" THEN
-                                                                  ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
+                                                                CheckDateConflict.ItemJnlLineCheck(Rec,CurrFieldNo <> 0);
                                                               END;
 
                                                    CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 5   ;   ;Entry Type          ;Option        ;OnValidate=VAR
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                              BEGIN
+    { 5   ;   ;Entry Type          ;Option        ;OnValidate=BEGIN
                                                                 IF NOT ("Entry Type" IN ["Entry Type"::"Positive Adjmt.","Entry Type"::"Negative Adjmt."]) THEN
                                                                   TESTFIELD("Phys. Inventory",FALSE);
 
                                                                 IF CurrFieldNo <> 0 THEN
                                                                   WMSManagement.CheckItemJnlLineFieldChange(Rec,xRec,FIELDCAPTION("Entry Type"));
 
-                                                                IF "Location Code" = '' THEN  // Fashion
-                                                                  CASE "Entry Type" OF
-                                                                    "Entry Type"::Purchase:
-                                                                      IF UserMgt.GetRespCenter(1,'') <> '' THEN
-                                                                        "Location Code" := UserMgt.GetLocation(1,'',UserMgt.GetPurchasesFilter);
-                                                                    "Entry Type"::Sale:
-                                                                      BEGIN
-                                                                        IF UserMgt.GetRespCenter(0,'') <> '' THEN
-                                                                          "Location Code" := UserMgt.GetLocation(0,'',UserMgt.GetSalesFilter);
-                                                                        CheckItemAvailable(FIELDNO("Entry Type"));
-                                                                      END;
-                                                                    "Entry Type"::Consumption,"Entry Type"::Output:
-                                                                      VALIDATE("Order Type","Order Type"::Production);
-                                                                    "Entry Type"::"Assembly Consumption","Entry Type"::"Assembly Output":
-                                                                      VALIDATE("Order Type","Order Type"::Assembly);
-                                                                  END;
+                                                                CASE "Entry Type" OF
+                                                                  "Entry Type"::Purchase:
+                                                                    IF UserMgt.GetRespCenter(1,'') <> '' THEN
+                                                                      "Location Code" := UserMgt.GetLocation(1,'',UserMgt.GetPurchasesFilter);
+                                                                  "Entry Type"::Sale:
+                                                                    BEGIN
+                                                                      IF UserMgt.GetRespCenter(0,'') <> '' THEN
+                                                                        "Location Code" := UserMgt.GetLocation(0,'',UserMgt.GetSalesFilter);
+                                                                      CheckItemAvailable(FIELDNO("Entry Type"));
+                                                                    END;
+                                                                  "Entry Type"::Consumption,"Entry Type"::Output:
+                                                                    VALIDATE("Order Type","Order Type"::Production);
+                                                                  "Entry Type"::"Assembly Consumption","Entry Type"::"Assembly Output":
+                                                                    VALIDATE("Order Type","Order Type"::Assembly);
+                                                                END;
 
                                                                 IF xRec."Location Code" = '' THEN
                                                                   IF Location.GET("Location Code") THEN
@@ -368,9 +252,7 @@
                                                                 IF "Entry Type" <> "Entry Type"::Output THEN
                                                                   Type := Type::" ";
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
+                                                                ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Postenart;
@@ -380,22 +262,16 @@
                                                    OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output }
     { 6   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
                                                                  ELSE IF (Source Type=CONST(Vendor)) Vendor
-                                                                 ELSE IF (Source Type=CONST(Item)) Item
-                                                                 ELSE IF (Source Type=CONST(Contact)) Contact
-                                                                 ELSE IF (Source Type=CONST(Employee)) Employee;
+                                                                 ELSE IF (Source Type=CONST(Item)) Item;
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.];
-                                                   Description=FN Source Typ 4,5 Contact,Employee;
                                                    Editable=No }
     { 7   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
     { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 9   ;   ;Location Code       ;Code10        ;TableRelation=Location;
-                                                   OnValidate=VAR
-                                                                SalesPriceCalcMgt_LC@5079200 : Codeunit 7000;
-                                                                ItemJournalLineFunctions_LC@5079201 : Codeunit 5079407;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF "Entry Type" <= "Entry Type"::Transfer THEN
                                                                   TESTFIELD("Item No.");
 
@@ -406,11 +282,6 @@
                                                                 IF ("Value Entry Type" = "Value Entry Type"::"Direct Cost") AND
                                                                    ("Item Charge No." = '') AND
                                                                    ("No." = '')
-
-                                                                   // Fashion...
-                                                                   AND ("Item No." <> '') AND ("Serial No." = '') AND ("Lot No." = '')
-                                                                   // ...Fashion
-
                                                                 THEN BEGIN
                                                                   GetUnitAmount(FIELDNO("Location Code"));
                                                                   "Unit Cost" := UnitCost;
@@ -438,29 +309,7 @@
 
                                                                 VALIDATE("Unit of Measure Code");
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                // Fashion...
-                                                                // DIM vom Lagerort...
-                                                                CreateDim(
-                                                                  DATABASE::Location,"Location Code",
-                                                                  DATABASE::Item,"Item No.",
-                                                                  DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                  DATABASE::"Work Center","Work Center No.");
-
-                                                                ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                  Rec,
-                                                                  DATABASE::Location,"New Location Code",
-                                                                  DATABASE::Item,"Item No.",
-                                                                  DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                  DATABASE::"Work Center","Work Center No.");
-                                                                // ...DIM vom Lagerort
-
-                                                                IF xRec."Location Code" <> "Location Code" THEN
-                                                                  ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
+                                                                ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Lagerortcode;
@@ -477,7 +326,6 @@
                                                    Editable=No }
     { 13  ;   ;Quantity            ;Decimal       ;OnValidate=VAR
                                                                 CallWhseCheck@1000 : Boolean;
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
                                                               BEGIN
                                                                 IF ("Entry Type" <= "Entry Type"::Transfer) AND (Quantity <> 0) THEN
                                                                   TESTFIELD("Item No.");
@@ -506,8 +354,8 @@
                                                                 "Invoiced Qty. (Base)" := UOMMgt.CalcBaseQty("Invoiced Quantity","Qty. per Unit of Measure");
 
                                                                 OnValidateQuantityOnBeforeGetUnitAmount(Rec,xRec,CurrFieldNo);
-                                                                IF ("Lot No." <> '') AND ("Serial No." <> '') THEN     // Fashion
-                                                                  GetUnitAmount(FIELDNO(Quantity));
+
+                                                                GetUnitAmount(FIELDNO(Quantity));
                                                                 UpdateAmount;
 
                                                                 CheckItemAvailable(FIELDNO(Quantity));
@@ -518,24 +366,12 @@
                                                                   "Last Item Ledger Entry No." := 0;
                                                                 END;
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  CALCFIELDS("Reserved Qty. (Base)");
-                                                                  IF ABS("Quantity (Base)") < ABS("Reserved Qty. (Base)") THEN
-                                                                    ERROR(Text001,FIELDCAPTION("Reserved Qty. (Base)"));
+                                                                CALCFIELDS("Reserved Qty. (Base)");
+                                                                IF ABS("Quantity (Base)") < ABS("Reserved Qty. (Base)") THEN
+                                                                  ERROR(Text001,FIELDCAPTION("Reserved Qty. (Base)"));
 
-                                                                  IF Item."Item Tracking Code" <> '' THEN
-                                                                    ReserveItemJnlLine.VerifyQuantity(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                // Fashion...
-                                                                IF ("Realized Gross Sales Price (L." <> 0) AND ("Entry Type" = "Entry Type"::Sale) THEN
-                                                                  VALIDATE("Realized Gross Sales Price (L.")
-                                                                ELSE
-                                                                  "Discount Amount Gross (LCY)" := 0;
-
-                                                                IF "Entry Type" = "Entry Type"::Sale THEN
-                                                                  ItemJournalLineFunctions_LC.GetSalesBonus_FN(Rec);
-                                                                // ...Fashion
+                                                                IF Item."Item Tracking Code" <> '' THEN
+                                                                  ReserveItemJnlLine.VerifyQuantity(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Menge;
@@ -603,11 +439,6 @@
                                                               ENU=Unit Amount];
                                                    AutoFormatType=2 }
     { 17  ;   ;Unit Cost           ;Decimal       ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF ("Entry Type" = "Entry Type"::Sale)  AND (("Lot No." <> '') OR ("Serial No." <> '')) THEN
-                                                                  ERROR(Text5079205_G);
-                                                                // ...Fashion
-
                                                                 TESTFIELD("Item No.");
                                                                 RetrieveCosts;
                                                                 IF "Entry Type" IN ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt.","Entry Type"::Consumption] THEN
@@ -669,25 +500,12 @@
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 23  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
-                                                   OnValidate=VAR
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                              BEGIN
-                                                                IF ("Order Type" <> "Order Type"::Production) OR ("Order No." = '') THEN BEGIN
+                                                   OnValidate=BEGIN
+                                                                IF ("Order Type" <> "Order Type"::Production) OR ("Order No." = '') THEN
                                                                   CreateDim(
                                                                     DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
                                                                     DATABASE::Item,"Item No.",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"Location Code");   // Fashion DIM vom Lagerort
-
-                                                                  // Fashion...
-                                                                  ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                    Rec,
-                                                                    DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::Item,"Item No.",
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Location,"New Location Code");
-                                                                  // ...Fashion
-                                                                END;
+                                                                    DATABASE::"Work Center","Work Center No.");
                                                               END;
 
                                                    CaptionML=[DEU=Verk.-/Einkäufercode;
@@ -802,10 +620,9 @@
                                                    MinValue=0 }
     { 39  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel,Kunde,Mitarbeiter";
-                                                                    ENU=" ,Customer,Vendor,Item,Contact,Employee"];
-                                                   OptionString=[ ,Customer,Vendor,Item,Contact,Employee];
-                                                   Description=FN Source Type 4,5 Contact,Employee;
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
+                                                                    ENU=" ,Customer,Vendor,Item"];
+                                                   OptionString=[ ,Customer,Vendor,Item];
                                                    Editable=No }
     { 40  ;   ;Shpt. Method Code   ;Code10        ;TableRelation="Shipment Method";
                                                    CaptionML=[DEU=Liefermethodencode;
@@ -840,9 +657,7 @@
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 50  ;   ;New Location Code   ;Code10        ;TableRelation=Location;
-                                                   OnValidate=VAR
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 TESTFIELD("Entry Type","Entry Type"::Transfer);
                                                                 IF "New Location Code" <> xRec."New Location Code" THEN BEGIN
                                                                   "New Bin Code" := '';
@@ -853,29 +668,7 @@
                                                                   END;
                                                                 END;
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                // Fashion...
-                                                                // DIM vom Lagerort...
-                                                                CreateDim(
-                                                                  DATABASE::Location,"Location Code",
-                                                                  DATABASE::Item,"Item No.",
-                                                                  DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                  DATABASE::"Work Center","Work Center No.");
-
-                                                                ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                  Rec,
-                                                                  DATABASE::Location,"New Location Code",
-                                                                  DATABASE::Item,"Item No.",
-                                                                  DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                  DATABASE::"Work Center","Work Center No.");
-                                                                // ...DIM vom Lagerort
-
-                                                                IF xRec."New Location Code" <> "New Location Code" THEN
-                                                                  ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
+                                                                ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Neuer Lagerortcode;
@@ -1126,14 +919,8 @@
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
     { 481 ;   ;New Dimension Set ID;Integer       ;TableRelation="Dimension Set Entry";
-                                                   OnLookup=VAR
-                                                              ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                            BEGIN
-                                                              // Fashion...
-                                                              // statt:
-                                                              // ShowDimensions;
-                                                              ItemJournalLineFunctions_LC.ShowNewDimensions_FN(Rec);
-                                                              // ...Fashion
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
                                                             END;
 
                                                    CaptionML=[DEU=Neue Dimensionssatz-ID;
@@ -1152,11 +939,7 @@
                                                               ENU=Job Contract Entry No.];
                                                    Editable=No }
     { 5402;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ColourAssi_LT@5079200 : Record 5079216;
-                                                                SalesPriceCalcMgt_LC@5079201 : Codeunit 7000;
-                                                                ItemJournalLineFunctions_LC@5079202 : Codeunit 5079407;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF "Entry Type" IN ["Entry Type"::Consumption,"Entry Type"::Output] THEN
                                                                   WhseValidateSourceLine.ItemLineVerifyChange(Rec,xRec);
 
@@ -1174,59 +957,21 @@
                                                                 END;
                                                                 IF ("Value Entry Type" = "Value Entry Type"::"Direct Cost") AND
                                                                    ("Item Charge No." = '')
-                                                                   // Fashion...
-                                                                   AND ("Item No." <> '') AND ("Serial No." = '') AND ("Lot No." = '')
-                                                                   // ...Fashion
                                                                 THEN BEGIN
                                                                   GetUnitAmount(FIELDNO("Variant Code"));
                                                                   "Unit Cost" := UnitCost;
                                                                   VALIDATE("Unit Amount");
                                                                   VALIDATE("Unit of Measure Code");
-                                                                  IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                    ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                  END;  // Fashion
+                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                                 END;
 
                                                                 IF "Variant Code" <> '' THEN BEGIN
-
-                                                                  // Fashion..
-                                                                  // instead of:
-                                                                  // ItemVariant.GET("Item No.","Variant Code");
-                                                                  IF ItemVariant.GET("Item No.","Variant Code") THEN BEGIN
-                                                                    IF NOT PhysInvtEntered THEN BEGIN
-                                                                      // FASHION BEDAV SF 03.02.17 ...
-                                                                      IF "Entry Type" IN ["Entry Type"::Purchase]  THEN BEGIN
-                                                                      //STATT: IF "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  THEN BEGIN
-                                                                      // ... FASHION BEDAV SF 03.02.17
-                                                                        ItemVariant.TESTFIELD("Blocked for Purchase", FALSE);
-                                                                      END;
-                                                                    END;
-
-                                                                    Description := ItemVariant.Description;
-                                                                    Colour := ItemVariant.Colour;
-                                                                    "Size Run" := ItemVariant."Size Run";
-                                                                    Size := ItemVariant.Size;
-
-                                                                    IF ("Item No." <> '') AND (Colour <> '') THEN BEGIN
-                                                                      ColourAssi_LT.GET("Item No.",Colour);
-                                                                      "Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
-                                                                      "Colour Description" := ColourAssi_LT."Colour Description";
-                                                                    END;
-
-                                                                  END;
-
-                                                                  IF "Variant Code" <> xRec."Variant Code" THEN
-                                                                    "EAN-Code" := '';
-                                                                  ItemJournalLineFunctions_LC.GetEAN_FN(Rec);
-                                                                  // ..Fashion
+                                                                  ItemVariant.GET("Item No.","Variant Code");
+                                                                  Description := ItemVariant.Description;
                                                                 END ELSE BEGIN
                                                                   GetItem;
                                                                   Description := Item.Description;
                                                                 END;
-
-                                                                // Fashion...
-                                                                ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
-                                                                // ...Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -1250,9 +995,6 @@
                                                    OnValidate=VAR
                                                                 ProdOrderComp@1001 : Record 5407;
                                                                 WhseIntegrationMgt@1000 : Codeunit 7317;
-                                                                "---FN WHS---"@5232650 : Integer;
-                                                                Bin_LT@5232651 : Record 7354;
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
                                                               BEGIN
                                                                 IF "Bin Code" <> xRec."Bin Code" THEN BEGIN
                                                                   TESTFIELD("Location Code");
@@ -1290,16 +1032,7 @@
                                                                   END;
                                                                 END;
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                // Fashion WHS...
-                                                                IF Bin_LT.GET("Location Code","Bin Code") THEN
-                                                                  "Zone Code" := Bin_LT."Zone Code"
-                                                                ELSE
-                                                                  "Zone Code" := '';
-                                                                // ...Fashion WHS
+                                                                ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Lagerplatzcode;
@@ -1314,9 +1047,6 @@
                                                                                  Variant Filter=FIELD(Variant Code));
                                                    OnValidate=VAR
                                                                 WhseIntegrationMgt@1000 : Codeunit 7317;
-                                                                "###FN###"@5079201 : Integer;
-                                                                Bin_LT@5079200 : Record 7354;
-                                                                ItemJournalLineFunctions_LC@5079202 : Codeunit 5079407;
                                                               BEGIN
                                                                 TESTFIELD("Entry Type","Entry Type"::Transfer);
                                                                 IF "New Bin Code" <> xRec."New Bin Code" THEN BEGIN
@@ -1336,16 +1066,7 @@
                                                                   END;
                                                                 END;
 
-                                                                IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-                                                                  ReserveItemJnlLine.VerifyChange(Rec,xRec);
-                                                                END;  // Fashion
-
-                                                                // Fashion WHS...
-                                                                IF Bin_LT.GET("New Location Code","New Bin Code") THEN
-                                                                  "New Zone Code" := Bin_LT."Zone Code"
-                                                                ELSE
-                                                                  "New Zone Code" := '';
-                                                                // ...Fashion WHS
+                                                                ReserveItemJnlLine.VerifyChange(Rec,xRec);
                                                               END;
 
                                                    CaptionML=[DEU=Neuer Lagerplatzcode;
@@ -1393,8 +1114,7 @@
                                                                   VALIDATE("Output Quantity");
                                                                   VALIDATE("Scrap Quantity");
                                                                 END ELSE
-                                                                  IF NOT "Phys. Inventory" THEN  // Fashion
-                                                                    VALIDATE(Quantity);
+                                                                  VALIDATE(Quantity);
 
                                                                 CheckItemAvailable(FIELDNO("Unit of Measure Code"));
                                                               END;
@@ -1620,7 +1340,6 @@
                                                                  ELSE IF (Type=CONST(Resource)) Resource;
                                                    OnValidate=VAR
                                                                 Resource@1000 : Record 156;
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
                                                               BEGIN
                                                                 IF Type = Type::Resource THEN
                                                                   TESTFIELD("Entry Type","Entry Type"::"Assembly Output")
@@ -1636,18 +1355,7 @@
                                                                     CreateDim(
                                                                       DATABASE::"Work Center","Work Center No.",
                                                                       DATABASE::Item,"Item No.",
-                                                                      DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                      DATABASE::Location,"Location Code");  // Fashion DIM vom Lagerort
-
-                                                                      // Fashion...
-                                                                      ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                      Rec,
-                                                                      DATABASE::"Work Center","Work Center No.",
-                                                                      DATABASE::Item,"Item No.",
-                                                                      DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                      DATABASE::Location,"New Location Code");
-                                                                      // ...Fashion
-
+                                                                      DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code");
                                                                   EXIT;
                                                                 END;
 
@@ -1680,18 +1388,8 @@
                                                                   VALIDATE("Cap. Unit of Measure Code",WorkCenter."Unit of Measure Code");
                                                                 END;
 
-                                                                IF "Work Center No." <> '' THEN BEGIN
+                                                                IF "Work Center No." <> '' THEN
                                                                   CreateDimWithProdOrderLine;
-
-                                                                  // Fashion...
-                                                                  ItemJournalLineFunctions_LC.CreateNewDim_FN(
-                                                                    Rec,
-                                                                    DATABASE::"Work Center","Work Center No.",
-                                                                    DATABASE::Item,"Item No.",
-                                                                    DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
-                                                                    DATABASE::Location,"New Location Code");
-                                                                  // ...Fashion
-                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Nr.;
@@ -2005,627 +1703,6 @@
                                                                     ENU=" ,Item,SKU"];
                                                    OptionString=[ ,Item,SKU];
                                                    Editable=No }
-    { 5053250;;POS Process No.     ;Integer       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Kassenvorgangsnr.;
-                                                              ENU=POS Process No.];
-                                                   Description=BEPOS NL 180824 }
-    { 5053251;;Receipt No.         ;Integer       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Bonnummer;
-                                                              ENU=Receipt No.];
-                                                   Description=BEPOS NL 180824 }
-    { 5053252;;Receipt Line No.    ;Integer       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Bonzeilennr.;
-                                                              ENU=Receipt Line No.];
-                                                   Description=BEPOS NL 180824 }
-    { 5079204;;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Size Run" <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_G);
-                                                                ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF Size <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_G);
-                                                                ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                ColourAssi_LT@5079200 : Record 5079216;
-                                                                ItemJournalLineFunctions_LC@5079201 : Codeunit 5079407;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF Colour <> '' THEN
-                                                                  IF "Ident Numbers Type" = "Ident Numbers Type"::Default THEN
-                                                                    ERROR(Text5079201_G);
-                                                                IF ("Item No." <> '') AND (Colour <> '') THEN BEGIN
-                                                                  ColourAssi_LT.GET("Item No.",Colour);
-                                                                  "Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
-                                                                  "Colour Description" := ColourAssi_LT."Colour Description";
-                                                                END;
-                                                                ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079217;;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
-                                                   CaptionML=[DEU=Statistikfarbcode;
-                                                              ENU=Statistic Colour Code];
-                                                   Description=FN BEDAV USC 14.10.15;
-                                                   Editable=No }
-    { 5079219;;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN BEDAV USC 15.10.15 Text30 => Text50;
-                                                   Editable=Yes }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation=EAN;
-                                                   OnValidate=VAR
-                                                                ControlNo_L@5079200 : Code[1];
-                                                                ItemJournalLineFunctions_LC@5079201 : Codeunit 5079407;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN BEGIN
-                                                                  IF STRLEN("EAN-Code") <> 13 THEN
-                                                                    ERROR(Text5079203_G);
-                                                                  ControlNo_L := COPYSTR("EAN-Code",13,1);
-                                                                  IF ControlNo_L <> FORMAT(STRCHECKSUM(COPYSTR("EAN-Code",1,12),'131313131313')) THEN
-                                                                    ERROR(Text5079204_G);
-                                                                  ItemJournalLineFunctions_LC.GetEANValues_FN("EAN-Code",Rec);
-                                                                  IF "Entry Type" = "Entry Type"::Transfer THEN
-                                                                    "Unit Amount" := 0;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN-Code];
-                                                   Description=FN }
-    { 5079225;;Vendor Item No.     ;Code35        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Text001_L@5079201 : TextConst 'DEU=Bei Artikel %1 lautet die Kreditor-Artikelnr. %2 und nicht %3.;ENU=Item %1 has a Vendor Item No. %2, and not %3.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Vendor Item No." <> '' THEN BEGIN
-                                                                  IF "Item No." <> '' THEN BEGIN
-                                                                    Item_LT.GET("Item No.");
-                                                                    IF "Vendor Item No." <> Item_LT."Vendor Item No." THEN
-                                                                      ERROR(Text001_L,"Item No.",Item_LT."Vendor Item No.","Vendor Item No.");
-                                                                  END;
-                                                                  Item_LT.SETCURRENTKEY("Vendor Item No.");
-                                                                  Item_LT.SETRANGE("Vendor Item No.","Vendor Item No.");
-                                                                  IF "Vendor No." <> '' THEN
-                                                                    Item_LT.SETRANGE("Vendor No.","Vendor No.");
-                                                                  IF Item_LT.FIND('-') THEN
-                                                                    IF Item_LT.NEXT = 0 THEN
-                                                                      VALIDATE("Item No.",Item_LT."No.")
-                                                                    ELSE BEGIN
-                                                                      IF PAGE.RUNMODAL(PAGE::"Item List",Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                        VALIDATE("Item No.",Item_LT."No.");
-                                                                      END;
-                                                                    END;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   OnLookup=VAR
-                                                              Item_LT@5079200 : Record 27;
-                                                            BEGIN
-                                                              // Fashion...
-                                                              IF "Vendor Item No." <> '' THEN BEGIN
-                                                                Item_LT.SETCURRENTKEY("Vendor Item No.");
-                                                                Item_LT.SETRANGE("Vendor Item No.","Vendor Item No.");
-                                                                IF "Vendor No." <> '' THEN
-                                                                  Item_LT.SETRANGE("Vendor No.","Vendor No.");
-                                                                IF PAGE.RUNMODAL(PAGE::"Item List",Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                  VALIDATE("Item No.",Item_LT."No.");
-                                                                END;
-                                                              END ELSE BEGIN
-                                                                Item_LT.SETCURRENTKEY("Vendor No.");
-                                                                IF "Vendor No." <> '' THEN
-                                                                  Item_LT.SETRANGE("Vendor No.","Vendor No.");
-                                                                IF PAGE.RUNMODAL(PAGE::"Item List",Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                  VALIDATE("Item No.",Item_LT."No.");
-                                                                END;
-                                                              END;
-                                                              // ...Fashion
-                                                            END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN }
-    { 5079226;;Vendor No.          ;Code20        ;TableRelation=Vendor;
-                                                   CaptionML=[DEU=Kreditorennr.;
-                                                              ENU=Vendor No.];
-                                                   Description=FN }
-    { 5079230;;Season              ;Code10        ;TableRelation=Season;
-                                                   OnLookup=BEGIN
-                                                              // Fashion...
-                                                              GetItem;
-                                                              IF (Season <> xRec.Season) AND
-                                                                 ("Item No." <> '') AND
-                                                                 (Item.Season <> Season)
-                                                              THEN
-                                                                ERROR(Text5079207_G,Item."No.",Item.Season);
-                                                              // ...Fashion
-                                                            END;
-
-                                                   CaptionML=[DEU=Saisoncode;
-                                                              ENU=Season Code];
-                                                   Description=FN }
-    { 5079231;;Sales Zone          ;Code10        ;TableRelation="Sales Zone";
-                                                   CaptionML=[DEU=Verkaufszonencode;
-                                                              ENU=Sales Zone Code];
-                                                   Description=FN }
-    { 5079256;;Order Season        ;Code10        ;TableRelation=Season;
-                                                   CaptionML=[DEU=Auftragssaisoncode;
-                                                              ENU=Order Season Code];
-                                                   Description=FN }
-    { 5079257;;Season Type         ;Option        ;CaptionML=[DEU=Saisonkennzeichen;
-                                                              ENU=Season Type];
-                                                   OptionCaptionML=[DEU=Ganzjahr,Sommer,Winter;
-                                                                    ENU=Complete Year,Summer,Winter];
-                                                   OptionString=Complete Year,Summer,Winter;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079265;;Brand               ;Code10        ;CaptionML=[DEU=Marke;
-                                                              ENU=Brand];
-                                                   Description=FN }
-    { 5079270;;Source Purchaser Code;Code20       ;TableRelation=Salesperson/Purchaser;
-                                                   CaptionML=[DEU=Ursprungs-Einkäufer;
-                                                              ENU=Source Purchaser Code];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079271;;Source Document No. ;Code20        ;CaptionML=[DEU=Ursprungsbeleg Nr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079280;;Division            ;Code10        ;TableRelation=Division;
-                                                   CaptionML=[DEU=Abteilungscode;
-                                                              ENU=Divison Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079281;;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
-                                                   CaptionML=[DEU=Hauptwarengruppencode;
-                                                              ENU=Main Waregroup Code];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079282;;Campaign No.        ;Code20        ;TableRelation=Campaign;
-                                                   CaptionML=[DEU=Aktion;
-                                                              ENU=Campaign No.];
-                                                   Description=FN }
-    { 5079310;;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
-                                                              ENU=Label Price (LCY)];
-                                                   Description=FN;
-                                                   AutoFormatType=2 }
-    { 5079311;;Label Type          ;Code10        ;TableRelation="Label Type";
-                                                   CaptionML=[DEU=Etikettentyp;
-                                                              ENU=Label Type];
-                                                   Description=FN }
-    { 5079315;;Gross Sales Price (LCY);Decimal    ;OnValidate=VAR
-                                                                ItemCat_LT@5079204 : Record 5722;
-                                                                Item_LT@5079203 : Record 27;
-                                                                VATPostingSetup_LT@5079202 : Record 325;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Entry Type"="Entry Type"::Sale THEN BEGIN
-                                                                  Item_LT.GET("Item No.");
-                                                                  Item_LT.TESTFIELD(Blocked,FALSE);
-
-                                                                  // IF Item_LT."Price Includes VAT" THEN BEGIN  // BEDAV TK 06.07.2015
-                                                                  TESTFIELD("VAT Prod. Posting Group");
-                                                                  TESTFIELD("VAT Bus. Posting Gr. (Price)");  // BEDAV TK 06.07.2015
-                                                                  VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-
-                                                                  CASE VATPostingSetup_LT."VAT Calculation Type" OF
-                                                                    VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
-                                                                      VATPostingSetup_LT."VAT %" := 0;
-                                                                    VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                                                                      ERROR(
-                                                                        Text001 +
-                                                                        Text002,VATPostingSetup_LT.FIELDCAPTION("VAT Calculation Type"),
-                                                                        VATPostingSetup_LT."VAT Calculation Type");
-                                                                  END;
-                                                                  "Unit Amount" := ROUND("Gross Sales Price (LCY)" / (1 + VATPostingSetup_LT."VAT %" / 100),0.00001);
-
-                                                                  IF ItemCat_LT.GET("Item Category Code") THEN
-                                                                    IF (ItemCat_LT."Def. Calculation %" <> 0 ) AND
-                                                                      ("Ident Numbers Type"="Ident Numbers Type"::Default)
-                                                                    THEN
-                                                                      "Unit Cost" := ROUND(("Gross Sales Price (LCY)"/((1+ItemCat_LT."Def. Calculation %"/100))));
-                                                                  // END;  // BEDAV TK 06.07.2015
-                                                                END;
-                                                                IF ("Realized Gross Sales Price (L." = 0) AND ("Entry Type" = "Entry Type"::Sale) THEN
-                                                                  "Realized Gross Sales Price (L." := "Gross Sales Price (LCY)";
-                                                                IF ("Realized Gross Sales Price (L." <> 0) AND ("Entry Type" = "Entry Type"::Sale) THEN
-                                                                  VALIDATE("Realized Gross Sales Price (L.")
-                                                                ELSE
-                                                                  "Discount Amount Gross (LCY)" := 0;
-
-                                                                "Valuation Price" := "Gross Sales Price (LCY)";
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Brutto-VK (MW);
-                                                              ENU=Gross Sales Price (LCY)];
-                                                   Description=FN;
-                                                   AutoFormatType=2 }
-    { 5079330;;Realized Gross Sales Price (L.;Decimal;
-                                                   OnValidate=VAR
-                                                                ItemCat_LT@5079200 : Record 5722;
-                                                                Item_LT@5079201 : Record 27;
-                                                                VATPostingSetup_LT@5079202 : Record 325;
-                                                                OldUnitPrice_L@5079203 : Decimal;
-                                                                NewUnitPrice_L@5079204 : Decimal;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
-                                                                  Item_LT.GET("Item No.");
-                                                                  IF "Realized Gross Sales Price (L." <> 0 THEN
-                                                                    Item_LT.TESTFIELD("Price Includes VAT",TRUE);
-                                                                  Item_LT.TESTFIELD(Blocked,FALSE);
-
-                                                                  // IF Item_LT."Price Includes VAT" THEN BEGIN  // BEDAV TK 06.07.2015
-                                                                  TESTFIELD("VAT Prod. Posting Group");
-                                                                  TESTFIELD("VAT Bus. Posting Gr. (Price)");  // BEDAV TK 06.07.2015
-                                                                  VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-
-                                                                  CASE VATPostingSetup_LT."VAT Calculation Type" OF
-                                                                    VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
-                                                                      VATPostingSetup_LT."VAT %" := 0;
-                                                                    VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                                                                      ERROR(
-                                                                        Text001 +
-                                                                        Text002,VATPostingSetup_LT.FIELDCAPTION("VAT Calculation Type"),
-                                                                        VATPostingSetup_LT."VAT Calculation Type");
-                                                                  END;
-                                                                  IF (CurrFieldNo = FIELDNO("Realized Gross Sales Price (L.")) AND
-                                                                     ("Gross Sales Price (LCY)" = 0)
-                                                                  THEN BEGIN
-                                                                    "Gross Sales Price (LCY)" := "Realized Gross Sales Price (L.";
-                                                                    "Valuation Price" := "Gross Sales Price (LCY)";
-                                                                  END;
-                                                                  OldUnitPrice_L := ROUND("Gross Sales Price (LCY)" / (1 + VATPostingSetup_LT."VAT %" / 100),0.00001);
-                                                                  "Unit Amount" := OldUnitPrice_L;
-
-                                                                  // BEDAV AxS 12.05.14..
-                                                                  // statt:
-                                                                  // IF ("Realized Gross Sales Price (L." <> 0) AND
-                                                                     //("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)")
-                                                                  // THEN BEGIN
-                                                                  IF ("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)") THEN BEGIN
-                                                                    // ..BEDAV AxS 12.05.14
-
-                                                                    NewUnitPrice_L := ROUND("Realized Gross Sales Price (L."/(1+VATPostingSetup_LT."VAT %"/100),0.00001);
-                                                                    "Unit Amount" := NewUnitPrice_L;
-                                                                    GrossDiscount_G := (Quantity * "Gross Sales Price (LCY)") -
-                                                                                       (Quantity * "Realized Gross Sales Price (L.");
-                                                                    // BEDAV AxS 12.05.14..
-                                                                    // IF ("Discount Amount Gross (LCY)" > GrossDiscount_G) OR
-                                                                       // ("Discount Amount Gross (LCY)" = 0)
-                                                                    // THEN
-                                                                    // ..BEDAV AxS 12.05.14
-                                                                    "Discount Amount Gross (LCY)" := Quantity * ("Gross Sales Price (LCY)" - "Realized Gross Sales Price (L.");
-                                                                    "Discount Amount" := ROUND("Discount Amount Gross (LCY)" / (1 + VATPostingSetup_LT."VAT %" / 100),0.00001);
-                                                                  END ELSE BEGIN
-                                                                    "Discount Amount Gross (LCY)" := 0;
-                                                                    "Discount Amount" := 0;
-                                                                  END;
-
-                                                                  IF ("Item No." = "Item Category Code") AND ItemCat_LT.GET("Item Category Code") THEN
-                                                                    IF (ItemCat_LT."Def. Calculation %" <> 0) AND
-                                                                       ("Ident Numbers Type"="Ident Numbers Type"::Default)
-                                                                    THEN
-                                                                      "Unit Cost" := ROUND(("Gross Sales Price (LCY)"/((1+ItemCat_LT."Def. Calculation %"/100))));
-
-                                                                  VALIDATE("Unit Amount");
-                                                                  // END;  // BEDAV TK 06.07.2015
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Erzielter Brutto-VK (MW);
-                                                              ENU=Realized Gross Sales Price (L.];
-                                                   Description=FN;
-                                                   AutoFormatType=2 }
-    { 5079331;;Gross Staff Disc. Gr. (LCY);Decimal;CaptionML=[DEU=Personalrabatt brutto (MW);
-                                                              ENU=Gross Staff Disc. Gr. (LCY)];
-                                                   Description=FN;
-                                                   AutoFormatType=1 }
-    { 5079335;;Sale Time           ;Time          ;CaptionML=[DEU=Verkaufszeit;
-                                                              ENU=Sale Time];
-                                                   Description=FN }
-    { 5079336;;Cash Register No.   ;Code10        ;CaptionML=[DEU=Kassennr.;
-                                                              ENU=Cash Register No.];
-                                                   Description=FN }
-    { 5079337;;Sales Bonus         ;Code10        ;TableRelation="Sales Bonus";
-                                                   CaptionML=[DEU=Prämie;
-                                                              ENU=Sales Bonus];
-                                                   Description=FN }
-    { 5079340;;From Import         ;Boolean       ;CaptionML=[DEU=Aus Einlesung;
-                                                              ENU=From Import];
-                                                   Description=FN }
-    { 5079341;;Staff Discount %    ;Decimal       ;CaptionML=[DEU=Personalrabatt %;
-                                                              ENU=Staff Discount %];
-                                                   Description=FN }
-    { 5079351;;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 1;
-                                                              ENU=Fashion Dimension 1 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,1,1' }
-    { 5079352;;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 2;
-                                                              ENU=Fashion Dimension 2 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,2,1' }
-    { 5079353;;FDim3               ;Code20        ;TableRelation="Fashion Dimension 2";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 3;
-                                                              ENU=Fashion Dimension 3 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,3,1' }
-    { 5079354;;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 4;
-                                                              ENU=Fashion Dimension 4 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,4,1' }
-    { 5079355;;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 5;
-                                                              ENU=Fashion Dimension 5 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,5,1' }
-    { 5079356;;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 6;
-                                                              ENU=Fashion Dimension 6 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,6,1' }
-    { 5079357;;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 7;
-                                                              ENU=Fashion Dimension 7 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,7,1' }
-    { 5079358;;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 8;
-                                                              ENU=Fashion Dimension 8 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,8,1' }
-    { 5079359;;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 9;
-                                                              ENU=Fashion Dimension 9 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,9,1' }
-    { 5079360;;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10";
-                                                   CaptionML=[DEU=Fashion Dimensionscode 10;
-                                                              ENU=Fashion Dimension 10 Code];
-                                                   Description=FN;
-                                                   CaptionClass='12,10,1' }
-    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
-                                                   CaptionML=[DEU=Vertreternr.;
-                                                              ENU=Agent No.];
-                                                   Description=FN }
-    { 5079366;;Order Type (fix)    ;Option        ;CaptionML=[DEU=Auftragsart (fix);
-                                                              ENU=Order Type (fix)];
-                                                   OptionCaptionML=[DEU=" ,Vororder,Nachorder,Muster,Posten";
-                                                                    ENU=" ,Preorder,Immediatly Order,Sample,Special"];
-                                                   OptionString=[ ,Preorder,Immediatly Order,Sample,Special];
-                                                   Description=FN }
-    { 5079367;;Order Type (variable);Code10       ;TableRelation=IF (Entry Type=CONST(Purchase)) "Order Type".Code WHERE (Type=CONST(Purchase))
-                                                                 ELSE IF (Entry Type=CONST(Sale)) "Order Type".Code WHERE (Type=CONST(Sale));
-                                                   CaptionML=[DEU=Auftragsart (variabel);
-                                                              ENU=Order Type (variable)];
-                                                   Description=FN }
-    { 5079368;;Discount Amount Gross (LCY);Decimal;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GrossDiscount_G := (Quantity * "Gross Sales Price (LCY)") -
-                                                                                   (Quantity * "Realized Gross Sales Price (L.");
-                                                                IF "Discount Amount Gross (LCY)" > GrossDiscount_G THEN
-                                                                  ERROR(Text5079208_G,GrossDiscount_G);
-                                                                Item_GT.GET("Item No.");
-                                                                IF "Realized Gross Sales Price (L." <> 0 THEN
-                                                                  Item_GT.TESTFIELD("Price Includes VAT",TRUE);
-                                                                Item_GT.TESTFIELD(Blocked,FALSE);
-                                                                IF Item_GT."Price Includes VAT" THEN BEGIN
-                                                                  TESTFIELD("VAT Prod. Posting Group");
-                                                                  VATPostingSetup_GT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-                                                                  CASE VATPostingSetup_GT."VAT Calculation Type" OF
-                                                                    VATPostingSetup_GT."VAT Calculation Type"::"Reverse Charge VAT":
-                                                                      VATPostingSetup_GT."VAT %" := 0;
-                                                                    VATPostingSetup_GT."VAT Calculation Type"::"Sales Tax":
-                                                                      ERROR(
-                                                                        Text001 +
-                                                                        Text002,VATPostingSetup_GT.FIELDCAPTION("VAT Calculation Type"),
-                                                                        VATPostingSetup_GT."VAT Calculation Type");
-                                                                  END;
-                                                                  "Discount Amount" := ROUND("Discount Amount Gross (LCY)" / (1 + VATPostingSetup_GT."VAT %" / 100),0.00001);
-                                                                END ELSE
-                                                                  "Discount Amount" := "Discount Amount";
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Rabattbetrag Brutto (MW);
-                                                              ENU=Discount Amount Gross (LCY)];
-                                                   Description=FN }
-    { 5079382;;Purchase Type       ;Option        ;CaptionML=[DEU=Einkaufsart;
-                                                              ENU=Purchase Type];
-                                                   OptionCaptionML=[DEU=Normal,Kommissionsware;
-                                                                    ENU=Default,Consigned Goods];
-                                                   OptionString=Default,Consigned Goods;
-                                                   Description=FN }
-    { 5079390;;Shipment Posted     ;Boolean       ;CaptionML=[DEU=Lieferung gebucht;
-                                                              ENU=Shipment Posted];
-                                                   Description=FN }
-    { 5079391;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079392;;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
-                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
-                                                              ENU=VAT Prod. Posting Group];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079400;;Valuation Price     ;Decimal       ;CaptionML=[DEU=Bewertungspreis;
-                                                              ENU=Valuation Price];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079401;;Contact No.         ;Code20        ;TableRelation=Contact;
-                                                   CaptionML=[DEU=Kontaktnr.;
-                                                              ENU=Contact No.];
-                                                   Description=FN Bonus BEDAV THK 23.03.14 }
-    { 5232650;;Whse. Source Type   ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232651;;Whse. Source Subtype;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232652;;Whse. Source No.    ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232653;;Whse. Source Line No.;Integer      ;CaptionML=[DEU=Herkunftszeilennr.;
-                                                              ENU=Source Line No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232654;;Whse. Source Subline No.;Integer   ;CaptionML=[DEU=Herkunftsunterzeilennr.;
-                                                              ENU=Source Subline No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232655;;Whse. Source Document;Option       ;CaptionML=[DEU=Herkunftsbeleg;
-                                                              ENU=Source Document];
-                                                   OptionCaptionML=[DEU=,Auftrag,Verkaufsrechnung,Verkaufsgutschrift,Verkaufsreklamation,Bestellung,Einkaufsrechnung,Einkaufsgutschrift,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,Artikel Buch.-Blatt,Inventur Buch.-Blatt,Umbuch. Buch.-Blatt,FA-Verbrauchs Buch.-Blatt,FA-Istmeldungs Buch.-Blatt,Stückliste Buch.-Blatt,Serviceauftrag,Wareneingang,Umlagerung;
-                                                                    ENU=,S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv Order,Whse. Receipt,Transfer];
-                                                   OptionString=,S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv Order,Whse. Receipt,Transfer;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232656;;Whse. Source Code   ;Code10        ;TableRelation="Source Code";
-                                                   CaptionML=[DEU=Herkunftscode;
-                                                              ENU=Source Code];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232657;;Zone Code           ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
-                                                   CaptionML=[DEU=Zonencode;
-                                                              ENU=Zone Code];
-                                                   NotBlank=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232658;;Item No. 2          ;Code20        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Text5232650_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig!;ENU=No. 2 is not unique!';
-                                                                CurrFieldNo_L@5079202 : Integer;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                IF "Item No. 2" <> '' THEN BEGIN
-                                                                  CurrFieldNo_L := CurrFieldNo;
-                                                                  Item_LT.RESET;
-                                                                  Item_LT.SETCURRENTKEY("No. 2");
-                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
-                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
-                                                                    VALIDATE("Item No.",Item_LT."No.");
-                                                                  END ELSE
-                                                                    ERROR(Text5232650_L);
-                                                                END;
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   OnLookup=VAR
-                                                              Item_LT@5079200 : Record 27;
-                                                            BEGIN
-                                                              // Fashion WHS...
-                                                              IF "Item No." <> '' THEN
-                                                                Item_LT.GET("Item No.");
-
-                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
-                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
-                                                              END;
-                                                              // ...Fashion WHS
-                                                            END;
-
-                                                   CaptionML=[DEU=Artikelnr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN WHS }
-    { 5232659;;New Gross Sales Price (LCY);Decimal;OnValidate=VAR
-                                                                ItemCat_LT@5079204 : Record 5722;
-                                                                Item_LT@5079203 : Record 27;
-                                                                VATPostingSetup_LT@5079202 : Record 325;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                "New Valuation Price" := "New Gross Sales Price (LCY)";
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Neuer Brutto-VK (MW);
-                                                              ENU=New Gross Sales Price (LCY)];
-                                                   Description=FN, FL 29.09.14;
-                                                   AutoFormatType=2 }
-    { 5232660;;New Valuation Price ;Decimal       ;CaptionML=[DEU=New Bewertungspreis;
-                                                              ENU=New Valuation Price];
-                                                   Description=FN, FL 29.09.14;
-                                                   Editable=No }
-    { 5232661;;Is IC Sale          ;Boolean       ;CaptionML=[ENU=Is IC Sale;
-                                                              DES=Ist IC Verkauf];
-                                                   Description=FN IC BEDAV FL 15.10.14 }
-    { 5232662;;Container No.       ;Code20        ;CaptionML=[DEU=Behälter Nr.;
-                                                              ENU=Container No.];
-                                                   Description=FN WHS }
-    { 5232663;;New Zone Code       ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(New Location Code));
-                                                   CaptionML=[DEU=Neue Zonencode;
-                                                              ENU=New Zone Code];
-                                                   NotBlank=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232680;;Origin Purch. Order No.;Code20     ;CaptionML=[DEU=Ursprungsbestellnr.;
-                                                              ENU=Origin Order No.];
-                                                   Description=FN LDIFF BEDAV SF 10.03.16 }
-    { 5232681;;Receipt Correction  ;Boolean       ;CaptionML=[DEU=Wareneingangskorrektur;
-                                                              ENU=Receipt Correction];
-                                                   Description=FN LDIFF BEDAV SF 10.03.16 }
-    { 5232682;;Is Innercompany Posting;Boolean    ;CaptionML=[DEU=Ist Innercompany Buchung;
-                                                              ENU=Is Innercompany-Posting];
-                                                   Description=FN BEDAV TJ 08.02.17 }
-    { 5407700;;Retail Consigment Type;Option      ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignationsart;
-                                                              ENU=Retail Consigment Type];
-                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
-                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
-                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
-                                                   Description=FN KONSI BEDAV CZ 12.02.16 }
-    { 5407702;;Phys. Inventory Doc. No.;Code20    ;CaptionML=[DEU=Inventurauftrags Nr.;
-                                                              ENU=Phys. Inventory Doc. No.];
-                                                   Description=FN KONSI BEDAV CZ 12.02.16;
-                                                   Editable=No }
     { 99000755;;Overhead Rate      ;Decimal       ;OnValidate=BEGIN
                                                                 IF ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR
                                                                    ("Item Charge No." <> '')
@@ -2709,8 +1786,6 @@
       MachineCenter@1039 : Record 99000758;
       Location@1048 : Record 14;
       Bin@1030 : Record 7354;
-      Item_GT@5079202 : Record 27;
-      VATPostingSetup_GT@5079201 : Record 325;
       ItemCheckAvail@1021 : Codeunit 311;
       ReserveItemJnlLine@1022 : Codeunit 99000835;
       NoSeriesMgt@1023 : Codeunit 396;
@@ -2741,14 +1816,6 @@
       SalesBlockedErr@1011 : TextConst 'DEU=Dieser Artikel kann nicht verkauft werden, da das Kontrollkästchen "Verkauf gesperrt" auf der Artikelkarte ausgewählt ist.;ENU=You cannot sell this item because the Sales Blocked check box is selected on the item card.';
       PurchasingBlockedErr@1013 : TextConst 'DEU=Dieser Artikel kann nicht gekauft werden, da das Kontrollkästchen "Einkauf gesperrt" auf der Artikelkarte ausgewählt ist.;ENU=You cannot purchase this item because the Purchasing Blocked check box is selected on the item card.';
       BlockedErr@1015 : TextConst 'DEU=Dieser Artikel kann nicht gekauft werden, da das Kontrollkästchen "Gesperrt" auf der Artikelkarte ausgewählt ist.;ENU=You cannot purchase this item because the Blocked check box is selected on the item card.';
-      GrossDiscount_G@5079200 : Decimal;
-      Text5079201_G@5079209 : TextConst 'DEU=Identnummerntyp darf nicht Standard sein.;ENU=Ident No Type Default is not allowed.';
-      Text5079203_G@5079208 : TextConst 'DEU=Die Eingabe muss 13 stellig sein.;ENU=Length must be 13.';
-      Text5079204_G@5079207 : TextConst 'DEU=Prüfziffernfehler in EAN.;ENU=Wrong EAN.';
-      Text5079205_G@5079206 : TextConst 'DEU=Einstandspreis ist nicht abänderbar.;ENU=Can''t change Unit Cost.';
-      Text5079206_G@5079205 : TextConst 'DEU=Es wurde bereits eine IDNR eingegeben.\Bitte verwenden Sie eine neue Zeile, falls Sie einen anderen Artikel erfassen möchten.;ENU=An Identno. has already been entered. Please use another line, if you want to enter another Item.';
-      Text5079207_G@5079204 : TextConst 'DEU=Artikel %1 ist Saison %2 zugeordnet.;ENU=Item %1 is related to Season %2.';
-      Text5079208_G@5079203 : TextConst 'DEU=Bruttorabatt kann nicht größer als %1 sein.;ENU=Gross Reduce must not be larger than %1.';
 
     [External]
     PROCEDURE EmptyLine@5() : Boolean;
@@ -2928,15 +1995,8 @@
     LOCAL PROCEDURE GetUnitAmount@6(CalledByFieldNo@1000 : Integer);
     VAR
       UnitCostValue@1001 : Decimal;
-      KeyDataCalcMgt_LC@5079200 : Codeunit 5232655;
       IsHandled@1002 : Boolean;
     BEGIN
-      // Fashion...
-      IF ("Serial No." <> '') OR ("Lot No." <> '') THEN BEGIN
-        UnitCost := "Unit Cost";
-        EXIT;
-      END;
-      // ...Fashion
       RetrieveCosts;
       IF ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR
          ("Item Charge No." <> '')
@@ -2955,37 +2015,18 @@
 
       CASE "Entry Type" OF
         "Entry Type"::Purchase:
-          BEGIN                                                          // Fashion
-            SalesPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo); // Fashion
-            PurchPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo);
-          END;                                                           // Fashion
+          PurchPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo);
         "Entry Type"::Sale:
           SalesPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo);
         "Entry Type"::"Positive Adjmt.":
-          BEGIN                                                          // Fashion
-            // Fashion beterna SFI 11.06.18 ...
-            KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(Rec,CalledByFieldNo,UnitCost);
-            UnitCostValue := UnitCost;
-            // ... Fashion beterna SFI 11.06.18
-
-            "Unit Amount" :=
-              ROUND(
+          "Unit Amount" :=
+            ROUND(
               ((UnitCostValue - "Overhead Rate") * "Qty. per Unit of Measure") / (1 + "Indirect Cost %" / 100),
-                GLSetup."Unit-Amount Rounding Precision");
-
-            SalesPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo); // Fashion
-          END;                                                           // Fashion
+              GLSetup."Unit-Amount Rounding Precision");
         "Entry Type"::"Negative Adjmt.":
-          BEGIN                                                          // Fashion
-            "Unit Amount" := UnitCostValue * "Qty. per Unit of Measure";
-            SalesPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo);  // Fashion
-          END;                                                            // Fashion
+          "Unit Amount" := UnitCostValue * "Qty. per Unit of Measure";
         "Entry Type"::Transfer:
-          BEGIN                                                           // Fashion
-            "Unit Amount" := 0;
-
-            SalesPriceCalcMgt.FindItemJnlLinePrice(Rec,CalledByFieldNo);  // Fashion
-          END;                                                            // Fashion
+          "Unit Amount" := 0;
       END;
       OnAfterGetUnitAmount(Rec);
     END;
@@ -3017,10 +2058,7 @@
     [External]
     PROCEDURE OpenItemTrackingLines@6500(IsReclass@1000 : Boolean);
     BEGIN
-      //BEDAV DAN 07.10.16 Auskommentierung wg. Standard Identnummern
-      //IF NOT ReservationIsDisabled_FN THEN BEGIN  // Fashion
-        ReserveItemJnlLine.CallItemTracking(Rec,IsReclass);
-      //END;  // Fashion
+      ReserveItemJnlLine.CallItemTracking(Rec,IsReclass);
     END;
 
     LOCAL PROCEDURE PickDimension@48(TableArray@1005 : ARRAY [10] OF Integer;CodeArray@1004 : ARRAY [10] OF Code[20];InheritFromDimSetID@1003 : Integer;InheritFromTableNo@1002 : Integer);
@@ -3048,33 +2086,30 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateCodeArray@55(VAR CodeArray@1003 : ARRAY [10] OF Code[20];No1@1002 : Code[20];No2@1001 : Code[20];No3@1000 : Code[20];No4@5079200 : Code[20]);
+    LOCAL PROCEDURE CreateCodeArray@55(VAR CodeArray@1003 : ARRAY [10] OF Code[20];No1@1002 : Code[20];No2@1001 : Code[20];No3@1000 : Code[20]);
     BEGIN
       CLEAR(CodeArray);
       CodeArray[1] := No1;
       CodeArray[2] := No2;
       CodeArray[3] := No3;
-      CodeArray[4] := No4;  //BEDAV CLI 24.08.16
     END;
 
-    LOCAL PROCEDURE CreateTableArray@56(VAR TableID@1001 : ARRAY [10] OF Integer;Type1@1000 : Integer;Type2@1002 : Integer;Type3@1007 : Integer;Type4@5079201 : Integer);
+    LOCAL PROCEDURE CreateTableArray@56(VAR TableID@1001 : ARRAY [10] OF Integer;Type1@1000 : Integer;Type2@1002 : Integer;Type3@1007 : Integer);
     BEGIN
       CLEAR(TableID);
       TableID[1] := Type1;
       TableID[2] := Type2;
       TableID[3] := Type3;
-      TableID[4] := Type4; //BEDAV CLI 24.08.16
     END;
 
     [External]
-    PROCEDURE CreateDim@13(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1007 : Integer;No3@1006 : Code[20];Type4@5079201 : Integer;No4@5079200 : Code[20]);
+    PROCEDURE CreateDim@13(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1007 : Integer;No3@1006 : Code[20]);
     VAR
       TableID@1004 : ARRAY [10] OF Integer;
       No@1005 : ARRAY [10] OF Code[20];
     BEGIN
-      // BEDAV CLI 24.08.16 zwei zusaätzliche Parameter eingefügt Type4 und No4
-      CreateTableArray(TableID,Type1,Type2,Type3,Type4);  //BEDAV CLI 24.08.16 Type4 added
-      CreateCodeArray(No,No1,No2,No3,No4);  //BEDAV CLI 24.08.16 No4 added
+      CreateTableArray(TableID,Type1,Type2,Type3);
+      CreateCodeArray(No,No1,No2,No3);
       OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
       PickDimension(TableID,No,0,0);
     END;
@@ -3167,8 +2202,8 @@
         IF ProdOrderLine.GET(ProdOrderLine.Status::Released,"Order No.","Order Line No.") THEN
           InheritFromDimSetID := ProdOrderLine."Dimension Set ID";
 
-      CreateTableArray(TableID,DATABASE::"Work Center",DATABASE::"Salesperson/Purchaser",DATABASE::Location,0);  // BEDAV CLI 24.08.16 DATABASE::Location added
-      CreateCodeArray(No,"Work Center No.","Salespers./Purch. Code","Location Code",'');  // BEDAV CLI 24.08.16 "Location Code" added
+      CreateTableArray(TableID,DATABASE::"Work Center",DATABASE::"Salesperson/Purchaser",0);
+      CreateCodeArray(No,"Work Center No.","Salespers./Purch. Code",'');
       OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
       PickDimension(TableID,No,InheritFromDimSetID,DATABASE::Item);
     END;
@@ -3767,8 +2802,6 @@
     END;
 
     LOCAL PROCEDURE CheckPlanningAssignment@34();
-    VAR
-      ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
     BEGIN
       IF ("Quantity (Base)" <> 0) AND ("Item No." <> '') AND ("Posting Date" <> 0D) AND
          ("Entry Type" IN ["Entry Type"::"Negative Adjmt.","Entry Type"::"Positive Adjmt.","Entry Type"::Transfer])
@@ -3776,9 +2809,7 @@
         IF ("Entry Type" = "Entry Type"::Transfer) AND ("Location Code" = "New Location Code") THEN
           EXIT;
 
-        IF NOT ItemJournalLineFunctions_LC.ReservationIsDisabled_FN THEN BEGIN  // Fashion
-          ReserveItemJnlLine.AssignForPlanning(Rec);
-        END;  // Fashion
+        ReserveItemJnlLine.AssignForPlanning(Rec);
       END;
     END;
 
@@ -4082,7 +3113,14 @@
 
     [External]
     PROCEDURE DisplayErrorIfItemIsBlocked@83(Item@1000 : Record 27);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeDisplayErrorIfItemIsBlocked(Item,Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF Item.Blocked THEN
         ERROR(BlockedErr);
 
@@ -4299,6 +3337,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeDisplayErrorIfItemIsBlocked@115(VAR Item@1000 : Record 27;VAR ItemJournalLine@1001 : Record 83;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetUnitAmount@107(VAR ItemJournalLine@1000 : Record 83;CalledByFieldNo@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
@@ -4403,38 +3446,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Item No.,Variant Code
-      Fashion Bonus, IC, KONSI, WHS
-
-      BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe für Umlagerung befüllen
-      BEPOS LL 150629 New Fields 5053250..5053254
-      BEDAV TK 06.07.2015 Behandlung Geschäftbuchungsgruppe
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV SF 22.02.16 Zentrale EAN FKT.
-      BEDAV SF 10.03.16 new fields 5232680..5232681 LiefDiff
-      BEDAV CZ 14.03.16 Konsignationskennzeichen
-      BEDAV CLI 24.08.16 Fashion-Anpassungen Dimensionen
-      BEDAV DAN 07.10.16 Aufruf Tracking Line unabhängig von Fashion-Einrichtung
-      BEDAV BL 23.12.2016 Item Get in CopyFromSalesLine korrigiert (#828)
-      24.01.17 ### ohne Kommentierung ###
-      BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-      BEDAV SF 03.02.17 Gesperrt für Einkauf nur für Typ Einkauf prüfen
-      BEDAV TJ 08.02.17 new field 5232682 / Anp. Fkt. CopyFromSalesLine,CopyFromPurchLine
-      BEDAV TJ 13.02.18 Anp. Fkt. CopyFromSalesHeader,CopyFromPurchHeader
-      beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-      beterna SFI 08.06.18 #1118 EP Ermittlung
-      beterna BL 30.07.2018 : #1031 CalcGrossSalesPrices_FN nur bei gefüllter Artikelnummer
-      beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
-      beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Code angepasst
-      beterna SKe 09.04.2019 Feld 5407701 "Cr. Phys. Invt. for Con. Item" gelöscht, Anp. CopyFromPurchLine() KONSI-Code (EPIC #12679)
-      beterna KWE 05.08.2019 - Fkt. "InitFields_FN", "GetVariant_FN", "GetEANValues_FN", "GetSalesBonus_FN",
-                               "GetEAN_FN", "ReservationIsDisabled_FN", "ShowNewDimensions_FN", "CalcGrossSalesPrices_FN",
-                               "CreateNewDim_FN" in COD5079407 ausgelagert
-                             - CopyFromSalesHeader(), CopyFromSalesLine(), CopyFromPurchLine(), CopyFromPurchHeader(): FN-Code in COD5407850 ausgelagert
-    }
     END.
   }
 }

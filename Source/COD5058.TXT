@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -82,7 +82,13 @@
       Cont@1003 : Record 5050;
       ContBusRel@1004 : Record 5054;
       NoSeriesMgt@1002 : Codeunit 396;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeInsertNewContact(BankAcc,LocalCall,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT LocalCall THEN BEGIN
         RMSetup.GET;
         RMSetup.TESTFIELD("Bus. Rel. Code for Bank Accs.");
@@ -132,6 +138,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFieldsFromBankAccToCont@8(VAR Contact@1000 : Record 5050;BankAccount@1001 : Record 270);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertNewContact@5(VAR BankAccount@1000 : Record 270;LocalCall@1001 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

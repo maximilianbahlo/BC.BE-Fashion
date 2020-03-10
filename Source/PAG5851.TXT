@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -366,7 +366,15 @@
     END;
 
     LOCAL PROCEDURE IsShowRec@3(SalesShptLine2@1000 : Record 111) : Boolean;
+    VAR
+      IsHandled@1001 : Boolean;
+      ReturnValue@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeIsShowRec(Rec,SalesShptLine2,ReturnValue,IsHandled);
+      IF IsHandled THEN
+        EXIT(ReturnValue);
+
       WITH SalesShptLine2 DO BEGIN
         QtyNotReturned := 0;
         IF RevQtyFilter AND (Type = Type::" ") THEN
@@ -428,6 +436,11 @@
     BEGIN
       IF NOT IsFirstDocLine THEN
         DocumentNoHideValue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIsShowRec@7(VAR SalesShipmentLine@1000 : Record 111;VAR SalesShipmentLine2@1001 : Record 111;VAR ReturnValue@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

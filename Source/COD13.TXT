@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04,OPP365.14.00;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -105,7 +105,6 @@
       SkippedLineMsg@1092 : TextConst 'DEU=Mindestens eine Zeile wurde nicht gebucht, weil der Betrag null ist.;ENU=One or more lines has not been posted because the amount is zero.';
       ConfirmPostingAfterCurrentPeriodQst@1079 : TextConst 'DEU=Das Buchungsdatum mindestens einer Buch.-Blattzeile liegt nach dem aktuellen Kalenderdatum. Möchten Sie fortfahren?;ENU=The posting date of one or more journal lines is after the current calendar date. Do you want to continue?';
       SuppressCommit@1031 : Boolean;
-      OPPExtTaxTools@5157804 : Codeunit 5157886;
 
     LOCAL PROCEDURE Code@7(VAR GenJnlLine@1000 : Record 81);
     VAR
@@ -304,11 +303,6 @@
       CurrentBalanceReverse := 0;
       CurrencyBalance := 0;
 
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF GenJnlBatch."OPP Do not force Doc. Balance" THEN
-        GenJnlTemplate."Force Doc. Balance" := FALSE;
-      // gbedv EA -------------------------------------------------- END
-
       WITH GenJnlLine DO BEGIN
         FINDSET(TRUE,FALSE);
         LastCurrencyCode := "Currency Code";
@@ -337,10 +331,7 @@
           END;
           GetGenJnlLineParameters(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
 
-          // gbedv EA -------------------------------------------------- BEGIN
-          // IF Amount <> 0 THEN BEGIN
-          IF (Amount <> 0) OR ("Amount (LCY)" <> 0) THEN BEGIN
-          // gbedv EA -------------------------------------------------- END
+          IF Amount <> 0 THEN BEGIN
             IF LastFAAddCurrExchRate <> "FA Add.-Currency Factor" THEN
               CheckAddExchRateBalance(GenJnlLine);
             IF (CurrentBalance = 0) AND (CurrentICPartner = '') THEN BEGIN
@@ -680,10 +671,8 @@
             GenJnlLine2."Reason Code" := "Reason Code";
             GenJnlLine2.Correction := Correction;
             GenJnlLine2."Recurring Method" := "Recurring Method";
-            IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor] THEN BEGIN
-              GenJnlLine2."Bill-to/Pay-to No." := "Bill-to/Pay-to No.";
-              GenJnlLine2."Ship-to/Order Address Code" := "Ship-to/Order Address Code";
-            END;
+            IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor] THEN
+              CopyGenJnlLineBalancingData(GenJnlLine2,AllocateGenJnlLine);
             OnPostAllocationsOnBeforeCopyFromGenJnlAlloc(GenJnlLine2,AllocateGenJnlLine,Reversing);
             REPEAT
               GenJnlLine2.CopyFromGenJnlAllocation(GenJnlAlloc);
@@ -691,6 +680,7 @@
               GenJnlLine2."Shortcut Dimension 2 Code" := GenJnlAlloc."Shortcut Dimension 2 Code";
               GenJnlLine2."Dimension Set ID" := GenJnlAlloc."Dimension Set ID";
               GenJnlLine2."Allow Zero-Amount Posting" := TRUE;
+              OnPostAllocationsOnBeforePrepareGenJnlLineAddCurr(GenJnlLine2,AllocateGenJnlLine);
               PrepareGenJnlLineAddCurr(GenJnlLine2);
               IF NOT Reversing THEN BEGIN
                 OnPostAllocationsOnBeforePostNotReversingLine(GenJnlLine2,GenJnlPostLine);
@@ -928,18 +918,12 @@
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Gen. Posting Type" = GenJnlLine6."Gen. Posting Type"::Sale)
       THEN
-        // gbedv TAX -------------------------------------------------- BEGIN
-        IF NOT OPPExtTaxTools.IsShiftPostingTypeSalesPurch(GenJnlLine6,TRUE) THEN
-        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Gen. Posting Type");
       IF (AccountType = AccountType::Customer) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Purchase) OR
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Sale)
       THEN
-        // gbedv TAX -------------------------------------------------- BEGIN
-        IF NOT OPPExtTaxTools.IsShiftPostingTypeSalesPurch(GenJnlLine6,FALSE) THEN
-        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Bal. Gen. Posting Type");
     END;
 
@@ -1521,6 +1505,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnPostAllocationsOnBeforePrepareGenJnlLineAddCurr@74(VAR GenJournalLine@1000 : Record 81;AllocateGenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostReversingLinesOnBeforeGenJnlPostLine@69(VAR GenJournalLine@1000 : Record 81;VAR GenJnlPostLine@1001 : Codeunit 12);
     BEGIN
     END;
@@ -1536,16 +1525,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   16.07.10   Extended Application
-      PMT  01.11.08   OPplus Payment
-      -----------------------------------------------------
-    }
     END.
   }
 }

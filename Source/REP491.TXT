@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
                                   IF PurchLine.FINDFIRST THEN BEGIN
                                     PurchLine.SETRANGE("Quantity Invoiced");
                                     PurchLine.SETFILTER("Outstanding Quantity",'<>0');
+                                    OnAfterSetPurchLineFilters(PurchLine);
                                     IF NOT PurchLine.FINDFIRST THEN BEGIN
                                       PurchLine.SETRANGE("Outstanding Quantity");
                                       PurchLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
@@ -94,6 +95,11 @@
       PurchCommentLine@1003 : Record 43;
       ArchiveManagement@1007 : Codeunit 5063;
       Window@1005 : Dialog;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetPurchLineFilters@3(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeletePurchaseHeader@1(VAR PurchaseHeader@1000 : Record 38);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -59,6 +59,22 @@
       END;
 
       OnAfterReopen(TransHeader);
+    END;
+
+    PROCEDURE UpdateExternalDocNoForReleasedOrder@16(TransHeader@1000 : Record 5740);
+    VAR
+      WhseRqst@1001 : Record 5765;
+    BEGIN
+      WITH TransHeader DO BEGIN
+        IF WhseRqst.GET(WhseRqst.Type::Inbound,"Transfer-to Code",DATABASE::"Transfer Line",1,"No.") THEN BEGIN
+          WhseRqst."External Document No." := "External Document No.";
+          WhseRqst.MODIFY;
+        END;
+        IF WhseRqst.GET(WhseRqst.Type::Outbound,"Transfer-from Code",DATABASE::"Transfer Line",0,"No.") THEN BEGIN
+          WhseRqst."External Document No." := "External Document No.";
+          WhseRqst.MODIFY;
+        END;
+      END;
     END;
 
     [External]

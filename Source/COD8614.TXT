@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -540,7 +540,8 @@
                   IF ConfigPackageRecord.FINDSET THEN
                     REPEAT
                       ConfigPackageData.GET(
-                        ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",ConfigPackageRecord."No.",1);
+                        ConfigPackageRecord."Package Code",ConfigPackageRecord."Table ID",
+                        ConfigPackageRecord."No.",GetPrimaryKeyFieldNumber(TableID));
                       ConfigPackageMgt.UpdateDefaultDimValues(ConfigPackageRecord,COPYSTR(ConfigPackageData.Value,1,20));
                     UNTIL ConfigPackageRecord.NEXT = 0;
                 END;
@@ -931,7 +932,7 @@
         END;
       END ELSE
         IF ConfigMgt.IsDefaultDimTable(RecRef.NUMBER) THEN BEGIN // Default Dimensions
-          FieldRef := RecRef.FIELD(1);
+          FieldRef := RecRef.FIELD(GetPrimaryKeyFieldNumber(RecRef.NUMBER));
           DefaultDim.SETRANGE("Table ID",RecRef.NUMBER);
           MasterNo := FORMAT(FieldRef.VALUE);
           DefaultDim.SETRANGE("No.",MasterNo);
@@ -998,6 +999,18 @@
     BEGIN
       DocumentElement := PackageXML.DocumentElement;
       EXIT(COPYSTR(GetAttribute(GetElementName(ConfigPackage.FIELDNAME(Code)),DocumentElement),1,MAXSTRLEN(ConfigPackage.Code)));
+    END;
+
+    LOCAL PROCEDURE GetPrimaryKeyFieldNumber@42(TableID@1000 : Integer) : Integer;
+    VAR
+      RecRef@1001 : RecordRef;
+      KeyRef@1002 : KeyRef;
+      FieldRef@1003 : FieldRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(1);
+      EXIT(FieldRef.NUMBER);
     END;
 
     LOCAL PROCEDURE InitializeMediaTempFolder@30();

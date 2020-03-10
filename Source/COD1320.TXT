@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       SalesLine.SETFILTER(Type,'<>%1',SalesLine.Type::" ");
       SalesLine.SETFILTER("No.",'<>%1','');
       SalesLine.SETRANGE(Quantity,0);
+      OnAfterSetSalesLineFilters(SalesLine,SalesHeader);
 
       IF NOT SalesLine.ISEMPTY THEN
         ERROR(LinesMissingQuantityErr);
@@ -42,9 +43,20 @@
       PurchaseLine.SETFILTER(Type,'<>%1',PurchaseLine.Type::" ");
       PurchaseLine.SETFILTER("No.",'<>%1','');
       PurchaseLine.SETRANGE(Quantity,0);
+      OnAfterSetPurchaseLineFilters(PurchaseLine,PurchaseHeader);
 
       IF NOT PurchaseLine.ISEMPTY THEN
         ERROR(LinesMissingQuantityErr);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesLineFilters@1(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetPurchaseLineFilters@2(VAR PurchaseLine@1000 : Record 39;PurchaseHeader@1001 : Record 38);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
                                   TempProdOrderLine.SETRANGE("Item No.","Item No.");
                                   TempProdOrderLine.SETRANGE("Variant Code","Variant Code");
                                   TempProdOrderLine.SETRANGE("Location Code","Location Code");
-                                  TempProdOrderLine.SETFILTER("Due Date",'..%1',"Due Date");
+                                  TempProdOrderLine.SETRANGE("Due Date","Due Date");
                                   CalcProdOrderLineFields(TempProdOrderLine);
                                   CompItem."Scheduled Receipt (Qty.)" :=
                                     CompItem."Scheduled Receipt (Qty.)" +
@@ -166,7 +166,7 @@
                                   TempProdOrderComp.SETRANGE("Item No.","Item No.");
                                   TempProdOrderComp.SETRANGE("Variant Code","Variant Code");
                                   TempProdOrderComp.SETRANGE("Location Code","Location Code");
-                                  TempProdOrderComp.SETFILTER("Due Date",'..%1',"Due Date");
+                                  TempProdOrderComp.SETRANGE("Due Date","Due Date");
                                   CalcProdOrderCompFields(TempProdOrderComp);
                                   CompItem."Scheduled Need (Qty.)" :=
                                     CompItem."Scheduled Need (Qty.)" +

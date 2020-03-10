@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -779,7 +779,6 @@
       ItemCrossReference@1006 : Record 5717;
       Currency@1007 : Record 4;
       Precision@1008 : Decimal;
-      Precision2@1009 : Decimal;
       DimensionSetIDArr@1003 : ARRAY [10] OF Integer;
     BEGIN
       WITH ICInboxSalesLine DO BEGIN
@@ -828,19 +827,14 @@
         SalesLine."Currency Code" := SalesHeader."Currency Code";
         SalesLine.Description := Description;
         IF (SalesLine.Type <> SalesLine.Type::" ") AND (Quantity <> 0) THEN BEGIN
-          IF Currency.GET(SalesHeader."Currency Code") THEN BEGIN
-            Precision := Currency."Unit-Amount Rounding Precision";
-            Precision2 := Currency."Amount Rounding Precision";
-          END ELSE BEGIN
+          IF Currency.GET(SalesHeader."Currency Code") THEN
+            Precision := Currency."Unit-Amount Rounding Precision"
+          ELSE BEGIN
             GLSetup.GET;
             IF GLSetup."Unit-Amount Rounding Precision" <> 0 THEN
               Precision := GLSetup."Unit-Amount Rounding Precision"
             ELSE
               Precision := 0.01;
-            IF GLSetup."Amount Rounding Precision" <> 0 THEN
-              Precision2 := GLSetup."Amount Rounding Precision"
-            ELSE
-              Precision2 := 0.01;
           END;
           SalesLine.VALIDATE(Quantity,Quantity);
           SalesLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
@@ -850,12 +844,8 @@
             SalesLine.VALIDATE("Unit Price","Unit Price");
           SalesLine.VALIDATE("Line Discount Amount","Line Discount Amount");
           SalesLine."Amount Including VAT" := "Amount Including VAT";
-          SalesLine."VAT Base Amount" := ROUND("Amount Including VAT" / (1 + (SalesLine."VAT %" / 100)),Precision2);
-          IF SalesHeader."Prices Including VAT" THEN
-            SalesLine."Line Amount" := "Amount Including VAT"
-          ELSE
-            SalesLine."Line Amount" := ROUND("Amount Including VAT" / (1 + (SalesLine."VAT %" / 100)),Precision2);
           SalesLine."Line Discount %" := "Line Discount %";
+          SalesLine.UpdateAmounts;
           SalesLine.VALIDATE("Requested Delivery Date","Requested Delivery Date");
           SalesLine.VALIDATE("Promised Delivery Date","Promised Delivery Date");
           UpdateSalesLineICPartnerReference(SalesLine,SalesHeader,ICInboxSalesLine);
@@ -863,7 +853,7 @@
         SalesLine."Shortcut Dimension 1 Code" := '';
         SalesLine."Shortcut Dimension 2 Code" := '';
         SalesLine.INSERT(TRUE);
-        SalesLine.VALIDATE(Quantity);
+        SalesLine.VALIDATE("Qty. to Assemble to Order");
 
         DimMgt.SetICDocDimFilters(
           ICDocDim,DATABASE::"IC Inbox Sales Line","IC Transaction No.","IC Partner Code","Transaction Source","Line No.");
@@ -2725,7 +2715,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterICOutBoxSalesLineInsert@81(VAR SalesLine@1000 : Record 37;ICOutboxSalesLine@1001 : Record 427);
+    LOCAL PROCEDURE OnAfterICOutBoxSalesLineInsert@81(VAR SalesLine@1000 : Record 37;VAR ICOutboxSalesLine@1001 : Record 427);
     BEGIN
     END;
 

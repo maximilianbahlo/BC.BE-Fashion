@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -184,15 +184,21 @@
     END;
 
     LOCAL PROCEDURE CheckOrderLine@59(PhysInvtOrderHeader@1000 : Record 5875;PhysInvtOrderLine@1001 : Record 5876;VAR Item@1002 : Record 27);
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH PhysInvtOrderLine DO BEGIN
         CheckLine;
         Item.GET("Item No.");
         Item.TESTFIELD(Blocked,FALSE);
-        IF PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-             "Item No.","Variant Code","Location Code","Bin Code",ErrorText,PhysInvtOrderLine2) > 1
-        THEN
-          ERROR(ErrorText);
+
+        IsHandled := FALSE;
+        OnBeforeGetSamePhysInvtOrderLine(PhysInvtOrderLine,PhysInvtOrderHeader,IsHandled);
+        IF NOT IsHandled THEN
+          IF PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+               "Item No.","Variant Code","Location Code","Bin Code",ErrorText,PhysInvtOrderLine2) > 1
+          THEN
+            ERROR(ErrorText);
       END;
     END;
 
@@ -360,6 +366,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterOnRun@8(VAR PhysInvtOrderHeader@1000 : Record 5875);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSamePhysInvtOrderLine@9(VAR PhysInvtOrderLine@1000 : Record 5876;PhysInvtOrderHeader@1001 : Record 5875;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

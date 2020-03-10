@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -410,6 +410,8 @@
       ELSE
         WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
       WhseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
+      OnCalcQtyOutstandingPickOnAfterSetFilters(WhseActivityLine,SourceType,SourceSubType,SourceID,SourceRefNo,SourceProdOrderLine);
+
       WhseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
 
       // For not yet committed warehouse activity lines
@@ -426,6 +428,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcQtyRcvdNotAvailable@4(VAR PostedWhseReceiptLine@1000 : Record 7319;LocationCode@1003 : Code[10];ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];VAR QtyRcvdNotAvailable@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcQtyOutstandingPickOnAfterSetFilters@7(VAR WarehouseActivityLine@1000 : Record 5767;SourceType@1005 : Integer;SourceSubType@1004 : Option;SourceID@1003 : Code[20];SourceRefNo@1002 : Integer;SourceProdOrderLine@1001 : Integer);
     BEGIN
     END;
 

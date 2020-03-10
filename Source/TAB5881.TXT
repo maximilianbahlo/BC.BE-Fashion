@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.07.19;
-    Time=11:34:47;
-    Version List=NAVW114.00,FN14.00;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -77,54 +77,6 @@
     { 111 ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
                                                    CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
-    { 5079201;;Total Qty. Recorded ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Phys. Invt. Record Line".Quantity WHERE (Order No.=FIELD(Order No.),
-                                                                                                             Recording No.=FIELD(Recording No.)));
-                                                   CaptionML=[DEU=Gesamtmenge erfasst;
-                                                              ENU=Total Qty. Recorded];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079202;;Import From File    ;Boolean       ;CaptionML=[DEU=Aus Dateieinlesung;
-                                                              ENU=Import From File];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079203;;Shelf/Bin No.       ;Code10        ;CaptionML=[DEU=Regalnr.;
-                                                              ENU=Shelf/Bin No.];
-                                                   Description=FN }
-    { 5079204;;File Name           ;Text50        ;CaptionML=[DEU=Dateiname;
-                                                              ENU=File Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Has Error];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079206;;Error Text          ;Text250       ;CaptionML=DEU=Fehlertext;
-                                                   Description=FN }
-    { 5079207;;Inventory Zone      ;Code10        ;CaptionML=[DEU=Fach;
-                                                              ENU=Inventory Zone];
-                                                   Description=FN }
-    { 5079208;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN }
-    { 5079209;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN }
-    { 5079210;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN }
-    { 5079211;;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
-                                                              ENU=Source Line No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079212;;Source Subline No.  ;Integer       ;CaptionML=[DEU=Herkunftsunterzeilennr.;
-                                                              ENU=Source Subline No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
   }
   KEYS
   {
@@ -137,20 +89,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 keine Änderungen
-      beterna CLI 24.05.19 Upgrade BC140RTM
-      beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD5138719 "Pstd. Phys. Invt. Rec. Hdr Fc." ausgelagert:
-                                                      - FindFirstAllowedRec_FN
-                                                      - FindNextAllowedRec_FN
-                                                      - ErrorIfUserIsNotWhseEmployee_FN
-                                                      - OnBeforeErrorIfUserIsNotWhseEmployee_FN
-    }
     END.
   }
 }

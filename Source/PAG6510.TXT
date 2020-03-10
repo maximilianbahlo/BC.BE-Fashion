@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -2101,6 +2101,9 @@
         IF TestTempSpecificationExists THEN
           ERROR('');
         INSERT;
+
+        OnAssignSerialNoBatchOnAfterInsert(Rec);
+
         TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
         TempItemTrackLineInsert.INSERT;
         IF i = QtyToCreate THEN
@@ -2136,6 +2139,9 @@
       "Entry No." := NextEntryNo;
       TestTempSpecificationExists;
       INSERT;
+
+      OnAssignLotNoOnAfterInsert(Rec);
+
       TempItemTrackLineInsert.TRANSFERFIELDS(Rec);
       TempItemTrackLineInsert.INSERT;
       ItemTrackingDataCollection.UpdateTrackingDataSetWithChange(
@@ -2684,6 +2690,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSynchronizeLinkedSources@72(FormRunMode@1002 : ',Reclass,Combined Ship/Rcpt,Drop Shipment,Transfer';CurrentSourceType@1003 : Integer;CurrentSourceRowID@1001 : Text[250];SecondSourceRowID@1000 : Text[250]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignLotNoOnAfterInsert@85(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAssignSerialNoBatchOnAfterInsert@87(VAR TrackingSpecification@1000 : Record 336);
     BEGIN
     END;
 
