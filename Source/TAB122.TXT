@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04;
+    Version List=NAVW114.04,NAVDACH14.04,OPP365.14.00,INS;
   }
   PROPERTIES
   {
@@ -392,6 +392,35 @@
                                                               ENU=Id] }
     { 11000;  ;Registration No.    ;Text20        ;CaptionML=[DEU=Steuernummer;
                                                               ENU=Registration No.] }
+    { 5157882;;OPP Invoice Entrance Date;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
+    { 5157894;;OPP Payment Bank Code;Code20       ;TableRelation="Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Pay-to Vendor No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkonto Zahlung;
+                                                              ENU=Payment Bank Code];
+                                                   Description=PMT }
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
+                                                                                                                Account No.=FIELD(Pay-to Vendor No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
+    { 5483208;;OPP Installment Template;Code10    ;TableRelation="OPP Installment Template".Type WHERE (Code=FIELD(OPP Installment Template),
+                                                                                                        Type=FIELD(OPP Installment Template Type));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
+                                                              ENU=Installment Template];
+                                                   Description=INS }
+    { 5483209;;OPP Installment Template Type;Option;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsvorlagenart;
+                                                              ENU=Installment Template Type];
+                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
+                                                                    ENU=General,Customer,Vendor];
+                                                   OptionString=General,Customer,Vendor;
+                                                   Description=INS }
   }
   KEYS
   {
@@ -518,6 +547,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Granules
+                      - New Fields added
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

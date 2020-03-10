@@ -1,0 +1,85 @@
+﻿OBJECT Report 5157814 OPP Register Pmt. Imp. Interf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Importschnittstelle registrieren;
+               ENU=Register Pmt. Import Interface];
+    ApplicationArea=#All;
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+    UsageCategory=Administration;
+  }
+  DATASET
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table5157810;
+               OnPreDataItem=BEGIN
+                               CheckCompanies;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(TRUE);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                MESSAGE(Text001);
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Zlg. Importschnittstelle registrieren;
+                 ENU=Register Pmt. Import Interface];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@5157802 : TextConst 'DEU=Registrierung komplett.;ENU=Registration completed.';
+
+    LOCAL PROCEDURE CheckCompanies@5157803();
+    VAR
+      Companies@5157802 : Record 2000000006;
+      RegPmtInterface@5157803 : Record 5158000;
+    BEGIN
+      IF RegPmtInterface.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT Companies.GET(RegPmtInterface."Is in Company") THEN
+            RegPmtInterface.DELETE;
+        UNTIL RegPmtInterface.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

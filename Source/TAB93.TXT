@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,OPP365.14.00,INS;
   }
   PROPERTIES
   {
@@ -249,6 +249,11 @@
                                                               ENU=Description] }
     { 21  ;   ;View All Accounts on Lookup;Boolean;CaptionML=[DEU=Alle Konten in Lookup anzeigen;
                                                               ENU=View All Accounts on Lookup] }
+    { 5483207;;OPP Installment Account;Code20     ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungskonto;
+                                                              ENU=Installment Account];
+                                                   Description=INS }
   }
   KEYS
   {
@@ -384,6 +389,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  01.11.08   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

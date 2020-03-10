@@ -1,0 +1,174 @@
+﻿OBJECT Codeunit 5157856 OPP Ext. G/L Application Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,5157852,OnAfterGetReservedGLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetReservedGLEntry@5157832(VAR GenJnlLine@5157802 : Record 81;ReversedGLEntry@5157803 : Record 17);
+    BEGIN
+      GenJnlLine."OPP ID Applied-Entry" := ReversedGLEntry."Entry No.";
+    END;
+
+    [EventSubscriber(Codeunit,5157852,OnFindOldGLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFindOldGLEntry@5157803(VAR OldGlEntry@5157802 : Record 17;VAR Handled@5157803 : Boolean;GenJnlLine@5157804 : Record 81);
+    BEGIN
+      IF GenJnlLine."OPP ID Applied-Entry" = 0 THEN
+        EXIT;
+      Handled := TRUE;
+      OldGlEntry.SETRANGE("Entry No.",GenJnlLine."OPP ID Applied-Entry");
+      OldGlEntry.FINDFIRST;
+    END;
+
+    [EventSubscriber(Codeunit,5157852,OnTestApplication,"",Skip,Skip)]
+    LOCAL PROCEDURE OnTestApplication@5157804(GLEntry@5157802 : Record 17);
+    VAR
+      PmtImpSetup@5157803 : Record 5157802;
+      GenJnlLine2@5157804 : Record 81;
+      AlreadyAppliedErr@5157805 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3 Beleg %4 %5.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3 Document %4 %5.';
+      AppLineDetail2@5157806 : Record 5157804;
+      AlreadyApplied2Err@5157807 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF PmtImpSetup.GET THEN;
+      IF PmtImpSetup."Allow Multiple Payment" THEN
+        EXIT;
+
+      // apply through OPplus
+      GenJnlLine2.RESET;
+      GenJnlLine2.SETCURRENTKEY("OPP ID Applied-Entry");
+      GenJnlLine2.SETRANGE("OPP ID Applied-Entry",GLEntry."Entry No.");
+      GenJnlLine2.SETRANGE("OPP Applied Account Type",GenJnlLine2."Account Type"::"G/L Account");
+      IF GenJnlLine2.FINDFIRST THEN
+        ERROR(
+          AlreadyAppliedErr,
+          GenJnlLine2."Journal Template Name",
+          GenJnlLine2."Journal Batch Name",
+          GenJnlLine2."Line No.",
+          GenJnlLine2."Document Type",
+          GenJnlLine2."Document No.");
+
+      AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+      AppLineDetail2.SETRANGE("ID Applied-Entry",GLEntry."Entry No.");
+      AppLineDetail2.SETRANGE("Account Type",AppLineDetail2."Account Type"::"G/L Account");
+      IF AppLineDetail2.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          GenJnlLine2.RESET;
+          IF GenJnlLine2.GET(
+              AppLineDetail2."Journal Template Name",
+              AppLineDetail2."Journal Batch Name",
+              AppLineDetail2."Line No.")
+          THEN
+            ERROR(
+              AlreadyAppliedErr,
+              GenJnlLine2."Journal Template Name",
+              GenJnlLine2."Journal Batch Name",
+              GenJnlLine2."Line No.",
+              GenJnlLine2."Document Type",
+              GenJnlLine2."Document No.")
+          ELSE
+            ERROR(
+              AlreadyApplied2Err,
+              AppLineDetail2."Journal Template Name",
+              AppLineDetail2."Journal Batch Name",
+              AppLineDetail2."Line No.");
+
+        UNTIL AppLineDetail2.NEXT = 0;
+    END;
+
+    [EventSubscriber(Codeunit,5157852,OnSetTestFilter,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSetTestFilter@5157805(VAR GenJnlLine2@5157802 : Record 81);
+    BEGIN
+      GenJnlLine2.SETRANGE("OPP ID Applied-Entry",0);
+    END;
+
+    [EventSubscriber(Codeunit,5157855,OnAfterGetApplicationMethod_InGLPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetApplicationMethod_InGLPmtImp@5157854(GenJnlLine6@5157802 : Record 81;GenJnlTemplate@5157803 : Record 80;VAR IsStandardApp@5157804 : Boolean);
+    VAR
+      OPPAccountSetting@5157805 : Record 5157832;
+    BEGIN
+      CASE GenJnlLine6."OPP Applied Account Type" OF
+        GenJnlLine6."OPP Applied Account Type"::Customer:
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine6."OPP Applied Account Type"::Vendor:
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine6."OPP Applied Account Type"::"G/L Account":
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::"G/L Account",GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+      END;
+
+      IsStandardApp := (OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::Standard) OR
+        ((GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Standard) AND NOT
+         (OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::Extended));
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnCheckIsFinished,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCheckIsFinished@5157806(GenJnlLine@5157802 : Record 81;VAR IsFinished@5157803 : Boolean);
+    BEGIN
+      IF GenJnlLine."OPP Applies-to Doc. No." <> '' THEN
+        IsFinished := TRUE;
+      IF GenJnlLine."OPP Applies-to ID" <> '' THEN
+        IsFinished := TRUE;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Applies-to Doc. No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateOPPAppliestoDoc@5157822(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec."OPP Applies-to Doc. No." <> xRec."OPP Applies-to Doc. No." THEN BEGIN
+        Rec."OPP Posting Pmt.  Disc. Amt." := 0;
+        Rec."OPP Posting Pmt. Disc. %" := 0;
+        Rec."OPP ID Applied-Entry" := 0;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157855,OnProcessExtAppGLAcc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessExtApp@5157875(VAR GenJnlLine6@5157802 : Record 81;AppLineDetails@5157803 : Record 5157804);
+    BEGIN
+      GenJnlLine6."OPP ID Applied-Entry" := AppLineDetails."ID Applied-Entry";
+      GenJnlLine6."Applies-to Doc. Type" := AppLineDetails."Applies-to Doc. Type";
+      GenJnlLine6."OPP Applies-to Doc. No." := AppLineDetails."Applies-to Doc. No.";
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

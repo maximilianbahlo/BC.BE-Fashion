@@ -1,0 +1,382 @@
+﻿OBJECT Codeunit 5157865 OPP Views and Lists Send Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,VL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SetupRead@5157803 : Boolean;
+      VALSetup@5157802 : Record 5157863;
+      BalAckSendMsg@5157806 : TextConst 'DEU=Die Saldenbestätigung/-en wurde/-n erfolgreich verarbeitet.;ENU=The Balance Acknowledgement/-s is/are processed successfully.';
+      SendBalAckAutoQst@5157805 : TextConst 'DEU=Möchten Sie die Saldenbestätigungen gem. Einrichtung automatisch versenden?;ENU=Do you want to send the Balance Acknowledgments automatically?';
+      SetupBalAckShipErr@5157804 : TextConst 'DEU=Sie müssen in der Postenanzeige und Druck Einrichtung mindestens eine Seite für den Versand einrichten.;ENU=You have to set up at least one page for shipping in the views and list setup.';
+      OPPVLSetupInfo@5157807 : Codeunit 5157864;
+      OPPLicInfo@5157808 : Codeunit 5158000;
+
+    PROCEDURE ReadSetup@5157810();
+    BEGIN
+      IF SetupRead THEN
+        EXIT;
+      IF VALSetup.GET THEN
+        SetupRead := TRUE;
+    END;
+
+    PROCEDURE SendBalAckMail@5157816(ReportID@5157802 : Integer;AccNo@5157803 : Code[20];AllBalAcks@5157804 : Boolean;Filter@5157805 : Text);
+    BEGIN
+      ReadSetup;
+
+      IF (NOT VALSetup."Print Bal. Ack. Page 1 Ship.") AND (NOT VALSetup."Print Bal. Ack. Page 2 Ship.") AND (NOT VALSetup."Print Bal. Ack. Page 3 Ship.") THEN
+        ERROR(SetupBalAckShipErr);
+      IF AllBalAcks THEN BEGIN
+        IF CONFIRM(SendBalAckAutoQst) THEN
+          SendRecords(TRUE,ReportID,AccNo,Filter);
+      END ELSE
+        SendRecords(FALSE,ReportID,AccNo,'');
+
+      MESSAGE(BalAckSendMsg);
+    END;
+
+    PROCEDURE SendRecords@5157835(Automatic@5157802 : Boolean;RepID@5157803 : Integer;AccNo@5157806 : Code[20];Filter@5157804 : Text);
+    VAR
+      DocumentSendingProfile@5157805 : Record 60;
+      Customer@5157807 : Record 18;
+      Vendor@5157808 : Record 23;
+    BEGIN
+      DocumentSendingProfile.SetGlobalReportUsage(RepID);
+      IF RepID = OPPVLSetupInfo.WhatAreBalAckReports(0) THEN BEGIN
+        VALSetup.TESTFIELD("Rem. Terms Code Bal. Ack.Cust.");
+        IF NOT Automatic THEN BEGIN
+          IF DocumentSendingProfile.LookupProfile(AccNo,TRUE,TRUE) THEN
+            SendProfile(DocumentSendingProfile,Automatic,TRUE,AccNo,RepID);
+        END ELSE BEGIN
+          Customer.SETFILTER("No.",Filter);
+          Customer.SETFILTER("OPP Bal. Ack. Shipping Type",'<>0');
+          IF Customer.FINDSET THEN BEGIN
+            REPEAT
+              IF Customer."OPP Bal. Ack. Shipping Type" = Customer."OPP Bal. Ack. Shipping Type"::Email THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,2)
+              ELSE IF Customer."OPP Bal. Ack. Shipping Type" = Customer."OPP Bal. Ack. Shipping Type"::Letter THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,1);
+              FillDocSendingProf(DocumentSendingProfile,RepID);
+              SendProfile(DocumentSendingProfile,Automatic,TRUE,Customer."No.",RepID);
+            UNTIL Customer.NEXT = 0;
+          END;
+        END;
+      END ELSE IF RepID = OPPVLSetupInfo.WhatAreBalAckReports(1) THEN BEGIN
+        VALSetup.TESTFIELD("Rem. Terms Code Bal. Ack.Vend.");
+        IF NOT Automatic THEN BEGIN
+          IF DocumentSendingProfile.LookUpProfileVendor(AccNo,TRUE,TRUE) THEN
+            SendProfile(DocumentSendingProfile,Automatic,FALSE,AccNo,RepID);
+        END ELSE BEGIN
+          Vendor.SETFILTER("No.",Filter);
+          Vendor.SETFILTER("OPP Bal. Ack. Shipping Type",'<>0');
+          IF Vendor.FINDSET THEN BEGIN
+            REPEAT
+              IF Vendor."OPP Bal. Ack. Shipping Type" = Vendor."OPP Bal. Ack. Shipping Type"::Email THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,2)
+              ELSE IF Vendor."OPP Bal. Ack. Shipping Type" = Vendor."OPP Bal. Ack. Shipping Type"::Letter THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,1);
+              FillDocSendingProf(DocumentSendingProfile,RepID);
+              SendProfile(DocumentSendingProfile,Automatic,FALSE,Vendor."No.",RepID);
+            UNTIL Vendor.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SendProfile@5157836(VAR DocumentSendingProfile@5157804 : Record 60;Automatic@5157803 : Boolean;IsCustomer@5157806 : Boolean;AccNo@5157807 : Code[20];RepID@5157808 : Integer);
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157805 : Record 23;
+      DocTxt@5157809 : TextConst 'DEU=Saldenbestätigung %1 vom %2;ENU=Bal. Ack. %1 from %2';
+      DocName@5157810 : Text;
+    BEGIN
+      ReadSetup;
+      DocumentSendingProfile.SetGlobalAutomatic(Automatic);
+      IF FORMAT(VALSetup."Date Form. App. Date Bal. Ack.") <> '' THEN
+        DocName := STRSUBSTNO(DocTxt,AccNo,CALCDATE(VALSetup."Date Form. App. Date Bal. Ack.",WORKDATE))
+      ELSE
+        DocName := STRSUBSTNO(DocTxt,AccNo,WORKDATE);
+
+      IF IsCustomer THEN BEGIN
+        Customer.SETRANGE("No.",AccNo);
+        Customer.GET(AccNo);
+        DocumentSendingProfile.SendOPplusDocument(RepID,Customer,AccNo,AccNo,DocName,Customer.FIELDNO("No."),Customer.FIELDNO("No."),1);
+      END ELSE BEGIN
+        Vendor.SETRANGE("No.",AccNo);
+        Vendor.GET(AccNo);
+        DocumentSendingProfile.SendOPplusDocument(RepID,Vendor,AccNo,AccNo,DocName,Vendor.FIELDNO("No."),Vendor.FIELDNO("No."),2);
+      END;
+    END;
+
+    PROCEDURE FillDocSendingProf@5157930(VAR DocumentSendingProfile@5157802 : Record 60;BalAckReport@5157804 : Integer);
+    VAR
+      CustomTxt@5157803 : TextConst 'DEU=Benutzerdefiniert;ENU=Custom';
+    BEGIN
+      DocumentSendingProfile.Code := CustomTxt;
+      DocumentSendingProfile.Description := CustomTxt;
+      DocumentSendingProfile."E-Mail Attachment" := DocumentSendingProfile."E-Mail Attachment"::PDF;
+      DocumentSendingProfile.Disk := DocumentSendingProfile.Disk::No;
+      DocumentSendingProfile."Electronic Document" := DocumentSendingProfile."Electronic Document"::No;
+      DocumentSendingProfile.Default := TRUE;
+      DocumentSendingProfile."Send To" := DocumentSendingProfile."Send To"::Email;
+      DocumentSendingProfile.Usage := BalAckReport;
+      DocumentSendingProfile."One Related Party Selected" := TRUE;
+    END;
+
+    PROCEDURE SetSpecValDocSendingProf@5157931(VAR DocumentSendingProfile@5157802 : Record 60;SendingOption@5157804 : Integer);
+    BEGIN
+      // SendingOption = 1 = Printer
+      // SendingOption = 2 = Mail
+      IF SendingOption = 1 THEN BEGIN
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::"Yes (Use Default Settings)";
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::No;
+      END ELSE IF SendingOption = 2 THEN BEGIN
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::"Yes (Use Default Settings)";
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::No;
+      END;
+    END;
+
+    PROCEDURE CalculateBalAckBodyText@5157804(VAR OrigMailBodyText@5157814 : Text;VAR OrigEmailItem@5157815 : Record 9500;VAR EmailItem@5157816 : Record 9500);
+    VAR
+      ReminderText@5157813 : Record 294;
+      ViewsAndListsSetup@5157807 : Record 5157863;
+      Customer@5157808 : Record 18;
+      Vendor@5157809 : Record 23;
+      Contact@5157819 : Record 5050;
+      OPPTriggerMgt@5157818 : Codeunit 5158001;
+      IsENULang@5157820 : Boolean;
+      CR@5157812 : Char;
+      LF@5157811 : Char;
+      CustCode@5157802 : Code[20];
+      VendCode@5157803 : Code[20];
+      Balance@5157804 : Decimal;
+      BalanceLCY@5157823 : Decimal;
+      BalanceAtDate@5157824 : Decimal;
+      BalanceAtDateLCY@5157825 : Decimal;
+      Name@5157805 : Text;
+      Address@5157806 : Text;
+      Address2@5157810 : Text;
+      PostCode@5157817 : Text;
+      City@5157821 : Text;
+      Country@5157822 : Text;
+      AppointedDate@5157826 : Date;
+      RecID@5157827 : RecordID;
+    BEGIN
+      CR := 13;
+      LF := 10;
+      ViewsAndListsSetup.GET;
+
+      IsENULang := FALSE;
+      AppointedDate := CALCDATE(ViewsAndListsSetup."Date Form. App. Date Bal. Ack.",WORKDATE);
+      OPPLicInfo.GetRecID(RecID);
+      IF OrigEmailItem."OPP Report Usage" = OPPVLSetupInfo.WhatAreBalAckReports(0) THEN BEGIN
+        OPPTriggerMgt.GetCustVendFromRecordID(RecID,CustCode,VendCode,TRUE);
+        ReminderText.SETRANGE("Reminder Terms Code",ViewsAndListsSetup."Rem. Terms Code Bal. Ack.Cust.");
+        Customer.GET(CustCode);
+        IF Customer."OPP Bal. Ack. Shipping Address" = '' THEN BEGIN
+          IF NOT (Customer."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Customer."OPP Bal. Ack. Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+        Customer.CALCFIELDS(Balance,"Balance (LCY)");
+        Balance := Customer.Balance;
+        BalanceLCY := Customer."Balance (LCY)";
+        Customer.SETFILTER("Date Filter",'..%1',AppointedDate);
+        Customer.CALCFIELDS(Balance,"Balance (LCY)");
+        BalanceAtDate := Customer.Balance;
+        BalanceAtDateLCY := Customer."Balance (LCY)";
+        Name := Customer.Name;
+        Address := Customer.Address;
+        Address2 := Customer."Address 2";
+        PostCode := Customer."Post Code";
+        City := Customer.City;
+        Country := Customer."Country/Region Code";
+      END ELSE IF OrigEmailItem."OPP Report Usage" = OPPVLSetupInfo.WhatAreBalAckReports(1) THEN BEGIN
+        OPPTriggerMgt.GetCustVendFromRecordID(RecID,CustCode,VendCode,FALSE);
+        ReminderText.SETRANGE("Reminder Terms Code",ViewsAndListsSetup."Rem. Terms Code Bal. Ack.Vend.");
+        Vendor.GET(VendCode);
+        IF Vendor."OPP Bal. Ack. Shipping Address" = '' THEN BEGIN
+          IF NOT (Vendor."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Vendor."OPP Bal. Ack. Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+        Vendor.CALCFIELDS(Balance,"Balance (LCY)");
+        Balance := Vendor.Balance;
+        BalanceLCY := Vendor."Balance (LCY)";
+        Vendor.SETFILTER("Date Filter",'..%1',AppointedDate);
+        Vendor.CALCFIELDS(Balance,"Balance (LCY)");
+        BalanceAtDate := Vendor.Balance;
+        BalanceAtDateLCY := Vendor."Balance (LCY)";
+        Name := Vendor.Name;
+        Address := Vendor.Address;
+        Address2 := Vendor."Address 2";
+        PostCode := Vendor."Post Code";
+        City := Vendor.City;
+        Country := Vendor."Country/Region Code";
+      END;
+      IF IsENULang THEN
+        ReminderText.SETRANGE("Reminder Level",2)
+      ELSE
+        ReminderText.SETRANGE("Reminder Level",1);
+
+      ReminderText.SETRANGE(Position,ReminderText.Position::Beginning);
+      IF (NOT ReminderText.FINDFIRST) AND IsENULang  THEN
+        ReminderText.SETRANGE("Reminder Level",1);
+      IF ReminderText.FINDSET THEN BEGIN
+        REPEAT
+          OrigMailBodyText := OrigMailBodyText +
+            STRSUBSTNO(ReminderText.Text,FORMAT(Balance),                              // 1 = Balance
+                        Name,                                                          // 2 = Name
+                        Address,                                                       // 3 = Address
+                        Address2,                                                      // 4 = Address 2
+                        PostCode,                                                      // 5 = Post Code
+                        City,                                                          // 6 = City
+                        Country,                                                       // 7 = Country / Region Code
+                        FORMAT(BalanceAtDateLCY),                                      // 8 = Balance LCY
+                        FORMAT(BalanceAtDate),                                         // 9 = Balance at Date
+                        FORMAT(BalanceAtDateLCY),                                      // 10 = Balance at Date LCY
+                        FORMAT(AppointedDate)) +                                       // 11 = Appointed Date
+            FORMAT(CR) + FORMAT(LF);
+        UNTIL ReminderText.NEXT = 0;
+        EmailItem.SetBodyText(OrigMailBodyText);
+      END;
+    END;
+
+    PROCEDURE CreateBalAckPDFFile@5157807(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      TierMgt@5157802 : Codeunit 419;
+      RecRef@5157811 : RecordRef;
+      AccountFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Saldenbestätigung %1;ENU=Bal. Ack. %1';
+      CustBalanceAcknowledgement@5157803 : Report 5157870;
+      VendBalanceAcknowledgement@5157804 : Report 5157871;
+      Customer@5157805 : Record 18;
+      Vendor@5157807 : Record 23;
+      AccNo@5157808 : Code[20];
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      IF RecRef.FIELDEXIST(1) THEN BEGIN
+        AccountFieldRef := RecRef.FIELD(1);
+        AccNo := AccountFieldRef.VALUE;
+      END;
+
+      IF ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(0) THEN BEGIN
+        Customer.SETRANGE("No.",AccNo);
+        Customer.GET(AccNo);
+        //ReportUsage := GlobalReportUsage + 5;
+        CLEAR(CustBalanceAcknowledgement);
+        CustBalanceAcknowledgement.PreSetValues;
+        CustBalanceAcknowledgement.SETTABLEVIEW(Customer);
+        CustBalanceAcknowledgement.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        CustBalanceAcknowledgement.SAVEASPDF(PDFFileName);
+      END ELSE IF ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(1) THEN BEGIN
+        Vendor.SETRANGE("No.",AccNo);
+        Vendor.GET(AccNo);
+        //ReportUsage := GlobalReportUsage + 5;
+        CLEAR(VendBalanceAcknowledgement);
+        VendBalanceAcknowledgement.PreSetValues;
+        VendBalanceAcknowledgement.SETTABLEVIEW(Vendor);
+        VendBalanceAcknowledgement.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        VendBalanceAcknowledgement.SAVEASPDF(PDFFileName);
+      END;
+
+      COMMIT;
+      DocumentText := STRSUBSTNO(DocTxt,AccNo);
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157803();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE OnOpenOPplusPage@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterGetCustEMail,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetCustEMail@5157805(Customer@5157802 : Record 18;ReportUsage@5157803 : Integer;VAR CustEmailAddress@5157804 : Text[250];VAR Handled@5157805 : Boolean);
+    VAR
+      Contact@5157807 : Record 5050;
+      OPPLicInfo@5157806 : Codeunit 5158000;
+    BEGIN
+      IF Handled THEN
+        EXIT;
+      IF OPPLicInfo.IsVaL AND (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(0)) THEN BEGIN
+        Handled := TRUE;
+        IF Customer."OPP Bal. Ack. Shipping Address" <> '' THEN BEGIN
+          IF Contact.GET(Customer."OPP Bal. Ack. Shipping Address") THEN
+            IF Contact."E-Mail" <> '' THEN
+              CustEmailAddress := Contact."E-Mail";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterGetVendEMail,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetVendEMail@5157806(Vendor@5157802 : Record 23;ReportUsage@5157803 : Integer;VAR VendMailAddress@5157804 : Text[250];VAR Handled@5157805 : Boolean);
+    VAR
+      Contact@5157807 : Record 5050;
+      OPPLicInfo@5157806 : Codeunit 5158000;
+    BEGIN
+      IF Handled THEN
+        EXIT;
+      IF OPPLicInfo.IsVaL AND (ReportUsage = OPPVLSetupInfo.WhatAreBalAckReports(1)) THEN BEGIN
+        Handled := TRUE;
+        IF Vendor."OPP Bal. Ack. Shipping Address" <> '' THEN BEGIN
+          IF Contact.GET(Vendor."OPP Bal. Ack. Shipping Address") THEN
+            IF Contact."E-Mail" <> '' THEN
+              VendMailAddress := Contact."E-Mail";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,9520,OnBeforeSentViaSMTP,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeSentViaSMTP@5157808(VAR TempEmailItem@5157802 : TEMPORARY Record 9500);
+    VAR
+      EmailItem@5157807 : Record 9500;
+      OPPLicInfo@5157806 : Codeunit 5158000;
+      OPPVLSetupInfo@5157805 : Codeunit 5157864;
+      DocumentMailing@5157804 : Codeunit 260;
+      BodyText@5157803 : Text;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT;
+      IF TempEmailItem."OPP Report Usage" = 0 THEN
+        EXIT;
+
+      IF (TempEmailItem."OPP Report Usage" IN [OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1)]) THEN BEGIN
+        BodyText := TempEmailItem.GetBodyText;
+        CASE TempEmailItem."OPP Report Usage" OF
+          OPPVLSetupInfo.WhatAreBalAckReports(0),OPPVLSetupInfo.WhatAreBalAckReports(1): DocumentMailing.CalculateBalAckBodyText(BodyText,TempEmailItem,EmailItem);
+        END;
+        TempEmailItem.SetBodyText(BodyText);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

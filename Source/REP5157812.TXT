@@ -1,0 +1,648 @@
+﻿OBJECT Report 5157812 OPP Pmt. Import via CREMUL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Import via CREMUL;
+               ENU=Pmt. Import via CREMUL];
+    ApplicationArea=#All;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CLEARALL;
+                  PmtImportInterface.PreparePmtImport;
+                  IF InitReport('',TRUE) <> '' THEN
+                    ProcessFile;
+                END;
+
+    OnPostReport=BEGIN
+                   IF ServerFilename <> '' THEN
+                     FinishReport;
+                 END;
+
+    UseRequestPage=No;
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Zlg. Import via CREMUL;
+                 ENU=Pmt. Import via CREMUL];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5157807 : TextConst 'DEU=%1 kann nicht geöffnet werden.;ENU=%1 could not be opened.';
+      Text002@5157854 : TextConst 'DEU=Importiere Bankbelege...\\;ENU=Importing Bankstatement...\\';
+      Text003@5157853 : TextConst 'DEU=Dateiname        #1##################\;ENU=Filename    #1##################\';
+      Text004@5157852 : TextConst 'DEU=Schnittstelle    #2##################\\;ENU=Interface   #2##################\\';
+      Text005@5157851 : TextConst 'DEU=Datensatz\;ENU=Records\';
+      Text006@5157850 : TextConst 'DEU="  gelesen   #3##################";ENU="  read      #3##################"';
+      PmtImportLine@5157849 : Record 5157809;
+      PmtImportRegister@5157847 : Record 5157808;
+      PmtImportInterface@5157842 : Record 5157810;
+      GLSetup@5157846 : Record 98;
+      CompanyBuffer@5157821 : TEMPORARY Record 5157998;
+      TempBlob@5157815 : TEMPORARY Record 99008535;
+      FileMgt@5157805 : Codeunit 419;
+      OPPPmtImpTools@5157808 : Codeunit 5157802;
+      OPPImportTools@5157803 : Codeunit 5157833;
+      OPPTriggerMgt@5157806 : Codeunit 5158001;
+      UserInterface@5157812 : Boolean;
+      Process@5157818 : Boolean;
+      AnsiConvert@5157823 : Boolean;
+      Transaction@5157855 : Boolean;
+      ImportNo@5157817 : Code[20];
+      xAccount@5157816 : Code[30];
+      xBankID@5157836 : Code[250];
+      xCurrency@5157824 : Code[10];
+      xPostingDate@5157831 : Date;
+      xValueDate@5157830 : Date;
+      xAmount@5157825 : Decimal;
+      Window@5157819 : Dialog;
+      LineNo@5157820 : Integer;
+      StmtLineNo@5157814 : Integer;
+      InterfacesInserted@5157811 : Integer;
+      CompanyCounter@5157822 : Integer;
+      ReasonIndex@5157856 : Integer;
+      PortCode@5157804 : Text[30];
+      ServerFilename@5157802 : Text[1024];
+      ImportFileName@5157813 : Text[1024];
+      OrdererName@5157829 : Text[250];
+      OrdererBank@5157828 : Text[250];
+      OrdererAccount@5157860 : Text[250];
+      OrdererAddress@5157861 : Text[250];
+      APOSTROPHE@5157857 : Text[1];
+      Text100@5157810 : TextConst 'DEU=CREMUL importieren;ENU=Import CREMUL';
+      Text101@5157809 : TextConst 'DEU=TXT-Dateien (*.txt)|*.txt|Alle Dateien (*.*)|*.*;ENU=TXT Files (*.txt)|*.txt|All Files (*.*)|*.*';
+      CREMULTxt@5157826 : TextConst 'DEU=CREMUL;ENU=CREMUL';
+      ExtTxt@5157827 : TextConst 'DEU=*.txt;ENU=*.txt';
+      Text5000@5157858 : TextConst 'DEU=Keine %1-Datei.;ENU=No %1 file.';
+      axReason@5157859 : ARRAY [20] OF Text[1024];
+
+    PROCEDURE InitReport@5157804(FileName@5157804 : Text[1024];Verbose@5157803 : Boolean) : Text[255];
+    BEGIN
+      UserInterface := GUIALLOWED AND Verbose;
+      PortCode := CREMULTxt;
+
+      ServerFilename := OPPTriggerMgt.BLOBImportGateway(TempBlob,FileName,Text100,Text101,ExtTxt,TRUE,0);
+      IF FileName <> '' THEN
+        ImportFileName := FileMgt.GetFileName(FileName)
+      ELSE
+      ImportFileName := FileMgt.GetFileName(ServerFilename);
+
+      IF NOT TempBlob.Blob.HASVALUE THEN
+        ERROR(Text000,ImportFileName);
+
+      IF UserInterface THEN BEGIN
+        Window.OPEN(Text002 + Text003 + Text004 + Text005 + Text006);
+        Window.UPDATE(1,ImportFileName);
+        Window.UPDATE(2,PortCode);
+      END;
+
+      // specific
+      GLSetup.GET;
+      APOSTROPHE[1] := 39;
+
+      EXIT(ImportFileName);
+    END;
+
+    PROCEDURE FinishReport@5157802() : Integer;
+    BEGIN
+      IF UserInterface THEN
+        Window.CLOSE;
+
+      CompanyBuffer.RESET;
+      IF NOT CompanyBuffer.FINDFIRST THEN BEGIN
+        CompanyBuffer.Text1 := COMPANYNAME;
+        CompanyBuffer.INSERT;
+      END;
+
+      CompanyBuffer.FINDSET;
+      REPEAT
+        PmtImportRegister.CHANGECOMPANY(CompanyBuffer.Text1);
+        PmtImportRegister.RESET;
+        PmtImportRegister.SETRANGE("Port Code",PortCode);
+        PmtImportRegister.MODIFYALL("In Progress",FALSE);
+      UNTIL CompanyBuffer.NEXT = 0;
+
+      IF (InterfacesInserted > 0) AND UserInterface THEN
+        OPPPmtImpTools.AskSetupNewInterfaces(InterfacesInserted,0);
+
+      EXIT(InterfacesInserted);
+    END;
+
+    PROCEDURE ProcessFile@5157807();
+    VAR
+      Stream@5157802 : InStream;
+      Max@5157803 : Integer;
+      Pos@5157804 : Integer;
+      Buffer@5157805 : Text[512];
+      TempStr@5157806 : Text;
+      Line@5157807 : Text;
+    BEGIN
+      Max := MAXSTRLEN(Buffer);
+      TempBlob.Blob.CREATEINSTREAM(Stream);
+
+      WHILE NOT Stream.EOS DO BEGIN
+        Stream.READTEXT(Buffer,Max);
+        TempStr += Buffer;
+        Pos := STRPOS(TempStr,APOSTROPHE);
+        WHILE Pos > 0 DO BEGIN
+          Line := COPYSTR(TempStr,1,Pos);
+          TempStr := COPYSTR(TempStr,Pos + 1);
+          Pos := STRPOS(TempStr,APOSTROPHE);
+          ProcessLine(Line);
+        END;
+      END;
+
+      IF Process AND Transaction THEN
+        FinishBankDocument;
+
+      CLEAR(Stream);
+    END;
+
+    LOCAL PROCEDURE ProcessLine@5157806(Line@5157802 : Text);
+    VAR
+      ProcCode@5157805 : Text[30];
+      Ccy@5157804 : Text[30];
+      Segment@5157803 : Text[30];
+    BEGIN
+      LineNo += 1;
+      IF UserInterface THEN
+        Window.UPDATE(3,LineNo);
+
+      Segment := COPYSTR(Line,1,4);
+
+      IF Segment = 'BGM+' THEN BEGIN
+        IF STRPOS(Line,'CREMUL') < 1 THEN
+          ERROR(Text5000,CREMULTxt);
+      END;
+      // to remember
+      IF Segment = 'LIN+' THEN
+        EXIT;
+
+      IF Segment = 'DTM+' THEN BEGIN
+        GetDate(Line,ProcCode);
+        EXIT;
+      END;
+
+      IF Segment = 'FII+' THEN BEGIN
+        GetAccount(Line,ProcCode);
+        IF ProcCode IN ['AS','BF'] THEN BEGIN
+          IF Transaction THEN
+            FinishBankDocument;
+          IF xCurrency = '' THEN
+            xCurrency := GLSetup."LCY Code";
+          IF OPPImportTools.InsertPmtImportInterface(PmtImportInterface,TRUE,xAccount,xBankID,xCurrency,0,PortCode) THEN
+            InterfacesInserted += 1;
+          Process := PmtImportInterface."Import to Company" <> '';
+          IF Process THEN BEGIN
+            AnsiConvert := PmtImportInterface."Convert ANSI To ASCII";
+            CompanyBuffer.SETRANGE(Text1,PmtImportInterface."Import to Company");
+            IF NOT CompanyBuffer.FINDFIRST THEN BEGIN
+              CompanyCounter += 1;
+              CompanyBuffer.Number := CompanyCounter;
+              CompanyBuffer.Text1 := PmtImportInterface."Import to Company";
+              CompanyBuffer.INSERT;
+            END;
+
+            ImportNo := OPPImportTools.InsertPmtImportRegister(PmtImportInterface,ImportFileName,PortCode);
+          END;
+        END;
+        EXIT;
+      END;
+
+      IF Process THEN BEGIN
+        IF Segment = 'SEQ+' THEN BEGIN
+          IF Transaction THEN
+            FinishBankDocument;
+          CLEAR(xAmount);
+          CLEAR(axReason);
+          CLEAR(ReasonIndex);
+          OPPImportTools.InsertPmtImportLine(PmtImportLine,PmtImportInterface,ImportNo,0D,StmtLineNo,'');
+          PmtImportLine."Posting Date" := xPostingDate;
+          PmtImportLine."Value Date" := xValueDate;
+          PmtImportLine.MODIFY;
+          Transaction := TRUE;
+        END;
+
+        IF Segment = 'RFF+' THEN
+          GetReference(Line,ProcCode);
+
+        IF Segment = 'MOA+' THEN BEGIN
+          IF xAmount = 0 THEN BEGIN
+            xAmount := GetAmount(Line,ProcCode,Ccy);
+            IF ProcCode = '9' THEN BEGIN
+              PmtImportLine.Amount := xAmount;
+              IF Ccy <> GLSetup."LCY Code" THEN
+                PmtImportLine."Currency-ID" := Ccy;
+            END;
+          END;
+        END;
+
+        IF Segment = 'PRC+' THEN;
+
+        IF Segment = 'FTX+' THEN
+          GetReason(Line,ProcCode);
+      END;
+    END;
+
+    LOCAL PROCEDURE FinishBankDocument@5157810();
+    VAR
+      i@5157802 : Integer;
+      MaxLen@5157804 : Integer;
+      FieldIndex@5157803 : Integer;
+    BEGIN
+      IF AnsiConvert THEN BEGIN
+        OrdererName := OPPPmtImpTools.Ansi2Ascii(OrdererName);
+        OrdererAddress := OPPPmtImpTools.Ansi2Ascii(OrdererAddress);
+        FOR i := 1 TO ReasonIndex DO
+          axReason[i] := OPPPmtImpTools.Ansi2Ascii(axReason[i]);
+      END;
+
+      WITH PmtImportLine DO BEGIN
+        MaxLen := MAXSTRLEN(Orderer);
+        Orderer := COPYSTR(OrdererName,1,MaxLen);
+        IF STRLEN(OrdererName) > MaxLen THEN
+          "Orderer 2" := COPYSTR(OrdererName,MaxLen + 1,MAXSTRLEN("Orderer 2"))
+        ELSE IF OrdererAddress <> '' THEN
+          "Orderer 2" := COPYSTR(OrdererAddress,1,MAXSTRLEN("Orderer 2"));
+
+        "Bank Orderer" := COPYSTR(OrdererBank,1,MAXSTRLEN("Bank Orderer"));
+        "Account Orderer" := COPYSTR(OrdererAccount,1,MAXSTRLEN("Account Orderer"));
+
+        MaxLen := MAXSTRLEN("Reason Row 1");
+        FieldIndex := 0;
+        FOR i := 1 TO ReasonIndex DO BEGIN
+          FieldIndex += 1;
+          FillReasonField(axReason[i],FieldIndex,MaxLen);
+        END;
+        MODIFY;
+      END;
+
+      Transaction := FALSE;
+    END;
+
+    LOCAL PROCEDURE GetAccount@5157813(TextVar@5157802 : Text[1024];VAR SubCode@5157803 : Text[10]);
+    VAR
+      Pos@5157804 : Integer;
+      Content@5157805 : Text[1024];
+      Currency@5157806 : Record 4;
+    BEGIN
+      TextVar := COPYSTR(TextVar,5,STRLEN(TextVar)-5);
+
+      TextVar := DELCHR(TextVar,'=','|');
+
+      Pos := STRPOS(TextVar,'?+');
+      WHILE Pos > 0 DO BEGIN
+        TextVar := COPYSTR(TextVar,1,Pos-1) + '|' + COPYSTR(TextVar,Pos + 2);
+        Pos := STRPOS(TextVar,'?+');
+      END;
+
+      Pos := STRPOS(TextVar,'+');
+      SubCode := COPYSTR(TextVar,1,Pos-1);
+      Content := COPYSTR(TextVar,Pos + 1,STRLEN(TextVar)-Pos);
+
+      // Orderer Bank Account
+      IF SubCode = 'OR' THEN BEGIN
+        CLEAR(OrdererName);
+        CLEAR(OrdererAddress);
+        CLEAR(OrdererBank);
+        CLEAR(OrdererAccount);
+
+        Pos := STRPOS(Content,'+');
+        // Account No and Bank Branch No
+        IF Pos > 1 THEN BEGIN
+          OrdererAccount := COPYSTR(Content,1,Pos-1);
+          OrdererBank := COPYSTR(Content,Pos + 1,STRLEN(Content)-Pos);
+        END ELSE BEGIN
+          // Only Bank Branch No
+          IF Pos = 1 THEN
+            OrdererBank := Content
+          // Only Account No
+          ELSE
+            OrdererAccount := Content;
+        END;
+
+        OrdererBank := DELCHR(OrdererBank,'<',':');
+        Pos := STRPOS(OrdererBank,':');
+        IF Pos > 0 THEN
+          OrdererBank := COPYSTR(OrdererBank,1,Pos-1);
+
+        // you can use this template to disassamble OrdererBank an demand (like SWIFT/BIC)
+        IF OrdererAccount <> '' THEN BEGIN
+          Pos := STRPOS(OrdererAccount,':');
+          IF Pos > 0 THEN BEGIN
+            OrdererName := COPYSTR(OrdererAccount,Pos + 1,STRLEN(OrdererAccount)-Pos);
+            OrdererAccount := COPYSTR(OrdererAccount,1,Pos-1);
+            Pos := STRPOS(OrdererName,':');
+            IF Pos > 0 THEN BEGIN
+              OrdererAddress := COPYSTR(OrdererName,Pos + 1,STRLEN(OrdererName)-Pos);
+              OrdererName := COPYSTR(OrdererName,1,Pos-1);
+            END;
+          END;
+        END;
+        OrdererName := CONVERTSTR(OrdererName,'|','+');
+        OrdererAddress := CONVERTSTR(OrdererAddress,'|','+');
+      // Beneficiary Bank Account
+      END ELSE IF SubCode IN ['AS','BF'] THEN BEGIN
+        CLEAR(xBankID);
+        CLEAR(xAccount);
+        CLEAR(xCurrency);
+        Pos := STRPOS(Content,'+');
+        IF Pos > 0 THEN BEGIN
+          xBankID := COPYSTR(Content,Pos + 1);
+          IF Pos > 30 THEN
+            Pos := 30;
+          xAccount := COPYSTR(Content,1,Pos-1);
+        END ELSE
+          xAccount := Content;
+
+        // disassamble account
+        Pos := STRPOS(xAccount,':');
+        IF Pos > 0 THEN BEGIN
+          Content := COPYSTR(xAccount,Pos + 1);
+          xAccount := COPYSTR(xAccount,1,Pos-1);
+          WHILE STRPOS(Content, ':') > 0 DO
+            Content := COPYSTR(Content,STRPOS(Content,':') + 1);
+          IF Content <> '' THEN
+            xCurrency := COPYSTR(Content,1,MAXSTRLEN(xCurrency));
+          IF NOT Currency.GET(xCurrency) THEN
+            xCurrency := '';
+        END;
+
+        // if necessary: cut Bank-country abschneiden
+        Pos := STRPOS(xBankID,'+');
+        IF Pos > 0 THEN
+          xBankID := COPYSTR(xBankID,1,Pos-1);
+
+        // Subflelds in Bank-Identification used?
+        Pos := STRPOS(xBankID,':');
+        IF Pos > 0 THEN BEGIN
+          // only bank-branch-code available
+          IF COPYSTR(xBankID,1,3) = ':::' THEN BEGIN
+            xBankID := COPYSTR(xBankID,4);
+            Pos := STRPOS(xBankID,':');
+            IF Pos > 0 THEN
+              xBankID := COPYSTR(xBankID,1,Pos-1);
+          END ELSE BEGIN
+            Content := xBankID;
+            Pos := STRPOS(xBankID,':');
+            IF Pos > 0 THEN BEGIN
+              xBankID := COPYSTR(xBankID,1,Pos-1);
+
+              Pos := STRPOS(Content,':');
+              // no BIC: try "Bank-Branch-Code"
+              IF COPYSTR(Content,Pos,6) <> ':25:5:' THEN BEGIN
+                // three Subfields before
+                Pos := STRPOS(Content,':');
+                Content := COPYSTR(Content,Pos + 1);
+                Pos := STRPOS(Content,':');
+                Content := COPYSTR(Content,Pos + 1);
+                Pos := STRPOS(Content,':');
+                Content := COPYSTR(Content,Pos + 1);
+                // if necessary; remove rest
+                Pos := STRPOS(Content,':');
+                IF Pos > 0 THEN
+                  Content := COPYSTR(Content,1,Pos-1);
+                IF Content <> '' THEN
+                  xBankID := Content;
+              END;
+            END;
+          END;
+
+        END;
+
+      // Sending bank not used
+      END ELSE IF SubCode = 'MS' THEN BEGIN
+        // Pos := STRPOS(Content,'+');
+        // Account := COPYSTR(Content,1,Pos-1);
+        // Bank := COPYSTR(Content,Pos+1,STRLEN(Content)-Pos);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAmount@5157811(TextVar@5157802 : Text[30];VAR SubCode@5157803 : Text[10];VAR Ccy@5157804 : Text[30]) TestDecimal : Decimal;
+    VAR
+      Pos@5157805 : Integer;
+      Content@5157806 : Text[30];
+    BEGIN
+      TextVar := COPYSTR(TextVar,5,STRLEN(TextVar)-5);
+
+      Pos := STRPOS(TextVar,':');
+      SubCode := COPYSTR(TextVar,1,Pos-1);
+      IF NOT (SubCode IN ['9','128']) THEN
+        EXIT;
+      Content := COPYSTR(TextVar,Pos + 1,STRLEN(TextVar)-Pos);
+      Pos := STRPOS(Content,':');
+      Ccy := COPYSTR(Content,Pos + 1,3);
+      Content := COPYSTR(Content,1,Pos-1);
+      Content := CONVERTSTR(Content,'.',',');
+      EVALUATE(TestDecimal,Content);
+    END;
+
+    LOCAL PROCEDURE GetDate@5157808(TextVar@5157802 : Text[30];SubCode@5157803 : Text[10]) TestDate : Date;
+    VAR
+      Day@5157808 : Integer;
+      Month@5157807 : Integer;
+      Year@5157806 : Integer;
+      Content@5157805 : Text[30];
+      Pos@5157804 : Integer;
+    BEGIN
+      TextVar := COPYSTR(TextVar,5,STRLEN(TextVar)-5);
+
+      Pos := STRPOS(TextVar,':');
+      SubCode := COPYSTR(TextVar,1,Pos-1);
+      Content := COPYSTR(TextVar,Pos + 1,STRLEN(TextVar)-Pos);
+
+      IF EVALUATE(Day,COPYSTR(Content,7,2)) THEN;
+      IF EVALUATE(Month,COPYSTR(Content,5,2)) THEN;
+      IF EVALUATE(Year,COPYSTR(Content,1,4)) THEN;
+      TestDate := DMY2DATE(Day,Month,Year);
+
+      Pos := STRPOS(SubCode,'+');
+      SubCode := COPYSTR(SubCode,Pos + 1,STRLEN(SubCode)-Pos);
+
+      IF SubCode = '202' THEN
+        xPostingDate := TestDate
+      ELSE IF SubCode = '209' THEN
+        xValueDate := TestDate
+      ELSE IF SubCode <> '137' THEN
+        ;
+    END;
+
+    LOCAL PROCEDURE GetReason@5157814(TextVar@5157802 : Text[1024];VAR SubCode@5157803 : Text[10]);
+    VAR
+      Content@5157804 : Text[1024];
+      Pos@5157805 : Integer;
+    BEGIN
+      // "PMD": EDIFACT Standard: max. 5 x max. 70 Zeichen
+      // "ZV2" Assignment of textlines according to V2 i.e. Text per line max 57 digits, the first
+      // two digits are containing the Line-No on C-Document (specific code for Austria)
+      // "VWZ" 40-digit short-purpose, only one 4440er-Line In this case it is possible, that
+      // RFF+PQ or RFF+AEF is available
+
+      TextVar := COPYSTR(TextVar,5,STRLEN(TextVar)-5);
+      SubCode := COPYSTR(TextVar,1,3);
+      Content := COPYSTR(TextVar,7,STRLEN(TextVar)-6);
+
+      Content := DELCHR(Content,'=','@~|');
+
+      // masked colons, replace question-mark and plus, delete doubled blanks
+      Pos := STRPOS(Content,'?:');
+      WHILE Pos > 0 DO BEGIN
+        Content := COPYSTR(Content,1,Pos-1) + '@' + COPYSTR(Content,Pos + 2);
+        Pos := STRPOS(Content,'?:');
+      END;
+
+      Pos := STRPOS(Content,'??');
+      WHILE Pos > 0 DO BEGIN
+        Content := COPYSTR(Content,1,Pos) + '|' + COPYSTR(Content,Pos + 2);
+        Pos := STRPOS(Content,'??');
+      END;
+
+      Pos := STRPOS(Content,'?+');
+      WHILE Pos > 0 DO BEGIN
+        Content := COPYSTR(Content,1,Pos-1) + '~' + COPYSTR(Content,Pos + 2);
+        Pos := STRPOS(Content,'?+');
+      END;
+
+      // 'tabbed' texts will not be useful in forms with proportional fonts
+      Pos := STRPOS(Content,'  ');
+      WHILE Pos > 0 DO BEGIN
+        Content := COPYSTR(Content,1,Pos) + COPYSTR(Content,Pos + 2);
+        Pos := STRPOS(Content,'  ');
+      END;
+
+      IF NOT (SubCode IN ['PMD','VWZ','ZV2']) THEN
+        Pos := STRPOS(Content,':');
+      WHILE Pos > 0 DO BEGIN
+        ReasonIndex += 1;
+        // remove line markers in ZV2 fields
+        IF SubCode = 'ZV2' THEN
+          axReason[ReasonIndex] := COPYSTR(Content,3,Pos-1)
+        ELSE
+          axReason[ReasonIndex] := COPYSTR(Content,1,Pos-1);
+        Content := COPYSTR(Content,Pos + 1,1024);
+        Pos := STRPOS(Content,':');
+      END;
+      // either Pos < 1 or rest of iteration:
+      ReasonIndex += 1;
+      IF SubCode = 'ZV2' THEN
+        axReason[ReasonIndex] := COPYSTR(Content,3,1024)
+      ELSE
+        axReason[ReasonIndex] := Content;
+    END;
+
+    LOCAL PROCEDURE GetReference@5157815(TextVar@5157802 : Text[1024];VAR SubCode@5157803 : Text[10]);
+    VAR
+      Pos@5157804 : Integer;
+      Content@5157805 : Text[1024];
+    BEGIN
+      TextVar := COPYSTR(TextVar,5,STRLEN(TextVar)-5);
+
+      Pos := STRPOS(TextVar,':');
+      SubCode := COPYSTR(TextVar,1,Pos-1);
+      Content := COPYSTR(TextVar,Pos + 1,STRLEN(TextVar)-Pos);
+      IF AnsiConvert THEN
+        Content := OPPPmtImpTools.Ansi2Ascii(Content);
+
+      // reference like bank statement
+      IF SubCode = 'ACK' THEN BEGIN
+        PmtImportLine.Reference := COPYSTR(Content,1,MAXSTRLEN(PmtImportLine.Reference));
+
+      // corresponding statement number
+      END ELSE IF SubCode = 'ADP' THEN BEGIN
+
+      // 12-digit field 5 of codingline from document
+      END ELSE IF SubCode = 'AEF' THEN BEGIN
+        PmtImportLine.Infotext := COPYSTR(Content,1,MAXSTRLEN(PmtImportLine.Infotext));
+
+      // Singlereference of transaction
+      END ELSE IF SubCode = 'AIK' THEN BEGIN
+        PmtImportLine."Bank Reference" := COPYSTR(Content,1,MAXSTRLEN(PmtImportLine."Bank Reference"));
+
+      // is in example, but without explanation
+      END ELSE IF SubCode = 'CR' THEN BEGIN
+
+      // Reference for the benefited
+      END ELSE IF SubCode = 'PQ' THEN BEGIN
+        PmtImportLine."Additional Info" := COPYSTR(Content,1,MAXSTRLEN(PmtImportLine."Additional Info"));
+      END;
+    END;
+
+    LOCAL PROCEDURE FillReasonField@5157809(TextPara@5157802 : Text[1024];Index@5157803 : Integer;MaxLen@5157804 : Integer);
+    VAR
+      i@5157806 : Integer;
+      Tab@5157805 : Text[1];
+    BEGIN
+      // restore masked characters
+      TextPara := CONVERTSTR(TextPara,'@',':');
+      TextPara := CONVERTSTR(TextPara,'~','+');
+      TextPara := CONVERTSTR(TextPara,'|','?');
+      IF Index > 20 THEN BEGIN
+        EXIT;
+      END;
+
+      WITH PmtImportLine DO BEGIN
+        FOR i := 1 TO 20 DO BEGIN
+          TextPara := COPYSTR(TextPara,1,MaxLen);
+          CASE Index OF
+            1: "Reason Row 1" := TextPara;
+            2: "Reason Row 2" := TextPara;
+            3: "Reason Row 3" := TextPara;
+            4: "Reason Row 4" := TextPara;
+            5: "Reason Row 5" := TextPara;
+            6: "Reason Row 6" := TextPara;
+            7: "Reason Row 7" := TextPara;
+            8: "Reason Row 8" := TextPara;
+            9: "Reason Row 9" := TextPara;
+            10: "Reason Row 10" := TextPara;
+            11: "Reason Row 11" := TextPara;
+            12: "Reason Row 12" := TextPara;
+            13: "Reason Row 13" := TextPara;
+            14: "Reason Row 14" := TextPara;
+            15: "Reason Row 15" := TextPara;
+            16: "Reason Row 16" := TextPara;
+            17: "Reason Row 17" := TextPara;
+            18: "Reason Row 18" := TextPara;
+            19: "Reason Row 19" := TextPara;
+            20: "Reason Row 20" := TextPara;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   27.04.10   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

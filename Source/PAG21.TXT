@@ -4,7 +4,7 @@
   {
     Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.06;
+    Version List=NAVW114.06,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,28 @@
                       CaptionML=[DEU=D&ebitor;
                                  ENU=&Customer];
                       Image=Customer }
+      { 5157802 ;2   ;Action    ;
+                      Name=OPP Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
+                                 ENU=Insert or modify the application fields for OPplus.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 84      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -2446,6 +2468,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+                      - New Action added
+      -----------------------------------------------------
+    }
     END.
   }
 }

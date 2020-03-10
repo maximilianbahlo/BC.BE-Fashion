@@ -1,0 +1,650 @@
+﻿OBJECT Codeunit 5157898 OPP Clearing DE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PmtExpSetup@5157832 : Record 5157892;
+      PmtProposal@5157829 : Record 5157895;
+      PmtHead@5157828 : Record 5157896;
+      PaymentType@5157827 : Record 5157893;
+      PmtError@5157826 : Record 5157898;
+      BankAcc@5157825 : Record 270;
+      OPPPmtExpTools@5157823 : Codeunit 5157892;
+      FileName@5157820 : Text[1024];
+      Dlg@5157818 : Dialog;
+      TotalLines@5157817 : Integer;
+      ActLineNo@5157816 : Integer;
+      PmtType@5157815 : ',Debit,Credit';
+      Totals@5157814 : ARRAY [4] OF Decimal;
+      Purposes@5157813 : Integer;
+      Type@5157812 : Code[2];
+      BankID@5157811 : Code[8];
+      BankAccount@5157810 : Code[10];
+      PartnerBankID@5157809 : Code[8];
+      PartnerBankAccount@5157808 : Code[10];
+      AccNo@5157807 : Text[20];
+      DummyInt@5157806 : BigInteger;
+      DummyStr@5157805 : Code[20];
+      Line@5157804 : Text[128];
+      PmtAmt@5157803 : Decimal;
+      PmtTypeCode@5157802 : Code[5];
+      Text001@5157838 : TextConst 'DEU=Kennung Lastschrift/Gutschrift fehlt.;ENU=Pmt. Type Credit/Debit is missing.';
+      Text002@5157839 : TextConst 'DEU=Ungültige %1 in %2.;ENU=Invalid %1 in %2.';
+      Text003@5157840 : TextConst 'DEU=Es sind noch Fehler in %1 %2 %3 %4.;ENU=There are Errors in %1 %2 %3 %4.';
+      Text004@5157837 : TextConst 'DEU=%1 darf nicht %2 sein in %3 %4 %5 %6.;ENU=%1 must not be %2 in %3 %4 %5 %6.';
+      Text005@5157834 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      Text024@5157841 : TextConst 'DEU="Kontonr. ";ENU="Acc. No. "';
+      Text027@5157835 : TextConst 'DEU=Zeilen erstellen  #1#######   #2###### @3@@@@@@@@@@@@@;ENU=Creating lines    #1#######   #2###### @3@@@@@@@@@@@@@';
+      TempBlob@5157830 : TEMPORARY Record 99008535;
+      XS@5157824 : OutStream;
+      OPPTriggerMgt@5157819 : Codeunit 5158001;
+      TextTX05Code@5157831 : TextConst 'DEU=EINZUG;ENU=EINZUG';
+      TextTX04Code@5157822 : TextConst 'DEU=ABBUCHUNG;ENU=ABBUCHUNG';
+      TextTX51Code@5157821 : TextConst 'DEU=DTAUS;ENU=DTAUS';
+      TextTX05@5157842 : TextConst 'DEU=Bankeinzug per DTAUS (TX 05);ENU=Debit via DTAUS (TX 05)';
+      TextTX04@5157836 : TextConst 'DEU=Abbuchung per DTAUS (TX 04);ENU=Collect via DTAUS (TX 04)';
+      TextTX51@5157833 : TextConst 'DEU=Überweisung per DTAUS (TX 51);ENU=Payment via DTAUS (TX 51)';
+
+    PROCEDURE Create_DTAUS@5157807(VAR _PmtProposal@5157803 : Record 5157895;VAR FileCreated@5157802 : Boolean;PmtType2@5157804 : Code[10]) : Boolean;
+    BEGIN
+      PmtExpSetup.GET;
+      PmtProposal := _PmtProposal;
+      IF (PaymentType.PaymentTotalTypeCode(
+            GetTX05,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") = 0) AND
+         (PaymentType.PaymentTotalTypeCode(
+            GetTX04,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") = 0) AND
+         (PaymentType.PaymentTotalTypeCode(
+            GetTX51,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") = 0)
+      THEN
+        EXIT(TRUE);
+
+      PmtProposal.TESTFIELD("Bal. Account Type",PmtProposal."Bal. Account Type"::"Bank Account");
+      BankAcc.GET(PmtProposal."Bal. Account No.");
+      PaymentType.GET(PmtType2);
+
+      IF PaymentType.Code IN [GetTX04,GetTX05] THEN BEGIN
+        // open file
+        PmtHead.RESET;
+        PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+        PmtHead.SETRANGE("Payment Type Code",PmtType2);
+        PmtHead.SETFILTER("Payment Amount",'<>0');
+
+        IF NOT PmtHead.ISEMPTY THEN BEGIN
+          PmtHead.FINDFIRST;
+          PaymentType.GET(PmtHead."Payment Type Code");
+          FileName := OPPPmtExpTools.GetFileName(BankAcc,PaymentType,PmtProposal."Journal Batch Name",'');
+          TotalLines := PmtHead.COUNT;
+          ActLineNo := 0;
+          PmtType := PmtType::Debit;
+          IF GUIALLOWED THEN BEGIN
+            Dlg.OPEN(Text027);
+            Dlg.UPDATE(1,PmtHead."Payment Type Code");
+          END;
+          TempBlob.INIT;
+          TempBlob.Blob.CREATEOUTSTREAM(XS,TEXTENCODING::UTF8);
+          Create_DTAUSFile;
+          IF GUIALLOWED THEN
+            Dlg.CLOSE();
+          OPPTriggerMgt.BLOBExportGateway(TempBlob,FileName,PaymentType."File Supplement");
+
+          IF GUIALLOWED AND (TempBlob."Primary Key" <> 235) THEN
+            MESSAGE(Text005,FileName);
+        END;
+      END;
+
+      IF PaymentType.Code = GetTX51 THEN BEGIN
+        PaymentType.GET(GetTX51);
+        FileName := OPPPmtExpTools.GetFileName(BankAcc,PaymentType,PmtProposal."Journal Batch Name",'');
+
+        // open file
+        PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+        PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+        PmtHead.SETRANGE("Payment Type Code",PmtType2);
+        PmtHead.SETFILTER("Payment Amount",'<>0');
+        IF NOT PmtHead.ISEMPTY THEN BEGIN
+          TotalLines := PmtHead.COUNT;
+          ActLineNo := 0;
+          PmtType := PmtType::Credit;
+          IF GUIALLOWED THEN
+            Dlg.OPEN(Text027);
+          TempBlob.INIT;
+          TempBlob.Blob.CREATEOUTSTREAM(XS,TEXTENCODING::UTF8);
+          Create_DTAUSFile;
+          IF GUIALLOWED THEN
+            Dlg.CLOSE();
+          OPPTriggerMgt.BLOBExportGateway(TempBlob,FileName,PaymentType."File Supplement");
+          IF GUIALLOWED AND (TempBlob."Primary Key" <> 235) THEN
+            MESSAGE(Text005,FileName);
+        END;
+      END;
+      FileCreated := TRUE;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE Create_DTAUSFile@5157808();
+    BEGIN
+      Totals[1] := 0;
+      Totals[2] := 0;
+      Totals[3] := 0;
+      Totals[4] := 0;
+
+      // File Head
+      PmtHead.FINDSET(TRUE);
+      TypeA;
+
+      // File payment rates
+      REPEAT
+        WITH PmtHead DO BEGIN
+          ActLineNo += 1;
+          IF GUIALLOWED THEN BEGIN
+            Dlg.UPDATE(2,ActLineNo);
+            Dlg.UPDATE(3,ROUND(ActLineNo / TotalLines * 10000,1));
+          END;
+          TypeC1();
+          TypeC2("Reason Row 1","Reason Row 2");
+          IF Purposes > 2 THEN
+            TypeC3("Reason Row 3","Reason Row 4","Reason Row 5","Reason Row 6");
+          IF Purposes > 6 THEN
+            TypeC3("Reason Row 7","Reason Row 8","Reason Row 9","Reason Row 10");
+          IF Purposes > 10 THEN
+            TypeC3("Reason Row 11","Reason Row 12","Reason Row 13",'');
+        END;
+        PmtHead."Payment Done" := TRUE;
+        PmtHead.MODIFY;
+      UNTIL PmtHead.NEXT = 0;
+
+      // File - End
+      TypeE;
+    END;
+
+    LOCAL PROCEDURE TypeA@5157802();
+    VAR
+      ExecDate@5157802 : Date;
+    BEGIN
+      IF PmtType = PmtType::Debit THEN
+        Type := 'LK'
+      ELSE IF PmtType = PmtType::Credit THEN
+        Type := 'GK'
+      ELSE
+        ERROR(Text001);
+
+      BankID := OPPPmtExpTools.Clean_Number(PmtProposal."Bank Branch Code");
+      IF STRLEN(BankID) <> 8 THEN
+        ERROR(Text002,PmtProposal.FIELDCAPTION("Bank Branch Code"),PmtProposal.TABLECAPTION);
+
+      DummyStr := OPPPmtExpTools.Clean_Number(PmtProposal."Bank Account No.");
+      IF STRLEN(DummyStr) > 9 THEN
+        BankAccount := CONVERTSTR(FORMAT(DummyStr,10),' ','0')    // 10-stellig führende Nullen
+      ELSE BEGIN
+        EVALUATE(DummyInt,DummyStr);
+        BankAccount := CONVERTSTR(FORMAT(DummyInt,10),' ','0');  // 10-stellig führende Nullen
+      END;
+
+      IF PmtProposal."Execution Date" <> 0D THEN
+        ExecDate := PmtProposal."Execution Date"
+      ELSE
+        ExecDate := PmtProposal."Posting Date";
+
+      Line :=
+        '0128A' +
+        Type +
+        BankID +
+        PADSTR('',8,'0') +
+        DTAUS_String(PmtExpSetup."Clearing Sender",27) +
+        FORMAT(TODAY,6,'<Day,2><Month,2><Year,2>') +
+        PADSTR('',4) +
+        BankAccount +
+        PADSTR('',10,'0') +
+        PADSTR('',15,' ') +
+        FORMAT(ExecDate,8,'<Day,2><Month,2><Year4,4>') +
+        PADSTR('',24) +
+        '1';
+
+      WriteLine(Line);
+    END;
+
+    LOCAL PROCEDURE TypeC1@5157809();
+    VAR
+      AccountName@5157802 : Text[150];
+    BEGIN
+      PmtHead.CALCFIELDS("Payment Amount");
+      PmtAmt := PmtHead."Payment Amount";
+
+      IF PmtAmt = 0 THEN
+        ERROR(Text004,
+          PmtHead.FIELDCAPTION("Payment Amount"),
+          '= 0',
+          PmtHead.TABLECAPTION,
+          PmtHead."Gen. Journal Template",
+          PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+
+      IF (PmtHead."Reason Row 1" = '') AND (PmtHead."Reason Row 2" = '') THEN
+        ERROR(Text004,
+          PmtHead.FIELDCAPTION("Reason Row 1"),
+          '<>',
+          PmtHead.TABLECAPTION,
+          PmtHead."Gen. Journal Template",
+          PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+
+      CASE PmtHead."Payment Type Code" OF
+        GetTX04, GetTX05:
+          BEGIN
+            IF PmtAmt < 0 THEN
+              ERROR(Text004,
+                PmtHead.FIELDCAPTION("Payment Amount"),
+                '< 0',
+                PmtHead.TABLECAPTION,
+                PmtHead."Gen. Journal Template",
+                PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          END;
+        GetTX51:
+          BEGIN
+            IF PmtAmt > 0 THEN
+              ERROR(Text004,
+                PmtHead.FIELDCAPTION("Payment Amount"),
+                '> 0',
+                PmtHead.TABLECAPTION,
+                PmtHead."Gen. Journal Template",
+                PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+          END;
+      END;
+
+      // Check Error
+      PmtError.RESET;
+      PmtError.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+      PmtError.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+      PmtError.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+      PmtError.SETRANGE("Warning Message",FALSE);
+      IF NOT PmtError.ISEMPTY THEN
+        ERROR(Text003,PmtHead.TABLECAPTION,PmtHead."Gen. Journal Template",
+          PmtHead."Gen. Journal Batch",PmtHead."Gen. Journal Line");
+
+      // Count Purpose Texts
+      CountPurpose;
+
+      Totals[1] := Totals[1] + 1;
+      Totals[2] := Totals[2] + (100 * ABS(PmtAmt));   // Amount
+
+      CASE PmtHead."Payment Type Code" OF
+        GetTX04: PmtTypeCode := '04000';
+        GetTX05: PmtTypeCode := '05000';
+        GetTX51: PmtTypeCode := '51000';
+      END;
+
+      // Bank Branch No + Account No
+      PartnerBankID := OPPPmtExpTools.Clean_Number(PmtHead."Bank Branch No.");
+      IF STRLEN(PartnerBankID) <> 8 THEN
+        ERROR(Text002,PmtHead.FIELDCAPTION("Bank Branch No."),PmtHead.TABLECAPTION);
+
+      EVALUATE(DummyInt,PartnerBankID);
+      Totals[4] := Totals[4] + DummyInt;  // Bank Branch No.
+
+      DummyStr := OPPPmtExpTools.Clean_Number(PmtHead."Bank Account No.");
+      IF STRLEN(DummyStr) > 9 THEN
+        PartnerBankAccount := CONVERTSTR(FORMAT(DummyStr,10),' ','0')    // 10-digits leading zero
+      ELSE BEGIN
+        EVALUATE(DummyInt,DummyStr);
+        PartnerBankAccount := CONVERTSTR(FORMAT(DummyInt,10),' ','0');   // 10-digits leading zero
+      END;
+      EVALUATE(DummyInt,PartnerBankAccount);
+      Totals[3] := Totals[3] + DummyInt;  // Account No.
+
+      AccountName := DTAUS_String(PmtHead.Name + ' ' + PmtHead.City,27);
+      IF PmtHead."Bank Account Owner" <> '' THEN
+        AccountName := DTAUS_String(PmtHead."Bank Account Owner",27);
+
+      Line :=
+        CONVERTSTR(FORMAT(187 + (Purposes * 29),4,'<Integer>'),' ','0') +
+        'C' +
+        PADSTR('',8,'0') +
+        PartnerBankID +
+        PartnerBankAccount +
+        PADSTR('',13,'0') +
+        PmtTypeCode +
+        PADSTR('',1) +
+        PADSTR('',11,'0') +
+        BankID +
+        BankAccount +
+        CONVERTSTR(FORMAT(ABS(PmtAmt) * 100,11,'<Integer>'),' ','0') +
+        PADSTR('',3) +
+        PADSTR(AccountName,27) +
+        PADSTR('',8) ;
+
+      WriteLine(Line);
+    END;
+
+    LOCAL PROCEDURE TypeC2@5157806(Info1@5157804 : Text[50];Info2@5157805 : Text[50]);
+    BEGIN
+      // Information about expansion parts
+      AccNo := PmtHead."Account No.";
+      IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN
+        IF PmtHead."Our Account No." <> '' THEN
+          AccNo := PmtHead."Our Account No.";
+
+      Line :=
+        DTAUS_String(PmtExpSetup."Clearing Sender",27) +
+        DTAUS_String(Text024 + AccNo,27) +
+        '1' +
+        PADSTR('', 2) +
+        CONVERTSTR(FORMAT(Purposes,2,'<Integer>'),' ','0');
+
+      IF Purposes > 0 THEN
+        Line := Line + '02' + DTAUS_String(Info1,27);
+
+      IF Purposes > 1 THEN
+        Line := Line + '02' + DTAUS_String(Info2,27);
+
+      Line := PADSTR(Line,128);
+
+      WriteLine(Line);
+    END;
+
+    LOCAL PROCEDURE TypeC3@5157810(Info1@5157802 : Text[50];Info2@5157803 : Text[50];Info3@5157804 : Text[50];Info4@5157805 : Text[50]);
+    BEGIN
+      Line := '';
+      IF Info1 <> '' THEN
+        Line := Line + '02' + DTAUS_String(Info1,27);
+      IF Info2 <> '' THEN
+        Line := Line + '02' + DTAUS_String(Info2,27);
+      IF Info3 <> '' THEN
+        Line := Line + '02' + DTAUS_String(Info3,27);
+      IF Info4 <> '' THEN
+        Line := Line + '02' + DTAUS_String(Info4,27);
+
+      Line := PADSTR(Line,128);
+      WriteLine(Line);
+    END;
+
+    LOCAL PROCEDURE TypeE@5157803();
+    BEGIN
+      Line :=
+        '0128E' +
+        PADSTR('', 5,' ') +
+        CONVERTSTR(FORMAT(Totals[1],7,'<Integer>'),' ','0') +   // Number Records C
+        '0000000000000' +
+        CONVERTSTR(FORMAT(Totals[3],17,'<Integer>'),' ','0') +  // Total of Account No.
+        CONVERTSTR(FORMAT(Totals[4],17,'<Integer>'),' ','0') +  // Total of Bank Branch No.
+        CONVERTSTR(FORMAT(Totals[2],13,'<Integer>'),' ','0') +  // Total of Amount
+        PADSTR('',51,' ');
+
+      WriteLine(Line);
+    END;
+
+    LOCAL PROCEDURE CountPurpose@5157804();
+    BEGIN
+      Purposes := 13;
+      IF PmtHead."Reason Row 13" = '' THEN
+        Purposes := 12;
+      IF PmtHead."Reason Row 12" = '' THEN
+        Purposes := 11;
+      IF PmtHead."Reason Row 11" = '' THEN
+        Purposes := 10;
+      IF PmtHead."Reason Row 10" = '' THEN
+        Purposes := 9;
+      IF PmtHead."Reason Row 9" = '' THEN
+        Purposes := 8;
+      IF PmtHead."Reason Row 8" = '' THEN
+        Purposes := 7;
+      IF PmtHead."Reason Row 7" = '' THEN
+        Purposes := 6;
+      IF PmtHead."Reason Row 6" = '' THEN
+        Purposes := 5;
+      IF PmtHead."Reason Row 5" = '' THEN
+        Purposes := 4;
+      IF PmtHead."Reason Row 4" = '' THEN
+        Purposes := 3;
+      IF PmtHead."Reason Row 3" = '' THEN
+        Purposes := 2;
+      IF PmtHead."Reason Row 2" = '' THEN
+        Purposes := 1;
+    END;
+
+    LOCAL PROCEDURE WriteLine@5157805(TextLine@5157802 : Text[128]);
+    BEGIN
+      // Variable Text length must be 128 with version >= 2013
+      XS.WRITETEXT(TextLine);
+      XS.WRITETEXT;
+    END;
+
+    PROCEDURE GetTX04@5157813() : Code[10];
+    BEGIN
+      EXIT(TextTX04Code);
+    END;
+
+    PROCEDURE GetTX05@5157812() : Code[10];
+    BEGIN
+      EXIT(TextTX05Code);
+    END;
+
+    PROCEDURE GetTX51@5157811() : Code[10];
+    BEGIN
+      EXIT(TextTX51Code);
+    END;
+
+    PROCEDURE DTAUS_String@5157940(InStr@5157804 : Text[250];TargetLength@5157803 : Integer) OutStr : Text[250];
+    VAR
+      Length@5157806 : Integer;
+      n@5157805 : Integer;
+      Dummy@5157802 : Text[30];
+    BEGIN
+      // replace invalid characters in DTAUS with blank
+      OutStr := '';
+      InStr := CONVERTSTR(InStr,'åáàâéèêíìîóòôúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ','aaaaeeeiiiooouuuAAAAEEEIIIOOOUUU');
+      Length := STRLEN(InStr);
+
+      FOR n := 1 TO Length DO BEGIN
+        Dummy := COPYSTR(InStr,n,1);
+        IF STRPOS(' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,-+*%/&$',Dummy) > 0 THEN
+          OutStr := OutStr + Dummy
+        ELSE IF STRPOS('Ä',Dummy) > 0 THEN
+          OutStr := OutStr + 'AE'
+        ELSE IF STRPOS('ä',Dummy) > 0 THEN
+          OutStr := OutStr + 'ae'
+        ELSE IF STRPOS('Ö',Dummy) > 0 THEN
+          OutStr := OutStr + 'OE'
+        ELSE IF STRPOS('ö',Dummy) > 0 THEN
+          OutStr := OutStr + 'oe'
+        ELSE IF STRPOS('Ü',Dummy) > 0 THEN
+          OutStr := OutStr + 'UE'
+        ELSE IF STRPOS('ü',Dummy) > 0 THEN
+          OutStr := OutStr + 'ue'
+        ELSE IF STRPOS('ß',Dummy) > 0 THEN
+          OutStr := OutStr + 'ss'
+        ELSE
+          OutStr := OutStr + ' ';
+      END;
+      OutStr := UPPERCASE(PADSTR(OutStr,TargetLength));
+      EXIT(OutStr);
+    END;
+
+    PROCEDURE IsDTAUSPmtType@5157979(PmtTypeCode@5157802 : Code[10]) : Boolean;
+    BEGIN
+      IF PmtTypeCode = GetTX04 THEN
+        EXIT(TRUE);
+      IF PmtTypeCode = GetTX05 THEN
+        EXIT(TRUE);
+      IF PmtTypeCode = GetTX51 THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Left_String@5157933(Text@5157803 : Text[50];Length@5157802 : Integer) OutStr : Text[50];
+    BEGIN
+      IF Length >= STRLEN(Text) THEN BEGIN
+        OutStr := Text;
+        EXIT(OutStr);
+      END;
+      OutStr := COPYSTR(Text,STRLEN(Text) - Length + 1);
+    END;
+
+    LOCAL PROCEDURE "+++SUBCRIBER+++"@5157815();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnAfterSetupPmtTypes,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterSetupPmtTypes@5157814();
+    VAR
+      PmtType@5157802 : Record 5157893;
+      i@5157803 : Integer;
+      TextCust@5157805 : TextConst 'DEU=D;ENU=D';
+      TextVend@5157804 : TextConst 'DEU=K;ENU=C';
+    BEGIN
+      FOR i := 1 TO 3 DO BEGIN
+        CASE i OF
+          1 : BEGIN
+            // Einzug (old german type)
+            IF NOT PmtType.GET(TextTX05Code) THEN BEGIN
+              PmtType.INIT;
+              PmtType.Code := TextTX05Code;
+              PmtType.Inactive := TRUE;
+              PmtType.INSERT;
+            END;
+            PmtType.Description := TextTX05;
+            PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+            IF PmtType."File Prefix" = '' THEN
+              PmtType."File Prefix" := TextCust;
+          END;
+          2 : BEGIN
+            // Abbuchung (old german type)
+            IF NOT PmtType.GET(TextTX04Code) THEN BEGIN
+              PmtType.INIT;
+              PmtType.Code := TextTX04Code;
+              PmtType.Inactive := TRUE;
+              PmtType.INSERT;
+            END;
+            PmtType.Description := TextTX04;
+            PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+            IF PmtType."File Prefix" = '' THEN
+              PmtType."File Prefix" := TextCust;
+          END;
+          3 : BEGIN
+            // DTAUS (old german type)
+            IF NOT PmtType.GET(TextTX51Code) THEN BEGIN
+              PmtType.INIT;
+              PmtType.Code := TextTX51Code;
+              PmtType.Inactive := TRUE;
+              PmtType.INSERT;
+            END;
+            PmtType.Description := TextTX51;
+            PmtType."Payment Direction" := PmtType."Payment Direction"::Outgoing;
+            IF PmtType."File Prefix" = '' THEN
+              PmtType."File Prefix" := TextVend;
+          END;
+        END;
+
+        PmtType."Bank Branch Code required" := TRUE;
+        PmtType."Bank Account No. required" := TRUE;
+        PmtType."Bank Branch Code Min. Length" := 8;
+        PmtType."Bank Branch Code Max. Length" := 8;
+        PmtType."Bank Account No. Min. Length" := 2;
+        PmtType."Bank Account No. Max. Length" := 10;
+        PmtType."BIC Code required" := FALSE;
+        PmtType."IBAN required" := FALSE;
+        PmtType."Country/Region Code required" := FALSE;
+        PmtType."Separate Currency" := FALSE;
+        PmtType."Fees allowed" := FALSE;
+        PmtType."EUR Payment" := TRUE;
+        PmtType."Application only" := FALSE;
+        PmtType."Fixed Currency Code" := 'EUR';
+        PmtType."Country/Region Code" := '';
+        PmtType."No Settling" := FALSE;
+        PmtType."Create File" := TRUE;
+        PmtType."Four Purposes" := FALSE;
+        PmtType."SWIFT Code required" := FALSE;
+        PmtType."Purposes Lines" := 14;
+        PmtType."Purposes Width" := 27;
+        IF PmtType."File Supplement" = '' THEN
+          PmtType."File Supplement" := '.DTA';
+        PmtType.MODIFY;
+
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnCreatePmtFiles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCreatePmtFiles@5157816(VAR _PmtProposal@5157802 : Record 5157895;VAR FileCreated@5157803 : Boolean;VAR Successful@5157804 : Boolean;VAR Handled@5157805 : Boolean;PmtType@5157806 : Code[10]);
+    BEGIN
+      IF Handled THEN
+        EXIT;
+      IF NOT IsDTAUSPmtType(PmtType) THEN
+        EXIT;
+      IF PaymentType.PaymentTotalTypeCode(
+           PmtType,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") = 0
+      THEN
+        EXIT;
+
+      IF Successful THEN
+        Successful := Create_DTAUS(_PmtProposal,FileCreated,PmtType);
+
+      IF Successful THEN
+        Handled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnCreateReasonRows,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCreateReasonRows@5157817(PaymentHead@5157802 : Record 5157896;PaymentLine@5157803 : Record 5157897;VAR Rows@5157804 : ARRAY [15,2] OF Text[35];VAR Handled@5157809 : Boolean);
+    VAR
+      Row@5157805 : Integer;
+      TextDTAUSHeader@5157806 : TextConst 'DEU=BEL-NR.---SKONTO----ZAHLUNG;ENU=DOC-NO.---DISCNT----PAYMENT';
+      AppAmt@5157807 : Decimal;
+      DiscAmt@5157808 : Decimal;
+    BEGIN
+      // automatic Cust/Vend text DTAUS
+      IF NOT IsDTAUSPmtType(PaymentHead."Payment Type Code") THEN
+        EXIT;
+      Handled := TRUE;
+      CLEAR(Rows);
+      Row := 1;
+      Rows[1,1] := TextDTAUSHeader;
+      IF PaymentLine.FINDSET THEN
+        REPEAT
+          AppAmt := PaymentLine."Posting Applied Amount";
+          DiscAmt := PaymentLine."Posting Payment Discount";
+          IF PaymentLine."Account Type" = PaymentLine."Account Type"::Vendor THEN BEGIN
+            AppAmt := -AppAmt;
+            DiscAmt := -DiscAmt;
+          END;
+          Row := Row + 1;
+          IF PaymentLine."ID Applied-Entry" = 0 THEN
+            Rows[Row,1] := PADSTR(COPYSTR(PaymentLine."Payment Text",1,10),10)
+          ELSE IF (PaymentLine."External Document No." <> '') AND
+            (PaymentLine."Account Type" = PaymentLine."Account Type"::Vendor)
+          THEN
+            Rows[Row,1] := PADSTR(Left_String(PaymentLine."External Document No.",10),10)
+          ELSE
+            Rows[Row,1] := PADSTR(Left_String(PaymentLine."Applies-to Doc. No.",10),10);
+
+          Rows[Row,1] := Rows[Row,1] +
+            FORMAT(DiscAmt,6,'<Sign><Integer Thousand><Decimal,3>') +
+            FORMAT(AppAmt,11,'<Sign><Integer Thousand><Decimal,3>') ;
+
+        UNTIL (PaymentLine.NEXT = 0) OR (Row = 14);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

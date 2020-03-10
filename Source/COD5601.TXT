@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,OPP365.14.04;
   }
   PROPERTIES
   {
@@ -72,6 +72,8 @@
       BookValueEntry@1026 : Boolean;
       NetDisp@1028 : Boolean;
       TemporaryRecordExpectedErr@1008 : TextConst 'DEU=Verwenden Sie einen temporären Datensatz als Parameter für GetBalAccBuffer.;ENU=Use a temporary record as a parameter for GetBalAccBuffer.';
+      GlobalFALedgerEntry@5483221 : Record 5601;
+      OPPFATools@5157802 : Codeunit 5483220;
 
     [External]
     PROCEDURE InsertMaintenanceAccNo@5(VAR MaintenanceLedgEntry@1000 : Record 5625);
@@ -112,7 +114,15 @@
       END;
 
       DimensionSetIDArr[1] := DimSetID;
-
+      // CHG_002241 -
+      // gbedv FA -------------------------------------------------- BEGIN
+      //  IF OPPFATools.FillAllocationBufferFromFA(GlobalFALedgerEntry,TempFAGLPostBuf,FAPostingType,AllocAmount,TotalAllocAmount,
+      //                                           DeprBookCode,PostingGrCode,GlobalDim1Code,GlobalDim2Code,GLAccNo,DimSetID,
+      //                                           NextEntryNo,GLEntryNo,NumberOfEntries,AutomaticEntry,Correction,OrgGenJnlLine,NetDisp)
+      //  THEN
+      //    EXIT;
+      // gbedv FA -------------------------------------------------- END
+      // CHG_002241 +
       OnBeforeFillAllocationBuffer(
         TempFAGLPostBuf,NextEntryNo,GLEntryNo,NumberOfEntries,OrgGenJnlLine,NetDisp,GLAccNo,
         FAPostingType,AllocAmount,DeprBookCode,PostingGrCode,GlobalDim1Code,GlobalDim2Code,
@@ -178,6 +188,11 @@
     BEGIN
       OnBeforeInsertBalAcc(FALedgEntry);
       // Called from codeunit 5632
+      // CHG_002241 -
+      // gbedv FA -------------------------------------------------- BEGIN
+      // GlobalFALedgerEntry := FALedgEntry;
+      // gbedv FA -------------------------------------------------- END
+      // CHG_002241 +
       WITH FALedgEntry DO
         InsertBufferBalAcc(
           GetPostingType(FALedgEntry),-Amount,"Depreciation Book Code",
@@ -214,6 +229,15 @@
       SkipInsert@1001 : Boolean;
     BEGIN
       OnBeforeGetBalAccLocal(GenJnlLine);
+      // CHG_002241 -
+      // gbedv FA -------------------------------------------------- BEGIN
+      // GlobalFALedgerEntry."FA No." := GenJnlLine."Account No.";
+      // IF GenJnlLine."Posting Date" <> 0D THEN
+      //  GlobalFALedgerEntry."Posting Date" := GenJnlLine."Posting Date"
+      // ELSE
+      //  GlobalFALedgerEntry."Posting Date" := GenJnlLine."FA Posting Date";
+      // gbedv FA -------------------------------------------------- END
+      // CHG_002241 +
       TempFAGLPostBuf.DELETEALL;
       TempGenJnlLine.INIT;
       WITH GenJnlLine DO BEGIN
@@ -503,6 +527,11 @@
         GLAmount := GainLossAmount
       ELSE
         GLAmount := FADeprBook."Gain/Loss";
+      // gbedv FA -------------------------------------------------- BEGIN
+      // CHG_002241 -
+      //OPPFATools.GetSalesAccNo(TempFAGLPostBuf,FAPostingGr2);
+      // CHG_002241+
+      // gbedv FA -------------------------------------------------- END
       IF GLAmount <= 0 THEN
         TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain
       ELSE
@@ -665,6 +694,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_002241  22.07.2019  gbedv.ar    Move Allocation from FA and Alt. Sales Account for Disposal to Event
+    }
     END.
   }
 }

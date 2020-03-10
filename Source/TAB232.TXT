@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -177,6 +177,94 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=BalAccountId;
                                                               ENU=BalAccountId] }
+    { 5157802;;OPP Show Purpose    ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck zeigen;
+                                                              ENU=Show Purpose];
+                                                   Description=EA }
+    { 5157803;;OPP Suppress Balance Posting;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "OPP Suppress Balance Posting" THEN
+                                                                  IF "OPP Action if Balance in Appl." = "OPP Action if Balance in Appl."::Standard THEN
+                                                                    ERROR(WarningText,"OPP Action if Balance in Appl.","OPP Action if Balance in Appl."::Standard)
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldobuchung unterdrücken;
+                                                              ENU=Suppress Balance Posting];
+                                                   Description=EA }
+    { 5157804;;OPP Test Pmt. Discount Date;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum prüfen;
+                                                              ENU=Test Pmt. Discount Date];
+                                                   Description=EA }
+    { 5157805;;OPP Test Balance in Appl.;Boolean  ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF NOT "OPP Test Balance in Appl." THEN
+                                                                  IF "OPP Action if Balance in Appl." = "OPP Action if Balance in Appl."::Standard THEN
+                                                                    ERROR(WarningText,FIELDCAPTION("OPP Action if Balance in Appl."),"OPP Action if Balance in Appl."::Standard)
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo beim Ausgleich prüfen;
+                                                              ENU=Test Balance in Application];
+                                                   Description=EA }
+    { 5157806;;OPP Keep Pmt. Disc. Difference;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto Differenzen bilden;
+                                                              ENU=Keep Pmt. Disc. Difference];
+                                                   Description=EA }
+    { 5157807;;OPP Pmt.Disc.Date vs. Doc.Date;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skt.Datum vs. Belegdatum prüfen;
+                                                              ENU=Test Pmt.Disc. Date vs. Doc.Date];
+                                                   Description=EA }
+    { 5157809;;OPP Color Applied Entry;Integer    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Farbe Ausgleich gefunden;
+                                                              ENU=Color Applied Entry];
+                                                   Description=EA }
+    { 5157810;;OPP Color Local Application;Integer;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Farbe Lokaler Ausgleich;
+                                                              ENU=Color Local Apply];
+                                                   Description=EA }
+    { 5157811;;OPP Color Partial Application;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Farbe Teilausgleich;
+                                                              ENU=Color Partial Apply];
+                                                   Description=EA }
+    { 5157815;;OPP Do not force Doc. Balance;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo nicht pro Beleg abstimmen;
+                                                              ENU=Do not force Doc. Balance];
+                                                   Description=EA }
+    { 5157819;;OPP Number Of Filled Lines;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Gen. Journal Line" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                Journal Batch Name=FIELD(Name),
+                                                                                                Amount=FILTER(<>0)));
+                                                   CaptionML=[DEU=Anzahl gefüllter Zeilen;
+                                                              ENU=Number Of Filled Lines];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157820;;OPP Action if Balance in Appl.;Option;
+                                                   OnValidate=BEGIN
+                                                                IF "OPP Action if Balance in Appl." = "OPP Action if Balance in Appl."::Standard THEN BEGIN
+                                                                  TESTFIELD("OPP Test Balance in Appl.",TRUE);
+                                                                  TESTFIELD("OPP Suppress Balance Posting",FALSE);
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Aktion, wenn Ausgleichssaldo <> 0;
+                                                              ENU=Action if Balance in Application <> 0];
+                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert";
+                                                                    ENU=" ,Standard,Extended"];
+                                                   OptionString=[ ,Standard,Extended];
+                                                   Description=EA }
+    { 5157821;;OPP Cash Book Balance Check;Option ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kassenbuch Saldoprüfung;
+                                                              ENU=Cash Book Balance Check];
+                                                   OptionCaptionML=[DEU=" ,Bei Eingabe,Beim Buchen,Keine";
+                                                                    ENU=" ,On Input,On Post,None"];
+                                                   OptionString=[ ,On Input,On Post,None];
+                                                   Description=EA }
   }
   KEYS
   {
@@ -197,6 +285,7 @@
       ApprovalsMgmt@1006 : Codeunit 1535;
       CannotBeSpecifiedForRecurrJnlErr@1007 : TextConst 'DEU=kann nicht in wiederkehrenden Buch.-Blättern angegeben werden.;ENU=cannot be specified when using recurring journals';
       BalAccountIdDoesNotMatchAGLAccountErr@1008 : TextConst '@@@={Locked};DEU=The "balancingAccountNumber" does not match to a G/L Account.;ENU=The "balancingAccountNumber" does not match to a G/L Account.';
+      WarningText@5157803 : TextConst 'DEU=%1 darf nicht %2 sein.;ENU=%1 must not be %2.';
 
     [External]
     PROCEDURE SetupNewBatch@1();
@@ -323,6 +412,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

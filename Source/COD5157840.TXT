@@ -1,0 +1,330 @@
+﻿OBJECT Codeunit 5157840 OPP Assoc. Credit Limit Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
+
+    PROCEDURE GenJnlLineCreditLimitCheck@5157804(GenJnlLine@5157808 : Record 81);
+    VAR
+      AssociationCheckCreditLimit@5157803 : Page 5157849;
+      Cust@5157805 : Record 18;
+      Vend@5157806 : Record 23;
+      Assoc@5157807 : Record 5157814;
+    BEGIN
+      IF NOT OPPTriggerMgt.IsGUIAllowed THEN
+        EXIT;
+
+      IF GenJnlLine."OPP Applied Account No." = '' THEN
+        EXIT;
+
+      IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Customer THEN BEGIN
+        Cust.GET(GenJnlLine."OPP Applied Account No.");
+        IF NOT Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.") THEN
+          EXIT;
+      END ELSE IF GenJnlLine."OPP Applied Account Type" = GenJnlLine."OPP Applied Account Type"::Vendor THEN BEGIN
+        Vend.GET(GenJnlLine."OPP Applied Account No.");
+        IF NOT Assoc.GET(Assoc.Type::Vendor,Vend."OPP Association No.") THEN
+          EXIT;
+      END;
+      IF NOT Assoc."Check Credit Limit" THEN
+        EXIT;
+      IF AssociationCheckCreditLimit.GenJnlLineShowWarning(GenJnlLine) THEN BEGIN
+        GenJnlLineCreateAndSendNotification(GenJnlLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE GenJnlLineCreateAndSendNotification@5157831(GenJnlLine2@5157806 : Record 81);
+    VAR
+      NotificationToSend@1002 : Notification;
+      CreditLimitMsg@5157802 : TextConst 'DEU=Maximales Kreditlimit des Verbandes wurde überschritten.;ENU=The association''s credit limit has been exceeded.';
+      GetDetailsTxt@5157803 : TextConst 'DEU=Details anzeigen;ENU=Show details';
+      NotificationLifecycleMgt@5157804 : Codeunit 1511;
+    BEGIN
+      NotificationToSend.ID(CREATEGUID);
+      NotificationToSend.MESSAGE(CreditLimitMsg);
+      NotificationToSend.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      NotificationToSend.ADDACTION(GetDetailsTxt,CODEUNIT::"OPP Assoc. Credit Limit Tools",'ShowGenJnlLineNotificationDetails');
+      NotificationToSend.SETDATA('JnlTemplateName',GenJnlLine2."Journal Template Name");
+      NotificationToSend.SETDATA('JnlBatchName',GenJnlLine2."Journal Batch Name");
+      NotificationToSend.SETDATA('LineNo',FORMAT(GenJnlLine2."Line No."));
+      NotificationToSend.SETDATA('CustNo',FORMAT(GenJnlLine2."OPP Applied Account No."));
+      NotificationLifecycleMgt.SendNotificationWithAdditionalContext(NotificationToSend,GenJnlLine2.RECORDID,GenJnlLineCreditLimitNotifGUID);
+    END;
+
+    LOCAL PROCEDURE GenJnlLineCreditLimitNotifGUID@5157830() : GUID;
+    BEGIN
+      EXIT('1c3ccc0e-a896-4fc4-bb64-66277d023cbc');
+    END;
+
+    PROCEDURE ShowGenJnlLineNotificationDetails@5157829(CreditLimitNotification@5157806 : Notification);
+    VAR
+      AssociationCheckCreditLimit@5157805 : Page 5157849;
+      Cust@5157804 : Record 18;
+      Assoc@5157803 : Record 5157814;
+      JnlTemplateName@5157808 : Code[10];
+      JnlBatchName@5157809 : Code[10];
+      LineNo@5157810 : Integer;
+      CustNo@5157812 : Code[20];
+      GenJnlLine2@5157811 : Record 81;
+    BEGIN
+      JnlTemplateName := CreditLimitNotification.GETDATA('JnlTemplateName');
+      JnlBatchName := CreditLimitNotification.GETDATA('JnlBatchName');
+      IF EVALUATE(LineNo,CreditLimitNotification.GETDATA('LineNo'))THEN;
+      CustNo := CreditLimitNotification.GETDATA('CustNo');
+
+      IF NOT GenJnlLine2.GET(JnlTemplateName,JnlBatchName,LineNo) THEN
+        GenJnlLine2.INIT;
+
+      Cust.GET(CustNo);
+      Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.");
+      IF Assoc.GETFILTER("Date Filter") = '' THEN
+        Assoc.SETFILTER("Date Filter",'..%1',WORKDATE);
+
+      AssociationCheckCreditLimit.SetGlobalAssoc(Assoc);
+      AssociationCheckCreditLimit.SETTABLEVIEW(Assoc);
+      AssociationCheckCreditLimit.SETRECORD(Assoc);
+      AssociationCheckCreditLimit.SetGlobalGenJnlLine(GenJnlLine2);
+      AssociationCheckCreditLimit.RUNMODAL;
+      CLEAR(AssociationCheckCreditLimit);
+    END;
+
+    LOCAL PROCEDURE SalesHeaderCreditLimitCheck@5157810(SalesHeader@5157802 : Record 36);
+    VAR
+      AssociationCheckCreditLimit@5157805 : Page 5157849;
+      Cust@5157803 : Record 18;
+      Assoc@5157804 : Record 5157814;
+    BEGIN
+      IF NOT OPPTriggerMgt.IsGUIAllowed THEN
+        EXIT;
+
+      IF SalesHeader."Bill-to Customer No." = '' THEN
+        EXIT;
+
+      Cust.GET(SalesHeader."Bill-to Customer No.");
+      IF NOT Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.") THEN
+        EXIT;
+
+      IF NOT Assoc."Check Credit Limit" THEN
+        EXIT;
+      IF AssociationCheckCreditLimit.SalesHeaderShowWarning(SalesHeader) THEN BEGIN
+        SalesHeaderCreateAndSendNotification(SalesHeader);
+      END;
+    END;
+
+    LOCAL PROCEDURE SalesHeaderCreateAndSendNotification@13(SalesHeader@5157806 : Record 36);
+    VAR
+      NotificationToSend@1002 : Notification;
+      CreditLimitMsg@5157802 : TextConst 'DEU=Maximales Kreditlimit des Verbandes wurde überschritten.;ENU=The association''s credit limit has been exceeded.';
+      GetDetailsTxt@5157803 : TextConst 'DEU=Details anzeigen;ENU=Show details';
+      NotificationLifecycleMgt@5157804 : Codeunit 1511;
+      DocTypeInt@5157805 : Integer;
+    BEGIN
+      NotificationLifecycleMgt.RecallNotificationsForRecordWithAdditionalContext(SalesHeader.RECORDID,SalesHeaderCreditLimitNotifGUID,TRUE);
+
+      NotificationToSend.ID(CREATEGUID);
+      NotificationToSend.MESSAGE(CreditLimitMsg);
+      NotificationToSend.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      NotificationToSend.ADDACTION(GetDetailsTxt,CODEUNIT::"OPP Assoc. Credit Limit Tools",'ShowSalesHeadNotificationDetails');
+      DocTypeInt := SalesHeader."Document Type";
+      NotificationToSend.SETDATA('DocType',FORMAT(DocTypeInt));
+      NotificationToSend.SETDATA('DocNo',SalesHeader."No.");
+      NotificationToSend.SETDATA('CustNo',SalesHeader."Bill-to Customer No.");
+      NotificationLifecycleMgt.SendNotificationWithAdditionalContext(NotificationToSend,SalesHeader.RECORDID,SalesHeaderCreditLimitNotifGUID);
+    END;
+
+    LOCAL PROCEDURE SalesHeaderCreditLimitNotifGUID@5157818() : GUID;
+    BEGIN
+      EXIT('bf77ecf0-67c7-40b1-9020-8d17c212dcf0');
+    END;
+
+    PROCEDURE ShowSalesHeadNotificationDetails@5157821(CreditLimitNotification@5157806 : Notification);
+    VAR
+      AssociationCheckCreditLimit@5157805 : Page 5157849;
+      Cust@5157804 : Record 18;
+      Assoc@5157803 : Record 5157814;
+      DocTypeText@5157808 : Text;
+      DocTypeOpt@5157809 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+      DocNo@5157810 : Code[30];
+      SalesHeader@5157811 : Record 36;
+      CustNo@5157812 : Code[20];
+    BEGIN
+      DocTypeText := CreditLimitNotification.GETDATA('DocType');
+      CASE DocTypeText OF
+        '0': DocTypeOpt := DocTypeOpt::Quote;
+        '1': DocTypeOpt := DocTypeOpt::Order;
+        '2': DocTypeOpt := DocTypeOpt::Invoice;
+        '3': DocTypeOpt := DocTypeOpt::"Credit Memo";
+        '4': DocTypeOpt := DocTypeOpt::"Blanket Order";
+        '5': DocTypeOpt := DocTypeOpt::"Return Order";
+      END;
+      DocNo := CreditLimitNotification.GETDATA('DocNo');
+      CustNo := CreditLimitNotification.GETDATA('CustNo');
+
+      IF NOT SalesHeader.GET(DocTypeOpt,DocNo) THEN
+        SalesHeader.INIT;
+      Cust.GET(CustNo);
+      Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.");
+      IF Assoc.GETFILTER("Date Filter") = '' THEN
+        Assoc.SETFILTER("Date Filter",'..%1',WORKDATE);
+
+      AssociationCheckCreditLimit.SetGlobalAssoc(Assoc);
+      AssociationCheckCreditLimit.SETTABLEVIEW(Assoc);
+      AssociationCheckCreditLimit.SETRECORD(Assoc);
+      AssociationCheckCreditLimit.SetGlobalSalesHeader(SalesHeader);
+      AssociationCheckCreditLimit.RUNMODAL;
+      CLEAR(AssociationCheckCreditLimit);
+    END;
+
+    LOCAL PROCEDURE SalesLineCreditLimitCheck@5157813(VAR SalesLine@5157802 : Record 37);
+    VAR
+      AssociationCheckCreditLimit@5157805 : Page 5157849;
+      Cust@5157803 : Record 18;
+      Assoc@5157804 : Record 5157814;
+      SalesHeader@5157808 : Record 36;
+    BEGIN
+      IF NOT OPPTriggerMgt.IsGUIAllowed THEN
+        EXIT;
+
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      IF SalesHeader."Bill-to Customer No." = '' THEN
+        EXIT;
+
+      Cust.GET(SalesHeader."Bill-to Customer No.");
+      IF NOT Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.") THEN
+        EXIT;
+
+      IF NOT Assoc."Check Credit Limit" THEN
+        EXIT;
+      IF AssociationCheckCreditLimit.SalesLineShowWarning(SalesHeader,SalesLine) THEN BEGIN
+        SalesLineCreateAndSendNotification(SalesHeader,SalesLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE SalesLineCreateAndSendNotification@5157824(SalesHeader@5157806 : Record 36;SalesLine@5157807 : Record 37);
+    VAR
+      NotificationToSend@1002 : Notification;
+      CreditLimitMsg@5157802 : TextConst 'DEU=Maximales Kreditlimit des Verbandes wurde überschritten.;ENU=The association''s credit limit has been exceeded.';
+      GetDetailsTxt@5157803 : TextConst 'DEU=Details anzeigen;ENU=Show details';
+      NotificationLifecycleMgt@5157804 : Codeunit 1511;
+      DocTypeInt@5157805 : Integer;
+    BEGIN
+      NotificationLifecycleMgt.RecallNotificationsForRecordWithAdditionalContext(SalesLine.RECORDID,SalesLineCreditLimitNotifGUID,TRUE);
+      NotificationToSend.ID(CREATEGUID);
+      NotificationToSend.MESSAGE(CreditLimitMsg);
+      NotificationToSend.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      NotificationToSend.ADDACTION(GetDetailsTxt,CODEUNIT::"OPP Assoc. Credit Limit Tools",'ShowSalesLineNotificationDetails');
+      DocTypeInt := SalesHeader."Document Type";
+      NotificationToSend.SETDATA('DocType',FORMAT(DocTypeInt));
+      NotificationToSend.SETDATA('DocNo',SalesHeader."No.");
+      NotificationToSend.SETDATA('CustNo',SalesHeader."Bill-to Customer No.");
+      NotificationToSend.SETDATA('SalesLineNo',FORMAT(SalesLine."Line No."));
+      NotificationLifecycleMgt.SendNotificationWithAdditionalContext(NotificationToSend,SalesLine.RECORDID,SalesLineCreditLimitNotifGUID);
+    END;
+
+    LOCAL PROCEDURE SalesLineCreditLimitNotifGUID@5157819() : GUID;
+    BEGIN
+      EXIT('a9a0c658-d7ab-400a-a250-7736c80447a0');
+    END;
+
+    PROCEDURE ShowSalesLineNotificationDetails@5157826(CreditLimitNotification@5157806 : Notification);
+    VAR
+      AssociationCheckCreditLimit@5157805 : Page 5157849;
+      Cust@5157804 : Record 18;
+      Assoc@5157803 : Record 5157814;
+      DocTypeText@5157808 : Text;
+      DocTypeOpt@5157809 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+      DocNo@5157810 : Code[30];
+      CustNo@5157812 : Code[20];
+      SalesLineNo@5157814 : Integer;
+      SalesHeader@5157811 : Record 36;
+      SalesLine@5157813 : Record 37;
+    BEGIN
+      DocTypeText := CreditLimitNotification.GETDATA('DocType');
+      CASE DocTypeText OF
+        '0': DocTypeOpt := DocTypeOpt::Quote;
+        '1': DocTypeOpt := DocTypeOpt::Order;
+        '2': DocTypeOpt := DocTypeOpt::Invoice;
+        '3': DocTypeOpt := DocTypeOpt::"Credit Memo";
+        '4': DocTypeOpt := DocTypeOpt::"Blanket Order";
+        '5': DocTypeOpt := DocTypeOpt::"Return Order";
+      END;
+      DocNo := CreditLimitNotification.GETDATA('DocNo');
+      CustNo := CreditLimitNotification.GETDATA('CustNo');
+      IF EVALUATE(SalesLineNo,CreditLimitNotification.GETDATA('SalesLineNo')) THEN;
+      IF NOT SalesHeader.GET(DocTypeOpt,DocNo) THEN
+        SalesHeader.INIT;
+      Cust.GET(CustNo);
+      IF NOT SalesLine.GET(DocTypeOpt,DocNo,SalesLineNo) THEN
+        SalesLine.INIT;
+      Assoc.GET(Assoc.Type::Customer,Cust."OPP Association No.");
+      IF Assoc.GETFILTER("Date Filter") = '' THEN
+        Assoc.SETFILTER("Date Filter",'..%1',WORKDATE);
+
+      AssociationCheckCreditLimit.SetGlobalAssoc(Assoc);
+      AssociationCheckCreditLimit.SETTABLEVIEW(Assoc);
+      AssociationCheckCreditLimit.SETRECORD(Assoc);
+      AssociationCheckCreditLimit.SetGlobalSalesHeader(SalesHeader);
+      AssociationCheckCreditLimit.SetGlobalSalesLine(SalesLine);
+      AssociationCheckCreditLimit.RUNMODAL;
+      CLEAR(AssociationCheckCreditLimit);
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,Amount,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateAmount@5157806(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF CurrFieldNo = 0 THEN
+        EXIT;
+
+      GenJnlLineCreditLimitCheck(Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnCustomerCreditLimitExceeded,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCustomerCreditLimitExceeded@5157811(VAR Sender@5157802 : Record 36);
+    BEGIN
+      SalesHeaderCreditLimitCheck(Sender);
+    END;
+
+    [EventSubscriber(Table,36,OnCustomerCreditLimitNotExceeded,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCustomerCreditLimitNotExceeded@5157803(VAR Sender@5157802 : Record 36);
+    BEGIN
+      SalesHeaderCreditLimitCheck(Sender);
+    END;
+
+    LOCAL PROCEDURE OnCustomerCreditLimitLine@5157812(VAR Sender@5157802 : Codeunit 312;SalesLine@5157803 : Record 37);
+    BEGIN
+      // not active : to be checked
+      SalesLineCreditLimitCheck(SalesLine);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

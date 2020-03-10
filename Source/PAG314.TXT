@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00,INS;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
     OnOpenPage=BEGIN
                  SetAccountsVisibility(
                    PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+                 // gbedv INS ------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv INS ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -181,6 +184,12 @@
                 ApplicationArea=#Prepayments;
                 SourceExpr="Sales Prepayments Account" }
 
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Account";
+                Visible=OPPInsEnabled;
+                Enabled=OPPInsEnabled }
+
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Einkaufserlöse (GuV) für diese Kombination aus Geschäfts- und Produktbuchungsgruppe gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to which the program will post purchase transactions with this particular combination of business posting group and product posting group.];
@@ -318,8 +327,23 @@
       PurchLineDiscVisible@1002 : Boolean;
       PurchInvDiscVisible@1000 : Boolean;
       ShowAllAccounts@1007 : Boolean;
+      OPPInsEnabled@5157802 : Boolean INDATASET;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR GenPostingSetup@5157803 : Record 252);
+    BEGIN
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }
