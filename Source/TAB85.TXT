@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,8 @@
 
     CaptionML=[DEU=Kontenschemazeile;
                ENU=Acc. Schedule Line];
+    LookupPageID=Page5157887;
+    DrillDownPageID=Page5157887;
   }
   FIELDS
   {
@@ -199,6 +201,50 @@
                                                    TableRelation="Cost Budget Name";
                                                    CaptionML=[DEU=Kostenbudgetfilter;
                                                               ENU=Cost Budget Filter] }
+    { 5157882;;OPP Balance Position;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bilanzposition;
+                                                              ENU=Balance Position];
+                                                   OptionCaptionML=[DEU=" ,Aktiva Einzeln,Passiva Einzeln,Aktiva Gruppe,Passiva Gruppe";
+                                                                    ENU=" ,Assets Each,Liabilities Each,Assets Group,Liabilities Group"];
+                                                   OptionString=[ ,Assets Each,Liabilities Each,Assets Group,Liabilities Group];
+                                                   Description=TAX }
+    { 5157883;;OPP Separate Recv. and Pay.;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sammelkonten nach Aktiva und Passiva trennen;
+                                                              ENU=Separate Receivables and Payables as Assets and Liabilities];
+                                                   Description=TAX }
+    { 5157884;;OPP Detailed Export ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Detailexport;
+                                                              ENU=Detailed Export];
+                                                   Description=TAX }
+    { 5157885;;OPP Structure       ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gliederung;
+                                                              ENU=Structure];
+                                                   Description=TAX }
+    { 5157886;;OPP Ext. Totaling Type;Option      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erw. Zusammenzählungsart;
+                                                              ENU=Ext. Totaling Type];
+                                                   OptionCaptionML=[DEU=" ,Kontengruppe 1,Kontengruppe 2,Kontengruppe 3,Kontengruppe 4";
+                                                                    ENU=" ,G/L Account Group 1,G/L Account Group 2,G/L Account Group 3,G/L Account Group 4"];
+                                                   OptionString=[ ,G/L Account Group 1,G/L Account Group 2,G/L Account Group 3,G/L Account Group 4];
+                                                   Description=TAX }
+    { 5157887;;OPP Ext. Totaling   ;Text250       ;TableRelation=IF (OPP Ext. Totaling Type=CONST(G/L Account Group 1)) Table5157884
+                                                                 ELSE IF (OPP Ext. Totaling Type=CONST(G/L Account Group 2)) Table5157884
+                                                                 ELSE IF (OPP Ext. Totaling Type=CONST(G/L Account Group 3)) Table5157884
+                                                                 ELSE IF (OPP Ext. Totaling Type=CONST(G/L Account Group 4)) Table5157884;
+                                                   OnLookup=VAR
+                                                              OPPAnalysisTools@5157803 : Codeunit 5157882;
+                                                            BEGIN
+                                                              // gbedv TAX ------------------------------------------------- BEGIN
+                                                              OPPAnalysisTools.LookupExtTotaling(Rec);
+                                                              // gbedv TAX ------------------------------------------------- END
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erw. Zusammenzählung;
+                                                              ENU=Ext. Totaling];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -480,6 +526,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

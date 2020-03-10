@@ -1,0 +1,475 @@
+﻿OBJECT Table 5157913 OPP Bank Account Mandate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 287=rm,
+                TableData 288=rm;
+    OnInsert=VAR
+               MandateId@5157802 : Code[35];
+               AccountNo@5157803 : Code[20];
+             BEGIN
+               TESTFIELD("Mandate ID");
+               IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                 CustBankAcc.GET("Account No.",Code);
+                 CustBankAcc.TESTFIELD(IBAN);
+                 IF CustBankAcc."OPP Mandate ID" = '' THEN BEGIN
+                   CustBankAcc."OPP Mandate ID" := "Mandate ID";
+                   CustBankAcc."OPP Mandate Date" := TODAY;
+                   CustBankAcc.MODIFY;
+                   Customer.GET("Account No.");
+                   Name := Customer.Name;
+                   IBAN := CustBankAcc.IBAN;
+                   "SWIFT Code" := CustBankAcc."SWIFT Code";
+                   "Mandate Type" := CustBankAcc."OPP Mandate Type";
+                   "Mandate Date" := TODAY;
+                 END ELSE BEGIN
+                   MandateId := "Mandate ID";
+                   AccountNo := "Account No.";
+                   INIT;
+                   "Mandate ID" := MandateId;
+                   "Account Type" := "Account Type"::Customer;
+                   "Account No." := AccountNo;
+                   Code := CustBankAcc.Code;
+                   Customer.GET("Account No.");
+                   Name := Customer.Name;
+                   IBAN := CustBankAcc.IBAN;
+                   "SWIFT Code" := CustBankAcc."SWIFT Code";
+                   "Mandate Type" := CustBankAcc."OPP Mandate Type";
+                   "Mandate Date" := TODAY;
+                 END;
+               END ELSE
+                 IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                   VendBankAcc.GET("Account No.",Code);
+                   VendBankAcc.TESTFIELD(IBAN);
+                   IF VendBankAcc."OPP Mandate ID" = '' THEN BEGIN
+                     VendBankAcc."OPP Mandate ID" := "Mandate ID";
+                     VendBankAcc."OPP Mandate Date" := TODAY;
+                     VendBankAcc.MODIFY;
+                     Vendor.GET("Account No.");
+                     Name := Vendor.Name;
+                     IBAN := VendBankAcc.IBAN;
+                     "SWIFT Code" := VendBankAcc."SWIFT Code";
+                     "Mandate Type" := VendBankAcc."OPP Mandate Type";
+                     "Mandate Date" := TODAY;
+                   END ELSE BEGIN
+                     MandateId := "Mandate ID";
+                     AccountNo := "Account No.";
+                     INIT;
+                     "Mandate ID" := MandateId;
+                     "Account Type" := "Account Type"::Vendor;
+                     "Account No." := AccountNo;
+                     Code := VendBankAcc.Code;
+                     Vendor.GET("Account No.");
+                     Name := Vendor.Name;
+                     IBAN := VendBankAcc.IBAN;
+                     "SWIFT Code" := VendBankAcc."SWIFT Code";
+                     "Mandate Type" := VendBankAcc."OPP Mandate Type";
+                     "Mandate Date" := TODAY;
+                   END;
+                 END;
+             END;
+
+    OnModify=VAR
+               Handled@5157802 : Boolean;
+             BEGIN
+               TESTFIELD("Mandate ID");
+               IF Code = '' THEN
+                 EXIT;
+               // call the integration event
+               OnModifyBankAccMandate(Rec,Handled);
+               IF Handled THEN
+                 EXIT;
+               IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                 CustBankAcc.GET("Account No.",Code);
+                 IF CustBankAcc."OPP Mandate ID" = '' THEN
+                   CustBankAcc."OPP Mandate ID" := "Mandate ID";
+                 IF CustBankAcc."OPP Mandate ID" = "Mandate ID" THEN BEGIN
+                   CustBankAcc."OPP Mandate Type" := "Mandate Type";
+                   CustBankAcc."OPP Mandate Date" := "Mandate Date";
+                   CustBankAcc."OPP Mandate Frequency" := "Mandate Frequency";
+                   CustBankAcc."OPP Mandate On Behalf of Owner" := "Mandate On Behalf of Owner";
+                   CustBankAcc."OPP Mandate Is Electronic" := "Mandate Is Electronic";
+                   CustBankAcc."OPP Mandate Status" := "Mandate Status";
+                   CustBankAcc.MODIFY;
+                 END;
+               END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                 VendBankAcc.GET("Account No.",Code);
+                 IF VendBankAcc."OPP Mandate ID" = '' THEN
+                   VendBankAcc."OPP Mandate ID" := "Mandate ID";
+                 IF VendBankAcc."OPP Mandate ID" = "Mandate ID" THEN BEGIN
+                   VendBankAcc."OPP Mandate Type" := "Mandate Type";
+                   VendBankAcc."OPP Mandate Date" := "Mandate Date";
+                   VendBankAcc."OPP Mandate Frequency" := "Mandate Frequency";
+                   VendBankAcc."OPP Mandate On Behalf of Owner" := "Mandate On Behalf of Owner";
+                   VendBankAcc."OPP Mandate Is Electronic" := "Mandate Is Electronic";
+                   VendBankAcc."OPP Mandate Status" := "Mandate Status";
+                   VendBankAcc.MODIFY;
+                 END;
+               END;
+             END;
+
+    OnDelete=VAR
+               PaymentCommentLine@5157802 : Record 5157918;
+               BankAccMandateUsage@5157803 : Record 5157921;
+               Handled@5157804 : Boolean;
+             BEGIN
+               IF Code = '' THEN
+                 EXIT;
+               // call the integration event
+               OnDeleteBankAccMandate(Rec,Handled);
+
+               IF NOT Handled THEN BEGIN
+                 IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                   CustBankAcc.GET("Account No.",Code);
+                   IF CustBankAcc."OPP Mandate ID" = "Mandate ID" THEN BEGIN
+                     CustBankAcc."OPP Mandate ID" := '';
+                     CustBankAcc."OPP Mandate Type" := 0;
+                     CustBankAcc."OPP Mandate Date" := 0D;
+                     CustBankAcc."OPP Mandate Frequency" := 0;
+                     CustBankAcc."OPP Mandate On Behalf of Owner" := FALSE;
+                     CustBankAcc."OPP Mandate Status" := 0;
+                     CustBankAcc.MODIFY;
+                   END;
+                 END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                   VendBankAcc.GET("Account No.",Code);
+                   IF VendBankAcc."OPP Mandate ID" = "Mandate ID" THEN BEGIN
+                     VendBankAcc."OPP Mandate ID" := '';
+                     VendBankAcc."OPP Mandate Type" := 0;
+                     VendBankAcc."OPP Mandate Date" := 0D;
+                     VendBankAcc."OPP Mandate Frequency" := 0;
+                     VendBankAcc."OPP Mandate On Behalf of Owner" := FALSE;
+                     VendBankAcc."OPP Mandate Status" := 0;
+                     VendBankAcc.MODIFY;
+                   END;
+                 END;
+               END;
+
+               PaymentCommentLine.SETRANGE("Table Name",PaymentCommentLine."Table Name"::"0");
+               PaymentCommentLine.SETRANGE("No.","Mandate ID");
+               PaymentCommentLine.DELETEALL;
+
+               BankAccMandateUsage.SETRANGE("Mandate ID","Mandate ID");
+               BankAccMandateUsage.DELETEALL;
+             END;
+
+    OnRename=BEGIN
+               OrgnlMndtId := xRec."Mandate ID";
+               CustBankAcc.GET("Account No.",Code);
+               IF CustBankAcc."OPP Mandate ID" = xRec."Mandate ID" THEN BEGIN
+                 CustBankAcc."OPP Mandate ID" := "Mandate ID";
+                 CustBankAcc.MODIFY;
+               END;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Bankkonto Mandat;
+               ENU=Bank Account Mandate];
+    LookupPageID=Page5157981;
+    DrillDownPageID=Page5157981;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
+                                                                    ENU=Customer,Vendor];
+                                                   OptionString=Customer,Vendor;
+                                                   NotBlank=Yes }
+    { 2   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Name                ;Text100       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 4   ;   ;Code                ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Bank Account".Code WHERE (Customer No.=FIELD(Account No.))
+                                                                 ELSE IF (Account Type=CONST(Vendor)) "Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Account No.));
+                                                   OnValidate=BEGIN
+                                                                IF Code <> xRec.Code THEN BEGIN
+                                                                  IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                    CustBankAcc.GET("Account No.",Code);
+                                                                    IF CustBankAcc."OPP Mandate ID" <> '' THEN
+                                                                      ERROR(Text001,Code);
+                                                                    IBAN := CustBankAcc.IBAN;
+                                                                    "SWIFT Code" := CustBankAcc."SWIFT Code";
+                                                                    Name := CustBankAcc.Name;
+                                                                    IF Code = '' THEN BEGIN
+                                                                      CustBankAcc.GET("Account No.",xRec.Code);
+                                                                      CustBankAcc."OPP Mandate ID" := '';
+                                                                      CustBankAcc."OPP Mandate Date" := 0D;
+                                                                      CustBankAcc."OPP Mandate Type" := 0;
+                                                                      CustBankAcc."OPP Mandate Frequency" := 0;
+                                                                      CustBankAcc."OPP Mandate Status" := 0;
+                                                                      CustBankAcc.MODIFY;
+                                                                    END;
+                                                                  END ELSE BEGIN
+                                                                    VendBankAcc.GET("Account No.",Code);
+                                                                    IF VendBankAcc."OPP Mandate ID" <> '' THEN
+                                                                      ERROR(Text001,Code);
+                                                                    IBAN := VendBankAcc.IBAN;
+                                                                    "SWIFT Code" := VendBankAcc."SWIFT Code";
+                                                                    Name := VendBankAcc.Name;
+
+                                                                    IF Code = '' THEN BEGIN
+                                                                      VendBankAcc.GET("Account No.",xRec.Code);
+                                                                      VendBankAcc."OPP Mandate ID" := '';
+                                                                      VendBankAcc."OPP Mandate Date" := 0D;
+                                                                      VendBankAcc."OPP Mandate Type" := 0;
+                                                                      VendBankAcc."OPP Mandate Frequency" := 0;
+                                                                      VendBankAcc."OPP Mandate Status" := 0;
+                                                                      VendBankAcc.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 5   ;   ;Mandate ID          ;Code35        ;OnValidate=VAR
+                                                                PmtExpSetup@5157804 : Record 5157892;
+                                                                NoSeriesMgt@5157803 : Codeunit 396;
+                                                                OPPPmtExpTools@5157802 : Codeunit 5157892;
+                                                              BEGIN
+                                                                IF "Mandate ID" <> xRec."Mandate ID" THEN BEGIN
+                                                                  PmtExpSetup.GET;
+                                                                  NoSeriesMgt.TestManual(PmtExpSetup."Mandate ID No. Series");
+                                                                  CLEAR("Mandate Date");
+                                                                  CLEAR("Mandate Type");
+                                                                END;
+                                                                IF "Mandate ID" <> '' THEN
+                                                                  OPPPmtExpTools.CheckMandateID("Mandate ID",FIELDCAPTION("Mandate ID"));
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate Id] }
+    { 6   ;   ;IBAN                ;Code50        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN];
+                                                   Editable=No }
+    { 7   ;   ;SWIFT Code          ;Code20        ;OnLookup=VAR
+                                                              PmtInfoCode@5157806 : Record 5157894;
+                                                              OPPLicInfo@5157804 : Codeunit 5158000;
+                                                            BEGIN
+                                                              IF OPPLicInfo.IsPmt THEN BEGIN
+                                                                CLEAR(PmtInfoCode);
+                                                                PmtInfoCode.RESET;
+                                                                PmtInfoCode.SETCURRENTKEY(Type,"Bank Identifier Code");
+                                                                PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Identifier Code");
+                                                                PmtInfoCode.SETRANGE("Bank Identifier Code","SWIFT Code");
+                                                                IF PmtInfoCode.FINDFIRST THEN;
+                                                                PmtInfoCode.SETRANGE("Bank Identifier Code");
+                                                                IF PAGE.RUNMODAL(5157906, PmtInfoCode, PmtInfoCode."Bank Identifier Code") = ACTION::LookupOK THEN;
+                                                              END;
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code];
+                                                   Editable=No }
+    { 10  ;   ;Mandate Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsdatum;
+                                                              ENU=Mandate Date] }
+    { 11  ;   ;Mandate Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SEPA-Verfahren;
+                                                              ENU=SEPA Type];
+                                                   OptionCaptionML=[DEU=CORE,B2B;
+                                                                    ENU=CORE,B2B];
+                                                   OptionString=CORE,B2B }
+    { 12  ;   ;Mandate Frequency   ;Option        ;InitValue=Recurrent Payment;
+                                                   OnValidate=BEGIN
+                                                                IF "Mandate Frequency" = "Mandate Frequency"::"One-off Payment" THEN
+                                                                  "Mandate Status" := 0;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsart;
+                                                              ENU=Type of Mandate];
+                                                   OptionCaptionML=[DEU=Einmalig,Wiederkehrend;
+                                                                    ENU=One-off Payment,Recurrent Payment];
+                                                   OptionString=One-off Payment,Recurrent Payment }
+    { 14  ;   ;Mandate On Behalf of Owner;Boolean ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Im Namen des abw. Kontoinhabers;
+                                                              ENU=On Behalf of Owner] }
+    { 15  ;   ;Mandate Is Electronic;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Elektronisches Mandat;
+                                                              ENU=e-Mandate] }
+    { 16  ;   ;Mandate Last Used   ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zuletzt benutzt;
+                                                              ENU=Last Used] }
+    { 17  ;   ;Mandate Status      ;Option        ;InitValue=FRST;
+                                                   OnValidate=BEGIN
+                                                                IF "Mandate Status" > 0 THEN
+                                                                  TESTFIELD("Mandate Frequency","Mandate Frequency"::"Recurrent Payment");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mandatsstatus;
+                                                              ENU=Status of Mandate];
+                                                   OptionCaptionML=[DEU=" ,Erstmalig,Wiederkehrend,Letztmalig";
+                                                                    ENU=" ,First,Recurring,Final"];
+                                                   OptionString=[ ,FRST,RCUR,FNAL];
+                                                   BlankZero=Yes }
+    { 20  ;   ;Maximum Amount      ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Höchstbetrag;
+                                                              ENU=Maximum Amount] }
+    { 21  ;   ;Maximum Usage       ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Anzahl Nutzung;
+                                                              ENU=Maximum Usage] }
+    { 22  ;   ;Valid from Date     ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gültig von Datum;
+                                                              ENU=Valid from Date] }
+    { 23  ;   ;Valid to Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gültig bis Datum;
+                                                              ENU=Valid to Date] }
+    { 24  ;   ;Usage               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzahl Verwendung;
+                                                              ENU=Usage];
+                                                   Editable=No }
+    { 25  ;   ;Single Payment      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einzelzahlung;
+                                                              ENU=Single Payment];
+                                                   Description=SP }
+    { 26  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist(Table5157918 WHERE (Field1=CONST(0),
+                                                                                         Field2=FIELD(Mandate ID)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 27  ;   ;OrgnlMndtId         ;Code35        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=OrgnlMndtId;
+                                                              ENU=OrgnlMndtId];
+                                                   Editable=No }
+    { 28  ;   ;Alt. Creditor Identifier;Code38    ;OnValidate=VAR
+                                                                OPPPmtExpTools@5157802 : Codeunit 5157892;
+                                                                TextInvalid@5157804 : TextConst 'DEU=Ungültige %1.;ENU=Invalid %1.';
+                                                              BEGIN
+                                                                IF NOT OPPPmtExpTools.CheckCI("Alt. Creditor Identifier") THEN
+                                                                  ERROR(TextInvalid,FIELDCAPTION("Alt. Creditor Identifier"));
+                                                              END;
+
+                                                   DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
+                                                              ENU=Alt. Creditor Identifier] }
+  }
+  KEYS
+  {
+    {    ;Mandate ID                              ;Clustered=Yes }
+    {    ;Account Type,Account No.,Code,Mandate ID }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      BankMandate@5157809 : Record 5157913;
+      CustBankAcc@5157802 : Record 287;
+      VendBankAcc@5157804 : Record 288;
+      Customer@5157805 : Record 18;
+      Vendor@5157806 : Record 23;
+      Text001@5157807 : TextConst 'DEU="Sie können das Mandat nicht auf Bankkonto %1 ändern, da hier bereits ein Mandat hinterlegt ist. ";ENU=You can''t modify the mandate to bank %1.';
+      BankAccMandateCheck@5157810 : Record 5157913;
+
+    PROCEDURE AssistEdit@5157802() : Boolean;
+    VAR
+      PmtExpSetup@5157802 : Record 5157892;
+      NoSeriesMgt@5157803 : Codeunit 396;
+      TextCreateNew@5157804 : TextConst 'DEU=Wollen Sie eine neue %1 erzeugen?;ENU=Do you want to create a new %1?';
+      MandateID@5157805 : Code[50];
+      BankAccMandate2@5157809 : Record 5157913;
+      counter@5157808 : Integer;
+      MaxLenPrefix@5157806 : Integer;
+      Found@5157810 : Boolean;
+    BEGIN
+      TESTFIELD("Mandate ID",'');
+      WITH BankMandate DO BEGIN
+        BankMandate := Rec;
+        PmtExpSetup.GET;
+        IF NOT PmtExpSetup."Mandate ID equals Account No." THEN
+          PmtExpSetup.TESTFIELD("Mandate ID No. Series");
+        IF CONFIRM(STRSUBSTNO(TextCreateNew,FIELDCAPTION("Mandate ID")),FALSE) THEN BEGIN
+          IF NOT PmtExpSetup."Mandate ID equals Account No." THEN
+            MandateID := NoSeriesMgt.GetNextNo(PmtExpSetup."Mandate ID No. Series",TODAY,TRUE)
+          ELSE BEGIN
+            MaxLenPrefix := STRLEN("Account No.") + 4;
+            counter := 1;
+            BankAccMandate2.SETRANGE("Account Type","Account Type");
+            BankAccMandate2.SETRANGE("Account No.","Account No.");
+            IF BankAccMandate2.FINDFIRST THEN BEGIN
+              REPEAT
+                counter += 1;
+              UNTIL BankAccMandate2.NEXT = 0;
+            END ELSE
+              counter := 1;
+            MandateID := PADSTR("Account No." + '-',MaxLenPrefix - STRLEN(FORMAT(counter)),'0') + FORMAT(counter);
+            Found := FALSE;
+            REPEAT
+              IF BankAccMandateCheck.GET(MandateID) THEN BEGIN
+                counter += 1;
+                MandateID := PADSTR("Account No." + '-',MaxLenPrefix - STRLEN(FORMAT(counter)),'0') + FORMAT(counter);
+                Found := TRUE;
+              END ELSE
+                Found := FALSE;
+            UNTIL Found = FALSE;
+          END;
+          "Mandate ID" := MandateID;
+          Rec := BankMandate;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE Is_Valid@5157803(PostingDate@5157802 : Date;PmtAmt@5157803 : Decimal) IsValid : Boolean;
+    VAR
+      TextMax@5157805 : TextConst 'DEU=Der Maximalbetrag für das %1 ist überschritten.;ENU=The maximum amount for the %1 is exceeded.';
+    BEGIN
+      IsValid := TRUE;
+
+      // Currently inactive
+      //IF ("Valid from Date" > PostingDate) OR (("Valid to Date" < PostingDate) AND ("Valid to Date" > 0D)) THEN
+      //  ERROR(Text001,TABLECAPTION);
+
+      IF (PmtAmt > "Maximum Amount") AND ("Maximum Amount" > 0) THEN
+        ERROR(TextMax,TABLECAPTION);
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157804();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnModifyBankAccMandate@5157805(VAR BankAccMandate@5157802 : Record 5157913;VAR Handled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteBankAccMandate@5157806(VAR BankAccMandate@5157802 : Record 5157913;VAR Handled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

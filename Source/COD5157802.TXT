@@ -1,0 +1,1809 @@
+﻿OBJECT Codeunit 5157802 OPP Pmt. Import Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 15=r,
+                TableData 17=rim,
+                TableData 21=rm,
+                TableData 25=rm,
+                TableData 254=rim,
+                TableData 271=rm,
+                TableData 275=rim,
+                TableData 276=rim,
+                TableData 287=rim,
+                TableData 288=rim,
+                TableData 379=rimd,
+                TableData 383=r,
+                TableData 5157809=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GlobalPmtImpSetup@5157823 : Record 5157802;
+      GLSetup@5157811 : Record 98;
+      GenJnlLine@5157815 : Record 81;
+      PmtImportRegister@5157827 : Record 5157808;
+      OPPLicInfo@5157816 : Codeunit 5158000;
+      OPPTriggerMgt@5157819 : Codeunit 5158001;
+      OPPPmtImportSetupInfo@5157802 : Codeunit 5157832;
+      PmtImpSetupRead@5157824 : Boolean;
+      Silent@5157832 : Boolean;
+      FileMgt@5157834 : Codeunit 419;
+      IsWebService@5157803 : Boolean;
+
+    PROCEDURE Norm_String@5157842(InStr@5157806 : Text[100]) : Text[250];
+    VAR
+      OutStr@5157802 : Text[250];
+      Dummy@5157803 : Text[2];
+      n@5157804 : Integer;
+      Length@5157805 : Integer;
+    BEGIN
+      InStr := CONVERTSTR(InStr,'åáàâéèêíìîóòôúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ','aaaaeeeiiiooouuuAAAAEEEIIIOOOUUU');
+      InStr := DELCHR(UPPERCASE(InStr));
+
+      Length := STRLEN(InStr);
+      OutStr := '';
+
+      FOR n := 1 TO Length DO BEGIN
+        Dummy := COPYSTR(InStr,n,1);
+        IF STRPOS('ABCDEFGHIJKLMNOPQRSTUVWXYZ',Dummy) > 0 THEN
+          OutStr := OutStr + Dummy;
+        IF STRPOS('Ää',Dummy) > 0 THEN
+          OutStr := OutStr + 'AE';
+        IF STRPOS('Öö',Dummy) > 0 THEN
+          OutStr := OutStr + 'OE';
+        IF STRPOS('Üü',Dummy) > 0 THEN
+          OutStr := OutStr + 'UE';
+        IF Dummy = 'ß' THEN
+          OutStr := OutStr + 'SS';
+      END;
+
+      EXIT(OutStr);
+    END;
+
+    PROCEDURE CreateRoleBasis@5157818();
+    VAR
+      Text1001@5157810 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157809 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+      Text001@5157802 : TextConst 'DEU=OPP-BASIS;ENU=OPP-BASE';
+      Text002@5157803 : TextConst 'DEU=OPP-BASIS, SETUP;ENU=OPP-BASE, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-BASIS, BEARB;ENU=OPP-BASE, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus Basis lesen;ENU=OPplus base read';
+      Text005@5157806 : TextConst 'DEU=OPplus Basis einrichten;ENU=OPplus base setup';
+      Text006@5157805 : TextConst 'DEU=OPplus Basis bearbeiten;ENU=OPplus base use';
+      UserRole@5157808 : Record 2000000004;
+    BEGIN
+      IF NOT UserRole.GET(Text001) THEN BEGIN
+        UserRole."Role ID" := Text001;
+        UserRole.Name := Text004;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text001,0,5157802,5157813,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,0,5157818,5157835,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,0,5158000,5158000,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,2,5157802,5157841,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,2,5157947,5157949,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,2,5157952,5157959,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,2,5157962,5157969,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,2,5157990,5157999,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,3,5157802,5157820,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,3,5157830,5157839,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,4,5157802,5157802,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5157802,5157805,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5157807,5157819,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5157821,5157835,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157802,5157841,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157947,5157949,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157952,5157959,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157962,5157969,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157990,5157999,1,1,1,1);
+
+      IF NOT UserRole.GET(Text002) THEN BEGIN
+        UserRole."Role ID" := Text002;
+        UserRole.Name := Text005;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text002,0,5157802,5157802,1,1,1,1);
+
+      IF NOT UserRole.GET(Text003) THEN BEGIN
+        UserRole."Role ID" := Text003;
+        UserRole.Name := Text006;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text003,0,5157802,5157802,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text003,0,5157803,5157813,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text003,0,5157818,5157835,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text003,0,5158000,5158000,1,1,1,1);
+
+      IF NOT UserRole.GET(Text1001) THEN BEGIN
+        UserRole."Role ID" := Text1001;
+        UserRole.Name := Text1002;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text1001,0,5157802,5157802,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text1001,0,5158001,5158001,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text1001,8,5158001,5158001,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text1001,0,17,17,2,0,2,0);
+    END;
+
+    PROCEDURE Installation_Initialize@5157811();
+    VAR
+      GenJnlTemplate@5157845 : Record 80;
+      PmtImpSetup@5157846 : Record 5157802;
+      SourceCode@5157847 : Record 230;
+      BankAccount@5157848 : Record 270;
+      Text000@5157813 : TextConst 'DEU=Wollen Sie Mandant %1 einrichten?;ENU=Setup Company %1?';
+      Text001@5157812 : TextConst 'DEU=ZE-ERW;ENU=CR-EXT';
+      Text003@5157810 : TextConst 'DEU=Erw. Zahlungseingang;ENU=Ext. Cash-Receipt';
+      Text005@5157807 : TextConst 'DEU=Verrechnung Zahlung;ENU=Settlement of payment';
+      Text006@5157806 : TextConst 'DEU=Ausgleich von Beleg %1;ENU=Applied Doc. %1';
+      Text007@5157823 : TextConst 'DEU=Ausgleich von Beleg %1;ENU=Applied Doc. %1';
+      Text008@5157805 : TextConst 'DEU=Ausgleichssaldo;ENU=Balance of Apply';
+      Text009@5157804 : TextConst 'DEU=Rundungsdifferenz;ENU=Rounding Residual';
+      AccountingRule@5157849 : Record 5157811;
+      AccountingRule2@5157809 : Record 5157811;
+      PmtImportLine@5157850 : Record 5157809;
+      Text016@5157833 : TextConst 'DEU=ZLG_IMP_1;ENU=PMT_IMP_1';
+      Text017@5157834 : TextConst 'DEU=Zlg.-Importjournal;ENU=Pmt. Import Register';
+      Text018@5157835 : TextConst 'DEU=ZLG_IMP_2;ENU=PMT_IMP_2';
+      Text019@5157836 : TextConst 'DEU=Zlg.-Importschnittstelle;ENU=Pmt. Import Interface';
+      Text021@5157837 : TextConst 'DEU=PI_000000;ENU=PI_000000';
+      Text022@5157838 : TextConst 'DEU=IF_000000;ENU=IF_000000';
+      Text023@5157841 : TextConst 'DEU=*.STA;ENU=*.STA';
+      Text2001@5157816 : TextConst 'DEU=104;ENU=104';
+      Text2002@5157815 : TextConst 'DEU=105;ENU=105';
+      Text2004@5157814 : TextConst 'DEU=109;ENU=109';
+      Text2005@5157803 : TextConst 'DEU=116;ENU=116';
+      Text2006@5157802 : TextConst 'DEU=152;ENU=152';
+      NoSeries@5157839 : Record 308;
+      NoSeriesLine@5157840 : Record 309;
+      SalesSetup@5157820 : Record 311;
+      PurchSetup@5157821 : Record 312;
+      SepaFollowUp@5157832 : Record 5157822;
+      Text025@5157808 : TextConst 'DEU=BA_000000;ENU=BA_000000';
+      Text026@5157811 : TextConst 'DEU=KONTO_SP;ENU=BLOCK_ACC';
+      Text027@5157817 : TextConst 'DEU=Kontensperre Zlg.-Import;ENU=Blocked Bank Accounts';
+      Ask@5157819 : Boolean;
+      NoSeriesMgt@5157822 : Codeunit 396;
+      Text028@5157828 : TextConst 'DEU=*.XML;ENU=*.XML';
+      TextSetupCreated@5157843 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      NewRec@5157844 : Boolean;
+      Profile@5157851 : Record 2000000072;
+      ProfileTxt@5157824 : TextConst 'DEU=OPPLUS BOTH;ENU=OPPLUS BOTH';
+      ProfileDescTxt@5157818 : TextConst 'DEU=OPplus Zahlungsimport und Zahlungsexport;ENU=OPplus Pmt. Import and Pmt. Export';
+    BEGIN
+      IF NOT GUIALLOWED OR Silent THEN
+        Ask := TRUE
+      ELSE
+        Ask := CONFIRM(Text000,FALSE,COMPANYNAME);
+      IF Ask THEN BEGIN
+        IF NOT PmtImpSetup.GET THEN BEGIN
+          PmtImpSetup.INIT;
+          PmtImpSetup.INSERT;  // setup for all companies
+        END;
+        IF PmtImpSetup."Update Version" = '' THEN
+          NewRec := TRUE;
+
+        IF NOT SourceCode.GET(Text001) THEN BEGIN
+          SourceCode.INIT;
+          SourceCode.Code := Text001;
+          SourceCode.Description := Text003;
+          SourceCode.INSERT;
+        END;
+
+        IF NOT GenJnlTemplate.GET(Text001) THEN BEGIN
+          GenJnlTemplate.INIT;
+          GenJnlTemplate.Name := Text001;
+          GenJnlTemplate.Description := Text003;
+          GenJnlTemplate."Page ID" := PAGE::Page5157811;
+          GenJnlTemplate.Type := GenJnlTemplate.Type::"Cash Receipts";
+          GenJnlTemplate."Force Doc. Balance" := TRUE;
+          GenJnlTemplate."Source Code" := Text001;
+          GenJnlTemplate."Test Report ID" := 2;
+          GenJnlTemplate."Posting Report ID" := 3;
+          GenJnlTemplate.VALIDATE("Page ID");
+          GenJnlTemplate.VALIDATE("Test Report ID");
+          GenJnlTemplate.VALIDATE("Posting Report ID");
+          GenJnlTemplate."OPP Template" := TRUE;
+          GenJnlTemplate.INSERT;
+        END;
+
+        AccountingRule2.SETCURRENTKEY(Catchword,"Import to Account No.","Field No.");
+        AccountingRule2.SETRANGE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+        AccountingRule2.SETRANGE(Catchword,Text2001);
+        IF AccountingRule2.ISEMPTY THEN BEGIN
+          AccountingRule.INIT;
+          AccountingRule.VALIDATE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+          AccountingRule."Check Only Account Type" := TRUE;
+          AccountingRule."Document Type" := AccountingRule."Document Type"::Payment;
+          AccountingRule."Account Type" := AccountingRule."Account Type"::Vendor;
+          AccountingRule.Catchword := Text2001;
+          AccountingRule.INSERT(TRUE);
+        END;
+
+        AccountingRule2.SETRANGE(Catchword,Text2002);
+        IF AccountingRule2.ISEMPTY THEN BEGIN
+          AccountingRule.INIT;
+          AccountingRule.VALIDATE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+          AccountingRule."Check Only Account Type" := TRUE;
+          AccountingRule."Document Type" := AccountingRule."Document Type"::Payment;
+          AccountingRule."Account Type" := AccountingRule."Account Type"::Vendor;
+          AccountingRule.Catchword := Text2002;
+          AccountingRule.INSERT(TRUE);
+        END;
+
+        AccountingRule2.SETRANGE(Catchword,Text2004);
+        IF AccountingRule2.ISEMPTY THEN BEGIN
+          AccountingRule.INIT;
+          AccountingRule.VALIDATE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+          AccountingRule."Check Only Account Type" := TRUE;
+          AccountingRule."Document Type" := AccountingRule."Document Type"::Payment;
+          AccountingRule."Account Type" := AccountingRule."Account Type"::Customer;
+          AccountingRule.Catchword := Text2004;
+          AccountingRule.INSERT(TRUE);
+        END;
+        AccountingRule2.SETRANGE(Catchword,Text2005);
+        IF AccountingRule2.ISEMPTY THEN BEGIN
+          AccountingRule.INIT;
+          AccountingRule.VALIDATE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+          AccountingRule."Check Only Account Type" := TRUE;
+          AccountingRule."Document Type" := AccountingRule."Document Type"::Payment;
+          AccountingRule."Account Type" := AccountingRule."Account Type"::Customer;
+          AccountingRule.Catchword := Text2005;
+          AccountingRule.INSERT(TRUE);
+        END;
+        AccountingRule2.SETRANGE(Catchword,Text2006);
+        IF AccountingRule2.ISEMPTY THEN BEGIN
+          AccountingRule.INIT;
+          AccountingRule.VALIDATE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+          AccountingRule."Check Only Account Type" := TRUE;
+          AccountingRule."Document Type" := AccountingRule."Document Type"::Payment;
+          AccountingRule."Account Type" := AccountingRule."Account Type"::Customer;
+          AccountingRule.Catchword := Text2006;
+          AccountingRule.INSERT(TRUE);
+        END;
+
+        IF NOT NoSeries.GET(Text016) THEN BEGIN
+          NoSeries.Code := Text016;
+          NoSeries.Description := Text017;
+          NoSeries."Default Nos." := TRUE;
+          NoSeries.INSERT;
+          IF NOT NoSeriesLine.GET(NoSeries.Code,10000) THEN BEGIN
+            NoSeriesLine."Series Code" := Text016;
+            NoSeriesLine."Line No." := 10000;
+            NoSeriesLine."Starting No." := Text021;
+            NoSeriesLine."Last No. Used" := Text021;
+            NoSeriesLine.Open := TRUE;
+            NoSeriesLine.INSERT;
+          END;
+        END;
+        IF NOT NoSeries.GET(Text018) THEN BEGIN
+          NoSeries.Code := Text018;
+          NoSeries.Description := Text019;
+          NoSeries."Default Nos." := TRUE;
+          NoSeries.INSERT;
+          IF NOT NoSeriesLine.GET(NoSeries.Code,10000) THEN BEGIN
+            NoSeriesLine."Series Code" := Text018;
+            NoSeriesLine."Line No." := 10000;
+            NoSeriesLine."Starting No." := Text022;
+            NoSeriesLine."Last No. Used" := Text022;
+            NoSeriesLine.Open := TRUE;
+            NoSeriesLine.INSERT;
+          END;
+        END;
+
+        IF NOT NoSeries.GET(Text026) THEN BEGIN
+          NoSeries.Code := Text026;
+          NoSeries.Description := Text027;
+          NoSeries."Default Nos." := TRUE;
+          NoSeries.INSERT;
+          IF NOT NoSeriesLine.GET(NoSeries.Code,10000) THEN BEGIN
+            NoSeriesLine."Series Code" := Text026;
+            NoSeriesLine."Line No." := 10000;
+            NoSeriesLine."Starting No." := Text025;
+            NoSeriesLine."Last No. Used" := Text025;
+            NoSeriesLine.Open := TRUE;
+            NoSeriesLine.INSERT;
+          END;
+        END;
+        IF PmtImpSetup."Blocked Bank Acc. Nos." = '' THEN BEGIN
+          PmtImpSetup."Blocked Bank Acc. Nos." := Text026;
+          PmtImpSetup.MODIFY;
+        END;
+        CreateSepaReasonCode('AC01','901','IncorrectAccountNumber');
+        CreateSepaReasonCode('AC04','902','ClosedAccountNumber');
+        CreateSepaReasonCode('AC06','903','BlockedAccount');
+        CreateSepaReasonCode('AG01','904','TransactionForbidden');
+        CreateSepaReasonCode('AG02','905','InvalidBankOperationCode');
+        CreateSepaReasonCode('AM04','906','InsufficientFunds');
+        CreateSepaReasonCode('AM05','907','Duplication');
+        CreateSepaReasonCode('BE04','908','MissingCreditorAddress');
+        CreateSepaReasonCode('MD01','909','NoMandate');
+        CreateSepaReasonCode('MD02','910','MissingMandatoryInformation');
+        CreateSepaReasonCode('FF01','911','InvalidFileFormatForOther');
+        CreateSepaReasonCode('MD06','912','RefundRequestByEndCustomer');
+        CreateSepaReasonCode('MD07','913','EndCustomerDeceased');
+        CreateSepaReasonCode('MS02','914','NotSpecifiedReasonCustomer');
+        CreateSepaReasonCode('MS03','XXX','NotSpecifiedReasonAgent');
+        CreateSepaReasonCode('RC01','915','BankIdentifierIncorrect');
+        CreateSepaReasonCode('TM01','916','Cut-off');
+        CreateSepaReasonCode('RR04','917','RegulatoryReason');
+        CreateSepaReasonCode('SL01','918','SpecificServiceofferedbyDebtorAgent');
+        CreateSepaReasonCode('FOCR','919','FollowingCancellationRequest');
+        CreateSepaReasonCode('DUPL','920148','DuplicatePayment');
+        CreateSepaReasonCode('TECH','921148','---');
+        CreateSepaReasonCode('FRAD','922148','---');
+        CreateSepaReasonCode('AGNT','923148','IncorrectAgent');
+        CreateSepaReasonCode('CUST','925148','RequestedByCustomer');
+        CreateSepaReasonCode('CUTA','926148','CancelUponUnableToApply');
+        CreateSepaReasonCode('UPAY','927148','UnduePayment');
+        CreateSepaReasonCode('BE05','928','UnrecognisedInitiatingParty');
+        CreateSepaReasonCode('AC13','930','InvalidDebtorAccountType');
+        CreateSepaReasonCode('DNOR','932','Debtorbankisnotregistered');
+        CreateSepaReasonCode('CNOR','933','Creditorbankisnotregistered');
+        CreateSepaReasonCode('GBEDV01','0000','Cust/Vend Bank Branch Changed');
+        CreateSepaReasonCode('AM23','914','AmountExceedsSettlementLimit');
+        CreateSepaReasonCode('AG10','933','AgentSuspended ');
+        CreateSepaReasonCode('AG11','933','CreditorAgentSuspended');
+        CreateSepaReasonCode('AB05','939','TimeoutCreditorAgent');
+        CreateSepaReasonCode('AB06','939','TimeoutInstructedAgent');
+        CreateSepaReasonCode('AB07','939','OfflineAgent');
+        CreateSepaReasonCode('AB08','939','OfflineCreditorAgent');
+        CreateSepaReasonCode('AB09','939','ErrorCreditorAgent');
+        CreateSepaReasonCode('AB10','939','ErrorInstructedAgent');
+        IF BankAccount.FINDSET(FALSE) THEN
+          REPEAT
+            BlockBankAccount(BankAccount."Bank Branch No.",BankAccount."Bank Account No.",
+                             BankAccount."SWIFT Code",BankAccount.IBAN,FALSE);
+          UNTIL BankAccount.NEXT = 0;
+
+        IF NewRec THEN BEGIN
+          IF PmtImpSetup."Text Pmt. Sum Posting" = '' THEN
+            PmtImpSetup."Text Pmt. Sum Posting" := Text005;
+          IF PmtImpSetup."Text Application Posting" = '' THEN
+            PmtImpSetup."Text Application Posting" := Text006;
+          IF PmtImpSetup."Text Pmt. Application Posting" = '' THEN
+            PmtImpSetup."Text Pmt. Application Posting" := Text007;
+          IF PmtImpSetup."Text Balance Posting" = '' THEN
+            PmtImpSetup."Text Balance Posting" := Text008;
+          IF PmtImpSetup."Text Rounding Posting" = '' THEN
+            PmtImpSetup."Text Rounding Posting" := Text009;
+
+          PmtImpSetup."Color Applied Entry" := 255;
+          PmtImpSetup."Color Local Application" := 32768;
+          PmtImpSetup."Color Partial Application" := 16711680;
+          PmtImpSetup."Poole Position Cust. Doc. No." := 2;
+          PmtImpSetup."Valid Signs in Document" := '0123456789';
+          PmtImpSetup."Skip Leading Zero" := FALSE;
+          PmtImpSetup."Analyze Cust. Doc. No." := TRUE;
+          PmtImpSetup."Analyze Cust. Ext. Doc. No." := FALSE;
+          PmtImpSetup."Analyze Vend. Doc. No." := FALSE;
+          PmtImpSetup."Analyze Vend. Ext. Doc. No." := TRUE;
+          PmtImpSetup."Analyze Customer Bank Acc. No." := TRUE;
+          PmtImpSetup."Analyze Vendor Bank Acc. No." := TRUE;
+          PmtImpSetup."Analyze Cust. Ledger Amount" := TRUE;
+          PmtImpSetup."Analyze Vendor Ledger Amount" := TRUE;
+          PmtImpSetup."Insert Customer Bank Acc. No." := TRUE;
+          PmtImpSetup."Insert Vendor Bank Acc. No." := TRUE;
+          PmtImpSetup."MT940 File Extension" := Text023;
+          PmtImpSetup."CAMT File Extension" := Text028;
+          PmtImpSetup."Pmt. Import Journal Nos." := Text016;
+          PmtImpSetup."Pmt. Import Interface Nos." := Text018;
+          PmtImpSetup."Blocked Bank Acc. Nos." := Text026;
+          PmtImpSetup."No. of Character Statement No." := 3;
+          PmtImpSetup."Min. Length Customer No." := 0;
+          PmtImpSetup."Max. Length Customer No." := 0;
+          PmtImpSetup."Min. Length Customer Doc. No." := 0;
+          PmtImpSetup."Max. Length Customer Doc. No." := 0;
+          IF SalesSetup.READPERMISSION THEN
+            IF SalesSetup.GET THEN BEGIN
+              IF SalesSetup."Customer Nos." <> '' THEN
+                IF NoSeries.GET(SalesSetup."Customer Nos.") THEN BEGIN
+                  NoSeriesMgt.SetNoSeriesLineFilter(NoSeriesLine,NoSeries.Code,0D);
+                  IF NOT NoSeriesLine.FINDFIRST THEN
+                    NoSeriesLine.INIT;
+                  PmtImpSetup."Min. Length Customer No." := STRLEN(NoSeriesLine."Starting No.");
+                  PmtImpSetup."Max. Length Customer No." := STRLEN(NoSeriesLine."Starting No.");
+                END;
+              IF SalesSetup."Posted Invoice Nos." <> '' THEN
+                IF NoSeries.GET(SalesSetup."Posted Invoice Nos.") THEN BEGIN
+                  NoSeriesMgt.SetNoSeriesLineFilter(NoSeriesLine,NoSeries.Code,0D);
+                  IF NOT NoSeriesLine.FINDFIRST THEN
+                    NoSeriesLine.INIT;
+                  PmtImpSetup."Min. Length Customer Doc. No." := STRLEN(NoSeriesLine."Starting No.");
+                  PmtImpSetup."Max. Length Customer Doc. No." := STRLEN(NoSeriesLine."Starting No.");
+                END;
+            END;
+          PmtImpSetup."Min. Length Vendor No." := 0;
+          PmtImpSetup."Max. Length Vendor No." := 0;
+          PmtImpSetup."Min. Length Vendor Doc. No." := 0;
+          PmtImpSetup."Max. Length Vendor Doc. No." := 0;
+          IF PurchSetup.READPERMISSION THEN
+            IF PurchSetup.GET THEN BEGIN
+              IF PurchSetup."Vendor Nos." <> '' THEN
+                IF NoSeries.GET(PurchSetup."Vendor Nos.") THEN BEGIN
+                  NoSeriesMgt.SetNoSeriesLineFilter(NoSeriesLine,NoSeries.Code,0D);
+                  IF NOT NoSeriesLine.FINDFIRST THEN
+                    NoSeriesLine.INIT;
+                  PmtImpSetup."Min. Length Vendor No." := STRLEN(NoSeriesLine."Starting No.");
+                  PmtImpSetup."Max. Length Vendor No." := STRLEN(NoSeriesLine."Starting No.");
+                END;
+              IF PurchSetup."Posted Invoice Nos." <> '' THEN
+                IF NoSeries.GET(PurchSetup."Posted Invoice Nos.") THEN BEGIN
+                  NoSeriesMgt.SetNoSeriesLineFilter(NoSeriesLine,NoSeries.Code,0D);
+                  IF NOT NoSeriesLine.FINDFIRST THEN
+                    NoSeriesLine.INIT;
+                  PmtImpSetup."Min. Length Vendor Doc. No." := STRLEN(NoSeriesLine."Starting No.");
+                  PmtImpSetup."Max. Length Vendor Doc. No." := STRLEN(NoSeriesLine."Starting No.");
+                END;
+            END;
+
+          PmtImpSetup."Split Posting with Ext. Appl." := TRUE;
+          PmtImpSetup."Analyze Sales Orders" := FALSE;
+          PmtImpSetup."Analyze Sales Shipment" := FALSE;
+          PmtImpSetup."Always fill Application Info" := TRUE;
+          PmtImpSetup."Print Cash Report when Posting" := TRUE;
+
+        END;
+
+        // call the integration event
+        OnCreateNewPmtImportSetUp(PmtImpSetup,NewRec);
+
+        IF NOT Profile.GET(ProfileTxt) THEN BEGIN
+          Profile."Profile ID" := ProfileTxt;
+          Profile.Description := ProfileDescTxt;
+          Profile."Role Center ID" := 5157926;
+          Profile.INSERT;
+        END;
+        IF PmtImpSetup."Update Version" IN ['','7.XX'] THEN BEGIN
+          IF PmtImpSetup."Update Version" <> '7.XX' THEN
+            OPPTriggerMgt.UpdateBankAccountsFromSetup(0);
+          PmtImpSetup."Update Version" := '7.05';
+        END;
+        IF PmtImpSetup."Update Version" IN ['7.05','7.05B'] THEN BEGIN
+          OPPTriggerMgt.UpdateHashValues();
+          PmtImpSetup."Update Version" := '8.00';
+        END;
+        IF PmtImpSetup."Update Version" IN ['8.00','8.00B'] THEN BEGIN
+          UpdateRegPmtInterfaces;
+          SepaFollowUp.MODIFYALL("Account Type",SepaFollowUp."Account Type"::Customer);
+          PmtImpSetup."Update Version" := '9.00';
+        END;
+
+        IF PmtImpSetup."Update Version" IN ['9.00','9.00B'] THEN BEGIN
+          UpdateAccRules;
+          IF NOT NewRec THEN
+            OnUpdateVersion9;
+          PmtImpSetup."Update Version" := '10.00';
+        END;
+        PmtImpSetup.MODIFY(TRUE);
+        IF NOT Silent AND GUIALLOWED THEN
+          MESSAGE(TextSetupCreated);
+      END; // Setup Company?
+
+      Silent := FALSE;
+    END;
+
+    PROCEDURE SetApplicationStatus@5157809(VAR GJLine@5157802 : Record 81);
+    VAR
+      IsFinished@5157803 : Boolean;
+    BEGIN
+      IsFinished := FALSE;
+      // call the integration event
+      OnCheckIsFinished(GJLine,IsFinished);
+      IF NOT IsFinished THEN
+      IF GJLine."Applies-to Doc. No." <> '' THEN
+        IsFinished := TRUE
+      ELSE IF GJLine."Applies-to ID" <> '' THEN
+        IsFinished := TRUE
+      ELSE IF (GJLine."OPP Pmt. Import Entry No." <> 0) AND
+              (GJLine."Account Type" IN [GJLine."Account Type"::"G/L Account",GJLine."Account Type"::"Bank Account"]) AND
+              (GJLine."OPP Applied Account No." = '') AND
+              (GJLine."Account No." <> '')
+      THEN
+        IsFinished := TRUE;
+      IF IsFinished THEN
+        GJLine."OPP Application Status" := GJLine."OPP Application Status"::Finished
+      ELSE IF GJLine."OPP Applied Account No." <> '' THEN
+        GJLine."OPP Application Status" := GJLine."OPP Application Status"::Accounted
+      ELSE IF (GJLine."OPP Pmt. Import Entry No." = 0) AND
+              (GJLine."Account No." <> '')
+      THEN
+        GJLine."OPP Application Status" := GJLine."OPP Application Status"::Finished
+      ELSE
+        GJLine."OPP Application Status" := GJLine."OPP Application Status"::Open;
+    END;
+
+    PROCEDURE Ansi2Ascii@5157835(_String@5157802 : Text[1024]) @5157807 : Text[1024];
+    BEGIN
+      // Converts from ANSI to ASCII
+      EXIT(CONVERTSTR(_String,'╟ⁿΘΓΣαστΩδΦ∩ε∞─┼╔µ╞⌠÷≥√∙ ╓▄°ú╪╫âßφ≤·±╤¬║┐«┴┬└╩╦╚═╬╧╠╙▀╘╥┌█┘',
+                              'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐╡╢╖╥╙╘╓╫╪▐αßΓπΘΩδ'));
+    END;
+
+    PROCEDURE Ascii2Ansi@5157843(_String@5157802 : Text[1024]) @5157807 : Text[1024];
+    BEGIN
+      // Converts from ASCII to ANSI
+      EXIT(CONVERTSTR(_String,'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐╡╢╖╥╙╘╓╫╪▐αßΓπΘΩδ',
+                              '╟ⁿΘΓΣαστΩδΦ∩ε∞─┼╔µ╞⌠÷≥√∙ ╓▄°ú╪╫âßφ≤·±╤¬║┐«┴┬└╩╦╚═╬╧╠╙▀╘╥┌█┘'));
+    END;
+
+    PROCEDURE UpdatePmtImportLine@5157802(VAR GenJnlLine@5157803 : Record 81);
+    VAR
+      PmtImportLine@5157802 : Record 5157809;
+      BankStatement@5157804 : Record 275;
+      BankStatementLine@5157805 : Record 276;
+      SEPAErrorCode@5157809 : Record 5157821;
+      SEPAFollowUp@5157808 : Record 5157822;
+      SEPAFollowUp2@5157810 : Record 5157822;
+      GenJnlLine2@5157811 : Record 81;
+      RegisteredPmtInterface@5157812 : Record 5158000;
+      BankAccount@5157813 : Record 270;
+      InterfaceFound@5157806 : Boolean;
+      RegInterfaceNotFoundError@5157807 : TextConst 'DEU=%1 %2 wurde für Mandant %3 nicht gefunden. Bitte überprüfen Sie die Zlg. Import Schnittstellen.;ENU=%1 %2 for Company %3 could not be found. Please check your Pmt. Import Interfaces.';
+      ToCompleteTxt@5157814 : TextConst 'DEU=Bitte Beschreibung vervollständigen;ENU=Please complete description';
+    BEGIN
+      IF GenJnlLine."OPP Pmt. Import Entry No." <> 0 THEN BEGIN
+        IF PmtImportLine.GET(GenJnlLine."OPP Pmt. Import Entry No.") THEN BEGIN
+          IF RegisteredPmtInterface.Code <> PmtImportLine."Pmt. Import Interface Code" THEN BEGIN
+            RegisteredPmtInterface.SETCURRENTKEY(Code,"Goes to Company");
+            RegisteredPmtInterface.SETRANGE(Code,PmtImportLine."Pmt. Import Interface Code");
+            RegisteredPmtInterface.SETRANGE("Goes to Company",COMPANYNAME);
+            InterfaceFound := RegisteredPmtInterface.FINDFIRST;
+            IF NOT InterfaceFound THEN
+              // create error
+              ERROR(RegInterfaceNotFoundError,RegisteredPmtInterface.TABLECAPTION,PmtImportLine."Pmt. Import Interface Code",COMPANYNAME);
+            END;
+
+          IF PmtImportRegister."No." <> PmtImportLine."Import Register No." THEN
+            IF NOT PmtImportRegister.GET(PmtImportLine."Import Register No.") THEN
+              PmtImportRegister.INIT;
+          IF RegisteredPmtInterface."Delete Entries after Posting" OR RegisteredPmtInterface."Treat as Bank Statement" THEN BEGIN
+            IF RegisteredPmtInterface."Treat as Bank Statement" AND
+               (RegisteredPmtInterface."Import to Account Type" = RegisteredPmtInterface."Import to Account Type"::"Bank Account") AND
+               (RegisteredPmtInterface."Import to Account No." <> '') AND
+               (PmtImportLine."Statement No." <> '') AND
+               ((GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Bank Account") OR
+                (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Bank Account"))
+            THEN BEGIN
+              IF NOT BankStatement.GET(RegisteredPmtInterface."Import to Account No.",PmtImportLine."Statement No.") THEN BEGIN
+                BankAccount.GET(RegisteredPmtInterface."Import to Account No.");
+                BankStatement."Bank Account No." := RegisteredPmtInterface."Import to Account No.";
+                BankStatement."Statement No." := PmtImportLine."Statement No.";
+                BankStatement."Statement Ending Balance" := PmtImportRegister."Statement Ending Balance";
+                BankStatement."Statement Date" := PmtImportLine."Posting Date";
+                BankStatement."Balance Last Statement" := PmtImportRegister."Balance Last Statement";
+                BankStatement.INSERT;
+              END;
+              IF NOT BankStatementLine.GET(RegisteredPmtInterface."Import to Account No.",
+                PmtImportLine."Statement No.",
+                PmtImportLine."Statement Line No.")
+              THEN BEGIN
+                BankStatementLine."Bank Account No." := RegisteredPmtInterface."Import to Account No.";
+                BankStatementLine."Statement No." := PmtImportLine."Statement No.";
+                BankStatementLine."Statement Line No." := PmtImportLine."Statement Line No.";
+                BankStatementLine."Document No." := GenJnlLine."Document No.";
+                BankStatementLine."Transaction Date" := PmtImportLine."Posting Date";
+                BankStatementLine.Description := GenJnlLine.Description;
+                IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Bank Account" THEN
+                  BankStatementLine."Statement Amount" := GenJnlLine.Amount
+                ELSE
+                  BankStatementLine."Statement Amount" := -GenJnlLine.Amount;
+                BankStatementLine.INSERT;
+              END;
+            END;
+            IF RegisteredPmtInterface."Delete Entries after Posting" THEN BEGIN
+              GenJnlLine."OPP Pmt. Import Entry No." := 0;
+              PmtImportLine.DELETE;
+              IF PmtImportRegister."No." <> '' THEN BEGIN
+                PmtImportRegister.CALCFIELDS("No. of Entries");
+                IF PmtImportRegister."No. of Entries" = 0 THEN
+                  PmtImportRegister.DELETE;
+              END;
+            END;
+          END;
+          IF NOT RegisteredPmtInterface."Delete Entries after Posting" AND NOT PmtImportLine.Posted THEN BEGIN
+            PmtImportLine.Posted := TRUE;
+            PmtImportLine."Posted Document No." := GenJnlLine."Document No.";
+            PmtImportLine.MODIFY;
+            IF PmtImportLine."Sepa Error Code" <> '' THEN BEGIN
+              IF SEPAErrorCode.GET(PmtImportLine."Sepa Error Code") THEN BEGIN
+                IF SEPAErrorCode."Create Follow Up" THEN BEGIN
+                  GenJnlLine2.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+                  GenJnlLine2.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+                  GenJnlLine2.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+                  GenJnlLine2.SETRANGE("Posting Date",GenJnlLine."Posting Date");
+                  GenJnlLine2.SETRANGE("Document No.",GenJnlLine."Document No.");
+                  GenJnlLine2.SETRANGE("OPP Applied Account Type",GenJnlLine2."OPP Applied Account Type"::Customer);
+                  IF NOT GenJnlLine2.FINDFIRST THEN
+                    CLEAR(GenJnlLine2);
+
+                  IF NOT SEPAFollowUp2.FINDLAST THEN
+                    SEPAFollowUp2.INIT;
+                  SEPAFollowUp.INIT;
+                  SEPAFollowUp."Entry No." := SEPAFollowUp2."Entry No." + 1;
+                  SEPAFollowUp."Account No." := GenJnlLine2."OPP Applied Account No.";
+                  SEPAFollowUp."Posting Date" := GenJnlLine."Posting Date";
+                  SEPAFollowUp."Document No." := GenJnlLine."Document No.";
+                  SEPAFollowUp."Pmt. Import Entry No." := PmtImportLine."Entry No.";
+                  SEPAFollowUp."Mandate ID" := COPYSTR(PmtImportLine."Mandate ID (MREF)",1,MAXSTRLEN(SEPAFollowUp."Mandate ID"));
+                  SEPAFollowUp."Sepa Error Code" := PmtImportLine."Sepa Error Code";
+                  SEPAFollowUp."Account Type" := SEPAFollowUp."Account Type"::Customer;
+                  SEPAFollowUp.INSERT;
+                END;
+              END ELSE BEGIN
+                SEPAErrorCode.Code := PmtImportLine."Sepa Error Code";
+                SEPAErrorCode."Import to Account No." := RegisteredPmtInterface."Import to Account No.";
+                SEPAErrorCode.Description := ToCompleteTxt;
+                SEPAErrorCode.INSERT;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateCLEntry@5157812(VAR CLEntry@5157802 : Record 21;GenJnlLine@5157803 : Record 81);
+    VAR
+      PmtImportLine@5157805 : Record 5157809;
+      CustBank@5157807 : Record 287;
+      ImportedCVBank@5157811 : Record 5157831;
+      CVRules@5157812 : Record 5157832;
+      i@5157806 : Integer;
+      HashValue@5157808 : Text[50];
+      TestCode@5157810 : Code[20];
+    BEGIN
+      IF NOT OPPPmtImportSetupInfo.InsertCustBank THEN
+        EXIT;
+      IF CVRules.GET(CVRules."Account Type"::Customer,CLEntry."Customer No.") THEN
+        IF CVRules."Skip Bank Acc. in Bank Import" THEN
+         EXIT;
+      IF GenJnlLine."OPP Pmt. Import Entry No." = 0 THEN
+        EXIT;
+      IF NOT PmtImportLine.GET(GenJnlLine."OPP Pmt. Import Entry No.") THEN
+        EXIT;
+      IF PmtImportLine."Account Orderer" = '' THEN
+        EXIT;
+      i := MAXSTRLEN(CustBank.Code);
+      // case 1: direct GET/FIND possible
+      IF STRLEN(PmtImportLine."Account Orderer") <= i THEN
+        TestCode := DELCHR(COPYSTR(PmtImportLine."Account Orderer",1,i),'<>')
+      ELSE
+        TestCode := DELCHR(COPYSTR(PmtImportLine."Account Orderer",STRLEN(PmtImportLine."Account Orderer")-i+1,i),'<>');
+      IF CustBank.GET(GenJnlLine."OPP Applied Account No.",TestCode) THEN
+        EXIT;
+      IF ImportedCVBank.GET(ImportedCVBank."Account Type"::Customer,GenJnlLine."OPP Applied Account No.",TestCode) THEN
+        EXIT;
+      // case 2: it is IBAN, then filter IBAN HashValue
+      IF STRLEN(DELCHR(PmtImportLine."Account Orderer",'=','01234567890')) > 0 THEN
+        HashValue := PmtImportLine."Account Orderer"
+      ELSE
+        HashValue := PmtImportLine."Bank Orderer" + PmtImportLine."Account Orderer";
+
+      CustBank.SETFILTER("Customer No.",'%1|%2',GenJnlLine."OPP Applied Account No.",'');
+      CustBank.SETRANGE("OPP Hash Value IBAN",HashValue);
+      IF NOT CustBank.ISEMPTY THEN
+        EXIT;
+
+      ImportedCVBank.SETRANGE("Account Type",ImportedCVBank."Account Type"::Customer);
+      ImportedCVBank.SETFILTER("Account No.",'%1|%2',GenJnlLine."OPP Applied Account No.",'');
+      ImportedCVBank.SETRANGE("Hash Value IBAN",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      // case 3: it is a combination of BIC / account no.
+      CustBank.SETRANGE("OPP Hash Value IBAN");
+      ImportedCVBank.SETRANGE("Hash Value IBAN");
+      HashValue := PmtImportLine."Bank Orderer" + PmtImportLine."Account Orderer";
+
+      CustBank.SETRANGE("OPP Hash Value SWIFT/Acc. No.",HashValue);
+      IF NOT CustBank.ISEMPTY THEN
+        EXIT;
+      ImportedCVBank.SETRANGE("Hash Value SWIFT / Acc. No.",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      CustBank.SETRANGE("OPP Hash Value SWIFT/Acc. No.");
+      ImportedCVBank.SETRANGE("Hash Value SWIFT / Acc. No.");
+
+      // case 4: it is a combination of bank branch no. / account no.
+      CustBank.SETRANGE("OPP Hash Value Branch/Acc. No.",HashValue);
+      IF NOT CustBank.ISEMPTY THEN
+        EXIT;
+      ImportedCVBank.SETRANGE("Hash Value Branch / Acc. No.",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      CustBank.SETRANGE("OPP Hash Value Branch/Acc. No.");
+      CustBank.SETRANGE("Bank Branch No.",PmtImportLine."Bank Orderer");
+      CustBank.SETRANGE("Bank Account No.",PmtImportLine."Account Orderer");
+      IF NOT CustBank.ISEMPTY THEN
+        EXIT;
+
+      ImportedCVBank.SETRANGE("Hash Value Branch / Acc. No.");
+      ImportedCVBank.SETRANGE("Bank Branch No.",PmtImportLine."Bank Orderer");
+      ImportedCVBank.SETRANGE("Bank Account No.",PmtImportLine."Account Orderer");
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+      CreateNewBank(PmtImportLine,i,GenJnlLine);
+    END;
+
+    PROCEDURE UpdateVLEntry@5157813(VAR VLEntry@5157802 : Record 25;GenJnlLine@5157803 : Record 81);
+    VAR
+      PmtImportLine@5157807 : Record 5157809;
+      VendBank@5157806 : Record 288;
+      ImportedCVBank@5157810 : Record 5157831;
+      CVRules@5157811 : Record 5157832;
+      i@5157805 : Integer;
+      HashValue@5157812 : Text[50];
+      TestCode@5157808 : Code[20];
+    BEGIN
+      IF NOT OPPPmtImportSetupInfo.InsertVendBank THEN
+        EXIT;
+      IF CVRules.GET(CVRules."Account Type"::Vendor,VLEntry."Vendor No.") THEN
+        IF CVRules."Skip Bank Acc. in Bank Import" THEN
+      IF GenJnlLine."OPP Pmt. Import Entry No." = 0 THEN
+        EXIT;
+      IF NOT PmtImportLine.GET(GenJnlLine."OPP Pmt. Import Entry No.") THEN
+        EXIT;
+      IF PmtImportLine."Account Orderer" = '' THEN
+        EXIT;
+      i := MAXSTRLEN(VendBank.Code);
+      // case 1: direct GET/FIND possible
+      IF STRLEN(PmtImportLine."Account Orderer") <= i THEN
+        TestCode := DELCHR(COPYSTR(PmtImportLine."Account Orderer",1,i),'<>')
+      ELSE
+        TestCode := DELCHR(COPYSTR(PmtImportLine."Account Orderer",STRLEN(PmtImportLine."Account Orderer")-i+1,i),'<>');
+      IF VendBank.GET(GenJnlLine."OPP Applied Account No.",TestCode) THEN
+        EXIT;
+      IF ImportedCVBank.GET(ImportedCVBank."Account Type"::Vendor,GenJnlLine."OPP Applied Account No.",TestCode) THEN
+        EXIT;
+      // case 2: it is IBAN, then filter IBAN HashValue
+      IF STRLEN(DELCHR(PmtImportLine."Account Orderer",'=','01234567890')) > 0 THEN
+        HashValue := PmtImportLine."Account Orderer"
+      ELSE
+        HashValue := PmtImportLine."Bank Orderer" + PmtImportLine."Account Orderer";
+
+      VendBank.SETFILTER("Vendor No.",'%1|%2',GenJnlLine."OPP Applied Account No.",'');
+      VendBank.SETRANGE("OPP Hash Value IBAN",HashValue);
+      IF NOT VendBank.ISEMPTY THEN
+        EXIT;
+
+      ImportedCVBank.SETRANGE("Account Type",ImportedCVBank."Account Type"::Vendor);
+      ImportedCVBank.SETFILTER("Account No.",'%1|%2',GenJnlLine."OPP Applied Account No.",'');
+      ImportedCVBank.SETRANGE("Hash Value IBAN",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      // case 3: it is a combination of BIC / account no.
+      VendBank.SETRANGE("OPP Hash Value IBAN");
+      ImportedCVBank.SETRANGE("Hash Value IBAN");
+      HashValue := PmtImportLine."Bank Orderer" + PmtImportLine."Account Orderer";
+
+      VendBank.SETRANGE("OPP Hash Value SWIFT/Acc. No.",HashValue);
+      IF NOT VendBank.ISEMPTY THEN
+        EXIT;
+      ImportedCVBank.SETRANGE("Hash Value SWIFT / Acc. No.",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      VendBank.SETRANGE("OPP Hash Value SWIFT/Acc. No.");
+      ImportedCVBank.SETRANGE("Hash Value SWIFT / Acc. No.");
+
+      // case 4: it is a combination of bank branch no. / account no.
+      VendBank.SETRANGE("OPP Hash Value Branch/Acc. No.",HashValue);
+      IF NOT VendBank.ISEMPTY THEN
+        EXIT;
+      ImportedCVBank.SETRANGE("Hash Value Branch / Acc. No.",HashValue);
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+
+      VendBank.SETRANGE("OPP Hash Value Branch/Acc. No.");
+      VendBank.SETRANGE("Bank Branch No.",PmtImportLine."Bank Orderer");
+      VendBank.SETRANGE("Bank Account No.",PmtImportLine."Account Orderer");
+      IF NOT VendBank.ISEMPTY THEN
+        EXIT;
+
+      ImportedCVBank.SETRANGE("Hash Value Branch / Acc. No.");
+      ImportedCVBank.SETRANGE("Bank Branch No.",PmtImportLine."Bank Orderer");
+      ImportedCVBank.SETRANGE("Bank Account No.",PmtImportLine."Account Orderer");
+      IF NOT ImportedCVBank.ISEMPTY THEN
+        EXIT;
+      CreateNewBank(PmtImportLine,i,GenJnlLine);
+    END;
+
+    PROCEDURE BlockBankAccount@5157814(BankBranch@5157802 : Code[50];BankAccountNo@5157803 : Code[50];Bic@5157810 : Code[50];IBAN@5157811 : Code[50];Ask@5157808 : Boolean);
+    VAR
+      ImportedCVBankAccount@5157804 : Record 5157831;
+      ImportedCVBankAccount2@5157814 : Record 5157831;
+      Text000@5157807 : TextConst 'DEU=Soll das Bankkonto %1 %2, %3 %4 für den Zlg.-Import gesperrt werden?;ENU=Block Bank Account %1 %2, %3 %4 for Pmt. Import?';
+      Text001@5157806 : TextConst 'DEU=Gesperrt für Zlg-Imp. am;ENU=Blocked for Pmt.Imp. per';
+      Text002@5157809 : TextConst 'DEU=Die Felder %1 und %2 oder %3 und %4 dürfen nicht leer sein, wenn Sie ein Konto sperren wollen.;ENU=The Fields %1 and %2 or %3 and %4 must not be empty, when blocking a Bank Account.';
+      ImportedCVBankAccount3@5157805 : Record 5157831;
+      ByBankBranchAccountNo@5157812 : Boolean;
+      ByBicIBAN@5157813 : Boolean;
+      NoSeriesMgt@5157815 : Codeunit 396;
+      NextNo@5157817 : Code[50];
+    BEGIN
+      ByBicIBAN := FALSE;
+      ByBankBranchAccountNo := FALSE;
+      IF (BankBranch <> '') AND (BankAccountNo <> '') THEN
+        ByBankBranchAccountNo := TRUE;
+      IF (Bic <> '') AND (IBAN <> '') THEN
+        ByBicIBAN := TRUE;
+
+      IF Ask THEN BEGIN
+        IF (NOT ByBicIBAN) AND (NOT ByBankBranchAccountNo) THEN
+          ERROR(Text002,
+            ImportedCVBankAccount.FIELDCAPTION("Bank Account No."),
+            ImportedCVBankAccount.FIELDCAPTION("Bank Branch No."),
+            ImportedCVBankAccount.FIELDCAPTION("SWIFT Code"),
+            ImportedCVBankAccount.FIELDCAPTION(IBAN));
+
+        IF (ByBankBranchAccountNo) AND (NOT ByBicIBAN) THEN
+          IF NOT CONFIRM(Text000,FALSE,
+               ImportedCVBankAccount.FIELDCAPTION("Bank Account No."),BankAccountNo,
+               ImportedCVBankAccount.FIELDCAPTION("Bank Branch No."),BankBranch)
+          THEN
+            EXIT;
+
+        IF ByBicIBAN THEN
+          IF NOT CONFIRM(Text000,FALSE,
+            ImportedCVBankAccount.FIELDCAPTION("SWIFT Code"),Bic,
+            ImportedCVBankAccount.FIELDCAPTION(IBAN),IBAN)
+          THEN
+            EXIT;
+      END ELSE IF (NOT ByBankBranchAccountNo) AND (NOT ByBicIBAN) THEN
+        EXIT;
+
+      GET_PmtImpSetup;
+      GlobalPmtImpSetup.TESTFIELD("Blocked Bank Acc. Nos.");
+      ImportedCVBankAccount.INIT;
+      ImportedCVBankAccount."Account Type" := 0;
+      ImportedCVBankAccount."Account No." := '';
+      ImportedCVBankAccount."Bank Branch No." := BankBranch;
+      ImportedCVBankAccount."Bank Account No." := BankAccountNo;
+      ImportedCVBankAccount."SWIFT Code" := Bic;
+      ImportedCVBankAccount.IBAN := IBAN;
+      ImportedCVBankAccount.Name := Text001 + ' ' + FORMAT(TODAY);
+      CreateHashValue(ImportedCVBankAccount."Bank Account No.",
+        ImportedCVBankAccount."Bank Branch No.",
+        ImportedCVBankAccount.IBAN,
+        ImportedCVBankAccount."SWIFT Code",
+        ImportedCVBankAccount."Hash Value Branch / Acc. No.",
+        ImportedCVBankAccount."Hash Value IBAN",
+        ImportedCVBankAccount."Hash Value SWIFT / Acc. No.");
+      ImportedCVBankAccount2.SETCURRENTKEY("Hash Value IBAN");
+      ImportedCVBankAccount2.SETRANGE("Hash Value IBAN",ImportedCVBankAccount."Hash Value IBAN");
+      ImportedCVBankAccount2.SETRANGE("Hash Value SWIFT / Acc. No.",ImportedCVBankAccount."Hash Value SWIFT / Acc. No.");
+      ImportedCVBankAccount2.SETRANGE("Hash Value Branch / Acc. No.",ImportedCVBankAccount."Hash Value Branch / Acc. No.");
+      ImportedCVBankAccount2.SETRANGE("Account No.",'');
+      IF NOT ImportedCVBankAccount2.FINDFIRST THEN BEGIN
+        NextNo := NoSeriesMgt.GetNextNo(GlobalPmtImpSetup."Blocked Bank Acc. Nos.",TODAY,TRUE);
+        ImportedCVBankAccount.Code := NextNo;
+        IF NOT ImportedCVBankAccount3.GET(ImportedCVBankAccount."Account Type",ImportedCVBankAccount."Account No.",ImportedCVBankAccount.Code) THEN
+          ImportedCVBankAccount.INSERT;
+      END;
+    END;
+
+    PROCEDURE SaveAccountingRuleDim@5157831(FieldNumber@5157803 : Integer;ShortcutDimCode@5157804 : Code[20];VAR AccountingRule@5157802 : Record 5157811);
+    BEGIN
+      IF ShortcutDimCode <> '' THEN BEGIN
+        CASE FieldNumber OF
+         13: AccountingRule."Shortcut Dimension 3 Code" := ShortcutDimCode;
+         14: AccountingRule."Shortcut Dimension 4 Code" := ShortcutDimCode;
+         15: AccountingRule."Shortcut Dimension 5 Code" := ShortcutDimCode;
+         16: AccountingRule."Shortcut Dimension 6 Code" := ShortcutDimCode;
+         17: AccountingRule."Shortcut Dimension 7 Code" := ShortcutDimCode;
+         18: AccountingRule."Shortcut Dimension 8 Code" := ShortcutDimCode;
+
+         23: AccountingRule."Shortcut Dim. 3 Code 2nd Line" := ShortcutDimCode;
+         24: AccountingRule."Shortcut Dim. 4 Code 2nd Line" := ShortcutDimCode;
+         25: AccountingRule."Shortcut Dim. 5 Code 2nd Line" := ShortcutDimCode;
+         26: AccountingRule."Shortcut Dim. 6 Code 2nd Line" := ShortcutDimCode;
+         27: AccountingRule."Shortcut Dim. 7 Code 2nd Line" := ShortcutDimCode;
+         28: AccountingRule."Shortcut Dim. 8 Code 2nd Line" := ShortcutDimCode;
+
+         33: AccountingRule."Shortcut Dim. 3 Code 3rd Line" := ShortcutDimCode;
+         34: AccountingRule."Shortcut Dim. 4 Code 3rd Line" := ShortcutDimCode;
+         35: AccountingRule."Shortcut Dim. 5 Code 3rd Line" := ShortcutDimCode;
+         36: AccountingRule."Shortcut Dim. 6 Code 3rd Line" := ShortcutDimCode;
+         37: AccountingRule."Shortcut Dim. 7 Code 3rd Line" := ShortcutDimCode;
+         38: AccountingRule."Shortcut Dim. 8 Code 3rd Line" := ShortcutDimCode;
+
+         43: AccountingRule."Shortcut Dim. 3 Code 4th Line" := ShortcutDimCode;
+         44: AccountingRule."Shortcut Dim. 4 Code 4th Line" := ShortcutDimCode;
+         45: AccountingRule."Shortcut Dim. 5 Code 4th Line" := ShortcutDimCode;
+         46: AccountingRule."Shortcut Dim. 6 Code 4th Line" := ShortcutDimCode;
+         47: AccountingRule."Shortcut Dim. 7 Code 4th Line" := ShortcutDimCode;
+         48: AccountingRule."Shortcut Dim. 8 Code 4th Line" := ShortcutDimCode;
+        END;
+      END;
+    END;
+
+    PROCEDURE GET_PmtImpSetup@5157815();
+    BEGIN
+      IF PmtImpSetupRead THEN
+        EXIT;
+      IF NOT PmtImpSetupRead THEN BEGIN
+        GlobalPmtImpSetup.GET;
+        GLSetup.GET;
+      END;
+      PmtImpSetupRead := TRUE;
+    END;
+
+    PROCEDURE ExtractFilePath@5157824(Filename@5157802 : Text[1024]) Path : Text[1024];
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      CLEAR(Path);
+      IF STRPOS(Filename,'/') < 1 THEN BEGIN
+        i := STRPOS(Filename,'\');
+        WHILE STRPOS(Filename,'\') > 0 DO BEGIN
+          Path += COPYSTR(Filename,1,i);
+          Filename := COPYSTR(Filename,i + 1);
+          i := STRPOS(Filename,'\');
+        END;
+      END ELSE BEGIN
+        i := STRPOS(Filename,'/');
+        WHILE STRPOS(Filename,'/') > 0 DO BEGIN
+          Path += COPYSTR(Filename,1,i);
+          Filename := COPYSTR(Filename,i + 1);
+          i := STRPOS(Filename,'/');
+        END;
+      END;
+      EXIT(Path);
+    END;
+
+    PROCEDURE ExtractFileExtension@5157826(Filename@5157802 : Text[1024]) : Text[30];
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      i := STRPOS(Filename,'.');
+      WHILE i > 0 DO BEGIN
+        Filename := COPYSTR(Filename,i + 1);
+        i := STRPOS(Filename,'.');
+      END;
+      EXIT(Filename);
+    END;
+
+    PROCEDURE ExtractFileBaseName@5157825(Filename@5157802 : Text[1024]) Basename : Text[255];
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      CLEAR(Basename);
+      Filename := FileMgt.GetFileName(Filename);
+      i := STRPOS(Filename,'.');
+      WHILE i > 0 DO BEGIN
+        Basename += COPYSTR(Filename,1,i);
+        Filename := COPYSTR(Filename,i + 1);
+        i := STRPOS(Filename,'.');
+      END;
+      EXIT(DELCHR(Basename,'>','.'));
+    END;
+
+    PROCEDURE StrPosR@5157832(Where@5157802 : Text[1024];What@5157803 : Text[30]) Result : Integer;
+    VAR
+      i@5157804 : Integer;
+    BEGIN
+      i := STRPOS(Where,What);
+      WHILE i > 0 DO BEGIN
+        i := STRPOS(Where,What);
+        IF i > 0 THEN BEGIN
+          Where := COPYSTR(Where,i + 1);
+          Result += i;
+        END;
+      END;
+      EXIT(Result);
+    END;
+
+    PROCEDURE GetPmtImportFilename@5157833(VAR Importfilename@5157802 : Text[1024];WinCaption@5157806 : Text[80];FileMask@5157803 : Text[80]) : Boolean;
+    VAR
+      Text10000@5157804 : TextConst 'DEU=Datei öffnen;ENU=Open File';
+      FileMgt@5157805 : Codeunit 419;
+    BEGIN
+      IF WinCaption = '' THEN
+        WinCaption := Text10000;
+      IF FileMask = '' THEN
+        FileMask := '*.*';
+      Importfilename := FileMgt.OpenFileDialog(WinCaption,Importfilename,FileMask);
+      IF (STRPOS(Importfilename,'*') > 0) OR (Importfilename = '') THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckIfBIC_IBAN@5157828(BankOrderer@5157802 : Text[35];AccountOrderer@5157803 : Text[35]) : Boolean;
+    VAR
+      StrBIC@5157804 : Text[6];
+      StrCountry@5157805 : Text[2];
+      StrIBAN@5157806 : Text[2];
+    BEGIN
+      IF STRLEN(DELCHR(BankOrderer,'=','01234567890')) > 0 THEN BEGIN
+        StrBIC := COPYSTR(BankOrderer,1,6);
+        IF STRLEN(DELCHR(StrBIC,'=','01234567890')) > 0 THEN
+          StrCountry := COPYSTR(StrBIC,5,2);
+      END;
+      IF STRLEN(DELCHR(AccountOrderer,'=','01234567890')) > 0 THEN
+        StrIBAN := COPYSTR(AccountOrderer,1,2)
+      ELSE
+        EXIT(FALSE);
+      IF (StrIBAN = StrCountry) OR (StrCountry = '') THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE CheckIfBIC@5157830(BankOrderer@5157802 : Text[35]) : Boolean;
+    VAR
+      StrBIC@5157804 : Text[6];
+      StrCountry@5157805 : Text[2];
+    BEGIN
+      IF STRLEN(DELCHR(BankOrderer,'=','01234567890')) > 0 THEN BEGIN
+        StrBIC := COPYSTR(BankOrderer,1,6);
+        IF STRLEN(DELCHR(StrBIC,'=','01234567890')) > 0 THEN
+          StrCountry := COPYSTR(StrBIC,5,2);
+        IF StrCountry <> '' THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE DeleteAppLineDetails@5157837(GenJnlLine@5157802 : Record 81);
+    VAR
+      AppLineDetails@5157803 : Record 5157804;
+    BEGIN
+      AppLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      AppLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      AppLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF NOT AppLineDetails.ISEMPTY THEN
+        AppLineDetails.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE CleanLine@5157838(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      GenJnlLine."OPP Applied Account No." := '';
+      GenJnlLine."Applies-to ID" := '';
+      GenJnlLine."Applies-to Doc. No." := '';
+      // call the integration event
+      OnAfterCleanLine(GenJnlLine);
+      DeleteAppLineDetails(GenJnlLine);
+    END;
+
+    PROCEDURE CreateNewBank@5157845(PmtImportLine@5157802 : Record 5157809;i@5157805 : Integer;GenJnlLine@5157808 : Record 81);
+    VAR
+      ImportedCVBank@5157803 : Record 5157831;
+      Text000@5157806 : TextConst 'DEU=Angelegt am %1.;ENU=Created at %1.';
+      ImportedCVBank2@5157809 : Record 5157831;
+    BEGIN
+      ImportedCVBank.LOCKTABLE;
+      ImportedCVBank.INIT;
+      ImportedCVBank.Name := PmtImportLine.Orderer;
+      ImportedCVBank."Name 2" := PmtImportLine."Orderer 2";
+      IF CheckIfBIC_IBAN(PmtImportLine."Bank Orderer",PmtImportLine."Account Orderer") THEN BEGIN
+        ImportedCVBank."SWIFT Code" := DELCHR(PmtImportLine."Bank Orderer",'<>');
+        ImportedCVBank.IBAN := DELCHR(PmtImportLine."Account Orderer",'<>');
+      END ELSE BEGIN
+        IF CheckIfBIC(PmtImportLine."Bank Orderer") THEN
+          ImportedCVBank."SWIFT Code" := DELCHR(PmtImportLine."Bank Orderer",'<>')
+        ELSE
+          ImportedCVBank."Bank Branch No." := DELCHR(PmtImportLine."Bank Orderer",'<>');
+        ImportedCVBank."Bank Account No." := DELCHR(PmtImportLine."Account Orderer",'<>');
+      END;
+      IF STRLEN(PmtImportLine."Account Orderer") <= i THEN
+        ImportedCVBank.Code := DELCHR(COPYSTR(PmtImportLine."Account Orderer",1,i),'<>')
+      ELSE
+        ImportedCVBank.Code := DELCHR(COPYSTR(PmtImportLine."Account Orderer",STRLEN(PmtImportLine."Account Orderer")-i+1,i),'<>');
+      ImportedCVBank."Account Type" := GenJnlLine."OPP Applied Account Type";
+      ImportedCVBank."Account No." := GenJnlLine."OPP Applied Account No.";
+      ImportedCVBank.Description := STRSUBSTNO(Text000,GenJnlLine."Posting Date");
+      ImportedCVBank."Description 2" :=
+        PmtImportLine."Pmt. Import Interface Code" +
+        '/' +
+        PmtImportLine."Statement No." +
+        '/' +
+        FORMAT(GenJnlLine."OPP Pmt. Import Entry No.");
+      CreateHashValue(ImportedCVBank."Bank Account No.",ImportedCVBank."Bank Branch No.",ImportedCVBank.IBAN,ImportedCVBank."SWIFT Code",
+        ImportedCVBank."Hash Value Branch / Acc. No.",ImportedCVBank."Hash Value IBAN",ImportedCVBank."Hash Value SWIFT / Acc. No.");
+
+      IF NOT ImportedCVBank2.GET(ImportedCVBank."Account Type",ImportedCVBank."Account No.",ImportedCVBank.Code) THEN
+        ImportedCVBank.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateHashValue@5157816(AccountNo@5157802 : Code[50];BankBranchNo@5157809 : Code[50];IBAN@5157807 : Code[50];SWIFT@5157812 : Code[20];VAR HashValue1@5157810 : Text[50];VAR HashValue2@5157811 : Text[50];VAR HashValue3@5157808 : Text[50]);
+    VAR
+      Str@5157806 : Text[100];
+      Chr@5157805 : Text[1];
+      Max@5157804 : Integer;
+      i@5157803 : Integer;
+    BEGIN
+      // Init Values
+      HashValue1 := '';
+      HashValue2 := '';
+      HashValue3 := '';
+      // Calculate new normed Values
+      Str := BankBranchNo + AccountNo;
+      Max := STRLEN(Str);
+      FOR i := 1 TO Max DO BEGIN
+        Chr := COPYSTR(Str,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',Chr) > 0 THEN
+          HashValue1 += Chr;
+      END;
+
+      Str := IBAN;
+      Max := STRLEN(Str);
+      FOR i := 1 TO Max DO BEGIN
+        Chr := COPYSTR(Str,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',Chr) > 0 THEN
+          HashValue2 += Chr;
+      END;
+
+      Str := SWIFT + AccountNo;
+      Max := STRLEN(Str);
+      FOR i := 1 TO Max DO BEGIN
+        Chr := COPYSTR(Str,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',Chr) > 0 THEN
+          HashValue3 += Chr;
+      END;
+    END;
+
+    PROCEDURE CreateSepaReasonCode@5157844(Reasoncode@5157802 : Code[10];GVCSupp@5157803 : Code[10];Reason@5157804 : Text[50]);
+    VAR
+      SepaReasonCode@5157805 : Record 5157821;
+      TextAC01@5157806 : TextConst 'DEU=Kontonummer fehlerhaft;ENU=Account Number is incorrect';
+      TextAC04@5157807 : TextConst 'DEU=Konto aufgelöst;ENU=Account is closed';
+      TextAC06@5157808 : TextConst 'DEU=Konto gesperrt;ENU=Account is blocked';
+      TextAG01@5157809 : TextConst 'DEU=Zahlungsart nicht zugelassen;ENU=Transaction forbidden';
+      TextAG02@5157810 : TextConst 'DEU=Transaktions-Code unzulässig;ENU=Invalid Transaction Code';
+      TextAM04@5157811 : TextConst 'DEU=Rückgabe mangels Deckung;ENU=Insufficient Funds';
+      TextAM05@5157812 : TextConst 'DEU="Doppeleinreichung ";ENU=Duplication';
+      TextBE04@5157813 : TextConst 'DEU=Adresse fehlt;ENU=Missing Address';
+      TextMD01@5157814 : TextConst 'DEU=Ungültiges Mandat;ENU=Invalid Mandate';
+      TextMD02@5157815 : TextConst 'DEU=Fehlerhafte Mandatsinformation;ENU=Mandate is incorrect';
+      TextFF01@5157816 : TextConst 'DEU=Ungültiges Dateiformat;ENU=Invalid File Format';
+      TextMD06@5157817 : TextConst 'DEU=Lastschriftwiderspruch durch den Zahlungspflichtigen;ENU=Refund request by end customer';
+      TextMD07@5157818 : TextConst 'DEU=Kontoinhaber verstorben;ENU=Account holder deceased';
+      TextMS02@5157819 : TextConst 'DEU=Sonstige Gründe;ENU=Inspecific reason';
+      TextMS03@5157820 : TextConst 'DEU=Sonstige Gründe;ENU=Inspecific reason';
+      TextRC01@5157821 : TextConst 'DEU=Bankidentifikationscode fehlerhaft;ENU=Incorrect bank identifier';
+      TextTM01@5157822 : TextConst 'DEU=Cut-Off-Zeit erreicht;ENU=Cut off time reached';
+      TextRR04@5157823 : TextConst 'DEU="Ablehnung ";ENU=Regulatory reason';
+      TextSL01@5157824 : TextConst 'DEU=Spezifische Dienstleistung;ENU=Specific service offer';
+      TextFOCR@5157825 : TextConst 'DEU=Rückgabe Recall;ENU=Following request for cancellation';
+      TextDUPL@5157826 : TextConst 'DEU="Doppelzahlung ";ENU=Duplicate payment';
+      TextTECH@5157827 : TextConst 'DEU=Zahlung irrtümlich;ENU=Incorrect payment';
+      TextFRAD@5157828 : TextConst 'DEU=Zahlung betrügerisch;ENU=Incorrect payment';
+      TextAGNT@5157829 : TextConst 'DEU=Fälschlicherweise eingeschaltetes Kreditinstitut;ENU=Incorrect agent';
+      TextCUST@5157830 : TextConst 'DEU=Rückruf durch Kunden;ENU=Recall by customer';
+      TextCUTA@5157831 : TextConst 'DEU=Rückruf wegen Ermittlungsersuchens;ENU="Cancel upon unable to apply "';
+      TextUPAY@5157832 : TextConst 'DEU=Zahlung nicht berechtigt;ENU=Undue payment';
+      TextBE05@5157833 : TextConst 'DEU=Gläubiger-ID ungültig;ENU=Invalid Creditor Identifier';
+      TextAC13@5157834 : TextConst 'DEU=Zahler ist Verbraucher;ENU=Invalid account type';
+      TextDNOR@5157836 : TextConst 'DEU=Bank des Debitor nicht registriert;ENU=Debtor bank is not registred';
+      TextCNOR@5157837 : TextConst 'DEU=Bank des Kreditor nicht registriert;ENU=Creditor bank is not registred';
+      TextGBEDV01@5157838 : TextConst 'DEU=Debitor oder Kreditor BLZ geändert;ENU=Customer or Vendor Bank Branch No. changed';
+      TextAM23@5157846 : TextConst 'DEU=Betrag übersteigt die Abrechnungsgrenze;ENU=Amount Exceeds Settlement Limit';
+      TextAG10@5157845 : TextConst 'DEU=Kreditinstitut suspendiert;ENU=Agent Suspended';
+      TextAG11@5157844 : TextConst 'DEU=Kreditor Bank suspendiert;ENU=Creditor Agent Suspended';
+      TextAB05@5157843 : TextConst 'DEU=Zeitüberschreitung Creditor Bank;ENU=Timeout Creditor Agent';
+      TextAB06@5157842 : TextConst 'DEU=Zeitüberschreitung angewiesenes Kreditinstitut;ENU=Timeout Instructed Agent';
+      TextAB07@5157841 : TextConst 'DEU=Kreditinstitut offline;ENU=Offline Agent';
+      TextAB08@5157840 : TextConst 'DEU=Kreditor Bank offline;ENU=Offline Creditor Agent';
+      TextAB09@5157839 : TextConst 'DEU=Fehler Kreditor Agent;ENU=Error Creditor Agent';
+      TextAB10@5157835 : TextConst 'DEU=Fehler angewiesenes Kreditinstitut;ENU=Error Instructed Agent';
+    BEGIN
+      WITH SepaReasonCode DO BEGIN
+        IF NOT GET(Reasoncode) THEN BEGIN
+          INIT;
+          Code := Reasoncode;
+          "SEPA Return Reason" := Reason;
+          "Text Code Supplement" := COPYSTR(GVCSupp,1,3);
+          "Create Follow Up" := TRUE;
+          CASE Code OF
+            'AC01' : Description := TextAC01;
+            'AC04' : Description := TextAC04;
+            'AC06' : Description := TextAC06;
+            'AG01' : Description := TextAG01;
+            'AG02' : Description := TextAG02;
+            'AM04' : Description := TextAM04;
+            'AM05' : Description := TextAM05;
+            'BE04' : Description := TextBE04;
+            'MD01' : Description := TextMD01;
+            'MD02' : Description := TextMD02;
+            'FF01' : Description := TextFF01;
+            'MD06' : Description := TextMD06;
+            'MD07' : Description := TextMD07;
+            'MS02' : Description := TextMS02;
+            'MS03' : Description := TextMS03;
+            'RC01' : Description := TextRC01;
+            'TM01' : Description := TextTM01;
+            'RR04' : Description := TextRR04;
+            'SL01' : Description := TextSL01;
+            'FOCR' : Description := TextFOCR;
+            'DUPL' : Description := TextDUPL;
+            'TECH' : Description := TextTECH;
+            'FRAD' : Description := TextFRAD;
+            'AGNT' : Description := TextAGNT;
+            'CUST' : Description := TextCUST;
+            'CUTA' : Description := TextCUTA;
+            'UPAY' : Description := TextUPAY;
+            'BE05' : Description := TextBE05;
+            'AC13' : Description := TextAC13;
+            'DNOR' : Description := TextDNOR;
+            'CNOR' : Description := TextCNOR;
+            'AM23' : Description := TextAM23;
+            'AG10' : Description := TextAG10;
+            'AG11' : Description := TextAG11;
+            'AB05' : Description := TextAB05;
+            'AB06' : Description := TextAB06;
+            'AB07' : Description := TextAB07;
+            'AB08' : Description := TextAB08;
+            'AB09' : Description := TextAB09;
+            'AB10' : Description := TextAB10;
+            'GBEDV01': Description := TextGBEDV01;
+           END;
+           INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE ShowPmtImportLine@5157850(EntryNo@5157802 : Integer);
+    VAR
+      PmtImportLine@5157803 : Record 5157809;
+      PmtImportLineArchive@5157804 : Record 5157824;
+      TextNotFound@5157805 : TextConst 'DEU=Die %1 mit %2 %3 wurde nicht gefunden.;ENU=The %1 with %2 %3 could not be found.';
+      TextIsEmpty@5157806 : TextConst 'DEU=%1 ist nicht angegeben.;ENU=%1 is empty.';
+      PmtImpLine@5157807 : Page 5157820;
+      PmtImpLineArchive@5157808 : Page 5157994;
+    BEGIN
+      IF EntryNo = 0 THEN
+        ERROR(TextIsEmpty,PmtImportLine.FIELDCAPTION("Entry No."));
+
+      IF PmtImportLine.GET(EntryNo) THEN BEGIN
+        PmtImportLine.SETRANGE("Entry No.",EntryNo);
+        PmtImpLine.SETRECORD(PmtImportLine);
+        PmtImpLine.SETTABLEVIEW(PmtImportLine);
+        PmtImpLine.RUNMODAL;
+        CLEAR(PmtImpLine);
+      END ELSE IF PmtImportLineArchive.GET(EntryNo) THEN BEGIN
+        PmtImportLineArchive.SETRANGE("Entry No.",EntryNo);
+        PmtImpLineArchive.SETRECORD(PmtImportLineArchive);
+        PmtImpLineArchive.SETTABLEVIEW(PmtImportLineArchive);
+        PmtImpLineArchive.RUNMODAL;
+        CLEAR(PmtImpLineArchive);
+      END ELSE
+        ERROR(TextNotFound,PmtImportLine.TABLECAPTION,PmtImportLine.FIELDCAPTION("Entry No."),EntryNo);
+    END;
+
+    PROCEDURE DeletePmtEntryInfos@5157851(GenJnlLine@5157802 : Record 81);
+    VAR
+      PmtImportLine@5157803 : Record 5157809;
+    BEGIN
+      IF PmtImportLine.GET(GenJnlLine."OPP Pmt. Import Entry No.") THEN BEGIN
+        PmtImportLine."Accounted by" := 0;
+        PmtImportLine."Accounting Rule No." := 0;
+        PmtImportLine."Accounting Token" := '';
+        PmtImportLine."Accounted by Doc" := '';
+        PmtImportLine."Application Status" := PmtImportLine."Application Status"::" ";
+        PmtImportLine.MODIFY;
+      END;
+    END;
+
+    PROCEDURE SetSilent@5157857();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    PROCEDURE ShowPrefixPercentCodes@5157859();
+    VAR
+      PercentCodePrefix@5157802 : TextConst 'DEU=Bitte verwenden Sie folgende "Prozentcodes":\1: Jahr 2-stellig (Buchungsdatum)\2: Jahr 4-stellig (Buchungsdatum);ENU=Please use the following "Percent Codes":\1: Year 2-digit (Posting Date)\2: Year 4-digit (Posting Date)';
+    BEGIN
+      MESSAGE(PercentCodePrefix);
+    END;
+
+    PROCEDURE IsImportedAsAccount@5157862(PmtImportEntryNo@5157804 : Integer) : Boolean;
+    VAR
+      PmtImportLine@5157803 : Record 5157809;
+      PmtImportInterface@5157802 : Record 5157810;
+    BEGIN
+      IF PmtImportLine.GET(PmtImportEntryNo) THEN
+        IF PmtImportInterface.GET(PmtImportLine."Pmt. Import Interface Code") THEN
+          EXIT(PmtImportInterface."Imported as" = PmtImportInterface."Imported as"::Account);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ClearApplnEntry@5157841(GenJnlLine@5157805 : Record 81);
+    VAR
+      CustLedgEntry@5157809 : Record 21;
+      VendLedgEntry@5157808 : Record 25;
+      TempCustLedgEntry@5157810 : Record 21;
+      TempVendLedgEntry@5157811 : Record 25;
+      CustEntrySetApplID@5157806 : Codeunit 101;
+      VendEntrySetApplID@5157803 : Codeunit 111;
+      Handled@5157812 : Boolean;
+    BEGIN
+      IF GenJnlLine."Document No." = '' THEN
+        EXIT;
+      // call the integration event
+      OnClearApplnEntry(GenJnlLine,Handled);
+      IF Handled THEN
+        EXIT;
+      CASE GenJnlLine."OPP Applied Account Type" OF
+        GenJnlLine."OPP Applied Account Type"::Customer:
+          BEGIN
+            CustLedgEntry.RESET;
+            CustLedgEntry.SETCURRENTKEY("Customer No.","Applies-to ID",Open);
+            CustLedgEntry.SETRANGE("Customer No.",GenJnlLine."OPP Applied Account No.");
+            CustLedgEntry.SETRANGE("Applies-to ID",GenJnlLine."Document No.");
+            CustLedgEntry.SETRANGE(Open,TRUE);
+            IF CustLedgEntry.FINDFIRST THEN
+              CustEntrySetApplID.SetApplId(CustLedgEntry,TempCustLedgEntry,'');
+           END;
+        GenJnlLine."OPP Applied Account Type"::Vendor:
+          BEGIN
+            VendLedgEntry.RESET;
+            VendLedgEntry.SETCURRENTKEY("Vendor No.","Applies-to ID",Open);
+            VendLedgEntry.SETRANGE("Vendor No.",GenJnlLine."OPP Applied Account No.");
+            VendLedgEntry.SETRANGE("Applies-to ID",GenJnlLine."Document No.");
+            VendLedgEntry.SETRANGE(Open,TRUE);
+            IF VendLedgEntry.FINDFIRST THEN
+              VendEntrySetApplID.SetApplId(VendLedgEntry,TempVendLedgEntry,'');
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateRegPmtInterfaces@5157864();
+    VAR
+      PmtImportInterface@5157802 : Record 5157810;
+      PmtImportInterface2@5157806 : Record 5157810;
+      RegisteredPmtInterface@5157803 : Record 5158000;
+      RegisteredPmtInterface2@5157804 : Record 5158000;
+      CantUpdateInterfaceErr@5157805 : TextConst 'DEU=Die automatische Umstellung der Schnittstellen konnte nicht durchgeführt werden.\Es wurde mehr als eine registrierte Schnittstelle %1 für Mandant %2 gefunden.\Prüfen Sie auch die Schnittstellen in Mandant %3.;ENU=The automatically adjustment of the interfaces could not be executed.\More than one registered interfaces %1 for company %2 have been found.\Please check also in the interfaces in company %3.';
+    BEGIN
+      IF PmtImportInterface.FINDSET THEN BEGIN
+        REPEAT
+          // check, whether this interface exists in linked company
+          IF (PmtImportInterface."Import to Company" <> '') AND
+             (PmtImportInterface."Import to Company" <> COMPANYNAME)
+          THEN BEGIN
+            IF PmtImportInterface2.CHANGECOMPANY(PmtImportInterface."Import to Company") THEN BEGIN
+              IF PmtImportInterface2.GET(PmtImportInterface.Code) THEN BEGIN
+                IF (PmtImportInterface."Interface Account No." = PmtImportInterface2."Interface Account No.") AND
+                   (PmtImportInterface."Interface Bank-ID" = PmtImportInterface2."Interface Bank-ID") AND
+                   (PmtImportInterface."Interface Currency-ID" = PmtImportInterface2."Interface Currency-ID")
+                THEN BEGIN
+                  // copy current statement information to linked interface
+                  PmtImportInterface2."Last Statement No." := PmtImportInterface."Last Statement No.";
+                  PmtImportInterface2."Last Statement" := PmtImportInterface."Last Statement";
+                  PmtImportInterface2."Last Statement Date" := PmtImportInterface."Last Statement Date";
+                  // copy all information from linked interface to current interface
+                  PmtImportInterface.TRANSFERFIELDS(PmtImportInterface2,FALSE);
+                  // afterward delete linked interface
+                  IF NOT ISNULLGUID(PmtImportInterface2.GUIDCode) THEN
+                    IF RegisteredPmtInterface.GET(PmtImportInterface2.GUIDCode) THEN
+                      RegisteredPmtInterface.DELETE;
+                  IF ISNULLGUID(PmtImportInterface.GUIDCode) THEN BEGIN
+                    PmtImportInterface.GUIDCode := CREATEGUID;
+                    RegisteredPmtInterface.GUIDCode := PmtImportInterface.GUIDCode;
+                    RegisteredPmtInterface.INSERT;
+                  END ELSE BEGIN
+                    IF NOT RegisteredPmtInterface.GET(PmtImportInterface.GUIDCode) THEN BEGIN
+                      RegisteredPmtInterface.GUIDCode := PmtImportInterface.GUIDCode;
+                      RegisteredPmtInterface.INSERT;
+                    END;
+                  END;
+                  PmtImportInterface2.DELETE;
+                END;
+              END;
+            END;
+          END;
+          IF RegisteredPmtInterface.GET(PmtImportInterface.GUIDCode) THEN BEGIN
+            RegisteredPmtInterface."Is in Company" := COMPANYNAME;
+            RegisteredPmtInterface."Goes to Company" := PmtImportInterface."Import to Company";
+            RegisteredPmtInterface."Last Statement" := PmtImportInterface."Last Statement";
+            RegisteredPmtInterface."Last Statement No." := PmtImportInterface."Last Statement No.";
+            RegisteredPmtInterface."Last Statement Date" := PmtImportInterface."Last Statement Date";
+            RegisteredPmtInterface.MODIFY;
+          END;
+          PmtImportInterface."Last Statement" := 0;
+          PmtImportInterface."Last Statement No." := '';
+          PmtImportInterface."Last Statement Date" := 0D;
+          PmtImportInterface.MODIFY(TRUE);
+        UNTIL PmtImportInterface.NEXT = 0;
+      END;
+
+      RegisteredPmtInterface.RESET;
+      // all interfaces from my company
+      RegisteredPmtInterface.SETRANGE("Is in Company",COMPANYNAME);
+      IF RegisteredPmtInterface.FINDSET THEN BEGIN
+        REPEAT
+          // more than one interfaces with this code for "goes to company"
+          RegisteredPmtInterface2.RESET;
+          RegisteredPmtInterface2.SETRANGE(Code,RegisteredPmtInterface.Code);
+          RegisteredPmtInterface2.SETRANGE("Goes to Company",RegisteredPmtInterface."Goes to Company");
+          IF RegisteredPmtInterface2.COUNT > 1 THEN BEGIN
+            // which company?
+            RegisteredPmtInterface2.SETFILTER(GUIDCode,'<>%1',RegisteredPmtInterface.GUIDCode);
+            RegisteredPmtInterface2.FINDFIRST;
+            // create error
+            ERROR(CantUpdateInterfaceErr,RegisteredPmtInterface2.Code,
+              RegisteredPmtInterface2."Goes to Company",RegisteredPmtInterface2."Is in Company");
+          END;
+        UNTIL RegisteredPmtInterface.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InsertRegInterfaceData@5157861(VAR RegPmtInterface@5157803 : Record 5158000;PmtInterface@5157802 : Record 5157810;IsInserted@5157806 : Boolean);
+    VAR
+      RegPmtInterface2@5157804 : Record 5158000;
+      TextInterfaceExists@5157805 : TextConst 'DEU=Die %1 %2 für Mandant %3 existiert bereits in Mandant %4.;ENU=The %1 %2 for company %3 already exists in company %4.';
+    BEGIN
+        RegPmtInterface2.SETCURRENTKEY(Code,"Goes to Company");
+        RegPmtInterface2.SETRANGE(Code,RegPmtInterface.Code);
+        RegPmtInterface2.SETRANGE("Goes to Company",RegPmtInterface."Goes to Company");
+        RegPmtInterface2.SETFILTER("Is in Company",'<>%1',RegPmtInterface."Is in Company");
+        IF RegPmtInterface2.FINDFIRST THEN
+        ERROR(TextInterfaceExists,RegPmtInterface.TABLECAPTION,RegPmtInterface.Code,
+          RegPmtInterface."Goes to Company",RegPmtInterface2."Is in Company");
+
+      WITH RegPmtInterface DO BEGIN
+        "Prefix Document No." := PmtInterface."Prefix Document No.";
+        "Interface Account No." := PmtInterface."Interface Account No.";
+        "Import to Company" := PmtInterface."Import to Company";
+        "Interface Bank-ID" := PmtInterface."Interface Bank-ID";
+        "Interface Currency-ID" := PmtInterface."Interface Currency-ID";
+        "Convert ANSI To ASCII" := PmtInterface."Convert ANSI To ASCII";
+        "Import to Account Type" := PmtInterface."Import to Account Type";
+        "Import to Account No." := PmtInterface."Import to Account No.";
+        "Import via MT940" := PmtInterface."Import via MT940";
+        "Unstructured Purposes" := PmtInterface."Unstructured Purposes";
+        "Import to Template" := PmtInterface."Import to Template";
+        "Import to Batch" := PmtInterface."Import to Batch";
+        "Imported as" := PmtInterface."Imported as";
+        "Fill Description as" := PmtInterface."Fill Description as";
+        "One Bal. Account per Register" := PmtInterface."One Bal. Account per Register";
+        "Disable Application" := PmtInterface."Disable Application";
+        "Treat as Bank Statement" := PmtInterface."Treat as Bank Statement";
+        "Delete Entries after Posting" := PmtInterface."Delete Entries after Posting";
+        "Mark MT942 as Statement" := PmtInterface."Mark MT942 as Statement";
+        "Import Interim Entries" := PmtInterface."Import Interim Entries";
+        "Check Payment Sign" := PmtInterface."Check Payment Sign";
+        "Use Declared Amounts" := PmtInterface."Use Declared Amounts";
+        "Created At" := PmtInterface."Created At";
+        "Created From" := PmtInterface."Created From";
+        "Import in two Lines" := PmtInterface."Import in two Lines";
+        "Use Orig. Curr. Code" := PmtInterface."Use Orig. Curr. Code";
+        "SVWZ-Tag not Provided" := PmtInterface."SVWZ-Tag not Provided";
+        New := PmtInterface.New;
+        "Preallocation Statement No." := PmtInterface."Preallocation Statement No.";
+        "Find Statement No. first" := PmtInterface."Find Statement No. first";
+        "Check Bankbalance" := PmtInterface."Check Bankbalance";
+        "Copy to Interface Code" := PmtInterface."Copy to Interface Code";
+      END;
+
+      // call the integration event
+      OnInsertRegPmtInterface(RegPmtInterface,PmtInterface);
+    END;
+
+    PROCEDURE CheckPercentCodePrefix@5157886(PrefixTest@5157802 : Text[20];PostingDate@5157803 : Date) : Text;
+    BEGIN
+      IF PrefixTest = '' THEN
+        EXIT(PrefixTest);
+      IF PostingDate <> 0D THEN
+        PrefixTest := COPYSTR(STRSUBSTNO(PrefixTest,COPYSTR(FORMAT(DATE2DMY(PostingDate,3)),3,2),DATE2DMY(PostingDate,3)),1,MAXSTRLEN(PrefixTest));
+      EXIT(PrefixTest);
+    END;
+
+    PROCEDURE GetPmtImportLineEntryNo@5157866(VAR EntryNo@5157802 : Integer;ImportInterface@5157803 : Record 5157810);
+    VAR
+      PmtImportLine@5157804 : Record 5157809;
+      PmtImportLineArchive@5157805 : Record 5157824;
+    BEGIN
+      PmtImportLine.CHANGECOMPANY(ImportInterface."Import to Company");
+      PmtImportLine.RESET;
+      IF PmtImportLine.FINDLAST THEN
+        EntryNo := PmtImportLine."Entry No."
+      ELSE
+        EntryNo := 0;
+
+      PmtImportLineArchive.CHANGECOMPANY(ImportInterface."Import to Company");
+      PmtImportLineArchive.RESET;
+      IF PmtImportLineArchive.FINDLAST THEN BEGIN
+        IF PmtImportLineArchive."Entry No." > EntryNo THEN
+          EntryNo := PmtImportLineArchive."Entry No.";
+      END;
+    END;
+
+    PROCEDURE CheckApplicationDate@5157867(GJLinePostingDate@5157804 : Date;EntryPostingDate@5157805 : Date;PmtDiscAmt@5157806 : Decimal;AppCurrCode@5157807 : Code[10];EntryCurrCode@5157808 : Code[10];ShowError@5157809 : Boolean) : Boolean;
+    VAR
+      EarlierPostingDatePmtDicErr@5157803 : TextConst 'DEU=Sie dürfen Skonto nicht realisieren, wenn die Zahlung vor der Rechnung gebucht ist.;ENU=You are not allowed to realize payment discount when the posting date of the payment is earlier than the invoice.';
+      EarlierPostingDateFCYErr@5157802 : TextConst 'DEU=Sie können keinen Posten in Fremdwährung mit einem anderen Posten mit früherem Buchungsdatum ausgleichen und buchen.;ENU=You cannot apply and post an entry in foreign currency to an entry with an earlier posting date.';
+    BEGIN
+      IF (GJLinePostingDate < EntryPostingDate) THEN BEGIN
+        IF (ABS(PmtDiscAmt) > 0) THEN BEGIN
+          IF ShowError THEN
+            ERROR(EarlierPostingDatePmtDicErr)
+          ELSE BEGIN
+            MESSAGE(EarlierPostingDatePmtDicErr);
+            EXIT(FALSE);
+          END;
+        END;
+        IF (AppCurrCode <> '') AND (EntryCurrCode <> '') THEN BEGIN
+          IF ShowError THEN
+            ERROR(EarlierPostingDateFCYErr)
+          ELSE BEGIN
+            MESSAGE(EarlierPostingDateFCYErr);
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateAccRules@5157803();
+    VAR
+      AccRule@5157802 : Record 5157811;
+      BankAcc@5157803 : Record 270;
+      GLAcc@5157804 : Record 15;
+      Cust@5157805 : Record 18;
+      Vend@5157806 : Record 23;
+    BEGIN
+      AccRule.SETFILTER("Import to Account No.",'<>%1','');
+      IF AccRule.FINDSET THEN
+        REPEAT
+
+          IF BankAcc.GET(AccRule."Import to Account No.") THEN BEGIN
+            AccRule."Import to Account Type" := AccRule."Import to Account Type"::"Bank Account";
+          END ELSE IF GLAcc.GET(AccRule."Import to Account No.") THEN BEGIN
+            AccRule."Import to Account Type" := AccRule."Import to Account Type"::"G/L Account";
+          END ELSE IF Cust.GET(AccRule."Import to Account No.") THEN BEGIN
+            AccRule."Import to Account Type" := AccRule."Import to Account Type"::Customer;
+          END ELSE IF Vend.GET(AccRule."Import to Account No.") THEN
+            AccRule."Import to Account Type" := AccRule."Import to Account Type"::Vendor;
+          AccRule.MODIFY;
+        UNTIL AccRule.NEXT = 0;
+    END;
+
+    PROCEDURE SetWebService@5157804(Flag@5157802 : Boolean);
+    BEGIN
+      IsWebService := Flag;
+    END;
+
+    PROCEDURE InsertJobQueueEntry@5157805();
+    VAR
+      JobQueueEntries@5157802 : Page 672;
+      CreateJobQueueQst@5157804 : TextConst 'DEU=Möchten Sie für den Währungswecheslkursimport einen neuen Aufgabenwarteschlangenposten erzeugen?;ENU=Do you want to create a job queue entry for the currency exchange rate import?';
+      JobQueueInsertedQst@5157803 : TextConst 'DEU=Der Aufgabenwarteschlangenposten wurde erfolgreich erstellt. Möchten Sie die Übersicht anzeigen?;ENU=The job queue entry was created. Do you want to open the overview?';
+      JobQueueEntry@5157805 : Record 472;
+      JobQueueAlreadyExistQst@5157806 : TextConst 'DEU=Es existiert bereits ein Datensatz für den Bericht. Möchten Sie die Übersicht öffnen?;ENU=There is already a record for the report. Would you like to show the overview?';
+      JobQueueDescTxt@5157807 : TextConst 'DEU=OPplus Währungswechselkurse importieren;ENU=Import OPplus currency exchange rates';
+    BEGIN
+      IF NOT CONFIRM(CreateJobQueueQst) THEN
+        EXIT;
+
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Report);
+      JobQueueEntry.SETRANGE("Object ID to Run",5157809);
+      IF JobQueueEntry.FINDFIRST THEN
+        IF CONFIRM(JobQueueAlreadyExistQst) THEN BEGIN
+          JobQueueEntry.SETRANGE("Object ID to Run",5157809);
+          JobQueueEntries.SETTABLEVIEW(JobQueueEntry);
+          JobQueueEntries.RUN;
+          EXIT;
+        END ELSE
+          EXIT;
+
+      JobQueueEntry.RESET;
+      JobQueueEntry.INIT;
+      JobQueueEntry.INSERT(TRUE);
+      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Report;
+      JobQueueEntry."Object ID to Run" := 5157809;
+      JobQueueEntry.Description := JobQueueDescTxt;
+      JobQueueEntry."Earliest Start Date/Time" := CURRENTDATETIME;
+      JobQueueEntry.VALIDATE("Run on Mondays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Tuesdays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Wednesdays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Thursdays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Fridays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Saturdays",TRUE);
+      JobQueueEntry.VALIDATE("Run on Sundays",TRUE);
+      JobQueueEntry."Report Output Type" := JobQueueEntry."Report Output Type"::"None (Processing only)";
+      JobQueueEntry.VALIDATE(Status,JobQueueEntry.Status::"On Hold");
+      JobQueueEntry."Maximum No. of Attempts to Run" := 1;
+      EVALUATE(JobQueueEntry."Starting Time", '08:00:00');
+      JobQueueEntry.MODIFY;
+
+      IF CONFIRM(JobQueueInsertedQst) THEN BEGIN
+        JobQueueEntry.SETRANGE("Object ID to Run",5157809);
+        JobQueueEntries.SETTABLEVIEW(JobQueueEntry);
+        JobQueueEntries.RUN;
+      END;
+    END;
+
+    PROCEDURE GetBankBalance@5157806(VAR PmtImportRegister@5157802 : Record 5157808;VAR RegisteredPmtInterface@5157809 : Record 5158000;GenJnlTemplate@5157807 : Code[10];GenJournalBatch@5157808 : Code[10];VAR BankBalance@5157803 : Decimal;PmtImportLineNo@5157804 : Integer);
+    VAR
+      PmtImportLine@5157805 : Record 5157809;
+      PmtImportLine2@5157806 : Record 5157809;
+    BEGIN
+      CLEAR(BankBalance);
+      CLEAR(PmtImportRegister);
+      IF PmtImportLineNo = 0 THEN
+        EXIT;
+      IF NOT PmtImportLine.GET(PmtImportLineNo) THEN
+        EXIT;
+
+      //Check first Pmt. Import Line only
+      IF PmtImportLine.Posted THEN
+        EXIT;
+      PmtImportLine2.SETRANGE("Import Register No.",PmtImportLine."Import Register No.");
+      IF PmtImportLine2.FINDFIRST THEN
+        IF PmtImportLineNo <> PmtImportLine2."Entry No." THEN
+          EXIT;
+
+      RegisteredPmtInterface.SETRANGE("Goes to Company",COMPANYNAME);
+      RegisteredPmtInterface.SETRANGE(Code,PmtImportLine."Pmt. Import Interface Code");
+      RegisteredPmtInterface.SETRANGE("Import to Account No.",PmtImportLine."Import in Acc. No.");
+      RegisteredPmtInterface.SETRANGE("Interface Account No.",PmtImportLine."Bank Account-ID");
+      IF NOT RegisteredPmtInterface.FINDFIRST THEN
+        EXIT;
+
+      IF NOT RegisteredPmtInterface."Treat as Bank Statement" THEN
+        EXIT;
+
+      IF RegisteredPmtInterface."Check Bankbalance" = RegisteredPmtInterface."Check Bankbalance"::" " THEN
+        EXIT;
+
+      PmtImportRegister.GET(PmtImportLine."Import Register No.");
+      IF (PmtImportRegister."Statement Ending Balance" <> 0) OR (PmtImportRegister."Balance Last Statement" <> 0) THEN
+        IF RegisteredPmtInterface."Import to Account Type" =
+            RegisteredPmtInterface."Import to Account Type"::"Bank Account"
+        THEN BEGIN
+          GenJnlLine.SETRANGE("Journal Template Name",GenJnlTemplate);
+          GenJnlLine.SETRANGE("Journal Batch Name",GenJournalBatch);
+          GenJnlLine.SETRANGE("Account Type",GenJnlLine."Account Type"::"Bank Account");
+          GenJnlLine.SETRANGE("Account No.",RegisteredPmtInterface."Import to Account No.");
+          IF GenJnlLine.FINDSET THEN
+            REPEAT
+              IF RegisteredPmtInterface."Interface Currency-ID" = '' THEN
+                BankBalance := BankBalance + GenJnlLine."Amount (LCY)"
+              ELSE
+                BankBalance := BankBalance + GenJnlLine.Amount;
+            UNTIL GenJnlLine.NEXT = 0;
+          GenJnlLine.SETRANGE("Account Type");
+          GenJnlLine.SETRANGE("Account No.");
+          GenJnlLine.SETRANGE("Bal. Account Type",GenJnlLine."Bal. Account Type"::"Bank Account");
+          GenJnlLine.SETRANGE("Bal. Account No.",RegisteredPmtInterface."Import to Account No.");
+          IF GenJnlLine.FINDSET THEN
+            REPEAT
+              IF RegisteredPmtInterface."Interface Currency-ID" = '' THEN
+                BankBalance := BankBalance - GenJnlLine."Amount (LCY)"
+              ELSE
+                BankBalance := BankBalance - GenJnlLine.Amount;
+            UNTIL GenJnlLine.NEXT = 0;
+        END;
+    END;
+
+    PROCEDURE ShowBlockedBankAccounts@5157839();
+    VAR
+      ImportedCVBankAccounts@5157803 : Page 5157952;
+    BEGIN
+      CLEAR(ImportedCVBankAccounts);
+      ImportedCVBankAccounts.SetBlocked;
+      ImportedCVBankAccounts.RUN;
+    END;
+
+    PROCEDURE AskSetupNewInterfaces@5157846(New@5157802 : Integer;Old@5157803 : Integer);
+    VAR
+      PmtInterface@5157804 : Record 5157810;
+      TextQst@5157805 : Text;
+      InterfaceInserted1Qst@5157806 : TextConst 'DEU=%1 neue Zlg.-Importschnittstelle wurde eingefügt. Wollen Sie diese nun einrichten?;ENU=%1 new Pmt. Import Interface has been inserted. Do you want to setup this now?';
+      InterfaceInserted2Qst@5157807 : TextConst 'DEU=%1 neue Zlg.-Importschnittstellen wurden eingefügt. Wollen Sie diese nun einrichten?;ENU=%1 new Pmt. Import Interfaces have been inserted. Do you want to setup these now?';
+    BEGIN
+      IF New - Old = 1 THEN
+        TextQst := InterfaceInserted1Qst
+      ELSE
+        TextQst := InterfaceInserted2Qst;
+
+      IF CONFIRM(TextQst,FALSE,New - Old) THEN BEGIN
+        COMMIT;
+        PAGE.RUNMODAL(0,PmtInterface);
+      END;
+    END;
+
+    [External]
+    PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
+    VAR
+      GenJnlBatch@1002 : Record 232;
+      Handled@5157802 : Boolean;
+      GenJnlMgt@5157803 : Codeunit 230;
+    BEGIN
+      COMMIT;
+      GenJnlBatch."Journal Template Name" := GenJnlLine.GETRANGEMAX("Journal Template Name");
+      GenJnlBatch.Name := GenJnlLine.GETRANGEMAX("Journal Batch Name");
+      GenJnlBatch.FILTERGROUP(2);
+      GenJnlBatch.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
+      GenJnlBatch.FILTERGROUP(0);
+      Handled := FALSE;
+      OnBeforeLookupName(GenJnlBatch,GenJnlLine,Handled,CurrentJnlBatchName);
+      IF Handled THEN
+        EXIT;
+      IF PAGE.RUNMODAL(0,GenJnlBatch) = ACTION::LookupOK THEN BEGIN
+        CurrentJnlBatchName := GenJnlBatch.Name;
+        GenJnlMgt.SetName(CurrentJnlBatchName,GenJnlLine);
+      END;
+    END;
+
+    PROCEDURE OpenSetupDataWizardEa@5(ListEmptyNotification@1000 : Notification);
+    VAR
+      OPPPmtImpTools@5157802 : Codeunit 5157802;
+      SetupCreated@5157803 : TextConst 'DEU=Die Einrichtung wurde erfolgreich durchgeführt.';
+    BEGIN
+      OPPPmtImpTools.SetSilent;
+      OPPPmtImpTools.Installation_Initialize;
+      MESSAGE(SetupCreated);
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157852();
+    BEGIN
+    END;
+
+    [Integration(FALSE,FALSE)]
+    LOCAL PROCEDURE OnCreateNewPmtImportSetUp@5157849(VAR PmtImportSetup@5157802 : Record 5157802;NewRec@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(FALSE,FALSE)]
+    LOCAL PROCEDURE OnInsertRegPmtInterface@5157847(VAR RegPmtInterface@5157802 : Record 5158000;PmtInterface@5157803 : Record 5157810);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateVersion9@5157854();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnClearApplnEntry@5157807(GenJnlLine@5157802 : Record 81;VAR Handled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCleanLine@5157808(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckIsFinished@5157810(GenJnlLine@5157802 : Record 81;VAR IsFinished@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupName@5157817(VAR GenJnlBatch@5157802 : Record 232;VAR GenJnlLine@5157804 : Record 81;VAR Handled@5157803 : Boolean;VAR CurrentJnlBatchName@5157805 : Code[10]);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

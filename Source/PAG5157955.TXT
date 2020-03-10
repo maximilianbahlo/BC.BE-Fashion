@@ -1,0 +1,55 @@
+﻿OBJECT Page 5157955 OPP Payment Release Users
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer Zahlungsfreigabe;
+               ENU=Payment Release Users];
+    ApplicationArea=#All;
+    SourceTable=Table5157833;
+    PageType=List;
+    UsageCategory=Administration;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, darf dieser User die Zahlungsvorschläge freigeben.;
+                           ENU=If this field is activated, the user is allowed to release the payment proposals.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Release allowed" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

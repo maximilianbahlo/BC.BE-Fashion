@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -398,6 +398,13 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5157802;;OPP ECB Import      ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EZB Import;
+                                                              ENU=ECB Import];
+                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
+                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
+                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
+                                                   Description=OPP }
   }
   KEYS
   {
@@ -728,6 +735,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.12   OPplus Basic
+                      - New Field
+      -----------------------------------------------------
+    }
     END.
   }
 }

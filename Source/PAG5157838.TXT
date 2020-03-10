@@ -1,0 +1,123 @@
+﻿OBJECT Page 5157838 OPP CSV Port Line Mapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Zeilen Mapping;
+               ENU=CSV Port Line Mapping];
+    SourceTable=Table5157818;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 PortLine@5157802 : Record 5157806;
+               BEGIN
+                 IF PortLine.GET(GETFILTER("CSV Port Code"),GETFILTER("CSV Port Line No.")) THEN
+                   IF PortLine."Ext. Mapping" THEN
+                     FieldVisible := TRUE
+                   ELSE
+                     FieldVisible := FALSE;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Hier tragen Sie den Wert ein, der in der entsprechenden CSV-Datei enthalten ist.;
+                           ENU=In this field, enter the value included in the corresponding CSV file.];
+                ApplicationArea=#All;
+                SourceExpr="Old Value" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Hier tragen Sie den Wert ein, auf den der alte Wert umgesetzt werden soll.;
+                           ENU=In this field, enter the value you want to use for the old value.];
+                ApplicationArea=#All;
+                SourceExpr="New Value" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt ist, so müssen Sie entsprechend über das CSV Port Mapping eine Verknüpfung vornehmen.;
+                           ENU=If you place a check mark in this field, you need to perform corresponding linking via CSV Port Mapping.];
+                ApplicationArea=#All;
+                SourceExpr=Fieldlinking }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Mit dem Setzen des Hakens wird es dem Anwender ermöglicht, die Mapping-Bedingungen zu setzen. Ohne den Haken greift die bisher gültige Mapping-Logik Alter Wert-Neuer Wert.;
+                           ENU=By placing a check mark in this field, you can enable users to specify the mapping conditions. If this field is deactivated, the previous mapping logic Old Value - New Value will apply.];
+                ApplicationArea=#All;
+                SourceExpr=NewOldValue;
+                Visible=FieldVisible }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU="Mit der Bedingung (=, <, >, <>) wird die Prüfung auf den im Feld Wert 1 hinterlegten Wert geprüft.";
+                           ENU="The system will check the value specified in the Value 1 field by using the condition (=, <, >, <>)."];
+                ApplicationArea=#All;
+                SourceExpr=Condition;
+                Visible=FieldVisible }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Dieser Wert entspricht der Einstellung 'Neuer oder alter Wert' der jeweiligen Zeile.;
+                           ENU=This value corresponds to the 'New or Old Value' setting of the respective line.];
+                ApplicationArea=#All;
+                SourceExpr=Value1;
+                Visible=FieldVisible }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Ist die Bedingung erfüllt, wird der in der "Dann-Spalte" angegebenen Port-Zeile ein Wert zugewiesen.;
+                           ENU=If the condition is specified, the value specified in the port line will be assigned to the "Then-Column".];
+                ApplicationArea=#All;
+                SourceExpr=ThenRow;
+                Visible=FieldVisible }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Dieser Wert entspricht der Einstellung 'Neuer oder alter Wert' der jeweiligen Zeile.;
+                           ENU=This value corresponds to the 'New or Old Value' setting of the respective line.];
+                ApplicationArea=#All;
+                SourceExpr=Value2;
+                Visible=FieldVisible }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Hier tragen Sie die Spaltennummer ein, aus der der Wert gezogen werden soll.;
+                           ENU=In this field, enter the number of the column from which to retrieve the value.];
+                ApplicationArea=#All;
+                SourceExpr=ValueFromColumn;
+                Visible=FieldVisible }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Sie können wählen, ob der originale Wert oder der gemappte Wert als zu schreibender Wert gewählt werden soll.;
+                           ENU=Here you can determine whether to use the original value or the mapped value as the value to write.];
+                ApplicationArea=#All;
+                SourceExpr=StoreOldNewValue;
+                Visible=FieldVisible }
+
+  }
+  CODE
+  {
+    VAR
+      FieldVisible@5157802 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

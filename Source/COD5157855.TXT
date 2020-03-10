@@ -1,0 +1,622 @@
+﻿OBJECT Codeunit 5157855 OPP G/L Pmt. Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 17=rimd,
+                TableData 271=rm,
+                TableData 5157852=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PmtImport@5157802 : Report 5157803;
+
+    PROCEDURE ApplyGLAccount@5157856(VAR GenJnlLine6@5157824 : Record 81;VAR Handled@5157819 : Boolean;GenPmtImpSetup@5157828 : Record 5157802;PmtImpSetup@5157813 : Record 5157802;GenJnlTemplate@5157820 : Record 80;VAR CVTokenTemp@5157825 : Record 5157826;VAR CVDocTokenTemp@5157840 : Record 5157826;VAR CVExtTokenTemp@5157833 : Record 5157826;VAR PmtImportLine@5157827 : Record 5157809;BCCode@5157829 : Record 5157811;AccountingRule@5157830 : Record 5157811;RegisteredPmtInterface@5157838 : Record 5158000;TotalText@5157834 : Text;BCCodeFound@5157831 : Boolean;ByAccountingRule@5157832 : Boolean;LogStream@5157808 : OutStream;Log@5157807 : Boolean;VAR LineNo@5157836 : Integer;VAR SubLine@5157837 : Integer;BankAccType@5157839 : ',Account,Bal. Account';OrigDoc@5157841 : Code[35]);
+    VAR
+      GLAccount@5157802 : Record 15;
+      GLEntries@5157815 : Record 17;
+      GLEntriesTemp@5157814 : TEMPORARY Record 382;
+      AppLineDetails@5157835 : Record 5157804;
+      TotalAmount@5157812 : Decimal;
+      OpenEntries@5157811 : Integer;
+      DocNo@5157810 : Text[35];
+      ExtDocNo@5157809 : Text[35];
+      Orderer@5157822 : Text[100];
+      ByBalance@5157806 : Boolean;
+      ByDocNo@5157805 : Boolean;
+      MultipleEntries@5157804 : Boolean;
+      IsFound@5157803 : Boolean;
+      IsStandardApp@5157826 : Boolean;
+      AnalyzeAmount@5157816 : Boolean;
+      IsReferenced@5157817 : Boolean;
+      OPPGLOETools@5157818 : Codeunit 5157852;
+      AlwaysFill@5157821 : Boolean;
+      ByAmt@5157823 : Boolean;
+    BEGIN
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      ByBalance := FALSE;
+      OpenEntries := 0;
+      IF NOT GLAccount.GET(GenJnlLine6."OPP Applied Account No.") THEN
+        EXIT;
+      IF NOT GLAccount."OPP Build Open Entries" THEN
+        EXIT;
+      Handled := TRUE;
+      IF PmtImpSetup."Consider Payment Date" THEN
+        GLAccount.SETRANGE("Date Filter",0D,GenJnlLine6."Posting Date");
+      GLAccount.CALCFIELDS("Net Change");
+      IF GLAccount."Net Change" - GenJnlLine6."Amount (LCY)" = 0 THEN
+        ByBalance := TRUE;
+
+      IsStandardApp := TRUE;
+      OnAfterGetApplicationMethod_InGLPmtImp(GenJnlLine6,GenJnlTemplate,IsStandardApp);
+
+      IF Log THEN
+        LogStart(LogStream,IsStandardApp);
+
+      GLEntries.RESET;
+      GLEntries.SETCURRENTKEY("G/L Account No.","OPP Open","Posting Date");
+      GLEntries.SETRANGE("G/L Account No.",GLAccount."No.");
+
+      IF GenJnlLine6."OPP Applied Account Type" = GenJnlLine6."OPP Applied Account Type"::"Bank Account" THEN
+        IF GenJnlLine6."OPP Applied by" = GenJnlLine6."OPP Applied by"::Account THEN
+          GLEntries.SETRANGE("Source No.",GenJnlLine6."Account No.")
+        ELSE
+          GLEntries.SETRANGE("Source No.",GenJnlLine6."Bal. Account No.");
+
+      GLEntries.SETRANGE("OPP Open",TRUE);
+      GLEntries.SETRANGE("OPP Applies-to ID",'');
+
+      IF PmtImpSetup."Consider Payment Date" THEN
+        GLEntries.SETRANGE("Posting Date",0D,GenJnlLine6."Posting Date");
+
+      ByDocNo := FALSE;  // Flag, whether Document No. has been found
+      IsFound := FALSE;
+      CVTokenTemp.RESET;
+      IF CVTokenTemp.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          GLEntries.SETRANGE("Document No.",CVTokenTemp."No.");
+          IF GLEntries.FINDFIRST THEN BEGIN
+            IF GLEntries.NEXT = 0 THEN BEGIN
+              GLEntries.CALCFIELDS("OPP Remaining Amount");
+              IF ValidGLAmount(GLEntries,GenJnlLine6,GenPmtImpSetup) THEN BEGIN
+                ByDocNo := TRUE;
+                IsFound := TRUE;
+                PmtImportLine."Accounted by Doc" := GLEntries."Document No.";
+                PmtImportLine.MODIFY;
+                IF IsStandardApp THEN BEGIN
+                  GenJnlLine6."OPP Applies-to ID" := GenJnlLine6."Document No.";
+                  GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+                  IF GenPmtImpSetup."Calc Gain/Loss on G/L Account" = 1 THEN
+                    InsertGainLoss(GenJnlLine6,GLEntries,BCCode,AccountingRule,GenPmtImpSetup,RegisteredPmtInterface,
+                      BCCodeFound,ByAccountingRule,LineNo,SubLine,BankAccType,OrigDoc);
+                  IF (GenPmtImpSetup."Calc Gain/Loss on G/L Account" > 0) AND
+                     (GenJnlLine6."Currency Code" = GLEntries."OPP Orig. Currency Code") AND
+                     (GLEntries."OPP Remaining Amount" = GLEntries.Amount)
+                  THEN
+                    GenJnlLine6.VALIDATE("Amount (LCY)",-GLEntries.Amount);
+                  GLEntries."OPP Amount to Apply" := GLEntries."OPP Remaining Amount";
+                  OPPGLOETools.SetAppIDFromBankimport(GLEntries,GenJnlLine6);
+                  EXIT;
+                END;
+              END;
+            END;
+          END;
+        UNTIL IsFound OR (CVTokenTemp.NEXT = 0);
+
+      IF NOT ByDocNo THEN
+        GLEntries.SETRANGE("Document No.");
+
+      IF BCCode."Document No. Match needed" OR
+         (ByAccountingRule AND AccountingRule."Document No. Match needed")
+      THEN
+        IF NOT ByDocNo THEN
+          EXIT;
+
+      IF GLEntries.FINDFIRST THEN
+        OpenEntries := 1;
+      IF GLEntries.NEXT > 0 THEN
+        OpenEntries := 2;
+
+      GLEntriesTemp.RESET;
+      GLEntriesTemp.DELETEALL;
+
+      TotalAmount := 0;
+      MultipleEntries := FALSE;  // Flag, if different account nos (association)
+      ByAmt := FALSE;
+      AnalyzeAmount := TRUE;
+      IF ByAccountingRule THEN
+        IF AccountingRule."Document No. Match needed" THEN
+          AnalyzeAmount := FALSE;
+
+      // search open entries and transfer to temporary table first
+      IF OpenEntries > 1 THEN
+        FillGLEntryFromToken(GLEntries,OpenEntries,CVTokenTemp,CVDocTokenTemp,CVExtTokenTemp);
+      IF NOT ByBalance THEN
+        IF OpenEntries > 2 THEN
+          GLEntries.MARKEDONLY(TRUE);
+
+      IF GLEntries.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          GLEntries.CALCFIELDS("OPP Remaining Amount");
+          DocNo := GLEntries."Document No.";
+          ExtDocNo := GLEntries."External Document No.";
+          IF STRLEN(DocNo) < 4 THEN
+            DocNo := '';
+          IF STRLEN(ExtDocNo) < 4 THEN
+            ExtDocNo := '';
+
+          IsReferenced := (STRPOS(TotalText,DocNo) > 0) OR (STRPOS(TotalText,ExtDocNo) > 0);
+
+          IF ByBalance OR
+             IsReferenced OR
+             ((OpenEntries = 1) AND
+              ValidGLAmount(GLEntries,GenJnlLine6,GenPmtImpSetup))
+          THEN BEGIN
+            IF ValidGLAmount(GLEntries,GenJnlLine6,GenPmtImpSetup) THEN BEGIN
+              IF IsReferenced THEN
+                ByDocNo := TRUE
+              ELSE
+                ByAmt := TRUE;
+              IF NOT AnalyzeAmount THEN
+                ByAmt := FALSE;
+              CopyfromGLE(GLEntriesTemp,GLEntries);
+              GLEntriesTemp."Source Code" := '';
+              IF IsReferenced THEN
+                GLEntriesTemp."Source Code" := 'DOC'
+              ELSE IF AnalyzeAmount THEN
+                GLEntriesTemp."Source Code" := 'AMT';
+              IF NOT PmtImport.EntryIsApplied(
+                GLEntries."Entry No.",
+                GLEntries."OPP Applies-to ID",
+                GenJnlLine6."OPP Applied Account Type"::"G/L Account",
+                GLEntries."G/L Account No.",
+                GLEntries."Document Type",
+                GLEntries."Document No.")
+              THEN BEGIN
+                IF ByDocNo OR ByAmt OR ByBalance THEN
+                  IF NOT GLEntriesTemp.GET(GLEntries."Entry No.") THEN
+                    GLEntriesTemp.INSERT;
+                IF GenJnlLine6."Currency Code" = '' THEN
+                  TotalAmount := TotalAmount + GLEntries."OPP Remaining Amount";
+              END;
+            END ELSE BEGIN
+              IF IsReferenced THEN BEGIN
+                IF NOT PmtImport.EntryIsApplied(
+                  GLEntries."Entry No.",
+                  GLEntries."OPP Applies-to ID",
+                  GenJnlLine6."OPP Applied Account Type"::"G/L Account",
+                  GLEntries."G/L Account No.",
+                  GLEntries."Document Type",
+                  GLEntries."Document No.")
+                THEN BEGIN
+                  CopyfromGLE(GLEntriesTemp,GLEntries);
+                  GLEntriesTemp."Source Code" := 'DOC';
+                  IF NOT GLEntriesTemp.GET(GLEntries."Entry No.") THEN
+                    GLEntriesTemp.INSERT;
+                  IF GenJnlLine6."Currency Code" = '' THEN
+                    TotalAmount := TotalAmount + GLEntries."OPP Remaining Amount";
+                END;
+              END;
+            END;
+          END;
+        UNTIL GLEntries.NEXT = 0;
+
+      // if nothing found, search for amount
+      IF GLEntriesTemp.ISEMPTY AND AnalyzeAmount THEN
+        IF GLEntries.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            GLEntries.CALCFIELDS("OPP Remaining Amount");
+
+            IF ValidGLAmount(GLEntries,GenJnlLine6,GenPmtImpSetup) THEN BEGIN
+              CopyfromGLE(GLEntriesTemp,GLEntries);
+              GLEntriesTemp."Source Code" := 'AMT';
+              ByAmt := TRUE;
+              IF NOT PmtImport.EntryIsApplied(
+                GLEntries."Entry No.",
+                GLEntries."OPP Applies-to ID",
+                GenJnlLine6."OPP Applied Account Type"::"G/L Account",
+                GLEntries."G/L Account No.",
+                GLEntries."Document Type",
+                GLEntries."Document No.")
+              THEN BEGIN
+                IF NOT GLEntriesTemp.GET(GLEntries."Entry No.") THEN
+                  GLEntriesTemp.INSERT;
+                IF GenJnlLine6."Currency Code" = '' THEN
+                  TotalAmount := TotalAmount + GLEntries."OPP Remaining Amount";
+              END;
+            END;
+          UNTIL GLEntries.NEXT = 0;
+
+      // maybe execute application
+      IF NOT GLEntriesTemp.FINDFIRST THEN
+        GLEntriesTemp.INIT;
+
+      IF Log THEN
+        LogEntries(LogStream,GLEntriesTemp,TotalAmount);
+
+      IF GLEntriesTemp.COUNT = 1 THEN BEGIN
+        GLEntries.GET(GLEntriesTemp."Entry No.");
+        GLEntries.CALCFIELDS("OPP Remaining Amount");
+        // validate G/L Account if association
+        IF GLEntriesTemp."CV No." <> GenJnlLine6."OPP Applied Account No." THEN BEGIN
+          GenJnlLine6."OPP Applied Account No." := GLEntriesTemp."CV No.";
+
+          PmtImport.ValidateAccount(GenJnlLine6);
+        END;
+
+        IF ByBalance OR
+           ((ByDocNo OR ByAmt) AND
+           ValidGLAmount(GLEntries,GenJnlLine6,GenPmtImpSetup))
+        THEN BEGIN
+          AppLineDetails.INIT;
+          AppLineDetails."ID Applied-Entry" := GLEntriesTemp."Entry No.";
+          AppLineDetails."Applies-to Doc. Type" := GLEntriesTemp."Document Type";
+          AppLineDetails."Applies-to Doc. No." := GLEntriesTemp."Document No.";
+          Orderer := COPYSTR(DELCHR(DELCHR(PmtImportLine.Orderer,'<>') + ' ' + PmtImportLine."Orderer 2",'<>'),1,50);
+          IF Orderer = '' THEN
+            Orderer := GLAccount.Name;
+          IF NOT IsStandardApp THEN
+            OnProcessExtAppGLAcc(GenJnlLine6,AppLineDetails);
+          GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+          IF AppLineDetails."Applies-to Doc. No." <> '' THEN
+            PmtImport.Fill_ApplicationText(GenJnlLine6,GenPmtImpSetup,GLEntriesTemp,AppLineDetails,Orderer);
+
+          IsFound := TRUE;
+
+          IF (GenJnlLine6."OPP ID Applied-Entry" <> 0) AND IsStandardApp THEN BEGIN
+            GenJnlLine6."OPP Applies-to ID" := GenJnlLine6."Document No.";
+            GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+            GenJnlLine6."OPP ID Applied-Entry" := 0;
+            GenJnlLine6."Applies-to Doc. Type" := 0;
+            GenJnlLine6."Applies-to Doc. No." := '';
+            GLEntries.GET(GLEntriesTemp."Entry No.");
+            GLEntries."OPP Amount to Apply" := -GenJnlLine6.Amount;
+            GLEntries."OPP Applies-to ID" := GenJnlLine6."Document No.";
+            GLEntries."OPP Applying Entry" := FALSE;
+            OPPGLOETools.SetAppIDFromBankimport(GLEntries,GenJnlLine6);
+          END;
+          IF GenPmtImpSetup."Calc Gain/Loss on G/L Account" = 1 THEN
+            InsertGainLoss(GenJnlLine6,GLEntries,BCCode,AccountingRule,GenPmtImpSetup,RegisteredPmtInterface,
+              BCCodeFound,ByAccountingRule,LineNo,SubLine,BankAccType,OrigDoc);
+
+          IF (GenPmtImpSetup."Calc Gain/Loss on G/L Account" > 0) AND
+             (GenJnlLine6."Currency Code" = GLEntries."OPP Orig. Currency Code") AND
+             (GLEntries."OPP Remaining Amount" = GLEntries.Amount)
+          THEN
+            GenJnlLine6.VALIDATE("Amount (LCY)",-GLEntries.Amount);
+        END;
+      END;
+
+      IF NOT GLEntriesTemp.FINDFIRST THEN
+        GLEntriesTemp.INIT;
+
+      AlwaysFill := GenPmtImpSetup."Always fill Application Info";
+      GLEntriesTemp.SETRANGE("Source Code",'AMT');
+      IF GLEntriesTemp.COUNT > 1 THEN
+        AlwaysFill := FALSE;
+      GLEntriesTemp.SETRANGE("Source Code");
+
+      IF NOT IsFound AND
+         ((((ABS(TotalAmount + GenJnlLine6.Amount) = 0) OR AlwaysFill) AND
+         (GLEntriesTemp.COUNT > 1)) OR
+         (ByBalance AND (GLEntriesTemp.COUNT > 1)))
+      THEN BEGIN
+        IF (ABS(TotalAmount + GenJnlLine6.Amount) = 0) OR ByBalance THEN
+          GenJnlLine6."Applies-to ID" := PmtImpSetup.GetExtendedText
+        ELSE
+          GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::Complete;
+        IF GLAccount."No." <> GLEntriesTemp."CV No." THEN
+          GLAccount.GET(GLEntriesTemp."CV No.");
+
+        // get leading account if association payment
+        GenJnlLine6."Account No." := GLEntriesTemp."CV No.";
+        PmtImport.ValidateAccount(GenJnlLine6);
+
+        IF GLEntriesTemp.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            AppLineDetails.INIT;
+            AppLineDetails."Journal Template Name" := GenJnlLine6."Journal Template Name";
+            AppLineDetails."Journal Batch Name" := GenJnlLine6."Journal Batch Name";
+            AppLineDetails."Line No." := GenJnlLine6."Line No.";
+            AppLineDetails."Account Type" := AppLineDetails."Account Type"::"G/L Account";
+            AppLineDetails."Account No." := GLEntriesTemp."CV No.";
+            AppLineDetails."Posting Payment Discount" := 0;
+            AppLineDetails."ID Applied-Entry" := GLEntriesTemp."Entry No.";
+            AppLineDetails."External Document No." := GLEntriesTemp."External Document No.";
+            AppLineDetails."Applies-to Doc. Type" := GLEntriesTemp."Document Type";
+            AppLineDetails."Applies-to Doc. No." := GLEntriesTemp."Document No.";
+            AppLineDetails."Account Name" := GLAccount.Name;
+
+            IF TotalAmount + GenJnlLine6.Amount = 0 THEN
+              AppLineDetails.Amount := -GLEntriesTemp."Remaining Amount" ;
+            // gbedv - PMT CC
+            AppLineDetails."Original Currency Factor" := 1;
+            AppLineDetails."Original Currency Code" := '';
+            IF GenJnlLine6."Currency Code" = '' THEN
+              AppLineDetails."Amount (LCY)" := AppLineDetails.Amount
+            ELSE
+              AppLineDetails."Amount (LCY)" := ROUND(AppLineDetails.Amount / GenJnlLine6."Currency Factor");
+            // gbedv + PMT CC
+            IF IsStandardApp THEN BEGIN
+              IF GenJnlLine6."Applies-to ID" = PmtImpSetup.GetExtendedText THEN
+                GenJnlLine6."OPP Applies-to ID" := GenJnlLine6."Document No.";
+              GLEntries.GET(GLEntriesTemp."Entry No.");
+              GLEntries."OPP Amount to Apply" := -AppLineDetails.Amount;
+              GLEntries."OPP Applies-to ID" := GenJnlLine6."Document No.";
+              GLEntries."OPP Applying Entry" := FALSE;
+              OPPGLOETools.SetAppIDFromBankimport(GLEntries,GenJnlLine6);
+              AppLineDetails.DELETE;
+            END ELSE
+              AppLineDetails.INSERT;
+
+          UNTIL GLEntriesTemp.NEXT = 0;
+      END;
+      // gbedv GLOE -------------------------------------------------- END
+
+      IF Log THEN
+        LogResult(LogStream,GenJnlLine6);
+    END;
+
+    LOCAL PROCEDURE ValidGLAmount@5157834(GLEntry@5157802 : Record 17;GenJnlLine@5157803 : Record 81;GenPmtImpSetup@5157804 : Record 5157802) : Boolean;
+    BEGIN
+      // shows whether a Payment amount fits with open g/l entry
+      EXIT(
+        (GLEntry."OPP Remaining Amount" = -GenJnlLine."Amount (LCY)") OR
+         ((GenJnlLine."Currency Code" <> '') AND
+          (GenJnlLine."Currency Code" = GLEntry."OPP Orig. Currency Code") AND
+          (GLEntry."OPP Original Amount (FCY)" = -GenJnlLine.Amount) AND
+          (GLEntry."OPP Remaining Amount" = GLEntry.Amount) AND
+          (GenPmtImpSetup."Calc Gain/Loss on G/L Account" > 0)));
+    END;
+
+    LOCAL PROCEDURE InsertGainLoss@5157860(GenJnlLine6@5157806 : Record 81;GLEntry@5157807 : Record 17;BCCode@5157809 : Record 5157811;AccountingRule@5157810 : Record 5157811;GenPmtImpSetup@5157811 : Record 5157802;RegisteredPmtInterface@5157814 : Record 5158000;BCCodeFound@5157803 : Boolean;ByAccountingRule@5157808 : Boolean;VAR LineNo@5157812 : Integer;VAR SubLine@5157813 : Integer;BankAccType@5157818 : ',Account,Bal. Account';OrigDoc@5157819 : Code[35]);
+    VAR
+      GenJnlLine@5157805 : Record 81;
+      GainLossAmt@5157804 : Decimal;
+      Rule@5157802 : Record 5157811;
+      Currency@5157815 : Record 4;
+      DimMgt@5157816 : Codeunit 408;
+      ExcGl@5157817 : Codeunit 366;
+    BEGIN
+      IF GenPmtImpSetup."Calc Gain/Loss on G/L Account" <> 1 THEN
+        EXIT;
+      IF ((GLEntry."OPP Remaining Amount" <> -GenJnlLine6."Amount (LCY)") AND
+           (GenJnlLine6."Currency Code" <> '') AND
+           (GenJnlLine6."Currency Code" = GLEntry."OPP Orig. Currency Code") AND
+           (GLEntry."OPP Original Amount (FCY)" = -GenJnlLine6.Amount) AND
+           (GLEntry."OPP Remaining Amount" = GLEntry.Amount))
+      THEN BEGIN
+        IF GenPmtImpSetup."Split Posting with Ext. Appl." AND (GenJnlLine6."Bal. Account No." <> '') THEN BEGIN
+          GenJnlLine6."Bal. Account Type" := 0;
+          GenJnlLine6.VALIDATE("Bal. Account No.",'');
+        END;
+        CLEAR(Rule);
+        IF BCCodeFound THEN
+          Rule := BCCode;
+        IF ByAccountingRule THEN
+          Rule := AccountingRule;
+        GenJnlLine := GenJnlLine6;
+        LineNo := LineNo + 10000;
+        GenJnlLine."Line No." := LineNo;
+        GenJnlLine."OPP Posting Pmt.  Disc. Amt." := 0;
+        GenJnlLine."OPP Posting Pmt. Disc. %" := 0;
+        GenJnlLine."Applies-to Doc. Type" := 0;
+        GenJnlLine."Applies-to Doc. No." := '';
+        GenJnlLine."OPP ID Applied-Entry" := 0;
+        GenJnlLine."Applies-to ID" := '';
+        GenJnlLine."OPP Applies-to ID" := '';
+        GenJnlLine."OPP Applies-to Doc. No." := '';
+        GenJnlLine."OPP Payback" := FALSE;
+
+        SubLine := SubLine + 1;
+        GenJnlLine."Document No." := OrigDoc + '.' + FORMAT(SubLine);
+        IF RegisteredPmtInterface."Import in two Lines" OR
+           GenPmtImpSetup."Split Posting with Ext. Appl." OR
+           Rule."Keep Document No."
+        THEN
+          GenJnlLine."Document No." := OrigDoc;
+
+        GenJnlLine."Account Type" := GenJnlLine6."Account Type"::"G/L Account";
+
+        PmtImport.GetRounding(GenJnlLine6."Currency Code");
+        IF NOT Currency.GET(GenJnlLine6."Currency Code") THEN
+          Currency.INIT;
+        GainLossAmt := GLEntry."OPP Remaining Amount" + GenJnlLine6."Amount (LCY)";
+        IF (GainLossAmt > 0) THEN BEGIN
+          Currency.TESTFIELD("Realized Losses Acc.");
+          GenJnlLine.VALIDATE("Account No.",Currency."Realized Losses Acc.");
+        END ELSE BEGIN
+          Currency.TESTFIELD("Realized Gains Acc.");
+          GenJnlLine.VALIDATE("Account No.",Currency."Realized Gains Acc.");
+        END;
+        PmtImport.ValidateAccount(GenJnlLine);
+        GenJnlLine."Currency Code" := GenJnlLine6."Currency Code";
+        GenJnlLine."OPP Imported Currency Code" := GenJnlLine6."Currency Code";
+        GenJnlLine."Allow Zero-Amount Posting" := TRUE;
+        GenJnlLine.VALIDATE(Amount,0);
+        GenJnlLine."Debit Amount" := 0;
+        GenJnlLine."Credit Amount" := 0;
+        GenJnlLine."Currency Factor" := 0;
+        GenJnlLine."Amount (LCY)" := GainLossAmt;
+        GenJnlLine.UpdateLineBalance;
+        GenJnlLine.CreateDim(
+          DimMgt.TypeToTableID1(GenJnlLine."Account Type"),GenJnlLine."Account No.",
+          DimMgt.TypeToTableID1(GenJnlLine."Bal. Account Type"),GenJnlLine."Bal. Account No.",
+          DATABASE::Job,GenJnlLine."Job No.",
+          DATABASE::"Salesperson/Purchaser",GenJnlLine."Salespers./Purch. Code",
+          DATABASE::Campaign,GenJnlLine."Campaign No.");
+        IF BankAccType = BankAccType::Account THEN BEGIN
+          ExcGl.RUN(GenJnlLine);
+          PmtImport.CheckAppliedBy(GenJnlLine);
+        END;
+        GenJnlLine."OPP Application Status" := GenJnlLine."OPP Application Status"::System;
+        PmtImport.MyInsert(GenJnlLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyfromGLE@5157893(VAR GLEntryBuffer@5157804 : TEMPORARY Record 382;GLEntry@5157803 : Record 17);
+    BEGIN
+      // Transferfield doesn't work on GL-Entries
+      GLEntryBuffer."Entry No." := GLEntry."Entry No.";
+      GLEntryBuffer."Posting Date" := GLEntry."Posting Date";
+      GLEntryBuffer."Document Date" := GLEntry."Document Date";
+      GLEntryBuffer."Document Type" := GLEntry."Document Type";
+      GLEntryBuffer."Document No." := GLEntry."Document No.";
+      GLEntryBuffer."External Document No." := GLEntry."External Document No.";
+      GLEntryBuffer."CV No." := GLEntry."G/L Account No.";
+      GLEntryBuffer."Currency Code" := GLEntry."OPP Orig. Currency Code";
+      GLEntryBuffer."Remaining Amount" := GLEntry."OPP Remaining Amount";
+    END;
+
+    LOCAL PROCEDURE FillGLEntryFromToken@5157840(VAR GLEntries2@5157802 : Record 17;VAR OpenEntries@5157804 : Integer;VAR CVTokenTemp@5157809 : Record 5157826;VAR CVDocTokenTemp@5157808 : Record 5157826;VAR CVExtDocTokenTemp@5157807 : Record 5157826);
+    VAR
+      GLEntries@5157805 : Record 17;
+      Filtertext@5157803 : Text;
+    BEGIN
+      CVTokenTemp.RESET;
+      CVDocTokenTemp.RESET;
+      CVExtDocTokenTemp.RESET;
+
+      GLEntries.RESET;
+      GLEntries.SETCURRENTKEY("G/L Account No.","OPP Open","Posting Date");
+      GLEntries.COPYFILTERS(GLEntries2);
+
+      IF CVTokenTemp.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          GLEntries.SETRANGE("Document No.",CVTokenTemp."No.");
+          IF GLEntries.FINDSET THEN BEGIN
+            REPEAT
+              IF GLEntries2.GET(GLEntries."Entry No.") THEN BEGIN
+                GLEntries2.MARK(TRUE);
+                OpenEntries := OpenEntries + 1;
+              END;
+            UNTIL GLEntries.NEXT = 0;
+          END;
+        UNTIL CVTokenTemp.NEXT = 0;
+
+      IF CVDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          GLEntries.SETRANGE("Document No.",CVDocTokenTemp."No.");
+          IF GLEntries.FINDSET THEN BEGIN
+            REPEAT
+              IF GLEntries2.GET(GLEntries."Entry No.") THEN BEGIN
+                GLEntries2.MARK(TRUE);
+                OpenEntries := OpenEntries + 1;
+              END;
+            UNTIL GLEntries.NEXT = 0;
+          END;
+        UNTIL CVDocTokenTemp.NEXT = 0;
+
+      IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+
+          IF STRLEN(CVExtDocTokenTemp."No.") >= 18 THEN BEGIN
+            Filtertext := '''' + CONVERTSTR(FORMAT(CVExtDocTokenTemp."No."),'''','?') + '*' + '''';
+            GLEntries.SETFILTER("External Document No.",Filtertext);
+          END ELSE
+            GLEntries.SETRANGE("External Document No.",CVExtDocTokenTemp."No.");
+          IF GLEntries.FINDSET THEN BEGIN
+            REPEAT
+              IF GLEntries2.GET(GLEntries."Entry No.") THEN BEGIN
+                GLEntries2.MARK(TRUE);
+                OpenEntries := OpenEntries + 1;
+              END;
+            UNTIL GLEntries.NEXT = 0;
+          END;
+        UNTIL CVExtDocTokenTemp.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE LogStart@5157902(VAR LogStream@5157804 : OutStream;IsStandardApp@5157803 : Boolean);
+    BEGIN
+      MyWrite(LogStream,'Start G/L Account Application:');
+      MyWrite(LogStream,'------------------------------');
+      IF IsStandardApp THEN
+        MyWrite(LogStream,'Method : Standard')
+      ELSE
+        MyWrite(LogStream,'Method : Extended');
+      MyWrite(LogStream,'');
+    END;
+
+    LOCAL PROCEDURE MyWrite@5157870(VAR LogStream@5157803 : OutStream;Line@5157802 : Text[1024]);
+    BEGIN
+      LogStream.WRITETEXT(Line);
+      LogStream.WRITETEXT;
+    END;
+
+    LOCAL PROCEDURE LogEntries@5157905(VAR LogStream@5157802 : OutStream;VAR CLEntriesTemp@5157803 : TEMPORARY Record 382;TotalAmount@5157804 : Decimal);
+    BEGIN
+      IF CLEntriesTemp.FINDSET(FALSE,FALSE) THEN BEGIN
+        MyWrite(LogStream,'G/L Entries collected:');
+        MyWrite(LogStream,'');
+        MyWrite(LogStream,PADSTR(CLEntriesTemp.FIELDCAPTION("Entry No."),15) +
+          PADSTR(CLEntriesTemp.FIELDCAPTION("Document No."),30) +
+          PADSTR(CLEntriesTemp.FIELDCAPTION("External Document No."),40) +
+          PADSTR(CLEntriesTemp.FIELDCAPTION("Remaining Amount"),20) +
+          PADSTR('Collected by',20));
+        REPEAT
+          MyWrite(LogStream,PADSTR(FORMAT(CLEntriesTemp."Entry No."),15) +
+            PADSTR(CLEntriesTemp."Document No.",30) +
+            PADSTR(CLEntriesTemp."External Document No.",40) +
+            PADSTR(FORMAT(CLEntriesTemp."Remaining Amount"),20) +
+            PADSTR(CLEntriesTemp."Source Code",20));
+        UNTIL CLEntriesTemp.NEXT = 0;
+        IF CLEntriesTemp.COUNT > 1 THEN
+          MyWrite(LogStream,PADSTR('Total Amount:',15) +
+            PADSTR('',70) +
+            PADSTR(FORMAT(TotalAmount),20));
+      END;
+    END;
+
+    LOCAL PROCEDURE LogResult@5157874(VAR LogStream@5157803 : OutStream;GenJnlLine6@5157802 : Record 81);
+    BEGIN
+      MyWrite(LogStream,'');
+      MyWrite(LogStream,'Result:');
+      MyWrite(LogStream,'-------');
+      MyWrite(LogStream,'');
+      IF GenJnlLine6."Applies-to Doc. No." <> '' THEN
+        MyWrite(LogStream,PADSTR('Applies-to Doc. No.:',30) + GenJnlLine6."Applies-to Doc. No.")
+      ELSE IF GenJnlLine6."Applies-to ID" <> '' THEN
+        MyWrite(LogStream,PADSTR('Applies-to ID:',30) + GenJnlLine6."Applies-to ID")
+      ELSE
+        MyWrite(LogStream,PADSTR('NOT Applied',30));
+      MyWrite(LogStream,'');
+    END;
+
+    LOCAL PROCEDURE "++++ PUBLISHER++++"@5157802();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetApplicationMethod_InGLPmtImp@5157872(GenJnlLine6@5157802 : Record 81;GenJnlTemplate@5157804 : Record 80;VAR IsStandardApp@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessExtAppGLAcc@5157903(VAR GenJnlLine6@5157802 : Record 81;AppLineDetails@5157803 : Record 5157804);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 26.11.04   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

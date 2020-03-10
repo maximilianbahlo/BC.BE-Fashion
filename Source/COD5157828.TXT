@@ -1,0 +1,135 @@
+﻿OBJECT Codeunit 5157828 OPP Cash/Check Book Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    PROCEDURE CheckBalAccount@5157807(GenJournalLine@5157804 : Record 81);
+    VAR
+      GenJournalLine2@5157802 : Record 81;
+      TextInvalidBalAccount@5157803 : TextConst 'DEU=Bei einer Scheckeinreicherbuchung darf das Gegenkonto nicht verwendet werden.\%1: %2\%3: %4\%5: %6;ENU=When posting a check deposit slip you must not use bal. accounts.\%1: %2\%3: %4\%5: %6';
+    BEGIN
+      GenJournalLine2.SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+      GenJournalLine2.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+      GenJournalLine2.SETFILTER("OPP Check No.",'<>%1','');
+      GenJournalLine2.SETFILTER("Bal. Account No.",'<>%1','');
+      IF GenJournalLine2.FINDFIRST THEN
+        ERROR(TextInvalidBalAccount,
+          GenJournalLine2.FIELDCAPTION("Journal Batch Name"),
+          GenJournalLine2."Journal Batch Name",
+          GenJournalLine2.FIELDCAPTION("Line No."),
+          GenJournalLine2."Line No.",
+          GenJournalLine2.FIELDCAPTION("OPP Check No."),
+          GenJournalLine2."OPP Check No.");
+    END;
+
+    PROCEDURE OnLookUpGenJnlLineBranchCode@5157943(VAR Rec@5157802 : Record 81);
+    VAR
+      PmtInfoCode@5157804 : Record 5157894;
+      BankBranchCodes@5157803 : Page 5157906;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        CLEAR(PmtInfoCode);
+        PmtInfoCode.SETCURRENTKEY(Type,"Bank Identifier Code");
+        PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Identifier Code");
+        BankBranchCodes.LOOKUPMODE(TRUE);
+        BankBranchCodes.SETTABLEVIEW(PmtInfoCode);
+        IF BankBranchCodes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          BankBranchCodes.GETRECORD(PmtInfoCode);
+          "OPP Bank Branch Code/BIC-Code" := PmtInfoCode."Bank Identifier Code";
+        END;
+        CLEAR(BankBranchCodes);
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnCreateNewPmtImportSetUp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCreateNewPmtImportSetUp@5157803(VAR PmtImportSetup@5157808 : Record 5157802;NewRec@5157809 : Boolean);
+    VAR
+      TextCheckBook@5157805 : TextConst 'DEU=SCHECK;ENU=CHECK';
+      TextCheckBookDesc@5157804 : TextConst 'DEU=Scheckeinreicher;ENU=Check Deposit Journal';
+      TextCashBook@5157803 : TextConst 'DEU=KASSE;ENU=CASHBOOK';
+      TextCashBookDesc@5157802 : TextConst 'DEU=Kassenbuch;ENU=Cash Book Journal';
+      SourceCode@5157806 : Record 230;
+      GenJnlTemplate@5157807 : Record 80;
+    BEGIN
+      IF NOT SourceCode.GET(TextCheckBook) THEN BEGIN
+        SourceCode.INIT;
+        SourceCode.Code := TextCheckBook;
+        SourceCode.Description := TextCheckBookDesc;
+        SourceCode.INSERT;
+      END;
+      IF NOT SourceCode.GET(TextCashBook) THEN BEGIN
+        SourceCode.INIT;
+        SourceCode.Code := TextCashBook;
+        SourceCode.Description := TextCashBookDesc;
+        SourceCode.INSERT;
+      END;
+        IF NOT GenJnlTemplate.GET(TextCheckBook) THEN BEGIN
+          GenJnlTemplate.INIT;
+          GenJnlTemplate.Name := TextCheckBook;
+          GenJnlTemplate.Description := TextCheckBookDesc;
+          GenJnlTemplate."Page ID" := PAGE::Page5157830;
+          GenJnlTemplate.Type := GenJnlTemplate.Type::General;
+          GenJnlTemplate."Force Doc. Balance" := TRUE;
+          GenJnlTemplate."Source Code" := TextCheckBook;
+          GenJnlTemplate."Test Report ID" := 2;
+          GenJnlTemplate."Posting Report ID" := 3;
+          GenJnlTemplate.VALIDATE("Page ID");
+          GenJnlTemplate.VALIDATE("Test Report ID");
+          GenJnlTemplate.VALIDATE("Posting Report ID");
+          GenJnlTemplate."OPP Template" := TRUE;
+          GenJnlTemplate.INSERT;
+        END;
+
+        IF NOT GenJnlTemplate.GET(TextCashBook) THEN BEGIN
+          GenJnlTemplate.INIT;
+          GenJnlTemplate.Name := TextCashBook;
+          GenJnlTemplate.Description := TextCashBookDesc;
+          GenJnlTemplate."Page ID" := PAGE::Page5157831;
+          GenJnlTemplate.Type := GenJnlTemplate.Type::General;
+          GenJnlTemplate."Force Doc. Balance" := TRUE;
+          GenJnlTemplate."Source Code" := TextCashBook;
+          GenJnlTemplate."Test Report ID" := 2;
+          GenJnlTemplate."Posting Report ID" := 3;
+          GenJnlTemplate.VALIDATE("Page ID");
+          GenJnlTemplate.VALIDATE("Test Report ID");
+          GenJnlTemplate.VALIDATE("Posting Report ID");
+          GenJnlTemplate."OPP Template" := TRUE;
+          GenJnlTemplate.INSERT;
+        END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

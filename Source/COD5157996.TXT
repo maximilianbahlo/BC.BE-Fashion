@@ -1,0 +1,187 @@
+﻿OBJECT Codeunit 5157996 OPP Global Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPTriggerMgt@5157805 : Codeunit 5158001;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPPmtImpTools@5157839 : Codeunit 5157802;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157855(VAR Rec@5157802 : Record 81;RunTrigger@5157805 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        OPPPmtImpTools.DeleteAppLineDetails(Rec);
+        IF Rec."OPP Application Status" = Rec."OPP Application Status"::Complete THEN
+          OPPPmtImpTools.ClearApplnEntry(Rec);
+        OPPPmtImpTools.DeletePmtEntryInfos(Rec);
+      END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,287,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyCustBank@5157867(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;RunTrigger@5157805 : Boolean);
+    VAR
+      OPPPmtExpTools@5157804 : Codeunit 5157892;
+      OPPPmtImpTools@5157811 : Codeunit 5157802;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        IF ((Rec."OPP Mandate ID" <> '') AND (Rec."OPP Mandate ID" = xRec."OPP Mandate ID")) OR
+           ((xRec."OPP Mandate ID" = '') AND (Rec."OPP Mandate ID" <> ''))
+        THEN
+          OPPPmtExpTools.CustBankMand2BankMand(Rec);
+      END;
+      // gbedv PMT -------------------------------------------------- END
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        IF (Rec."Bank Branch No." <> xRec."Bank Branch No.") OR (Rec."Bank Account No." <> xRec."Bank Account No.") OR
+           (Rec.IBAN <> xRec.IBAN) OR (Rec."OPP Hash Value Branch/Acc. No." = '') OR
+           (Rec."OPP Hash Value IBAN" = '') OR (Rec."OPP Hash Value SWIFT/Acc. No." = '')
+        THEN
+          OPPPmtImpTools.CreateHashValue(Rec."Bank Account No.",Rec."Bank Branch No.",Rec.IBAN,Rec."SWIFT Code",
+            Rec."OPP Hash Value Branch/Acc. No.",Rec."OPP Hash Value IBAN",Rec."OPP Hash Value SWIFT/Acc. No.");
+      END;
+      // gbedv EA --------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,288,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyVendBank@5157866(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;RunTrigger@5157805 : Boolean);
+    VAR
+      OPPPmtExpTools@5157804 : Codeunit 5157892;
+      OPPPmtImpTools@5157811 : Codeunit 5157802;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        IF ((Rec."OPP Mandate ID" <> '') AND (Rec."OPP Mandate ID" = xRec."OPP Mandate ID")) OR
+           ((xRec."OPP Mandate ID" = '') AND (Rec."OPP Mandate ID" <> ''))
+        THEN
+          OPPPmtExpTools.VendBankMand2BankMand(Rec);
+      END;
+      // gbedv PMT -------------------------------------------------- END
+      // gbedv EA --------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        IF (Rec."Bank Branch No." <> xRec."Bank Branch No.") OR (Rec."Bank Account No." <> xRec."Bank Account No.") OR
+           (Rec.IBAN <> xRec.IBAN) OR (Rec."OPP Hash Value Branch/Acc. No." = '') OR
+           (Rec."OPP Hash Value IBAN" = '') OR (Rec."OPP Hash Value SWIFT/Acc. No." = '')
+        THEN
+          OPPPmtImpTools.CreateHashValue(Rec."Bank Account No.",Rec."Bank Branch No.",Rec.IBAN,Rec."SWIFT Code",
+            Rec."OPP Hash Value Branch/Acc. No.",Rec."OPP Hash Value IBAN",Rec."OPP Hash Value SWIFT/Acc. No.");
+      END;
+      // gbedv EA --------------------------------------------------- END
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeValidateEvent,"Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlAccNo@5157805(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      OPPTriggerMgt.FillAppliedInfo(Rec,xRec,TRUE,TRUE,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeValidateEvent,"Bal. Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlBalAccNo@5157812(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      OPPTriggerMgt.FillAppliedInfo(Rec,xRec,FALSE,TRUE,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5157822(VAR DocumentEntry@5157802 : Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    BEGIN
+      OPPTriggerMgt.NavigateFindEntriesOPplus(DocumentEntry,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateShowRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@5157823(TableID@5157802 : Integer;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text;ItemTrackingSearch@5157805 : Boolean);
+    BEGIN
+      OPPTriggerMgt.NavigateShowEntriesOPplus(TableID,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Codeunit,11,OnBeforeErrorIfPositiveAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeErrorIfPositiveAmt@5157892(GenJnlLine@5157802 : Record 81;VAR RaiseError@5157803 : Boolean);
+    VAR
+      GenJnlTemplate@5157804 : Record 80;
+    BEGIN
+      IF NOT GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+        CLEAR(GenJnlTemplate);
+      IF GenJnlTemplate."OPP Template" OR (GenJnlLine."OPP ID Applied-Entry" <> 0) THEN
+        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
+          RaiseError := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,11,OnBeforeErrorIfNegativeAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeErrorIfNegativeAmt@5157893(GenJnlLine@5157802 : Record 81;VAR RaiseError@5157803 : Boolean);
+    VAR
+      GenJnlTemplate@5157804 : Record 80;
+    BEGIN
+      IF NOT GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+        CLEAR(GenJnlTemplate);
+      IF GenJnlTemplate."OPP Template" OR (GenJnlLine."OPP ID Applied-Entry" <> 0) THEN
+        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
+          RaiseError := FALSE;
+    END;
+
+    [EventSubscriber(Report,2,OnBeforeWarningIfPositiveAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeWarningIfPositiveAmt@5157803(GenJnlLine@5157802 : Record 81;VAR RaiseWarning@5157803 : Boolean);
+    VAR
+      GenJnlTemplate@5157804 : Record 80;
+    BEGIN
+      IF NOT GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+        CLEAR(GenJnlTemplate);
+      IF GenJnlTemplate."OPP Template" OR (GenJnlLine."OPP ID Applied-Entry" <> 0) THEN
+        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
+          RaiseWarning := FALSE;
+    END;
+
+    [EventSubscriber(Report,2,OnBeforeWarningIfNegativeAmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeWaningIfNegativeAmt@5157802(GenJnlLine@5157802 : Record 81;VAR RaiseWarning@5157803 : Boolean);
+    VAR
+      GenJnlTemplate@5157804 : Record 80;
+    BEGIN
+      IF NOT GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+        CLEAR(GenJnlTemplate);
+      IF GenJnlTemplate."OPP Template" OR (GenJnlLine."OPP ID Applied-Entry" <> 0) THEN
+        IF (GenJnlLine."Document Type" = GenJnlLine."Document Type"::Payment) THEN
+          RaiseWarning := FALSE;
+    END;
+
+    [EventSubscriber(Page,5158000,OnOpenPageEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPageLicenseInf@5157804();
+    VAR
+      UserRole@5157802 : Record 2000000004;
+    BEGIN
+      OPPTriggerMgt.ShowListEmptyNotification(UserRole,8);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.09.14   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

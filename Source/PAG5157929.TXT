@@ -1,0 +1,502 @@
+﻿OBJECT Page 5157929 OPP Data Wizard Schema Trans.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Einrichtungsassistent Schema Transaktionen;
+               ENU=OPplus Data Wizard Schema Transaction];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5157917;
+    PageType=NavigatePage;
+    ShowFilter=No;
+    OnInit=BEGIN
+             LoadTopBanners;
+           END;
+
+    OnOpenPage=BEGIN
+                 ResetWizardControls;
+                 ShowIntroStep;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157836 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157835 ;1   ;Action    ;
+                      Name=ActionShowErrors;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Errors];
+                      ApplicationArea=#All;
+                      Visible=ShowErrorsVisible AND ((Step = Step::Done));
+                      InFooterBar=Yes;
+                      Image=ErrorLog;
+                      OnAction=VAR
+                                 Handled@5157802 : Boolean;
+                               BEGIN
+                                 OnShowErrors(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('')
+                                 ELSE BEGIN
+                                   ShowErrorsVisible := FALSE;
+                                   BackEnabled := TRUE;
+                                 END;
+                               END;
+                                }
+      { 5157834 ;1   ;Separator  }
+      { 5157833 ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ApplicationArea=#All;
+                      Enabled=BackEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Setup3: ShowSetupStep2;
+                                   Step::Setup2: ShowSetupStep1;
+                                   Step::Setup1: ShowIntroStep;
+                                 END;
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 5157832 ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#All;
+                      Enabled=NextEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Intro:  ShowSetupStep1;
+                                   Step::Setup1: ShowSetupStep2;
+                                   Step::Setup2: ShowSetupStep3;
+                                   Step::Setup3: ShowDoneStep;
+                                 END;
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 5157831 ;1   ;Action    ;
+                      Name=ActionFinish;
+                      CaptionML=[DEU=Fertig stellen;
+                                 ENU=Finish];
+                      ApplicationArea=#All;
+                      Enabled=FinishEnabled;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157878;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157804;1;Group     ;
+                Visible=TopBannerVisible AND (Step <> Step::Done);
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=MediaResourcesStandard."Media Reference";
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5157802;1;Group     ;
+                Visible=TopBannerVisible AND (Step = Step::Done);
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=MediaResourcesDone."Media Reference";
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5157873;1;Group     ;
+                Visible=IntroVisible;
+                GroupType=Group }
+
+    { 5157872;2;Group     ;
+                CaptionML=[DEU=Willkommen zur unterstützten Einrichtung;
+                           ENU=Welcome to the assisted Setup];
+                GroupType=Group }
+
+    { 5157871;2;Group     ;
+                CaptionML=[DEU=Los geht's!;
+                           ENU=Let's go!];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um Ihre Einrichtungen durchzuführen.;
+                                     ENU=Choose Next to setup the data.] }
+
+    { 5157870;1;Group     ;
+                Visible=SetupVisible1;
+                GroupType=Group }
+
+    { 5157869;2;Group     ;
+                CaptionML=[DEU=Ihre grundlegenden Daten;
+                           ENU=Your base data];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Diese Werte sind die eingegebenen Startwerte.;
+                                     ENU=This are your entered data.] }
+
+    { 5157868;3;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern genutzt.;
+                           ENU=This field is used internally.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157867;3;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der Ländercode der begünstigten Bank mit diesem Ländercode übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the country code of the beneficiary bank corresponds to the country code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code Ben. Bank" }
+
+    { 5157866;3;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der BIC Code der begünstigten Bank mit diesem Code übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the BIC code of the beneficiary bank corresponds to the BIC code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Ben. BIC/SWIFT Code/Branch No." }
+
+    { 5157865;3;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der Ländercode der beauftragenden Bank mit diesem Ländercode übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the country code of the ordering bank corresponds to the country code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code Ord. Bank" }
+
+    { 5157864;1;Group     ;
+                Visible=SetupVisible2;
+                GroupType=Group }
+
+    { 5157863;2;Group     ;
+                CaptionML=[DEU=Kontospezifikationen;
+                           ENU=Account specifications];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die kontospezifischen Einrichtungen.;
+                                     ENU=Fill necessary account specific values here.] }
+
+    { 5157862;3;Field     ;
+                ToolTipML=DEU=Wenn am Konto vorhanden, sollte dies immer auf "Ja" eingerichtet werden. Bei "Nein" ist die vollständige Adresse der begünstigten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Bank Code required" }
+
+    { 5157861;3;Field     ;
+                ToolTipML=[DEU="Hier haben Sie 3 Optionen zur Auswahl: ""BLZ"": Es wird die Bankleitzahl exportiert ""SWIFT/BIC Code"": Es wird der BIC Code exportiert ""SWIFT/BIC Code wenn nicht leer"": Wenn gefüllt, wird der BIC Code exportiert; ansonsten die BLZ"];
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Bank Code" }
+
+    { 5157860;3;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld können Sie die BIC für alle Konten der begünstigten Banken zum Pflichtfeld machen, sie muss dann durchgängig dort vorhanden sein. Grundsätzlich wird die BIC bei ISO 20022 immer exportiert, sobald diese am Konto eingepflegt ist, da hierfür in der Zahldatei ein eigener Bereich (XML-Tag) vorgesehen ist. BLZ, Routing- oder Transit-Nr. werden je nach Einstellung im Schema dabei ggf. zusätzlich exportiert.;
+                           ENU=Activate this field if you want the BIC field to be mandatory for all banks of the beneficiary bank. It is required that it is consistently filled in all cases. Basically, the BIC is always exported by ISO 20022 once it is specified for the account since there is a separate area (xml tag) available for this in the payment file. In addition, the bank codes, routing or transit numbers are exported (if applicable), depending on the settings specified in the scheme.];
+                ApplicationArea=#All;
+                SourceExpr="Ben. BIC mandatory" }
+
+    { 5157806;3;Field     ;
+                ToolTipML=DEU=Bei "Ja" muss eine Routing- oder Transitnr. für alle Bankkonten im Zahlungslauf vorhanden sein. Bei "Nein" erhält eine ggf. vorhandene BLZ Priorität vor Routing- bzw. Transitnr. und wird dann als <MmbId> für das Clearing verwendet.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Routing No. required" }
+
+    { 5157807;3;Field     ;
+                ToolTipML=DEU=Je nach Einstellung muss eines der Felder am Bankkonto versorgt sein, wenn Feld "Routing Nr. begünst. Bank notw." auf "Ja" steht. Diese haben Priorität vor dem Bankcode/BLZ, da es nur eine mögliche Exportposition in der Datei als <ClrSysMbmId> gibt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Routing No." }
+
+    { 5157859;3;Field     ;
+                ToolTipML=DEU=Wenn eine Kontonummer vorhanden ist, sollte dieser Wert immer auf "Ja" eingerichtet sein. Bei "Nein" ist die vollständige Adresse der begünstigten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Bank Account required" }
+
+    { 5157858;3;Field     ;
+                ToolTipML=DEU=Hier haben Sie 3 Optionen zur Auswahl: "Bankkontonr. (BBAN)": Bei der Einstellung "Bankkontonr. (BBAN)" werden die XML-Tags <Othr> und <Id> exportiert und entsprechend gefüllt. "IBAN" oder "IBAN wenn nicht leer": Bei der Einstellung "IBAN" bzw. "IBAN wenn nicht leer" werden die XML-Tags <Id> und <IBAN> exportiert und entsprechend gefüllt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Account No." }
+
+    { 5157857;3;Field     ;
+                ToolTipML=DEU=Wenn am Konto vorhanden, sollte dies immer auf "Ja" eingerichtet werden. Bei "Nein" ist die vollständige Adresse der beauftragenden Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ord. Bank Code required" }
+
+    { 5157856;3;Field     ;
+                ToolTipML=[DEU="Hier haben Sie 3 Optionen zur Auswahl: ""BLZ"": Es wird die Bankleitzahl exportiert ""SWIFT/BIC Code"": Es wird der BIC Code exportiert ""SWIFT/BIC Code wenn nicht leer"": Wenn gefüllt, wird der BIC Code exportiert; ansonsten die BLZ"];
+                ApplicationArea=#All;
+                SourceExpr="Content Ord. Bank Code" }
+
+    { 5157855;3;Field     ;
+                ToolTipML=DEU=Wenn eine Kontonummer vorhanden ist, sollte dieser Wert immer auf "Ja" eingerichtet sein. Bei "Nein" ist die vollständige Adresse der beauftragten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ord. Bank Account required" }
+
+    { 5157854;3;Field     ;
+                ToolTipML=DEU=Hier haben Sie 3 Optionen zur Auswahl: "Bankkontonr. (BBAN)": Bei der Einstellung "Bankkontonr. (BBAN)" werden die XML-Tags <Othr> und <Id> exportiert und entsprechend gefüllt. "IBAN" oder "IBAN wenn nicht leer": Bei der Einstellung "IBAN" bzw. "IBAN wenn nicht leer" werden die XML-Tags <Id> und <IBAN> exportiert und entsprechend gefüllt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ord. Account No." }
+
+    { 5157851;1;Group     ;
+                Visible=SetupVisible3;
+                GroupType=Group }
+
+    { 5157850;2;Group     ;
+                CaptionML=[DEU=Verarbeitungsspezifikationen;
+                           ENU=Processing specification];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Füllen Sie hier die Verarbeitungsspezifikationen.;
+                                     ENU=Fill necessary processing specification values here.] }
+
+    { 5157849;3;Field     ;
+                ToolTipML=DEU="Ist hier ""Ja"" eingerichtet, so werden die ersten 5 Stellen (= der ISO 20022 Code des Clearingsystems (CashClearingSystemMember)) der Routing- oder Transitnr. gegen die Einrichtungstabelle 5157894 Zahlungs Info Code verifiziert (z.B. USABA123456789, USABA -> Fedwire in US).";
+                ApplicationArea=#All;
+                SourceExpr="Verify Clearing System Code" }
+
+    { 5157848;3;Field     ;
+                ToolTipML=DEU=Es gibt 2 Optionen für den Export: "Nur <MmbId>" und "<ClrSsyId> + <MmbId>". In diesem Fall wird der Wert für <ClrSysId> aus den ersten 5 Stellen der Routing- bzw. Transitnr. extrahiert, ab Pos. 6 beginnt die <MmbId>.;
+                ApplicationArea=#All;
+                SourceExpr="Clearing System Member Schema" }
+
+    { 5157847;3;Field     ;
+                ToolTipML=DEU=Richten Sie hier "Ja" ein, wenn die Bank das Service Level <SvcLvl> auf Transaktionsebene benötigt (z.B. bei der Bank of America). Beim Zahlungslauf wird dann anhand der Vorgabe der entsprechende Wert in die Zahlungsköpfe eingetragen.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Transact. SvcLvl required" }
+
+    { 5157846;3;Field     ;
+                ToolTipML=DEU=Bei "Ja" wird bei Konten ohne BIC der Ländercode im Tag <PstlAdr> mit exportiert (z.B. erforderlich bei Bank of America);
+                ApplicationArea=#All;
+                SourceExpr="Ben. Cntry. req. if BIC is N/A" }
+
+    { 5157845;3;Field     ;
+                ToolTipML=DEU=Bei "Ja" muss die komplette Adresse der begünstigten Bank vorhanden sein. Die PLZ ist dabei optional, da eine PLZ nicht in allen Ländern eingeführt wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Full address of Ben. Bank req." }
+
+    { 5157844;3;Field     ;
+                ToolTipML=DEU=Bei der Einrichtung "Ja" wird das Feld "Betragsdezimalstellen" in der Währungstabelle (z.B. 0:0 für JPY) bei der Formatierung ausgewertet. Dies ist bspw. bei Banken in Japan erforderlich, da Dateien mit Nachkommastellen bei Beträgen in japanischen Yen zurückgewiesen werden.;
+                ApplicationArea=#All;
+                SourceExpr="Eval. Curr. Amt. Dec. Places" }
+
+    { 5157843;3;Field     ;
+                ToolTipML=DEU=Im Gegensatz zu SEPA Zahlungen sind ISO Payment-Transaktionen nicht gebührenfrei. Bei der Erstellung der Zahldatei muss deswegen berücksichtigt werden, wer diese Gebühren übernimmt (Entgeltregelung). Sie können die Vorgabewerte der Entgeltregelung am Kreditor bzw. Debitor einstellen. Diese werden in die Zahlungsköpfe entsprechend übernommen. Um festzulegen, wie sich diese in der Zahldatei auswirken, stehen die Optionen "Dateikopf" (Vorgabewert, analog zu Platzierung bei SEPA) und "Individuelle Transaktion" zur Verfügung. Bei "Dateikopf" bestimmt die Einstellung des ersten Zahlungsempfängers den Wert für alle Zahlungsempfänger, bei "Individuelle Transaktion" werden die Zahlungsköpfe getrennt ausgewertet und die Datei entsprechend exportiert.;
+                ApplicationArea=#All;
+                SourceExpr="Positioning of Charge Bearer" }
+
+    { 5157842;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="InstrId required" }
+
+    { 5157841;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No Addr. f. Ben. Bank w. BIC" }
+
+    { 5157840;3;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird die Postanschrift mit in der Zahlungsdatei übertragen.;
+                           ENU=If this field is activated, the address will be considered in the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Transfer Postal Address" }
+
+    { 5157839;1;Group     ;
+                Visible=DoneVisible;
+                GroupType=Group }
+
+    { 5157838;2;Group     ;
+                CaptionML=[DEU=Das war's schon!;
+                           ENU=That's it!];
+                Visible=NOT ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Ihre Daten wurden eingerichtet.;
+                                     ENU=Your data has been setuped.] }
+
+    { 5157837;2;Group     ;
+                CaptionML=[DEU=Einrichtung abgeschlossen mit Fehlern;
+                           ENU=Setup completed with errors];
+                Visible=ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Bei der Einrichtung sind Fehler aufgetreten. Weitere Details finden Sie in den Aktionen unten unter 'Fehler anzeigen'.;
+                                     ENU=There were errors during the setup. For more details, choose Show Errors in the actions below.] }
+
+  }
+  CODE
+  {
+    VAR
+      MediaRepositoryStandard@5157810 : Record 9400;
+      MediaRepositoryDone@5157807 : Record 9400;
+      MediaResourcesStandard@5157806 : Record 2000000182;
+      MediaResourcesDone@5157804 : Record 2000000182;
+      ClientTypeManagement@5157803 : Codeunit 4;
+      Step@5157818 : 'Intro,Setup1,Setup2,Setup3,Done';
+      BackEnabled@5157817 : Boolean;
+      NextEnabled@5157816 : Boolean;
+      FinishEnabled@5157815 : Boolean;
+      TopBannerVisible@5157814 : Boolean;
+      IntroVisible@5157813 : Boolean;
+      DoneVisible@5157812 : Boolean;
+      ShowErrorsVisible@5157811 : Boolean;
+      SetupVisible1@5157809 : Boolean;
+      SetupVisible2@5157808 : Boolean;
+      SetupVisible3@5157805 : Boolean;
+      HandleErrorQst@5157802 : TextConst 'DEU=Das Feld %1 ist nicht gefüllt. Ist das in Ordnung?;ENU=The Field %1 is empty. Is this okay?';
+
+    LOCAL PROCEDURE NextStep@5157813(Backwards@5157802 : Boolean);
+    BEGIN
+      ResetWizardControls;
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+      CASE Step OF
+        Step::Intro:
+          BEGIN
+            ShowIntroStep;
+          END;
+        Step::Setup1: // General Info Step
+          BEGIN
+            ShowSetupStep1;
+          END;
+        Step::Setup2: // Account Specification
+          BEGIN
+            ShowSetupStep2;
+          END;
+        Step::Setup3: // Processing Specification
+          BEGIN
+            ShowSetupStep3;
+          END;
+        Step::Done:
+          BEGIN
+            ShowDoneStep;
+          END;
+      END;
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowIntroStep@5157812();
+    BEGIN
+      IntroVisible := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep1@5157811();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := TRUE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep2@5157810();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := TRUE;
+      SetupVisible3 := FALSE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep3@5157808();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := TRUE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowDoneStep@5157807();
+    BEGIN
+      DoneVisible := TRUE;
+      NextEnabled := FALSE;
+      FinishEnabled := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible1 := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+
+      OnHasErrors(ShowErrorsVisible);
+      IF ShowErrorsVisible THEN
+        BackEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE ResetWizardControls@5157806();
+    BEGIN
+      BackEnabled := TRUE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      ShowErrorsVisible := FALSE;
+      IntroVisible := FALSE;
+      DoneVisible := FALSE;
+      SetupVisible2 := FALSE;
+      SetupVisible3 := FALSE;
+    END;
+
+    LOCAL PROCEDURE LoadTopBanners@5157805();
+    BEGIN
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
+      THEN
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
+    END;
+
+    LOCAL PROCEDURE OnHasErrors@5157804(VAR ShowErrorsVisible@5157802 : Boolean);
+    BEGIN
+      ShowErrorsVisible := FALSE;
+      IF ("Payment Type Code" = '') OR ("Country/Region Code Ben. Bank" = '') OR ("Country/Region Code Ord. Bank" = '') THEN
+        ShowErrorsVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE OnShowErrors@5157803(VAR Handled@5157802 : Boolean);
+    BEGIN
+      Handled := TRUE;
+      IF "Payment Type Code" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Payment Type Code")) THEN
+          Handled := FALSE;
+      IF "Country/Region Code Ben. Bank" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Country/Region Code Ben. Bank")) THEN
+          Handled := FALSE;
+      IF "Ben. BIC/SWIFT Code/Branch No." = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Ben. BIC/SWIFT Code/Branch No.")) THEN
+          Handled := FALSE;
+      IF "Country/Region Code Ord. Bank" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Country/Region Code Ord. Bank")) THEN
+          Handled := FALSE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

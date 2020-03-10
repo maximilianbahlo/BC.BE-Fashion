@@ -1,0 +1,153 @@
+﻿OBJECT Page 5157960 OPP AT Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Export Einrichtung AT;
+               ENU=Pmt. Export Setup AT];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table5157960;
+    UsageCategory=Administration;
+    ActionList=ACTIONS
+    {
+      { 5157806 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetupAT;
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157809;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157807;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Durch das Erstellen der Einrichtungsdaten wurde hier der ISO-Ländercode von Österreich ∙AT∙ eingetragen. Dieses Feld ist nicht änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Country Code" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=Durch das Erstellen der Einrichtungsdaten wurde hier der ISO-Währungscode für Euro ∙EUR∙ eingetragen. Dieses Feld ist nicht änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code" }
+
+    { 5157808;2;Field     ;
+                ExtendedDatatype=URL;
+                ToolTipML=DEU=Durch das Erstellen der Einrichtungsdaten wurde hier die URL http://www.oenb.at zur österreichischen Nationalbank eingetragen.;
+                ApplicationArea=#All;
+                SourceExpr="URL Homepage OENB" }
+
+    { 5157823;1;Group     ;
+                CaptionML=[DEU=Datei;
+                           ENU=File] }
+
+    { 5157802;2;Field     ;
+                ToolTipML=DEU=Setzen Sie hier ein Häkchen, wenn in der Zahldatei keine IBAN verwendet werden sollen, es werden dann Kontonummer und Bankleitzahl verwendet.;
+                ApplicationArea=#All;
+                SourceExpr="EDI no IBAN" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=DEU=Dieses Feld bewirkt, dass nach jedem Segment ein Zeilenumbruch statt findet und ist ausschließlich für den Testbetrieb gedacht. Durch den Zeilenumbruch wird die erstellte Zahldatei lesbarer und die Fehleranalyse einfacher.;
+                ApplicationArea=#All;
+                SourceExpr="New Line per Segment" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=Dieses Feld bewirkt, dass alle Textausgaben in der Datei als Großbuchstaben dargestellt werden.;
+                ApplicationArea=#All;
+                SourceExpr=Capitalize }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU="Hier können Sie einstellen, ob im SEQ Segment (SEQ = Sequence details = einleitendes Segment für jede Transaktion) eine Belegart übertagen werden soll, machen Sie dies nach Rücksprache mit Ihrer Bank.";
+                ApplicationArea=#All;
+                SourceExpr="EDI-TRF-DocType" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=DEU="Als Kreditor-Referenz wird das Feld ∙Unsere Kontonr∙ in das RFF-Segment (RFF = Referenz) übertragen. Setzen Sie hier ein Häkchen, wenn bei nicht gefülltem Feld ∙unsere Kontonummer∙ die Kreditorennummer übertragen werden soll.";
+                ApplicationArea=#All;
+                SourceExpr="Force Vendor Reference" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=DEU="Wenn Sie hier ein Häkchen setzen, wird im BGM-Segment (BGM = Beginning of message) das Buchungsdatum im Format YYYYMMDD als Referenz übertragen, ansonsten das Feld ∙Fibu Buch.-Blattname∙ des Zahlungsvorschlagkopf übernommen.";
+                ApplicationArea=#All;
+                SourceExpr="Message ID Digits Only" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist zurzeit nicht in Verwendung.;
+                ApplicationArea=#All;
+                SourceExpr="Split Payment From" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=Dieses Feld ist zurzeit nicht in Verwendung.;
+                ApplicationArea=#All;
+                SourceExpr="Split Payment To" }
+
+    { 5157821;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157820;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157815;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.09   OPplus Payment
+                      - Object created
+           28.08.11   Added Split Payment Fields
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

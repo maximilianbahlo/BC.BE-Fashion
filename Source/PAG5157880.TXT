@@ -1,0 +1,200 @@
+﻿OBJECT Page 5157880 OPP Views and Lists Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Postenanzeige und Druck Einrichtung;
+               ENU=Extended Lists and Reports Setup];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table5157863;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157821 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157814 ;2   ;Action    ;
+                      CaptionML=[DEU=Letzte Buchung einrichten;
+                                 ENU=Setup Last Posting at];
+                      ApplicationArea=#All;
+                      Image=UpdateDescription;
+                      OnAction=BEGIN
+                                 OPPVLTools.UpdateLastPostingAt;
+                               END;
+                                }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157823;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157822;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157809;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, wird jede zweite Zeile grau dargestellt und gedruckt. Dies erleichtert die Lesbarkeit.;
+                ApplicationArea=#All;
+                SourceExpr="Use Section Lining" }
+
+    { 5157815;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Hyperlink Color";
+                Importance=Additional }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, werden die Gegenkonten dargestellt und gedruckt.;
+                ApplicationArea=#All;
+                SourceExpr="Show Bal. Account" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=DEU=Hier können Sie bestimmen, wie das Gegenkonto für die erw. Postenanzeige gesucht werden soll. Sie haben die Optionen: Via Transaktionsnr. oder Via Belegnr.;
+                ApplicationArea=#All;
+                SourceExpr="Search Bal. Account" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=DEU=Hier können Sie bestimmen, welches Gegenkonto bei Anlagenbuchungen gezeigt werden soll. Sie haben die Optionen: "Anlagenname" oder "Gegenkonto".;
+                ApplicationArea=#All;
+                SourceExpr="Show with FA Postings" }
+
+    { 5157816;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rem. Terms Code Bal. Ack.Cust.";
+                Importance=Additional }
+
+    { 5157817;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rem. Terms Code Bal. Ack.Vend.";
+                Importance=Additional }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Ack. PDF File Path";
+                Importance=Additional;
+                OnAssistEdit=BEGIN
+                               "Bal. Ack. PDF File Path" := OPPOnPremTools.BrowseFolder(FIELDCAPTION("Bal. Ack. PDF File Path"),"Bal. Ack. PDF File Path",TRUE);
+                             END;
+                              }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Email Sender Name";
+                Importance=Additional }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Email Sender";
+                Importance=Additional }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Form. App. Date Bal. Ack." }
+
+    { 5157828;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Print Bal. Ack. Page 1 Ship." }
+
+    { 5157830;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Print Bal. Ack. Page 2 Ship." }
+
+    { 5157829;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Print Bal. Ack. Page 3 Ship." }
+
+    { 5157808;2;Field     ;
+                ToolTipML=DEU=Wenn Sie in dieses Feld ein Ja setzen, ist die externe Belegnr. in den Sachposten änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="G/L Ext. Doc. No. Changeable" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=DEU=Wenn Sie in dieses Feld einen Haken setzen, ist die externe Belegnr. in den Debitorenposten änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Cust. Ext. Doc. No. Changeable" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=Wenn Sie in dieses Feld einen Haken setzen, ist die externe Belegnr. in den Kreditorenposten änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Vend. Ext. Doc. No. Changeable" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, ist das Feld Beschreibung in den Debitorenposten nachträglich änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Cust. Description Changeable" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, ist das Feld Beschreibung in den Kreditorenposten nachträglich änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="Vend. Description Changeable" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, ist das Feld Beschreibung in den Sachposten nachträglich änderbar.;
+                ApplicationArea=#All;
+                SourceExpr="G/L Description Changeable" }
+
+    { 5157826;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157825;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157824;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPVLTools@5157802 : Codeunit 5157862;
+      OPPOnPremTools@5157803 : Codeunit 5157825;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

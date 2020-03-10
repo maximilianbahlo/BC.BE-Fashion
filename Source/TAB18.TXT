@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00,INS,MP;
   }
   PROPERTIES
   {
@@ -1436,6 +1436,82 @@
                                                               ENU=Contact ID] }
     { 9006;   ;Contact Graph Id    ;Text250       ;CaptionML=[DEU=Kontakt-Graph-ID;
                                                               ENU=Contact Graph Id] }
+    { 5157840;;OPP Linked Vendors  ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Table5157815.Field4 WHERE (Field1=FIELD(No.)));
+                                                   CaptionML=[DEU=Verbundene Kreditoren;
+                                                              ENU=Linked Vendors];
+                                                   Description=EXT;
+                                                   Editable=No }
+    { 5157841;;OPP Association No. ;Code20        ;TableRelation=Table5157814.Field2 WHERE (Field1=CONST(1));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verbandsnr.;
+                                                              ENU=Association No.];
+                                                   Description=EXT }
+    { 5157842;;OPP Association Sort Code;Code20   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verbandsschlüssel;
+                                                              ENU=Association Sort Code];
+                                                   Description=EXT }
+    { 5157863;;OPP Balance Acknowledgmt. Code;Code10;
+                                                   TableRelation="Reminder Terms";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldobestätigungscode;
+                                                              ENU=Balance Acknowledgement Code];
+                                                   Description=VAL }
+    { 5157864;;OPP Last Posting at ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Letzte Buchung am;
+                                                              ENU=Last Posting at];
+                                                   Description=VAL }
+    { 5157865;;OPP Highest Reminder Level;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Cust. Ledger Entry"."Last Issued Reminder Level" WHERE (Open=CONST(Yes),
+                                                                                                                            Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Höchste Mahnstufe;
+                                                              ENU=Highest Reminder Level];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157866;;OPP Bal. Ack. Shipping Address;Code20;
+                                                   TableRelation=Contact;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldenbestätigungsversandadresse;
+                                                              ENU=Balance Acknowledgement Shipping Address];
+                                                   Description=VAL }
+    { 5157867;;OPP Bal. Ack. Shipping Type;Option ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldenbestätigungsversandart;
+                                                              ENU=Bal. Ack. Shipping Type];
+                                                   OptionCaptionML=[DEU=" ,Brief,E-Mail";
+                                                                    ENU=" ,Letter,Email"];
+                                                   OptionString=[ ,Letter,Email];
+                                                   Description=VAL }
+    { 5157903;;OPP Advice Shipping Type;Option    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avisversandart;
+                                                              ENU=Advice Shipping Type];
+                                                   OptionCaptionML=[DEU=" ,Brief,Fax,E-Mail";
+                                                                    ENU=" ,Letter,Fax,Email"];
+                                                   OptionString=[ ,Letter,Fax,Email];
+                                                   Description=PMT }
+    { 5157904;;OPP Advice Shipping Address;Code20 ;TableRelation=Contact;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avisversandadresse;
+                                                              ENU=Advice Shipping Address];
+                                                   Description=PMT }
+    { 5483207;;OPP Installment Template;Code10    ;TableRelation=Table5483208.Field1 WHERE (Field2=FIELD(OPP Installment Template Type));
+                                                   TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
+                                                              ENU=Installment Template];
+                                                   Description=INS }
+    { 5483208;;OPP Installment Template Type;Option;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsvorlagenart;
+                                                              ENU=Installment Template Type];
+                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
+                                                                    ENU=General,Customer,Vendor];
+                                                   OptionString=General,Customer,Vendor;
+                                                   Description=INS }
+    { 5483212;;OPP Value Date Calculation;DateFormula;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Valutaformel;
+                                                              ENU=Value Date Calculation];
+                                                   Description=MP }
   }
   KEYS
   {
@@ -1454,6 +1530,7 @@
     {    ;Contact                                  }
     {    ;Blocked                                  }
     {    ;Primary Contact No.                      }
+    {    ;OPP Association No.                     ;KeyGroups=EXT }
   }
   FIELDGROUPS
   {
@@ -2567,6 +2644,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Modules
+                      - New Fields added
+                      - New Keys added
+      INS  24.11.16   OPplus Installments
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+    }
     END.
   }
 }

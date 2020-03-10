@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -201,6 +201,19 @@
                       RunObject=Codeunit 225;
                       Promoted=Yes;
                       Enabled=ApplyEntriesActionEnabled;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process }
+      { 5157802 ;2   ;Action    ;
+                      Name=OPP ApplyEntries;
+                      ShortCutKey=Shift+F12;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erw. Ausgleich;
+                                 ENU=Ext. Application];
+                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
+                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 5157803;
+                      Promoted=Yes;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
       { 84      ;2   ;Action    ;
@@ -1373,6 +1386,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.02.19   OPplus
+                      - New MenuItem Ext. Application
+      -----------------------------------------------------
+    }
     END.
   }
 }

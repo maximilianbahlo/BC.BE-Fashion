@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,9 @@
 
     OnOpenPage=BEGIN
                  SetDimensionsVisibility;
+                 // gbedv FA -------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv FA -------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -376,6 +379,23 @@
                                  END;
                                END;
                                 }
+      { 5483220 ;1   ;ActionGroup;
+                      Name=OPP FixedAssets;
+                      CaptionML=[DEU=&Anlagen;
+                                 ENU=&Fixed Assets];
+                      Visible=OPPFAEnabled;
+                      Enabled=OPPFAEnabled;
+                      Image=FixedAssets }
+      { 5483221 ;2   ;Action    ;
+                      Name=OPP CreateFAfromTemplate;
+                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
+                                 ENU=Create FA from Template];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPPFAEnabled;
+                      Enabled=OPPFAEnabled;
+                      PromotedIsBig=Yes;
+                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -1261,6 +1281,7 @@
       DimVisible6@1026 : Boolean;
       DimVisible7@1025 : Boolean;
       DimVisible8@1024 : Boolean;
+      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     [External]
     PROCEDURE ApproveCalcInvDisc@7();
@@ -1440,7 +1461,21 @@
     BEGIN
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR PurchaseLine@5157802 : Record 39);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

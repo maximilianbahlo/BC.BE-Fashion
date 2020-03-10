@@ -1,0 +1,336 @@
+﻿OBJECT Codeunit 5157830 OPP Ext. Features Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPPmtImportSetupInfo@5157803 : Codeunit 5157832;
+
+    PROCEDURE ProcessBESR@5157816(ImportFilename@5157802 : Text[1024]) : Integer;
+    VAR
+      BESR@5157803 : Report 5157811;
+      NewInterfaces@5157804 : Integer;
+    BEGIN
+      CLEAR(BESR);
+      CLEAR(NewInterfaces);
+      BESR.InitReport(ImportFilename,FALSE);
+      BESR.ProcessFile;
+      NewInterfaces := BESR.FinishReport;
+      COMMIT;
+      EXIT(NewInterfaces);
+    END;
+
+    PROCEDURE ProcessCC@5157810(Importfilename@5157802 : Text[1024]) : Integer;
+    VAR
+      CC@5157804 : Report 5157813;
+      NewInterfaces@5157803 : Integer;
+    BEGIN
+      CLEAR(CC);
+      CLEAR(NewInterfaces);
+      CC.InitReport(Importfilename,FALSE);
+      CC.ProcessFile;
+      NewInterfaces := CC.FinishReport;
+      COMMIT;
+      EXIT(NewInterfaces);
+    END;
+
+    PROCEDURE ProcessCREMUL@5157809(ImportFilename@5157802 : Text[1024]) : Integer;
+    VAR
+      CREMUL@5157803 : Report 5157812;
+      NewInterfaces@5157804 : Integer;
+    BEGIN
+      CLEAR(CREMUL);
+      CLEAR(NewInterfaces);
+      CREMUL.InitReport(ImportFilename,FALSE);
+      CREMUL.ProcessFile;
+      NewInterfaces := CREMUL.FinishReport;
+      COMMIT;
+      EXIT(NewInterfaces);
+    END;
+
+    PROCEDURE ErrorCheckGLAcc@5157821(GenJnlLine@5157804 : Record 81;GLAcc@5157805 : Record 15;VAR ErrorCounter@5157803 : Integer;VAR ErrorText@5157802 : ARRAY [50] OF Text[250]);
+    VAR
+      TaxKeyError@5157806 : TextConst 'DEU=%1 muss %2, %3 muss %4, %5 muss %6, %7 muss %8 und %9 muss %10 sein in %11 %12, %13, %14.;ENU=%1 must be %2, %3 must be %4, %5 must be %6, %7 must be %8 and %9 must be %10 in %11 %12, %13, %14.';
+      OPPTriggerMgt@5157807 : Codeunit 5158001;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GLAcc."OPP Check Tax Key" THEN
+        EXIT;
+      WITH GenJnlLine DO BEGIN
+        IF ("Gen. Posting Type" <> GLAcc."Gen. Posting Type") OR
+           ("Gen. Bus. Posting Group" <> GLAcc."Gen. Bus. Posting Group") OR
+           ("Gen. Prod. Posting Group" <> GLAcc."Gen. Prod. Posting Group") OR
+           ("VAT Bus. Posting Group" <> GLAcc."VAT Bus. Posting Group") OR
+           ("VAT Prod. Posting Group" <> GLAcc."VAT Prod. Posting Group")
+        THEN
+          OPPTriggerMgt.AddError(COPYSTR(
+            STRSUBSTNO(TaxKeyError,
+              FIELDCAPTION("Gen. Posting Type"),GLAcc."Gen. Posting Type",
+              FIELDCAPTION("Gen. Bus. Posting Group"),GLAcc."Gen. Bus. Posting Group",
+              FIELDCAPTION("Gen. Prod. Posting Group"),GLAcc."Gen. Prod. Posting Group",
+              FIELDCAPTION("VAT Bus. Posting Group"),GLAcc."VAT Bus. Posting Group",
+              FIELDCAPTION("VAT Prod. Posting Group"),GLAcc."VAT Prod. Posting Group",
+              TABLECAPTION,"Journal Template Name",
+              "Journal Batch Name","Line No."),1,250),
+            ErrorCounter,ErrorText);
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostSalesDoc,"",Skip,Skip)]
+    PROCEDURE OnBeforePostSalesDoc@5157863(VAR SalesHeader@5157803 : Record 36);
+    VAR
+      TaxKeyError@5157805 : TextConst 'DEU=%1 muss %2, %3 muss %4, %5 muss %6 und %7 muss %8 sein in %9 %10, %11 %12.;ENU=%1 must be %2, %3 must be %4, %5 must be %6 and %7 must be %8 in %9 %10, %11 %12.';
+      SalesLine@5157811 : Record 37;
+      GLAccount@5157802 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      SalesLine.RESET;
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE(Type,SalesLine.Type::"G/L Account");
+      IF SalesLine.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT GLAccount.GET(SalesLine."No.") THEN
+            CLEAR(GLAccount);
+          IF GLAccount."OPP Check Tax Key" THEN BEGIN
+            WITH SalesLine DO BEGIN
+              IF ("Gen. Bus. Posting Group" <> GLAccount."Gen. Bus. Posting Group") OR
+                 ("Gen. Prod. Posting Group" <> GLAccount."Gen. Prod. Posting Group") OR
+                 ("VAT Bus. Posting Group" <> GLAccount."VAT Bus. Posting Group") OR
+                 ("VAT Prod. Posting Group" <> GLAccount."VAT Prod. Posting Group")
+              THEN
+                ERROR(STRSUBSTNO(
+                  TaxKeyError,
+                    FIELDCAPTION("Gen. Bus. Posting Group"),GLAccount."Gen. Bus. Posting Group",
+                    FIELDCAPTION("Gen. Prod. Posting Group"),GLAccount."Gen. Prod. Posting Group",
+                    FIELDCAPTION("VAT Bus. Posting Group"),GLAccount."VAT Bus. Posting Group",
+                    FIELDCAPTION("VAT Prod. Posting Group"),GLAccount."VAT Prod. Posting Group",
+                    TABLECAPTION,SalesLine."Line No.",
+                    SalesLine.Type,SalesLine."No."));
+            END;
+          END;
+        UNTIL SalesLine.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc,"",Skip,Skip)]
+    PROCEDURE OnBeforePostPurchDoc@5157814(VAR PurchaseHeader@5157803 : Record 38);
+    VAR
+      TaxKeyError@5157805 : TextConst 'DEU=%1 muss %2, %3 muss %4, %5 muss %6 und %7 muss %8 sein in %9 %10, %11 %12.;ENU=%1 must be %2, %3 must be %4, %5 must be %6 and %7 must be %8 in %9 %10, %11 %12.';
+      PurchLine@5157811 : Record 39;
+      GLAccount@5157802 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      PurchLine.RESET;
+      PurchLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchLine.SETRANGE(Type,PurchLine.Type::"G/L Account");
+      IF PurchLine.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT GLAccount.GET(PurchLine."No.") THEN
+            CLEAR(GLAccount);
+          IF GLAccount."OPP Check Tax Key" THEN BEGIN
+            WITH PurchLine DO BEGIN
+              IF ("Gen. Bus. Posting Group" <> GLAccount."Gen. Bus. Posting Group") OR
+                 ("Gen. Prod. Posting Group" <> GLAccount."Gen. Prod. Posting Group") OR
+                 ("VAT Bus. Posting Group" <> GLAccount."VAT Bus. Posting Group") OR
+                 ("VAT Prod. Posting Group" <> GLAccount."VAT Prod. Posting Group")
+              THEN
+                ERROR(STRSUBSTNO(
+                  TaxKeyError,
+                    FIELDCAPTION("Gen. Bus. Posting Group"),GLAccount."Gen. Bus. Posting Group",
+                    FIELDCAPTION("Gen. Prod. Posting Group"),GLAccount."Gen. Prod. Posting Group",
+                    FIELDCAPTION("VAT Bus. Posting Group"),GLAccount."VAT Bus. Posting Group",
+                    FIELDCAPTION("VAT Prod. Posting Group"),GLAccount."VAT Prod. Posting Group",
+                    TABLECAPTION,PurchLine."Line No.",
+                    PurchLine.Type,PurchLine."No."));
+            END;
+          END;
+        UNTIL PurchLine.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157811,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteAccRule@5157815(VAR Rec@5157802 : Record 5157811;RunTrigger@5157803 : Boolean);
+    VAR
+      AccRuleFieldValuesSetup@5157804 : Record 5157829;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      AccRuleFieldValuesSetup.SETRANGE("No.",Rec."No.");
+      AccRuleFieldValuesSetup.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,5157825,OnProcessFileImport,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessFileImport@5157805(PmtImportDir@5157802 : Record 5157813;ImportFileName@5157805 : Text;VAR Handled@5157803 : Boolean;VAR New@5157804 : Integer);
+    BEGIN
+      CASE PmtImportDir."File Type" OF
+        PmtImportDir."File Type"::BESR:
+          BEGIN
+            New := New + ProcessBESR(ImportFileName);
+            Handled := TRUE;
+          END;
+        PmtImportDir."File Type"::CREMUL:
+          BEGIN
+            New := New + ProcessCREMUL(ImportFileName);
+            Handled := TRUE;
+          END;
+        PmtImportDir."File Type"::"Credit Card":
+          BEGIN
+            New := New + ProcessCC(ImportFileName);
+            Handled := TRUE;
+          END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5157809,OnLookUpAccountingToken,"",Skip,Skip)]
+    LOCAL PROCEDURE OnLookupAccountingToken@5157820(PmtImportLine@5157802 : Record 5157809;VAR Handled@5157803 : Boolean);
+    VAR
+      PmtTransaction@5157805 : Record 5157819;
+    BEGIN
+      IF PmtImportLine."Accounted by" = PmtImportLine."Accounted by"::"Pmt. Transaction" THEN BEGIN
+        Handled := TRUE;
+        PmtTransaction.SETRANGE(PmtTransaction."Pmt. Transaction No.",PmtImportLine."Accounting Token");
+        PAGE.RUNMODAL(PAGE::Page5157839,PmtTransaction);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnGetAccountLengthFromCountry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetAccountLengthFromCountry@5157803(VAR MaxLenAccNo@5157802 : Integer;VAR MaxLenBankCode@5157803 : Integer;VAR Handled@5157804 : Boolean;CountryCode@5157807 : Code[10]);
+    VAR
+      Country@5157805 : Record 9;
+      PmtExportSetup@5157806 : Record 5157892;
+    BEGIN
+      PmtExportSetup.GET;
+      IF PmtExportSetup."Use Country Code Field" =
+        PmtExportSetup."Use Country Code Field"::"EU Country/Region Code"
+      THEN BEGIN
+        Country.SETCURRENTKEY("EU Country/Region Code");
+        Country.SETRANGE("EU Country/Region Code",CountryCode);
+        IF NOT Country.FINDFIRST THEN
+          Country.INIT;
+      END ELSE
+        IF NOT Country.GET(CountryCode) THEN
+          Country.INIT;
+      MaxLenBankCode := Country."OPP Default Length Branch Code";
+      MaxLenAccNo := Country."OPP Default Length Account No.";
+      IF (MaxLenAccNo <> 0) AND (MaxLenBankCode <> 0) THEN
+        Handled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnCalcLengBankCode,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetBranchLengthFromCountry@5157807(VAR LengBankCode@5157802 : Integer;VAR Handled@5157803 : Boolean;CountryCode@5157804 : Code[10]);
+    VAR
+      Country@5157805 : Record 9;
+      PmtExportSetup@5157806 : Record 5157892;
+    BEGIN
+      PmtExportSetup.GET;
+      IF PmtExportSetup."Use Country Code Field" =
+        PmtExportSetup."Use Country Code Field"::"EU Country/Region Code"
+      THEN BEGIN
+        Country.SETCURRENTKEY("EU Country/Region Code");
+        Country.SETRANGE("EU Country/Region Code",CountryCode);
+        IF NOT Country.FINDFIRST THEN
+          Country.INIT;
+      END ELSE
+        IF NOT Country.GET(CountryCode) THEN
+          Country.INIT;
+      LengBankCode := Country."OPP Default Length Branch Code";
+      IF LengBankCode <> 0 THEN
+        Handled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferSales@5157806(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;SalesHeader@5157804 : Record 36);
+    VAR
+      SalesLine@5157805 : Record 37;
+    BEGIN
+      IF OPPPmtImportSetupInfo.GetDocLineSettingSales THEN BEGIN
+        IF InvoicePostBuffer."Fixed Asset Line No." > 0 THEN BEGIN
+          IF SalesLine.GET(SalesHeader."Document Type",SalesHeader."No.",InvoicePostBuffer."Fixed Asset Line No.") THEN
+            GenJnlLine.Description := COPYSTR(SalesLine.Description,1,MAXSTRLEN(GenJnlLine.Description));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferPurch@5157804(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;VAR PurchHeader@5157804 : Record 38);
+    VAR
+      PurchLine@5157805 : Record 39;
+    BEGIN
+      IF OPPPmtImportSetupInfo.GetDocLineSettingPurch THEN BEGIN
+        IF InvoicePostBuffer."Fixed Asset Line No." > 0 THEN BEGIN
+          IF PurchLine.GET(PurchHeader."Document Type",PurchHeader."No.",InvoicePostBuffer."Fixed Asset Line No.") THEN
+            GenJnlLine.Description := COPYSTR(PurchLine.Description,1,MAXSTRLEN(GenJnlLine.Description));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157808(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      GLAccount@5157802 : Record 15;
+      OPPGLAccPage@5157803 : Page 5157977;
+    BEGIN
+      IF Called THEN
+        EXIT;
+      IF RecRef.NUMBER <> DATABASE::"G/L Account" THEN
+        EXIT;
+
+      RecRef.SETTABLE(GLAccount);
+      OPPGLAccPage.SETRECORD(GLAccount);
+      OPPGLAccPage.SETTABLEVIEW(GLAccount);
+      OPPGLAccPage.RUN;
+      Called := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterFillInvoicePostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillPurchInvPostingBuffer@5157812(VAR InvoicePostBuffer@5157802 : Record 49;PurchLine@5157803 : Record 39;VAR TempInvoicePostBuffer@5157804 : TEMPORARY Record 49;CommitIsSupressed@5157805 : Boolean);
+    BEGIN
+      IF OPPPmtImportSetupInfo.GetDocLineSettingPurch() THEN
+        IF InvoicePostBuffer.Type IN [InvoicePostBuffer.Type::"Fixed Asset",InvoicePostBuffer.Type::"G/L Account"] THEN
+          InvoicePostBuffer."Fixed Asset Line No." := PurchLine."Line No.";
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterFillInvoicePostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillSalesInvPostingBuffer@5157811(VAR InvoicePostBuffer@5157802 : Record 49;SalesLine@5157803 : Record 37;VAR TempInvoicePostBuffer@5157804 : TEMPORARY Record 49;CommitIsSuppressed@5157805 : Boolean);
+    BEGIN
+      IF OPPPmtImportSetupInfo.GetDocLineSettingSales() THEN
+        IF InvoicePostBuffer.Type IN [InvoicePostBuffer.Type::"Fixed Asset",InvoicePostBuffer.Type::"G/L Account"] THEN
+          InvoicePostBuffer."Fixed Asset Line No." := SalesLine."Line No.";
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,117 @@
+﻿OBJECT Codeunit 5157864 OPP Views and Lists Setup Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,VL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SetupRead@5157805 : Boolean;
+      VALSetup@5157804 : Record 5157863;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    PROCEDURE SetSetupRead@5157808();
+    BEGIN
+      SetupRead := FALSE;
+      CLEARALL();
+    END;
+
+    LOCAL PROCEDURE GetSetupInfo@5157803();
+    BEGIN
+      IF SetupRead THEN
+        EXIT;
+      SetupRead := TRUE;
+      IF VALSetup.GET THEN;
+    END;
+
+    PROCEDURE WhatAreBalAckReports@5157882(ExitOption@5157802 : 'Customer,Vendor') : Integer;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(0);
+
+      GetSetupInfo;
+      IF ExitOption = ExitOption::Customer THEN
+        EXIT(5157870)
+      ELSE IF ExitOption = ExitOption::Vendor THEN
+        EXIT(5157871);
+    END;
+
+    PROCEDURE IsCustExtDocEditable@5157802() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."Cust. Ext. Doc. No. Changeable");
+    END;
+
+    PROCEDURE IsVendExtDocEditable@5157804() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."Vend. Ext. Doc. No. Changeable");
+    END;
+
+    PROCEDURE IsGLExtDocEditable@5157806() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."G/L Ext. Doc. No. Changeable");
+    END;
+
+    PROCEDURE IsCustDescriptionEditable@5157809() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."Cust. Description Changeable");
+    END;
+
+    PROCEDURE IsVendDescriptionEditable@5157805() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."Vend. Description Changeable");
+    END;
+
+    PROCEDURE IsGLDescriptionEditable@5157807() : Boolean;
+    BEGIN
+      IF NOT OPPLicInfo.IsVaL THEN
+        EXIT(FALSE);
+
+      GetSetupInfo;
+      EXIT(VALSetup."G/L Description Changeable");
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.05.12   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

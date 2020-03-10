@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -334,6 +334,23 @@
 
                                                    CaptionML=[DEU=Kto. Buchwert b. Verk. (Verl.);
                                                               ENU=Book Val. Acc. on Disp. (Loss)] }
+    { 5483220;;OPP Bk. Val. Acc. Scrap (Loss);Code20;
+                                                   TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kto. Buchwert b. Verschr. (Verl.);
+                                                              ENU=Book Val. Acc. on Scrap. (Loss)];
+                                                   Description=FA }
+    { 5483221;;OPP Losses Acc. on Scrapping;Code20;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kto. Verlust b. Verschr.;
+                                                              ENU=Losses Acc. on  Scrapping];
+                                                   Description=FA }
+    { 5483222;;OPP FA Post. Grp. Setup Exists;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Exist(Table5483223 WHERE (Field1=FIELD(Code)));
+                                                   CaptionML=[DEU=Anlagen Buchungsmatrix Einrichtung vorhanden;
+                                                              ENU=FA Posting Group Setup Exists];
+                                                   Description=FA }
   }
   KEYS
   {
@@ -583,6 +600,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

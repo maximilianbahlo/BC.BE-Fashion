@@ -1,0 +1,753 @@
+﻿OBJECT Page 5157892 OPP Payment Export Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Export Einrichtung;
+               ENU=Pmt. Export Setup];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table5157892;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+
+                 OPplusExtEnabled := OPPLicInfo.IsExtended;
+                 OPplusGLOEEnabled := OPPLicInfo.IsGLOE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157892 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPPmtExpTools.SetupPaymentExport;
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+      { 5157853 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Meldewesen;
+                                 ENU=&Reporting] }
+      { 5157852 ;2   ;Action    ;
+                      Name=FederalStates;
+                      CaptionML=[DEU=Bundesländer;
+                                 ENU=Federal States];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PmtSuppCode.SETRANGE(Type,PmtSuppCode.Type::Bundesland);
+                                 PAGE.RUNMODAL(0,PmtSuppCode);
+                               END;
+                                }
+      { 5157851 ;2   ;Action    ;
+                      Name=Countries;
+                      CaptionML=[DEU=Länder;
+                                 ENU=Countries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157919;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157894;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157893;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Der Eintrag in diesem Feld wird als Auftraggeber in die Zahlungsdatei übernommen.;
+                           ENU=The value specified in this field will be used as orderer in the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Clearing Sender" }
+
+    { 5157895;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Dieses Feld enthält das Laufwerk und den Pfad wo die Dateien der Zahlungsläufe gespeichert werden sollen.;
+                           ENU=This field shows the folder and the path used to save the files of the payment runs.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. File Path";
+                OnAssistEdit=BEGIN
+                               "Pmt. File Path" := OPPOnPremTools.BrowseFolder(FIELDCAPTION("Pmt. File Path"),"Pmt. File Path",TRUE);
+                             END;
+                              }
+
+    { 5157819;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Hier können Sie den Pfad definieren, in dem die Zahlungsavise als Datei gespeichert werden sollen.;
+                           ENU=Here you can specify the path you want to use to save the payment advice as file.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Advice File Path";
+                OnAssistEdit=BEGIN
+                               "Pmt. Advice File Path" := OPPOnPremTools.BrowseFolder(FIELDCAPTION("Pmt. Advice File Path"),"Pmt. Advice File Path",TRUE);
+                             END;
+                              }
+
+    { 5157881;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rem. Terms Code Mandate";
+                Importance=Additional }
+
+    { 5157890;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Email Sender" }
+
+    { 5157889;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rem. Terms Code Advice Cust." }
+
+    { 5157888;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rem. Terms Code Advice Vend." }
+
+    { 5157887;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Advice Shipping Automatic" }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Hier haben Sie die Möglichkeit einzurichten, ob der Dateiname der Zahlungsdatei eindeutig sein soll oder immer den gleichen Namen haben kann. Wenn der Haken nicht gesetzt ist, so ist die Datei immer eindeutig mit einer laufenden Nummer. Wird der Haken gesetzt, so bleibt der Dateiname bestehen und überschreibt bei jedem Zahllauf die vorherige Datei.;
+                           ENU=Here you can specify to use an unique name for the payment file or to use the same name for all payment files. If this field is deactivated, the file will be uniquely named with a serial number. If you activate this field, the file name remains and the previous field will be overwritten during each payment run.];
+                ApplicationArea=#All;
+                SourceExpr="Always Overwrite Payment File";
+                Importance=Additional }
+
+    { 5157896;2;Field     ;
+                CaptionML=[DEU=Zahlungsintervall;
+                           ENU=Pmt. Interval];
+                ToolTipML=[DEU=Hier können Sie eine Formel eingeben, die der Anwendung angibt in welchen Abständen Sie gewöhnlich zahlen. Die Anwendung wird dann das Fälligkeitsdatum und das Skontodatum im Zahlungsvorschlag vorbelegen, damit alle bis dahin fälligen Belege in den aktuellen Zahlungslauf aufgenommen werden. Diese beiden berechneten Felder können beim Aufruf des Zahlungsvorschlages geändert werden. Die Formel für die Berechnung des Fälligkeitsdatums kann bis zu 20 Zeichen sowohl Ziffern als auch Buchstaben enthalten, die die Anwendung als Abkürzungen für Zeitangaben erkennt.;
+                           ENU=Here you can enter a formula which indicates your payment interval. The system will automatically fill in the due date and the payment discount date in the payment proposal to ensure that all due documents are considered in the current payment run. Both calculated fields can be changed in the payment proposal. The formula to calculate the due date may have up to 20 characters, both numbers and letters, which the system identifies as time related abbreviations.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval";
+                Importance=Additional }
+
+    { 5157856;2;Field     ;
+                ToolTipML=[DEU=Mit einer Formel können Sie angeben, in welchen Abständen Sie gewöhnlich zahlen. Dadurch wird das Fälligskeitsdatum im Zahlungsvorschlag vorbelegt.;
+                           ENU=This field is used to enter a formula which specifies the payment interval. The due date in the payment proposal is preset, based on the value specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Interval Due Date" }
+
+    { 5157870;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie hier eine Datumsformel eingeben, z.B. 3T, wird das Feld ∙Skontofälligkeit Zeitraum bis∙ automatisch mit dem entsprechenden Datum gefüllt.;
+                           ENU=If you specify a date formula in this field, e. g. 3D, the ùPmt. Discount Date Period toù field will be automatically filled with the corresponding date.];
+                ApplicationArea=#All;
+                SourceExpr="Interval Disc. Option inPeriod" }
+
+    { 5157829;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, muss der Zahlungsvorschlag erst von einem anderen Benutzer freigegeben werden, bevor die Zahldateien erstellt werden können.;
+                           ENU=If this field is activated, the payment proposal must be released by another user before the payment files can be created.];
+                ApplicationArea=#All;
+                SourceExpr="Release needed";
+                Importance=Additional }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=Bei der ZV-Erstellung wird geprüft, ob im Posten oder Debitoren eine Zahlungsform mit zugeordneter Zahlungsart hinterlegt ist. Ist dort keine hinterlegt, wird die Zahlungsart aus diesem Feld im Zahlungsvorschlag verwendet. Dieses ist sinnvoll, wenn bei Debitorenzahlungen nur mit einer Zahlungsart gearbeitet wird.;
+                           ENU=During payment creation, the system will check if a payment method code with an assigned payment type is specified in the entries or for the customer. If no payment method code is specified, the payment type of this field will be used in the payment proposal. This is useful if you only use one payment type for customer payments.];
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Type Customer";
+                Importance=Additional }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=Bei der ZV-Erstellung wird geprüft, ob im Posten oder Kreditoren eine Zahlungsform mit zugeordneter Zahlungsart hinterlegt ist. Ist dort keine hinterlegt, wird die Zahlungsart aus diesem Feld im Zahlungsvorschlag verwendet. Dieses ist sinnvoll, wenn bei Kreditorenzahlungen nur mit einer Zahlungsart gearbeitet wird.;
+                           ENU=During payment creation, the system will check if a payment method code with an assigned payment type is specified in the entries or for the vendor. If no payment method code is specified, the payment type of this field will be used in the payment proposal. This is useful if you only use one payment type for vendor payments.];
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Type Vendor";
+                Importance=Additional }
+
+    { 5157884;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Type G/L Acc.";
+                Importance=Additional;
+                Visible=OPplusGLOEEnabled }
+
+    { 5157891;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Type Employee";
+                Importance=Additional }
+
+    { 5157858;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld können Sie bestimmen, was nach der Erstellung des Zahlungsvorschlages passieren soll, d.h. welches Fenster danach geöffnet werden soll.;
+                           ENU=This field is used to specify the action to perform after creation of the payment proposal (which window to open).];
+                ApplicationArea=#All;
+                SourceExpr="Action after Creating";
+                Importance=Additional }
+
+    { 5157859;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, werden die fälligen Posten bei der Erstellung des Zahlungsvorschlages zwar vorgeschlagen, jedoch nicht zum Ausgleich markiert. Das bedeutet, dass der Anwender bei jedem Posten entscheiden muss, welcher tatsächlich für die Zahlung markiert werden soll.;
+                           ENU=If this field is activated, the due entries will be suggested when creating the payment proposal. However, they will not be marked for application. The user can manually specify the entries to be marked for payment.];
+                ApplicationArea=#All;
+                SourceExpr="Apply Entries Manually";
+                Importance=Additional }
+
+    { 5157883;2;Field     ;
+                ToolTipML=[DEU=Hinterlegen Sie hier die ID der Codeunit, die den Aufruf für die Übertragung per Webservise aktiviert.;
+                           ENU=This field is used to enter the ID of the codeunit which activates the call for the transfer via webservice.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Codeunit Webservice";
+                Importance=Additional;
+                OnAssistEdit=BEGIN
+                               MESSAGE(WebServiceCodeunitMsg);
+                             END;
+                              }
+
+    { 5157898;1;Group     ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 5157897;2;Field     ;
+                ToolTipML=[DEU=Hier müssen Sie den Code für die Nummernserie eingeben, die verwendet wird um den Zahlungsvorschlägen Nummern zuzuweisen. Klicken Sie auf den AssistButton rechts im Feld, um sich die bereits in der Tabelle Nummernserie eingerichteten Nummernserien anzusehen.;
+                           ENU=In this field, enter the code for the number series which is used to assign numbers to the payment proposals. Click the AssistButton to the right of the field, to see the available number series in the No. Series table.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Suggestion No. Series" }
+
+    { 5157882;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle wird durch Einrichtungsdaten eine Nummernserie für Daueraufträge hinterlegt.;
+                           ENU=This field contains the number series for standing orders filled by the setup data.];
+                ApplicationArea=#All;
+                SourceExpr="Standing Order No. Series" }
+
+    { 5157909;2;Field     ;
+                ToolTipML=[DEU=Hier müssen Sie den Code für die Nummernserie eingeben, die verwendet wird um den Zahlungsdateien Belegnummern zuzuweisen. Klicken Sie auf den AssistButton rechts im Feld, um sich die bereits in der Tabelle Nummernserie eingerichteten Nummernserien anzusehen.;
+                           ENU=In this field, enter the code for the number series which is used to assign numbers to the payment files. Click the AssistButton to the right of the field, to see the available number series in the No. Series table.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. File No. Series" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Hier müssen Sie den Code der Nummernserie eingeben, die verwendet wird, um die LS-Mandate eindeutig zu kennzeichnen.Die Nummernserie wird im Feld Mandatsreferenz auf der Debitor/ Kreditor -Bankkontokarte genutzt. Lt. SEPA Vorgaben muss es sich dabei um eine maximal 35-stellige, von Ihrem Unternehmen vergebene und in Ihrem Unternehmen eindeutige Referenznummer zur Identifikation des Mandats handeln.;
+                           ENU=This field is used to enter the code of the number series which is used to uniquely identify the direct debit mandates. The number series is used in the Mandate ID field on the Customer/Vendor Bank Account Card. According to the SEPA regulations, it must be an unique reference number used for the identification of the mandate which is comprised of a maximum of 35 digits issued by your company.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID No. Series" }
+
+    { 5157808;1;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157813;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Homepage EPC;
+                           ENU=Homepage EPC];
+                ApplicationArea=#All;
+                SourceExpr=EPCHomepageTxt }
+
+    { 5157815;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Übersetzungen Mandate;
+                           ENU=Mandate translations];
+                ApplicationArea=#All;
+                SourceExpr=MandateTranslationTxt }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld tragen Sie Ihre Gläubiger-Identifikationsnummer ein. Dieses Feld wird bei SEPA Lastschriften verwendet. Diese müssen Sie im Vorfeld bei der Bank beantragen.;
+                           ENU=This field is used to enter the identifier. The value of this field is used for SEPA direct debits which needs to be requested in advance from the bank.];
+                ApplicationArea=#All;
+                SourceExpr="Creditor Identifier" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld stellen Sie die Gruppierung ein. Es stehen Ihnen folgende Optionen zur Verfügung: * leer * MIXD * SNGL * GRPD Die Vorbelegung ist leer. Der Feldinhalt sollte nur in Absprache mit Ihrer Bank geändert werden.;
+                           ENU=This field is used to specify the SEPA grouping. The following options are available: * Blank * MIXD * SNGL * GRPD The default setting is Blank. The contents of this field should only be changed after consultation with your bank.];
+                ApplicationArea=#All;
+                SourceExpr=SepaGrouping;
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                ToolTipML=[DEU=Durch die Aktivierung dieses Feldes wird die Buchung der Lastschrift auf dem Bankauszug als Sammelbuchung dargestellt und nicht als Einzelbuchung.;
+                           ENU=If you activate this field, the direct debit posting will be shown as collection posting on the bank statement.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Direct Debit Collection";
+                Importance=Additional }
+
+    { 5157869;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SEPA CT Collection";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU="Wenn dieser Haken gesetzt wird, so werden pro Verwendungszweckzeile im Zahlungvorschlagskopf immer 35 Zeichen übergeben; auch wenn die Verwendungszweckzeile beispielsweise nur 10 Zeichen enthält. Es werden dann Leerzeichen aufgefüllt.";
+                           ENU=If this field contains a check mark, the system will always fill 35 characters per purpose line. If the purpose line contains, e. g. only 10 characters, the remaining positions will be filled with blanks spaces.];
+                ApplicationArea=#All;
+                SourceExpr="Fill SEPA Purpose";
+                Importance=Additional }
+
+    { 5157834;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld aktivieren, wird die SEPA-Mandatsnummer durch die Kontonr. des Stammsatzes gebildet. Da mehrere Mandate pro Bankkonto verwendet werden können, wird an die Nummer noch eine laufende Nummer angefügt, z.B. XXXXX-001.;
+                           ENU=If you activate this field, the SEPA mandate number will be created by the account number of the master record. Due to the fact that several mandates can be used per bank account, the number will be attached to a serial number, e. g. XXXXX-001.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID equals Account No.";
+                Importance=Additional }
+
+    { 5157879;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie die SEPA Hauptversion für Überweisungen eintragen, z.B. pain.001.001.03.;
+                           ENU=Here you can enter the SEPA main version for transfers, e. g. pain.001.001.03.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SCT" }
+
+    { 5157880;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie die SEPA Hauptversion für Lastschriften eintragen, z.B. pain.008.001.02.;
+                           ENU=Here you can enter the SEPA main version for direct debits, e. g. pain.008.001.02.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Version SDD" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld wird die Vorfälligkeit für Core einmalig berechnet. Der Vorgabewert ist 6 Tage vor Fälligkeit.;
+                           ENU=This field is used to calculate the once-off due date for CORE. The default value is 6 days prior to the due date.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Adj. DD CORE one-off payment";
+                Importance=Additional }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld wird die Vorfälligkeit für Core erstmalig berechnet. Der Vorgabewert ist 6 Tage vor Fälligkeit.;
+                           ENU=This field is used to calculate the first due date for CORE. The default value is 6 days prior to the due date.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Adj. DD CORE first payment";
+                Importance=Additional }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld wird die Vorfälligkeit für Core laufend berechnet. Der Vorgabewert ist 3 Tage vor Fälligkeit.;
+                           ENU=This field is used to calculate the recurrent due date for CORE. The default value is 3 days prior to the due date.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Adj. DD CORE recurrent payment";
+                Importance=Additional }
+
+    { 5157827;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld wird die Vorfälligkeit für B2B berechnet. Der Vorgabewert ist 2 Tage vor Fälligkeit.;
+                           ENU=This field is used to calculate the due date for B2B. The default value is 2 days prior to the due date.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Adj. DD B2B";
+                Importance=Additional }
+
+    { 5157855;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld wird die Vorfälligkeit für COR1 berechnet. Der Vorgabewert ist 1 Tage vor Fälligkeit.;
+                           ENU=This field is used to calculate the due date for COR1. The default value is 1 day prior to due date.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Adj. DD COR1";
+                Importance=Additional }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, werden die Fälligkeitstage zusätzlich nach Target berechnet. Das bedeutet, dass Feiertage und Wochenenden (d.h. Tage an denen die Banken nicht arbeiten) zusätzlich addiert werden. Dieses wird beim Erstellen des Zahlungsvorschlages entsprechend berücksichtigt.;
+                           ENU="If this field is activated, the due days will be additionally calculated after target. This means that holidays and weekends (= days on which the bank institutes do not work) will be considered when creating the payment proposal."];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Bank Due over Target";
+                Importance=Additional }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, werden in der Zahlungsdatei die Ausführungsdaten aufgrund der Vorfälligkeiten der ZV-Einrichtung berechnet. Wenn das Feld nicht aktiviert ist, werden die Daten nicht übertragen und die Banken errechnen die entsprechenden Daten.;
+                           ENU=If you activate this field, the execution data will be calculated in the payment file on the basis of due dates specified in the Payments Setup. If this field is deactivated, the data will not be transferred and the bank will calculate the corresponding data.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Due in Pmt. File";
+                Importance=Additional }
+
+    { 5157835;2;Field     ;
+                ToolTipML=DEU=Ist dieses Feld aktiviert, wird das Drucken des SEPA Mandats als Aktivitätenprotokollposten erfasst.;
+                ApplicationArea=#All;
+                SourceExpr="Log Mandate Creation";
+                Importance=Additional }
+
+    { 5157836;2;Field     ;
+                ToolTipML=DEU=An dieser Stelle hinterlegen Sie die Vorlage für die Aktivität der SEPA Mandatserzeugung.;
+                ApplicationArea=#All;
+                SourceExpr="SMC Interaction Template";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie ∙Eindeutig∙, ∙Nicht ausgegeben∙ oder ∙NOTPROVIDED∙ auswählen. Wird eindeutig ausgewählt, so wird immer eine eindeutige EndToEndID bei Überweisungen in die Zahlungsdatei geschrieben. Wenn Sie ∙Nicht ausgegeben∙ wählen, so wird keine EndToEndID in die Datei geschrieben und bei ∙NOTPROVIDED∙ wird dieser Text in die Datei geschrieben.;
+                           ENU=In this field, you can select ùUniqueù,ùNoneù, or ùNOTPROVIDEDù. If you select ùUniqueù, the system will always write an unique EndToEndID for transfers in the payment file. If you select ùNoneù, no EndToEndID will be written in the payment file. If you select ùNOTPROVIDEDù, this text will be written in the payment file.];
+                ApplicationArea=#All;
+                SourceExpr=EndToEndIdSCT;
+                Importance=Additional }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie hier ein Präfix eintragen, so wird dieses Präfix bei der EndToEndID ergänzt.;
+                           ENU=If you enter a prefix in this field, it will be added to the EndToEndID.];
+                ApplicationArea=#All;
+                SourceExpr=EndToEndTagSCT;
+                Importance=Additional }
+
+    { 5157846;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie ∙Eindeutig∙, ∙Nicht ausgegeben∙ oder ∙NOTPROVIDED∙ auswählen. Wird eindeutig ausgewählt, so wird immer eine eindeutige EndToEndID bei Lastschriften in die Zahlungsdatei geschrieben. Wenn Sie ∙Nicht ausgegeben∙ wählen, so wird keine EndToEndID in die Datei geschrieben und bei ∙NOTPROVIDED∙ wird dieser Text in die Datei geschrieben.;
+                           ENU=In this field, you can select ùUniqueù,ùNoneù, or ùNOTPROVIDEDù. If you select ùUniqueù, the system will always write an unique EndToEndID for direct debits in the payment file. If you select ùNoneù, no EndToEndID will be written in the payment file. If you select ùNOTPROVIDEDù, this text will be written in the payment file.];
+                ApplicationArea=#All;
+                SourceExpr=EndToEndIdSDD;
+                Importance=Additional }
+
+    { 5157844;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie hier ein Präfix eintragen, so wird dieses Präfix bei der EndToEndID ergänzt.;
+                           ENU=If you enter a prefix in this field, it will be added to the EndToEndID];
+                ApplicationArea=#All;
+                SourceExpr=EndToEndTagSDD;
+                Importance=Additional }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie einstellen, ob der Erw. Zeichensatz (ä,ü,ö) verwendet werden soll oder nicht.;
+                           ENU=Here you can specify to use the extended character set (ä,ü,ö) or not.];
+                ApplicationArea=#All;
+                SourceExpr="SEPA Extd. Charset";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, wird für jeden Mandatsstatus im Zahlungsvorschlag eine separate Datei erzeugt.;
+                           ENU=If this field is activated, a separate file will be created for each mandate status in the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr=SepaFilePerBatch }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=Entgegen der einschlägig veröffentlichten SEPA - Formatbeschreibungen können nicht alle Banken alle zugelassenen Sonderzeichen in einer SEPA Datei verarbeiten. Gibt es Zeichen, die bei Ihrer Hausbank nicht verwendet werden dürfen, obwohl sie eigentlich Teil des zulässigen SEPA Zeichensatzes sind, können Sie diese Zeichen hier von der Verwendung ausschließen.;
+                           ENU=In contrast to the relevant published SEPA format descriptions, not all bank institutes can use the allowed special characters in a SEPA file. For any signs which may not be used by your bank, even if they are actually part of the permissible SEPA Character sets, you can use this field to specify the characters to be excluded.];
+                ApplicationArea=#All;
+                SourceExpr="Invalid SEPA Characters";
+                Importance=Additional }
+
+    { 5157878;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Calculate SHA256 Hash";
+                Importance=Additional }
+
+    { 5157854;1;Group     ;
+                CaptionML=[DEU=Meldewesen;
+                           ENU=Reporting] }
+
+    { 5157847;2;Field     ;
+                ToolTipML=DEU=Durch die Einrichtungsdaten wird dieses Feld mit 12.500,00 Ç vorbelegt. Es wird zur Abprüfung der AWV-Meldesätze herangezogen.;
+                ApplicationArea=#All;
+                SourceExpr="Reporting Limit (LCY)" }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reporting on Single Document" }
+
+    { 5157876;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Use Trading Type from Vendor" }
+
+    { 5157841;2;Field     ;
+                ToolTipML=DEU=Wenn im Kreditoren keine Standard-Handelsart eingetragen ist, wird der hier hinterlegte Wert gezogen.;
+                ApplicationArea=#All;
+                SourceExpr="Default Trading Type Vendor" }
+
+    { 5157840;2;Field     ;
+                ToolTipML=DEU=Wenn im Kreditoren keine Standard-Leistungsnummer eingetragen ist, wird der hier hinterlegte Wert gezogen.;
+                ApplicationArea=#All;
+                SourceExpr="Default Service No. Vendor" }
+
+    { 5157867;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Detailed Vendor Reporting" }
+
+    { 5157877;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Use Trading Type from Customer" }
+
+    { 5157865;2;Field     ;
+                ToolTipML=DEU=Wenn im Debitoren keine Standard-Handelsart eingetragen ist, wird der hier hinterlegte Wert gezogen.;
+                ApplicationArea=#All;
+                SourceExpr="Default Trading Type Customer" }
+
+    { 5157866;2;Field     ;
+                ToolTipML=DEU=Wenn im Debitoren keine Standard-Leistungsnummer eingetragen ist, wird der hier hinterlegte Wert gezogen.;
+                ApplicationArea=#All;
+                SourceExpr="Default Service No. Customer" }
+
+    { 5157868;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Detailed Customer Reporting" }
+
+    { 5157838;2;Field     ;
+                ToolTipML=DEU=In diesem Feld muss die Firmennummer eingetragen werden, die bei der AWV- Meldung übertragen wird.;
+                ApplicationArea=#All;
+                SourceExpr="Company No." }
+
+    { 5157837;2;Field     ;
+                ToolTipML=DEU=Tragen Sie hier den Ansprechpartner für die AWV-Meldung ein.;
+                ApplicationArea=#All;
+                SourceExpr=Contact }
+
+    { 5157864;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Telefonnummer des Ansprechpartners für die AWV- Meldung mitgeben.;
+                ApplicationArea=#All;
+                SourceExpr="Contact Phone No." }
+
+    { 5157863;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die E-Mail-Adresse des Ansprechpartners für die AWV- Meldung mitgeben.;
+                ApplicationArea=#All;
+                SourceExpr="Contact E-Mail" }
+
+    { 5157871;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add Company to Reporting File" }
+
+    { 5157899;1;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options] }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Das Feld definiert die Anzahl der Zahlungsposten, ab der die Anwendung standardmäßig ein Zahlungsavis erstellen soll. Das System belegt die Anzahl der Posten automatisch vor anhand der gewählten Option im Feld Erzeugungsart Verwendungszweck. Sie können die Anzahl manuell ändern. Geben Sie hier nichts bzw. 0 ein werden keine Avise erstellt. Bei den einzelnen Debitoren und Kreditoren können Sie eine abweichende Anzahl für die Aviserstellung angeben. Für SEPA ist der Wert für dieses Feld im Programmcode mit 4 vorbelegt, da bei diesem Format der Verwendungszweck maximal 140 Zeichen beinhalten kann. Andere Einstellungen werden dabei nur berücksichtigt, wenn der Wert kleiner 4 ist.;
+                           ENU=This field specifies the number of payment entries from which the application starts to create a payment advice. The system automatically fills in the number of entries based on the option selected in the Creation Type Purpose field. You can manually change the content of this field. If you leave this field empty or enter the value zero, no payment payment advice will be created. It is possible to specify an alternative number for individual customers and vendors to be used to create the payment advices. For SEPA, this field is automatically set to the value 4 as the purpose allows a maximum of 140 characters for this format. Other formats are only considered if they are smaller than 4.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Min. Pos. Payment Note" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie die maximale Anzahl der Zeilen in einem HTML Avis an.;
+                ApplicationArea=#All;
+                SourceExpr="Max. Lines in HTML Avis";
+                Importance=Additional }
+
+    { 5157900;2;Field     ;
+                ToolTipML=[DEU="In diesem Feld stellen Sie ein, ob für den Zahlungsverkehr das Feld Ländercode (=Code) oder das Feld ∙EU Ländercode∙ aus der Ländertabelle berücksichtigt werden soll.";
+                           ENU="In this field, you can specify to consider the Country Code field (= code) or the EU Country Code field from the Country table for Payments."];
+                ApplicationArea=#All;
+                SourceExpr="Use Country Code Field" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Hier wird der Ländercode eingetragen, der z. B. bei SEPA oder anderen Zahlungsformaten, die einen Ländercode vorschreiben, eingetragen wird, wenn das entsprechende Feld in der Karte nicht gefüllt ist. (In Deutschland also DE, in Österreich AT).;
+                           ENU=This field is used to enter the country code which is used for e. g. SEPA or other payment formats which prescribe a country code if the corresponding field is not filled (applicable both for Germany DE and Austria AT).];
+                ApplicationArea=#All;
+                SourceExpr="Default Country/Region Code" }
+
+    { 5157901;2;Field     ;
+                ToolTipML=[DEU=Verwenden Sie dieses Feld, um dafür zu sorgen, dass ein neuer Zahlungsvorschlagskopf pro Kreditor/Debitor angelegt wird, wenn der Zahlbetrag durch den nächsten offenen Posten überschritten würde.;
+                           ENU=This field is used if you want the system to create a new payment proposal header per vendor/customer if the payment amount is exceeded by the next open entry.];
+                ApplicationArea=#All;
+                SourceExpr="Limit Payment Amount (LCY)";
+                Importance=Additional }
+
+    { 5157903;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld mit einem Häkchen versehen wird die Anwendung standardmäßig die Skontofälligkeit auf der Basis des Skontotoleranzdatums berechnen und nicht auf der Basis des Skontodatums. Diese Auswahl kann beim Aufruf des Zahlungsvorschlages geändert werden.;
+                           ENU=If you place a check mark in this field, the system will calculate the payment discount date based on the payment discount tolerance date and not on the basis of the payment discount date. This option can be changed in the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Dics. Tolerance accepted";
+                Importance=Additional }
+
+    { 5157902;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld mit einem Häkchen versehen wird die Anwendung standardmäßig alle offenen Posten in einem Zahlungsvorschlag anzeigen und nicht nur die zu zahlenden Posten. Die fälligen Posten werden dabei automatisch zur Bezahlung markiert (Ausgleich gesetzt). Die anderen offenen Posten sind zunächst nicht markiert, könnten aber über den Button Ausgleich mit der Funktion Ausgleiche übernehmen/löschen manuell der Zahlung hinzugefügt werden. Diese Auswahl kann beim Aufruf eines neuen Zahlungsvorschlages geändert werden.;
+                           ENU=If you place a check mark in this field, all open entries will be shown in a payment proposal (not only the entries to be paid). All due entries are automatically marked for payment(application set). The remaining open entries are not marked. However, you can manually add/delete applications via the Application button. You can change these setting when you open a new payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Show all Open Entries" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=DEU=Diese Option steht Ihnen nur zur Verfügung, wenn Sie das Modul OPplus Verbände lizenziert haben. Wenn Sie dieses Feld mit einem Häkchen versehen, wird die Anwendung standardmäßig alle offenen Posten eines Verbandes in einem Zahlungsvorschlag anzeigen. Diese Auswahl kann beim Aufruf eines neuen Zahlungsvorschlages geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Association Payment";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=Diese Option steht Ihnen nur zur Verfügung wenn Sie das Modul OPplus Verbände lizenziert haben. Wenn Sie dieses Feld mit einem Häkchen versehen, wird die Anwendung standardmäßig alle offenen Posten eines Debitoren/Kreditoren Verbundes in einem Zahlungsvorschlag anzeigen. Diese Auswahl kann beim Aufruf eines neuen Zahlungsvorschlages geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Cust. / Vend. Linking";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, wird im Zahlungsvorschlag eine Warnung angezeigt, wenn die BLZ oder BIC eines Debitoren/Kreditoren nicht in der Tabelle der BLZ vorhanden ist.;
+                           ENU=If this field is activated, a warning will appear in the payment proposal if the bank code or BIC of a customer/vendor is not available in the Bank Code table.];
+                ApplicationArea=#All;
+                SourceExpr="Create Warning for missing BC" }
+
+    { 5157904;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld mit einem Häkchen versehen, erlaubt die Anwendung die manuelle Erfassung von Zahlungsaufträgen außerhalb der systemgesteuerten Zahlungsvorschläge.;
+                           ENU=If you place a check mark in this field, the application will allow manual entry of payment orders outside automatic payment proposal created by the system.];
+                ApplicationArea=#All;
+                SourceExpr="Direct Payment allowed";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie dieses Feld auf Ja setzen, haben Sie die Möglichkeit die gelöschten Zahlungsvorschläge als registrierte Zahlungsvorschläge zu speichern.;
+                           ENU=If you set this field to Yes, you can save the deleted payment proposals as registered payment proposals.];
+                ApplicationArea=#All;
+                SourceExpr="Reg. deleted Pmt. Proposals";
+                Importance=Additional }
+
+    { 5157905;2;Field     ;
+                ToolTipML=[DEU=Wird dieses Feld aktiviert, so wird pro Zahlungsvorschlagskopf nur eine Buchung auf dem im Register Allgemein eingetragenen Kontos erstellt und nicht pro ausgeglichenem Posten eine Buchung. Diese Auswahl kann beim Aufruf eines neuen Zahlungsvorschlags geändert werden. Bitte beachten Sie, dass bei Verwendung dieser Option in einer zugehörigen Skontobetragsbuchung keine Dimensionen aus den einzelnen Posten enthalten sind.;
+                           ENU=If this field is activated, only one posting will be created per payment proposal header for the account specified on the General tab (not for each applied entry). You can change these setting when you open a new payment proposal. Please note that dimensions of individual entries will not be considered if you use this option for an associated posting of a payment discount amount.];
+                ApplicationArea=#All;
+                SourceExpr="Summarize Per Pmt. Head";
+                Importance=Additional }
+
+    { 5157832;2;Field     ;
+                ToolTipML=[DEU=Wenn nicht der OPplus-Standard-Report aufgerufen werden soll, tragen Sie hier die ID des gewünschten Reports ein.;
+                           ENU=If you do not want the system to open the OPplus standard report, enter the ID of the desired report in this field.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Payment Avis Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157833;2;Field     ;
+                ToolTipML=[DEU=Wenn nicht der OPplus-Standard-Report aufgerufen werden soll, tragen Sie hier die ID des gewünschten Reports ein.;
+                           ENU=If you do not want the system to open the OPplus standard report, enter the ID of the desired report in this field.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Check Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Wenn nicht der OPplus-Standard-Report aufgerufen werden soll, tragen Sie hier die ID des gewünschten Reports ein.;
+                           ENU=If you do not want the system to open the OPplus standard report, enter the ID of the desired report in this field.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="SEPA DD Mandate Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Wenn nicht der OPplus-Standard-Report aufgerufen werden soll, tragen Sie hier die ID des gewünschten Reports ein.;
+                           ENU=If you do not want the system to open the OPplus standard report, enter the ID of the desired report in this field.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="SEPA Reclass. Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157861;2;Field     ;
+                ToolTipML=[DEU=Hier haben Sie die Möglichkeit, einen Vorgabewert für die Skontooption im Zahlungsvorschlag mitzugeben.;
+                           ENU=Here you can specify a default value for the payment discount option in the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Customer Discount Option" }
+
+    { 5157860;2;Field     ;
+                ToolTipML=[DEU=Hier haben Sie die Möglichkeit, einen Vorgabewert für die Skontooption im Zahlungsvorschlag mitzugeben.;
+                           ENU=Here you can specify a default value for the payment discount option in the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Vendor Discount Option" }
+
+    { 5157862;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eine Batch-Datei eintragen, die nach dem Import aufgerufen werden soll.;
+                           ENU=You can insert a batch file that will be called after the import.];
+                ApplicationArea=#All;
+                SourceExpr="Call after Creating Pmt. File";
+                Importance=Additional;
+                OnAssistEdit=VAR
+                               BrowseTxt@5157802 : TextConst 'DEU=Textdateien (*.bat)|*.BAT|Alle Dateien (*.*)|*.*;ENU=Textfiles (*.txt)|*.TXT|Alle Files (*.*)|*.*';
+                               LocalFile@5157803 : Text[1024];
+                             BEGIN
+                               IF LocalFile = '' THEN
+                                 LocalFile := 'CALL.BAT';
+                               "Call after Creating Pmt. File" := OPPOnPremTools.BrowseFolderFile(FIELDCAPTION("Call after Creating Pmt. File"),LocalFile,BrowseTxt,0,'');
+                             END;
+                              }
+
+    { 5157857;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn Sie erreichen wollen, dass die IBAN zur besseren Lesbarkeit in Blöcken à 4 Zeichen gespeichert werden. Die Art der Speicherung hat keinen Einfluss auf die Ausgabe der IBAN in Zahlungsdateien.;
+                           ENU=Activate this field if want the system to save the IBAN in blocks by using 4 letters in order to improve readability. The saving type has no impact on the output of the IBAN in payment files.];
+                ApplicationArea=#All;
+                SourceExpr="Save IBAN in blocks of 4";
+                Importance=Additional }
+
+    { 5157873;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn Sie erreichen wollen, dass bei manueller Eingabe einer Debitorennr. oder Kreditorennr. bei Neuanlage eines Zahlungsvorschlagskopfes automatisch die offenen Posten des betreffendes Kontos in den Zahlungsvorschlag eingefügt werden, so als ob Sie für dieses Konto einen Zahlungsvorschlag erzeugt hätten.;
+                           ENU=Activate this file if you want the system to automatically insert the open entries of the correspnding account into the payment proposal if the customer or vendor number is entered manually in the payment proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Automatic Entry Suggestion";
+                Importance=Additional }
+
+    { 5157874;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn beim Erstellen eines Zahlungsvorschlags die Option Inkl. Überhang vorbelegt sein soll.;
+                           ENU=Activate this field if you want to use the "With Backlog" option when creating the payment proposals.];
+                ApplicationArea=#All;
+                SourceExpr="With Backlog";
+                Importance=Additional }
+
+    { 5157886;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Hyperlink Color";
+                Importance=Additional }
+
+    { 5157875;2;Field     ;
+                ToolTipML=DEU=Aktivieren Sie dieses Feld, wenn beim Erstellen eines Zahlungsvorschlags, in dem ISO Zahlungen vorhanden sind, eine Warnung dann erzeugt werden soll, wenn Sie für das entsprechende Land des Zahlungsempfängers kein Zlg. Schema erfasst haben.;
+                ApplicationArea=#All;
+                SourceExpr="ISO Pmt.: Warn if Schema miss.";
+                Importance=Additional }
+
+    { 5157885;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Verify ISO 11649 Reference" }
+
+    { 5157908;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157907;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157906;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      OPPPmtExpTools@5157802 : Codeunit 5157892;
+      OPplusExtEnabled@5157806 : Boolean INDATASET;
+      OPplusGLOEEnabled@5157807 : Boolean INDATASET;
+      PmtSuppCode@5157899 : Record 5157902;
+      OPPOnPremTools@5157814 : Codeunit 5157825;
+      WebServiceCodeunitMsg@5157808 : TextConst 'DEU=Im Standard-OPplus wird die Codeunit 5157905 zur Verfügung gestellt.;ENU=The Codeunit 5157905 is provided in the standard OPplus.';
+      EPCHomepageTxt@5157810 : TextConst 'DEU="http://www.app.opplus.de/linklist.php?link=05";ENU="http://www.app.opplus.de/linklist.php?link=05"';
+      MandateTranslationTxt@5157809 : TextConst 'DEU="http://www.app.opplus.de/linklist.php?link=06";ENU="http://www.app.opplus.de/linklist.php?link=06"';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

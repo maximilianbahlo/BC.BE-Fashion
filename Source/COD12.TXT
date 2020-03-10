@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
                 TableData 5223=imd,
                 TableData 5601=rimd,
                 TableData 5617=imd,
-                TableData 5625=rimd;
+                TableData 5625=rimd,
+                TableData 5157852=imd;
     OnRun=BEGIN
             GetGLSetup;
             RunWithCheck(Rec);
@@ -101,6 +102,26 @@
       NoDeferralScheduleErr@1037 : TextConst '@@@="%1=The line number of the general ledger transaction, %2=The Deferral Template Code";DEU=Sie müssen ein Abgrenzungsschema erstellen, falls eine Abgrenzungsvorlage ausgewählt ist. Zeile: %1, Abgrenzungsvorlage: %2.;ENU=You must create a deferral schedule if a deferral template is selected. Line: %1, Deferral Template: %2.';
       ZeroDeferralAmtErr@1041 : TextConst '@@@="%1=The line number of the general ledger transaction, %2=The Deferral Template Code";DEU=Abgrenzungsbeträge dürfen nicht 0 sein. Zeile: %1, Abgrenzungsvorlage: %2.;ENU=Deferral amounts cannot be 0. Line: %1, Deferral Template: %2.';
       IsGLRegInserted@1013 : Boolean;
+      ApplyLineDetails@5157810 : Record 5157804;
+      TempGLEntryPmtCorrection@5157808 : TEMPORARY Record 5157998;
+      UnapplyEntryBufferTmp@5157812 : TEMPORARY Record 383;
+      PmtImpSetup@5157806 : Record 5157802;
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      OPPExtAppTools@5157822 : Codeunit 5157824;
+      OPPDimTools@5157821 : Codeunit 5157812;
+      GlobalGlEntryNo@5157802 : Integer;
+      SkipDimCheck@5157803 : Boolean;
+      TotalAmt5@5157825 : Decimal;
+      OPPVLTools@5157813 : Codeunit 5157862;
+      OPplusAnalysisSetup@5157814 : Record 5157882;
+      Text5157810@5157815 : TextConst 'DEU=Das verwendete Konto %1 f▒r die MwSt-Umbuchung wurde nicht in der Tabelle %2 hinterlegt.;ENU=The employed account %1 for the VAT reposting has not been defined in the table %2.';
+      CalledByUnapply@5157818 : Boolean;
+      UnApplyVATBuffer@5157820 : TEMPORARY Record 254;
+      ShiftPostingTypeUnApply@5157819 : Boolean;
+      FAInfo@5157823 : Codeunit 5483222;
+      OPPFATools@5157824 : Codeunit 5483220;
+      OPPPmtImportSetupInfo@5157807 : Codeunit 5157832;
+      OPPAnalysisSetupInfo@5157809 : Codeunit 5157884;
 
     [External]
     PROCEDURE GetGLReg@10(VAR NewGLReg@1000 : Record 45);
@@ -114,6 +135,11 @@
       GenJnlLine@1001 : Record 81;
     BEGIN
       GenJnlLine.COPY(GenJnlLine2);
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CheckAppLines(GenJnlLine,TRUE)
+      ELSE
+      // gbedv EA -------------------------------------------------- END
       Code(GenJnlLine,TRUE);
       OnAfterRunWithCheck(GenJnlLine);
       GenJnlLine2 := GenJnlLine;
@@ -126,6 +152,11 @@
       GenJnlLine@1001 : Record 81;
     BEGIN
       GenJnlLine.COPY(GenJnlLine2);
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CheckAppLines(GenJnlLine,FALSE)
+      ELSE
+      // gbedv EA -------------------------------------------------- END
       Code(GenJnlLine,FALSE);
       OnAfterRunWithoutCheck(GenJnlLine);
       GenJnlLine2 := GenJnlLine;
@@ -302,6 +333,15 @@
       WITH GenJnlLine DO
         IF "Gen. Posting Type" <> 0 THEN BEGIN // None
           VATPostingSetup.GET("VAT Bus. Posting Group","VAT Prod. Posting Group");
+          // gbedv TAX ------------------------------------------------- BEGIN
+          IF GenJnlLine."Line No." = 0 THEN
+            IF VATPostingSetup."OPP Shift Post.Type Sal/Prch." THEN BEGIN
+              IF "Gen. Posting Type" = "Gen. Posting Type"::Sale THEN
+                "Gen. Posting Type" := "Gen. Posting Type"::Purchase
+              ELSE IF "Gen. Posting Type" = "Gen. Posting Type"::Purchase THEN
+                "Gen. Posting Type" := "Gen. Posting Type"::Sale;
+            END;
+          // gbedv TAX ------------------------------------------------- END
           TESTFIELD("VAT Calculation Type",VATPostingSetup."VAT Calculation Type");
           CASE "VAT Posting" OF
             "VAT Posting"::"Automatic VAT Entry":
@@ -366,7 +406,29 @@
                         "Gen. Posting Type"::Sale:
                           TESTFIELD("Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                         "Gen. Posting Type"::Purchase:
-                          TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
+                          BEGIN
+                            // gbedv TAX ------------------------------------------------- BEGIN
+                            IF OPPAnalysisSetupInfo.GetVATCorrectionEnabled THEN BEGIN
+                              OPplusAnalysisSetup.GET;
+                              IF NOT
+                                (("Journal Template Name" = OPplusAnalysisSetup."VAT Correct Jnl. Template Name")
+                                  AND
+                                 ("Journal Batch Name" = OPplusAnalysisSetup."VAT Correct Jnl. Batch Name")) THEN
+                              BEGIN
+                                TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
+                              END ELSE BEGIN
+                                OPplusAnalysisSetup.TESTFIELD("Account VAT Base Next Month");
+                                OPplusAnalysisSetup.TESTFIELD("Account VAT Amount Last Month");
+                                IF NOT ("Account No." IN
+                                  [OPplusAnalysisSetup."Account VAT Base Next Month",
+                                    OPplusAnalysisSetup."Account VAT Amount Last Month"])
+                                THEN
+                                  ERROR(STRSUBSTNO(Text5157810,"Account No.",OPplusAnalysisSetup.TABLECAPTION));
+                              END;
+                            END ELSE
+                            // gbedv TAX ------------------------------------------------- END
+                            TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
+                          END;
                       END;
                       GLEntry.Amount := 0;
                       GLEntry."Additional-Currency Amount" := 0;
@@ -1365,20 +1427,47 @@
             GlobalGLEntry."Add.-Currency Credit Amount" := 0;
           END;
           GlobalGLEntry."Prior-Year Entry" := GlobalGLEntry."Posting Date" < FiscalYearStartDate;
+          // gbedv PMT CC ---------------------------------------------- BEGIN
+          IF OPPLicInfo.IsBasics THEN
+            OPPExtAppTools.UpdateGLEntry2(GlobalGLEntry);
+          // gbedv PMT CC ---------------------------------------------- END
+          // gbedv DC -------------------------------------------------- BEGIN
+          // Dimension Update needed?
+          IF OPPLicInfo.IsBasics THEN BEGIN
+            IF NOT CalledByUnapply THEN
+              IF TempGLEntryPmtCorrection.GET(GlobalGLEntry."Entry No.") THEN
+                OPPDimTools.DimensionUpdate(TempGLEntryPmtCorrection,GlobalGLEntry)
+              ELSE IF GlobalGLEntry."System-Created Entry" THEN BEGIN
+                CLEAR(TempGLEntryPmtCorrection);
+                OPPDimTools.DimensionUpdate(TempGLEntryPmtCorrection,GlobalGLEntry);
+              END;
+          END;
+          // gbedv DC -------------------------------------------------- END
           OnBeforeInsertGlobalGLEntry(GlobalGLEntry,GenJnlLine);
           GlobalGLEntry.INSERT(TRUE);
           OnAfterInsertGlobalGLEntry(GlobalGLEntry);
+          // gbedv EA -------------------------------------------------- BEGIN
+          TotalAmt5 += GlobalGLEntry.Amount;
+          // gbedv EA -------------------------------------------------- END
         UNTIL TempGLEntryBuf.NEXT = 0;
 
         GLReg."To VAT Entry No." := NextVATEntryNo - 1;
         GLReg."To Entry No." := GlobalGLEntry."Entry No.";
         IF IsTransactionConsistent THEN
+        // gbedv DC -------------------------------------------------- BEGIN
+        BEGIN
+        // gbedv DC -------------------------------------------------- END
           IF IsGLRegInserted THEN
             GLReg.MODIFY
           ELSE BEGIN
             GLReg.INSERT;
             IsGLRegInserted := TRUE;
           END;
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          OPPDimTools.CopyApplicationDimensions(UnapplyEntryBufferTmp);
+        END;
+        // gbedv DC -------------------------------------------------- END
       END;
       GlobalGLEntry.CONSISTENT(IsTransactionConsistent);
 
@@ -1428,7 +1517,9 @@
              (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"G/L Account"))) AND
            NOT FADimAlreadyChecked
         THEN
-          CheckGLAccDimError(GenJnlLine,GLAccNo);
+          // gbedv EA -------------------------------------------------- BEGIN
+          CheckGLAccDimError(GenJnlLine,GLAccNo,SystemCreatedEntry,GLAcc);
+          // gbedv EA -------------------------------------------------- END
       END;
 
       GLEntry.INIT;
@@ -1440,6 +1531,14 @@
       GLEntry.Amount := Amount;
       GLEntry."Additional-Currency Amount" :=
         GLCalcAddCurrency(Amount,AmountAddCurr,GLEntry."Additional-Currency Amount",UseAmountAddCurr,GenJnlLine);
+      // gbedv EA -------------------------------------------------- BEGIN
+      GlobalGlEntryNo := GLEntry."Entry No.";
+      IF OPPLicInfo.IsBasics THEN
+        IF SkipDimCheck AND SystemCreatedEntry AND (GLAcc."OPP Dim. for System Entries" > 0) AND (GenJnlLine."Line No." <> 0) THEN
+          OPPDimTools.DimCheckSystemEntry(GLAcc,GLEntry,GenJnlLine,TempGLEntryPmtCorrection);
+      IF SkipDimCheck THEN
+        SkipDimCheck := FALSE;
+      // gbedv EA -------------------------------------------------- END
 
       OnAfterInitGLEntry(GLEntry,GenJnlLine);
     END;
@@ -1797,6 +1896,7 @@
       TotalVATAmount@1025 : Decimal;
       LastConnectionNo@1026 : Integer;
       VATEntryModifier@1027 : Integer;
+      VatPostingSetupNotFoundError@5157802 : TextConst 'DEU=%1 ist nicht vorhanden für \Buchblatt-Name: ''%2'' \Zeilennummer: %3 \Kontonummer: ''%4''. \%5: ''%6'', \%7 ''%8''.;ENU=%1 does not exist in \Gen. Jnl. Batch: ''%2'' \LineNo.: ''%3'' \Account No.: ''%4''. \%5: ''%6'', \%7: ''%8''.';
     BEGIN
       IF OldCVLedgEntryBuf."Original Amt. (LCY)" = 0 THEN
         EXIT;
@@ -1821,6 +1921,20 @@
         TotalVATAmount := 0;
         LastConnectionNo := 0;
         REPEAT
+          // gbedv -------------------------------------------------- BEGIN
+          IF OPPLicInfo.IsBasics THEN BEGIN
+            IF NOT VATPostingSetup.GET(VATEntry2."VAT Bus. Posting Group",VATEntry2."VAT Prod. Posting Group") THEN
+              ERROR(VatPostingSetupNotFoundError,
+                    VATPostingSetup.TABLECAPTION,
+                    GenJnlLine."Journal Batch Name",
+                    GenJnlLine."Line No.",
+                    GenJnlLine."Account No.",
+                    VATEntry2.FIELDCAPTION("VAT Bus. Posting Group"),
+                    VATEntry2."VAT Bus. Posting Group",
+                    VATEntry2.FIELDCAPTION("VAT Prod. Posting Group"),
+                    VATEntry2."VAT Prod. Posting Group")
+          END ELSE
+          // gbedv -------------------------------------------------- END
           VATPostingSetup.GET(VATEntry2."VAT Bus. Posting Group",VATEntry2."VAT Prod. Posting Group");
           IF VATEntry2."VAT Calculation Type" =
              VATEntry2."VAT Calculation Type"::"Sales Tax"
@@ -1834,6 +1948,9 @@
               IF LastConnectionNo <> 0 THEN BEGIN
                 DtldCVLedgEntryBuf := DtldCVLedgEntryBuf2;
                 DtldCVLedgEntryBuf."VAT Amount (LCY)" := -TotalVATAmount;
+                // gbedv DC -------------------------------------------------- BEGIN
+                OPPLicInfo.SetPostAtOnce(TRUE);
+                // gbedv DC -------------------------------------------------- END
                 DtldCVLedgEntryBuf.InsertDtldCVLedgEntry(DtldCVLedgEntryBuf,NewCVLedgEntryBuf,FALSE);
                 InsertSummarizedVAT(GenJnlLine);
               END;
@@ -1864,6 +1981,12 @@
                   VATEntryModifier := 3000000;
               END;
               DtldCVLedgEntryBuf2.CopyFromCVLedgEntryBuf(NewCVLedgEntryBuf);
+              // gbedv DC -------------------------------------------------- BEGIN
+              DtldCVLedgEntryBuf2."OPP VAT Entry Global Dim. 1" := VATEntry2."OPP Global Dimension 1 Code";
+              DtldCVLedgEntryBuf2."OPP VAT Entry Global Dim. 2" := VATEntry2."OPP Global Dimension 2 Code";
+              DtldCVLedgEntryBuf2."OPP VAT Entry No." := VATEntry2."Entry No.";
+              DtldCVLedgEntryBuf2."OPP Dimension Set ID" := VATEntry2."OPP Dimension Set ID";
+              // gbedv DC -------------------------------------------------- END
               // The total payment discount in currency is posted on the entry made in
               // the function CalcPmtDisc.
               DtldCVLedgEntryBuf2."User ID" := USERID;
@@ -1903,6 +2026,9 @@
         IF LastConnectionNo <> 0 THEN BEGIN
           DtldCVLedgEntryBuf := DtldCVLedgEntryBuf2;
           DtldCVLedgEntryBuf."VAT Amount (LCY)" := -TotalVATAmount;
+          // gbedv DC -------------------------------------------------- BEGIN
+          OPPLicInfo.SetPostAtOnce(TRUE);
+          // gbedv DC -------------------------------------------------- END
           DtldCVLedgEntryBuf.InsertDtldCVLedgEntry(DtldCVLedgEntryBuf,NewCVLedgEntryBuf,TRUE);
           InsertSummarizedVAT(GenJnlLine);
         END;
@@ -2119,6 +2245,9 @@
     END;
 
     LOCAL PROCEDURE InsertPmtDiscVATForGLEntry@94(GenJnlLine@1000 : Record 81;VAR DtldCVLedgEntryBuf@1001 : Record 383;VAR NewCVLedgEntryBuf@1003 : Record 382;VATEntry2@1004 : Record 254;VAR VATPostingSetup@1005 : Record 325;VAR TaxJurisdiction@1008 : Record 320;EntryType@1002 : Integer;VATAmount@1006 : Decimal;VATAmountAddCurr@1007 : Decimal);
+    VAR
+      GenPostingSetup@5157805 : Record 252;
+      GLAccNo@5157802 : Code[20];
     BEGIN
       DtldCVLedgEntryBuf.INIT;
       DtldCVLedgEntryBuf.CopyFromCVLedgEntryBuf(NewCVLedgEntryBuf);
@@ -2145,6 +2274,25 @@
       // the function CalcPmtDisc.
       DtldCVLedgEntryBuf."User ID" := USERID;
       DtldCVLedgEntryBuf."Use Additional-Currency Amount" := TRUE;
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        OPPDimTools.UpdateDtldCVBuffer(DtldCVLedgEntryBuf,VATEntry2);
+        CASE VATEntry2.Type OF
+          VATEntry2.Type::Purchase:
+            BEGIN
+              IF GenPostingSetup.GET(VATEntry2."Gen. Bus. Posting Group",VATEntry2."Gen. Prod. Posting Group") THEN
+                GLAccNo := GenPostingSetup.GetPurchPmtDiscountAccount(VATEntry2.Amount < 0);
+            END;
+          VATEntry2.Type::Sale:
+            BEGIN
+              IF GenPostingSetup.GET(VATEntry2."Gen. Bus. Posting Group",VATEntry2."Gen. Prod. Posting Group") THEN
+                GLAccNo := GenPostingSetup.GetSalesPmtDiscountAccount(VATEntry2.Amount < 0);
+            END;
+        END;
+      END;
+      IF VATEntry2."VAT Calculation Type" <> VATEntry2."VAT Calculation Type"::"Sales Tax" THEN
+        SkipDimCheck := TRUE;
+      // gbedv DC -------------------------------------------------- END
 
       CASE VATEntry2.Type OF
         VATEntry2.Type::Purchase:
@@ -2154,6 +2302,15 @@
               BEGIN
                 InitGLEntryVAT(GenJnlLine,VATPostingSetup.GetPurchAccount(FALSE),'',
                   VATAmount,VATAmountAddCurr,FALSE);
+                // gbedv DC -------------------------------------------------- BEGIN
+                IF OPPLicInfo.IsBasics THEN BEGIN
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,TempVATEntry."Entry No.",GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPLicInfo.SetPostAtOnce(TRUE);
+                END;
+                // gbedv DC -------------------------------------------------- END
                 DtldCVLedgEntryBuf."Amount (LCY)" := -VATAmount;
                 DtldCVLedgEntryBuf."Additional-Currency Amount" := -VATAmountAddCurr;
                 DtldCVLedgEntryBuf.InsertDtldCVLedgEntry(DtldCVLedgEntryBuf,NewCVLedgEntryBuf,TRUE);
@@ -2162,8 +2319,25 @@
               BEGIN
                 InitGLEntryVAT(GenJnlLine,VATPostingSetup.GetPurchAccount(FALSE),'',
                   VATAmount,VATAmountAddCurr,FALSE);
+                // gbedv DC -------------------------------------------------- BEGIN
+                IF OPPLicInfo.IsBasics THEN BEGIN
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,TempVATEntry."Entry No.",GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                END;
+                SkipDimCheck := TRUE;
+                // gbedv DC -------------------------------------------------- END
                 InitGLEntryVAT(GenJnlLine,VATPostingSetup.GetRevChargeAccount(FALSE),'',
                   -VATAmount,-VATAmountAddCurr,FALSE);
+                // gbedv DC -------------------------------------------------- BEGIN
+                IF OPPLicInfo.IsBasics THEN BEGIN
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,TempVATEntry."Entry No.",GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,GlobalGlEntryNo + 1,GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                END;
+                // gbedv DC -------------------------------------------------- END
               END;
             VATEntry2."VAT Calculation Type"::"Sales Tax":
               IF VATEntry2."Use Tax" THEN BEGIN
@@ -2187,11 +2361,27 @@
                 InitGLEntryVAT(
                   GenJnlLine,VATPostingSetup.GetSalesAccount(FALSE),'',
                   VATAmount,VATAmountAddCurr,FALSE);
+                // gbedv DC -------------------------------------------------- BEGIN
+                IF OPPLicInfo.IsBasics THEN BEGIN
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,TempVATEntry."Entry No.",GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+                  OPPLicInfo.SetPostAtOnce(TRUE);
+                END;
+                // gbedv DC -------------------------------------------------- END
                 DtldCVLedgEntryBuf."Amount (LCY)" := -VATAmount;
                 DtldCVLedgEntryBuf."Additional-Currency Amount" := -VATAmountAddCurr;
                 DtldCVLedgEntryBuf.InsertDtldCVLedgEntry(DtldCVLedgEntryBuf,NewCVLedgEntryBuf,TRUE);
               END;
             VATEntry2."VAT Calculation Type"::"Reverse Charge VAT":
+              // gbedv DC -------------------------------------------------- BEGIN
+              BEGIN
+                IF OPPLicInfo.IsBasics THEN
+                  OPPDimTools.DimCheckVATEntry(
+                    GLAccNo,TempVATEntry."Entry No.",GenJnlLine,TempGLEntryPmtCorrection,VATEntry2."Entry No.");
+              END
+              // gbedv DC -------------------------------------------------- END
               ;
             VATEntry2."VAT Calculation Type"::"Sales Tax":
               BEGIN
@@ -2239,6 +2429,11 @@
       IF IsHandled THEN
         EXIT;
 
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPExtAppTools.ValidOPP_Application(OldCVLedgEntryBuf2."Entry No.") THEN
+        AppliedAmount := OPPExtAppTools.ValidOPP_AppAmt(NewCVLedgEntryBuf,OldCVLedgEntryBuf2)
+      ELSE
+      // gbedv EA -------------------------------------------------- END
       IF OldCVLedgEntryBuf2.GETFILTER(Positive) <> '' THEN BEGIN
         IF OldCVLedgEntryBuf2."Amount to Apply" <> 0 THEN BEGIN
           IF (PaymentToleranceMgt.CheckCalcPmtDisc(NewCVLedgEntryBuf,OldCVLedgEntryBuf2,ApplnRoundingPrecision,FALSE,FALSE) AND
@@ -2270,6 +2465,9 @@
           AppliedAmount := ABSMin(NewCVLedgEntryBuf."Remaining Amount",-OldCVLedgEntryBuf2."Remaining Amount");
       END;
 
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF NOT OPPExtAppTools.ValidOPP_Application(OldCVLedgEntryBuf2."Entry No.") THEN
+      // gbedv EA -------------------------------------------------- END
       IF (ABS(OldCVLedgEntryBuf2."Remaining Amount" - OldCVLedgEntryBuf2."Amount to Apply") < ApplnRoundingPrecision) AND
          (ApplnRoundingPrecision <> 0) AND
          (OldCVLedgEntryBuf2."Amount to Apply" <> 0)
@@ -2556,6 +2754,19 @@
     BEGIN
       OnBeforeApplyCustLedgEntry(NewCVLedgEntryBuf,DtldCVLedgEntryBuf,GenJnlLine,Cust);
 
+      // gbedv EA -------------------------------------------------- BEGIN
+      // Allow Application of Pmt. Discount only
+      IF OPPLicInfo.IsBasicsOrPmt THEN BEGIN
+        IF (NewCVLedgEntryBuf."Amount to Apply" = 0) AND (GenJnlLine."OPP Posting Pmt.  Disc. Amt." = 0)
+        THEN BEGIN
+          ApplyLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+          ApplyLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+          ApplyLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+          IF ApplyLineDetails.ISEMPTY THEN
+            EXIT;
+        END
+      END ELSE
+      // gbedv EA -------------------------------------------------- END
       IF NewCVLedgEntryBuf."Amount to Apply" = 0 THEN
         EXIT;
 
@@ -2606,6 +2817,12 @@
            (GLSetup."Prepayment Unrealized VAT" AND TempOldCustLedgEntry.Prepayment)
         THEN
           IF IsNotPayment(TempOldCustLedgEntry."Document Type") THEN BEGIN
+            // gbedv PMT CC -
+            IF OPPPmtImportSetupInfo.IsOptionRateLCYFCY > 0 THEN
+              OPPExtAppTools.CLRecalculateAmounts(TempOldCustLedgEntry,
+                NewCVLedgEntryBuf."Currency Code",TempOldCustLedgEntry."Currency Code",NewCVLedgEntryBuf."Posting Date",GenJnlLine)
+            ELSE
+            // gbedv PMT CC +
             TempOldCustLedgEntry.RecalculateAmounts(
               NewCVLedgEntryBuf."Currency Code",TempOldCustLedgEntry."Currency Code",NewCVLedgEntryBuf."Posting Date");
             CustUnrealizedVAT(
@@ -2622,6 +2839,11 @@
         IF GenJnlLine."Applies-to Doc. No." <> '' THEN
           Completed := TRUE
         ELSE
+          // gbedv EA -------------------------------------------------- BEGIN
+          IF OPPPmtImportSetupInfo.CheckAppliestoID(GenJnlLine."Applies-to ID") THEN
+            Completed := TempOldCustLedgEntry.NEXT = 0
+          ELSE
+          // gbedv EA -------------------------------------------------- END
           IF TempOldCustLedgEntry.GETFILTER(Positive) <> '' THEN
             IF TempOldCustLedgEntry.NEXT = 1 THEN
               Completed := FALSE
@@ -2867,16 +3089,29 @@
     VAR
       AdjAmount@1004 : ARRAY [4] OF Decimal;
       AccNo@1002 : Code[20];
+      UnapplyEntryBufferTmp2@5157803 : TEMPORARY Record 383;
     BEGIN
       IF (DtldCVLedgEntryBuf."Amount (LCY)" = 0) AND
          (DtldCVLedgEntryBuf."VAT Amount (LCY)" = 0) AND
          ((AddCurrencyCode = '') OR (DtldCVLedgEntryBuf."Additional-Currency Amount" = 0))
       THEN
         EXIT;
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Save Protocolbuffer
+      IF OPPLicInfo.IsBasics THEN
+        UnapplyEntryBufferTmp2 := UnapplyEntryBufferTmp;
+      // gbedv DC -------------------------------------------------- END
 
       AccNo := GetDtldCustLedgEntryAccNo(GenJnlLine,DtldCVLedgEntryBuf,CustPostingGr,OriginalTransactionNo,TRUE);
       DtldCVLedgEntryBuf."Gen. Posting Type" := DtldCVLedgEntryBuf."Gen. Posting Type"::Sale;
       PostDtldCVLedgEntry(GenJnlLine,DtldCVLedgEntryBuf,AccNo,AdjAmount,TRUE);
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Write Application Entry No. in Protocol buffer
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        UnapplyEntryBufferTmp := UnapplyEntryBufferTmp2;
+        OPPDimTools.UpdateUnapplyEntryBuffer(UnapplyEntryBufferTmp,GlobalGlEntryNo);
+      END;
+      // gbedv DC -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE GetDtldCustLedgEntryAccNo@147(GenJnlLine@1007 : Record 81;DtldCVLedgEntryBuf@1001 : Record 383;CustPostingGr@1000 : Record 92;OriginalTransactionNo@1006 : Integer;Unapply@1012 : Boolean) : Code[20];
@@ -3085,6 +3320,19 @@
     BEGIN
       OnBeforeApplyVendLedgEntry(NewCVLedgEntryBuf,DtldCVLedgEntryBuf,GenJnlLine,Vend);
 
+      // gbedv EA -------------------------------------------------- BEGIN
+      // Allow Application of Pmt. Discount only
+      IF OPPLicInfo.IsBasicsOrPmt THEN BEGIN
+        IF (NewCVLedgEntryBuf."Amount to Apply" = 0) AND (GenJnlLine."OPP Posting Pmt.  Disc. Amt." = 0)
+        THEN BEGIN
+          ApplyLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+          ApplyLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+          ApplyLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+          IF ApplyLineDetails.ISEMPTY THEN
+            EXIT;
+        END
+      END ELSE
+      // gbedv EA -------------------------------------------------- END
       IF NewCVLedgEntryBuf."Amount to Apply" = 0 THEN
         EXIT;
 
@@ -3120,6 +3368,12 @@
 
         // Update the Old Entry
         TempOldVendLedgEntry.CopyFromCVLedgEntryBuffer(OldCVLedgEntryBuf);
+        // gbedv FA ------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsFA THEN
+          IF FAInfo.IsPmtDiscOnAcquisitionCost THEN
+            IF TempOldVendLedgEntry."Pmt. Disc. Rcd.(LCY)" <> 0 THEN
+              PostFAPaymDisc(GenJnlLine,TempOldVendLedgEntry,DtldCVLedgEntryBuf,0,FALSE);
+        // gbedv FA ------------------------------------------------- END
         OldVendLedgEntry := TempOldVendLedgEntry;
         OldVendLedgEntry."Applies-to ID" := '';
         OldVendLedgEntry."Amount to Apply" := 0;
@@ -3131,6 +3385,12 @@
            (GLSetup."Prepayment Unrealized VAT" AND TempOldVendLedgEntry.Prepayment)
         THEN
           IF IsNotPayment(TempOldVendLedgEntry."Document Type") THEN BEGIN
+            // gbedv PMT CC -
+            IF OPPPmtImportSetupInfo.IsOptionRateLCYFCY > 0 THEN
+              OPPExtAppTools.VLRecalculateAmounts(TempOldVendLedgEntry,
+                NewCVLedgEntryBuf."Currency Code",TempOldVendLedgEntry."Currency Code",NewCVLedgEntryBuf."Posting Date",GenJnlLine)
+            ELSE
+            // gbedv PMT CC +
             TempOldVendLedgEntry.RecalculateAmounts(
               NewCVLedgEntryBuf."Currency Code",TempOldVendLedgEntry."Currency Code",NewCVLedgEntryBuf."Posting Date");
             VendUnrealizedVAT(
@@ -3147,6 +3407,11 @@
         IF GenJnlLine."Applies-to Doc. No." <> '' THEN
           Completed := TRUE
         ELSE
+          // gbedv EA -------------------------------------------------- BEGIN
+          IF OPPPmtImportSetupInfo.CheckAppliestoID(GenJnlLine."Applies-to ID") THEN
+            Completed := TempOldVendLedgEntry.NEXT = 0
+          ELSE
+          // gbedv EA -------------------------------------------------- END
           IF TempOldVendLedgEntry.GETFILTER(Positive) <> '' THEN
             IF TempOldVendLedgEntry.NEXT = 1 THEN
               Completed := FALSE
@@ -3594,16 +3859,29 @@
     VAR
       AccNo@1002 : Code[20];
       AdjAmount@1003 : ARRAY [4] OF Decimal;
+      UnapplyEntryBufferTmp2@5157802 : TEMPORARY Record 383;
     BEGIN
       IF (DtldCVLedgEntryBuf."Amount (LCY)" = 0) AND
          (DtldCVLedgEntryBuf."VAT Amount (LCY)" = 0) AND
          ((AddCurrencyCode = '') OR (DtldCVLedgEntryBuf."Additional-Currency Amount" = 0))
       THEN
         EXIT;
+      // gbedv DC -------------------------------------------------- BEGIN
+      // save protocol buffer
+      IF OPPLicInfo.IsBasics THEN
+        UnapplyEntryBufferTmp2 := UnapplyEntryBufferTmp;
+      // gbedv DC -------------------------------------------------- END
 
       AccNo := GetDtldVendLedgEntryAccNo(GenJnlLine,DtldCVLedgEntryBuf,VendPostingGr,OriginalTransactionNo,TRUE);
       DtldCVLedgEntryBuf."Gen. Posting Type" := DtldCVLedgEntryBuf."Gen. Posting Type"::Purchase;
       PostDtldCVLedgEntry(GenJnlLine,DtldCVLedgEntryBuf,AccNo,AdjAmount,TRUE);
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Write Application Entry No. in Protocol buffer
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        UnapplyEntryBufferTmp := UnapplyEntryBufferTmp2;
+        OPPDimTools.UpdateUnapplyEntryBuffer(UnapplyEntryBufferTmp,GlobalGlEntryNo);
+      END;
+      // gbedv DC -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE GetDtldVendLedgEntryAccNo@56(GenJnlLine@1000 : Record 81;DtldCVLedgEntryBuf@1002 : Record 383;VendPostingGr@1006 : Record 93;OriginalTransactionNo@1003 : Integer;Unapply@1001 : Boolean) : Code[20];
@@ -3721,6 +3999,24 @@
 
     LOCAL PROCEDURE PostDtldCVLedgEntry@15(GenJnlLine@1000 : Record 81;DtldCVLedgEntryBuf@1001 : Record 383;AccNo@1002 : Code[20];VAR AdjAmount@1004 : ARRAY [4] OF Decimal;Unapply@1005 : Boolean);
     BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+       IF OPPLicInfo.IsBasics THEN
+        WITH DtldCVLedgEntryBuf DO
+          CASE "Entry Type" OF
+            "Entry Type"::"Unrealized Loss",
+            "Entry Type"::"Unrealized Gain",
+            "Entry Type"::"Realized Loss",
+            "Entry Type"::"Realized Gain",
+            "Entry Type"::"Payment Discount (VAT Excl.)",
+            "Entry Type"::"Payment Tolerance (VAT Excl.)",
+            "Entry Type"::"Payment Discount Tolerance (VAT Excl.)":
+               SkipDimCheck := TRUE;
+            "Entry Type"::"Appln. Rounding",
+            "Entry Type"::"Correction of Remaining Amount":
+              IF "Amount (LCY)" <> 0 THEN
+                SkipDimCheck := TRUE;
+          END;
+      // gbedv DC -------------------------------------------------- END
       WITH DtldCVLedgEntryBuf DO
         CASE "Entry Type" OF
           "Entry Type"::"Initial Entry":
@@ -3776,6 +4072,26 @@
           ELSE
             FIELDERROR("Entry Type");
         END;
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        WITH DtldCVLedgEntryBuf DO
+          CASE "Entry Type" OF
+            "Entry Type"::"Unrealized Loss",
+            "Entry Type"::"Unrealized Gain",
+            "Entry Type"::"Realized Loss",
+            "Entry Type"::"Realized Gain",
+            "Entry Type"::"Payment Discount (VAT Excl.)",
+            "Entry Type"::"Payment Tolerance (VAT Excl.)",
+            "Entry Type"::"Payment Discount Tolerance (VAT Excl.)":
+              OPPDimTools.DimCheckVATEntry(AccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,
+                DtldCVLedgEntryBuf."OPP VAT Entry No.");
+            "Entry Type"::"Appln. Rounding",
+            "Entry Type"::"Correction of Remaining Amount":
+              IF "Amount (LCY)" <> 0 THEN
+                OPPDimTools.DimCheckVATEntry(AccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,
+                  DtldCVLedgEntryBuf."OPP VAT Entry No.");
+          END;
+      // gbedv DC -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE PostDtldCustVATAdjustment@75(GenJnlLine@1003 : Record 81;DtldCVLedgEntryBuf@1002 : Record 383;OriginalTransactionNo@1000 : Integer);
@@ -4047,6 +4363,12 @@
       OldCVLedgEntryBuf.COPYFILTER(Positive,OldCVLedgEntryBuf2.Positive);
       ApplnRoundingPrecision := GetApplnRoundPrecision(NewCVLedgEntryBuf,OldCVLedgEntryBuf);
 
+      // gbedv PMT CC -
+      IF OPPPmtImportSetupInfo.IsOptionRateLCYFCY > 0 THEN
+        OPPExtAppTools.CVBufferRecalculateAmounts(OldCVLedgEntryBuf2,
+          OldCVLedgEntryBuf2."Currency Code",NewCVLedgEntryBuf."Currency Code",NewCVLedgEntryBuf."Posting Date",GenJnlLine)
+      ELSE
+      // gbedv PMT CC +
       OldCVLedgEntryBuf2.RecalculateAmounts(
         OldCVLedgEntryBuf2."Currency Code",NewCVLedgEntryBuf."Currency Code",NewCVLedgEntryBuf."Posting Date");
 
@@ -4114,7 +4436,12 @@
       AdjAmount@1031 : ARRAY [4] OF Decimal;
       NextDtldLedgEntryNo@1001 : Integer;
       UnapplyVATEntries@1000 : Boolean;
+      VATPostingSetup2@5157803 : Record 325;
     BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPDimTools.SetProcessParameters(1);  // 1 = Unapply Entries
+      // gbedv DC -------------------------------------------------- END
       GenJnlLine.TRANSFERFIELDS(GenJnlLine2);
       IF GenJnlLine."Document Date" = 0D THEN
         GenJnlLine."Document Date" := GenJnlLine."Posting Date";
@@ -4152,17 +4479,38 @@
       DtldCustLedgEntry2.SETRANGE("Customer No.",DtldCustLedgEntry."Customer No.");
       DtldCustLedgEntry2.SETFILTER("Entry Type",'>%1',DtldCustLedgEntry."Entry Type"::"Initial Entry");
       IF DtldCustLedgEntry."Transaction No." <> 0 THEN BEGIN
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
+            DtldCustLedgEntry2.SETRANGE("OPP Unapply this Block",TRUE);
+        // gbedv EA -------------------------------------------------- END
         UnapplyVATEntries := FALSE;
         DtldCustLedgEntry2.FINDSET;
         REPEAT
+          // gbedv TAX ------------------------------------------------- BEGIN
+          IF OPPLicInfo.IsAnalysis THEN BEGIN
+            IF VATPostingSetup2.GET(DtldCustLedgEntry2."VAT Bus. Posting Group",DtldCustLedgEntry2."VAT Prod. Posting Group") THEN
+              IF VATPostingSetup2."OPP Shift Post.Type Sal/Prch." THEN
+                ShiftPostingTypeUnApply := TRUE;
+          END;
+          // gbedv TAX ------------------------------------------------- END
           DtldCustLedgEntry2.TESTFIELD(Unapplied,FALSE);
           IF IsVATAdjustment(DtldCustLedgEntry2."Entry Type") THEN
             UnapplyVATEntries := TRUE
         UNTIL DtldCustLedgEntry2.NEXT = 0;
 
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
+            OPPDimTools.FillUnApplyVATEntryBuffer(DtldCustLedgEntry2,UnApplyVATBuffer);
+        // gbedv EA -------------------------------------------------- END
         PostUnapply(
           GenJnlLine,VATEntry,VATEntry.Type::Sale,
           DtldCustLedgEntry."Customer No.",DtldCustLedgEntry."Transaction No.",UnapplyVATEntries,TempVATEntry);
+        // gbedv TAX ------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsAnalysis THEN
+          ShiftPostingTypeUnApply := FALSE;
+        // gbedv TAX ------------------------------------------------- END
 
         DtldCustLedgEntry2.FINDSET;
         REPEAT
@@ -4180,6 +4528,10 @@
         InsertDtldCustLedgEntryUnapply(GenJnlLine,NewDtldCustLedgEntry,DtldCustLedgEntry2,NextDtldLedgEntryNo);
 
         DtldCVLedgEntryBuf.INIT;
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          OPPLicInfo.SetPostAtOnce(TRUE);
+        // gbedv DC -------------------------------------------------- END
         DtldCVLedgEntryBuf.TRANSFERFIELDS(NewDtldCustLedgEntry);
         SetAddCurrForUnapplication(DtldCVLedgEntryBuf);
         CurrencyLCY.InitRoundingPrecision;
@@ -4203,6 +4555,12 @@
         PostDtldCustLedgEntryUnapply(
           GenJnlLine,DtldCVLedgEntryBuf,CustPostingGr,DtldCustLedgEntry2."Transaction No.");
 
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN BEGIN
+            DtldCustLedgEntry2."OPP Single Appl. unapplied" := TRUE;
+        END;
+        // gbedv EA -------------------------------------------------- END
         DtldCustLedgEntry2.Unapplied := TRUE;
         DtldCustLedgEntry2."Unapplied by Entry No." := NewDtldCustLedgEntry."Entry No.";
         DtldCustLedgEntry2.MODIFY;
@@ -4219,7 +4577,15 @@
         DtldCustLedgEntry.SetZeroTransNo(NextTransactionNo);
       CheckPostUnrealizedVAT(GenJnlLine,TRUE);
 
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CalledByUnapply := TRUE;
+      // gbedv DC -------------------------------------------------- END
       FinishPosting(GenJnlLine);
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CalledByUnapply := FALSE;
+      // gbedv DC -------------------------------------------------- END
     END;
 
     [External]
@@ -4239,7 +4605,12 @@
       AdjAmount@1031 : ARRAY [4] OF Decimal;
       NextDtldLedgEntryNo@1000 : Integer;
       UnapplyVATEntries@1013 : Boolean;
+      VATPostingSetup2@5157803 : Record 325;
     BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPDimTools.SetProcessParameters(1);  // 1 = Unapply Entries
+      // gbedv DC -------------------------------------------------- END
       GenJnlLine.TRANSFERFIELDS(GenJnlLine2);
       IF GenJnlLine."Document Date" = 0D THEN
         GenJnlLine."Document Date" := GenJnlLine."Posting Date";
@@ -4280,6 +4651,13 @@
         UnapplyVATEntries := FALSE;
         DtldVendLedgEntry2.FINDSET;
         REPEAT
+          // gbedv TAX ------------------------------------------------- BEGIN
+          IF OPPLicInfo.IsAnalysis THEN BEGIN
+            IF VATPostingSetup2.GET(DtldVendLedgEntry2."VAT Bus. Posting Group",DtldVendLedgEntry2."VAT Prod. Posting Group") THEN
+              IF VATPostingSetup2."OPP Shift Post.Type Sal/Prch." THEN
+                ShiftPostingTypeUnApply := TRUE;
+          END;
+          // gbedv TAX ------------------------------------------------- END
           DtldVendLedgEntry2.TESTFIELD(Unapplied,FALSE);
           IF IsVATAdjustment(DtldVendLedgEntry2."Entry Type") THEN
             UnapplyVATEntries := TRUE
@@ -4289,6 +4667,10 @@
           GenJnlLine,VATEntry,VATEntry.Type::Purchase,
           DtldVendLedgEntry."Vendor No.",DtldVendLedgEntry."Transaction No.",UnapplyVATEntries,TempVATEntry);
 
+        // gbedv TAX ------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsAnalysis THEN
+          ShiftPostingTypeUnApply := FALSE;
+        // gbedv TAX ------------------------------------------------- END
         DtldVendLedgEntry2.FINDSET;
         REPEAT
           DtldCVLedgEntryBuf.INIT;
@@ -4305,6 +4687,10 @@
         InsertDtldVendLedgEntryUnapply(GenJnlLine,NewDtldVendLedgEntry,DtldVendLedgEntry2,NextDtldLedgEntryNo);
 
         DtldCVLedgEntryBuf.INIT;
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          OPPLicInfo.SetPostAtOnce(TRUE);
+        // gbedv DC -------------------------------------------------- END
         DtldCVLedgEntryBuf.TRANSFERFIELDS(NewDtldVendLedgEntry);
         SetAddCurrForUnapplication(DtldCVLedgEntryBuf);
         CurrencyLCY.InitRoundingPrecision;
@@ -4335,6 +4721,11 @@
         UpdateVendLedgEntry(DtldVendLedgEntry2);
       UNTIL DtldVendLedgEntry2.NEXT = 0;
 
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsFA THEN
+        IF FAInfo.IsPmtDiscOnAcquisitionCost THEN
+          PostFAPaymDisc(GenJnlLine2,VendLedgEntry,DtldCVLedgEntryBuf,DtldVendLedgEntry."Transaction No.",TRUE);
+      // gbedv FA ------------------------------------------------- END
       CreateGLEntriesForTotalAmountsUnapply(GenJnlLine,TempInvPostBuf,VendPostingGr.GetPayablesAccount);
 
       OnUnapplyVendLedgEntryOnAfterCreateGLEntriesForTotalAmounts(GenJnlLine2,DtldVendLedgEntry);
@@ -4343,7 +4734,15 @@
         DtldVendLedgEntry.SetZeroTransNo(NextTransactionNo);
       CheckPostUnrealizedVAT(GenJnlLine,TRUE);
 
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CalledByUnapply := TRUE;
+      // gbedv DC -------------------------------------------------- END
       FinishPosting(GenJnlLine);
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        CalledByUnapply := FALSE;
+      // gbedv DC -------------------------------------------------- END
     END;
 
     [External]
@@ -4481,8 +4880,22 @@
       AmountAddCurr@1005 : Decimal;
     BEGIN
       AmountAddCurr := CalcAddCurrForUnapplication(VATEntry."Posting Date",VATEntry.Amount);
+      // gbedv DC -------------------------------------------------- BEGIN
+      SkipDimCheck := TRUE;
+      // gbedv DC -------------------------------------------------- END
       CreateGLEntry(GenJnlLine,ReverseChargeVATAccNo,VATEntry.Amount,AmountAddCurr,FALSE);
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPDimTools.DimCheckVATEntry(ReverseChargeVATAccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,
+          VATEntry."Entry No.");
+      SkipDimCheck := TRUE;
+      // gbedv DC -------------------------------------------------- END
       CreateGLEntry(GenJnlLine,VATAccNo,-VATEntry.Amount,-AmountAddCurr,FALSE);
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPDimTools.DimCheckVATEntry(VATAccNo,GlobalGlEntryNo,GenJnlLine,TempGLEntryPmtCorrection,
+          VATEntry."Entry No.");
+      // gbedv DC -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE PostUnapply@101(GenJnlLine@1007 : Record 81;VAR VATEntry@1002 : Record 254;VATEntryType@1004 : Option;BilltoPaytoNo@1001 : Code[20];TransactionNo@1003 : Integer;UnapplyVATEntries@1006 : Boolean;VAR TempVATEntry@1013 : TEMPORARY Record 254);
@@ -4492,16 +4905,33 @@
       GLEntryVATEntryLink@1011 : Record 253;
       AccNo@1010 : Code[20];
       TempVATEntryNo@1005 : Integer;
+      UnApplyThisVATEntry@5157805 : Boolean;
     BEGIN
       TempVATEntryNo := 1;
       VATEntry.SETCURRENTKEY(Type,"Bill-to/Pay-to No.","Transaction No.");
+      // gbedv TAX ------------------------------------------------- BEGIN
+      IF NOT ShiftPostingTypeUnApply THEN
+      // gbedv TAX ------------------------------------------------- END
       VATEntry.SETRANGE(Type,VATEntryType);
       VATEntry.SETRANGE("Bill-to/Pay-to No.",BilltoPaytoNo);
       VATEntry.SETRANGE("Transaction No.",TransactionNo);
       IF VATEntry.FINDSET THEN
         REPEAT
           VATPostingSetup.GET(VATEntry."VAT Bus. Posting Group",VATEntry."VAT Prod. Posting Group");
-          IF UnapplyVATEntries OR (VATEntry."Unrealized VAT Entry No." <> 0) THEN BEGIN
+          // gbedv TAX ------------------------------------------------- BEGIN
+          IF ShiftPostingTypeUnApply THEN
+            VATEntryType := VATEntry.Type;
+          // gbedv TAX ------------------------------------------------- END
+          // gbedv EA -------------------------------------------------- BEGIN
+          UnApplyThisVATEntry := TRUE;
+          IF OPPLicInfo.IsBasics THEN
+            IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN
+              UnApplyThisVATEntry := OPPDimTools.CheckUnApplyThisVATEntry(UnApplyVATBuffer,VATEntry);
+
+          IF (UnapplyVATEntries OR (VATEntry."Unrealized VAT Entry No." <> 0))
+             AND UnApplyThisVATEntry
+          THEN BEGIN
+          // gbedv EA -------------------------------------------------- END
             InsertTempVATEntry(GenJnlLine,VATEntry,TempVATEntryNo,TempVATEntry);
             IF VATEntry."Unrealized VAT Entry No." <> 0 THEN BEGIN
               VATPostingSetup.GET(VATEntry."VAT Bus. Posting Group",VATEntry."VAT Prod. Posting Group");
@@ -4604,6 +5034,20 @@
         "Source Code" := GenJnlLine."Source Code";
         "User ID" := USERID;
         OnBeforeInsertDtldCustLedgEntryUnapply(NewDtldCustLedgEntry,GenJnlLine,OldDtldCustLedgEntry);
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN BEGIN
+          OPPDimTools.InsertUnapplyEntryBuffer(
+            UnapplyEntryBufferTmp,DATABASE::"Detailed Cust. Ledg. Entry",
+            OldDtldCustLedgEntry."Entry No.",OldDtldCustLedgEntry."Entry Type");
+        END;
+        // gbedv DC -------------------------------------------------- END
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN
+          IF OPPPmtImportSetupInfo.GetUnapplySpecificPayment THEN BEGIN
+            "OPP Unapply this Block" := FALSE;
+            "OPP Single Appl. unapplied" := OPPPmtImportSetupInfo.GetUnapplySpecificPayment;
+          END;
+        // gbedv EA -------------------------------------------------- END
         INSERT(TRUE);
       END;
       NextDtldLedgEntryNo := NextDtldLedgEntryNo + 1;
@@ -4629,6 +5073,13 @@
         "Source Code" := GenJnlLine."Source Code";
         "User ID" := USERID;
         OnBeforeInsertDtldVendLedgEntryUnapply(NewDtldVendLedgEntry,GenJnlLine,OldDtldVendLedgEntry);
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsBasics THEN BEGIN
+          OPPDimTools.InsertUnapplyEntryBuffer(
+            UnapplyEntryBufferTmp,DATABASE::"Detailed Vendor Ledg. Entry",
+            OldDtldVendLedgEntry."Entry No.",OldDtldVendLedgEntry."Entry Type");
+        END;
+        // gbedv DC -------------------------------------------------- END
         INSERT(TRUE);
       END;
       NextDtldLedgEntryNo := NextDtldLedgEntryNo + 1;
@@ -4911,10 +5362,17 @@
         GLAcc.GET(GLEntry."G/L Account No.");
         GLAcc.TESTFIELD(Blocked,FALSE);
         GLAcc.TESTFIELD("Account Type",GLAcc."Account Type"::Posting);
+        // gbedv EA -------------------------------------------------- BEGIN
+        GlobalGlEntryNo := GLEntry."Entry No.";
+        IF OPPLicInfo.IsBasics THEN
+          IF (GLAcc."OPP Dim. for System Entries" > 0) AND
+           ((GenJnlLine."Line No." <> 0) OR (GenJnlLine.Amount = 0) OR (GenJnlLine."Amount (LCY)" = 0)) THEN
+            OPPDimTools.DimCheckSystemEntry(GLAcc,GLEntry,GenJnlLine,TempGLEntryPmtCorrection);
+        // gbedv EA -------------------------------------------------- END
         InsertGLEntry(GenJnlLine,GLEntry,FALSE);
-
-        CheckGLAccDimError(GenJnlLine,GLEntry."G/L Account No.");
-
+        // gbedv EA -------------------------------------------------- BEGIN
+        CheckGLAccDimError(GenJnlLine,GLEntry."G/L Account No.",TRUE,GLAcc);
+        // gbedv EA -------------------------------------------------- END
         TotalAddCurrAmount := 0;
       END;
 
@@ -5038,6 +5496,16 @@
           VATEntry := TempVATEntry;
           VATEntry."Entry No." := NextVATEntryNo;
           VATEntry.INSERT(TRUE);
+          // gbedv DC -------------------------------------------------- BEGIN
+          IF OPPLicInfo.IsBasics THEN BEGIN
+            IF TempGLEntryPmtCorrection.GET(TempVATEntry."Entry No.") THEN
+              OPPDimTools.VATDimensionUpdate(TempGLEntryPmtCorrection,VATEntry);
+            OPPDimTools.InsertUnapplyEntryBuffer(
+              UnapplyEntryBufferTmp,DATABASE::"VAT Entry",VATEntry."Entry No.",0);
+            // like in 2013
+            TempVATEntry.DELETE;
+          END;
+          // gbedv DC -------------------------------------------------- END
           NextVATEntryNo := NextVATEntryNo + 1;
           IF VATEntry."Unrealized VAT Entry No." = 0 THEN
             GLEntryVATEntryLink.InsertLink(GLEntry."Entry No.",VATEntry."Entry No.");
@@ -5047,6 +5515,10 @@
         UNTIL Complete OR (TempVATEntry.NEXT = 0);
 
       TempVATEntry.SETRANGE("Entry No.",FirstEntryNo,LastEntryNo);
+      // gbedv DC -------------------------------------------------- BEGIN
+      // like in 2013
+      IF NOT OPPLicInfo.IsBasics THEN
+      // gbedv DC -------------------------------------------------- END
       TempVATEntry.DELETEALL;
     END;
 
@@ -5084,6 +5556,10 @@
       GLSetupRead := TRUE;
 
       AddCurrencyCode := GLSetup."Additional Reporting Currency";
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        PmtImpSetup.GET;
+      // gbedv EA -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE ReadGLSetup@17(VAR NewGLSetup@1000 : Record 98);
@@ -5152,12 +5628,15 @@
       OverrideDimErr := TRUE;
     END;
 
-    LOCAL PROCEDURE CheckGLAccDimError@97(GenJnlLine@1005 : Record 81;GLAccNo@1004 : Code[20]);
+    LOCAL PROCEDURE CheckGLAccDimError@97(GenJnlLine@1005 : Record 81;GLAccNo@1004 : Code[20];SystemCreatedEntry@5157802 : Boolean;GLAcc@5157803 : Record 15);
     VAR
       DimMgt@1002 : Codeunit 408;
       TableID@1001 : ARRAY [10] OF Integer;
       AccNo@1000 : ARRAY [10] OF Code[20];
     BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      // two parameters added
+      // gbedv DC -------------------------------------------------- END
       OnBeforeCheckGLAccDimError(GenJnlLine,GLAccNo);
 
       IF (GenJnlLine.Amount = 0) AND (GenJnlLine."Amount (LCY)" = 0) THEN
@@ -5165,6 +5644,17 @@
 
       TableID[1] := DATABASE::"G/L Account";
       AccNo[1] := GLAccNo;
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        IF SystemCreatedEntry AND (GLAcc."OPP Dim. for System Entries" > 0) AND
+           ((GenJnlLine."Line No." <> 0) OR (GenJnlLine.Amount = 0) OR (GenJnlLine."Amount (LCY)" = 0))
+        THEN
+          SkipDimCheck := TRUE;
+      IF NOT OPPLicInfo.IsBasics THEN
+        SkipDimCheck := FALSE;
+      IF SkipDimCheck THEN
+        EXIT;
+      // gbedv DC -------------------------------------------------- END
       IF DimMgt.CheckDimValuePosting(TableID,AccNo,GenJnlLine."Dimension Set ID") THEN
         EXIT;
 
@@ -6251,7 +6741,503 @@
     BEGIN
     END;
 
+    LOCAL PROCEDURE CheckAppLines@5157802(VAR GenJnlLine@5157803 : Record 81;WithCheck@5157802 : Boolean);
     BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      ApplyLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      ApplyLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      ApplyLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF ApplyLineDetails.FINDFIRST AND OPPPmtImportSetupInfo.CheckAppliestoID(GenJnlLine."Applies-to ID") THEN BEGIN
+        IF GenJnlLine."OPP Payment in Process" THEN
+          Code(GenJnlLine,WithCheck)
+        ELSE
+          IF OPPPmtImportSetupInfo.IsExtPostingMethod THEN
+            PostExtApplication(GenJnlLine)
+          ELSE
+            Code(GenJnlLine,WithCheck);
+      END ELSE
+        Code(GenJnlLine,WithCheck);
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE PostExtApplication@5157804(GenJnlLine@5157817 : Record 81);
+    VAR
+      GLEntry@5157815 : Record 17;
+      CLEntry@5157806 : Record 21;
+      VLEntry@5157816 : Record 25;
+      GenJnlBatch@5157809 : Record 232;
+      GenJnlOriginal@5157808 : Record 81;
+      GenJnlLine5@5157807 : Record 81;
+      GLAccount3@5157804 : Record 15;
+      Currency@5157819 : Record 4;
+      PmtImportLine@5157821 : Record 5157809;
+      Account@5157802 : Boolean;
+      TEXT001@5157811 : TextConst 'DEU=Es wurde kein gültiges Konto/Gegenkonto für den Ausgleich erkannt.;ENU=There is no valid Account/Bal. Account for application.';
+      TEXT002@5157810 : TextConst 'DEU=%1 stimmt nicht mit %2 überein.;ENU=%1 is not equal to %2.';
+      DocNo@5157812 : Text[50];
+      CVDocNo@5157813 : Text[50];
+      DocType@5157814 : Code[10];
+      Orderer@5157820 : Code[100];
+      OldDimID@5157805 : Integer;
+      ExchAccGLJnlLine@5157818 : Codeunit 366;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      ApplyLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      ApplyLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      ApplyLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF GenJnlLine."Bal. Account No." <> '' THEN
+        TotalAmt5 := 0
+      ELSE
+        TotalAmt5 := -GenJnlLine."Amount (LCY)";
+      GenJnlLine.CALCFIELDS("OPP Alloc. Application Amount","OPP Alloc. Appln. Amount (LCY)"); // PMT CC
+      IF OPPPmtImportSetupInfo.IsStandardExitAction THEN
+        IF GenJnlLine."OPP Applied Account Type" IN
+          [GenJnlLine."OPP Applied Account Type"::"G/L Account",GenJnlLine."OPP Applied Account Type"::"Bank Account"]
+        THEN BEGIN
+          IF ABS(GenJnlLine."Amount (LCY)") <> ABS(GenJnlLine."OPP Alloc. Appln. Amount (LCY)") THEN   // PMT CC
+            ERROR(TEXT002,GenJnlLine.FIELDCAPTION(Amount),GenJnlLine.FIELDCAPTION("OPP Alloc. Application Amount"));
+        END ELSE BEGIN
+          IF ABS(GenJnlLine.Amount) <> ABS(GenJnlLine."OPP Alloc. Application Amount") THEN
+            ERROR(TEXT002,GenJnlLine.FIELDCAPTION(Amount),GenJnlLine.FIELDCAPTION("OPP Alloc. Application Amount"));
+        END;
+
+      GenJnlBatch.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name");
+      GenJnlOriginal := GenJnlLine;
+      GenJnlLine5 := GenJnlLine;
+
+      // gbedv DC -------------------------------------------------- BEGIN
+      // save origin dimension
+      GLSetup.GET;
+      PmtImpSetup.GET;
+      IF OPPDimTools.CheckIfDimFromAppliedEntry(GenJnlOriginal) THEN
+        OldDimID := GenJnlLine."Dimension Set ID";
+      // gbedv DC -------------------------------------------------- END
+
+      // Extended Application _and_ Reversal not allowed
+      GenJnlLine.TESTFIELD(Correction,FALSE);
+
+      // Is the applied account in Account or Bal. Account?
+      IF GenJnlLine5."Account Type" IN [GenJnlLine5."Account Type"::Customer,GenJnlLine5."Account Type"::Vendor] THEN
+        Account := TRUE
+      ELSE IF GenJnlLine5."Bal. Account Type" IN [GenJnlLine5."Account Type"::Customer,GenJnlLine5."Account Type"::Vendor] THEN
+        Account := FALSE
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      ELSE BEGIN
+        IF GenJnlLine5."OPP Applied Account No." <> '' THEN BEGIN
+          IF NOT GLAccount3.GET(GenJnlLine5."OPP Applied Account No.") THEN
+            ERROR(TEXT001);
+          IF NOT GLAccount3."OPP Build Open Entries" THEN
+            ERROR(TEXT001);
+          Account := GenJnlLine5."OPP Applied by" <> GenJnlLine5."OPP Applied by"::"Bal. Account";
+        END;
+      END;
+      // gbedv GLOE -------------------------------------------------- END
+
+      // if necessary, post the payment in and out first
+      IF PmtImpSetup."Post Pmt. Sum" AND (GenJnlLine.Amount <> 0) AND (ApplyLineDetails.COUNT > 1) AND
+         ((GenJnlLine5."Account Type" IN [GenJnlLine5."Account Type"::Customer,GenJnlLine5."Account Type"::Vendor]) OR
+          (GenJnlLine5."Bal. Account Type" IN [GenJnlLine5."Account Type"::Customer,GenJnlLine5."Account Type"::Vendor]))
+      THEN BEGIN
+        // post the entered original line  first
+        GenJnlLine5."Applies-to ID" := COPYSTR(PmtImpSetup.GetExtendedText + FORMAT(CREATEGUID),1,20);
+        GenJnlLine := GenJnlLine5;
+        Code(GenJnlLine,FALSE);
+        // gbedv VAL ------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsVaL THEN
+          OPPVLTools.DeleteCommentLines(GenJnlLine);
+        // gbedv VAL ------------------------------------------------- END
+        // reverse the original line
+        GenJnlLine5.Correction := TRUE;
+        GenJnlLine5."System-Created Entry" := TRUE;
+        GenJnlLine5.VALIDATE(Amount, -GenJnlLine5.Amount);
+        IF PmtImpSetup."Text Pmt. Sum Posting" <> '' THEN
+          GenJnlLine5.Description := COPYSTR(PmtImpSetup."Text Pmt. Sum Posting" + ' ' +
+            GenJnlLine.Description,1,MAXSTRLEN(GenJnlLine.Description));
+        // delete bal. account information
+        IF Account THEN
+          GenJnlLine5."Bal. Account No." := ''
+        ELSE
+          GenJnlLine5."Account No." := '';
+        GenJnlLine := GenJnlLine5;
+        IF NOT Account THEN
+          ExchAccGLJnlLine.RUN(GenJnlLine);
+        Code(GenJnlLine,FALSE);
+      END;
+
+      // post the split
+      GenJnlLine5."Applies-to ID" := '';
+      GenJnlLine5.Correction := FALSE;
+
+      ApplyLineDetails.FINDSET(FALSE,FALSE);
+
+      REPEAT
+        DocNo := ApplyLineDetails."External Document No.";
+        IF DocNo = '' THEN
+          DocNo := ApplyLineDetails."Applies-to Doc. No.";
+        CVDocNo := ApplyLineDetails."External Document No.";
+        IF (CVDocNo = '') OR (ApplyLineDetails."Account Type" <> ApplyLineDetails."Account Type"::Vendor) THEN
+          CVDocNo := ApplyLineDetails."Applies-to Doc. No.";
+        DocType := COPYSTR(UPPERCASE(FORMAT(ApplyLineDetails."Applies-to Doc. Type")),1,1);
+        IF GenJnlLine5."OPP Pmt. Import Entry No." > 0 THEN
+          IF NOT PmtImportLine.GET(GenJnlLine5."OPP Pmt. Import Entry No.") THEN
+            PmtImportLine.INIT;
+        Orderer := COPYSTR(DELCHR(DELCHR(PmtImportLine.Orderer,'<>') + ' ' + PmtImportLine."Orderer 2",'<>'),1,50);
+        IF Orderer = '' THEN
+          Orderer := ApplyLineDetails."Account Name";
+        GenJnlLine5."Applies-to Doc. Type" := ApplyLineDetails."Applies-to Doc. Type";
+        GenJnlLine5."Applies-to Doc. No." := ApplyLineDetails."Applies-to Doc. No.";
+        GenJnlLine5."OPP ID Applied-Entry" := ApplyLineDetails."ID Applied-Entry";
+        GenJnlLine5."Source Type" := ApplyLineDetails."Source Type";
+        GenJnlLine5."Source No." := ApplyLineDetails."Source No.";
+        GenJnlLine5."Posting Group" := ApplyLineDetails."Posting Group";
+        GenJnlLine5.Description := GenJnlOriginal.Description;
+        IF ApplyLineDetails."Payment Text" <> '' THEN
+          GenJnlLine5.Description := ApplyLineDetails."Payment Text"
+        ELSE IF GenJnlLine5."Document Type" = GenJnlLine5."Document Type"::Payment THEN BEGIN
+          IF PmtImpSetup."Text Pmt. Application Posting" <> '' THEN
+            GenJnlLine5.Description :=
+              COPYSTR(
+                STRSUBSTNO(
+                  PmtImpSetup."Text Pmt. Application Posting",
+                  ApplyLineDetails."Applies-to Doc. No.", // %1
+                  FORMAT(ApplyLineDetails.Amount,0,'<Sign><Integer Thousand><Decimals,3>'), // %2
+                  FORMAT(ApplyLineDetails."Posting Payment Discount",0,'<Sign><Integer Thousand><Decimals,3>'), // %3
+                  ApplyLineDetails."Pmt. Discount %", // %4
+                  ApplyLineDetails."Account No.", // %5
+                  ApplyLineDetails."Account Name", // %6
+                  ApplyLineDetails."External Document No.", // %7
+                  DocNo, // %8
+                  CVDocNo, // %9
+                  DocType, // %10
+                  Orderer),
+                1,MAXSTRLEN(GenJnlLine5.Description));
+        END ELSE BEGIN
+          IF PmtImpSetup."Text Application Posting" <> '' THEN
+            GenJnlLine5.Description :=
+              COPYSTR(
+                STRSUBSTNO(
+                  PmtImpSetup."Text Application Posting",
+                  ApplyLineDetails."Applies-to Doc. No.", // %1
+                  FORMAT(ApplyLineDetails.Amount,0,'<Sign><Integer Thousand><Decimals,3>'), // %2
+                  FORMAT(ApplyLineDetails."Posting Payment Discount",0,'<Sign><Integer Thousand><Decimals,3>'), // %3
+                  ApplyLineDetails."Pmt. Discount %", // %4
+                  ApplyLineDetails."Account No.", // %5
+                  ApplyLineDetails."Account Name", // %6
+                  ApplyLineDetails."External Document No.", // %7
+                  DocNo, // %8
+                  CVDocNo, // %9
+                  DocType, // %10
+                  Orderer),
+                1,MAXSTRLEN(GenJnlLine5.Description));
+        END;
+        IF Account THEN BEGIN
+          IF GenJnlOriginal."OPP Applied Account Type" = GenJnlOriginal."OPP Applied Account Type"::"Bank Account" THEN BEGIN
+            GenJnlLine5."Account No." := GenJnlOriginal."Account No.";
+            GenJnlLine5."Account Type" := GenJnlOriginal."Account Type"::"Bank Account";
+          END ELSE BEGIN
+            GenJnlLine5."Account No." := ApplyLineDetails."Account No.";
+            GenJnlLine5."Account Type" := ApplyLineDetails."Account Type";
+          END;
+          GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := ApplyLineDetails."Posting Payment Discount";
+          IF (ApplyLineDetails."Account Type" = ApplyLineDetails."Account Type"::"G/L Account") AND
+             (GenJnlLine."Currency Code" <> '') AND
+             (PmtImpSetup."Calc Gain/Loss on G/L Account" = 0)
+          THEN
+            GenJnlLine5.VALIDATE(Amount,ROUND(ApplyLineDetails.Amount * GenJnlLine5."Currency Factor",
+              Currency."Amount Rounding Precision"))
+          ELSE
+            GenJnlLine5.VALIDATE(Amount,ApplyLineDetails.Amount);
+          // gbedv PMT CC -
+          GenJnlLine5.VALIDATE("Amount (LCY)",ApplyLineDetails."Amount (LCY)");
+          GenJnlLine5."OPP Original Currency Factor" := ApplyLineDetails."Original Currency Factor";
+          // gbedv PMT CC +
+        END ELSE BEGIN
+          IF GenJnlOriginal."OPP Applied Account Type" = GenJnlOriginal."OPP Applied Account Type"::"Bank Account" THEN BEGIN
+            GenJnlLine5."Bal. Account No." := GenJnlOriginal."Bal. Account No.";
+            GenJnlLine5."Bal. Account Type" := GenJnlOriginal."Bal. Account Type"::"Bank Account";
+          END ELSE BEGIN
+            GenJnlLine5."Bal. Account No." := ApplyLineDetails."Account No.";
+            GenJnlLine5."Bal. Account Type" := ApplyLineDetails."Account Type";
+          END;
+          GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := -ApplyLineDetails."Posting Payment Discount";
+          IF (ApplyLineDetails."Account Type" = ApplyLineDetails."Account Type"::"G/L Account") AND
+             (GenJnlLine."Currency Code" <> '') AND
+             (PmtImpSetup."Calc Gain/Loss on G/L Account" = 0)
+          THEN
+            GenJnlLine5.VALIDATE(Amount,ROUND(-ApplyLineDetails.Amount * GenJnlLine5."Currency Factor",
+              Currency."Amount Rounding Precision"))
+          ELSE
+            GenJnlLine5.VALIDATE(Amount,-ApplyLineDetails.Amount);
+          // gbedv PMT CC -
+          GenJnlLine5.VALIDATE("Amount (LCY)",-ApplyLineDetails."Amount (LCY)");
+          GenJnlLine5."OPP Original Currency Factor" := ApplyLineDetails."Original Currency Factor";
+          // gbedv PMT CC +
+        END;
+        GenJnlOriginal.Amount := GenJnlOriginal.Amount - GenJnlLine5.Amount;
+        GenJnlOriginal."Amount (LCY)" := GenJnlOriginal."Amount (LCY)" - GenJnlLine5."Amount (LCY)";
+
+        // gbedv DC -------------------------------------------------- BEGIN
+        IF OPPDimTools.CheckIfDimFromAppliedEntry(GenJnlOriginal) AND
+            (GenJnlLine5."OPP ID Applied-Entry" <> 0) AND
+            (GenJnlLine5."Document Type" IN [GenJnlLine5."Document Type"::Payment,GenJnlLine5."Document Type"::Refund])
+        THEN BEGIN
+          IF GenJnlLine5."OPP Applied Account Type" = GenJnlLine5."OPP Applied Account Type"::Customer THEN BEGIN
+            CLEntry.GET(GenJnlLine5."OPP ID Applied-Entry");
+            GenJnlLine5."Dimension Set ID" := CLEntry."Dimension Set ID";
+            GenJnlLine5."Shortcut Dimension 1 Code" := CLEntry."Global Dimension 1 Code";
+            GenJnlLine5."Shortcut Dimension 2 Code" := CLEntry."Global Dimension 2 Code";
+          END ELSE IF GenJnlLine5."OPP Applied Account Type" = GenJnlLine5."OPP Applied Account Type"::Vendor THEN BEGIN
+            VLEntry.GET(GenJnlLine5."OPP ID Applied-Entry");
+            GenJnlLine5."Dimension Set ID" := VLEntry."Dimension Set ID";
+            GenJnlLine5."Shortcut Dimension 1 Code" := VLEntry."Global Dimension 1 Code";
+            GenJnlLine5."Shortcut Dimension 2 Code" := VLEntry."Global Dimension 2 Code";
+          // gbedv GLOE -------------------------------------------------- BEGIN
+          END ELSE IF GenJnlLine5."OPP Applied Account Type" IN
+            [GenJnlLine5."OPP Applied Account Type"::"G/L Account", GenJnlLine5."OPP Applied Account Type"::"Bank Account"]
+          THEN BEGIN
+            GLEntry.GET(GenJnlLine5."OPP ID Applied-Entry");
+            GenJnlLine5."Dimension Set ID" := GLEntry."Dimension Set ID";
+            GenJnlLine5."Shortcut Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+            GenJnlLine5."Shortcut Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+          // gbedv GLOE -------------------------------------------------- END
+          END;
+        END;
+        // gbedv DC -------------------------------------------------- END
+
+        GenJnlLine := GenJnlLine5;
+        IF NOT Account THEN
+          ExchAccGLJnlLine.RUN(GenJnlLine);
+        Code(GenJnlLine,FALSE);
+      UNTIL ApplyLineDetails.NEXT(1) = 0;
+      // gbedv DC -------------------------------------------------- BEGIN
+      // Get the origin dimension back
+      IF PmtImpSetup."Dim. for Apply Line Details" = PmtImpSetup."Dim. for Apply Line Details"::"Applied Entry" THEN BEGIN
+        GenJnlLine5."Dimension Set ID" := OldDimID;
+        GenJnlLine5."Shortcut Dimension 1 Code" := GenJnlOriginal."Shortcut Dimension 1 Code";
+        GenJnlLine5."Shortcut Dimension 2 Code" := GenJnlOriginal."Shortcut Dimension 2 Code";
+      END;
+      // gbedv DC -------------------------------------------------- END
+
+      // if necessary: post application balance
+      IF (GenJnlOriginal.Amount <> 0) THEN BEGIN
+        GenJnlLine5."Applies-to Doc. Type" := 0;
+        GenJnlLine5."Applies-to Doc. No." := '';
+        GenJnlLine5."OPP ID Applied-Entry" := 0;
+        GenJnlLine5."Source Type" := GenJnlOriginal."Source Type";
+        GenJnlLine5."Source No." := GenJnlOriginal."Source No.";
+        GenJnlLine5."Posting Group" := GenJnlOriginal."Posting Group";
+        IF PmtImpSetup."Text Balance Posting" <> '' THEN
+          GenJnlLine5.Description := PmtImpSetup."Text Balance Posting";
+        GenJnlLine5."Account No." := GenJnlOriginal."Account No.";
+        GenJnlLine5."Account Type" := GenJnlOriginal."Account Type";
+        GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := 0;
+        GenJnlLine5.VALIDATE(Amount,GenJnlOriginal.Amount);
+        GenJnlOriginal.Amount := GenJnlOriginal.Amount - GenJnlLine5.Amount;
+        GenJnlOriginal."Amount (LCY)" := GenJnlOriginal."Amount (LCY)" - GenJnlLine5."Amount (LCY)";
+
+        GenJnlLine := GenJnlLine5;
+        IF NOT Account THEN
+          ExchAccGLJnlLine.RUN(GenJnlLine);
+        Code(GenJnlLine,FALSE);
+      END;
+
+      // if necessary: post rounding difference
+      IF TotalAmt5 <> 0 THEN BEGIN
+        GenJnlLine5."Applies-to Doc. Type" := 0;
+        GenJnlLine5."Applies-to Doc. No." := '';
+        GenJnlLine5."OPP ID Applied-Entry" := 0;
+        GenJnlLine5."Source Type" := 0;
+        GenJnlLine5."Source No." := '';
+        GenJnlLine5."Posting Group" := '';
+        IF PmtImpSetup."Text Rounding Posting" <> '' THEN
+          GenJnlLine5.Description := PmtImpSetup."Text Rounding Posting";
+        GenJnlLine5."Account Type" := 0;
+        GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := 0;
+        GenJnlLine5."Currency Code" := '';
+        GenJnlLine5.Amount := -TotalAmt5;
+        GenJnlLine5."Bal. Account No." := '';
+        IF Currency.Code <> GenJnlOriginal."Currency Code" THEN
+          Currency.GET(GenJnlOriginal."Currency Code");
+        IF GenJnlLine5.Amount > 0 THEN BEGIN
+          Currency.TESTFIELD("Conv. LCY Rndg. Debit Acc.");
+          GenJnlLine5."Account No." := Currency."Conv. LCY Rndg. Debit Acc.";
+        END ELSE BEGIN
+          Currency.TESTFIELD("Conv. LCY Rndg. Credit Acc.");
+          GenJnlLine5."Account No." := Currency."Conv. LCY Rndg. Credit Acc.";
+        END;
+        GenJnlLine5.VALIDATE(Amount);
+
+        GenJnlLine := GenJnlLine5;
+        Code(GenJnlLine,FALSE);
+      END;
+
+      ApplyLineDetails.DELETEALL;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE PostFAPaymDisc@5483220(_GenJnlLine@5483224 : Record 81;VAR _OldVendLedgEntry@5483223 : Record 25;VAR _DtldCVLedgEntryBuf@5483222 : Record 383;UnapplyTA@5483221 : Integer;UnapplyPar@5483220 : Boolean);
+    VAR
+      FALedgEntry@5483238 : Record 5601;
+      FALedgEntry2@5483237 : Record 5601;
+      FALedgEntryOri@5483236 : Record 5601;
+      GenPostSetup@5483234 : Record 252;
+      GenJnlLine2@5483233 : Record 81;
+      FAPostGroupLoc@5483232 : Record 5606;
+      GLEntryVATEntryLink@5483231 : Record 253;
+      FASetup@5483230 : Record 5483220;
+      FASetup2@5483229 : Record 5483220;
+      GLEntry@5483228 : Record 17;
+      FAJournalLine@5157802 : Record 5621;
+      FixedAsset@5157803 : Record 5600;
+      AmtToPostLoc@5483227 : Decimal;
+      PmtDiscAccount@5483226 : Code[20];
+      LastFAEntryNo@5483225 : Integer;
+      PaymentDiscTxt@5483240 : TextConst 'DEU=Skonto aus Beleg %1;ENU=Payment Disc. from Document %1';
+      GlAccount@5157804 : Record 15;
+    BEGIN
+      // gbedv FA -------------------------------------------------- BEGIN
+      FALedgEntry.RESET;
+      FALedgEntry.SETCURRENTKEY("Transaction No.");
+      IF NOT UnapplyPar THEN
+        FALedgEntry.SETRANGE("Transaction No.",_OldVendLedgEntry."Transaction No.")
+      ELSE BEGIN
+        FALedgEntry.SETRANGE("Transaction No.",UnapplyTA);
+      END;
+      FALedgEntry.SETRANGE("FA Posting Type",FALedgEntry."FA Posting Type"::"Acquisition Cost");
+      FALedgEntry.SETRANGE("Reversed by Entry No.",0);
+
+      IF  FALedgEntry.FINDSET(TRUE,FALSE)  THEN BEGIN
+        IF NOT FASetup2.GET(FALedgEntry."Depreciation Book Code") THEN
+          FASetup.GET
+        ELSE BEGIN
+          FASetup := FASetup2;
+        END;
+        IF NOT FASetup."Pmt. Disc. Acquisition Cost" THEN
+          EXIT;
+
+        REPEAT
+          //G/L Integration is activ
+          FALedgEntry2.RESET;
+          IF FALedgEntry2.FINDLAST THEN
+            LastFAEntryNo := FALedgEntry2."Entry No.";
+
+          IF (FALedgEntry."G/L Entry No." <> 0) THEN BEGIN
+            AmtToPostLoc := 0;
+            IF NOT UnapplyPar THEN BEGIN
+              // APPLY
+              GLEntryVATEntryLink.SETRANGE("G/L Entry No.",FALedgEntry."G/L Entry No.");
+              IF GLEntryVATEntryLink.FINDSET THEN BEGIN
+                REPEAT
+                  _DtldCVLedgEntryBuf.SETRANGE("OPP VAT Entry No.",GLEntryVATEntryLink."VAT Entry No.");
+                  _DtldCVLedgEntryBuf.SETRANGE("Entry Type",_DtldCVLedgEntryBuf."Entry Type"::"Payment Discount (VAT Excl.)");
+                  IF _DtldCVLedgEntryBuf.FINDSET THEN BEGIN
+                    REPEAT
+                      AmtToPostLoc += _DtldCVLedgEntryBuf."Amount (LCY)";
+                    UNTIL _DtldCVLedgEntryBuf.NEXT = 0;
+                  END;
+                UNTIL GLEntryVATEntryLink.NEXT = 0;
+              END;
+              IF AmtToPostLoc <> 0 THEN BEGIN
+                FALedgEntry."OPP Pmt. Disc. Realized Net" := FALedgEntry."OPP Pmt. Disc. Realized Net" + AmtToPostLoc;
+                FALedgEntry.MODIFY;
+              END;
+            END ELSE BEGIN
+              // UNAPPLY
+              AmtToPostLoc :=  FALedgEntry.Amount;
+              IF FALedgEntryOri.GET(FALedgEntry."OPP Orig FA Entry No.") THEN BEGIN
+                FALedgEntryOri."OPP Pmt. Disc. Realized Net" := FALedgEntryOri."OPP Pmt. Disc. Realized Net" + FALedgEntry.Amount;
+                FALedgEntryOri.MODIFY;
+              END;
+            END;
+            IF AmtToPostLoc <> 0 THEN BEGIN
+              //Correction of Acquisition Cost will be posted on orig. FA Date or on GLEntry Date
+              GenJnlLine2.INIT;
+              GenJnlLine2."Account Type" := GenJnlLine2."Account Type"::"Fixed Asset";
+              GenJnlLine2.VALIDATE("Account No.",FALedgEntry."FA No.");
+              GenJnlLine2."Document Type" := _GenJnlLine."Document Type";
+              GenJnlLine2."Document No." := _GenJnlLine."Document No.";
+              GenJnlLine2.VALIDATE("Posting Date",_GenJnlLine."Posting Date");
+              GenJnlLine2.VALIDATE("Depreciation Book Code",FALedgEntry."Depreciation Book Code");
+              GenJnlLine2."FA Posting Type" := GenJnlLine2."FA Posting Type"::"Acquisition Cost";
+              GenJnlLine2.VALIDATE("Bal. Account Type",GenJnlLine2."Bal. Account Type"::"G/L Account");
+              GenJnlLine2.VALIDATE(Amount,-AmtToPostLoc);
+              IF UnapplyPar THEN
+                GenPostSetup.GET(FALedgEntryOri."Gen. Bus. Posting Group",FALedgEntryOri."Gen. Prod. Posting Group")
+              ELSE
+                GenPostSetup.GET(FALedgEntry."Gen. Bus. Posting Group",FALedgEntry."Gen. Prod. Posting Group");
+              IF GenJnlLine2.Amount > 0 THEN BEGIN
+                GenJnlLine2.VALIDATE("Bal. Account No.",GenPostSetup."Purch. Pmt. Disc. Debit Acc.");
+              END ELSE BEGIN
+                GenJnlLine2.VALIDATE("Bal. Account No.",GenPostSetup."Purch. Pmt. Disc. Credit Acc.");
+              END;
+              GenJnlLine2.VALIDATE("Bal. Gen. Posting Type",GenJnlLine2."Bal. Gen. Posting Type"::" ");
+              GenJnlLine2.VALIDATE("Bal. Gen. Bus. Posting Group",'');
+              GenJnlLine2.VALIDATE("Bal. Gen. Prod. Posting Group",'');
+              GenJnlLine2.VALIDATE("Bal. VAT Bus. Posting Group",'');
+              GenJnlLine2.VALIDATE("Bal. VAT Prod. Posting Group",'');
+              GenJnlLine2."Source Code" := _GenJnlLine."Source Code";
+              OPPFATools.ValidateFAFromGLJLine(GenJnlLine2,GlAccount,FALedgEntry."FA No.");
+              IF NOT UnapplyPar THEN BEGIN
+                GenJnlLine2.Description := STRSUBSTNO(PaymentDiscTxt,FALedgEntry."Document No.");
+                GenJnlLine2.VALIDATE("FA Posting Date",_GenJnlLine."Posting Date");
+              END ELSE BEGIN
+                GenJnlLine2.Description := STRSUBSTNO(PaymentDiscTxt,FALedgEntryOri."Document No.");
+                GenJnlLine2.VALIDATE("FA Posting Date",FALedgEntry."FA Posting Date");
+              END;
+              GenJnlLine2."Dimension Set ID" := FALedgEntry."Dimension Set ID";
+              GenJnlLine2."Shortcut Dimension 1 Code" := FALedgEntry."Global Dimension 1 Code";
+              GenJnlLine2."Shortcut Dimension 2 Code" := FALedgEntry."Global Dimension 2 Code";
+              IF NOT UnapplyPar THEN BEGIN
+                FixedAsset.GET(FALedgEntry."FA No.");
+                OPPFATools.CheckFAJLine(FixedAsset,GenJnlLine2,FAJournalLine,TRUE);
+              END;
+              PostFixedAsset(GenJnlLine2);
+              IF AmtToPostLoc > 0 THEN
+                PmtDiscAccount := GenPostSetup."Purch. Pmt. Disc. Debit Acc."
+              ELSE
+                PmtDiscAccount := GenPostSetup."Purch. Pmt. Disc. Credit Acc.";
+
+              FAPostGroupLoc.GET(FALedgEntry."FA Posting Group");
+              //Save Orig. FA Entry for Dimension Copy
+              FALedgEntry2.SETFILTER("Entry No.",'>%1',LastFAEntryNo);
+              FALedgEntry2.SETRANGE("FA No.",FALedgEntry."FA No.");
+              FALedgEntry2.SETRANGE("FA Posting Type",FALedgEntry2."FA Posting Type"::"Acquisition Cost");
+              IF FALedgEntry2.FINDLAST THEN BEGIN
+                FALedgEntry2."Global Dimension 1 Code" := FALedgEntry."Global Dimension 1 Code";
+                FALedgEntry2."Global Dimension 2 Code" := FALedgEntry."Global Dimension 2 Code";
+                FALedgEntry2."Dimension Set ID" := FALedgEntry."Dimension Set ID";
+                FALedgEntry2."Bal. Account No." := PmtDiscAccount;
+                FALedgEntry2."OPP Orig FA Entry No." := FALedgEntry."Entry No.";
+                FALedgEntry2.MODIFY;
+
+              END;
+              //Insert GL entries
+              InitGLEntry(GenJnlLine2,GLEntry,
+                PmtDiscAccount,
+                AmtToPostLoc,CalcLCYToAddCurr(AmtToPostLoc),TRUE,TRUE);
+              InsertGLEntry(GenJnlLine2,GLEntry,TRUE);
+            END;
+          END;
+        UNTIL FALedgEntry.NEXT = 0;
+      END;
+      // gbedv FA -------------------------------------------------- BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.11.08   All modules
+      EA   01.11.08   Function Extended Application
+      DC   01.11.08   Global Dim. Correction with VAT Entries
+      GLOE 01.11.08   Gen. Ledger Open Entries
+      PMT  01.11.08   OPplus Payment
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

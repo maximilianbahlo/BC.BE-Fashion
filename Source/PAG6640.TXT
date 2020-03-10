@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
                    SETRANGE("Responsibility Center",UserMgt.GetPurchasesFilter);
                    FILTERGROUP(0);
                  END;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 PmtEnabled := OPPLicInfo.IsPmt;
+                 // gbedv OPP ------------------------------------------------- END
                  IF ("No." <> '') AND ("Buy-from Vendor No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
 
@@ -148,6 +151,21 @@
                       Promoted=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category11 }
+      { 5157805 ;2   ;Separator  }
+      { 5157802 ;2   ;Action    ;
+                      Name=OPP SinglePmtBankAccount;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
+                               BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 OPPSinglePmtTools.GetSinglePmtFromPurchHeader(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
       { 9       ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -1033,6 +1051,18 @@
     { 62  ;2   ;Group     ;
                 GroupType=Group }
 
+    { 5157803;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157804;3;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
     { 32  ;3   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
@@ -1377,6 +1407,8 @@
       IsBuyFromCountyVisible@1020 : Boolean;
       IsPayToCountyVisible@1019 : Boolean;
       IsShipToCountyVisible@1017 : Boolean;
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      PmtEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@3();
     BEGIN
@@ -1500,6 +1532,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.10.12   OPplus Modules
+                      - New Menuitem
+      -----------------------------------------------------
+    }
     END.
   }
 }

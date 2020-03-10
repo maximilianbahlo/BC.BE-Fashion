@@ -1,0 +1,350 @@
+﻿OBJECT Page 5157819 OPP Pmt. Import Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,TRE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Import Zeilen;
+               ENU=Pmt. Import Lines];
+    InsertAllowed=No;
+    SourceTable=Table5157809;
+    DataCaptionFields=Pmt. Import Interface Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157823 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157822 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zlg. Import Zeile;
+                                 ENU=&Pmt. Import Line] }
+      { 5157821 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157820;
+                      RunPageView=SORTING(Field1);
+                      RunPageLink=Field1=FIELD(Entry No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Card;
+                      PromotedCategory=Process }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=Erstattung;
+                                 ENU=Refund];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CreditMemo;
+                      OnAction=VAR
+                                 PmtImportLine@5157803 : Record 5157809;
+                                 MyCustomizedRefund@5157802 : Codeunit 5157809;
+                               BEGIN
+                                 PmtImportLine := Rec;
+                                 MyCustomizedRefund.ProcessRefund(PmtImportLine);
+                                 Rec := PmtImportLine;
+                               END;
+                                }
+      { 5157846 ;1   ;ActionGroup;
+                      Name=Treasury;
+                      CaptionML=[DEU=Treasury;
+                                 ENU=Treasury] }
+      { 5157845 ;2   ;Action    ;
+                      Name=Sendback;
+                      CaptionML=[DEU=Zurücksenden;
+                                 ENU=Send back];
+                      ApplicationArea=#All;
+                      Image=Reject;
+                      OnAction=VAR
+                                 TreasuryBankTools@5157802 : Codeunit 5483233;
+                               BEGIN
+                                 TreasuryBankTools.SendBack(Rec);
+                               END;
+                                }
+      { 5157844 ;2   ;Action    ;
+                      Name=MoveEntry;
+                      CaptionML=[DEU=Verschieben;
+                                 ENU=Refund];
+                      ApplicationArea=#All;
+                      Image=SendTo;
+                      OnAction=VAR
+                                 TreasuryBankTools@5157804 : Codeunit 5483233;
+                               BEGIN
+                                 TreasuryBankTools.MoveEntry(Rec);
+                               END;
+                                }
+      { 5157824 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157808 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Navigate;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Posted Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157830;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157829;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157842;2;Field     ;
+                Name=a;
+                ApplicationArea=#All;
+                SourceExpr="Goes to Company" }
+
+    { 5157843;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Comes from Company" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Das Valutadatum der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The value date of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Value Date";
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                ToolTipML=[DEU=Das Buchungsdatum der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The posting date of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält die Kontonr. für die das System in der Zlg. Import Schnittstelle beim Import einen Eintrag gefunden hat. Wenn es sich bei dem importierten Zlg. Beleg um einen Bankauszug Handelt steht hier in der Regel ein Bankkonto. Wenn es sich bei dem importierten Zlg. Beleg um ein Avis handelt steht hier in der Regel ein Transitkonto für die Avisbuchung. Wenn es sich bei dem importierten Zlg. Beleg um ein Avis handelt steht hier in der Regel ein Transitkonto für die Avisbuchung. Ob das Feld beim Importieren in das Buchungsblatt in das Feld Kontonummer oder Gegenkontonummer übertragen wird, wird in der Zlg. Importschnittstelle über das Feld äImport alsô gesteuert. Das Feld kann nicht geändert werden.;
+                           ENU=This field contains the account no. for which the system has found an entry in the Pmt. Import Interface during the import. If the imported payment document is a bank statement, the account specified here is a bank account. If the imported payment document is a payment advice, the account specified here is a transit account for the payment advice posting. In the Pmt. Import Interface, the Import to Account Type field is used to specify if the field is copied into the Account No. or Bal. Account No. field during the import into the journal. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Import in Acc. No.";
+                Editable=FALSE }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Primanota der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=Prima nota of the shown payment import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Prima Nota";
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt das Währungskürzel der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The currency ID of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Currency-ID";
+                Editable=FALSE }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Der Geschäftsvorfall-Code (GVC) der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Nutzen Sie die Einrichtung der GV-Codes um eine Vorkontierung der Zahlung vorzunehmen. Das Feld kann nicht geändert werden.;
+                           ENU=The business case code (BCC) of the shown payment import line. This field cannot be changed. Use the BC Code Setup in order to perform initial account assignment.];
+                ApplicationArea=#All;
+                SourceExpr="Business Case Code";
+                Editable=FALSE }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Der Betrag der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The amount of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Geben Sie hier den Erstattungsbetrag ein, wenn Sie nicht den kompletten Zahlbetrag erstatten wollen. Die Funktionaltität "Zahlung erstatten" muss von Ihrem NAV Partner für die jeweilige Zlg.-Importschnittstelle realisiert werden. Vom Herrsteller wird nur ein Framework geliefert.;
+                           ENU=Enter the refund amount in this field if you do no want to refund the entire payment amount. The "Refund Payment" feature must be implemented by your NAV partner for the respective Pmt. Import Interface. For this, the software provider offers only a framework.];
+                ApplicationArea=#All;
+                SourceExpr="Refund Amount";
+                Visible=FALSE }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Bei Buchungen, die in anderen als der Kontowährung beauftragt wurden und / oder angefallenen Gebühren: Der Originalbetrag der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=For postings commissioned in other currencies than the account currency and/or fees incurred: The original amount of the displayed payment import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Origin Amount";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Bei Buchungen, die in anderen als der Kontowährung beauftragt: Das Kürzel der Ursprungswährung der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Dieses Feld wird nicht von allen Banken gefüllt. Das Feld kann nicht geändert werden.;
+                           ENU=For postings commissioned in other currencies than the account currency: The abbreviation for the original currency of the shown payment import line. This field cannot be changed and is not provided by all bank institutes.];
+                ApplicationArea=#All;
+                SourceExpr="Origin Currency";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Gebühr, die vom Betrag der angezeigten Zahlungsimportzeile abgezogen wurde. Das Feld kann nicht geändert werden. Dieses Feld wird nicht von allen Banken gefüllt. Das Feld kann nicht geändert werden.;
+                           ENU=Fee which is subtracted from the amount of the shown payment import line. This field cannot be changed and is not provided by all bank institutes.];
+                ApplicationArea=#All;
+                SourceExpr=Fees;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Der Auftraggeber der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden.;
+                           ENU=The orderer of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Orderer;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Referenz der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=The reference of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                Editable=FALSE }
+
+    { 5157837;2;Field     ;
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 1";
+                Editable=FALSE }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU=Der Verwendungszweck der angezeigten Zahlungsimportzeile. Das Feld kann nicht geändert werden. Das Feld kann nicht geändert werden.;
+                           ENU=The purpose of the shown pmt. import line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Reason Row 2";
+                Editable=FALSE }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU=Kennung des Ports, über den die angezeigte Zahlungszeile eingelesen wurde. Das Feld kann nicht geändert werden.;
+                           ENU=ID of the port which is used to import the shown payment line. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Interface Code";
+                Editable=FALSE }
+
+    { 5157834;2;Field     ;
+                ToolTipML=[DEU=Bank-Kennung der angezeigten Zahlungsimportzeile in der Importdatei, z.B. Bankleitzahl. Das Feld kann nicht geändert werden. Wichtig: Dieser Wert wird von dem Geldinstitut in der Datei geliefert und darf vom Verständnis her nicht mit Kontierungsangaben verwechselt werden, auf welches die Anwendung bei der Weiterverarbeitung bucht. Letzteres wird in der Tabelle Schnittstelle zugewiesen.;
+                           ENU=Bank ID of the shown payment import line in the import file, e. g. the bank account number. This field cannot be changed. Important: This value is provided in the file by the bank institute and may not be confused with the accounting details which are used for posting during further processing. The later is assigned in the Interface table.];
+                ApplicationArea=#All;
+                SourceExpr="Bank-ID";
+                Editable=FALSE }
+
+    { 5157833;2;Field     ;
+                ToolTipML=[DEU=Bankkonto-Kennung der angezeigten Zahlungsimportzeile in der Importdatei. Das Feld kann nicht geändert werden. Wichtig: Dieser Wert wird von dem Geldinstitut in der Datei geliefert und darf vom Verständnis her nicht mit Kontierungsangaben verwechselt werden, auf welches die Anwendung bei der Weiterverarbeitung bucht. Letzteres wird in der Tabelle Schnittstelle zugewiesen.;
+                           ENU=Bank account ID of the shown payment import line in the import file. This field cannot be changed. Important: This value is provided in the file by the bank institute and may not be confused with the accounting details which are used for posting during further processing. The later is assigned in the Interface table.];
+                ApplicationArea=#All;
+                SourceExpr="Bank Account-ID";
+                Editable=FALSE }
+
+    { 5157832;2;Field     ;
+                ToolTipML=[DEU=Auszugsnummer der angezeigten Zahlungszeile. Das Feld kann nicht geändert werden.;
+                           ENU=Statement number of the showon payment line. This field cannot be changed];
+                ApplicationArea=#All;
+                SourceExpr="Statement No.";
+                Editable=FALSE }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Das Feld wird beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei eine Rücklastschrift in Kombination mit einem Fehlercode angegeben ist.;
+                           ENU=This field is filled during the statement import by the MT940 and CAMT format if the file contains a specified returned direct debit in combination with an error code.];
+                ApplicationArea=#All;
+                SourceExpr="Sepa Error Code";
+                Visible=FALSE }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier wird der SEPA Rückgabegrund bei Rücklastschriften angezeigt, sofern er übergeben wird. Das Feld wird beim Kontoauszugsimport durch das MT940 und das CAMT Format gefüllt, wenn in der Datei eine Rücklastschrift in Kombination mit einem Fehlercode angegeben ist.;
+                           ENU=This field shows the SEPA return reason for returned direct debits, if available. It is filled during the statement import by the MT940 and CAMT format if the file contains a specified returned direct debit in combination with an error code.];
+                ApplicationArea=#All;
+                SourceExpr="Sepa Return Reason";
+                Visible=FALSE }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU="Gibt an, ob die angezeigte Zahlungsimportzeile bereits gebucht wurde. ACHTUNG: das Feld kann von Ihnen geändert werden. Dies kann nützlich sein, wenn bestimmte Importzeilen im System nicht gebucht werden sollen. Durch die Kennung Gebucht = Ja werden Sie beim Übertrag in das Fibu- Buch.-Blatt übersprungen. Buch.-Blatt übersprungen.";
+                           ENU=Indicates if the shown payment import line has already been posted. IMPORTANT: It is possible to change this field. This may be useful if specific import lines shall not be posted in the system. By placing a check mark in the Posted field, the respective import lines will be skipped during the import into the Gen. Journal.];
+                ApplicationArea=#All;
+                SourceExpr=Posted }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Belegnummer, falls die angezeigte Zahlungsimportzeile bereits gebucht wurde. Das Feld kann nicht geändert werden.;
+                           ENU=Document number if the shown import payment line has already been posted. This field cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Posted Document No." }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird bei einer automatischen Kontierung gefüllt. Es zeigt an, wodurch die Kontierung stattgefunden hat.;
+                           ENU=This field is filled during automatic accounting. It indicates what has been based on to perform accounting.];
+                ApplicationArea=#All;
+                SourceExpr="Accounted by";
+                Editable=FALSE }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Wenn die automatische Kontierung durch eine Kontierungsregel ausgeführt wurde, wird diese hier angezeigt.;
+                           ENU=If you use automatic accounting by an accounting rule, the number of the accounting rule will be shown here.];
+                ApplicationArea=#All;
+                SourceExpr="Accounting Rule No.";
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Wenn eine automatische Kontierung stattgefunden hat, wird hier angezeigt, durch welchen Begriff diese stattgefunden hat.;
+                           ENU=If you have performed automatic accounting, this field will show the term which has been used to perform accounting.];
+                ApplicationArea=#All;
+                SourceExpr="Accounting Token" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist aktiviert, wenn es sich um einen Vormerkposten handelt.;
+                           ENU=This field is activated if it is an interim entry.];
+                ApplicationArea=#All;
+                SourceExpr=Interim;
+                Editable=FALSE }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt den Ausgleichsstatus (Offen, Kontiert, Erledigt, Automatisch) an.;
+                           ENU=This field shows the application status (Open, Accounted, Finished, System).];
+                ApplicationArea=#All;
+                SourceExpr="Application Status";
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Der Wert wird vom System eingetragen und kann nicht geändert werden.;
+                           ENU=The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 5157841;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157840;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157839;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

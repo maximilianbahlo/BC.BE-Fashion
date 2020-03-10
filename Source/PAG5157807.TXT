@@ -1,0 +1,1992 @@
+﻿OBJECT Page 5157807 OPP Extended Application
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,TRE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterter Ausgleich;
+               ENU=Extended Application];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5157803;
+    PageType=List;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Anzeigen;
+                                ENU=New,Process,Report,Show];
+    OnOpenPage=BEGIN
+                 IF USERID = '' THEN
+                   CurrUser := Text001
+                 ELSE
+                   CurrUser := USERID;
+
+                 PmtImpSetup.GET;
+                 GLSetup.GET;
+                 SetupOPplus;
+                 RealPercent := 0;
+                 IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+                   IF PmtImpSetup."Start EA editable" THEN BEGIN
+                     IF ISCLEAR(WshShell) THEN
+                       CREATE(WshShell,TRUE,TRUE);
+                     WshShell.SendKeys('^+{K}');
+                   END;
+                 END;
+
+                 // gbedv EXT -------------------------------------------------- BEGIN
+                 ShowAssociation := TRUE;
+                 ShowAccType := TRUE;
+                 EnableCVSettling := TRUE;
+                 // gbedv EXT -------------------------------------------------- END
+
+                 GenJnlBatch.GET(GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name");
+                 IF GenJnlBatch."OPP Pmt.Disc.Date vs. Doc.Date" THEN BEGIN
+                   AppDate := GenJnlLineFirst."Document Date";
+                   GenJnlLineFirst.TESTFIELD("Document Date");
+                 END ELSE BEGIN
+                   AppDate := GenJnlLineFirst."Posting Date";
+                   GenJnlLineFirst.TESTFIELD("Posting Date");
+                 END;
+                 AppCurrCode := GenJnlLineFirst."Currency Code";
+
+                 IF AppCurrCode = '' THEN BEGIN
+                   Currency.INIT;
+                   Currency.Code := '';
+                   Currency.InitRoundingPrecision;
+                 END ELSE
+                   Currency.GET(AppCurrCode);
+                 AmtRndPrec := Currency."Amount Rounding Precision";
+
+                 SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+
+                 CheckDate := GenJnlBatch."OPP Test Pmt. Discount Date";
+                 KeepDifference := GenJnlBatch."OPP Keep Pmt. Disc. Difference";
+
+                 IF NOT IsAccount THEN BEGIN
+                   GenJnlLineFirst."Account Type" := GenJnlLineFirst."Bal. Account Type";
+                   GenJnlLineFirst."Account No." := GenJnlLineFirst."Bal. Account No.";
+                   GenJnlLineFirst.Amount := -GenJnlLineFirst.Amount;
+                   GenJnlLineFirst."Amount (LCY)" := -GenJnlLineFirst."Amount (LCY)";
+                   GenJnlLineFirst."OPP Posting Pmt.  Disc. Amt." := -GenJnlLineFirst."OPP Posting Pmt.  Disc. Amt.";
+                 END;
+
+                 AssocName := '';
+                 AssocNo := '';
+                 SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+                 IF GenJnlLineFirst."Account Type" = GenJnlLineFirst."Account Type"::Customer THEN
+                   CustomerInit
+                 ELSE
+                   IF GenJnlLineFirst."Account Type" = GenJnlLineFirst."Account Type"::Vendor THEN
+                     VendorInit
+                   // gbedv GLOE -------------------------------------------------- BEGIN
+                   ELSE
+                     IF GenJnlLineFirst."OPP Applied Account Type" IN [
+                          GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",
+                          GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+                     THEN
+                       GLInit;
+                   // gbedv GLOE -------------------------------------------------- END
+                 FirstAmount := GenJnlLineFirst.Amount;
+                 BalanceAmount := FirstAmount;
+                 DocNo := GenJnlLineFirst."Document No.";
+                 PostingDate := GenJnlLineFirst."Posting Date";
+                 // gbedv PMT CC -
+                 FirstAmountLCY := GenJnlLineFirst."Amount (LCY)";
+                 BalanceAmountLCY := FirstAmountLCY;
+                 // gbedv PMT CC +
+
+                 AccType := FORMAT(GenJnlLineFirst."Account Type");
+                 AccNo := GenJnlLineFirst."Account No.";
+                 IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Customer THEN BEGIN
+                   Cust.GET(GenJnlLineFirst."OPP Applied Account No.");
+                   AccName := DELCHR (Cust.Name,'<>') + ' ' + Cust."Name 2";
+                 END ELSE
+                   IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Vendor THEN BEGIN
+                     Vend.GET(GenJnlLineFirst."OPP Applied Account No.");
+                     AccName := DELCHR (Vend.Name,'<>') + ' ' + Vend."Name 2";
+                   END ELSE
+                     IF GenJnlLineFirst."OPP Applied Account Type" IN [
+                          GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+                     THEN BEGIN
+                       GLAcc.GET(GenJnlLineFirst."OPP Applied Account No.");
+                       AccName := DELCHR (GLAcc.Name,'<>');
+                       // gbedv PMT CC -
+                       FirstAmountLCY := GenJnlLineFirst."Amount (LCY)";
+                       BalanceAmountLCY := FirstAmount;
+                       // gbedv PMT CC +
+                     END;
+
+                 ShowApplied := FALSE;
+                 ShowNotApplied := FALSE;
+                 Check := FALSE;
+
+                 // gbedv GLOE -------------------------------------------------- BEGIN
+                 // gbedv PMT CC +
+                 IF PmtImpSetup."Calc Gain/Loss on G/L Account" = PmtImpSetup."Calc Gain/Loss on G/L Account"::Standard THEN BEGIN
+                   IF GenJnlLineFirst."OPP Applied Account Type" IN
+                      [GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+                   THEN BEGIN
+                     AppCurrCode := '';
+                     Currency.INIT;
+                     Currency.Code := '';
+                     Currency.InitRoundingPrecision;
+                     FirstAmount := GenJnlLineFirst."Amount (LCY)";
+                     BalanceAmount := FirstAmount;
+                   END;
+                 END;
+                 // gbedv GLOE -------------------------------------------------- END
+
+                 IF GenJnlLineFirst."OPP Applied Account Type" IN
+                    [GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+                 THEN BEGIN
+                   RealPercentVisible := FALSE;
+                   EnableCVSettling := FALSE;
+                 END;
+
+                 CLEAR(PostingAction);
+
+                 SETRANGE("Allow Application");
+                 IF PmtImpSetup."Open Ext. App. with Filter" THEN BEGIN
+                   AppLineDetail.RESET;
+                   AppLineDetail.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+                   AppLineDetail.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+                   AppLineDetail.SETRANGE("Line No.",GenJnlLineFirst."Line No.");
+                   IF AppLineDetail.FINDFIRST THEN BEGIN
+                     ShowNotApplied := TRUE;
+                     SETRANGE("Allow Application",FALSE);
+                   END;
+                 END;
+                 IF FINDFIRST THEN;
+                 //ExtendedSearchExcelVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       UserInput := FALSE;
+                       SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+                       OpenAmt := CalculatedRemAmount;
+
+                       CalcAppAmount := CalculatedApplication;
+                       CalcPmtDiscAmount := CalculatedDiscount;
+                       CalcPmtDiscPercent := CalculatedPercent;
+                       // gbedv PMT CC -
+                       CalcAppAmountLCY := CalculatedApplicationLCY;
+                       // gbedv PMT CC +
+
+                       SearchDocNo := "Document No.";
+                       SearchExtDocNo := "External Document No.";
+                       ColouredLineStyleExpr := 'Standard';
+                       CASE Color OF
+                         PmtImpSetup."Color Local Application":
+                           ColouredLineStyleExpr := 'Favorable';
+                         PmtImpSetup."Color Applied Entry":
+                           ColouredLineStyleExpr := 'Unfavorable';
+                       END;
+                       ColouredLineStyleExpr2 := ColouredLineStyleExpr;
+                       IF "Original Amount" <> "Orig. Remaining Amount" THEN
+                        ColouredLineStyleExpr2 := 'StandardAccent';
+                       IF "Entry Comment" THEN
+                         EntryCommentText := Text019
+                       ELSE
+                         EntryCommentText := Text020;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     EXIT(FALSE);
+                   END;
+
+    OnQueryClosePage=VAR
+                       AppLineDet2@5157809 : Record 5157804;
+                       ExtPmtTolWarning@5157803 : Page 5157829;
+                       AppLine3@5157804 : Record 5157803;
+                       MaxNo@5157805 : Integer;
+                       NoEntryFoundText@5157806 : TextConst 'DEU=Es konnte kein geeigneter Posten gefunden werden. Bitte buchen Sie die Differenz manuell über Skonto aus.;ENU=No valid entry could be found. Please write off the difference as payment discount manually.';
+                       MaxAmt@5157807 : Decimal;
+                       LimitExceededText@5157808 : TextConst 'DEU=Saldo über Skonto ausgleichen ist nur bis max. %1 zulässig.;ENU=Writing off the remainder as payment discount is limited to %1.';
+                     BEGIN
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN
+                         Check := TRUE;
+                       AppLineDet2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+                       AppLineDet2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+                       AppLineDet2.SETRANGE("Line No.",GenJnlLineFirst."Line No.");
+                       IF AppLineDet2.ISEMPTY THEN
+                         Check := FALSE;
+                       IF Check AND (BalanceAmount <> 0) AND (FirstAmount <> 0) AND GenJnlBatch."OPP Test Balance in Appl." THEN BEGIN
+                         Check := FALSE;
+                         ExtAction := PmtImpSetup."Action if Balance in Appl." = PmtImpSetup."Action if Balance in Appl."::Options;
+                         IF GenJnlBatch."OPP Action if Balance in Appl." > GenJnlBatch."OPP Action if Balance in Appl."::" " THEN
+                           ExtAction := GenJnlBatch."OPP Action if Balance in Appl." = GenJnlBatch."OPP Action if Balance in Appl."::Extended;
+                         IF NOT ExtAction OR GenJnlBatch."OPP Suppress Balance Posting" THEN BEGIN
+                           IF NOT CONFIRM(Text012,TRUE,FORMAT(BalanceAmount,0,'<Sign><Integer Thousand><Decimals,3>')) THEN
+                             ERROR(Text013);
+                         END ELSE BEGIN
+                           CLEAR(ExtPmtTolWarning);
+                           ExtPmtTolWarning.SetValues(FirstAmount,ApplicationLine."Posting Applied Amount",GenJnlLineFirst);
+                           ExtPmtTolWarning.RUNMODAL;
+                           PostingAction := ExtPmtTolWarning.GetPostingAction;
+                           PostingAccount := ExtPmtTolWarning.GetPostingAccount;
+                           IF PostingAction = 0 THEN
+                             ERROR(Text013);
+                           IF PostingAction = 3 THEN BEGIN
+                             // Post BalanceAmount as Pmt. Discount
+                             MaxNo := 0;
+                             MaxAmt := 0;
+                             IF ABS(BalanceAmount) > PmtImpSetup."Limit Apply Pmt. Discount" THEN
+                               ERROR(LimitExceededText,FORMAT(PmtImpSetup."Limit Apply Pmt. Discount",0,'<Integer Thousand><Decimals,3>'));
+
+                             AppLine3.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+                             AppLine3.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+                             AppLine3.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+                             AppLine3.SETFILTER("Applies-to Doc. No.",'<>%1','');
+                             IF AppLine3.COUNT = 1 THEN BEGIN
+                               AppLine3.FINDFIRST;
+                               MaxNo := AppLine3."ID Applied-Entry";
+                               MaxAmt := AppLine3."Pmt. Discount Possible";
+                             END ELSE BEGIN
+                               IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Customer THEN
+                                 AppLine3.SETFILTER("Posting Payment Discount",'>0')
+                               ELSE
+                                 AppLine3.SETFILTER("Posting Payment Discount",'<0');
+
+                               // Find best fitting entry
+                               IF AppLine3.FINDSET(FALSE,FALSE) THEN BEGIN
+                                 MaxNo := AppLine3."ID Applied-Entry";
+                                 MaxAmt := AppLine3."Posting Payment Discount";
+                                 REPEAT
+                                   IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Customer THEN BEGIN
+                                     IF AppLine3."Pmt. Discount Possible" > MaxAmt THEN BEGIN
+                                       MaxNo := AppLine3."ID Applied-Entry";
+                                       MaxAmt := AppLine3."Posting Payment Discount";
+                                     END;
+                                   END ELSE BEGIN
+                                     IF AppLine3."Pmt. Discount Possible" < MaxAmt THEN BEGIN
+                                       MaxNo := AppLine3."ID Applied-Entry";
+                                       MaxAmt := AppLine3."Posting Payment Discount";
+                                     END;
+                                   END;
+                                 UNTIL AppLine3.NEXT = 0;
+                               END;
+                             END;
+                             IF MaxNo = 0 THEN
+                               ERROR(NoEntryFoundText);
+                             AppLineDet2.GET(GenJnlLineFirst."Journal Template Name",
+                               GenJnlLineFirst."Journal Batch Name",GenJnlLineFirst."Line No.",MaxNo);
+                             AppLineDet2."Posting Payment Discount" := AppLineDet2."Posting Payment Discount" - BalanceAmount;
+                             AppLineDet2.Amount := AppLineDet2.Amount + BalanceAmount;
+                             // gbedv - PMT CC
+                             IF AppCurrCode = '' THEN
+                               AppLineDet2."Amount (LCY)" := AppLineDet2.Amount
+                             ELSE
+                               AppLineDet2."Amount (LCY)" := ROUND(AppLineDet2.Amount / AppLine3."Appln. Currency Factor");
+                             // gbedv + PMT CC
+                             AppLineDet2.MODIFY;
+                             BalanceAmount := 0;
+                           END;
+                         END;
+                       END;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           xRec := Rec;
+                           SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+                           ApplicationLine.RESET;
+                           ApplicationLine.SETRANGE("Journal Template Name","Journal Template Name");
+                           ApplicationLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                           ApplicationLine.SETRANGE("Journal Line No.","Journal Line No.");
+                           ApplicationLine.CALCSUMS("Posting Applied Amount","Posting Payment Discount");
+                           BalanceAmount := FirstAmount + ApplicationLine."Posting Applied Amount";
+                           // gbdev PMT CC -
+                           ApplicationLine.CALCSUMS("Posting Applied Amt. (LCY)");
+                           BalanceAmountLCY := FirstAmountLCY + ApplicationLine."Posting Applied Amt. (LCY)";
+                           // gbdev PMT CC +
+
+                           IF "Line No." > 0 THEN BEGIN
+                             AccType := FORMAT("Account Type");
+                             AccNo := "Account No.";
+                           END;
+                           IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                             IF Cust."No." <> "Account No." THEN
+                               Cust.GET("Account No.");
+                             AccName := DELCHR(Cust.Name,'<>') + ' ' + Cust."Name 2";
+                           END ELSE
+                             IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                               IF Vend."No." <> "Account No." THEN
+                                 Vend.GET("Account No.");
+                               AccName := DELCHR(Vend.Name,'<>') + ' ' + Vend."Name 2";
+                             END ELSE
+                               IF "Account Type" = "Account Type"::"G/L Account" THEN BEGIN
+                                 IF GLAcc."No." <> "Account No." THEN
+                                   IF GLAcc.GET("Account No.") THEN;
+                                 AccName := DELCHR(GLAcc.Name,'<>');
+                               END;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157850 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157849 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+T;
+                      CaptionML=[DEU=Res&t ausbuchen;
+                                 ENU=Write off remainder];
+                      ApplicationArea=#All;
+                      Enabled=RealPercentVisible;
+                      Image=ApplyEntries;
+                      OnAction=VAR
+                                 TmpPmtDiscount@5157802 : Decimal;
+                                 TmpAppAmt@5157803 : Decimal;
+                               BEGIN
+                                 // Check existing application and show error if necessary
+                                 SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+                                 TestApplication;
+                                 IF "Currency Code" <> AppCurrCode THEN
+                                   TmpPmtDiscount := "Appln. Remaining Amount" - "Posting Applied Amount"
+                                 ELSE
+                                   TmpPmtDiscount := "Orig. Remaining Amount" - "Posting Applied Amount";
+                                 TmpAppAmt := "Posting Applied Amount";
+                                 ApplicationPost(TmpAppAmt,TmpPmtDiscount);
+                               END;
+                                }
+      { 5157848 ;1   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Ausgleich  übernehmen/löschen;
+                                 ENU=Set/Delete Application];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectLineToApply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ApplySetDelete;
+                               END;
+                                }
+      { 5157847 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=Ausgleich für Markierte  setzen;
+                                 ENU=Apply marked only];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ApplyMarkedEntries;
+                               END;
+                                }
+      { 5157846 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F12;
+                      CaptionML=[DEU=Saldo ausgleichen;
+                                 ENU=Balanced Application];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=RealPercentVisible;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+                                 BalanceApplication(BalanceAmount);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157831 ;1   ;Action    ;
+                      ShortCutKey=Shift+F12;
+                      CaptionML=[DEU=Teilzahlung ausgleichen;
+                                 ENU=Apply Partial Payment];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=ContractPayment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ApplyPartialPayment;
+                               END;
+                                }
+      { 5157852 ;1   ;Separator  }
+      { 5157851 ;1   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+F;
+                      CaptionML=[DEU=Posten suchen;
+                                 ENU=Lookup for Entries];
+                      ApplicationArea=#All;
+                      Image=Find;
+                      OnAction=VAR
+                                 CustPageID@5157804 : Integer;
+                                 VendPageID@5157803 : Integer;
+                                 Obj@5157802 : Record 2000000001;
+                                 LicPermission@5157805 : Record 2000000043;
+                               BEGIN
+                                 CustPageID := PAGE::"Customer Ledger Entries";
+                                 VendPageID := PAGE::"Vendor Ledger Entries";
+                                 Obj.SETRANGE(Type,Obj.Type::Page);
+                                 Obj.SETRANGE(ID,5157874);
+                                 IF Obj.FINDFIRST THEN
+                                   IF LicPermission.GET(LicPermission."Object Type"::Page,Obj.ID) THEN
+                                     IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN BEGIN
+                                       CustPageID := 5157874;
+                                       VendPageID := 5157876;
+                                     END;
+                                 IF GenJnlLineFirst."OPP Applied Account Type" = GenJnlLineFirst."OPP Applied Account Type"::Customer THEN
+                                   PAGE.RUNMODAL(CustPageID)
+                                 ELSE
+                                   PAGE.RUNMODAL(VendPageID);
+                               END;
+                                }
+      { 5157854 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F3;
+                      CaptionML=[DEU=Zlg. Importzeile zeigen;
+                                 ENU=Show Pmt. Import Line];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157820;
+                      RunPageView=SORTING(Field1);
+                      RunPageLink=Field1=FIELD(Bank Document No.);
+                      Image=BankAccountStatement }
+      { 5157853 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Postenbemerkungen;
+                                 ENU=Ledger Entry Comments];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // gbedv VAL ------------------------------------------------- BEGIN
+                                 EntryComment;
+                                 // gbedv VAL ------------------------------------------------- END
+                               END;
+                                }
+      { 5157857 ;1   ;Separator  }
+      { 5157856 ;1   ;Action    ;
+                      CaptionML=[DEU=Ausgeglichene Buchungen;
+                                 ENU=Applied Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustLedgEntry2@5157803 : Record 21;
+                                 VendLedgEntry2@5157804 : Record 25;
+                                 GLEntry2@5157805 : Record 17;
+                               BEGIN
+                                 IF "ID Applied-Entry" <> 0 THEN BEGIN
+                                   IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                     CustLedgEntry2.GET("ID Applied-Entry");
+                                     CustLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+                                     PAGE.RUNMODAL(PAGE::"Applied Customer Entries",CustLedgEntry2);
+                                   END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                     VendLedgEntry2.GET("ID Applied-Entry");
+                                     VendLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+                                     PAGE.RUNMODAL(PAGE::"Applied Vendor Entries",VendLedgEntry2);
+                                   END ELSE IF ("Account Type" = "Account Type"::"G/L Account") AND OPPLicInfo.IsGLOE
+                                   THEN BEGIN
+                                     GLEntry2.GET("ID Applied-Entry");
+                                     GLEntry2.SETRANGE("Entry No.","ID Applied-Entry");
+                                     PAGE.RUNMODAL(PAGE::Page5157854,GLEntry2);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 5157855 ;1   ;Separator  }
+      { 5157810 ;1   ;Action    ;
+                      CaptionML=[DEU=Gesamten Ausgleich löschen;
+                                 ENU=Delete whole Application];
+                      ApplicationArea=#All;
+                      Image=UnApply;
+                      OnAction=VAR
+                                 AppLine3@5157802 : Record 5157803;
+                                 AppLineDetail2@5157803 : Record 5157804;
+                               BEGIN
+                                 IF CONFIRM(Text011,FALSE) THEN BEGIN
+                                   AppLine3.RESET;
+                                   AppLine3.SETRANGE("Journal Template Name","Journal Template Name");
+                                   AppLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   AppLine3.SETRANGE("Allow Application",FALSE);
+                                   IF AppLine3.FINDSET(TRUE,FALSE) THEN
+                                     REPEAT
+                                       AppLine3."Posting Applied Amount" := 0;
+                                       // gbedv PMT CC -
+                                       AppLine3."Posting Applied Amt. (LCY)" := 0;
+                                       // gbedv PMT CC +
+                                       AppLine3."Posting Payment Discount" := 0;
+                                       AppLine3."Payment Discount %" := AppLine3."Pmt. Disc. % Original";
+                                       AppLine3."Applies-to Doc. Type" := 0;
+                                       AppLine3."Applies-to Doc. No." := '';
+                                       AppLine3."Allow Application" := TRUE;
+                                       AppLine3.Color := 0;
+                                       AppLine3.MODIFY;
+                                       IF AppLineDetail2.GET(
+                                          GenJnlLineFirst."Journal Template Name",
+                                          GenJnlLineFirst."Journal Batch Name",
+                                          GenJnlLineFirst."Line No.",
+                                          AppLine3."ID Applied-Entry")
+                                       THEN
+                                         AppLineDetail2.DELETE;
+                                     UNTIL AppLine3.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 5157814 ;1   ;Action    ;
+                      CaptionML=[DEU=Skt. Datum berücksichtigen;
+                                 ENU=Use Pmt. Disc. Date];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=RealPercentVisible;
+                      Image=CalculateInvoiceDiscount;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CheckDate := NOT CheckDate;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157802 ;1   ;Action    ;
+                      CaptionML=[DEU=Skt. Differenzen bilden;
+                                 ENU=Build Pmt. Differences];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=RealPercentVisible;
+                      Image=CalculateDiscount;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 KeepDifference := NOT KeepDifference;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157805 ;1   ;Action    ;
+                      CaptionML=[DEU=Nur offene Posten;
+                                 ENU=Only open Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=List;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowNotApplied := FALSE;
+                                 ShowApplied := NOT ShowApplied;
+                                 IF ShowApplied THEN
+                                   SETRANGE("Allow Application",TRUE)
+                                 ELSE
+                                   SETRANGE("Allow Application");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157811 ;1   ;Action    ;
+                      CaptionML=[DEU=Nur ausgeglichene Posten;
+                                 ENU=Only applied Entries];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=List;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowApplied := FALSE;
+                                 ShowNotApplied := NOT ShowNotApplied;
+                                 IF ShowNotApplied THEN
+                                   SETRANGE("Allow Application",FALSE)
+                                 ELSE
+                                   SETRANGE("Allow Application");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157813 ;1   ;Action    ;
+                      CaptionML=[DEU=Verband;
+                                 ENU=Association];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=EnableAssociation;
+                      Image=BusinessRelation;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowAssociation := NOT ShowAssociation;
+                                 IF ShowAssociation THEN BEGIN
+                                   SETRANGE("Account Type");
+                                   SETRANGE("Account No.");
+                                 END ELSE BEGIN
+                                   SETRANGE("Account Type",GenJnlLineFirst."Account Type");
+                                   SETRANGE("Account No.",GenJnlLineFirst."Account No.");
+                                 END;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157807 ;1   ;Action    ;
+                      CaptionML=[DEU=Kontoart;
+                                 ENU=Account Type];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=EnableCVSEttling;
+                      Image=List;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowAccType := NOT ShowAccType;
+                                 IF ShowAccType THEN
+                                   SETRANGE("Account Type")
+                                 ELSE
+                                   SETRANGE("Account Type",GenJnlLineFirst."Account Type");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157860 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157859 ;1   ;Action    ;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PrintApplication@5157802 : Report 5157802;
+                               BEGIN
+                                 CLEAR(PrintApplication);
+                                 PrintApplication.Set_Account(AccNo,AssocNo,AccName,AssocName);
+                                 PrintApplication.SETTABLEVIEW(Rec);
+                                 PrintApplication.RUNMODAL;
+                               END;
+                                }
+      { 5157858 ;1   ;Action    ;
+                      CaptionML=[DEU=Na&vigate;
+                                 ENU=Na&vigate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 CLEAR(Navigate);
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 5157832 ;1   ;Action    ;
+                      Name=ExtendedSearch;
+                      ShortCutKey=Ctrl+Alt+F;
+                      CaptionML=[DEU=Suche und Ausgleich;
+                                 ENU=Search and Apply];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Find;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExtendedSearch;
+                               END;
+                                }
+      { 5157908 ;1   ;Action    ;
+                      Name=Treasury Open Entries;
+                      CaptionML=[DEU=Treasury Offene Posten;
+                                 ENU=Treasury Open Entries];
+                      ApplicationArea=#All;
+                      Image=BankAccountLedger;
+                      OnAction=VAR
+                                 TreasuryAppTools@5157802 : Codeunit 5483235;
+                               BEGIN
+                                 TreasuryAppTools.TreasuryOpenEntries(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157836 ;1   ;Action    ;
+                      Name=ExtendedSearchExcel;
+                      ShortCutKey=Ctrl+Alt+E;
+                      CaptionML=[DEU=Suche und Ausgleich mit Excel;
+                                 ENU=Search and Apply with Excel];
+                      ApplicationArea=#All;
+                      PromotedIsBig=Yes;
+                      Image=Find;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                   ExtendedSearchExcel;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157861;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options];
+                GroupType=Group }
+
+    { 5157826;2;Field     ;
+                Name=RealPercent;
+                CaptionML=[DEU=Skonto %;
+                           ENU=Pmt. Discount %];
+                ApplicationArea=#All;
+                SourceExpr=RealPercent;
+                MinValue=-1;
+                MaxValue=100;
+                Importance=Promoted;
+                Enabled=RealPercentVisible;
+                OnValidate=BEGIN
+                             Validate_RealPercent;
+                           END;
+                            }
+
+    { 5157822;2;Field     ;
+                CaptionML=[DEU=Skonto Datum berücksichtigen;
+                           ENU=Use Payment Discount Date];
+                ApplicationArea=#All;
+                SourceExpr=CheckDate;
+                Importance=Promoted;
+                Editable=RealPercentVisible;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157823;2;Field     ;
+                CaptionML=[DEU=Skonto Differenz bilden;
+                           ENU=Keep Pmt. Disc. difference];
+                ApplicationArea=#All;
+                SourceExpr=KeepDifference;
+                Importance=Promoted;
+                Editable=RealPercentVisible;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157815;2;Field     ;
+                CaptionML=[DEU=Nur offene Posten zeigen;
+                           ENU=Show only open Entries];
+                ApplicationArea=#All;
+                SourceExpr=ShowApplied;
+                OnValidate=BEGIN
+                             IF ShowApplied THEN BEGIN
+                               ShowNotApplied := FALSE;
+                               SETRANGE("Allow Application",TRUE);
+                             END ELSE
+                               SETRANGE("Allow Application");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157821;2;Field     ;
+                CaptionML=[DEU=Nur ausgeglichene Posten zeigen;
+                           ENU=Show only applied Entries];
+                ApplicationArea=#All;
+                SourceExpr=ShowNotApplied;
+                OnValidate=BEGIN
+                             IF ShowNotApplied THEN BEGIN
+                               ShowApplied := FALSE;
+                               SETRANGE("Allow Application",FALSE);
+                             END ELSE
+                               SETRANGE("Allow Application");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157824;2;Field     ;
+                CaptionML=[DEU=Verband;
+                           ENU=Association];
+                ApplicationArea=#All;
+                SourceExpr=ShowAssociation;
+                Enabled=EnableAssociation;
+                OnValidate=BEGIN
+                             IF ShowAssociation THEN BEGIN
+                               SETRANGE("Account Type");
+                               SETRANGE("Account No.");
+                             END ELSE BEGIN
+                               SETRANGE("Account Type",GenJnlLineFirst."Account Type");
+                               SETRANGE("Account No.",GenJnlLineFirst."Account No.");
+                             END;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157825;2;Field     ;
+                CaptionML=[DEU=Kontoart;
+                           ENU=Account Type];
+                ApplicationArea=#All;
+                SourceExpr=ShowAccType;
+                Editable=EnableCVSettling;
+                OnValidate=BEGIN
+                             IF ShowAccType THEN
+                               SETRANGE("Account Type")
+                             ELSE
+                               SETRANGE("Account Type",GenJnlLineFirst."Account Type");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157806;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157808;2;Field     ;
+                CaptionML=[DEU=Konto;
+                           ENU=Account];
+                ApplicationArea=#All;
+                SourceExpr=AccType + ' ' + AccNo;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=AccName;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157863;2;Field     ;
+                CaptionML=[DEU=Verbandsnr.;
+                           ENU=Association No.];
+                ApplicationArea=#All;
+                SourceExpr=AssocNo;
+                Importance=Promoted;
+                Enabled=EnableAssociation;
+                Editable=FALSE }
+
+    { 5157862;2;Field     ;
+                CaptionML=[DEU=Name Verband;
+                           ENU=Association Name];
+                ApplicationArea=#All;
+                SourceExpr=AssocName;
+                Importance=Promoted;
+                Enabled=EnableAssociation;
+                Editable=FALSE }
+
+    { 5157864;1;Group     ;
+                Name=Tabelle;
+                GroupType=Repeater }
+
+    { 5157869;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Kontoart des temporären Ausgleichsposten angezeigt. Das Feld wird automatisch aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Visible=EnableCVSettling;
+                Enabled=EnableCVSettling;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157868;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Kontonr. des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157867;2;Field     ;
+                CaptionML=[DEU=Verbandsschlüssel;
+                           ENU=Association Sort Code];
+                ToolTipML=DEU=In diesem Feld wird der Verbandsschlüssel des temporären Ausgleichspostens angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Association Sort Code";
+                Visible=EnableAssociation;
+                Enabled=EnableAssociation;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157866;2;Field     ;
+                ToolTipML=DEU=Wenn Sie dieses Buch.-Blatt zum Buchen einer Rechnung verwenden, enthält dieses Feld den Nettobetrag der Zeile (ohne MwSt.). Sie können entweder dieses Feld oder die Felder Kontonr. und Gegenkontonr. ausfüllen. Das Programm setzt dann den Betrag automatisch ein. Das Feld wird für Debitoren- und Kreditorenstatistiken benötigt. Es hat jedoch keine Bedeutung für Buchungsvorgänge. Wird auf den Nettobetrag ein Skonto gewährt, wird für die Kalkulation der in diesem Feld eingegebene Betrag verwendet. Wenn bei der Fibu-Einrichtung die Option Skonto v. Nettobetrag ausgewählt wurde, müssen Sie die Beträge im Feld Verkauf/Einkauf (MW) manuell eingeben.;
+                ApplicationArea=#All;
+                SourceExpr="Sell-to/Buy-from No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157865;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Belegart des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Document Type";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157833;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Belegnr. des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern. der Posten mit der Belegnummer gesucht wird. Wird er gefunden, so wird auch direkt der Ausgleich für diesen Posten vorgenommen.;
+                ApplicationArea=#All;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157834;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die externe Belegnummer des temporären Ausgleichspostens angezeigt. Der Feldinhalt wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern. Wird er gefunden, so wird auch direkt der Ausgleich für diesen Posten vorgenommen.;
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157877;2;Field     ;
+                CaptionML=[DEU=Belegnr. Suche;
+                           ENU=Document No. Search];
+                ApplicationArea=#All;
+                SourceExpr=SearchDocNo;
+                Visible=FALSE;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             Validate_DocumentNo;
+                           END;
+                            }
+
+    { 5157876;2;Field     ;
+                CaptionML=[DEU=Externe Belegnummer Suche;
+                           ENU=External Document No. Search];
+                ApplicationArea=#All;
+                SourceExpr=SearchExtDocNo;
+                Visible=FALSE;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             Validate_ExternalDocumentNo;
+                           END;
+                            }
+
+    { 5157875;2;Field     ;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                ToolTipML=DEU=In diesem Feld wird das Buchungsdatum des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157874;2;Field     ;
+                CaptionML=[DEU=Belegdatum;
+                           ENU=Document Date];
+                ToolTipML=DEU=In diesem Feld wird das Belegdatum des temporären Ausgleichspostens angezeigt. Der Feldinhalt wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157873;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird das Fälligkeitsdatum des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld hier nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Due Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157872;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 1 eingetragen werden. aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157871;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 2 eingetragen werden. aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157870;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird das Skontodatum des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld hier nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157905;2;Field     ;
+                CaptionML=[DEU=Betrag in Originalwährung;
+                           ENU=Original Amount];
+                ToolTipML=DEU=In diesem Feld wird der Ursprungsbetrag des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Original Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157830;2;Field     ;
+                ToolTipML=DEU=Ist in der OPplus Einrichtung das Feld ∙Kursdifferenzen auf Sachkonten∙ nicht auf Standard sondern Ja oder Nein eingestellt, so wird beim Sachpostenausgleich in Fremdwährung in diesem Feld der Urspr. Fremdwährungsbetrag angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Original Amount (FCY)";
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157906;2;Field     ;
+                Lookup=No;
+                AssistEdit=No;
+                ToolTipML=DEU=In diesem Feld wird der Währungscode des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157828;2;Field     ;
+                ToolTipML=DEU=Hier wird der urspr. Währungscode des Ursprungsposten angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Currency Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157827;2;Field     ;
+                ToolTipML=DEU=Hier wird der ursprüngliche Währungsfaktor des auszugleichenden Postens angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="Original Currency Factor";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Hier können Sie sich den Währungsfaktor des auszugleichenden Postens aus dem erw. Zahlungseingangsbuchblatt anzeigen lassen.;
+                ApplicationArea=#All;
+                SourceExpr="Appln. Currency Factor";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157885;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Beschreibung des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157884;2;Field     ;
+                ToolTipML=DEU=In diesem Feld haben Sie die Möglichkeit einen individuellen Zahlungstext je Posten einzutragen (z.B. wie mit Herrn Müller besprochen). je Posten einzutragen (z.B. wie mit Herrn Müller besprochen).;
+                ApplicationArea=#All;
+                SourceExpr="Payment Text";
+                Visible=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157883;2;Field     ;
+                CaptionML=[DEU=Urspr. Restbetrag;
+                           ENU=Original Remaining Amount];
+                ToolTipML=DEU=In diesem Feld wird der UrsprungsRestbetrag des temporären Ausgleichsposten angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Remaining Amount";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr2 }
+
+    { 5157882;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird der Ausgleichs-Restbetrag des temporären Ausgleichspostens angezeigt. Das Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten übertragen. Sie können dieses Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Appln. Remaining Amount";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr2 }
+
+    { 5157881;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird angezeigt wie viel Skonto in Mandantenwährung gewährt wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Given (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157880;2;Field     ;
+                CaptionML=[DEU=Skonto;
+                           ENU=Pmt. Discount];
+                ApplicationArea=#All;
+                SourceExpr=CalcPmtDiscAmount;
+                Enabled=RealPercentVisible;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             TestApplication;
+                             IF NOT ("Document Type" IN
+                                ["Document Type"::" ","Document Type"::Invoice,"Document Type"::"Credit Memo"])
+                             THEN
+                               ERROR(Text000,"Document Type");
+                             IF ABS(CalcPmtDiscAmount) > ABS("Appln. Remaining Amount") THEN
+                               ERROR(Text009,FIELDCAPTION("Appln. Remaining Amount"));
+                             Validate_CalcPmtDiscAmount;
+                           END;
+                            }
+
+    { 5157879;2;Field     ;
+                Name=PDPercent;
+                CaptionML=[DEU=%;
+                           ENU=%];
+                ApplicationArea=#All;
+                DecimalPlaces=0:5;
+                SourceExpr=CalcPmtDiscPercent;
+                MinValue=0;
+                MaxValue=100;
+                Enabled=RealPercentVisible;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             TestApplication;
+                             IF NOT ("Document Type" IN ["Document Type"::" ","Document Type"::Invoice,"Document Type"::"Credit Memo"]) THEN
+                               ERROR(Text000,"Document Type");
+                             Validate_CalcPmtDiscPercent;
+                           END;
+                            }
+
+    { 5157878;2;Field     ;
+                Name=PmtAmt;
+                CaptionML=[DEU=Zahlung;
+                           ENU=Payment];
+                ApplicationArea=#All;
+                SourceExpr=CalcAppAmount;
+                StyleExpr=ColouredLineStyleExpr;
+                OnValidate=BEGIN
+                             TestApplication;
+                             Validate_CalcAppAmount;
+                           END;
+
+                OnLookup=BEGIN
+                           ApplySetDelete;
+                         END;
+                          }
+
+    { 5157829;2;Field     ;
+                Name=PmtAmtLCY;
+                CaptionML=[DEU=Zahlung (MW);
+                           ENU=Payment (LCY)];
+                ApplicationArea=#All;
+                SourceExpr=CalcAppAmountLCY;
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr;
+                OnLookup=BEGIN
+                           ApplySetDelete;
+                         END;
+                          }
+
+    { 5157888;2;Field     ;
+                Name=PmtDiscAllowed;
+                ToolTipML=DEU=In diesem Feld wird angezeigt ob nach den im Posten gespeicherten Skontodaten noch ein Skontoabzug zulässig wäre. Das Feld wird von der Anwendung automatisch gefüllt. Sie können das Feld nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount Allowed";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157887;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird angezeigt ob der temporäre Ausgleichsposten einen Sperrvermerk hat. Dieses Feld wird von der Anwendung aus den Debitoren- bzw. Kreditorenposten gefüllt. Sie können das Feld hier nicht ändern.;
+                ApplicationArea=#All;
+                SourceExpr="On Hold";
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157886;2;Field     ;
+                Name=OpenAmt;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ApplicationArea=#All;
+                SourceExpr=OpenAmt;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr2 }
+
+    { 5157889;2;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Mahnstufe des urspr. Postens angezeigt. Das Feld kann nicht verändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Reminder Level";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr }
+
+    { 5157820;2;Field     ;
+                CaptionML=[DEU=Postenbemerkung;
+                           ENU=Entry Comment];
+                ApplicationArea=#All;
+                SourceExpr=EntryCommentText;
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr;
+                OnLookup=BEGIN
+                           // gbedv VAL ------------------------------------------------- BEGIN
+                           EntryComment;
+                           // gbedv VAL ------------------------------------------------- END
+                         END;
+                          }
+
+    { 5157812;1;Group      }
+
+    { 5157890;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157819;3;Group     ;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.] }
+
+    { 5157818;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(DocNo);
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157817;3;Group     ;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date] }
+
+    { 5157816;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(PostingDate);
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157894;3;Group     ;
+                CaptionML=[DEU=Währung;
+                           ENU=Currency] }
+
+    { 5157891;4;Field     ;
+                Lookup=No;
+                ApplicationArea=#All;
+                SourceExpr=Currency.Code;
+                TableRelation=Currency;
+                Editable=FALSE }
+
+    { 5157893;3;Group     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount] }
+
+    { 5157892;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(FirstAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157895;3;Group     ;
+                CaptionML=[DEU=Ausgleich;
+                           ENU=Application] }
+
+    { 5157896;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(ApplicationLine."Posting Applied Amount",0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157900;3;Group     ;
+                CaptionML=[DEU=Skonto;
+                           ENU=Pmt. Discount] }
+
+    { 5157899;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(ApplicationLine."Posting Payment Discount",0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157898;3;Group     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 5157897;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(BalanceAmount,0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                AutoFormatExpr=Currency.Code;
+                Importance=Promoted;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157904;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157903;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Entry No.);
+                SubPageLink=Entry No.=FIELD(Bank Document No.);
+                PagePartID=Page5157806;
+                PartType=Page }
+
+    { 5157902;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157901;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5157835;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Field1,Field2,Field9,Field3)
+                            WHERE(Field1=CONST(0));
+                SubPageLink=Field2=FIELD(Account No.),
+                            Field9=FIELD(ID Applied-Entry);
+                PagePartID=Page5157881;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlLineFirst@5157878 : Record 81;
+      GenJnlTemplate@5157877 : Record 80;
+      GenJnlBatch@5157876 : Record 232;
+      ApplicationLine@5157875 : Record 5157803;
+      AppLine2@5157874 : Record 5157803;
+      AppLineDetail@5157873 : Record 5157804;
+      Cust@5157872 : Record 18;
+      Vend@5157871 : Record 23;
+      GLAcc@5157870 : Record 15;
+      Currency@5157869 : Record 4;
+      CurrExchRate@5157868 : Record 330;
+      PmtImpSetup@5157867 : Record 5157802;
+      GLSetup@5157866 : Record 98;
+      Association@5157865 : Record 5157814;
+      OPPLicInfo@5157864 : Codeunit 5158000;
+      AmtRndPrec@5157863 : Decimal;
+      FirstAmount@5157862 : Decimal;
+      BalanceAmount@5157861 : Decimal;
+      RealPercent@5157860 : Decimal;
+      OpenAmt@5157859 : Decimal;
+      CalcAppAmount@5157858 : Decimal;
+      CalcPmtDiscAmount@5157857 : Decimal;
+      CalcPmtDiscPercent@5157856 : Decimal;
+      CurrUser@5157855 : Code[50];
+      AccNo@5157854 : Code[30];
+      AssocNo@5157853 : Code[30];
+      AppCurrCode@5157852 : Code[10];
+      DocNo@5157851 : Code[30];
+      SearchDocNo@5157850 : Code[50];
+      SearchExtDocNo@5157849 : Code[50];
+      AccName@5157848 : Text;
+      AssocName@5157847 : Text;
+      Seeked@5157846 : Text[50];
+      AccType@5157845 : Text[30];
+      PostingDate@5157844 : Date;
+      AppDate@5157843 : Date;
+      CheckDate@5157842 : Boolean;
+      KeepDifference@5157841 : Boolean;
+      ShowAssociation@5157840 : Boolean;
+      ShowAccType@5157839 : Boolean;
+      OK@5157838 : Boolean;
+      UserInput@5157837 : Boolean;
+      ShowApplied@5157836 : Boolean;
+      ShowNotApplied@5157835 : Boolean;
+      IsAccount@5157834 : Boolean;
+      Check@5157833 : Boolean;
+      Text000@5157810 : TextConst 'DEU=Skonto kann nicht bei Belegart %1 gebucht werden.;ENU=Applied Document Type must not be %1.';
+      Text001@5157803 : TextConst 'DEU=LOCAL;ENU=LOCAL';
+      Text009@5157882 : TextConst 'DEU=Skontobetrag darf nicht größer sein als %1.;ENU=Pmt. Disc. Amount must not be larger than %1.';
+      Text011@5157881 : TextConst 'DEU=Wollen Sie den gesamten Ausgleich löschen?;ENU=Do you want to delete the whole application?';
+      Text012@5157880 : TextConst 'DEU=Der Ausgleichssaldo beträgt %1. Ausgleich dennoch verlassen?;ENU=The Balance of Application is %1. Close Application anyhow?';
+      Text013@5157879 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
+      EnableAssociation@5157832 : Boolean INDATASET;
+      EnableCVSettling@5157831 : Boolean INDATASET;
+      RealPercentVisible@5157830 : Boolean INDATASET;
+      PmtImpSetupRead@5157829 : Boolean;
+      OPplusExtEnabled@5157828 : Boolean INDATASET;
+      OPplusVALEnabled@5157827 : Boolean INDATASET;
+      OPplusGLOEEnabled@5157826 : Boolean INDATASET;
+      OPplusPMTEnabled@5157825 : Boolean;
+      FirstAmountLCY@5157824 : Decimal;
+      BalanceAmountLCY@5157823 : Decimal;
+      CalcAppAmountLCY@5157821 : Decimal;
+      Text018@5157818 : TextConst 'DEU=Das Modul OP-geführte Sachkonten ist nicht lizensiert.;ENU=The module Gen. Ledger Open Entries has not been licensed.';
+      Text017@5157819 : TextConst 'DEU=Das Modul OPplus Zahlungsexport ist nicht lizenziert.;ENU=The module OPplus Payment Export has not been licensed.';
+      EntryCommentText@5157820 : Text[30] INDATASET;
+      Text019@5157806 : TextConst 'DEU=Ja;ENU=Yes';
+      Text020@5157822 : TextConst 'DEU=Nein;ENU=No';
+      WshShell@5157817 : Automation "{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B} 1.0:{72C24DD5-D70A-438B-8A42-98424B88AFB8}:'Windows Script Host Object Model'.WshShell";
+      PostingAction@5157816 : Integer;
+      PostingAccount@5157815 : Code[20];
+      ExtAction@5157814 : Boolean;
+      ColouredLineStyleExpr@5157813 : Text[30] INDATASET;
+      ColouredLineStyleExpr2@5157812 : Text[30] INDATASET;
+      OPPTriggerMgt@5157811 : Codeunit 5158001;
+
+    PROCEDURE SetLine@5157825(GenJnlLine2@5157802 : Record 81;_IsAccount@5157803 : Boolean);
+    BEGIN
+      GenJnlLineFirst := GenJnlLine2;
+      GenJnlTemplate.GET(GenJnlLineFirst."Journal Template Name");
+      IsAccount := _IsAccount;
+
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      IF GenJnlLineFirst."OPP Applied Account Type" IN
+         [GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+      THEN BEGIN
+        RealPercentVisible := FALSE;
+        EnableCVSettling := FALSE;
+        AppCurrCode := '';
+        Currency.INIT;
+        Currency.Code := '';
+        Currency.InitRoundingPrecision;
+        FirstAmount := GenJnlLineFirst."Amount (LCY)";
+        BalanceAmount := FirstAmount;
+      END ELSE BEGIN
+        RealPercentVisible := TRUE;
+      END;
+      // gbedv GLOE -------------------------------------------------- END
+      // gbedv PMT --------------------------------------------------- BEGIN
+      CurrPage.EDITABLE(NOT GenJnlLineFirst."OPP Payment in Process");
+      // gbedv PMT --------------------------------------------------- END
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE GetRest@5157823() BalanceAmt@5157807 : Decimal;
+    BEGIN
+      BalanceAmt := BalanceAmount;
+    END;
+
+    PROCEDURE GetRestLCY@5157807() BalanceAmtLCY@5157807 : Decimal;
+    BEGIN
+      // gbedv PMT CC -
+      BalanceAmtLCY := BalanceAmountLCY;
+      // gbedv PMT CC +
+    END;
+
+    PROCEDURE GetGainLoss@5157803() GainLoss : Decimal;
+    VAR
+      AppLineDetail2@5157802 : Record 5157804;
+    BEGIN
+      // gbedv PMT CC -
+      AppLineDetail2.RESET;
+      AppLineDetail2.SETRANGE("Journal Template Name","Journal Template Name");
+      AppLineDetail2.SETRANGE("Journal Batch Name","Journal Batch Name");
+      AppLineDetail2.SETRANGE("Line No.","Journal Line No.");
+      AppLineDetail2.SETFILTER("Amount (LCY)",'<>0');
+      GainLoss := 0;
+      IF AppLineDetail2.FINDFIRST THEN
+        REPEAT
+          IF AppLineDetail2."Remaining Amount (LCY)" <> -AppLineDetail2."Amount (LCY)" THEN
+            IF AppLineDetail2."Original Currency Factor" <> 0 THEN
+              GainLoss += ROUND(-AppLineDetail2.Amount / AppLineDetail2."Original Currency Factor") + AppLineDetail2."Amount (LCY)";
+        UNTIL AppLineDetail2.NEXT = 0;
+      // gbedv PMT CC +
+    END;
+
+    LOCAL PROCEDURE CustomerInit@5157826();
+    BEGIN
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      DelAppLine;
+      Cust.RESET;
+      Cust.GET(GenJnlLineFirst."Account No.");
+      AccName := DELCHR(Cust.Name,'<>') + ' ' + Cust."Name 2";
+      AccNo := Cust."No.";
+
+      CustGetLedgEntries;
+
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF NOT OPplusExtEnabled THEN BEGIN
+        EnableAssociation := FALSE;
+        EnableCVSettling := FALSE;
+        ShowAccType := FALSE;
+        ShowAssociation := FALSE;
+      END ELSE BEGIN
+        EnableAssociation := Cust."OPP Association No." <> '';
+        ShowAssociation := Cust."OPP Association No." <> '';
+        IF Cust."OPP Association No." <> '' THEN
+          IF Association.GET(Association.Type::Customer,Cust."OPP Association No.") THEN BEGIN
+            AssocName := DELCHR(Association.Name,'<>') + ' ' + Association."Name 2";
+            AssocNo := Association."No.";
+          END;
+        CustGetCVSettling(EnableCVSettling);
+        ShowAccType := EnableCVSettling;
+      END;
+      // gbedv EXT -------------------------------------------------- END
+
+      COMMIT;
+
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.");
+      FILTERGROUP(2);
+      SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+      FILTERGROUP(0);
+      SETRANGE("Account No.");
+      SETRANGE("Allow Application");
+    END;
+
+    LOCAL PROCEDURE VendorInit@5157827();
+    BEGIN
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      DelAppLine;
+      Vend.RESET;
+      Vend.GET(GenJnlLineFirst."Account No.");
+      AccName := DELCHR(Vend.Name,'<>') + ' ' + Vend."Name 2";
+      AccNo := Vend."No.";
+
+      VendGetLedgEntries;
+
+      // gbedv EXT -------------------------------------------------- BEGIN
+      IF NOT OPplusExtEnabled THEN BEGIN
+        EnableAssociation := FALSE;
+        EnableCVSettling := FALSE;
+        ShowAccType := FALSE;
+        ShowAssociation := FALSE;
+      END ELSE BEGIN
+        EnableAssociation := Vend."OPP Association No." <> '';
+        ShowAssociation := Vend."OPP Association No." <> '';
+        IF Vend."OPP Association No." <> '' THEN
+          IF Association.GET(Association.Type::Vendor,Vend."OPP Association No.") THEN BEGIN
+            AssocName := DELCHR(Association.Name,'<>') + ' ' + Association."Name 2";
+            AssocNo := Association."No.";
+          END;
+        VendGetCVSettling(EnableCVSettling);
+        ShowAccType := EnableCVSettling;
+      END;
+      // gbedv EXT -------------------------------------------------- END
+
+      COMMIT;
+
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.");
+      FILTERGROUP(2);
+      SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+      FILTERGROUP(0);
+      SETRANGE("Account No.");
+      SETRANGE("Allow Application");
+      IF FINDFIRST THEN;
+    END;
+
+    LOCAL PROCEDURE GLInit@5157822();
+    BEGIN
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      IF NOT OPplusGLOEEnabled THEN
+        ERROR(Text018);
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      DelAppLine;
+      GLAcc.RESET;
+      GLAcc.GET(GenJnlLineFirst."OPP Applied Account No.");
+      AccName := DELCHR(GLAcc.Name,'<>');
+      AccNo := GLAcc."No.";
+
+      ShowAssociation := FALSE;
+      ShowAccType := FALSE;
+
+      GLAccGetLedgEntries;
+
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.");
+      FILTERGROUP(2);
+      SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+      FILTERGROUP(0);
+      SETRANGE("Account No.");
+      SETRANGE("Allow Application");
+      IF FINDFIRST THEN;
+      // gbedv GLOE -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE PIPInit@5157802();
+    BEGIN
+      // gbedv PMT --------------------------------------------------- BEGIN
+      IF NOT OPplusPMTEnabled THEN
+        ERROR(Text017);
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      DelAppLine;
+      GLAcc.RESET;
+      GLAcc.GET(GenJnlLineFirst."OPP Applied Account No.");
+      AccName := DELCHR(GLAcc.Name,'<>');
+      AccNo := GLAcc."No.";
+
+      GLAccGetLedgEntries;
+
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.");
+      FILTERGROUP(2);
+      SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+      FILTERGROUP(0);
+      SETRANGE("Account No.");
+      SETRANGE("Allow Application");
+      IF FINDFIRST THEN;
+      // gbedv PMT --------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE Validate_DocumentNo@5157821();
+    BEGIN
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","Document No.");
+      "Line No." := 0;
+      SETFILTER("Document No.",UPPERCASE('*' + SearchDocNo + '*'));
+      OK := FINDFIRST;
+      SETFILTER("Document No.",'');
+      IF OK THEN
+        Seeked := UPPERCASE(SearchDocNo)
+      ELSE
+        Seeked := '';
+
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      IF "Line No." > 0 THEN BEGIN
+        AppLine2.GET("Journal Template Name","Journal Batch Name","Journal Line No.","Line No.");
+        "Document No." := AppLine2."Document No.";
+      END;
+      IF (AppLine2."Document No." = Seeked) AND (Seeked <> '') THEN BEGIN
+        Seeked := '';
+        ApplicationSet;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE Validate_ExternalDocumentNo@5157820();
+    BEGIN
+      SETCURRENTKEY("Journal Template Name","Journal Batch Name","Journal Line No.","External Document No.");
+      INIT;
+      "Line No." := 0;
+      SETFILTER("External Document No.",UPPERCASE('*' + SearchExtDocNo + '*'));
+      OK := FINDFIRST;
+      SETFILTER("External Document No.",'');
+      IF OK THEN
+        Seeked := UPPERCASE(SearchExtDocNo)
+      ELSE
+        Seeked := '';
+
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      IF "Line No." > 0 THEN BEGIN
+        AppLine2.GET("Journal Template Name","Journal Batch Name","Journal Line No.","Line No.");
+        "External Document No." := AppLine2."External Document No.";
+      END;
+      IF (AppLine2."External Document No." = Seeked) AND (Seeked <> '') THEN BEGIN
+        Seeked := '';
+        ApplicationSet;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE Validate_CalcPmtDiscAmount@5157819();
+    VAR
+      TmpAmt@5157802 : Decimal;
+    BEGIN
+      UserInput := TRUE;
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      "Posting Payment Discount" := CalcPmtDiscAmount;
+      IF Currency.Code = '' THEN
+        "Payment Discount %" :=
+          ROUND("Posting Payment Discount" * 100 / "Orig. Remaining Amt. (LCY)",0.01)
+      ELSE BEGIN
+        TmpAmt :=
+          CurrExchRate.ExchangeAmtFCYToFCY(
+            AppDate,Currency.Code,'',CalcPmtDiscAmount);
+        "Payment Discount %" := ROUND(TmpAmt * 100 / "Orig. Remaining Amt. (LCY)",0.01);
+      END;
+      CalcPmtDiscPercent := "Payment Discount %";
+      CalcAppAmount := "Appln. Remaining Amount" - "Posting Payment Discount";
+      ApplicationPost(CalcAppAmount,CalcPmtDiscAmount);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE Validate_CalcPmtDiscPercent@5157818();
+    BEGIN
+      UserInput := TRUE;
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      "Posting Payment Discount" := 0;
+      "Posting Applied Amount" := 0;
+      "Payment Discount %" := CalcPmtDiscPercent;
+      CalcPmtDiscAmount := CalculatedDiscount;
+      CalcPmtDiscAmount := ROUND(CalcPmtDiscAmount,AmtRndPrec);
+      "Posting Payment Discount" := CalcPmtDiscAmount;
+      CalcAppAmount := "Appln. Remaining Amount" - "Posting Payment Discount";
+      ApplicationPost(CalcAppAmount,CalcPmtDiscAmount);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE Validate_CalcAppAmount@5157817();
+    BEGIN
+      SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+      ApplicationPost(CalcAppAmount,CalcPmtDiscAmount);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE Validate_RealPercent@5157816();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE EntryCommentOnPush@5157815();
+    BEGIN
+      EntryComment;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckDateOnPush@5157814();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE KeepDifferenceOnPush@5157812();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF PmtImpSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      OPplusGLOEEnabled := OPPLicInfo.IsGLOE;
+      // gbedv GLOE ------------------------------------------------ END
+      // gbedv VAL ------------------------------------------------- BEGIN
+      OPplusVALEnabled := OPPLicInfo.IsVaL;
+      // gbedv VAL ------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      OPplusPMTEnabled := OPPLicInfo.IsPmt;
+      // gbedv PMT ------------------------------------------------- END
+      PmtImpSetupRead := TRUE;
+    END;
+
+    PROCEDURE GetPostingAction@5157808() : Integer;
+    BEGIN
+      EXIT(PostingAction);
+    END;
+
+    PROCEDURE GetPostingAccount@5157806() : Code[20];
+    BEGIN
+      EXIT(PostingAccount);
+    END;
+
+    LOCAL PROCEDURE ApplyPartialPayment@5157810();
+    VAR
+      PartPmtNoAllowedErr@5157802 : TextConst 'DEU=Der Posten ist für eine Teilzahlung nicht geeignet. Bitte buchen Sie die Differenz manuell über den Zahlbetrag aus.;ENU=This is not a valid entry for a partial payment. Please write off the difference manually using the payment amount.';
+      AppLine3@5157803 : Record 5157803;
+      AppLineDet2@5157804 : Record 5157804;
+    BEGIN
+      // Post as Partial Payment
+      IF ABS(CalcAppAmount ) - ABS(BalanceAmount) < 0 THEN
+        ERROR(PartPmtNoAllowedErr);
+      AppLine3.GET("Journal Template Name","Journal Batch Name","Journal Line No.","Line No.");
+      IF AppLineDet2.GET(GenJnlLineFirst."Journal Template Name",GenJnlLineFirst."Journal Batch Name",GenJnlLineFirst."Line No.","ID Applied-Entry") THEN
+        CalcAppAmount := CalcAppAmount - BalanceAmount
+      ELSE
+        CalcAppAmount := -BalanceAmount;
+
+      TestApplication;
+      Validate_CalcAppAmount;
+
+      BalanceAmount := 0;
+    END;
+
+    LOCAL PROCEDURE ApplySetDelete@5157804();
+    VAR
+      AppLine3@5157802 : Record 5157803;
+    BEGIN
+      AppLine3.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(AppLine3);
+      IF AppLine3.FINDSET THEN BEGIN
+        SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+        REPEAT
+          GET(AppLine3."Journal Template Name",AppLine3."Journal Batch Name",
+            AppLine3."Journal Line No.",AppLine3."Line No.");
+          ApplicationSet;
+        UNTIL AppLine3.NEXT = 0;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ApplyMarkedEntries@5157805();
+    VAR
+      AppLine3@5157806 : Record 5157803;
+      GenJnlLine2@5157805 : Record 81;
+      Total@5157804 : Decimal;
+      TotalLCY@5157803 : Decimal;
+      TotalEntries@5157802 : Integer;
+      TextApplyMarked@5157807 : TextConst 'DEU=Sollen die markierten Posten ausgeglichen werden?\Anzahl #1###############\Betrag #2###############\Betrag (MW) #3###############;ENU=Do you want to apply the marked entries?\Number #1###############\Amount #2###############\Amount (LCY) #3###############';
+      TextApplyMarked2@5157808 : TextConst 'DEU=Sollen die markierten Posten ausgeglichen werden?\Anzahl #1###############\Betrag (MW) #2###############;ENU=Do you want to apply the marked entries?\Number #1###############\Amount (LCY) #2###############';
+    BEGIN
+      AppLine3.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(AppLine3);
+      AppLine3.SETRANGE("Allow Application",TRUE);
+      IF AppLine3.FINDSET THEN BEGIN
+        SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec);
+        GenJnlLine2.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+        REPEAT
+          GenJnlLine2.SETRANGE("OPP Applied Account Type",AppLine3."Account Type");
+          GenJnlLine2.SETRANGE("OPP ID Applied-Entry",AppLine3."ID Applied-Entry");
+          IF GenJnlLine2.ISEMPTY THEN BEGIN
+            Total := Total + AppLine3.CalculatedApplication;
+            TotalLCY := TotalLCY + AppLine3.CalculatedApplicationLCY;
+            TotalEntries += 1;
+          END;
+        UNTIL AppLine3.NEXT = 0;
+        IF GenJnlLineFirst."OPP Applied Account Type" IN [
+           GenJnlLineFirst."OPP Applied Account Type"::"G/L Account",
+           GenJnlLineFirst."OPP Applied Account Type"::"Bank Account"]
+        THEN BEGIN
+          IF NOT CONFIRM(TextApplyMarked2,TRUE,
+            FORMAT(TotalEntries,0,'<Integer Thousand>'),
+            FORMAT(TotalLCY,0,'<Sign><Integer Thousand><Decimals,3>'))
+          THEN
+            EXIT;
+        END ELSE BEGIN
+          IF NOT CONFIRM(TextApplyMarked,TRUE,
+            FORMAT(TotalEntries,0,'<Integer Thousand>'),
+            FORMAT(Total,0,'<Sign><Integer Thousand><Decimals,3>'),
+            FORMAT(TotalLCY,0,'<Sign><Integer Thousand><Decimals,3>'))
+          THEN
+            EXIT;
+        END;
+        AppLine3.FINDSET;
+        REPEAT
+          GenJnlLine2.SETRANGE("OPP Applied Account Type",AppLine3."Account Type");
+          GenJnlLine2.SETRANGE("OPP ID Applied-Entry",AppLine3."ID Applied-Entry");
+          IF GenJnlLine2.ISEMPTY THEN BEGIN
+            GET(AppLine3."Journal Template Name",AppLine3."Journal Batch Name",
+              AppLine3."Journal Line No.",AppLine3."Line No.");
+            ApplicationSet;
+          END;
+        UNTIL AppLine3.NEXT = 0;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ExtendedSearch@5157811();
+    VAR
+      ExtendedSearch@5157802 : Page 5157963;
+      RecRef@5157803 : RecordRef;
+    BEGIN
+      CLEAR(ExtendedSearch);
+      RecRef.GETTABLE(Rec);
+      ExtendedSearch.SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec,RecRef);
+      ExtendedSearch.RUNMODAL;
+    END;
+
+    PROCEDURE ReadPmtAdvice@5157828();
+    VAR
+      ApplicationLine2@5157811 : Record 5157803;
+      AppLineDetail2@5157812 : Record 5157804;
+      PmtImportRegister@5157802 : Record 5157808;
+      PmtImportLine@5157804 : Record 5157809;
+      OpenPmtImpRegisters@5157803 : Page 5157818;
+      NoRegFound@5157805 : TextConst 'DEU=Es wurde kein offenes %1 für %2 gefunden.;ENU=No open %1 for %2 could be found.';
+      InvalidChoice@5157806 : TextConst 'DEU=Sie haben ein ungültiges %1 gewählt.;ENU=You chose an invalid %1.';
+      PmtImporttoGenJnlLine@5157807 : Report 5157803;
+      DocNo@5157808 : Code[50];
+      ExtDocNo@5157809 : Code[50];
+      isReferenced@5157810 : Boolean;
+    BEGIN
+      ApplicationLine2.RESET;
+      ApplicationLine2.SETRANGE("Journal Template Name",GenJnlLineFirst."Journal Template Name");
+      ApplicationLine2.SETRANGE("Journal Batch Name",GenJnlLineFirst."Journal Batch Name");
+      ApplicationLine2.SETRANGE("Journal Line No.",GenJnlLineFirst."Line No.");
+
+      PmtImportRegister.SETFILTER("No. of not posted Entries",'>0');
+      PmtImportRegister.SETRANGE("Import in Acc. No.",GenJnlLineFirst."OPP Applied Account No.");
+
+      IF NOT PmtImportRegister.FINDFIRST THEN
+        ERROR(NoRegFound,PmtImportRegister.TABLECAPTION,GenJnlLineFirst."OPP Applied Account No.");
+
+      IF PmtImportRegister.COUNT > 1 THEN BEGIN
+        OpenPmtImpRegisters.SETTABLEVIEW(PmtImportRegister);
+        OpenPmtImpRegisters.SETRECORD(PmtImportRegister);
+        OpenPmtImpRegisters.LOOKUPMODE(TRUE);
+
+        IF OpenPmtImpRegisters.RUNMODAL <> ACTION::LookupOK THEN
+          EXIT;
+
+        OpenPmtImpRegisters.GETRECORD(PmtImportRegister);
+      END;
+
+      PmtImportRegister.CALCFIELDS("Import in Acc. No.");
+      IF PmtImportRegister."Import in Acc. No." <> GenJnlLineFirst."OPP Applied Account No." THEN
+        ERROR(InvalidChoice,PmtImportRegister.TABLECAPTION);
+
+      ApplicationLine2.SETRANGE("Allow Application",TRUE);
+
+      PmtImportLine.SETCURRENTKEY("Import Register No.");
+      PmtImportLine.SETRANGE("Import Register No.",PmtImportRegister."No.");
+      PmtImportLine.SETRANGE(Posted,FALSE);
+
+      IF ApplicationLine2.FINDSET(TRUE,TRUE) THEN
+        REPEAT
+          isReferenced := FALSE;
+          IF PmtImportLine.FINDSET(TRUE,TRUE) THEN
+            REPEAT
+              CLEAR(PmtImporttoGenJnlLine);
+              PmtImporttoGenJnlLine.BuildToken(PmtImportLine);
+
+              DocNo := PmtImporttoGenJnlLine.SearchDoc(ApplicationLine2."Document No.",
+                PmtImpSetup."Poole Position Cust. Doc. No.",
+                PmtImpSetup."Cust. Document No. Length");
+              ExtDocNo := PmtImporttoGenJnlLine.SearchDoc(ApplicationLine2."External Document No.",
+                PmtImpSetup."Poole Pos. Cust. Ext. Doc. No.",
+                PmtImpSetup."Ext. Cust. Document No. Length");
+
+              IF NOT PmtImpSetup."Analyze Cust. Doc. No." THEN
+                DocNo := '';
+              IF NOT PmtImpSetup."Analyze Cust. Ext. Doc. No." THEN
+                ExtDocNo := '';
+              IF STRLEN(DocNo) < 4 THEN
+                DocNo := '';
+              IF STRLEN(ExtDocNo) < 4 THEN
+                ExtDocNo := '';
+
+              isReferenced := PmtImporttoGenJnlLine.DocIsReferenced(DocNo,ExtDocNo);
+
+              IF isReferenced THEN BEGIN
+                PmtImportLine.Posted := TRUE;
+                PmtImportLine."Posted Document No." := GenJnlLineFirst."Document No.";
+                PmtImportLine.MODIFY;
+
+                ApplicationLine2."Posting Payment Discount" := PmtImportLine."Pmt. Discount Declared";
+                IF PmtImportLine."Payment Declared" <> 0 THEN
+                  ApplicationLine2."Posting Applied Amount" := PmtImportLine."Payment Declared"
+                ELSE
+                  ApplicationLine2."Posting Applied Amount" := PmtImportLine.Amount;
+
+                // gbedv - PMT CC
+                IF AppCurrCode = '' THEN
+                  ApplicationLine2."Posting Applied Amt. (LCY)" := ApplicationLine2."Posting Applied Amount"
+                ELSE
+                  ApplicationLine2."Posting Applied Amt. (LCY)" :=
+                    ROUND(ApplicationLine2."Posting Applied Amount" / ApplicationLine2."Appln. Currency Factor");
+                // gbedv - PMT CC
+                ApplicationLine2."Applies-to Doc. Type" := "Document Type";
+                ApplicationLine2."Applies-to Doc. No." := "Document No.";
+                ApplicationLine2."Allow Application" := FALSE;
+                IF GenJnlBatch."OPP Color Local Application" <> 0 THEN
+                  ApplicationLine2.Color := GenJnlBatch."OPP Color Local Application"
+                ELSE
+                  ApplicationLine2.Color := PmtImpSetup."Color Local Application";
+
+                ApplicationLine2."Payment Discount %" := RealDiscount("Payment Discount %",RealPercent);
+                ApplicationLine2.MODIFY;
+
+                AppLineDetail2.INIT;
+                AppLineDetail2."Journal Template Name" := GenJnlLineFirst."Journal Template Name";
+                AppLineDetail2."Journal Batch Name" := GenJnlLineFirst."Journal Batch Name";
+                AppLineDetail2."Line No." := GenJnlLineFirst."Line No.";
+                AppLineDetail2."ID Applied-Entry" := ApplicationLine2."ID Applied-Entry";
+                AppLineDetail2."Account Type" := ApplicationLine2."Account Type";
+                AppLineDetail2."Account No." := ApplicationLine2."Account No.";
+                AppLineDetail2."Source Type" := ApplicationLine2."Source Type";
+                AppLineDetail2."Source No." := ApplicationLine2."Source No.";
+                AppLineDetail2."Posting Group" := ApplicationLine2."Posting Group";
+                AppLineDetail2."Account Name" := ApplicationLine2."Account Name";
+                AppLineDetail2."External Document No." := ApplicationLine2."External Document No.";
+                AppLineDetail2.Amount := -ApplicationLine2."Posting Applied Amount";
+                AppLineDetail2."Posting Payment Discount" := -ApplicationLine2."Posting Payment Discount";
+                AppLineDetail2."Pmt. Discount %" := ApplicationLine2."Payment Discount %";
+                AppLineDetail2."Applies-to Doc. Type" := ApplicationLine2."Document Type";
+                AppLineDetail2."Applies-to Doc. No." := ApplicationLine2."Document No.";
+                AppLineDetail2."Payment Text" := ApplicationLine2."Payment Text";
+                // gbedv - PMT CC
+                AppLineDetail2."Original Currency Factor" := ApplicationLine2."Original Currency Factor";
+                AppLineDetail2."Original Currency Code" := ApplicationLine2."Currency Code";
+                IF AppCurrCode = '' THEN
+                  AppLineDetail2."Amount (LCY)" := -ApplicationLine2."Posting Applied Amount"
+                ELSE
+                  AppLineDetail2."Amount (LCY)" :=
+                  -ROUND(ApplicationLine2."Posting Applied Amount"/ ApplicationLine2."Appln. Currency Factor");
+                AppLineDetail2."Remaining Amount (LCY)" := ApplicationLine2."Appln. Remaining Amt. (LCY)";
+                // gbedv + PMT CC
+                AppLineDetail2.INSERT;
+
+              END;
+
+            UNTIL (PmtImportLine.NEXT = 0) OR isReferenced;
+        UNTIL ApplicationLine2.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ExtendedSearchExcel@5157809();
+    VAR
+      ExtendedSearchExcel@5157802 : Page 5157956;
+      RecRef@5157803 : RecordRef;
+    BEGIN
+      CLEAR(ExtendedSearchExcel);
+      RecRef.GETTABLE(Rec);
+      ExtendedSearchExcel.SetActData(GenJnlLineFirst,RealPercent,UserInput,CheckDate,KeepDifference,AppDate,AppCurrCode,AmtRndPrec,RecRef);
+      ExtendedSearchExcel.RUNMODAL;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+      EXT  01.11.08   Extended Application (Extension)
+      VAL  01.11.08   Views and Lists
+      GLOE 01.11.08   Gen.Ledger Open Entries
+      PMT  01.11.08   OPplus Clearing
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

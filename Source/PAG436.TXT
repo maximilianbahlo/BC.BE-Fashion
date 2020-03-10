@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,12 @@
     CardPageID=Reminder;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Mahnung,Navigieren;
                                 ENU=New,Process,Report,Reminder,Navigate];
+    OnOpenPage=BEGIN
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv OPP ------------------------------------------------- END
+               END;
+
     OnDeleteRecord=BEGIN
                      EXIT(ConfirmDeletion);
                    END;
@@ -201,6 +207,18 @@
                       Promoted=No;
                       Image=Report;
                       PromotedCategory=Report }
+      { 5157803 ;1   ;Separator  }
+      { 5157802 ;1   ;Action    ;
+                      Name=OPP DunningList;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnungsvorschlagsliste;
+                                 ENU=Dunning List];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPplusVALEnabled;
+                      Enabled=OPplusVALEnabled;
+                      Image=CheckList;
+                      PromotedCategory=Report }
     }
   }
   CONTROLS
@@ -298,6 +316,7 @@
   {
     VAR
       ReminderHeader@1000 : Record 295;
+      OPplusVALEnabled@5157802 : Boolean INDATASET;
 
     [External]
     PROCEDURE GetSelectionFilter@3() : Text;
@@ -309,7 +328,26 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForIssueReminder(ReminderHeader));
     END;
 
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicInfo@5157803 : Codeunit 5158000;
     BEGIN
+      // gbedv VAL -------------------------------------------------- BEGIN
+      OPplusVALEnabled := OPPLicInfo.IsVaL;
+      // gbedv VAL -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Action added
+      -----------------------------------------------------
+    }
     END.
   }
 }
